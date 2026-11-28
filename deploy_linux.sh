@@ -28,7 +28,9 @@ bundle exec jekyll build
 
 # 3. Деплой через rsync
 echo "==> Syncing to $REMOTE_HOST..."
-rsync -avz --checksum --delete \
+# releases/ — страницы релизов и схемы документации капсул, выкладываются
+# отдельно (cockpit_cloud/tools/capsule_docs); в _site их нет, --delete их не трогает.
+rsync -avz --checksum --delete --exclude=/releases/ \
   -e "ssh -i $SSH_KEY -p $REMOTE_PORT -o StrictHostKeyChecking=accept-new" \
   ./_site/ \
   "$REMOTE_USER@$REMOTE_HOST:$REMOTE_PATH"
