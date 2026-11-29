@@ -328,7 +328,7 @@ window.addEventListener('load', function() {
 
 <hr />
 
-<h2 id="️-версии-и-ml-модели">⚙️ Версии и ML-модели</h2>
+<h2 id="️-версии-и-модели">⚙️ Версии и модели</h2>
 
 <h3 id="основной-инструмент">Основной инструмент</h3>
 
@@ -341,32 +341,20 @@ window.addEventListener('load', function() {
   </thead>
   <tbody>
     <tr>
-      <td style="text-align: left"><strong>OnSiteSeq HBV Pipeline</strong></td>
-      <td style="text-align: left">🟡 В разработке</td>
+      <td style="text-align: left"><strong>Капсула в реестре</strong></td>
+      <td style="text-align: left">🔴 Не опубликована — задача <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-167/">CAPS-167</a></td>
     </tr>
   </tbody>
 </table>
 
-<h3 id="планируемые-ml-модели">Планируемые ML-модели</h3>
+<h3 id="что-здесь-считается-правилом-а-не-моделью">Что здесь считается правилом, а не моделью</h3>
 
-<table>
-  <thead>
-    <tr>
-      <th style="text-align: left">Модель</th>
-      <th style="text-align: left">Целевая задача</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="text-align: left"><strong>HBV-Genotyper</strong></td>
-      <td style="text-align: left">Генотипирование HBV (A–J) по полногеномным данным</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>HBV-Res-Detector</strong></td>
-      <td style="text-align: left">Интерпретация профиля резистентности в rt-домене</td>
-    </tr>
-  </tbody>
-</table>
+<p>Эти вызовы детерминированы — поиск по закреплённой базе и правила с объявленными порогами. Их можно проверить глазами и воспроизвести побайтово, а обученная модель на том же входе точности не добавит:</p>
+
+<ul>
+  <li><strong>генотип</strong> — сравнение с закреплённым набором референсов генотипов</li>
+  <li><strong>маркеры устойчивости</strong> — закреплённый по версии каталог мутаций с источником для каждой строки</li>
+</ul>
 
 <hr />
 
@@ -403,8 +391,8 @@ window.addEventListener('load', function() {
       <td style="text-align: left">Кастомная база мутаций rt/preC/BCP/S (по консенсусным данным и HBVdb)</td>
     </tr>
     <tr>
-      <td style="text-align: left"><strong>6. ML-инференс</strong></td>
-      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">PyTorch</code>, <code class="language-plaintext highlighter-rouge">pandas</code>, <code class="language-plaintext highlighter-rouge">scikit-learn</code></td>
+      <td style="text-align: left"><strong>6. Заключение</strong></td>
+      <td style="text-align: left">Правила над закреплённым каталогом; воспроизводится побайтово, без обученных моделей</td>
     </tr>
   </tbody>
 </table>

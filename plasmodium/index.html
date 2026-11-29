@@ -244,7 +244,7 @@ window.addEventListener('load', function() {
 
 <hr />
 
-<h2 id="️-версии-и-ml-модели">⚙️ Версии и ML-модели</h2>
+<h2 id="️-версии-и-модели">⚙️ Версии и модели</h2>
 
 <h3 id="основной-инструмент">Основной инструмент</h3>
 
@@ -257,32 +257,21 @@ window.addEventListener('load', function() {
   </thead>
   <tbody>
     <tr>
-      <td style="text-align: left"><strong>OnSiteSeq Malaria Pipeline</strong></td>
-      <td style="text-align: left">🟡 В разработке</td>
+      <td style="text-align: left"><strong>Капсула в реестре</strong></td>
+      <td style="text-align: left">🔴 Не опубликована — задача <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-181/">CAPS-181</a></td>
     </tr>
   </tbody>
 </table>
 
-<h3 id="планируемые-ml-модели">Планируемые ML-модели</h3>
+<h3 id="что-здесь-считается-правилом-а-не-моделью">Что здесь считается правилом, а не моделью</h3>
 
-<table>
-  <thead>
-    <tr>
-      <th style="text-align: left">Модель</th>
-      <th style="text-align: left">Целевая задача</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="text-align: left"><strong>Malaria-Res-Detector</strong></td>
-      <td style="text-align: left">Предсказание резистентности по валидированным ВОЗ маркерам (k13 и др.)</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>Malaria-Species-Typer</strong></td>
-      <td style="text-align: left">Видовая идентификация Plasmodium по 18S рРНК</td>
-    </tr>
-  </tbody>
-</table>
+<p>Эти вызовы детерминированы — поиск по закреплённой базе и правила с объявленными порогами. Их можно проверить глазами и воспроизвести побайтово, а обученная модель на том же входе точности не добавит:</p>
+
+<ul>
+  <li><strong>вид</strong> — ANI к закреплённой панели референсов (или полноразмерный ITS / D1–D2 для грибов)</li>
+  <li><strong>маркеры устойчивости</strong> — закреплённый по версии каталог мутаций с источником для каждой строки</li>
+  <li><strong>делеции и копийность</strong> — профиль покрытия и прочтения с разрывом; отсутствие покрытия должно называться отсутствием покрытия</li>
+</ul>
 
 <hr />
 
@@ -323,8 +312,8 @@ window.addEventListener('load', function() {
       <td style="text-align: left"><code class="language-plaintext highlighter-rouge">minimap2</code> + классификация по панели 18S рРНК</td>
     </tr>
     <tr>
-      <td style="text-align: left"><strong>7. ML-инференс</strong></td>
-      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">PyTorch</code>, <code class="language-plaintext highlighter-rouge">pandas</code>, <code class="language-plaintext highlighter-rouge">scikit-learn</code></td>
+      <td style="text-align: left"><strong>7. Заключение</strong></td>
+      <td style="text-align: left">Правила над закреплённым каталогом; воспроизводится побайтово, без обученных моделей</td>
     </tr>
   </tbody>
 </table>

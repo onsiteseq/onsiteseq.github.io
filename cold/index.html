@@ -394,7 +394,7 @@ window.addEventListener('load', function() {
 
 <hr />
 
-<h2 id="️-версии-и-ml-модели">⚙️ Версии и ML-модели</h2>
+<h2 id="️-версии-и-модели">⚙️ Версии и модели</h2>
 
 <h3 id="основной-инструмент">Основной инструмент</h3>
 
@@ -407,38 +407,21 @@ window.addEventListener('load', function() {
   </thead>
   <tbody>
     <tr>
-      <td style="text-align: left"><strong>OnSiteSeq ОРЗ Pipeline</strong></td>
-      <td style="text-align: left">🟡 В разработке</td>
+      <td style="text-align: left"><strong>Капсула в реестре</strong></td>
+      <td style="text-align: left">🔴 Не опубликована — задача <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-180/">CAPS-180</a></td>
     </tr>
   </tbody>
 </table>
 
-<h3 id="планируемые-ml-модели">Планируемые ML-модели</h3>
+<h3 id="что-здесь-считается-правилом-а-не-моделью">Что здесь считается правилом, а не моделью</h3>
 
-<table>
-  <thead>
-    <tr>
-      <th style="text-align: left">Модель</th>
-      <th style="text-align: left">Целевая задача</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="text-align: left"><strong>BactResp-Classifier</strong></td>
-      <td style="text-align: left">Метагеномная классификация бактериальных патогенов (k-мерный классификатор)</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>BactResp-AMR-Detector</strong></td>
-      <td style="text-align: left">Предсказание AMR-фенотипа по выявленным генам резистентности</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>Pneumo-Serotyper</strong></td>
-      <td style="text-align: left">In silico серотипирование <em>S. pneumoniae</em> (важно для оценки охвата вакциной PCV)</td>
-    </tr>
-  </tbody>
-</table>
+<p>Эти вызовы детерминированы — поиск по закреплённой базе и правила с объявленными порогами. Их можно проверить глазами и воспроизвести побайтово, а обученная модель на том же входе точности не добавит:</p>
 
-<p>Обучение планируется на геномах из <strong>NCBI Pathogen Database</strong> и европейской коллекции <strong>ECDC Surveillance Atlas of Infectious Diseases</strong>.</p>
+<ul>
+  <li><strong>состав образца</strong> — классификатор k-меров по закреплённой базе (Kraken2, Bracken, sourmash), не нейросеть; обязательны доля прочтений человека и предел детекции</li>
+  <li><strong>маркеры устойчивости</strong> — закреплённый по версии каталог мутаций с источником для каждой строки</li>
+  <li><strong>серотип по капсульному локусу</strong> — сверка собранного локуса с закреплённой базой серотипов</li>
+</ul>
 
 <hr />
 
@@ -477,8 +460,8 @@ window.addEventListener('load', function() {
       <td style="text-align: left"><code class="language-plaintext highlighter-rouge">mlst</code> (схемы PubMLST: пневмококк, K. pneumoniae, S. aureus)</td>
     </tr>
     <tr>
-      <td style="text-align: left"><strong>7. ML-инференс</strong></td>
-      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">PyTorch</code>, <code class="language-plaintext highlighter-rouge">pandas</code>, <code class="language-plaintext highlighter-rouge">scikit-learn</code></td>
+      <td style="text-align: left"><strong>7. Заключение</strong></td>
+      <td style="text-align: left">Правила над закреплённым каталогом; воспроизводится побайтово, без обученных моделей</td>
     </tr>
   </tbody>
 </table>

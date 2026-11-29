@@ -302,7 +302,7 @@ window.addEventListener('load', function() {
 
 <hr />
 
-<h2 id="️-версии-и-ml-модели">⚙️ Версии и ML-модели</h2>
+<h2 id="️-версии-и-модели">⚙️ Версии и модели</h2>
 
 <h3 id="основной-инструмент">Основной инструмент</h3>
 
@@ -315,36 +315,30 @@ window.addEventListener('load', function() {
   </thead>
   <tbody>
     <tr>
-      <td style="text-align: left"><strong>OnSiteSeq Faecium Pipeline</strong></td>
-      <td style="text-align: left">🟡 В разработке</td>
+      <td style="text-align: left"><strong>Движок А — капсула <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a></strong></td>
+      <td style="text-align: left">🟢 Опубликована (по изоляту: вид, MLST, резистом, вирулентность)</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Плазмидный контекст vanA и структура Tn1546</strong></td>
+      <td style="text-align: left">🟡 Капсулой не закрыто — задача <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-163/">CAPS-163</a></td>
     </tr>
   </tbody>
 </table>
 
-<h3 id="планируемые-ml-модели">Планируемые ML-модели</h3>
+<h3 id="что-здесь-считается-правилом-а-не-моделью">Что здесь считается правилом, а не моделью</h3>
 
-<table>
-  <thead>
-    <tr>
-      <th style="text-align: left">Модель</th>
-      <th style="text-align: left">Целевая задача</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="text-align: left"><strong>EFM-Van-Typer</strong></td>
-      <td style="text-align: left">Генотипирование vanA/vanB с интерпретацией для терапии (тейкопланин при vanB)</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>EFM-Res-Detector</strong></td>
-      <td style="text-align: left">Предсказание полного AMR-профиля, включая линезолид (cfr/optrA) и даптомицин</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>EFM-Outbreak-Tracer</strong></td>
-      <td style="text-align: left">Кластерный анализ изолятов (cgMLST/SNP) для трассировки вспышек в ОРИТ</td>
-    </tr>
-  </tbody>
-</table>
+<p>Эти вызовы детерминированы — поиск по закреплённой базе и правила с объявленными порогами. Их можно проверить глазами и воспроизвести побайтово, а обученная модель на том же входе точности не добавит:</p>
+
+<ul>
+  <li><strong>генотип vanA/vanB</strong> — наличие генов плюс каталог; выбор терапии остаётся за врачом</li>
+  <li><strong>маркеры устойчивости</strong> — закреплённый по версии каталог мутаций с источником для каждой строки</li>
+  <li><strong>MLST и клональный комплекс</strong> — поиск профиля аллелей в схеме PubMLST, а не классификация</li>
+  <li><strong>кластеры вспышки</strong> — попарные SNP-расстояния и объявленный порог; порог — решение эпидемиолога, а не выход модели</li>
+</ul>
+
+<h3 id="где-модель-действительно-нужна">Где модель действительно нужна</h3>
+
+<p>Обученная модель оправдана там, где каталог молчит: так сделано в туберкулёзе — <a href="/ml/tub/">TB-Res v3</a> добавляет логистическую регрессию на коллекции CRyPTIC поверх каталога ВОЗ. Для этого возбудителя размеченной коллекции «генотип — фенотип» такого размера у нас нет, поэтому модели в карточке и нет: появится коллекция — появится модель, с метриками и внешней проверкой.</p>
 
 <hr />
 
@@ -381,8 +375,8 @@ window.addEventListener('load', function() {
       <td style="text-align: left"><code class="language-plaintext highlighter-rouge">flye</code> — резолюция Tn1546 ~10 kb: копийность, мобильность</td>
     </tr>
     <tr>
-      <td style="text-align: left"><strong>6. ML-инференс</strong></td>
-      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">PyTorch</code>, <code class="language-plaintext highlighter-rouge">pandas</code>, <code class="language-plaintext highlighter-rouge">scikit-learn</code></td>
+      <td style="text-align: left"><strong>6. Заключение</strong></td>
+      <td style="text-align: left">Правила над закреплённым каталогом; воспроизводится побайтово, без обученных моделей</td>
     </tr>
   </tbody>
 </table>

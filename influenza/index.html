@@ -295,7 +295,7 @@ window.addEventListener('load', function() {
 
 <hr />
 
-<h2 id="️-версии-и-ml-модели">⚙️ Версии и ML-модели</h2>
+<h2 id="️-версии-и-модели">⚙️ Версии и модели</h2>
 
 <h3 id="основной-инструмент">Основной инструмент</h3>
 
@@ -308,36 +308,22 @@ window.addEventListener('load', function() {
   </thead>
   <tbody>
     <tr>
-      <td style="text-align: left"><strong>OnSiteSeq Flu-Track Pipeline</strong></td>
-      <td style="text-align: left">🟡 В разработке</td>
+      <td style="text-align: left"><strong>Капсула в реестре</strong></td>
+      <td style="text-align: left">🔴 Не опубликована — задача <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-182/">CAPS-182</a></td>
     </tr>
   </tbody>
 </table>
 
-<h3 id="планируемые-ml-модели">Планируемые ML-модели</h3>
+<h3 id="что-здесь-считается-правилом-а-не-моделью">Что здесь считается правилом, а не моделью</h3>
 
-<table>
-  <thead>
-    <tr>
-      <th style="text-align: left">Модель</th>
-      <th style="text-align: left">Целевая задача</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="text-align: left"><strong>Flu-Subtyper</strong></td>
-      <td style="text-align: left">Субтипирование HA/NA из WGS (H1N1pdm09/H3N2, B Victoria/Yamagata)</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>Flu-Reassort-Detector</strong></td>
-      <td style="text-align: left">Детекция реассортантных сегментов (графовое выравнивание PanG)</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>Flu-Res-Detector</strong></td>
-      <td style="text-align: left">Предсказание устойчивости к осельтамивиру и балоксавиру</td>
-    </tr>
-  </tbody>
-</table>
+<p>Эти вызовы детерминированы — поиск по закреплённой базе и правила с объявленными порогами. Их можно проверить глазами и воспроизвести побайтово, а обученная модель на том же входе точности не добавит:</p>
+
+<ul>
+  <li><strong>атрибуция прочтений к сегментам</strong> — выравнивание на референсы сегментов</li>
+  <li><strong>линия, вариант, клада</strong> — назначение на опубликованном дереве (pangolin, Nextclade) по закреплённой версии базы</li>
+  <li><strong>реассортация</strong> — несогласованность назначений по сегментам, то есть правило над вызовами</li>
+  <li><strong>маркеры устойчивости</strong> — закреплённый по версии каталог мутаций с источником для каждой строки</li>
+</ul>
 
 <hr />
 
@@ -378,8 +364,8 @@ window.addEventListener('load', function() {
       <td style="text-align: left">Кастомная база мутаций NA/PA/M2 + <code class="language-plaintext highlighter-rouge">snpEff</code></td>
     </tr>
     <tr>
-      <td style="text-align: left"><strong>7. ML-инференс</strong></td>
-      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">PyTorch</code>, <code class="language-plaintext highlighter-rouge">pandas</code>, <code class="language-plaintext highlighter-rouge">scikit-learn</code></td>
+      <td style="text-align: left"><strong>7. Заключение</strong></td>
+      <td style="text-align: left">Правила над закреплённым каталогом; воспроизводится побайтово, без обученных моделей</td>
     </tr>
   </tbody>
 </table>

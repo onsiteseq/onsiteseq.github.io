@@ -340,7 +340,7 @@ window.addEventListener('load', function() {
 
 <hr />
 
-<h2 id="️-версии-и-ml-модели">⚙️ Версии и ML-модели</h2>
+<h2 id="️-версии-и-модели">⚙️ Версии и модели</h2>
 
 <h3 id="основной-инструмент">Основной инструмент</h3>
 
@@ -348,50 +348,30 @@ window.addEventListener('load', function() {
   <thead>
     <tr>
       <th style="text-align: left">Компонент</th>
-      <th style="text-align: left">Текущая версия</th>
+      <th style="text-align: left">Статус</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td style="text-align: left"><strong>OnSiteSeq AB Pipeline</strong></td>
-      <td style="text-align: left">🟡 В разработке</td>
+      <td style="text-align: left"><strong>Движок А — капсула <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a></strong></td>
+      <td style="text-align: left">🟢 Опубликована (по изоляту: вид, MLST, резистом, вирулентность)</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Промоторные вставки ISAba1 перед OXA-51 и ADC</strong></td>
+      <td style="text-align: left">🟡 Капсулой не закрыто — задача <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-165/">CAPS-165</a></td>
     </tr>
   </tbody>
 </table>
 
-<h3 id="планируемые-модули-анализа">Планируемые модули анализа</h3>
+<h3 id="план-анализа">План анализа</h3>
 
-<table>
-  <thead>
-    <tr>
-      <th style="text-align: left">Модуль</th>
-      <th style="text-align: left">Версия</th>
-      <th style="text-align: left">Описание</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="text-align: left"><strong>AB-Carbapenemase-Detector</strong></td>
-      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">1.0</code></td>
-      <td style="text-align: left">Детекция OXA-23/40/58, NDM, VIM, IMP — карбапенемазы всех классов</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>AB-AMR-Profiler</strong></td>
-      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">1.0</code></td>
-      <td style="text-align: left">Полный профиль резистентности по 7 классам антибиотиков</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>AB-MLST</strong></td>
-      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">1.0</code></td>
-      <td style="text-align: left">Молекулярное типирование по схеме Pasteur (Institut Pasteur) для эпидемиологического надзора</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>AB-cgMLST</strong></td>
-      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">1.0</code></td>
-      <td style="text-align: left">Высокоразрешающее типирование для расследования вспышек в ОРИТ</td>
-    </tr>
-  </tbody>
-</table>
+<p>Ниже — план анализа: какие вызовы должна давать капсула. Номера версий появятся вместе с опубликованной капсулой; сейчас это перечень задач, а не выпущенных модулей. Все они детерминированы — каталоги, схемы типирования и правила с порогами, обученных моделей здесь нет.
+| Вызов | Описание |
+| :— | :— |
+| <strong>AB-Carbapenemase-Detector</strong> | Детекция OXA-23/40/58, NDM, VIM, IMP — карбапенемазы всех классов |
+| <strong>AB-AMR-Profiler</strong> | Полный профиль резистентности по 7 классам антибиотиков |
+| <strong>AB-MLST</strong> | Молекулярное типирование по схеме Pasteur (Institut Pasteur) для эпидемиологического надзора |
+| <strong>AB-cgMLST</strong> | Высокоразрешающее типирование для расследования вспышек в ОРИТ |</p>
 
 <hr />
 

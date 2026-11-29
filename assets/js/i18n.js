@@ -474,15 +474,17 @@
     '<li><strong>Sequencing tracks type replacement</strong> — genotype distribution shifts in vaccinated populations, and only a full-type test monitors this dynamic.</li>' +
     '<li><strong>Co-infections</strong> — qPCR panels often miss multiple infections; nanopore reading sees the full spectrum of types in a sample at once.</li></ul><hr>' +
     av('dev', 'dev', 'none') + '<hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
-    tbl(['Component', 'Status'], [['<strong>OnSiteSeq HPV Pipeline</strong>', '🟡 In development']]) +
-    '<h3>Planned ML Models</h3>' +
-    tbl(['Model', 'Target Task'], [
-      ['<strong>HPV-Genotyper</strong>', 'HPV genotype classification from L1 (mirrors the HIV-1-M subtype architecture: CNN + Self-Attention)'],
-      ['<strong>HPV-Integration-Caller</strong>', 'Detection and localisation of integration sites from chimeric reads'],
-      ['<strong>HPV-Methyl-Triage</strong>', 'CIN2+ risk scoring from host and viral methylation patterns']
+    '<h2>⚙️ Versions and Models</h2>' +
+    '<h3>Main tool</h3>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Capsule in the registry</strong>', '🔴 Not published — task <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-166/">CAPS-166</a>']
     ]) +
-    '<p>Training is planned on the open <strong>PaVE (Papillomavirus Episteme, NCBI)</strong> and <strong>TCGA-CESC</strong> (methylation and integration) databases, with validation on Russian clinical samples.</p><hr>' +
+    '<h3>What is a rule here, not a model</h3>' +
+    '<p>These calls are deterministic — lookups against a pinned database and rules with stated thresholds. They can be checked by eye and replayed byte for byte, and a trained model on the same input would add no accuracy:</p>' +
+    '<ul><li><strong>genotype</strong> — comparison with a pinned set of genotype references</li><li><strong>integration sites</strong> — chimeric virus–host reads, an alignment problem</li></ul>' +
+    '<h3>Where a model is genuinely needed</h3>' +
+    '<p>A trained model belongs in exactly one place here — <strong>methylation triage</strong>: CIN2+ risk from viral and host methylation patterns cannot be written as a rule, and published classifiers for it exist. L1 genotyping and integration-site detection have nothing to do with it. Our own model would need a cohort with histology outcomes; we do not have one.</p>' +
+    '<hr>' +
     '<h2>🛠 Under the Hood: Pipeline Stack</h2>' +
     tbl(['Pipeline Stage', 'Libraries and Tools'], [
       ['<strong>1. Quality Control (QC)</strong>', '<code>porechop_abi</code>, <code>NanoFilt</code>, <code>pigz</code>'],
@@ -490,7 +492,7 @@
       ['<strong>3. Genotyping / consensus</strong>', '<code>medaka</code>, <code>samtools</code>, custom L1 genotype database'],
       ['<strong>4. Integration detection</strong>', 'Split/chimeric "virus–host" read search (<code>pysam</code>, custom caller)'],
       ['<strong>5. Methylation</strong>', '<code>Dorado</code> (5mC/5hmC modifications), <code>modkit</code>'],
-      ['<strong>6. ML inference</strong>', '<code>PyTorch</code>, <code>BioPython</code>, <code>pandas</code>, <code>scikit-learn</code>']
+      ['<strong>6. Verdict</strong>', 'Rules over a pinned catalogue; replays byte for byte, with no trained models']
     ]) + '<hr>' +
     '<h2>🌍 Why It Matters: Screening Where There Is None</h2>' +
     '<ul><li><strong>GLOBOCAN 2020</strong> — about <strong>604,000 new cases</strong> and <strong>342,000 deaths</strong> from cervical cancer worldwide each year; 4th most common cancer in women. Yet it is one of the few fully preventable cancers.</li>' +
@@ -533,13 +535,17 @@
       ['<strong>rpsJ</strong>', 'V57M', 'Tetracyclines (doxycycline)'],
       ['<strong>blaTEM-1</strong>', 'Presence/absence (PPNG)', 'Penicillins — plasmid-mediated resistance']
     ]) + '<hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
-    tbl(['Component', 'Status'], [['<strong>OnSiteSeq GC Pipeline</strong>', '🟡 In development']]) +
-    tbl(['Model', 'Target Task'], [
-      ['<strong>GC-Res-Detector</strong>', 'AMR phenotype prediction from WGS (all antibiotic classes)'],
-      ['<strong>GC-Typer</strong>', 'In silico MLST (PubMLST NG-MAST / MLST scheme) + GASP typing'],
-      ['<strong>GC-NG-STAR</strong>', 'NG-STAR typing — the GASP AMR surveillance standard (penA/mtrR/porB/ponA/gyrA/parC/23S profile)']
-    ]) + '<hr>' +
+    '<h2>⚙️ Versions and Models</h2>' +
+    '<h3>Main tool</h3>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Engine A — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a></strong>', '🟢 Published (per isolate: species, MLST, resistome, virulence)']
+    ]) +
+    '<h3>What is a rule here, not a model</h3>' +
+    '<p>These calls are deterministic — lookups against a pinned database and rules with stated thresholds. They can be checked by eye and replayed byte for byte, and a trained model on the same input would add no accuracy:</p>' +
+    '<ul><li><strong>resistance markers</strong> — a version-pinned mutation catalogue with a source for every entry</li><li><strong>MLST and clonal complex</strong> — an allele-profile lookup in the PubMLST scheme, not a classification</li><li><strong>NG-STAR</strong> — the same profile lookup against a published surveillance scheme</li></ul>' +
+    '<h3>Where a model is genuinely needed</h3>' +
+    '<p>A trained model earns its place where the catalogue is silent: that is what we did in tuberculosis — <a href="/ml/tub/">TB-Res v3</a> adds a logistic regression trained on the CRyPTIC collection on top of the WHO catalogue. For this pathogen we have no genotype-to-phenotype collection of that size, which is why there is no model on this card: once the collection exists, the model will follow, with metrics and external validation.</p>' +
+    '<hr>' +
     '<h2>🛠 Under the Hood: Pipeline Stack</h2>' +
     tbl(['Pipeline Stage', 'Libraries and Tools'], [
       ['<strong>1. Quality Control (QC)</strong>', '<code>porechop_abi</code>, <code>NanoFilt</code>, <code>pigz</code>'],
@@ -547,7 +553,7 @@
       ['<strong>3. Variant Calling</strong>', '<code>clair3 ≥1.0.4</code>, <code>medaka</code>'],
       ['<strong>4. AMR gene detection</strong>', '<code>AMRFinderPlus</code> (NCBI), <code>abricate</code> (CARD, Resfinder)'],
       ['<strong>5. MLST typing</strong>', '<code>mlst</code> (PubMLST N. gonorrhoeae scheme) + <strong>NG-STAR</strong> typing (GASP standard)'],
-      ['<strong>6. ML inference</strong>', '<code>PyTorch</code>, <code>pandas</code>, <code>scikit-learn</code>']
+      ['<strong>6. Verdict</strong>', 'Rules over a pinned catalogue; replays byte for byte, with no trained models']
     ]) + '<hr>' +
     '<h2>🌍 Global Context</h2>' +
     '<ul><li><strong>WHO GASP</strong> — Global Antimicrobial Surveillance Programme for gonorrhoea monitors resistance trends in >70 countries; ceftriaxone MIC elevation is the critical signal.</li>' +
@@ -599,12 +605,17 @@
       ['<strong>vacA</strong>', 's1/s2, m1/m2 alleles', 's1/m1 — the most toxigenic variant, associated with severe disease']
     ]) +
     '<p>This is where <strong>locus-level graph alignment (OnSiteSeq-PanG)</strong> is truly justified: cagPAI and <em>vacA</em> are hypervariable regions with frequent recombination and deletions, where a single linear reference fails. The graph encodes all known allelic variants of the locus and improves read-mapping completeness in these regions. For conserved resistance genes (23S rRNA, <em>gyrA</em>) standard alignment is used — it is reliable there.</p><hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
-    tbl(['Component', 'Status'], [['<strong>OnSiteSeq HP Pipeline</strong>', '🟡 In development']]) +
-    tbl(['Model', 'Target Task'], [
-      ['<strong>HP-Res-Detector</strong>', 'Clarithromycin/levofloxacin resistance prediction from genotype'],
-      ['<strong>HP-Vir-Typer</strong>', 'cagA/vacA typing (including PanG graph alignment)']
-    ]) + '<hr>' +
+    '<h2>⚙️ Versions and Models</h2>' +
+    '<h3>Main tool</h3>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Capsule in the registry</strong>', '🔴 Not published — task <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-169/">CAPS-169</a>']
+    ]) +
+    '<h3>What is a rule here, not a model</h3>' +
+    '<p>These calls are deterministic — lookups against a pinned database and rules with stated thresholds. They can be checked by eye and replayed byte for byte, and a trained model on the same input would add no accuracy:</p>' +
+    '<ul><li><strong>resistance markers</strong> — a version-pinned mutation catalogue with a source for every entry</li><li><strong>virulence profile</strong> — the same gene-catalogue search, with no "the risk is such-and-such" interpretation</li></ul>' +
+    '<h3>Where a model is genuinely needed</h3>' +
+    '<p>A trained model earns its place where the catalogue is silent: that is what we did in tuberculosis — <a href="/ml/tub/">TB-Res v3</a> adds a logistic regression trained on the CRyPTIC collection on top of the WHO catalogue. For this pathogen we have no genotype-to-phenotype collection of that size, which is why there is no model on this card: once the collection exists, the model will follow, with metrics and external validation.</p>' +
+    '<hr>' +
     '<h2>🛠 Under the Hood: Pipeline Stack</h2>' +
     tbl(['Pipeline Stage', 'Libraries and Tools'], [
       ['<strong>1. Quality Control (QC)</strong>', '<code>porechop_abi</code>, <code>NanoFilt</code>, <code>pigz</code>'],
@@ -612,7 +623,7 @@
       ['<strong>3. Variant Calling</strong>', '<code>clair3</code>, <code>medaka</code>'],
       ['<strong>4. AMR annotation</strong>', 'Custom mutation database 23S/gyrA/pbp1A/rdxA/frxA/16S/rpoB + <code>AMRFinderPlus</code>'],
       ['<strong>5. Virulence typing</strong>', 'cagPAI detection, <em>vacA</em> allele typing (s/m regions)'],
-      ['<strong>6. ML inference</strong>', '<code>PyTorch</code>, <code>pandas</code>, <code>scikit-learn</code>']
+      ['<strong>6. Verdict</strong>', 'Rules over a pinned catalogue; replays byte for byte, with no trained models']
     ]) + '<hr>' +
     '<h2>🌍 Global Context</h2>' +
     '<ul><li><strong>WHO, 2017</strong> — clarithromycin-resistant <em>H. pylori</em> is on the WHO Priority Pathogens List (high priority).</li>' +
@@ -657,13 +668,15 @@
     '<h2>💉 Vaccinology and Surveillance</h2>' +
     '<p>Subtyping and antigenic analysis data feed directly into <strong>WHO GISRS</strong> (>150 national centres) for seasonal vaccine strain selection. Local monitoring of circulating strains contributes to the global system and provides early warning of vaccine-epidemic strain mismatch. A separate track is <strong>highly pathogenic avian influenza (H5N1, H5N8) monitoring</strong>: detection of reassortants with avian-origin segments in humans is an epidemiological alarm signal.</p>' +
     '<p>For metagenomic differential diagnosis of influenza vs other respiratory viruses (RSV, rhinovirus, SARS-CoV-2) see the <a href="/flu/">OnSiteSeq ARVI pipeline</a>.</p><hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
-    tbl(['Component', 'Status'], [['<strong>OnSiteSeq Flu-Track Pipeline</strong>', '🟡 In development']]) +
-    tbl(['Model', 'Target Task'], [
-      ['<strong>Flu-Subtyper</strong>', 'HA/NA subtyping from WGS (H1N1pdm09/H3N2, B Victoria/Yamagata)'],
-      ['<strong>Flu-Reassort-Detector</strong>', 'Reassortant segment detection (PanG graph alignment)'],
-      ['<strong>Flu-Res-Detector</strong>', 'Oseltamivir and baloxavir resistance prediction']
-    ]) + '<hr>' +
+    '<h2>⚙️ Versions and Models</h2>' +
+    '<h3>Main tool</h3>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Capsule in the registry</strong>', '🔴 Not published — task <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-182/">CAPS-182</a>']
+    ]) +
+    '<h3>What is a rule here, not a model</h3>' +
+    '<p>These calls are deterministic — lookups against a pinned database and rules with stated thresholds. They can be checked by eye and replayed byte for byte, and a trained model on the same input would add no accuracy:</p>' +
+    '<ul><li><strong>assigning reads to segments</strong> — alignment to segment references</li><li><strong>lineage, variant, clade</strong> — assignment on a published tree (pangolin, Nextclade) with a pinned database version</li><li><strong>reassortment</strong> — disagreement between per-segment assignments, that is, a rule over calls</li><li><strong>resistance markers</strong> — a version-pinned mutation catalogue with a source for every entry</li></ul>' +
+    '<hr>' +
     '<h2>🛠 Under the Hood: Pipeline Stack</h2>' +
     tbl(['Pipeline Stage', 'Libraries and Tools'], [
       ['<strong>1. Quality Control (QC)</strong>', '<code>porechop_abi</code>, <code>NanoFilt</code>, <code>pigz</code>'],
@@ -672,7 +685,7 @@
       ['<strong>4. Variant Calling</strong>', '<code>clair3</code>, <code>medaka</code>'],
       ['<strong>5. Clade classification</strong>', '<code>Nextclade</code> (Influenza A/B clades, antigenic match assessment)'],
       ['<strong>6. Resistance annotation</strong>', 'Custom NA/PA/M2 mutation database + <code>snpEff</code>'],
-      ['<strong>7. ML inference</strong>', '<code>PyTorch</code>, <code>pandas</code>, <code>scikit-learn</code>']
+      ['<strong>7. Verdict</strong>', 'Rules over a pinned catalogue; replays byte for byte, with no trained models']
     ]) + '<hr>' +
     '<h2>🌍 Global Context</h2>' +
     '<ul><li><strong>WHO GISRS</strong> — defines annual vaccine composition from circulating strain data; genomic surveillance is the system\'s foundation.</li>' +
@@ -709,12 +722,15 @@
     '<p>Deletions of <em>hrp2</em> and <em>hrp3</em> make the parasite "invisible" to HRP2-based rapid diagnostic tests (RDT) — a false-negative result despite real infection. Long nanopore reads detect these deletions directly, without genome assembly. The report includes <em>hrp2/hrp3</em> status with clinical interpretation: when deleted, a negative RDT does not rule out malaria — PCR/microscopy is indicated.</p>' +
     '<h3>Species identification</h3>' +
     '<p>Beyond <em>P. falciparum</em>, the pipeline distinguishes <em>P. vivax</em>, <em>P. ovale</em>, <em>P. malariae</em> and the zoonotic <em>P. knowlesi</em> by the 18S rRNA locus — species determines management (for <em>P. vivax/ovale</em>, anti-relapse primaquine therapy with G6PD status is mandatory).</p><hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
-    tbl(['Component', 'Status'], [['<strong>OnSiteSeq Malaria Pipeline</strong>', '🟡 In development']]) +
-    tbl(['Model', 'Target Task'], [
-      ['<strong>Malaria-Res-Detector</strong>', 'Resistance prediction from WHO-validated markers (k13 et al.)'],
-      ['<strong>Malaria-Species-Typer</strong>', 'Plasmodium species identification by 18S rRNA']
-    ]) + '<hr>' +
+    '<h2>⚙️ Versions and Models</h2>' +
+    '<h3>Main tool</h3>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Capsule in the registry</strong>', '🔴 Not published — task <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-181/">CAPS-181</a>']
+    ]) +
+    '<h3>What is a rule here, not a model</h3>' +
+    '<p>These calls are deterministic — lookups against a pinned database and rules with stated thresholds. They can be checked by eye and replayed byte for byte, and a trained model on the same input would add no accuracy:</p>' +
+    '<ul><li><strong>species</strong> — ANI against a pinned reference panel (or full-length ITS / D1–D2 for fungi)</li><li><strong>resistance markers</strong> — a version-pinned mutation catalogue with a source for every entry</li><li><strong>deletions and copy number</strong> — coverage profile and split reads; missing coverage must be reported as missing coverage</li></ul>' +
+    '<hr>' +
     '<h2>🛠 Under the Hood: Pipeline Stack</h2>' +
     tbl(['Pipeline Stage', 'Libraries and Tools'], [
       ['<strong>1. Quality Control (QC)</strong>', '<code>porechop_abi</code>, <code>NanoFilt</code>, <code>pigz</code>'],
@@ -723,7 +739,7 @@
       ['<strong>4. Resistance annotation</strong>', 'Custom WHO-validated marker database (k13/pfcrt/pfmdr1/dhfr/dhps)'],
       ['<strong>5. Deletion detection</strong>', 'Coverage analysis of <em>hrp2/hrp3</em> loci from long reads'],
       ['<strong>6. Species identification</strong>', '<code>minimap2</code> + classification against an 18S rRNA panel'],
-      ['<strong>7. ML inference</strong>', '<code>PyTorch</code>, <code>pandas</code>, <code>scikit-learn</code>']
+      ['<strong>7. Verdict</strong>', 'Rules over a pinned catalogue; replays byte for byte, with no trained models']
     ]) + '<hr>' +
     '<h2>🌍 Global Context</h2>' +
     '<ul><li><strong>WHO, World Malaria Report</strong> — ~250 million cases and ~600 thousand deaths annually; genomic resistance surveillance is named a priority.</li>' +
@@ -786,6 +802,7 @@
     '<h2>Description</h2>' +
     '<p><em>Phytophthora infestans</em> causes late blight of potato and tomato. Populations differ in clonal lineage, mating type and ploidy. This panel measures depth and allele fraction at specific positions; two genes are not used to infer genome-wide ploidy.</p>' +
     '<p>The first OnSiteSeq Agro package is implemented in <a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">onsiteseq_agro</a>: <code>FASTQ → minimap2 → identity filter → samtools mpileup → JSON + HTML</code>. No Clair3 model is used, so the rice haploid assumption is not transferred.</p>' +
+    '<p><img src="/releases/agro-phytophthora/0.1.0/diagrams/flow.svg" alt="FASTQ processing and branching into REF, ALT, MIX, OTHER, NO-CALL and REFERENCE_MISMATCH" style="max-width:100%"></p>' +
     '<ul><li><strong>Input:</strong> <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>; sequencing chemistry and the basecalling model belong in the study metadata.</li>' +
     '<li><strong>Output:</strong> <code>results/summary.json</code> using <code>onsiteseq-step-summary/1</code>, per-sample <code>results/summary/</code>, <code>results/calls/</code> and a research HTML report in <code>results/archive/</code> with depth, AF, evidence and limitations.</li></ul><hr>' +
     '<h2>Availability</h2>' +
@@ -1095,12 +1112,15 @@
       ['<strong>S (HBsAg)</strong>', '<strong>G145R</strong> and others in the "a" determinant', 'Vaccine and diagnostic escape — false-negative HBsAg tests'],
       ['<strong>Genotype</strong>', 'A–J', 'Genotype <strong>C</strong> (dominant in China) — higher HCC risk and slower HBeAg seroconversion than genotype B']
     ]) + '<hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
-    tbl(['Component', 'Status'], [['<strong>OnSiteSeq HBV Pipeline</strong>', '🟡 In development']]) +
-    tbl(['Model', 'Target Task'], [
-      ['<strong>HBV-Genotyper</strong>', 'HBV genotyping (A–J) from whole-genome data'],
-      ['<strong>HBV-Res-Detector</strong>', 'rt-domain resistance profile interpretation']
-    ]) + '<hr>' +
+    '<h2>⚙️ Versions and Models</h2>' +
+    '<h3>Main tool</h3>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Capsule in the registry</strong>', '🔴 Not published — task <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-167/">CAPS-167</a>']
+    ]) +
+    '<h3>What is a rule here, not a model</h3>' +
+    '<p>These calls are deterministic — lookups against a pinned database and rules with stated thresholds. They can be checked by eye and replayed byte for byte, and a trained model on the same input would add no accuracy:</p>' +
+    '<ul><li><strong>genotype</strong> — comparison with a pinned set of genotype references</li><li><strong>resistance markers</strong> — a version-pinned mutation catalogue with a source for every entry</li></ul>' +
+    '<hr>' +
     '<h2>🛠 Under the Hood: Pipeline Stack</h2>' +
     tbl(['Pipeline Stage', 'Libraries and Tools'], [
       ['<strong>1. Quality Control (QC)</strong>', '<code>porechop_abi</code>, <code>NanoFilt</code>, <code>pigz</code>'],
@@ -1108,7 +1128,7 @@
       ['<strong>3. Variant Calling</strong>', '<code>clair3</code>, <code>medaka</code> — accounting for within-host quasispecies diversity'],
       ['<strong>4. Genotyping</strong>', 'Classification against a reference panel + NCBI HBV genotyping tool (verification)'],
       ['<strong>5. Resistance annotation</strong>', 'Custom rt/preC/BCP/S mutation database (consensus data and HBVdb)'],
-      ['<strong>6. ML inference</strong>', '<code>PyTorch</code>, <code>pandas</code>, <code>scikit-learn</code>']
+      ['<strong>6. Verdict</strong>', 'Rules over a pinned catalogue; replays byte for byte, with no trained models']
     ]) + '<hr>' +
     '<h2>🌍 Global Context</h2>' +
     '<ul><li><strong>WHO, Global Hepatitis Report 2024</strong> — ~254 million people live with HBV; viral hepatitis claims ~1.3 million lives annually, and mortality is rising. WHO has set the goal of eliminating hepatitis as a public health threat by 2030.</li>' +
@@ -1159,14 +1179,18 @@
       ['<strong>Rifampicin</strong>', 'Chemoprophylaxis', 'Alternative for contacts'],
       ['<strong>Azithromycin</strong>', 'Chemoprophylaxis', 'Alternative in case of quinolone resistance']
     ]) + '<hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
-    tbl(['Component', 'Status'], [['<strong>OnSiteSeq Meningo Pipeline</strong>', '🟡 In development']]) +
-    tbl(['Model', 'Target Task'], [
-      ['<strong>Meningo-Serogroup</strong>', 'Serogroup determination from the capsular locus directly in raw reads'],
-      ['<strong>Meningo-Res-Detector</strong>', 'Prediction of penicillin and ciprofloxacin resistance'],
-      ['<strong>Meningo-MLST</strong>', 'Clonal complex (cc) determination under the PubMLST scheme for surveillance']
+    '<h2>⚙️ Versions and Models</h2>' +
+    '<h3>Main tool</h3>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Engine A — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a></strong>', '🟢 Published (per isolate: species, MLST, resistome, virulence)'],
+      ['<strong>Serogroup</strong>', '🟡 Not covered by the capsule — task <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-162/">CAPS-162</a>']
     ]) +
-    '<p>Training is planned on the <strong>PubMLST Neisseria Database</strong> (>50,000 genomes) and national collections of meningococcal isolates.</p><hr>' +
+    '<h3>What is a rule here, not a model</h3>' +
+    '<p>These calls are deterministic — lookups against a pinned database and rules with stated thresholds. They can be checked by eye and replayed byte for byte, and a trained model on the same input would add no accuracy:</p>' +
+    '<ul><li><strong>serotype from the capsular locus</strong> — matching the assembled locus against a pinned serotype database</li><li><strong>resistance markers</strong> — a version-pinned mutation catalogue with a source for every entry</li><li><strong>MLST and clonal complex</strong> — an allele-profile lookup in the PubMLST scheme, not a classification</li></ul>' +
+    '<h3>Where a model is genuinely needed</h3>' +
+    '<p>A trained model earns its place where the catalogue is silent: that is what we did in tuberculosis — <a href="/ml/tub/">TB-Res v3</a> adds a logistic regression trained on the CRyPTIC collection on top of the WHO catalogue. For this pathogen we have no genotype-to-phenotype collection of that size, which is why there is no model on this card: once the collection exists, the model will follow, with metrics and external validation.</p>' +
+    '<hr>' +
     '<h2>🛠 Under the Hood: Pipeline Stack</h2>' +
     '<p>The pipeline is managed by the Snakemake framework in isolated Conda environments.</p>' +
     tbl(['Pipeline Stage', 'Libraries and Tools'], [
@@ -1219,12 +1243,15 @@
       ['<strong>Pristinamycin</strong>', 'Streptogramin', 'Fallback option for multidrug resistance (not available in all countries)'],
       ['<strong>Minocycline</strong>', 'Tetracycline', 'Alternative for multidrug resistance']
     ]) + '<hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
-    tbl(['Component', 'Status'], [['<strong>OnSiteSeq Mgen Pipeline</strong>', '🟡 In development']]) +
-    tbl(['Model', 'Target Task'], [
-      ['<strong>Mgen-Res-Detector</strong>', 'Prediction of macrolide and fluoroquinolone resistance from the mutation profile'],
-      ['<strong>Mgen-Typing</strong>', 'Strain genotyping and tracking of clonal spread of resistant lineages']
-    ]) + '<hr>' +
+    '<h2>⚙️ Versions and Models</h2>' +
+    '<h3>Main tool</h3>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Capsule in the registry</strong>', '🔴 Not published — task <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-176/">CAPS-176</a>']
+    ]) +
+    '<h3>What is a rule here, not a model</h3>' +
+    '<p>These calls are deterministic — lookups against a pinned database and rules with stated thresholds. They can be checked by eye and replayed byte for byte, and a trained model on the same input would add no accuracy:</p>' +
+    '<ul><li><strong>resistance markers</strong> — a version-pinned mutation catalogue with a source for every entry</li><li><strong>MLST and clonal complex</strong> — an allele-profile lookup in the PubMLST scheme, not a classification</li></ul>' +
+    '<hr>' +
     '<h2>🛠 Under the Hood: Pipeline Stack</h2>' +
     '<p>The pipeline is managed by the Snakemake framework in isolated Conda environments.</p>' +
     tbl(['Pipeline Stage', 'Libraries and Tools'], [
@@ -1232,7 +1259,7 @@
       ['<strong>2. Alignment (Mapping)</strong>', '<code>minimap2</code> (reference: M. genitalium G37)'],
       ['<strong>3. Variant Calling</strong>', '<code>clair3</code>, <code>medaka</code>'],
       ['<strong>4. Resistance annotation</strong>', 'Custom mutation database 23S rRNA/gyrA/parC'],
-      ['<strong>5. ML inference</strong>', '<code>PyTorch</code>, <code>pandas</code>, <code>scikit-learn</code>']
+      ['<strong>5. Verdict</strong>', 'Rules over a pinned catalogue; replays byte for byte, with no trained models']
     ]) + '<hr>' +
     '<h2>🌍 Global Context</h2>' +
     '<ul><li><strong>Resistance >50%</strong> — the share of macrolide-resistant <em>M. genitalium</em> strains exceeds 50% in Australia, Western Europe and Japan; dual resistance (macrolides + fluoroquinolones) is rising.</li>' +
@@ -1272,11 +1299,13 @@
       ['<strong>Doxycycline</strong>', 'Tetracycline', 'Second-line alternative in penicillin allergy'],
       ['<strong>Ceftriaxone</strong>', 'Cephalosporin III', 'Alternative in neurosyphilis']
     ]) + '<hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
-    '<p>We continuously improve our pipeline and machine learning models to ensure the highest accuracy.</p>' +
+    '<h2>⚙️ Versions and Models</h2>' +
     '<h3>Core Tool</h3>' +
-    tbl(['Component', 'Current Version'], [['<strong>OnSiteSeq Syphilis Pipeline</strong>', '<code>1.0</code>']]) +
-    '<h3>Analysis Modules</h3>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Capsule in the registry</strong>', '🔴 Not published — task <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-174/">CAPS-174</a>']
+    ]) +
+    '<h3>Analysis Plan</h3>' +
+    '<p>Below is the analysis plan: the calls the capsule is meant to make. Version numbers will appear together with a published capsule; for now this is a list of tasks, not released modules. All of them are deterministic — catalogues, typing schemes and rules with thresholds; there are no trained models here.</p>' +
     tbl(['Module', 'Version', 'Description'], [
       ['<strong>T. pallidum MLST &amp; Genotyping</strong>', '<code>1.0</code>', 'Determination of the molecular type of the pathogen'],
       ['<strong>Macrolide Resistance Detection (23S rRNA)</strong>', '<code>1.1</code>', 'Detection of A2058G and A2059G mutations associated with azithromycin resistance']
@@ -1345,10 +1374,14 @@
       ['<strong>Ciprofloxacin</strong>', 'Fluoroquinolone', 'Frequently resistant; control marker'],
       ['<strong>Gentamicin / Amikacin</strong>', 'Aminoglycoside', 'Activity possible in the absence of armA/rmt']
     ]) + '<hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
+    '<h2>⚙️ Versions and Models</h2>' +
     '<h3>Core Tool</h3>' +
-    tbl(['Component', 'Status'], [['<strong>OnSiteSeq AB Pipeline</strong>', '🟡 In development']]) +
-    '<h3>Planned Analysis Modules</h3>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Engine A — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a></strong>', '🟢 Published (per isolate: species, MLST, resistome, virulence)'],
+      ['<strong>ISAba1 promoter insertions before OXA-51 and ADC</strong>', '🟡 Not covered by the capsule — task <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-165/">CAPS-165</a>']
+    ]) +
+    '<h3>Analysis Plan</h3>' +
+    '<p>Below is the analysis plan: the calls the capsule is meant to make. Version numbers will appear together with a published capsule; for now this is a list of tasks, not released modules. All of them are deterministic — catalogues, typing schemes and rules with thresholds; there are no trained models here.</p>' +
     tbl(['Module', 'Version', 'Description'], [
       ['<strong>AB-Carbapenemase-Detector</strong>', '<code>1.0</code>', 'Detection of OXA-23/40/58, NDM, VIM, IMP — carbapenemases of all classes'],
       ['<strong>AB-AMR-Profiler</strong>', '<code>1.0</code>', 'Complete resistance profile across 7 antibiotic classes'],
@@ -1433,10 +1466,13 @@
       ['<strong>Colistin / Polymyxin B</strong>', 'Polymyxin', 'Last resort in PDR'],
       ['<strong>Aztreonam/avibactam</strong>', 'Monobactam + inhibitor', 'Active against MBL producers']
     ]) + '<hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
+    '<h2>⚙️ Versions and Models</h2>' +
     '<h3>Core Tool</h3>' +
-    tbl(['Component', 'Status'], [['<strong>OnSiteSeq PA Pipeline</strong>', '🟡 In development']]) +
-    '<h3>Planned Analysis Modules</h3>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Engine A — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a></strong>', '🟢 Published (per isolate: species, MLST, resistome, virulence)']
+    ]) +
+    '<h3>Analysis Plan</h3>' +
+    '<p>Below is the analysis plan: the calls the capsule is meant to make. Version numbers will appear together with a published capsule; for now this is a list of tasks, not released modules. All of them are deterministic — catalogues, typing schemes and rules with thresholds; there are no trained models here.</p>' +
     tbl(['Module', 'Version', 'Description'], [
       ['<strong>PA-Carbapenemase-Detector</strong>', '<code>1.0</code>', 'Detection of NDM, VIM, IMP, KPC, OXA — all classes of MBLs and serine carbapenemases'],
       ['<strong>PA-Efflux-Profiler</strong>', '<code>1.0</code>', 'Analysis of mutations in the pump regulators MexR, NfxB, MexT, MexZ'],
@@ -1509,11 +1545,13 @@
       ['<strong>Clarithromycin</strong>', 'Macrolide', 'Cross-resistance with azithromycin'],
       ['<strong>Amoxicillin</strong>', 'β-lactam', 'Only in pregnancy (limited efficacy)']
     ]) + '<hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
-    '<p>We continuously improve our pipeline and machine learning models to ensure the highest accuracy.</p>' +
+    '<h2>⚙️ Versions and Models</h2>' +
     '<h3>Core Tool</h3>' +
-    tbl(['Component', 'Status'], [['<strong>OnSiteSeq Chlamydia Pipeline</strong>', '🟡 In development']]) +
-    '<h3>Planned Analysis Modules</h3>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Capsule in the registry</strong>', '🔴 Not published — task <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-175/">CAPS-175</a>']
+    ]) +
+    '<h3>Analysis Plan</h3>' +
+    '<p>Below is the analysis plan: the calls the capsule is meant to make. Version numbers will appear together with a published capsule; for now this is a list of tasks, not released modules. All of them are deterministic — catalogues, typing schemes and rules with thresholds; there are no trained models here.</p>' +
     tbl(['Module', 'Version', 'Description'], [
       ['<strong>CT-Serovar-Typer</strong>', '<code>1.0</code>', 'Serovar determination (A–L3) by the <em>ompA</em> gene (major outer membrane protein)'],
       ['<strong>CT-Resistance-Detector</strong>', '<code>1.0</code>', 'Detection of macrolide (23S rRNA) and fluoroquinolone (<em>gyrA</em>, <em>parC</em>) resistance mutations'],
@@ -1577,13 +1615,17 @@
       ['<strong>Chromosome duplications / aneuploidies</strong>', 'Altered gene dosage', 'A frequent mechanism of adaptation to antifungals in diploid Candida'],
       ['<strong>CNV in AMR gene loci</strong>', 'Amplification of ERG11, CDR1/CDR2, MDR1', 'Overexpression without point mutations — invisible to SNV-oriented pipelines']
     ]) + '<hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
-    tbl(['Component', 'Status'], [['<strong>OnSiteSeq Albicans Pipeline</strong>', '🟡 In development']]) +
-    tbl(['Model', 'Target Task'], [
-      ['<strong>CAL-Azole-Profiler</strong>', 'Prediction of azole resistance from the ERG11/UPC2/TAC1/MRR1 profile and CNV'],
-      ['<strong>CAL-FKS-Detector</strong>', 'Detection of FKS1 hot-spot mutations (HS1/HS2) — echinocandin resistance risk'],
-      ['<strong>CAL-Aneuploidy-Scanner</strong>', 'Recognition of aneuploidies and isochromosome 5L from coverage and structural variants']
-    ]) + '<hr>' +
+    '<h2>⚙️ Versions and Models</h2>' +
+    '<h3>Main tool</h3>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Capsule in the registry</strong>', '🔴 Not published — task <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-183/">CAPS-183</a>']
+    ]) +
+    '<h3>What is a rule here, not a model</h3>' +
+    '<p>These calls are deterministic — lookups against a pinned database and rules with stated thresholds. They can be checked by eye and replayed byte for byte, and a trained model on the same input would add no accuracy:</p>' +
+    '<ul><li><strong>resistance markers</strong> — a version-pinned mutation catalogue with a source for every entry</li><li><strong>deletions and copy number</strong> — coverage profile and split reads; missing coverage must be reported as missing coverage</li><li><strong>species</strong> — ANI against a pinned reference panel (or full-length ITS / D1–D2 for fungi)</li></ul>' +
+    '<h3>Where a model is genuinely needed</h3>' +
+    '<p>A trained model earns its place where the catalogue is silent: that is what we did in tuberculosis — <a href="/ml/tub/">TB-Res v3</a> adds a logistic regression trained on the CRyPTIC collection on top of the WHO catalogue. For this pathogen we have no genotype-to-phenotype collection of that size, which is why there is no model on this card: once the collection exists, the model will follow, with metrics and external validation.</p>' +
+    '<hr>' +
     '<h2>🛠 Under the Hood: Pipeline Stack</h2>' +
     '<p>The pipeline is managed by the Snakemake framework in isolated Conda environments.</p>' +
     tbl(['Pipeline Stage', 'Libraries and Tools'], [
@@ -1592,7 +1634,7 @@
       ['<strong>3. Variant Calling</strong>', '<code>clair3</code>, <code>medaka</code> — SNV/indels with allele phasing'],
       ['<strong>4. Structural variants and CNV</strong>', '<code>sniffles2</code>, <code>cuteSV</code> — SV, aneuploidies, per-chromosome coverage analysis (isochromosome 5L)'],
       ['<strong>5. AMR marker detection</strong>', 'Custom target database: ERG11, FKS1 HS1/HS2, UPC2/TAC1/MRR1 GoF, biofilm markers'],
-      ['<strong>6. ML inference</strong>', '<code>PyTorch</code>, <code>pandas</code>, <code>scikit-learn</code>']
+      ['<strong>6. Verdict</strong>', 'Rules over a pinned catalogue; replays byte for byte, with no trained models']
     ]) + '<hr>' +
     '<h2>🌍 Global Context</h2>' +
     '<ul><li><strong>Candidaemia in the ICU</strong> — bloodstream infections caused by Candida occupy a growing share among nosocomial ICU infections; candidaemia is associated with high mortality, and delaying adequate antifungal therapy worsens the outcome. A genomic answer in hours changes tactics before irreversible empirical errors accumulate.</li>' +
@@ -1648,13 +1690,17 @@
       ['<strong>Therapy selection</strong>', 'AMR profile (ERG11, FKS1) — fluconazole is excluded by default, echinocandin risk is checked'],
       ['<strong>Surveillance</strong>', 'Clade determination (I–VI) — imported isolate or local circulation']
     ]) + '<hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
-    tbl(['Component', 'Status'], [['<strong>OnSiteSeq Auris Pipeline</strong>', '🟡 In development']]) +
-    tbl(['Model', 'Target Task'], [
-      ['<strong>CAU-Clade-Typer</strong>', 'Clade determination (I–VI) from the SNP profile'],
-      ['<strong>CAU-Res-Detector</strong>', 'Antifungal resistance prediction from genomic data (ERG11, FKS1)'],
-      ['<strong>CAU-Outbreak-Tracker</strong>', 'Clustering of outbreak isolates by SNP relatedness for epidemiological investigation']
-    ]) + '<hr>' +
+    '<h2>⚙️ Versions and Models</h2>' +
+    '<h3>Main tool</h3>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Capsule in the registry</strong>', '🔴 Not published — task <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-172/">CAPS-172</a>']
+    ]) +
+    '<h3>What is a rule here, not a model</h3>' +
+    '<p>These calls are deterministic — lookups against a pinned database and rules with stated thresholds. They can be checked by eye and replayed byte for byte, and a trained model on the same input would add no accuracy:</p>' +
+    '<ul><li><strong>species</strong> — ANI against a pinned reference panel (or full-length ITS / D1–D2 for fungi)</li><li><strong>clade and molecular type</strong> — the isolate\'s SNP position relative to pinned clade references</li><li><strong>resistance markers</strong> — a version-pinned mutation catalogue with a source for every entry</li><li><strong>outbreak clusters</strong> — pairwise SNP distances and a stated threshold; the threshold is an epidemiologist\'s decision, not a model output</li></ul>' +
+    '<h3>Where a model is genuinely needed</h3>' +
+    '<p>A trained model earns its place where the catalogue is silent: that is what we did in tuberculosis — <a href="/ml/tub/">TB-Res v3</a> adds a logistic regression trained on the CRyPTIC collection on top of the WHO catalogue. For this pathogen we have no genotype-to-phenotype collection of that size, which is why there is no model on this card: once the collection exists, the model will follow, with metrics and external validation.</p>' +
+    '<hr>' +
     '<h2>🛠 Under the Hood: Pipeline Stack</h2>' +
     '<p>The pipeline is managed by the Snakemake framework in isolated Conda environments.</p>' +
     tbl(['Pipeline Stage', 'Libraries and Tools'], [
@@ -1662,7 +1708,7 @@
       ['<strong>2. Alignment (Mapping)</strong>', '<code>minimap2</code> — references of <em>C. auris</em> clades (I–VI) and related species for differentiation'],
       ['<strong>3. Variant Calling</strong>', '<code>clair3</code>, <code>medaka</code>'],
       ['<strong>4. Phylogenetics and clustering</strong>', 'SNP analysis of isolate relatedness, tree building, custom clade database'],
-      ['<strong>5. ML inference</strong>', '<code>PyTorch</code>, <code>pandas</code>, <code>scikit-learn</code>']
+      ['<strong>5. Verdict</strong>', 'Rules over a pinned catalogue; replays byte for byte, with no trained models']
     ]) +
     '<p>Long Oxford Nanopore reads additionally enable <strong>complete isolate assembly</strong> and detection of <strong>structural variants</strong> inaccessible to short-read technologies.</p><hr>' +
     '<h2>🌍 Global Context</h2>' +
@@ -1716,13 +1762,17 @@
       ['<strong>Multidrug-resistant isolate</strong>', 'Simultaneous resistance to azoles + echinocandins', 'PDR1 + FKS profile → rationale for switching to <strong>amphotericin B</strong>'],
       ['<strong>Recurrent candidaemia</strong>', 'Strain persistence vs reinfection', 'Genome comparison of serial isolates: are the strains related']
     ]) + '<hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
-    tbl(['Component', 'Status'], [['<strong>OnSiteSeq Glabrata Pipeline</strong>', '🟡 In development']]) +
-    tbl(['Model', 'Target Task'], [
-      ['<strong>CGL-FKS-Caller</strong>', 'Detection of FKS1/FKS2 hot-spot mutations and prediction of echinocandin resistance'],
-      ['<strong>CGL-Res-Evolution</strong>', 'Prediction of resistance evolution risk from the PDR1/MSH2 profile and serial isolate dynamics'],
-      ['<strong>CGL-Species-ID</strong>', 'Species identification of non-albicans Candida from ITS and genomic features']
-    ]) + '<hr>' +
+    '<h2>⚙️ Versions and Models</h2>' +
+    '<h3>Main tool</h3>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Capsule in the registry</strong>', '🔴 Not published — task <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-183/">CAPS-183</a>']
+    ]) +
+    '<h3>What is a rule here, not a model</h3>' +
+    '<p>These calls are deterministic — lookups against a pinned database and rules with stated thresholds. They can be checked by eye and replayed byte for byte, and a trained model on the same input would add no accuracy:</p>' +
+    '<ul><li><strong>resistance markers</strong> — a version-pinned mutation catalogue with a source for every entry</li><li><strong>species</strong> — ANI against a pinned reference panel (or full-length ITS / D1–D2 for fungi)</li></ul>' +
+    '<h3>Where a model is genuinely needed</h3>' +
+    '<p><strong>Predicting resistance evolution during therapy</strong> is the one place here where a model makes sense: the outcome depends on the combination of PDR1, the MSH2 mutator phenotype and drug pressure. That needs serial isolates from the same patient with outcomes, not a single genome; we have no such collection.</p>' +
+    '<hr>' +
     '<h2>🛠 Under the Hood: Pipeline Stack</h2>' +
     '<p>The pipeline is managed by the Snakemake framework in isolated Conda environments.</p>' +
     tbl(['Pipeline Stage', 'Libraries and Tools'], [
@@ -1730,7 +1780,7 @@
       ['<strong>2. Alignment (Mapping)</strong>', '<code>minimap2</code> — <em>C. glabrata</em> reference + non-albicans Candida species panel'],
       ['<strong>3. Variant Calling</strong>', '<code>clair3</code>, <code>medaka</code> — SNPs in PDR1/FKS1/FKS2/MSH2, CNV control from long-read coverage'],
       ['<strong>4. Resistance target detection</strong>', 'Custom target database (PDR1, CDR1/CDR2, FKS1/FKS2, MSH2) + ITS for species identification'],
-      ['<strong>5. ML inference</strong>', '<code>PyTorch</code>, <code>pandas</code>, <code>scikit-learn</code>']
+      ['<strong>5. Verdict</strong>', 'Rules over a pinned catalogue; replays byte for byte, with no trained models']
     ]) + '<hr>' +
     '<h2>🌍 Global Context</h2>' +
     '<ul><li><strong>Shift towards non-albicans</strong> — the share of candidaemias caused by species other than <em>C. albicans</em> is steadily growing in developed countries, and <em>C. glabrata</em> is the leader of this shift: empirical regimens designed for albicans increasingly prove inadequate.</li>' +
@@ -1775,13 +1825,15 @@
       ['<strong>Source</strong>', 'Comparison of patient isolates with swabs from staff hands and equipment', 'Localisation of the reservoir: staff hands / catheters / parenteral nutrition systems'],
       ['<strong>Therapy</strong>', 'AMR profile (ERG11, TAC1, FKS1)', 'Recommendation: echinocandins with Y132F; fluconazole with wild-type ERG11']
     ]) + '<hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
-    tbl(['Component', 'Status'], [['<strong>OnSiteSeq Parapsilosis Pipeline</strong>', '🟡 In development']]) +
-    tbl(['Model', 'Target Task'], [
-      ['<strong>CPAR-Species-ID</strong>', 'Differentiation of the <em>C. parapsilosis</em> / <em>C. orthopsilosis</em> / <em>C. metapsilosis</em> complex from ITS'],
-      ['<strong>CPAR-Res-Detector</strong>', 'Resistance profile prediction from genomic data (ERG11 Y132F, TAC1, FKS1)'],
-      ['<strong>CPAR-Outbreak-Tracker</strong>', 'SNP clustering of outbreak isolates and source finding']
-    ]) + '<hr>' +
+    '<h2>⚙️ Versions and Models</h2>' +
+    '<h3>Main tool</h3>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Capsule in the registry</strong>', '🔴 Not published — task <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-183/">CAPS-183</a>']
+    ]) +
+    '<h3>What is a rule here, not a model</h3>' +
+    '<p>These calls are deterministic — lookups against a pinned database and rules with stated thresholds. They can be checked by eye and replayed byte for byte, and a trained model on the same input would add no accuracy:</p>' +
+    '<ul><li><strong>species</strong> — ANI against a pinned reference panel (or full-length ITS / D1–D2 for fungi)</li><li><strong>resistance markers</strong> — a version-pinned mutation catalogue with a source for every entry</li><li><strong>outbreak clusters</strong> — pairwise SNP distances and a stated threshold; the threshold is an epidemiologist\'s decision, not a model output</li></ul>' +
+    '<hr>' +
     '<h2>🛠 Under the Hood: Pipeline Stack</h2>' +
     '<p>The pipeline is managed by the Snakemake framework in isolated Conda environments.</p>' +
     tbl(['Pipeline Stage', 'Libraries and Tools'], [
@@ -1789,7 +1841,7 @@
       ['<strong>2. Alignment (Mapping)</strong>', '<code>minimap2</code> — reference panel of the species complex (<em>C. parapsilosis</em>, <em>C. orthopsilosis</em>, <em>C. metapsilosis</em>)'],
       ['<strong>3. Variant Calling</strong>', '<code>clair3</code>, <code>medaka</code> — complete genes and isolate assembly on long reads'],
       ['<strong>4. AMR marker detection and SNP clustering</strong>', 'Custom marker database (ERG11, TAC1, FKS1) and SNP clustering of outbreak isolates'],
-      ['<strong>5. ML inference</strong>', '<code>PyTorch</code>, <code>pandas</code>, <code>scikit-learn</code>']
+      ['<strong>5. Verdict</strong>', 'Rules over a pinned catalogue; replays byte for byte, with no trained models']
     ]) + '<hr>' +
     '<h2>🌍 Global Context</h2>' +
     '<ul><li><strong>Neonatal ICUs</strong> — <em>C. parapsilosis</em> outbreaks in neonatology are a regular publication topic: premature infants with central catheters and parenteral nutrition are the highest-risk group. SNP clone tracking allows the source (staff hands, equipment) to be found quickly and the outbreak to be stopped.</li>' +
@@ -1838,13 +1890,15 @@
       ['<strong>ITS → <em>C. tropicalis</em>, ERG11 Y132F/A395T+</strong>', 'Azole cross-resistance is likely — an echinocandin is preferred', 'FKS1 profile + SNP clustering of the resistant clone'],
       ['<strong>ITS → <em>C. tropicalis</em>, wild-type ERG11</strong>', 'Azoles remain an option', 'Confirmation of a susceptible background, absence of TAC1 overexpression']
     ]) + '<hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
-    tbl(['Component', 'Status'], [['<strong>OnSiteSeq Tropicalis Pipeline</strong>', '🟡 In development']]) +
-    tbl(['Model', 'Target Task'], [
-      ['<strong>CTR-Species-ID</strong>', 'ITS species identification: krusei vs tropicalis and differentiation from other non-albicans'],
-      ['<strong>CTR-Azole-Res</strong>', 'Prediction of azole cross-resistance from the ERG11 (Y132F/A395T) and TAC1 profile'],
-      ['<strong>CTR-Clone-Tracker</strong>', 'SNP clustering and tracking of resistant clone spread']
-    ]) + '<hr>' +
+    '<h2>⚙️ Versions and Models</h2>' +
+    '<h3>Main tool</h3>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Capsule in the registry</strong>', '🔴 Not published — task <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-183/">CAPS-183</a>']
+    ]) +
+    '<h3>What is a rule here, not a model</h3>' +
+    '<p>These calls are deterministic — lookups against a pinned database and rules with stated thresholds. They can be checked by eye and replayed byte for byte, and a trained model on the same input would add no accuracy:</p>' +
+    '<ul><li><strong>species</strong> — ANI against a pinned reference panel (or full-length ITS / D1–D2 for fungi)</li><li><strong>resistance markers</strong> — a version-pinned mutation catalogue with a source for every entry</li><li><strong>outbreak clusters</strong> — pairwise SNP distances and a stated threshold; the threshold is an epidemiologist\'s decision, not a model output</li></ul>' +
+    '<hr>' +
     '<h2>🛠 Under the Hood: Pipeline Stack</h2>' +
     '<p>The pipeline is managed by the Snakemake framework in isolated Conda environments.</p>' +
     tbl(['Pipeline Stage', 'Libraries and Tools'], [
@@ -1852,7 +1906,7 @@
       ['<strong>2. Alignment (Mapping)</strong>', '<code>minimap2</code> — reference panel of <em>C. tropicalis</em>, <em>C. krusei</em> (<em>P. kudriavzevii</em>) and other non-albicans'],
       ['<strong>3. Variant Calling</strong>', '<code>clair3</code>, <code>medaka</code>'],
       ['<strong>4. AMR gene detection</strong>', 'Custom database of ERG11/TAC1/FKS1 alleles and ITS markers, compatible with CARD/ResFinder formats'],
-      ['<strong>5. ML inference</strong>', '<code>PyTorch</code>, <code>pandas</code>, <code>scikit-learn</code>']
+      ['<strong>5. Verdict</strong>', 'Rules over a pinned catalogue; replays byte for byte, with no trained models']
     ]) + '<hr>' +
     '<h2>🌍 Global Context</h2>' +
     '<ul><li><strong>Species spectrum shift of candidaemias</strong> — the share of non-albicans species is steadily growing; in the Asia-Pacific region <em>C. tropicalis</em> is among the candidaemia leaders, and empirical fluconazole designed for <em>C. albicans</em> increasingly misses the target.</li>' +
@@ -1900,13 +1954,15 @@
       ['<strong>Human–pet matching</strong>', 'Proof of zoonotic introduction of <em>M. pachydermatis</em> from the dog of a specific staff member — grounds for targeted measures instead of closing the unit'],
       ['<strong>Catheter link</strong>', 'Identity of the blood isolate and the catheter-tip isolate confirms catheter-associated fungaemia']
     ]) + '<hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
-    tbl(['Component', 'Status'], [['<strong>OnSiteSeq Malassezia Pipeline</strong>', '🟡 In development']]) +
-    tbl(['Model', 'Target Task'], [
-      ['<strong>MAL-Species-ID</strong>', 'Species identification from full-length ITS + D1/D2 (all ~18 species of the genus)'],
-      ['<strong>MAL-Azole-Res</strong>', 'Prediction of azole resistance from ERG11 mutations and the efflux-pump signature'],
-      ['<strong>MAL-Outbreak-Tracer</strong>', 'SNP clustering of outbreak isolates with source estimation (patient/staff/pet)']
-    ]) + '<hr>' +
+    '<h2>⚙️ Versions and Models</h2>' +
+    '<h3>Main tool</h3>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Capsule in the registry</strong>', '🔴 Not published — task <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-183/">CAPS-183</a>']
+    ]) +
+    '<h3>What is a rule here, not a model</h3>' +
+    '<p>These calls are deterministic — lookups against a pinned database and rules with stated thresholds. They can be checked by eye and replayed byte for byte, and a trained model on the same input would add no accuracy:</p>' +
+    '<ul><li><strong>species</strong> — ANI against a pinned reference panel (or full-length ITS / D1–D2 for fungi)</li><li><strong>resistance markers</strong> — a version-pinned mutation catalogue with a source for every entry</li><li><strong>outbreak clusters</strong> — pairwise SNP distances and a stated threshold; the threshold is an epidemiologist\'s decision, not a model output</li></ul>' +
+    '<hr>' +
     '<h2>🛠 Under the Hood: Pipeline Stack</h2>' +
     '<p>The pipeline is managed by the Snakemake framework in isolated Conda environments.</p>' +
     tbl(['Pipeline Stage', 'Libraries and Tools'], [
@@ -1915,7 +1971,7 @@
       ['<strong>3. Alignment (Mapping)</strong>', '<code>minimap2</code> — reference panel of the genus <em>Malassezia</em> (<em>M. furfur</em>, <em>M. pachydermatis</em>, <em>M. globosa</em>, <em>M. restricta</em> and others)'],
       ['<strong>4. Variant Calling</strong>', '<code>clair3</code>, <code>medaka</code> — ERG11 and the SNP core for tracing'],
       ['<strong>5. Isolate clustering</strong>', 'SNP matrix, outbreak phylogenetics, matching with veterinary isolates'],
-      ['<strong>6. ML inference</strong>', '<code>PyTorch</code>, <code>pandas</code>, <code>scikit-learn</code>']
+      ['<strong>6. Verdict</strong>', 'Rules over a pinned catalogue; replays byte for byte, with no trained models']
     ]) + '<hr>' +
     '<h2>🌍 Global Context</h2>' +
     '<ul><li><strong>The invisible NICU fungaemia</strong> — <em>Malassezia</em> does not grow in standard blood cultures: without a lipid supplement and without laboratory suspicion the culture is sterile, while the catheterised child on parenteral lipid emulsions keeps receiving the infusate that feeds the fungus. Direct molecular diagnostics from blood removes the dependence on culture and cuts time-to-answer from days to hours.</li>' +
@@ -1963,13 +2019,15 @@
       ['<strong>CAP59 / CAP64</strong>', 'Genes of polysaccharide capsule synthesis — the main virulence factor; acapsular mutants are avirulent'],
       ['<strong>LAC1</strong>', 'Laccase, melanin synthesis — protection from oxidative stress inside macrophages, a virulence marker']
     ]) + '<hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
-    tbl(['Component', 'Status'], [['<strong>OnSiteSeq Cryptococcus Pipeline</strong>', '🟡 In development']]) +
-    tbl(['Model', 'Target Task'], [
-      ['<strong>CRY-Species-Typer</strong>', 'Differentiation of <em>C. neoformans</em> / <em>C. gattii</em> and molecular types VNI–VNIV / VGI–VGIV from ITS and D1/D2'],
-      ['<strong>CRY-Azole-Profiler</strong>', 'Prediction of fluconazole resistance from ERG11, AFR1 and CNVs'],
-      ['<strong>CRY-Heterores-Scanner</strong>', 'Detection of heteroresistant subpopulations: chromosome 1 disomy and aneuploidies from the coverage profile']
-    ]) + '<hr>' +
+    '<h2>⚙️ Versions and Models</h2>' +
+    '<h3>Main tool</h3>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Capsule in the registry</strong>', '🔴 Not published — task <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-183/">CAPS-183</a>']
+    ]) +
+    '<h3>What is a rule here, not a model</h3>' +
+    '<p>These calls are deterministic — lookups against a pinned database and rules with stated thresholds. They can be checked by eye and replayed byte for byte, and a trained model on the same input would add no accuracy:</p>' +
+    '<ul><li><strong>species</strong> — ANI against a pinned reference panel (or full-length ITS / D1–D2 for fungi)</li><li><strong>clade and molecular type</strong> — the isolate\'s SNP position relative to pinned clade references</li><li><strong>resistance markers</strong> — a version-pinned mutation catalogue with a source for every entry</li><li><strong>deletions and copy number</strong> — coverage profile and split reads; missing coverage must be reported as missing coverage</li></ul>' +
+    '<hr>' +
     '<h2>🛠 Under the Hood: Pipeline Stack</h2>' +
     '<p>The pipeline is managed by the Snakemake framework in isolated Conda environments.</p>' +
     tbl(['Pipeline Stage', 'Libraries and Tools'], [
@@ -1978,7 +2036,7 @@
       ['<strong>3. Variant Calling</strong>', '<code>clair3</code>, <code>medaka</code>'],
       ['<strong>4. CNVs and aneuploidies</strong>', '<code>sniffles2</code>, per-chromosome coverage analysis — chr1 disomy, heteroresistant subpopulations at deep coverage'],
       ['<strong>5. Marker detection</strong>', 'In-house database: ITS, D1/D2, ERG11, AFR1, CAP59/CAP64, LAC1, molecular-type markers'],
-      ['<strong>6. ML inference</strong>', '<code>PyTorch</code>, <code>pandas</code>, <code>scikit-learn</code>']
+      ['<strong>6. Verdict</strong>', 'Rules over a pinned catalogue; replays byte for byte, with no trained models']
     ]) + '<hr>' +
     '<h2>🌍 Global Context: Why It Matters</h2>' +
     '<ul><li><strong>Critical WHO priority</strong> — cryptococcal meningitis kills 112,000–152,000 people a year and accounts for up to 19% of HIV-related mortality; in 2022 the WHO placed Cryptococcus in the critical group of fungal priority pathogens.</li>' +
@@ -2030,13 +2088,18 @@
       ['<strong>PCV13 vaccine serotypes</strong>', '1, 3, 4, 5, 6A, 6B, 7F, 9V, 14, 18C, 19F, 23F — monitoring their share after vaccination'],
       ['<strong>Non-vaccine ("escape") serotypes</strong>', '<strong>19A, 22F, 33F, 8</strong>, 15A, 35B and others — rising after PCV13 introduction; require surveillance and revision of vaccine panels']
     ]) + '<hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
-    tbl(['Component', 'Status'], [['<strong>OnSiteSeq Pneumoniae Pipeline</strong>', '🟡 In development']]) +
-    tbl(['Model', 'Target Task'], [
-      ['<strong>SPN-PBP-Mosaic</strong>', 'Reconstruction of the mosaic structure of pbp2x/pbp2b/pbp1a and prediction of penicillin and ceftriaxone MIC'],
-      ['<strong>SPN-SeroTyper</strong>', 'WGS serotyping from the cps locus (SeroBA approach) with detection of non-vaccine serotypes'],
-      ['<strong>SPN-Res-Detector</strong>', 'Prediction of the complete AMR profile (β-lactams, macrolides, fluoroquinolones) from genomic data']
-    ]) + '<hr>' +
+    '<h2>⚙️ Versions and Models</h2>' +
+    '<h3>Main tool</h3>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Engine A — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a></strong>', '🟢 Published (per isolate: species, MLST, resistome, virulence)'],
+      ['<strong>Serotype from the cps locus</strong>', '🟡 Not covered by the capsule — task <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-159/">CAPS-159</a>']
+    ]) +
+    '<h3>What is a rule here, not a model</h3>' +
+    '<p>These calls are deterministic — lookups against a pinned database and rules with stated thresholds. They can be checked by eye and replayed byte for byte, and a trained model on the same input would add no accuracy:</p>' +
+    '<ul><li><strong>resistance markers</strong> — a version-pinned mutation catalogue with a source for every entry</li><li><strong>mosaic pbp gene structure</strong> — typing against a pinned allele database</li><li><strong>serotype from the capsular locus</strong> — matching the assembled locus against a pinned serotype database</li><li><strong>MLST and clonal complex</strong> — an allele-profile lookup in the PubMLST scheme, not a classification</li></ul>' +
+    '<h3>Where a model is genuinely needed</h3>' +
+    '<p>One exception: <strong>predicting β-lactam MICs from mosaic pbp types</strong> is a genuine learning problem, and published models trained on pneumococcal collections with measured MICs exist. It is a candidate once the capsule types pbp reliably; we have no MIC collection of our own yet.</p>' +
+    '<hr>' +
     '<h2>🛠 Under the Hood: Pipeline Stack</h2>' +
     '<p>The pipeline is managed by the Snakemake framework in isolated Conda environments.</p>' +
     tbl(['Pipeline Stage', 'Libraries and Tools'], [
@@ -2045,7 +2108,7 @@
       ['<strong>3. Variant Calling</strong>', '<code>clair3</code>, <code>medaka</code>'],
       ['<strong>4. AMR gene and pbp mosaic detection</strong>', 'Custom database of pbp alleles and resistance genes, compatible with CARD/ResFinder'],
       ['<strong>5. Serotyping from the cps locus</strong>', 'Capsular locus database (SeroBA approach), long-read assembly of the locus'],
-      ['<strong>6. ML inference</strong>', '<code>PyTorch</code>, <code>pandas</code>, <code>scikit-learn</code>']
+      ['<strong>6. Verdict</strong>', 'Rules over a pinned catalogue; replays byte for byte, with no trained models']
     ]) + '<hr>' +
     '<h2>🌍 Global Context</h2>' +
     '<ul><li><strong>Disease burden</strong> — the pneumococcus remains the leading bacterial cause of mortality from lower respiratory tract infections: by WHO estimates, hundreds of thousands of deaths annually, predominantly children under 5 and the elderly. Meningitis and bacteraemia demand immediately adequate therapy.</li>' +
@@ -2098,13 +2161,18 @@
       ['<strong>Invasive GAS (fasciitis, STSS)</strong>', 'Emergency surgical debridement + penicillin G + <strong>clindamycin</strong> (suppresses toxin synthesis)', 'Rapid confirmation of GAS and the speA/speC/ssa profile; ermB rules out clindamycin'],
       ['<strong>Carriage / surveillance</strong>', 'Eradication in outbreaks in closed communities', 'emm typing to confirm a clonal link between cases']
     ]) + '<hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
-    tbl(['Component', 'Status'], [['<strong>OnSiteSeq Pyogenes Pipeline</strong>', '🟡 In development']]) +
-    tbl(['Model', 'Target Task'], [
-      ['<strong>SPY-Emm-Typer</strong>', 'emm typing from the amplicon of the 5\'-end of the emm gene, including novel variants'],
-      ['<strong>SPY-Res-Detector</strong>', 'Prediction of macrolide resistance (ermB/mefA and point mutations in 23S/L4/L22)'],
-      ['<strong>SPY-Invasive-Risk</strong>', 'Assessment of invasive-course risk from the superantigen and capsule profile']
-    ]) + '<hr>' +
+    '<h2>⚙️ Versions and Models</h2>' +
+    '<h3>Main tool</h3>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Engine A — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a></strong>', '🟢 Published (per isolate: species, MLST, resistome, virulence)'],
+      ['<strong>emm typing</strong>', '🟡 Not covered by the capsule — task <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-160/">CAPS-160</a>']
+    ]) +
+    '<h3>What is a rule here, not a model</h3>' +
+    '<p>These calls are deterministic — lookups against a pinned database and rules with stated thresholds. They can be checked by eye and replayed byte for byte, and a trained model on the same input would add no accuracy:</p>' +
+    '<ul><li><strong>emm type</strong> — an allele lookup in the CDC database from the 5\' end of the gene</li><li><strong>resistance markers</strong> — a version-pinned mutation catalogue with a source for every entry</li><li><strong>virulence profile</strong> — the same gene-catalogue search, with no "the risk is such-and-such" interpretation</li></ul>' +
+    '<h3>Where a model is genuinely needed</h3>' +
+    '<p>A trained model earns its place where the catalogue is silent: that is what we did in tuberculosis — <a href="/ml/tub/">TB-Res v3</a> adds a logistic regression trained on the CRyPTIC collection on top of the WHO catalogue. For this pathogen we have no genotype-to-phenotype collection of that size, which is why there is no model on this card: once the collection exists, the model will follow, with metrics and external validation.</p>' +
+    '<hr>' +
     '<h2>🛠 Under the Hood: Pipeline Stack</h2>' +
     '<p>The pipeline is managed by the Snakemake framework in isolated Conda environments.</p>' +
     tbl(['Pipeline Stage', 'Libraries and Tools'], [
@@ -2112,7 +2180,7 @@
       ['<strong>2. Alignment (Mapping)</strong>', '<code>minimap2</code> — reference panel of β-haemolytic streptococci (<em>S. pyogenes</em>, <em>S. dysgalactiae</em>, <em>S. agalactiae</em>)'],
       ['<strong>3. Variant Calling</strong>', '<code>clair3</code>, <code>medaka</code>'],
       ['<strong>4. emm typing and toxin/AMR detection</strong>', 'CDC Blast-type emm database, custom superantigen and resistance gene database, compatible with CARD/ResFinder'],
-      ['<strong>5. ML inference</strong>', '<code>PyTorch</code>, <code>pandas</code>, <code>scikit-learn</code>']
+      ['<strong>5. Verdict</strong>', 'Rules over a pinned catalogue; replays byte for byte, with no trained models']
     ]) + '<hr>' +
     '<h2>🌍 Global Context</h2>' +
     '<ul><li><strong>The return of scarlet fever</strong> — after decades of decline GAS is experiencing a global surge: record scarlet fever incidence in the United Kingdom and East Asia, growing invasive infections of the M1global clone in Europe and Australia. Epidemiological surveillance requires mass emm typing, and Sanger has become the bottleneck.</li>' +
@@ -2165,13 +2233,18 @@
       ['<strong>Admission in labour without screening</strong>', 'Empirical decision based on risk factors', 'PCR/sequencing in hours instead of 18–48 h of culture → justified prophylaxis'],
       ['<strong>Penicillin allergy</strong>', 'Clindamycin if susceptibility is confirmed', 'ermB/mefE/mefA/lsaB/lnuB profile → choice between clindamycin and vancomycin']
     ]) + '<hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
-    tbl(['Component', 'Status'], [['<strong>OnSiteSeq Agalactiae Pipeline</strong>', '🟡 In development']]) +
-    tbl(['Model', 'Target Task'], [
-      ['<strong>GBS-Sero-Typer</strong>', 'Capsular serotyping (Ia, Ib, II–IX) from cps genes'],
-      ['<strong>GBS-CC17-Detector</strong>', 'Detection of the hypervirulent clone CC17 (ST-17)'],
-      ['<strong>GBS-Res-Predictor</strong>', 'Prediction of macrolide and clindamycin resistance from genomic data']
-    ]) + '<hr>' +
+    '<h2>⚙️ Versions and Models</h2>' +
+    '<h3>Main tool</h3>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Engine A — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a></strong>', '🟢 Published (per isolate: species, MLST, resistome, virulence)'],
+      ['<strong>Capsular serotype</strong>', '🟡 Not covered by the capsule — task <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-161/">CAPS-161</a>']
+    ]) +
+    '<h3>What is a rule here, not a model</h3>' +
+    '<p>These calls are deterministic — lookups against a pinned database and rules with stated thresholds. They can be checked by eye and replayed byte for byte, and a trained model on the same input would add no accuracy:</p>' +
+    '<ul><li><strong>serotype from the capsular locus</strong> — matching the assembled locus against a pinned serotype database</li><li><strong>MLST and clonal complex</strong> — an allele-profile lookup in the PubMLST scheme, not a classification</li><li><strong>resistance markers</strong> — a version-pinned mutation catalogue with a source for every entry</li></ul>' +
+    '<h3>Where a model is genuinely needed</h3>' +
+    '<p>A trained model earns its place where the catalogue is silent: that is what we did in tuberculosis — <a href="/ml/tub/">TB-Res v3</a> adds a logistic regression trained on the CRyPTIC collection on top of the WHO catalogue. For this pathogen we have no genotype-to-phenotype collection of that size, which is why there is no model on this card: once the collection exists, the model will follow, with metrics and external validation.</p>' +
+    '<hr>' +
     '<h2>🛠 Under the Hood: Pipeline Stack</h2>' +
     '<p>The pipeline is managed by the Snakemake framework in isolated Conda environments.</p>' +
     tbl(['Pipeline Stage', 'Libraries and Tools'], [
@@ -2179,7 +2252,7 @@
       ['<strong>2. Alignment (Mapping)</strong>', '<code>minimap2</code> — <em>S. agalactiae</em> reference (~2.2 Mb) and a panel of related streptococci'],
       ['<strong>3. Variant Calling</strong>', '<code>clair3</code>, <code>medaka</code> — including <strong>pbp2x</strong> mutations'],
       ['<strong>4. Serotyping and AMR detection</strong>', 'Custom database of cps genes and resistance markers, compatible with CARD/ResFinder'],
-      ['<strong>5. ML inference</strong>', '<code>PyTorch</code>, <code>pandas</code>, <code>scikit-learn</code>']
+      ['<strong>5. Verdict</strong>', 'Rules over a pinned catalogue; replays byte for byte, with no trained models']
     ]) + '<hr>' +
     '<h2>🌍 Global Context</h2>' +
     '<ul><li><strong>Neonatal burden</strong> — GBS remains the leading cause of neonatal sepsis and meningitis: hundreds of thousands of invasive infections annually by WHO estimates, including early-onset (vertical transmission during delivery) and late-onset forms with a high share of neurological sequelae.</li>' +
@@ -2227,13 +2300,18 @@
       ['<strong>Carriage screening</strong>', 'Rectal swabs, vanA/vanB amplicon sequencing on <strong>Flongle</strong>', 'Answer in hours versus days in a send-out PCR laboratory — isolation of the carrier before transmission'],
       ['<strong>Epidemiological risk</strong>', 'Long reads resolve the <strong>plasmid context of vanA</strong> (~10 kb on Tn1546): copy number, mobility', 'Assessment of the horizontal-transfer potential of the cluster — inaccessible to short reads']
     ]) + '<hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
-    tbl(['Component', 'Status'], [['<strong>OnSiteSeq Faecium Pipeline</strong>', '🟡 In development']]) +
-    tbl(['Model', 'Target Task'], [
-      ['<strong>EFM-Van-Typer</strong>', 'vanA/vanB genotyping with interpretation for therapy (teicoplanin in vanB)'],
-      ['<strong>EFM-Res-Detector</strong>', 'Prediction of the complete AMR profile, including linezolid (cfr/optrA) and daptomycin'],
-      ['<strong>EFM-Outbreak-Tracer</strong>', 'Cluster analysis of isolates (cgMLST/SNP) for outbreak tracing in the ICU']
-    ]) + '<hr>' +
+    '<h2>⚙️ Versions and Models</h2>' +
+    '<h3>Main tool</h3>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Engine A — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a></strong>', '🟢 Published (per isolate: species, MLST, resistome, virulence)'],
+      ['<strong>Plasmid context of vanA and Tn1546 structure</strong>', '🟡 Not covered by the capsule — task <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-163/">CAPS-163</a>']
+    ]) +
+    '<h3>What is a rule here, not a model</h3>' +
+    '<p>These calls are deterministic — lookups against a pinned database and rules with stated thresholds. They can be checked by eye and replayed byte for byte, and a trained model on the same input would add no accuracy:</p>' +
+    '<ul><li><strong>vanA/vanB genotype</strong> — gene presence plus the catalogue; the therapy choice stays with the clinician</li><li><strong>resistance markers</strong> — a version-pinned mutation catalogue with a source for every entry</li><li><strong>MLST and clonal complex</strong> — an allele-profile lookup in the PubMLST scheme, not a classification</li><li><strong>outbreak clusters</strong> — pairwise SNP distances and a stated threshold; the threshold is an epidemiologist\'s decision, not a model output</li></ul>' +
+    '<h3>Where a model is genuinely needed</h3>' +
+    '<p>A trained model earns its place where the catalogue is silent: that is what we did in tuberculosis — <a href="/ml/tub/">TB-Res v3</a> adds a logistic regression trained on the CRyPTIC collection on top of the WHO catalogue. For this pathogen we have no genotype-to-phenotype collection of that size, which is why there is no model on this card: once the collection exists, the model will follow, with metrics and external validation.</p>' +
+    '<hr>' +
     '<h2>🛠 Under the Hood: Pipeline Stack</h2>' +
     '<p>The pipeline is managed by the Snakemake framework in isolated Conda environments.</p>' +
     tbl(['Pipeline Stage', 'Libraries and Tools'], [
@@ -2242,7 +2320,7 @@
       ['<strong>3. Variant Calling</strong>', '<code>clair3</code>, <code>medaka</code> — pbp5 and liaFSR mutations'],
       ['<strong>4. van cluster and AMR gene detection</strong>', 'Custom vanA/vanB (Tn1546) and resistance database, compatible with CARD/ResFinder'],
       ['<strong>5. Assembly and plasmid context</strong>', '<code>flye</code> — resolution of Tn1546 ~10 kb: copy number, mobility'],
-      ['<strong>6. ML inference</strong>', '<code>PyTorch</code>, <code>pandas</code>, <code>scikit-learn</code>']
+      ['<strong>6. Verdict</strong>', 'Rules over a pinned catalogue; replays byte for byte, with no trained models']
     ]) + '<hr>' +
     '<h2>🌍 Global Context</h2>' +
     '<ul><li><strong>ESKAPE and the ICU</strong> — VRE bacteraemia in intensive care, haemato-oncology and transplantology has high mortality; every delay of correct therapy worsens the outcome. A vanA/vanB genotype in hours allows choosing teicoplanin immediately in vanB, without losing days on the phenotype.</li>' +
@@ -2298,15 +2376,18 @@
       ['<strong>Otitis, sinusitis</strong>', 'Amoxicillin (first line)', 'blaTEM-1 + ftsI profile → choice between clavulanate and switching class'],
       ['<strong>Invasive infection (epiglottitis, meningitis, sepsis)</strong>', 'Empirical ceftriaxone', 'Serotype (Hib? Hia? NTHi?) + AMR → regimen adjustment and epidemiological assessment']
     ]) + '<hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
-    '<h3>Primary tool</h3>' +
-    tbl(['Component', 'Status'], [['<strong>OnSiteSeq Haemophilus Pipeline</strong>', '🟡 In development']]) +
-    '<h3>Planned ML models</h3>' +
-    tbl(['Model', 'Target Task'], [
-      ['<strong>HI-BLNAR-Detector</strong>', 'Classification of BLNAR / low-BLNAR / susceptible from the ftsI mutation profile'],
-      ['<strong>HI-Sero-Typer</strong>', 'Serotyping a–f / NTHi from the capsular locus and bexA'],
-      ['<strong>HI-Species-ID</strong>', 'Differentiation of <em>H. influenzae</em> from <em>H. haemolyticus</em> by composite markers (iga, lgtC)']
-    ]) + '<hr>' +
+    '<h2>⚙️ Versions and Models</h2>' +
+    '<h3>Main tool</h3>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Engine A — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a></strong>', '🟢 Published (per isolate: species, MLST, resistome, virulence)'],
+      ['<strong>a–f/NTHi serotype</strong>', '🟡 Not covered by the capsule — task <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-158/">CAPS-158</a>']
+    ]) +
+    '<h3>What is a rule here, not a model</h3>' +
+    '<p>These calls are deterministic — lookups against a pinned database and rules with stated thresholds. They can be checked by eye and replayed byte for byte, and a trained model on the same input would add no accuracy:</p>' +
+    '<ul><li><strong>ftsI (PBP3) mutation profile</strong> — point mutations from the AMRFinderPlus catalogue</li><li><strong>serotype from the capsular locus</strong> — matching the assembled locus against a pinned serotype database</li><li><strong>differentiation from close relatives</strong> — the same references included as explicit negatives: "not this species" must be a call, not a default</li></ul>' +
+    '<h3>Where a model is genuinely needed</h3>' +
+    '<p>A trained model earns its place where the catalogue is silent: that is what we did in tuberculosis — <a href="/ml/tub/">TB-Res v3</a> adds a logistic regression trained on the CRyPTIC collection on top of the WHO catalogue. For this pathogen we have no genotype-to-phenotype collection of that size, which is why there is no model on this card: once the collection exists, the model will follow, with metrics and external validation.</p>' +
+    '<hr>' +
     '<h2>🛠 Technical Architecture (Pipeline Stack)</h2>' +
     '<p>The pipeline is managed by the Snakemake framework in isolated Conda environments.</p>' +
     tbl(['Pipeline Stage', 'Libraries and Tools'], [
@@ -2314,7 +2395,7 @@
       ['<strong>2. Alignment (Mapping)</strong>', '<code>minimap2</code> — reference panel (<em>H. influenzae</em> Rd KW20, 86-028NP, <em>H. haemolyticus</em>)'],
       ['<strong>3. Variant Calling</strong>', '<code>clair3</code>, <code>medaka</code> — ftsI, gyrA/parC mutations'],
       ['<strong>4. AMR and serotype gene detection</strong>', 'Custom database (blaTEM-1/blaROB-1, capsular locus a–f, bexA, iga, lgtC), compatible with CARD/ResFinder'],
-      ['<strong>5. ML inference</strong>', '<code>PyTorch</code>, <code>pandas</code>, <code>scikit-learn</code>']
+      ['<strong>5. Verdict</strong>', 'Rules over a pinned catalogue; replays byte for byte, with no trained models']
     ]) + '<hr>' +
     '<h2>🌍 Global Context: Why It Matters</h2>' +
     '<ul><li><strong>The BLNAR trap is scaling up</strong> — the proportion of BLNAR strains is growing worldwide, and in East Asia (Japan, Korea, China) reaches tens of percent of clinical isolates; low-BLNAR is growing as well. A β-lactamase test "does not see" such a strain, and phenotypic susceptibility testing requires growing a capricious culture — only ftsI sequencing gives the right answer immediately.</li>' +
@@ -2372,15 +2453,15 @@
     ]) +
     '<h3>Viral load from the same data</h3>' +
     '<p>Viral genome coverage in the same run is a <strong>surrogate of viral load</strong>: load dynamics under therapy can be tracked without a separate PCR reference, synchronised with the dynamics of resistant subpopulation fractions.</p><hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
-    '<h3>Primary tool</h3>' +
-    tbl(['Component', 'Status'], [['<strong>OnSiteSeq CMV Pipeline</strong>', '🟡 In development']]) +
-    '<h3>Planned ML models</h3>' +
-    tbl(['Model', 'Target Task'], [
-      ['<strong>CMV-Res-Genotyper</strong>', 'Classification of UL97/UL54/UL56/UL51/UL89 mutations by drug with resistance levels'],
-      ['<strong>CMV-Subpop-Phaser</strong>', 'Phasing of mutations on long reads: one chromosome or different subpopulations'],
-      ['<strong>CMV-Load-Tracker</strong>', 'Estimation of viral load and its dynamics from coverage']
-    ]) + '<hr>' +
+    '<h2>⚙️ Versions and Models</h2>' +
+    '<h3>Main tool</h3>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Capsule in the registry</strong>', '🔴 Not published — task <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-173/">CAPS-173</a>']
+    ]) +
+    '<h3>What is a rule here, not a model</h3>' +
+    '<p>These calls are deterministic — lookups against a pinned database and rules with stated thresholds. They can be checked by eye and replayed byte for byte, and a trained model on the same input would add no accuracy:</p>' +
+    '<ul><li><strong>resistance markers</strong> — a version-pinned mutation catalogue with a source for every entry</li><li><strong>variant phasing</strong> — from the long reads themselves, with allele fractions</li><li><strong>load and copy number</strong> — from coverage, by a stated normalisation rule</li></ul>' +
+    '<hr>' +
     '<h2>🛠 Technical Architecture (Pipeline Stack)</h2>' +
     '<p>The pipeline is managed by the Snakemake framework in isolated Conda environments.</p>' +
     tbl(['Pipeline Stage', 'Libraries and Tools'], [
@@ -2388,7 +2469,7 @@
       ['<strong>2. Alignment (Mapping)</strong>', '<code>minimap2</code> — CMV references (Merlin/AD169), assembly through the repeats of the ~235 kb genome'],
       ['<strong>3. Variant Calling</strong>', '<code>clair3</code>, <code>medaka</code> — with depth thresholds for minor variants (5–20%)'],
       ['<strong>4. Resistance genotyping</strong>', 'Custom UL97/UL54/UL56/UL51/UL89 mutation database based on clinical reference catalogues'],
-      ['<strong>5. ML inference</strong>', '<code>PyTorch</code>, <code>pandas</code>, <code>scikit-learn</code>']
+      ['<strong>5. Verdict</strong>', 'Rules over a pinned catalogue; replays byte for byte, with no trained models']
     ]) + '<hr>' +
     '<h2>🌍 Global Context: Why It Matters</h2>' +
     '<ul><li><strong>Refractory CMV means weeks of uncertainty.</strong> Today\'s standard is Sanger genotyping at a reference laboratory: logistics, queue, an answer in 1–3 weeks. In that time the virus either keeps growing on useless ganciclovir, or the patient is forcibly switched to foscarnet with its nephrotoxicity. On-site Edge sequencing compresses this cycle to hours.</li>' +
@@ -2450,15 +2531,15 @@
     '<ul><li>precise mapping of deletions/insertions in UL23, including homopolymer tracts (C₇–C₈, G-stretches), where resistance most often arises;</li>' +
     '<li><strong>whole-genome epidemiology</strong> of HSV-1/HSV-2 strains — phylogenetics of nosocomial and neonatal outbreaks without PCR amplification of individual loci;</li>' +
     '<li>detection of mixed populations (a latent reservoir of resistant quasispecies) by read fraction.</li></ul><hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
-    '<h3>Primary tool</h3>' +
-    tbl(['Component', 'Status'], [['<strong>OnSiteSeq HSV Pipeline</strong>', '🟡 In development']]) +
-    '<h3>Planned ML models</h3>' +
-    tbl(['Model', 'Target Task'], [
-      ['<strong>HSV-Res-Geno</strong>', 'Interpretation of UL23/UL30 mutations: resistance vs polymorphism (against curated genotype databases)'],
-      ['<strong>HSV-Typer</strong>', 'HSV-1/HSV-2 differentiation by US6/UL27 and whole-genome signatures'],
-      ['<strong>CNS-mNGS-Classifier</strong>', 'Pathogen prioritisation in CSF mNGS: HSV vs VZV vs enteroviruses vs the bacterial panel']
-    ]) + '<hr>' +
+    '<h2>⚙️ Versions and Models</h2>' +
+    '<h3>Main tool</h3>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Capsule in the registry</strong>', '🔴 Not published — task <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-185/">CAPS-185</a>']
+    ]) +
+    '<h3>What is a rule here, not a model</h3>' +
+    '<p>These calls are deterministic — lookups against a pinned database and rules with stated thresholds. They can be checked by eye and replayed byte for byte, and a trained model on the same input would add no accuracy:</p>' +
+    '<ul><li><strong>resistance markers</strong> — a version-pinned mutation catalogue with a source for every entry</li><li><strong>type and variants</strong> — variant calling against the reference and species-specific positions</li><li><strong>sample composition</strong> — a k-mer classifier over a pinned database (Kraken2, Bracken, sourmash), not a neural network; the human read fraction and the limit of detection are mandatory</li></ul>' +
+    '<hr>' +
     '<h2>🛠 Technical Architecture (Pipeline Stack)</h2>' +
     '<p>The pipeline is managed by the Snakemake framework in isolated Conda environments.</p>' +
     tbl(['Pipeline Stage', 'Libraries and Tools'], [
@@ -2467,7 +2548,7 @@
       ['<strong>3. Alignment (Mapping)</strong>', '<code>minimap2</code> — HSV-1 (strain 17) and HSV-2 (strain HG52) references'],
       ['<strong>4. Variant Calling</strong>', '<code>clair3</code>, <code>medaka</code> — including indels in the homopolymer tracts of UL23'],
       ['<strong>5. Whole-genome assembly</strong>', '<code>flye</code> / <code>medaka</code> — through-assembly across the RL/RS repeats'],
-      ['<strong>6. ML inference</strong>', '<code>PyTorch</code>, <code>pandas</code>, <code>scikit-learn</code>']
+      ['<strong>6. Verdict</strong>', 'Rules over a pinned catalogue; replays byte for byte, with no trained models']
     ]) + '<hr>' +
     '<h2>🌍 Global Context: Why It Matters</h2>' +
     '<ul><li><strong>Every hour costs neurons</strong> — herpes simplex encephalitis has an annual incidence of ~2–4 cases per million, yet remains the most frequent cause of fatal sporadic encephalitis. Early PCR negativity (the first 24–72 h) provokes withdrawal of acyclovir — and death of the patient; mNGS with data accumulating over sequencing intervals increases sensitivity in the early period.</li>' +
@@ -2539,16 +2620,17 @@
       ['VII', 'dsDNA-RT', 'Reverse transcription via an RNA intermediate', 'Hepatitis B']
     ]) + '<hr>' +
     av('dev', 'dev', 'none') + '<hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
-    '<h3>Primary tool</h3>' +
-    tbl(['Component', 'Status'], [['<strong>OnSiteSeq EBV Pipeline</strong>', '🟡 In development']]) +
-    '<h3>Planned ML models</h3>' +
-    tbl(['Model', 'Target Task'], [
-      ['<strong>EBV-Strain-Typer</strong>', 'Strain typing EBV-1/EBV-2 and calling of LMP1/EBNA-1 variants (architecture — an analogue of <a href="/ml/hiv/">HIV-1-M-Env-Rus</a>: CNN + Self-Attention)'],
-      ['<strong>EBV-Clonality-Caller</strong>', 'Clonality assessment from the distribution of terminal-repeat counts across reads'],
-      ['<strong>EBV-Latency-Methyl</strong>', 'Classification of the latency programme (0/I/II/III vs lytic cycle) from Cp/Wp and BART methylation patterns']
+    '<h2>⚙️ Versions and Models</h2>' +
+    '<h3>Main tool</h3>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Capsule in the registry</strong>', '🔴 Not published — task <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-185/">CAPS-185</a>']
     ]) +
-    '<p>Training is planned on the reference genomes <strong>NCBI RefSeq (NC_007605, type 1; AG876, type 2)</strong> and open NPC cohort data with validation on clinical samples.</p><hr>' +
+    '<h3>What is a rule here, not a model</h3>' +
+    '<p>These calls are deterministic — lookups against a pinned database and rules with stated thresholds. They can be checked by eye and replayed byte for byte, and a trained model on the same input would add no accuracy:</p>' +
+    '<ul><li><strong>type and variants</strong> — variant calling against the reference and species-specific positions</li><li><strong>load and copy number</strong> — from coverage, by a stated normalisation rule</li></ul>' +
+    '<h3>Where a model is genuinely needed</h3>' +
+    '<p>The one task on this card where a trained model belongs is the <strong>latency programme from Cp/Wp and BART methylation patterns</strong>: there is no rule for it, a labelled set of samples with known programmes is required. We do not have that set, so the card makes no such claim.</p>' +
+    '<hr>' +
     '<h2>🛠 Under the Hood: Dependencies and Environment (Pipeline Stack)</h2>' +
     '<p>The pipeline is managed by the Snakemake framework in isolated Conda environments.</p>' +
     tbl(['Pipeline Stage', 'Libraries and Tools'], [
@@ -2557,7 +2639,7 @@
       ['<strong>3. Assembly and variants</strong>', '<code>medaka</code>, <code>clair3</code>, <code>samtools</code>; de novo assembly at high load (<code>flye</code>)'],
       ['<strong>4. Clonality and repeats</strong>', 'Counting of terminal/internal repeats on spanning reads (<code>pysam</code>, custom caller)'],
       ['<strong>5. Methylation</strong>', '<code>Dorado</code> (5mC/5hmC modifications), <code>modkit</code> — latency vs lytic cycle'],
-      ['<strong>6. ML inference</strong>', '<code>PyTorch</code>, <code>BioPython</code>, <code>pandas</code>, <code>scikit-learn</code>']
+      ['<strong>6. Verdict</strong>', 'Rules over a pinned catalogue; replays byte for byte, with no trained models']
     ]) + '<hr>' +
     '<h2>🌍 Global Context: Why It Matters</h2>' +
     '<ul><li><strong>~95% of adults are seropositive</strong> — virtually everyone carries EBV; the question is not infection, but in whom the latent infection will turn into an oncological scenario.</li>' +
@@ -2623,15 +2705,15 @@
       ['<strong>HHV-6A/6B differentiation</strong>', 'Genomic regions with species-specific polymorphisms (U90–U100, terminal DR repeats)', '6B — roseola and transplant reactivations; 6A — more frequent in iciHHV-6 and in the CNS'],
       ['<strong>Telomeric junctions</strong>', 'HHV-6 terminal repeats (DR-L/DR-R) ↔ (TTAGGG)n of the chromosome', 'Direct proof of chromosomal integration; localisation of the insertion site']
     ]) + '<hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
-    '<h3>Primary tool</h3>' +
-    tbl(['Component', 'Status'], [['<strong>OnSiteSeq HHV-6 Pipeline</strong>', '🟡 In development']]) +
-    '<h3>Planned ML models</h3>' +
-    tbl(['Model', 'Target Task'], [
-      ['<strong>HHV6-Integration-Caller</strong>', 'Detection and localisation of iciHHV-6 by chimeric reads and telomeric junctions (logic — a descendant of <a href="/hpv/">HPV-Integration-Caller</a>)'],
-      ['<strong>HHV6-Copy-Estimator</strong>', 'Estimation of viral copies per cell: integration (~1) vs replication (rising)'],
-      ['<strong>HHV6-AB-Typer</strong>', 'HHV-6A/HHV-6B differentiation by species-specific SNPs']
-    ]) + '<hr>' +
+    '<h2>⚙️ Versions and Models</h2>' +
+    '<h3>Main tool</h3>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Capsule in the registry</strong>', '🔴 Not published — task <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-185/">CAPS-185</a>']
+    ]) +
+    '<h3>What is a rule here, not a model</h3>' +
+    '<p>These calls are deterministic — lookups against a pinned database and rules with stated thresholds. They can be checked by eye and replayed byte for byte, and a trained model on the same input would add no accuracy:</p>' +
+    '<ul><li><strong>integration sites</strong> — chimeric virus–host reads, an alignment problem</li><li><strong>load and copy number</strong> — from coverage, by a stated normalisation rule</li><li><strong>type and variants</strong> — variant calling against the reference and species-specific positions</li></ul>' +
+    '<hr>' +
     '<h2>🛠 Technical Architecture (Pipeline Stack)</h2>' +
     '<p>The pipeline is managed by the Snakemake framework in isolated Conda environments.</p>' +
     tbl(['Pipeline Stage', 'Libraries and Tools'], [
@@ -2639,7 +2721,7 @@
       ['<strong>2. Alignment (Mapping)</strong>', '<code>minimap2</code> — HHV-6A (U1102) and HHV-6B (Z29/HST) references + <code>GRCh38</code> for finding integration sites'],
       ['<strong>3. Chimeric-read detection</strong>', 'Search for "virus–chromosome" split/supplementary alignments (<code>pysam</code>, custom caller), (TTAGGG)n filter at the junction'],
       ['<strong>4. Copy number and coverage</strong>', '<code>samtools</code>, custom virus/chromosome coverage-ratio script'],
-      ['<strong>5. ML inference</strong>', '<code>PyTorch</code>, <code>pandas</code>, <code>scikit-learn</code>']
+      ['<strong>5. Verdict</strong>', 'Rules over a pinned catalogue; replays byte for byte, with no trained models']
     ]) + '<hr>' +
     '<h2>🌍 Global Context: Why It Matters</h2>' +
     '<ul><li><strong>~1% of humanity</strong> carries iciHHV-6: these are tens of millions of people whose any HHV-6 blood PCR will be "off the scale". In transplantation, where PCR monitoring of herpesviruses is routine, iciHHV-6 is a systematic source of false alarms and iatrogenesis.</li>' +
@@ -2759,15 +2841,17 @@
       ['<strong>SNV strain tracking of L. crispatus</strong>', 'Impossible', 'Possible — strain tracking over the course of treatment and pregnancy'],
       ['<strong>Format</strong>', 'Stationary laboratory', 'Self-collection → Flongle → answer within hours; low biomass is no obstacle']
     ]) + '<hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
-    '<h3>Primary tool</h3>' +
-    tbl(['Component', 'Status'], [['<strong>OnSiteSeq Vaginal Microbiome Pipeline</strong>', '🟡 In development']]) +
-    '<h3>Planned ML models</h3>' +
-    tbl(['Model', 'Target Task'], [
-      ['<strong>VM-CST-Classifier</strong>', 'Automatic CST classification (I–V) from the full-length 16S profile'],
-      ['<strong>VM-PTB-Risk</strong>', 'Preterm birth risk assessment from the second-trimester microbiome composition'],
-      ['<strong>VM-BV-Relapse</strong>', 'Prediction of BV recurrence after therapy from the <em>Atopobium</em> / <em>Gardnerella</em> clade profile']
-    ]) + '<hr>' +
+    '<h2>⚙️ Versions and Models</h2>' +
+    '<h3>Main tool</h3>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Capsule in the registry</strong>', '🔴 Not published — task <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-171/">CAPS-171</a>']
+    ]) +
+    '<h3>What is a rule here, not a model</h3>' +
+    '<p>These calls are deterministic — lookups against a pinned database and rules with stated thresholds. They can be checked by eye and replayed byte for byte, and a trained model on the same input would add no accuracy:</p>' +
+    '<ul><li><strong>sample composition</strong> — a k-mer classifier over a pinned database (Kraken2, Bracken, sourmash), not a neural network; the human read fraction and the limit of detection are mandatory</li><li><strong>CST type</strong> — assignment by a published scheme (VALENCIA), a profile lookup</li></ul>' +
+    '<h3>Where a model is genuinely needed</h3>' +
+    '<p><strong>Preterm birth risk and bacterial vaginosis relapse</strong> are genuine cohort prediction problems, and that is exactly why they cannot be "a model inside the capsule": the capsule answers what is in this sample, while risk is computed on a cohort with outcomes that we do not have. For now this is a research hypothesis, not a call in a report.</p>' +
+    '<hr>' +
     '<h2>🛠 Technical Architecture (Pipeline Stack)</h2>' +
     '<p>The pipeline is managed by the Snakemake framework in isolated Conda environments.</p>' +
     tbl(['Pipeline Stage', 'Libraries and Tools'], [
@@ -2775,7 +2859,7 @@
       ['<strong>2. Full-length 16S taxonomy</strong>', '<code>minimap2</code> + a curated 16S database of the vaginal biome (species-level resolution of lactobacilli and <em>Gardnerella</em> clades)'],
       ['<strong>3. CST classification</strong>', 'Clustering of profiles against reference CST I–V (a modification of VALENCIA)'],
       ['<strong>4. SNV analysis</strong>', '<code>clair3</code>, <code>medaka</code> — longitudinal strain tracking of <em>L. crispatus</em>'],
-      ['<strong>5. ML inference</strong>', '<code>PyTorch</code>, <code>pandas</code>, <code>scikit-learn</code>']
+      ['<strong>5. Verdict</strong>', 'Rules over a pinned catalogue; replays byte for byte, with no trained models']
     ]) + '<hr>' +
     '<h2>🌍 Global Context: Why It Matters</h2>' +
     '<ul><li><strong>Preterm birth</strong> — about 15 million cases per year worldwide and the leading cause of under-five mortality. Vaginal dysbiosis (CST IV, depletion of <em>L. crispatus</em>) is a modifiable risk factor: microbiome screening in the second trimester opens a window for prevention.</li>' +
@@ -2884,13 +2968,15 @@
       ['<strong>Leptospirosis</strong>', 'Fever with thrombocytopenia and multi-organ involvement — considered in the metagenomic report'],
       ['<strong>Haemophagocytic syndrome (HLH)</strong>', 'A severe complication of SFTS; it is important to distinguish virus-associated HLH from primary HLH']
     ]) + '<hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
-    tbl(['Component', 'Status'], [['<strong>OnSiteSeq SFTS Pipeline</strong>', '🟡 In development']]) +
-    tbl(['Model', 'Target Task'], [
-      ['<strong>SFTS-Classifier</strong>', 'Identification of Dabie bandavirus and assignment of reads to the L/M/S segments'],
-      ['<strong>SFTS-Reassort</strong>', 'Reassortment detection from discordance of segment phylogenies'],
-      ['<strong>FeverDiff-Panel</strong>', 'Pathogen differentiation in the "unclear fever" panel (hantaviruses, rickettsiae, leptospires)']
-    ]) + '<hr>' +
+    '<h2>⚙️ Versions and Models</h2>' +
+    '<h3>Main tool</h3>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Capsule in the registry</strong>', '🔴 Not published — task <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-177/">CAPS-177</a>']
+    ]) +
+    '<h3>What is a rule here, not a model</h3>' +
+    '<p>These calls are deterministic — lookups against a pinned database and rules with stated thresholds. They can be checked by eye and replayed byte for byte, and a trained model on the same input would add no accuracy:</p>' +
+    '<ul><li><strong>assigning reads to segments</strong> — alignment to segment references</li><li><strong>reassortment</strong> — disagreement between per-segment assignments, that is, a rule over calls</li><li><strong>sample composition</strong> — a k-mer classifier over a pinned database (Kraken2, Bracken, sourmash), not a neural network; the human read fraction and the limit of detection are mandatory</li></ul>' +
+    '<hr>' +
     '<h2>🛠 Under the Hood: Pipeline Stack</h2>' +
     tbl(['Pipeline Stage', 'Libraries and Tools'], [
       ['<strong>1. Quality Control (QC)</strong>', '<code>porechop_abi</code>, <code>NanoFilt</code>, <code>pigz</code>'],
@@ -2898,7 +2984,7 @@
       ['<strong>3. Alignment (Mapping)</strong>', '<code>minimap2</code> (reference panel of L/M/S segments + differential panel)'],
       ['<strong>4. Consensus (Variant/Consensus Calling)</strong>', '<code>clair3</code>, <code>medaka</code> — segment consensuses accounting for quasispecies diversity'],
       ['<strong>5. Phylogenetics</strong>', 'Multiple alignment (<code>mafft</code>), phylogenetic analysis (<code>IQ-TREE</code>), Nextclade-like lineage classification; comparison of segment trees for reassortment detection'],
-      ['<strong>6. ML inference</strong>', '<code>PyTorch</code>, <code>pandas</code>, <code>scikit-learn</code>']
+      ['<strong>6. Verdict</strong>', 'Rules over a pinned catalogue; replays byte for byte, with no trained models']
     ]) + '<hr>' +
     '<h2>🌍 Global Context: Why It Matters</h2>' +
     '<ul><li><strong>WHO priority</strong> — SFTS is on the WHO R&D Blueprint priority list: diseases with epidemic potential for which no effective countermeasures exist (no specific therapy and no licensed vaccine).</li>' +
@@ -3042,12 +3128,17 @@
     tbl(['Marker', 'Significance'], [
       ['<strong>Haplotype phasing of the α/β loci</strong>', 'Long reads determine whether mutations lie on the same or on different chromosomes — critical for prognosis (e.g. cis- vs trans-position of two α⁺ defects)']
     ]) + '<hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
-    tbl(['Component', 'Status'], [['<strong>OnSiteSeq Thalassemia Pipeline</strong>', '🟡 In development']]) +
-    tbl(['Model', 'Target Task'], [
-      ['<strong>THAL-SV-Caller</strong>', 'Classification of HBA-cluster deletions/duplications from the coverage profile and split-reads'],
-      ['<strong>THAL-Interpreter</strong>', 'Interpretation of the α+β genotype: carrier status, phenotype severity, risk for the couple']
-    ]) + '<hr>' +
+    '<h2>⚙️ Versions and Models</h2>' +
+    '<h3>Main tool</h3>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Capsule in the registry</strong>', '🔴 Not published — task <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-178/">CAPS-178</a>']
+    ]) +
+    '<h3>What is a rule here, not a model</h3>' +
+    '<p>These calls are deterministic — lookups against a pinned database and rules with stated thresholds. They can be checked by eye and replayed byte for byte, and a trained model on the same input would add no accuracy:</p>' +
+    '<ul><li><strong>deletions and copy number</strong> — coverage profile and split reads; missing coverage must be reported as missing coverage</li><li><strong>variant phasing</strong> — from the long reads themselves, with allele fractions</li><li><strong>resistance markers</strong> — a version-pinned mutation catalogue with a source for every entry</li></ul>' +
+    '<h3>Where a model is genuinely needed</h3>' +
+    '<p>The honest split here. <strong>Deletion calling and phasing</strong> are algorithms, not a model. But <strong>interpreting genotype into phenotype severity</strong> genuinely is a cohort learning problem, and it is the claim closest to the edge of research use: it is information about carrier status and reproductive risk. Until there is both a cohort and a decision on the personal-data framework, this card promises no such call.</p>' +
+    '<hr>' +
     '<h2>🛠 Under the Hood: Pipeline Stack</h2>' +
     tbl(['Pipeline Stage', 'Libraries and Tools'], [
       ['<strong>1. Quality Control (QC)</strong>', '<code>porechop_abi</code>, <code>NanoFilt</code>, <code>pigz</code>'],
@@ -3055,7 +3146,7 @@
       ['<strong>3. Variant Calling (SNV/Indel)</strong>', '<code>clair3</code>, <code>medaka</code> — point variants and small indels of HBB, non-deletional α variants'],
       ['<strong>4. CNV/SV analysis (deletions)</strong>', 'Specialised module: coverage profile + split-reads; <code>Sniffles2</code>, <code>cuteSV</code> — exact deletion breakpoints'],
       ['<strong>5. Phasing</strong>', '<code>WhatsHap</code> — cis/trans configuration of variants from long reads'],
-      ['<strong>6. ML inference</strong>', '<code>PyTorch</code>, <code>pandas</code>, <code>scikit-learn</code>']
+      ['<strong>6. Verdict</strong>', 'Rules over a pinned catalogue; replays byte for byte, with no trained models']
     ]) + '<hr>' +
     '<h2>🌍 Global Context: Why It Matters</h2>' +
     '<ul><li><strong>WHO</strong> — haemoglobinopathies (thalassemias and sickle-cell disease) are classified as a growing global burden of inherited disease: hundreds of thousands of children are born annually with severe forms, and migration of carriers expands the demand for diagnostics beyond the traditional regions.</li>' +
@@ -3097,13 +3188,18 @@
       ['<strong>nimB</strong>', 'Metronidazole reductase', 'Metronidazole (first-line CDI treatment)'],
       ['<strong>vanB</strong>', 'Modified cell wall target', 'Vancomycin (also first-line) — rare but critical']
     ]) + '<hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
-    tbl(['Component', 'Status'], [['<strong>OnSiteSeq CDI Pipeline</strong>', '🟡 In development']]) +
-    tbl(['Model', 'Target Task'], [
-      ['<strong>CDI-Toxin-Classifier</strong>', 'Classification of toxin profile (tcdA/B+/-, cdtA/B+/-)'],
-      ['<strong>CDI-Res-Detector</strong>', 'AMR phenotype prediction from WGS'],
-      ['<strong>CDI-Ribotyper</strong>', 'In silico PCR ribotyping (RT027/RT078/RT014 and others)']
-    ]) + '<hr>' +
+    '<h2>⚙️ Versions and Models</h2>' +
+    '<h3>Main tool</h3>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Engine A — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a></strong>', '🟢 Published (per isolate: species, MLST, resistome, virulence)'],
+      ['<strong>Toxinotype and ribotype</strong>', '🟡 Not covered by the capsule — task <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-164/">CAPS-164</a>']
+    ]) +
+    '<h3>What is a rule here, not a model</h3>' +
+    '<p>These calls are deterministic — lookups against a pinned database and rules with stated thresholds. They can be checked by eye and replayed byte for byte, and a trained model on the same input would add no accuracy:</p>' +
+    '<ul><li><strong>toxin genes</strong> — a search against a pinned catalogue with coverage control and an explicit NO-CALL</li><li><strong>toxinotype and ribotype</strong> — a pattern of known genes, deletions and variants resolved through a correspondence table</li><li><strong>resistance markers</strong> — a version-pinned mutation catalogue with a source for every entry</li><li><strong>MLST and clonal complex</strong> — an allele-profile lookup in the PubMLST scheme, not a classification</li></ul>' +
+    '<h3>Where a model is genuinely needed</h3>' +
+    '<p>A trained model earns its place where the catalogue is silent: that is what we did in tuberculosis — <a href="/ml/tub/">TB-Res v3</a> adds a logistic regression trained on the CRyPTIC collection on top of the WHO catalogue. For this pathogen we have no genotype-to-phenotype collection of that size, which is why there is no model on this card: once the collection exists, the model will follow, with metrics and external validation.</p>' +
+    '<hr>' +
     '<h2>🛠 Under the Hood: Pipeline Stack</h2>' +
     tbl(['Pipeline Stage', 'Libraries and Tools'], [
       ['<strong>1. Quality Control (QC)</strong>', '<code>porechop_abi</code>, <code>NanoFilt</code>'],
@@ -3111,7 +3207,7 @@
       ['<strong>3. Toxin gene detection</strong>', '<code>abricate</code> (VFDB, custom toxin DB)'],
       ['<strong>4. AMR genes</strong>', '<code>AMRFinderPlus</code> (NCBI), <code>abricate</code> (CARD, Resfinder)'],
       ['<strong>5. Ribotyping</strong>', 'In silico PCR + ML classifier (RT027/RT078)'],
-      ['<strong>6. ML inference</strong>', '<code>PyTorch</code>, <code>pandas</code>, <code>scikit-learn</code>']
+      ['<strong>6. Verdict</strong>', 'Rules over a pinned catalogue; replays byte for byte, with no trained models']
     ]) + '<hr>' +
     '<h2>🌍 Global Context</h2>' +
     '<ul><li><strong>WHO</strong> — C. difficile is among the most serious antibiotic-associated infectious threats globally; RT027/NAP1/BI — the pandemic hypervirulent clone.</li>' +
@@ -3173,13 +3269,15 @@
       ['<strong>Food poisoning</strong>', 'Self-limiting (CPE; meat and meat products, the "danger zone" 5–60 °C)', 'cpe confirmation, outbreak epidemiological typing'],
       ['<strong>Necrotising enteritis</strong>', 'Antibiotics ± surgery', 'Confirmation of cpb-positive type C']
     ]) + '<hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
-    tbl(['Component', 'Status'], [['<strong>OnSiteSeq Perfringens Pipeline</strong>', '🟡 In development']]) +
-    tbl(['Model', 'Target Task'], [
-      ['<strong>CPF-Tox-Typer</strong>', 'Toxinotyping (A–G) from the cpa/cpb/etx/iap/cpe/netB gene profile'],
-      ['<strong>CPF-Res-Detector</strong>', 'Resistance profile prediction from genomic data'],
-      ['<strong>CPF-Species-ID</strong>', 'Differentiation of <em>C. perfringens</em> from <em>C. septicum</em> and other clostridia']
-    ]) + '<hr>' +
+    '<h2>⚙️ Versions and Models</h2>' +
+    '<h3>Main tool</h3>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Capsule in the registry</strong>', '🔴 Not published — task <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-184/">CAPS-184</a>']
+    ]) +
+    '<h3>What is a rule here, not a model</h3>' +
+    '<p>These calls are deterministic — lookups against a pinned database and rules with stated thresholds. They can be checked by eye and replayed byte for byte, and a trained model on the same input would add no accuracy:</p>' +
+    '<ul><li><strong>toxin genes</strong> — a search against a pinned catalogue with coverage control and an explicit NO-CALL</li><li><strong>resistance markers</strong> — a version-pinned mutation catalogue with a source for every entry</li><li><strong>differentiation from close relatives</strong> — the same references included as explicit negatives: "not this species" must be a call, not a default</li></ul>' +
+    '<hr>' +
     '<h2>🛠 Under the Hood: Pipeline Stack</h2>' +
     '<p>The pipeline is managed by the Snakemake framework in isolated Conda environments.</p>' +
     tbl(['Pipeline Stage', 'Libraries and Tools'], [
@@ -3187,7 +3285,7 @@
       ['<strong>2. Alignment (Mapping)</strong>', '<code>minimap2</code> — clostridia reference panel (<em>C. perfringens</em>, <em>C. septicum</em>, <em>C. novyi</em> and others)'],
       ['<strong>3. Variant Calling</strong>', '<code>clair3</code>, <code>medaka</code>'],
       ['<strong>4. Toxin and AMR gene detection</strong>', 'Custom toxin and resistance gene database, compatible with CARD/ResFinder'],
-      ['<strong>5. ML inference</strong>', '<code>PyTorch</code>, <code>pandas</code>, <code>scikit-learn</code>']
+      ['<strong>5. Verdict</strong>', 'Rules over a pinned catalogue; replays byte for byte, with no trained models']
     ]) + '<hr>' +
     '<h2>🌍 Global Context</h2>' +
     '<ul><li><strong>Every hour counts</strong> — gas gangrene in trauma and wounds remains a fulminant infection: spread ~15 cm/hour, untreated lethality 67–100%, most deaths within the first 24 hours. On-site sequencing (Edge) could potentially cut the time to a genomic answer from days to hours — a research direction (RUO).</li>' +
@@ -3253,13 +3351,15 @@
       ['<strong>PCR for bont</strong>', 'Point-like: provides neither cluster architecture nor localisation', 'Long reads resolve the whole cluster'],
       ['<strong>Culture</strong>', 'Slow, requires anaerobic and BSL conditions', 'Direct detection from the sample without cultivation']
     ]) + '<hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
-    tbl(['Component', 'Status'], [['<strong>OnSiteSeq Botulinum Pipeline</strong>', '🟡 In development']]) +
-    tbl(['Model', 'Target Task'], [
-      ['<strong>CBT-Tox-Serotyper</strong>', 'Serotyping (A–G) from the bont gene with target determination (SNAP-25 / VAMP / syntaxin)'],
-      ['<strong>CBT-Cluster-Resolver</strong>', 'Reconstruction of the toxin cluster (ha/ntnh) and its localisation (chromosome/plasmid/phage)'],
-      ['<strong>CBT-Host-ID</strong>', 'Carrier identification: <em>C. botulinum</em> (groups I–IV), <em>C. baratii</em>, <em>C. butyricum</em>']
-    ]) + '<hr>' +
+    '<h2>⚙️ Versions and Models</h2>' +
+    '<h3>Main tool</h3>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Capsule in the registry</strong>', '🔴 Not published — task <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-184/">CAPS-184</a>']
+    ]) +
+    '<h3>What is a rule here, not a model</h3>' +
+    '<p>These calls are deterministic — lookups against a pinned database and rules with stated thresholds. They can be checked by eye and replayed byte for byte, and a trained model on the same input would add no accuracy:</p>' +
+    '<ul><li><strong>toxin genes</strong> — a search against a pinned catalogue with coverage control and an explicit NO-CALL</li><li><strong>gene location</strong> — chromosome, plasmid or prophage from the context of assembled contigs</li><li><strong>species</strong> — ANI against a pinned reference panel (or full-length ITS / D1–D2 for fungi)</li></ul>' +
+    '<hr>' +
     '<h2>🛠 Under the Hood: Pipeline Stack</h2>' +
     '<p>The pipeline is managed by the Snakemake framework in isolated Conda environments.</p>' +
     tbl(['Pipeline Stage', 'Libraries and Tools'], [
@@ -3267,7 +3367,7 @@
       ['<strong>2. Alignment (Mapping)</strong>', '<code>minimap2</code> — bont A–G reference panel + cluster genes (ntnh, ha) + carrier genomes'],
       ['<strong>3. Variant Calling</strong>', '<code>clair3</code>, <code>medaka</code>'],
       ['<strong>4. bont detection and cluster analysis</strong>', 'Custom database of bont serotypes and cluster genes; localisation resolved from long reads'],
-      ['<strong>5. ML inference</strong>', '<code>PyTorch</code>, <code>pandas</code>, <code>scikit-learn</code>']
+      ['<strong>5. Verdict</strong>', 'Rules over a pinned catalogue; replays byte for byte, with no trained models']
     ]) + '<hr>' +
     '<h2>🌍 Global Context</h2>' +
     '<ul><li><strong>Antitoxin works only in the first hours</strong> — BAT neutralises only circulating toxin, so every hour of delay in laboratory confirmation worsens the prognosis. On-site ONT sequencing could potentially cut the time from sample to genomic answer from days to hours (research direction, RUO).</li>' +
@@ -3322,13 +3422,15 @@
       ['<strong>P. sordellii</strong>', 'Early source control (often <strong>hysterectomy</strong>) + clindamycin/penicillin + intensive care; no specific antitoxin exists', 'tcsL/tcsH detection confirms toxin-driven shock → rationale for aggressive source control'],
       ['<strong>C. septicum</strong>', 'Emergency surgery + penicillin/clindamycin; in survivors — <strong>mandatory search for an intestinal tumour</strong>', 'csa detection + species identification → oncological alertness and referral for colonoscopy']
     ]) + '<hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
-    tbl(['Component', 'Status'], [['<strong>OnSiteSeq Sordellii/Septicum Pipeline</strong>', '🟡 In development']]) +
-    tbl(['Model', 'Target Task'], [
-      ['<strong>CST-Tox-Detector</strong>', 'Detection of the toxin genes tcsL/tcsH/csa/nanS in raw reads'],
-      ['<strong>CST-Species-ID</strong>', 'Differentiation of <em>P. sordellii</em>, <em>C. septicum</em>, <em>C. perfringens</em> and other clostridia'],
-      ['<strong>CST-Syndrome-Classifier</strong>', 'Syndrome prioritisation (TSS / spontaneous gangrene) from the findings profile']
-    ]) + '<hr>' +
+    '<h2>⚙️ Versions and Models</h2>' +
+    '<h3>Main tool</h3>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Capsule in the registry</strong>', '🔴 Not published — task <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-184/">CAPS-184</a>']
+    ]) +
+    '<h3>What is a rule here, not a model</h3>' +
+    '<p>These calls are deterministic — lookups against a pinned database and rules with stated thresholds. They can be checked by eye and replayed byte for byte, and a trained model on the same input would add no accuracy:</p>' +
+    '<ul><li><strong>toxin genes</strong> — a search against a pinned catalogue with coverage control and an explicit NO-CALL</li><li><strong>differentiation from close relatives</strong> — the same references included as explicit negatives: "not this species" must be a call, not a default</li><li><strong>syndrome and management</strong> — the clinician\'s decision: the capsule returns findings, not a diagnosis</li></ul>' +
+    '<hr>' +
     '<h2>🛠 Under the Hood: Pipeline Stack</h2>' +
     '<p>The pipeline is managed by the Snakemake framework in isolated Conda environments.</p>' +
     tbl(['Pipeline Stage', 'Libraries and Tools'], [
@@ -3336,7 +3438,7 @@
       ['<strong>2. Alignment (Mapping)</strong>', '<code>minimap2</code> — clostridia reference panel (<em>P. sordellii</em>, <em>C. septicum</em>, <em>C. perfringens</em>, <em>C. novyi</em> and others)'],
       ['<strong>3. Variant Calling</strong>', '<code>clair3</code>, <code>medaka</code>'],
       ['<strong>4. Toxin gene detection</strong>', 'Custom database of toxin genes (tcsL, tcsH, nanS, csa) and species-specific markers'],
-      ['<strong>5. ML inference</strong>', '<code>PyTorch</code>, <code>pandas</code>, <code>scikit-learn</code>']
+      ['<strong>5. Verdict</strong>', 'Rules over a pinned catalogue; replays byte for byte, with no trained models']
     ]) + '<hr>' +
     '<h2>🌍 Global Context</h2>' +
     '<ul><li><strong>Rarity → low alertness</strong> — both syndromes are rare, so the diagnosis is often made <strong>post-mortem</strong>: culture cannot keep up, and the clinical picture (shock without fever in <em>P. sordellii</em>) does not fit the familiar image of sepsis. Direct molecular detection from blood/tissue in hours changes this equation.</li>' +
@@ -3383,13 +3485,15 @@
       ['<strong>Blood</strong>', 'Is there systemic dissemination beyond the tumour?', 'Targeted detection of strain-specific markers'],
       ['<strong>Time series</strong>', 'Dynamics of the bacterial load after injection', 'Quantitative estimate of the strain read fraction']
     ]) + '<hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
-    tbl(['Component', 'Status'], [['<strong>OnSiteSeq Novyi Pipeline</strong>', '🟡 In development']]) +
-    tbl(['Model', 'Target Task'], [
-      ['<strong>CNV-Strain-Passport</strong>', 'Verification of the strain genomic passport: α-toxin locus status, plasmids, rearrangements'],
-      ['<strong>CNV-Biodistribution</strong>', 'Detection and quantification of <em>C. novyi-NT</em> DNA in the metagenomic background of biopsies and blood'],
-      ['<strong>CNV-Contaminant-Guard</strong>', 'Control of wild clostridia contaminants and foreign microflora in the therapeutic strain batch']
-    ]) + '<hr>' +
+    '<h2>⚙️ Versions and Models</h2>' +
+    '<h3>Main tool</h3>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Capsule in the registry</strong>', '🔴 Not published — task <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-184/">CAPS-184</a>']
+    ]) +
+    '<h3>What is a rule here, not a model</h3>' +
+    '<p>These calls are deterministic — lookups against a pinned database and rules with stated thresholds. They can be checked by eye and replayed byte for byte, and a trained model on the same input would add no accuracy:</p>' +
+    '<ul><li><strong>strain genome passport</strong> — comparison with a pinned reference: target loci, plasmids, rearrangements</li><li><strong>sample composition</strong> — a k-mer classifier over a pinned database (Kraken2, Bracken, sourmash), not a neural network; the human read fraction and the limit of detection are mandatory</li><li><strong>contamination</strong> — negative controls and the fraction of foreign reads</li></ul>' +
+    '<hr>' +
     '<h2>🛠 Under the Hood: Pipeline Stack</h2>' +
     '<p>The pipeline is managed by the Snakemake framework in isolated Conda environments.</p>' +
     tbl(['Pipeline Stage', 'Libraries and Tools'], [
@@ -3398,7 +3502,7 @@
       ['<strong>3. Variant Calling</strong>', '<code>clair3</code>, <code>medaka</code>'],
       ['<strong>4. Complete strain assembly</strong>', '<code>flye</code> — closed chromosome and plasmids from long reads for the genomic passport'],
       ['<strong>5. Strain marker detection</strong>', 'Custom database of strain-specific markers and α-toxin deletion junctions'],
-      ['<strong>6. ML inference</strong>', '<code>PyTorch</code>, <code>pandas</code>, <code>scikit-learn</code>']
+      ['<strong>6. Verdict</strong>', 'Rules over a pinned catalogue; replays byte for byte, with no trained models']
     ]) + '<hr>' +
     '<h2>🌍 Global Context</h2>' +
     '<ul><li><strong>A long history of cancer bacteriotherapy</strong> — the idea of using bacteria against tumours goes back to "Coley\'s toxins" of the late 19th century; today the field is being reborn at a new genomic level: strains are engineered purposefully (like the α-toxin deletion in <em>C. novyi-NT</em>) rather than taken "as is".</li>' +
@@ -3456,13 +3560,15 @@
       ['<strong>Carcass disposal</strong>', 'Burning or burial with lime; opening only after anthrax is excluded'],
       ['<strong>Herd movement</strong>', 'Removal from the affected pasture, grazing restriction in the outbreak area']
     ]) + '<hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
-    tbl(['Component', 'Status'], [['<strong>OnSiteSeq Chauvoei Pipeline</strong>', '🟡 In development']]) +
-    tbl(['Model', 'Target Task'], [
-      ['<strong>CCV-Species-ID</strong>', 'Differentiation of <em>C. chauvoei</em> from <em>C. septicum</em>, <em>C. perfringens</em> and other clostridia'],
-      ['<strong>CCV-Anthrax-RuleOut</strong>', '"blackleg / anthrax / other" classifier from cctA and pagA/cap markers'],
-      ['<strong>CCV-Epi-Map</strong>', 'Molecular-epidemiological clustering of isolates and outbreak map']
-    ]) + '<hr>' +
+    '<h2>⚙️ Versions and Models</h2>' +
+    '<h3>Main tool</h3>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Capsule in the registry</strong>', '🔴 Not published — task <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-184/">CAPS-184</a>']
+    ]) +
+    '<h3>What is a rule here, not a model</h3>' +
+    '<p>These calls are deterministic — lookups against a pinned database and rules with stated thresholds. They can be checked by eye and replayed byte for byte, and a trained model on the same input would add no accuracy:</p>' +
+    '<ul><li><strong>species</strong> — ANI against a pinned reference panel (or full-length ITS / D1–D2 for fungi)</li><li><strong>differentiation from close relatives</strong> — the same references included as explicit negatives: "not this species" must be a call, not a default</li><li><strong>toxin genes</strong> — a search against a pinned catalogue with coverage control and an explicit NO-CALL</li><li><strong>outbreak clusters</strong> — pairwise SNP distances and a stated threshold; the threshold is an epidemiologist\'s decision, not a model output</li></ul>' +
+    '<hr>' +
     '<h2>🛠 Under the Hood: Pipeline Stack</h2>' +
     '<p>The pipeline is managed by the Snakemake framework in isolated Conda environments.</p>' +
     tbl(['Pipeline Stage', 'Libraries and Tools'], [
@@ -3470,7 +3576,7 @@
       ['<strong>2. Alignment (Mapping)</strong>', '<code>minimap2</code> — clostridia reference panel (<em>C. chauvoei</em>, <em>C. septicum</em>, <em>C. perfringens</em> and others) + <em>Bacillus anthracis</em>'],
       ['<strong>3. Variant Calling</strong>', '<code>clair3</code>, <code>medaka</code>'],
       ['<strong>4. Marker detection</strong>', 'In-house database of species-specific markers, the cctA gene and anthrax exclusion markers (pagA/cap)'],
-      ['<strong>5. ML inference</strong>', '<code>PyTorch</code>, <code>pandas</code>, <code>scikit-learn</code>']
+      ['<strong>5. Verdict</strong>', 'Rules over a pinned catalogue; replays byte for byte, with no trained models']
     ]) + '<hr>' +
     '<h2>🌍 Global Context</h2>' +
     '<ul><li><strong>Decision before opening the carcass</strong> — in sudden cattle death the first question of the veterinary service is always the same: anthrax or not. An error in either direction is costly: a false alarm means quarantine and farm shutdown, a miss means spread of a particularly dangerous infection. Rapid molecular differentiation on site (Flongle in a regional veterinary laboratory) cuts the answer from days to hours.</li>' +
@@ -3528,12 +3634,15 @@
     '<li><strong>Classification threshold</strong> — reliable lineage assignment requires ≥80% genome coverage (Nextclade QC standard).</li>' +
     '<li><strong>Resistance ≠ clinical failure</strong> — carriage of a resistance marker is interpreted in the context of the patient\'s immune status and prior therapy.</li>' +
     '<li><strong>Rapid database ageing</strong> — variant classification and the resistance mutation database require regular updates (Pango lineages are revised weekly).</li></ul><hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
-    tbl(['Component', 'Status'], [['<strong>OnSiteSeq SARS-CoV-2 Pipeline</strong>', '🟡 In development']]) +
-    tbl(['Model', 'Target Task'], [
-      ['<strong>CoV2-Variant-Classifier</strong>', 'Pango variant/lineage classification from WGS (Nextclade analogue, offline)'],
-      ['<strong>CoV2-Res-Detector</strong>', 'Antiviral drug resistance prediction']
-    ]) + '<hr>' +
+    '<h2>⚙️ Versions and Models</h2>' +
+    '<h3>Main tool</h3>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Capsule in the registry</strong>', '🔴 Not published — task <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-168/">CAPS-168</a>']
+    ]) +
+    '<h3>What is a rule here, not a model</h3>' +
+    '<p>These calls are deterministic — lookups against a pinned database and rules with stated thresholds. They can be checked by eye and replayed byte for byte, and a trained model on the same input would add no accuracy:</p>' +
+    '<ul><li><strong>lineage, variant, clade</strong> — assignment on a published tree (pangolin, Nextclade) with a pinned database version</li><li><strong>resistance markers</strong> — a version-pinned mutation catalogue with a source for every entry</li></ul>' +
+    '<hr>' +
     '<h2>🛠 Under the Hood: Pipeline Stack</h2>' +
     tbl(['Pipeline Stage', 'Libraries and Tools'], [
       ['<strong>1. Primer trimming (QC)</strong>', '<code>porechop_abi</code>, <code>NanoFilt</code> (ARTIC primers V4.1/V5.3)'],
@@ -3541,7 +3650,7 @@
       ['<strong>3. Consensus Assembly</strong>', '<code>medaka</code>, <code>bcftools</code>, <code>htslib</code>'],
       ['<strong>4. Variant/Lineage Determination</strong>', '<code>nextclade</code>, <code>pangolin</code> (local, updated databases)'],
       ['<strong>5. Resistance annotation</strong>', 'Custom nsp5/nsp12/S mutation database + <code>snpEff</code>'],
-      ['<strong>6. ML inference</strong>', '<code>PyTorch</code>, <code>pandas</code>, <code>scikit-learn</code>']
+      ['<strong>6. Verdict</strong>', 'Rules over a pinned catalogue; replays byte for byte, with no trained models']
     ]) + '<hr>' +
     '<h2>🌍 Global Context</h2>' +
     '<ul><li><strong>WHO</strong> — SARS-CoV-2 genomic epidemiological surveillance is recognised as a mandatory element of pandemic preparedness.</li>' +
@@ -3601,13 +3710,15 @@
     '<li><strong>Sensitivity threshold</strong> — reliable detection and subtyping require the virus at ≥ 0.1% of reads (roughly Ct ≤ 30–32); a negative result does not rule out a low-titer infection.</li>' +
     '<li><strong>Multiplexing</strong> — 2–4 barcoded samples per Flongle keeps per-sample cost at a few thousand rubles.</li></ul>' +
     '<p><em>As flow-cell output and ONT chemistry accuracy improve, the same pipelines move to deeper coverage unchanged — sensitivity thresholds are set by run configuration, not hard-coded.</em></p><hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
-    tbl(['Component', 'Status'], [['<strong>OnSiteSeq ARVI Pipeline</strong>', '🟡 In development']]) +
-    tbl(['Model', 'Target Task'], [
-      ['<strong>RespiVirus-Classifier</strong>', 'Metagenomic classification of viral pathogens (CNN on k-mers)'],
-      ['<strong>Flu-Subtyper</strong>', 'Influenza A subtyping (H1N1/H3N2) and B (Victoria/Yamagata) from WGS'],
-      ['<strong>Flu-Res-Detector</strong>', 'Oseltamivir and baloxavir resistance prediction']
-    ]) + '<hr>' +
+    '<h2>⚙️ Versions and Models</h2>' +
+    '<h3>Main tool</h3>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Capsule in the registry</strong>', '🔴 Not published — task <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-179/">CAPS-179</a>']
+    ]) +
+    '<h3>What is a rule here, not a model</h3>' +
+    '<p>These calls are deterministic — lookups against a pinned database and rules with stated thresholds. They can be checked by eye and replayed byte for byte, and a trained model on the same input would add no accuracy:</p>' +
+    '<ul><li><strong>sample composition</strong> — a k-mer classifier over a pinned database (Kraken2, Bracken, sourmash), not a neural network; the human read fraction and the limit of detection are mandatory</li><li><strong>lineage, variant, clade</strong> — assignment on a published tree (pangolin, Nextclade) with a pinned database version</li><li><strong>resistance markers</strong> — a version-pinned mutation catalogue with a source for every entry</li></ul>' +
+    '<hr>' +
     '<h2>🛠 Under the Hood: Pipeline Stack</h2>' +
     tbl(['Pipeline Stage', 'Libraries and Tools'], [
       ['<strong>1. Quality Control (QC)</strong>', '<code>porechop_abi</code>, <code>NanoFilt</code>, <code>pigz</code>'],
@@ -3616,7 +3727,7 @@
       ['<strong>4. Targeted alignment</strong>', '<code>minimap2</code> on references of detected pathogens'],
       ['<strong>5. Influenza subtyping</strong>', '<code>IRMA</code> (Iterative Refinement Meta-Assembler, CDC)'],
       ['<strong>6. Resistance annotation</strong>', 'Custom NA/PA/M2 mutation database + <code>snpEff</code>'],
-      ['<strong>7. ML inference</strong>', '<code>PyTorch</code>, <code>pandas</code>, <code>scikit-learn</code>']
+      ['<strong>7. Verdict</strong>', 'Rules over a pinned catalogue; replays byte for byte, with no trained models']
     ]) + '<hr>' +
     '<h2>🌍 Global Context</h2>' +
     '<ul><li><strong>WHO</strong> — Global Influenza Surveillance and Response System (GISRS) includes >150 national centres; data on circulating strains determine annual vaccine composition.</li>' +
@@ -3667,12 +3778,15 @@
     '<li><strong>AMR markers</strong> — resistance genes are reported only at sufficient coverage: a "not detected" call means the sensitivity limit, not confirmed susceptibility; the report states "AMR profile not established" accordingly.</li>' +
     '<li><strong>Multiplexing</strong> — 2–4 barcoded samples per Flongle keeps per-sample cost at a few thousand rubles.</li></ul>' +
     '<p><em>As flow-cell output and ONT chemistry accuracy improve, the same pipelines move to deeper coverage unchanged — sensitivity thresholds are set by run configuration, not hard-coded.</em></p><hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
-    tbl(['Component', 'Status'], [['<strong>OnSiteSeq ARI Pipeline</strong>', '🟡 In development']]) +
-    tbl(['Model', 'Target Task'], [
-      ['<strong>BactResp-Classifier</strong>', 'Metagenomic classification of bacterial pathogens (k-mer based)'],
-      ['<strong>BactResp-Res-Detector</strong>', 'AMR phenotype prediction from metagenomic data']
-    ]) + '<hr>' +
+    '<h2>⚙️ Versions and Models</h2>' +
+    '<h3>Main tool</h3>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Capsule in the registry</strong>', '🔴 Not published — task <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-180/">CAPS-180</a>']
+    ]) +
+    '<h3>What is a rule here, not a model</h3>' +
+    '<p>These calls are deterministic — lookups against a pinned database and rules with stated thresholds. They can be checked by eye and replayed byte for byte, and a trained model on the same input would add no accuracy:</p>' +
+    '<ul><li><strong>sample composition</strong> — a k-mer classifier over a pinned database (Kraken2, Bracken, sourmash), not a neural network; the human read fraction and the limit of detection are mandatory</li><li><strong>resistance markers</strong> — a version-pinned mutation catalogue with a source for every entry</li><li><strong>serotype from the capsular locus</strong> — matching the assembled locus against a pinned serotype database</li></ul>' +
+    '<hr>' +
     '<h2>🛠 Under the Hood: Pipeline Stack</h2>' +
     tbl(['Pipeline Stage', 'Libraries and Tools'], [
       ['<strong>1. Quality Control (QC)</strong>', '<code>porechop_abi</code>, <code>NanoFilt</code>, <code>pigz</code>'],
@@ -3680,7 +3794,7 @@
       ['<strong>3. Metagenomic classification</strong>', '<code>Kraken2</code> + <code>Bracken</code> (RefSeq bacterial DB)'],
       ['<strong>4. AMR gene detection</strong>', '<code>AMRFinderPlus</code> (NCBI), <code>abricate</code> (CARD, Resfinder)'],
       ['<strong>5. MLST typing</strong>', '<code>mlst</code> (PubMLST schemes for detected species)'],
-      ['<strong>6. ML inference</strong>', '<code>PyTorch</code>, <code>pandas</code>, <code>scikit-learn</code>']
+      ['<strong>6. Verdict</strong>', 'Rules over a pinned catalogue; replays byte for byte, with no trained models']
     ]) + '<hr>' +
     '<h2>🌍 Global Context</h2>' +
     '<ul><li><strong>WHO AMR action plan</strong> — community-acquired pneumonia is one of the leading causes of AMR-related mortality globally.</li>' +
@@ -3760,13 +3874,17 @@
       ['<strong>Vancomycin failure</strong>', 'Suspected hVISA/VISA — timely switch to linezolid or daptomycin'],
       ['<strong>Decolonisation failure</strong>', 'mupA → high-level mupirocin resistance, regimen change']
     ]) + '<hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
-    tbl(['Component', 'Status'], [['<strong>OnSiteSeq SA Pipeline</strong>', '🟡 In development']]) +
-    tbl(['Model', 'Target Task'], [
-      ['<strong>SA-Res-Detector</strong>', 'AMR phenotype prediction from WGS (all antibiotic classes)'],
-      ['<strong>SA-Virulence-Classifier</strong>', 'Virulence profile classification (PVL+/-, biofilm+/-)'],
-      ['<strong>SA-Typer</strong>', 'In silico MLST and SCCmec typing (CC8/USA300, CC5, CC22, CC398)']
-    ]) + '<hr>' +
+    '<h2>⚙️ Versions and Models</h2>' +
+    '<h3>Main tool</h3>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Engine A — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a></strong>', '🟢 Published (per isolate: species, MLST, resistome, virulence)']
+    ]) +
+    '<h3>What is a rule here, not a model</h3>' +
+    '<p>These calls are deterministic — lookups against a pinned database and rules with stated thresholds. They can be checked by eye and replayed byte for byte, and a trained model on the same input would add no accuracy:</p>' +
+    '<ul><li><strong>resistance markers</strong> — a version-pinned mutation catalogue with a source for every entry</li><li><strong>MLST and clonal complex</strong> — an allele-profile lookup in the PubMLST scheme, not a classification</li><li><strong>spa and SCCmec typing</strong> — matching against pinned type schemes</li><li><strong>virulence profile</strong> — the same gene-catalogue search, with no "the risk is such-and-such" interpretation</li></ul>' +
+    '<h3>Where a model is genuinely needed</h3>' +
+    '<p>A trained model earns its place where the catalogue is silent: that is what we did in tuberculosis — <a href="/ml/tub/">TB-Res v3</a> adds a logistic regression trained on the CRyPTIC collection on top of the WHO catalogue. For this pathogen we have no genotype-to-phenotype collection of that size, which is why there is no model on this card: once the collection exists, the model will follow, with metrics and external validation.</p>' +
+    '<hr>' +
     '<h2>🛠 Under the Hood: Pipeline Stack</h2>' +
     tbl(['Pipeline Stage', 'Libraries and Tools'], [
       ['<strong>1. Quality Control (QC)</strong>', '<code>porechop_abi</code>, <code>NanoFilt</code>, <code>pigz</code>'],
@@ -3774,7 +3892,7 @@
       ['<strong>3. Variant Calling</strong>', '<code>clair3 ≥1.0.4</code>, <code>medaka</code>'],
       ['<strong>4. AMR and virulence gene detection</strong>', '<code>AMRFinderPlus</code> (NCBI), <code>abricate</code> (CARD, Resfinder, VFDB)'],
       ['<strong>5. SCCmec, MLST and spa typing</strong>', '<code>sccmec</code> (SCCmecFinder), <code>mlst</code> (PubMLST S. aureus), <code>spaTyper</code>'],
-      ['<strong>6. ML inference</strong>', '<code>PyTorch</code>, <code>pandas</code>, <code>scikit-learn</code>']
+      ['<strong>6. Verdict</strong>', 'Rules over a pinned catalogue; replays byte for byte, with no trained models']
     ]) + '<hr>' +
     '<h2>🌍 Global Context</h2>' +
     '<ul><li><strong>WHO, 2017</strong> — MRSA listed as a priority pathogen (high priority category).</li>' +
@@ -3820,20 +3938,24 @@
       ['<strong>β-Tubulin</strong>', 'E198A/K/G, F200Y', 'MBC — carbendazim, thiophanate-methyl (FRAC 1)'],
       ['<strong>PiORP1</strong> (P. infestans oxysterol receptor)', 'V1109L, G1105S', 'Resistance to carboxylic acid amides']
     ]) + '<hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
-    tbl(['Component', 'Status'], [['<strong>OnSiteSeq Phyto Pipeline</strong>', '🟡 In development']]) +
-    tbl(['Model', 'Target Task'], [
-      ['<strong>PlantPath-Classifier</strong>', 'ITS-based metagenomic classification of plant pathogens'],
-      ['<strong>FungRes-Detector</strong>', 'Fungicide resistance prediction (CYP51, SDHI, QoI targets)'],
-      ['<strong>Phyto-Subtyper</strong>', 'Molecular typing of Phytophthora infestans genotypes']
-    ]) + '<hr>' +
+    '<h2>⚙️ Versions and Models</h2>' +
+    '<h3>Main tool</h3>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Directions moved to <a href="/agro/">OnSiteSeq Agro</a></strong>', '🟡 One card per pathogen, as separate knowledge packs']
+    ]) +
+    '<h3>What is a rule here, not a model</h3>' +
+    '<p>These calls are deterministic — lookups against a pinned database and rules with stated thresholds. They can be checked by eye and replayed byte for byte, and a trained model on the same input would add no accuracy:</p>' +
+    '<ul><li><strong>sample composition</strong> — a k-mer classifier over a pinned database (Kraken2, Bracken, sourmash), not a neural network; the human read fraction and the limit of detection are mandatory</li><li><strong>resistance markers</strong> — a version-pinned mutation catalogue with a source for every entry</li><li><strong>quantification</strong> — the pathogen read fraction with matrix control, not "infection severity"</li></ul>' +
+    '<h3>What about this page</h3>' +
+    '<p>This page is an overview left from the early set: the individual directions now live in <a href="/agro/">OnSiteSeq Agro</a> and are developed as separate knowledge packs, one card per pathogen. That is also where what is actually ready can be seen: rice blast (capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00016">CAPS-2026-00016</a>) and the RUO late-blight prototype.</p>' +
+    '<hr>' +
     '<h2>🛠 Under the Hood: Pipeline Stack</h2>' +
     tbl(['Pipeline Stage', 'Libraries and Tools'], [
       ['<strong>1. Quality Control (QC)</strong>', '<code>porechop_abi</code>, <code>NanoFilt</code>'],
       ['<strong>2. ITS amplicon processing</strong>', '<code>minimap2</code>, custom ITS1/ITS2 primer trimming'],
       ['<strong>3. Taxonomic classification</strong>', '<code>Kraken2</code> + <code>Bracken</code> (UNITE ITS database + custom oomycetes)'],
       ['<strong>4. Fungicide resistance mutation detection</strong>', '<code>clair3</code> / <code>medaka</code> + custom FRAC mutation database'],
-      ['<strong>5. ML inference</strong>', '<code>PyTorch</code>, <code>pandas</code>, <code>scikit-learn</code>']
+      ['<strong>5. Verdict</strong>', 'Rules over a pinned catalogue; replays byte for byte, with no trained models']
     ]) + '<hr>' +
     '<h2>🌍 Global Context</h2>' +
     '<ul><li><strong>FRAC (Fungicide Resistance Action Committee)</strong> — international working group monitoring fungicide resistance; MoA classification and cross-resistance groups are the global standard.</li>' +
@@ -3904,13 +4026,14 @@
     '<li><strong>Degraded DNA</strong> — fragmentation below 150 bp is critical for amplicon schemes; long nanopore reads partially compensate via a WGS approach.</li>' +
     '<li><strong>Probabilistic nature</strong> — FDP outputs categories with probabilities ("brown eyes, P=0.87"), not a photograph; the result is intelligence, not evidence.</li>' +
     '<li><strong>Population calibration</strong> — models are trained on specific cohorts; error is higher for admixed populations, which is stated in the report.</li></ul><hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
-    tbl(['Component', 'Status'], [['<strong>OnSiteSeq FDP Pipeline</strong>', '🟡 In development']]) +
-    tbl(['Model', 'Target Task'], [
-      ['<strong>HIrisPlex-Nano</strong>', 'EVC prediction from nanopore reads of HIrisPlex-S markers'],
-      ['<strong>AIM-Classifier</strong>', 'Biogeographic ancestry classification (RF + NN ensemble)'],
-      ['<strong>EpiAge-Nano</strong>', 'Biological age estimation from CpG methylation in nanopore data']
-    ]) + '<hr>' +
+    '<h2>⚙️ Versions and Models</h2>' +
+    '<h3>Main tool</h3>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Capsule in the registry</strong>', '🔴 Not published — task <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-186/">CAPS-186</a>']
+    ]) +
+    '<h3>Where a model is genuinely needed</h3>' +
+    '<p>This is the one card where machine learning is the substance of the task rather than decoration: appearance, ancestry and age cannot be predicted without trained models. Even here the honest wording differs: the work is to <strong>reproduce published models</strong> (HIrisPlex-S, ancestry-marker ensembles, epigenetic clocks) with their own stated intervals and limitations, not to invent names of our own. The fate of the card itself is open: it carries its own legal and ethical frame, and the decision is task <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-186/">CAPS-186</a>.</p>' +
+    '<hr>' +
     '<h2>🛠 Under the Hood: Pipeline Stack</h2>' +
     tbl(['Pipeline Stage', 'Libraries and Tools'], [
       ['<strong>1. Quality Control (QC)</strong>', '<code>porechop_abi</code>, <code>NanoFilt</code> (settings for degraded DNA)'],
@@ -3918,7 +4041,7 @@
       ['<strong>3. SNP Genotyping</strong>', '<code>clair3</code>, <code>medaka</code> (target: HIrisPlex-S and AIMs positions)'],
       ['<strong>4. Methylation detection</strong>', '<code>modkit</code> (Nanopore 5mC-modes from native DNA)'],
       ['<strong>5. Sex (Amelogenin)</strong>', 'Custom AMEL X/Y coverage script'],
-      ['<strong>6. ML inference</strong>', '<code>PyTorch</code>, <code>scikit-learn</code> (HIrisPlex-S models + AIM classifier)']
+      ['<strong>6. ML inference</strong>', '<code>PyTorch</code>, <code>scikit-learn</code> — reproducing published models (HIrisPlex-S, ancestry-marker ensemble, epigenetic clocks) with their stated intervals']
     ]) + '<hr>' +
     '<h2>⚖️ Legal and Ethical Context</h2>' +
     tbl(['Aspect', 'Regulatory Framework'], [
@@ -4269,12 +4392,15 @@
       ['<strong>S (HBsAg)</strong>', '<strong>G145R</strong> 及 "a" 决定簇其他突变', '疫苗与诊断逃逸 — HBsAg 检测假阴性'],
       ['<strong>基因型</strong>', 'A–J', '<strong>C 型</strong>(中国优势型)— 较 B 型肝癌风险更高、HBeAg 血清学转换更慢']
     ]) + '<hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
-    tbl(['组件', '状态'], [['<strong>OnSiteSeq HBV Pipeline</strong>', '🟡 开发中']]) +
-    tbl(['模型', '目标任务'], [
-      ['<strong>HBV-Genotyper</strong>', '基于全基因组数据的 HBV 基因分型 (A–J)'],
-      ['<strong>HBV-Res-Detector</strong>', 'rt 结构域耐药谱解读']
-    ]) + '<hr>' +
+    '<h2>⚙️ 版本与模型</h2>' +
+    '<h3>主要工具</h3>' +
+    tbl(['组件', '状态'], [
+      ['<strong>注册表中的胶囊</strong>', '🔴 尚未发布 — 任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-167/">CAPS-167</a>']
+    ]) +
+    '<h3>此处哪些属于规则而非模型</h3>' +
+    '<p>这些结论都是确定性的 —— 基于锁定数据库的查找与带明示阈值的规则。它们可以逐项核对、逐字节复现,而在相同输入上训练模型并不会提高准确性:</p>' +
+    '<ul><li><strong>基因型</strong> — 与锁定的基因型参考序列集比较</li><li><strong>耐药标志物</strong> — 锁定版本的突变目录,每一条均附来源</li></ul>' +
+    '<hr>' +
     '<h2>🛠 技术架构:流程依赖与环境</h2>' +
     tbl(['流程阶段', '库与工具'], [
       ['<strong>1. 质量控制 (QC)</strong>', '<code>porechop_abi</code>、<code>NanoFilt</code>、<code>pigz</code>'],
@@ -4282,7 +4408,7 @@
       ['<strong>3. 变异检测 (Variant Calling)</strong>', '<code>clair3</code>、<code>medaka</code> — 考虑宿主内准种多样性'],
       ['<strong>4. 基因分型</strong>', '参考面板分类 + NCBI HBV 分型工具(验证)'],
       ['<strong>5. 耐药注释</strong>', '自建 rt/preC/BCP/S 突变数据库(基于共识数据与 HBVdb)'],
-      ['<strong>6. 机器学习推理</strong>', '<code>PyTorch</code>、<code>pandas</code>、<code>scikit-learn</code>']
+      ['<strong>6. 判定</strong>', '基于锁定目录的规则;逐字节可复现,不使用训练模型']
     ]) + '<hr>' +
     '<h2>🌍 全球背景</h2>' +
     '<ul><li><strong>世界卫生组织《2024 年全球肝炎报告》</strong> — 全球约 2.54 亿人感染 HBV;病毒性肝炎每年夺走约 130 万生命,且死亡率仍在上升。世卫组织提出到 2030 年消除病毒性肝炎这一公共卫生威胁的目标。</li>' +
@@ -4403,12 +4529,17 @@
       ['<strong>vacA</strong>', 's1/s2、m1/m2 等位基因', 's1/m1 — 毒性最强的变异型,与重症疾病相关']
     ]) +
     '<p>这正是<strong>位点级图比对 (OnSiteSeq-PanG)</strong> 真正发挥价值之处:cagPAI 和 <em>vacA</em> 是高变区域,频繁发生重组和缺失,单一线性参考序列在此失效。图结构编码了该位点所有已知的等位基因变异,提高了这些区域的读段比对完整性。对于保守的耐药基因(23S rRNA、<em>gyrA</em>)则使用标准比对 — 在这些区域标准比对是可靠的。</p><hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
-    tbl(['组件', '状态'], [['<strong>OnSiteSeq HP Pipeline</strong>', '🟡 开发中']]) +
-    tbl(['模型', '目标任务'], [
-      ['<strong>HP-Res-Detector</strong>', '基于基因型预测克拉霉素/左氧氟沙星耐药性'],
-      ['<strong>HP-Vir-Typer</strong>', 'cagA/vacA 分型(包括 PanG 图比对)']
-    ]) + '<hr>' +
+    '<h2>⚙️ 版本与模型</h2>' +
+    '<h3>主要工具</h3>' +
+    tbl(['组件', '状态'], [
+      ['<strong>注册表中的胶囊</strong>', '🔴 尚未发布 — 任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-169/">CAPS-169</a>']
+    ]) +
+    '<h3>此处哪些属于规则而非模型</h3>' +
+    '<p>这些结论都是确定性的 —— 基于锁定数据库的查找与带明示阈值的规则。它们可以逐项核对、逐字节复现,而在相同输入上训练模型并不会提高准确性:</p>' +
+    '<ul><li><strong>耐药标志物</strong> — 锁定版本的突变目录,每一条均附来源</li><li><strong>毒力谱</strong> — 同样是基因目录检索,不作「风险多高」的解读</li></ul>' +
+    '<h3>何处真正需要模型</h3>' +
+    '<p>训练模型只在目录沉默之处才有价值:结核病项目正是如此 — <a href="/ml/tub/">TB-Res v3</a> 在 WHO 目录之上叠加了基于 CRyPTIC 集合训练的逻辑回归。对本病原体,我们没有同等规模的「基因型—表型」标注集合,因此本卡片上也没有模型:有了集合才会有模型,并附带指标与外部验证。</p>' +
+    '<hr>' +
     '<h2>🛠 技术架构:流程依赖与环境</h2>' +
     tbl(['流程阶段', '库与工具'], [
       ['<strong>1. 质量控制 (QC)</strong>', '<code>porechop_abi</code>、<code>NanoFilt</code>、<code>pigz</code>'],
@@ -4416,7 +4547,7 @@
       ['<strong>3. 变异检测</strong>', '<code>clair3</code>、<code>medaka</code>'],
       ['<strong>4. AMR 注释</strong>', '自建 23S/gyrA/pbp1A/rdxA/frxA/16S/rpoB 突变数据库 + <code>AMRFinderPlus</code>'],
       ['<strong>5. 毒力分型</strong>', 'cagPAI 检测、<em>vacA</em> 等位基因分型(s/m 区域)'],
-      ['<strong>6. 机器学习推理</strong>', '<code>PyTorch</code>、<code>pandas</code>、<code>scikit-learn</code>']
+      ['<strong>6. 判定</strong>', '基于锁定目录的规则;逐字节可复现,不使用训练模型']
     ]) + '<hr>' +
     '<h2>🌍 全球背景</h2>' +
     '<ul><li><strong>WHO,2017</strong> — 克拉霉素耐药幽门螺杆菌被列入 WHO 优先病原体清单(高优先级)。</li>' +
@@ -4479,12 +4610,15 @@
     '<li><strong>分类阈值</strong> — 可靠的谱系判定需要 ≥80% 的基因组覆盖度(Nextclade 质控标准)。</li>' +
     '<li><strong>耐药 ≠ 临床失败</strong> — 携带耐药标志物的解读需结合患者的免疫状态和既往治疗。</li>' +
     '<li><strong>数据库快速老化</strong> — 变异株分类和耐药突变数据库需要定期更新(Pango 谱系每周修订)。</li></ul><hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
-    tbl(['组件', '状态'], [['<strong>OnSiteSeq SARS-CoV-2 Pipeline</strong>', '🟡 开发中']]) +
-    tbl(['模型', '目标任务'], [
-      ['<strong>CoV2-Variant-Classifier</strong>', '基于全基因组测序的 Pango 变异株/谱系分类(类 Nextclade,离线)'],
-      ['<strong>CoV2-Res-Detector</strong>', '抗病毒药物耐药性预测']
-    ]) + '<hr>' +
+    '<h2>⚙️ 版本与模型</h2>' +
+    '<h3>主要工具</h3>' +
+    tbl(['组件', '状态'], [
+      ['<strong>注册表中的胶囊</strong>', '🔴 尚未发布 — 任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-168/">CAPS-168</a>']
+    ]) +
+    '<h3>此处哪些属于规则而非模型</h3>' +
+    '<p>这些结论都是确定性的 —— 基于锁定数据库的查找与带明示阈值的规则。它们可以逐项核对、逐字节复现,而在相同输入上训练模型并不会提高准确性:</p>' +
+    '<ul><li><strong>谱系、变异株、分支</strong> — 在已发表进化树上(pangolin、Nextclade)按锁定版本数据库归类</li><li><strong>耐药标志物</strong> — 锁定版本的突变目录,每一条均附来源</li></ul>' +
+    '<hr>' +
     '<h2>🛠 技术架构:流程依赖与环境</h2>' +
     tbl(['流程阶段', '库与工具'], [
       ['<strong>1. 引物修剪 (QC)</strong>', '<code>porechop_abi</code>、<code>NanoFilt</code>(ARTIC 引物 V4.1/V5.3)'],
@@ -4492,7 +4626,7 @@
       ['<strong>3. 一致序列组装</strong>', '<code>medaka</code>、<code>bcftools</code>、<code>htslib</code>'],
       ['<strong>4. 变异株/谱系判定</strong>', '<code>nextclade</code>、<code>pangolin</code>(本地、定期更新的数据库)'],
       ['<strong>5. 耐药注释</strong>', '自建 nsp5/nsp12/S 突变数据库 + <code>snpEff</code>'],
-      ['<strong>6. 机器学习推理</strong>', '<code>PyTorch</code>、<code>pandas</code>、<code>scikit-learn</code>']
+      ['<strong>6. 判定</strong>', '基于锁定目录的规则;逐字节可复现,不使用训练模型']
     ]) + '<hr>' +
     '<h2>🌍 全球背景</h2>' +
     '<ul><li><strong>WHO</strong> — SARS-CoV-2 基因组流行病学监测被公认为大流行防范的必要组成部分。</li>' +
@@ -4611,13 +4745,15 @@
       ['<strong>钩端螺旋体病</strong>', '发热伴血小板减少和多器官受累 — 纳入宏基因组报告考量'],
       ['<strong>噬血细胞综合征 (HLH)</strong>', 'SFTS 的严重并发症;需区分病毒相关性 HLH 与原发性 HLH']
     ]) + '<hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
-    tbl(['组件', '状态'], [['<strong>OnSiteSeq SFTS Pipeline</strong>', '🟡 开发中']]) +
-    tbl(['模型', '目标任务'], [
-      ['<strong>SFTS-Classifier</strong>', '大别班达病毒鉴定及读段向 L/M/S 节段的归属'],
-      ['<strong>SFTS-Reassort</strong>', '基于节段系统发育不一致性检测重配'],
-      ['<strong>FeverDiff-Panel</strong>', '"不明原因发热"病原鉴别(汉坦病毒、立克次体、钩端螺旋体)']
-    ]) + '<hr>' +
+    '<h2>⚙️ 版本与模型</h2>' +
+    '<h3>主要工具</h3>' +
+    tbl(['组件', '状态'], [
+      ['<strong>注册表中的胶囊</strong>', '🔴 尚未发布 — 任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-177/">CAPS-177</a>']
+    ]) +
+    '<h3>此处哪些属于规则而非模型</h3>' +
+    '<p>这些结论都是确定性的 —— 基于锁定数据库的查找与带明示阈值的规则。它们可以逐项核对、逐字节复现,而在相同输入上训练模型并不会提高准确性:</p>' +
+    '<ul><li><strong>读段归属到各节段</strong> — 比对到节段参考序列</li><li><strong>基因重组</strong> — 各节段归类之间的不一致,即基于结论的规则</li><li><strong>样本组成</strong> — 基于锁定数据库的 k-mer 分类器(Kraken2、Bracken、sourmash),并非神经网络;必须给出人源读段比例与检出下限</li></ul>' +
+    '<hr>' +
     '<h2>🛠 技术架构:流程依赖与环境</h2>' +
     tbl(['流程阶段', '库与工具'], [
       ['<strong>1. 质量控制 (QC)</strong>', '<code>porechop_abi</code>、<code>NanoFilt</code>、<code>pigz</code>'],
@@ -4625,7 +4761,7 @@
       ['<strong>3. 比对 (Mapping)</strong>', '<code>minimap2</code>(L/M/S 节段参考面板 + 鉴别诊断面板)'],
       ['<strong>4. 一致序列生成</strong>', '<code>clair3</code>、<code>medaka</code> — 考虑准种多样性的节段一致序列'],
       ['<strong>5. 系统发育</strong>', '多序列比对(<code>mafft</code>)、系统发育分析(<code>IQ-TREE</code>)、类 Nextclade 谱系分类;比较各节段树以检测重配'],
-      ['<strong>6. 机器学习推理</strong>', '<code>PyTorch</code>、<code>pandas</code>、<code>scikit-learn</code>']
+      ['<strong>6. 判定</strong>', '基于锁定目录的规则;逐字节可复现,不使用训练模型']
     ]) + '<hr>' +
     '<h2>🌍 全球背景:为何重要</h2>' +
     '<ul><li><strong>世卫组织优先事项</strong> — SFTS 已列入世卫组织 R&D Blueprint 优先清单:具有流行潜力且缺乏有效应对措施的疾病(尚无特异性治疗和获批疫苗)。</li>' +
@@ -4784,12 +4920,17 @@
     tbl(['标志物', '意义'], [
       ['<strong>α/β 位点单倍型定相</strong>', '长读长确定突变位于同一条还是不同染色体上 — 对预后至关重要(例如两个 α⁺ 缺陷的顺式与反式位置)']
     ]) + '<hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
-    tbl(['组件', '状态'], [['<strong>OnSiteSeq Thalassemia Pipeline</strong>', '🟡 开发中']]) +
-    tbl(['模型', '目标任务'], [
-      ['<strong>THAL-SV-Caller</strong>', '基于覆盖度谱和 split-reads 对 HBA 簇缺失/重复进行分类'],
-      ['<strong>THAL-Interpreter</strong>', 'α+β 基因型解读:携带状态、表型严重程度、夫妇风险']
-    ]) + '<hr>' +
+    '<h2>⚙️ 版本与模型</h2>' +
+    '<h3>主要工具</h3>' +
+    tbl(['组件', '状态'], [
+      ['<strong>注册表中的胶囊</strong>', '🔴 尚未发布 — 任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-178/">CAPS-178</a>']
+    ]) +
+    '<h3>此处哪些属于规则而非模型</h3>' +
+    '<p>这些结论都是确定性的 —— 基于锁定数据库的查找与带明示阈值的规则。它们可以逐项核对、逐字节复现,而在相同输入上训练模型并不会提高准确性:</p>' +
+    '<ul><li><strong>缺失与拷贝数</strong> — 覆盖度曲线与断裂读段;覆盖缺失必须如实报告为覆盖缺失</li><li><strong>变异定相</strong> — 直接依据长读长本身,并给出等位基因比例</li><li><strong>耐药标志物</strong> — 锁定版本的突变目录,每一条均附来源</li></ul>' +
+    '<h3>何处真正需要模型</h3>' +
+    '<p>此处需要诚实区分。<strong>缺失检出与定相</strong>是算法,不是模型。而<strong>将基因型解读为表型严重程度</strong>确实是基于队列的学习问题,也是最接近研究用途边界的结论:它涉及携带状态与生育风险信息。在既没有队列、也没有个人数据处理框架决定之前,本卡片不作此承诺。</p>' +
+    '<hr>' +
     '<h2>🛠 技术架构:流程依赖与环境</h2>' +
     tbl(['流程阶段', '库与工具'], [
       ['<strong>1. 质量控制 (QC)</strong>', '<code>porechop_abi</code>、<code>NanoFilt</code>、<code>pigz</code>'],
@@ -4797,7 +4938,7 @@
       ['<strong>3. 变异检测 (SNV/Indel)</strong>', '<code>clair3</code>、<code>medaka</code> — HBB 点变异与小片段插入缺失、非缺失型 α 变异'],
       ['<strong>4. CNV/SV 分析(缺失)</strong>', '专用模块:覆盖度谱 + split-reads;<code>Sniffles2</code>、<code>cuteSV</code> — 缺失的精确断裂点'],
       ['<strong>5. 定相</strong>', '<code>WhatsHap</code> — 基于长读长确定变异的顺/反式构型'],
-      ['<strong>6. 机器学习推理</strong>', '<code>PyTorch</code>、<code>pandas</code>、<code>scikit-learn</code>']
+      ['<strong>6. 判定</strong>', '基于锁定目录的规则;逐字节可复现,不使用训练模型']
     ]) + '<hr>' +
     '<h2>🌍 全球背景:为何重要</h2>' +
     '<ul><li><strong>世卫组织</strong> — 血红蛋白病(地中海贫血和镰状细胞贫血)被列为日益加重的全球遗传病负担:每年有数十万儿童出生时即患重型,携带者迁移使诊断需求扩展到传统地区之外。</li>' +
@@ -4866,13 +5007,15 @@
       ['<strong>食物中毒</strong>', '自限性(CPE;肉类及肉制品,"危险温度区" 5–60 °C)', 'cpe 确认,暴发流行病学分型'],
       ['<strong>坏死性肠炎</strong>', '抗生素 ± 手术', '确认 cpb 阳性 C 型']
     ]) + '<hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
-    tbl(['组件', '状态'], [['<strong>OnSiteSeq Perfringens Pipeline</strong>', '🟡 开发中']]) +
-    tbl(['模型', '目标任务'], [
-      ['<strong>CPF-Tox-Typer</strong>', '基于 cpa/cpb/etx/iap/cpe/netB 基因谱的毒素分型 (A–G)'],
-      ['<strong>CPF-Res-Detector</strong>', '基于基因组数据的耐药谱预测'],
-      ['<strong>CPF-Species-ID</strong>', '<em>C. perfringens</em> 与 <em>C. septicum</em> 及其他梭菌的鉴别']
-    ]) + '<hr>' +
+    '<h2>⚙️ 版本与模型</h2>' +
+    '<h3>主要工具</h3>' +
+    tbl(['组件', '状态'], [
+      ['<strong>注册表中的胶囊</strong>', '🔴 尚未发布 — 任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-184/">CAPS-184</a>']
+    ]) +
+    '<h3>此处哪些属于规则而非模型</h3>' +
+    '<p>这些结论都是确定性的 —— 基于锁定数据库的查找与带明示阈值的规则。它们可以逐项核对、逐字节复现,而在相同输入上训练模型并不会提高准确性:</p>' +
+    '<ul><li><strong>毒素基因</strong> — 依据锁定目录检索,附覆盖度控制与明确的 NO-CALL</li><li><strong>耐药标志物</strong> — 锁定版本的突变目录,每一条均附来源</li><li><strong>与近缘种的鉴别</strong> — 将这些参考序列作为显式阴性对照:「不是该菌种」必须是一个明确结论,而非默认值</li></ul>' +
+    '<hr>' +
     '<h2>🛠 技术架构:流程依赖与环境</h2>' +
     '<p>流程由 Snakemake 框架管理,运行于相互隔离的 Conda 环境中。</p>' +
     tbl(['流程阶段', '库与工具'], [
@@ -4880,7 +5023,7 @@
       ['<strong>2. 比对 (Mapping)</strong>', '<code>minimap2</code> — 梭菌参考序列面板(<em>C. perfringens</em>、<em>C. septicum</em>、<em>C. novyi</em> 等)'],
       ['<strong>3. 变异检测 (Variant Calling)</strong>', '<code>clair3</code>、<code>medaka</code>'],
       ['<strong>4. 毒素与 AMR 基因检出</strong>', '自建毒素与耐药基因数据库,兼容 CARD/ResFinder'],
-      ['<strong>5. 机器学习推理</strong>', '<code>PyTorch</code>、<code>pandas</code>、<code>scikit-learn</code>']
+      ['<strong>5. 判定</strong>', '基于锁定目录的规则;逐字节可复现,不使用训练模型']
     ]) + '<hr>' +
     '<h2>🌍 全球背景:为何重要</h2>' +
     '<ul><li><strong>分秒必争</strong> — 创伤与战伤中的气性坏疽仍是暴发性感染:蔓延速度约 15 厘米/小时,未经治疗致死率 67–100%,多数死亡发生在最初 24 小时内。现场测序 (Edge) 有望把获得基因组学答案的时间从数天缩短到数小时——这是研究方向 (RUO)。</li>' +
@@ -4951,13 +5094,15 @@
       ['<strong>bont PCR</strong>', '点状检测:无法给出基因簇结构和定位', '长读长可完整解析基因簇'],
       ['<strong>培养</strong>', '缓慢,需要厌氧和 BSL 条件', '无需培养直接从样本检测']
     ]) + '<hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
-    tbl(['组件', '状态'], [['<strong>OnSiteSeq Botulinum Pipeline</strong>', '🟡 开发中']]) +
-    tbl(['模型', '目标任务'], [
-      ['<strong>CBT-Tox-Serotyper</strong>', '基于 bont 基因的血清分型 (A–G) 并确定作用靶点 (SNAP-25 / VAMP / 突触融合蛋白)'],
-      ['<strong>CBT-Cluster-Resolver</strong>', '毒素基因簇 (ha/ntnh) 及其定位(染色体/质粒/噬菌体)的重建'],
-      ['<strong>CBT-Host-ID</strong>', '携带者鉴定:<em>C. botulinum</em>(I–IV 群)、<em>C. baratii</em>、<em>C. butyricum</em>']
-    ]) + '<hr>' +
+    '<h2>⚙️ 版本与模型</h2>' +
+    '<h3>主要工具</h3>' +
+    tbl(['组件', '状态'], [
+      ['<strong>注册表中的胶囊</strong>', '🔴 尚未发布 — 任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-184/">CAPS-184</a>']
+    ]) +
+    '<h3>此处哪些属于规则而非模型</h3>' +
+    '<p>这些结论都是确定性的 —— 基于锁定数据库的查找与带明示阈值的规则。它们可以逐项核对、逐字节复现,而在相同输入上训练模型并不会提高准确性:</p>' +
+    '<ul><li><strong>毒素基因</strong> — 依据锁定目录检索,附覆盖度控制与明确的 NO-CALL</li><li><strong>基因定位</strong> — 依据组装 contig 的上下文判断染色体、质粒或前噬菌体</li><li><strong>菌种</strong> — 与锁定参考序列组的 ANI 比较(真菌则用全长 ITS / D1–D2)</li></ul>' +
+    '<hr>' +
     '<h2>🛠 技术架构:流程依赖与环境</h2>' +
     '<p>流程由 Snakemake 框架管理,运行于相互隔离的 Conda 环境中。</p>' +
     tbl(['流程阶段', '库与工具'], [
@@ -4965,7 +5110,7 @@
       ['<strong>2. 比对 (Mapping)</strong>', '<code>minimap2</code> — bont A–G 参考面板 + 基因簇基因 (ntnh、ha) + 携带者基因组'],
       ['<strong>3. 变异检测 (Variant Calling)</strong>', '<code>clair3</code>、<code>medaka</code>'],
       ['<strong>4. bont 检测与基因簇分析</strong>', '自建 bont 血清型与基因簇基因数据库;基于长读长解析定位'],
-      ['<strong>5. 机器学习推理</strong>', '<code>PyTorch</code>、<code>pandas</code>、<code>scikit-learn</code>']
+      ['<strong>5. 判定</strong>', '基于锁定目录的规则;逐字节可复现,不使用训练模型']
     ]) + '<hr>' +
     '<h2>🌍 全球背景:为何重要</h2>' +
     '<ul><li><strong>抗毒素仅在最初几小时有效</strong> — BAT 只能中和循环中的毒素,实验室确诊每延迟一小时,预后就更差。现场 ONT 测序有望把从样本到基因组学答案的时间从数天缩短到数小时(研究方向,RUO)。</li>' +
@@ -5025,13 +5170,15 @@
       ['<strong>P. sordellii</strong>', '早期感染源控制(常需<strong>子宫切除</strong>)+ 克林霉素/青霉素 + 重症支持;无特异性抗毒素', 'tcsL/tcsH 检测证实毒素介导的休克 → 为激进感染源控制提供依据'],
       ['<strong>C. septicum</strong>', '急诊手术 + 青霉素/克林霉素;存活者<strong>必须排查肠道肿瘤</strong>', 'csa 检测 + 菌种鉴定 → 肿瘤警觉并转诊结肠镜']
     ]) + '<hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
-    tbl(['组件', '状态'], [['<strong>OnSiteSeq Sordellii/Septicum Pipeline</strong>', '🟡 开发中']]) +
-    tbl(['模型', '目标任务'], [
-      ['<strong>CST-Tox-Detector</strong>', '在原始读长中检测毒素基因 tcsL/tcsH/csa/nanS'],
-      ['<strong>CST-Species-ID</strong>', '<em>P. sordellii</em>、<em>C. septicum</em>、<em>C. perfringens</em> 及其他梭菌的鉴别'],
-      ['<strong>CST-Syndrome-Classifier</strong>', '根据检出谱对综合征(TSS/自发性坏疽)进行优先级排序']
-    ]) + '<hr>' +
+    '<h2>⚙️ 版本与模型</h2>' +
+    '<h3>主要工具</h3>' +
+    tbl(['组件', '状态'], [
+      ['<strong>注册表中的胶囊</strong>', '🔴 尚未发布 — 任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-184/">CAPS-184</a>']
+    ]) +
+    '<h3>此处哪些属于规则而非模型</h3>' +
+    '<p>这些结论都是确定性的 —— 基于锁定数据库的查找与带明示阈值的规则。它们可以逐项核对、逐字节复现,而在相同输入上训练模型并不会提高准确性:</p>' +
+    '<ul><li><strong>毒素基因</strong> — 依据锁定目录检索,附覆盖度控制与明确的 NO-CALL</li><li><strong>与近缘种的鉴别</strong> — 将这些参考序列作为显式阴性对照:「不是该菌种」必须是一个明确结论,而非默认值</li><li><strong>综合征与处置</strong> — 由临床医生决定:胶囊给出发现,而非诊断</li></ul>' +
+    '<hr>' +
     '<h2>🛠 技术架构:流程依赖与环境</h2>' +
     '<p>流程由 Snakemake 框架管理,运行于相互隔离的 Conda 环境中。</p>' +
     tbl(['流程阶段', '库与工具'], [
@@ -5039,7 +5186,7 @@
       ['<strong>2. 比对 (Mapping)</strong>', '<code>minimap2</code> — 梭菌参考序列面板(<em>P. sordellii</em>、<em>C. septicum</em>、<em>C. perfringens</em>、<em>C. novyi</em> 等)'],
       ['<strong>3. 变异检测 (Variant Calling)</strong>', '<code>clair3</code>、<code>medaka</code>'],
       ['<strong>4. 毒素基因检出</strong>', '自建毒素基因(tcsL、tcsH、nanS、csa)与种特异性标志物数据库'],
-      ['<strong>5. 机器学习推理</strong>', '<code>PyTorch</code>、<code>pandas</code>、<code>scikit-learn</code>']
+      ['<strong>5. 判定</strong>', '基于锁定目录的规则;逐字节可复现,不使用训练模型']
     ]) + '<hr>' +
     '<h2>🌍 全球背景:为何重要</h2>' +
     '<ul><li><strong>罕见 → 警觉性低</strong> — 两种综合征均罕见,诊断常在<strong>死后</strong>才做出:培养来不及,而临床表现(<em>P. sordellii</em> 的无发热休克)又不符合人们习惯的脓毒症图像。数小时内从血液/组织直接分子检测改变了这一等式。</li>' +
@@ -5091,13 +5238,15 @@
       ['<strong>血液</strong>', '是否存在超出肿瘤的全身播散?', '靶向检测菌株特异性标志物'],
       ['<strong>时间序列</strong>', '注射后细菌载量的动态', '菌株读长占比的定量评估']
     ]) + '<hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
-    tbl(['组件', '状态'], [['<strong>OnSiteSeq Novyi Pipeline</strong>', '🟡 开发中']]) +
-    tbl(['模型', '目标任务'], [
-      ['<strong>CNV-Strain-Passport</strong>', '菌株基因组护照验证:α-毒素位点状态、质粒、重排'],
-      ['<strong>CNV-Biodistribution</strong>', '在活检与血液的宏基因组背景中检测并定量 <em>C. novyi-NT</em> DNA'],
-      ['<strong>CNV-Contaminant-Guard</strong>', '治疗菌株批次中野生梭菌与杂菌污染的监控']
-    ]) + '<hr>' +
+    '<h2>⚙️ 版本与模型</h2>' +
+    '<h3>主要工具</h3>' +
+    tbl(['组件', '状态'], [
+      ['<strong>注册表中的胶囊</strong>', '🔴 尚未发布 — 任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-184/">CAPS-184</a>']
+    ]) +
+    '<h3>此处哪些属于规则而非模型</h3>' +
+    '<p>这些结论都是确定性的 —— 基于锁定数据库的查找与带明示阈值的规则。它们可以逐项核对、逐字节复现,而在相同输入上训练模型并不会提高准确性:</p>' +
+    '<ul><li><strong>菌株基因组档案</strong> — 与锁定参考比对:目标位点、质粒、重排</li><li><strong>样本组成</strong> — 基于锁定数据库的 k-mer 分类器(Kraken2、Bracken、sourmash),并非神经网络;必须给出人源读段比例与检出下限</li><li><strong>杂菌污染</strong> — 阴性对照与外源读段比例</li></ul>' +
+    '<hr>' +
     '<h2>🛠 技术架构:流程依赖与环境</h2>' +
     '<p>流程由 Snakemake 框架管理,运行于相互隔离的 Conda 环境中。</p>' +
     tbl(['流程阶段', '库与工具'], [
@@ -5106,7 +5255,7 @@
       ['<strong>3. 变异检测 (Variant Calling)</strong>', '<code>clair3</code>、<code>medaka</code>'],
       ['<strong>4. 菌株完整组装</strong>', '<code>flye</code> — 从长读长获得闭合染色体与质粒,用于基因组护照'],
       ['<strong>5. 菌株标志物检出</strong>', '自建菌株特异性标志物与 α-毒素缺失断点数据库'],
-      ['<strong>6. 机器学习推理</strong>', '<code>PyTorch</code>、<code>pandas</code>、<code>scikit-learn</code>']
+      ['<strong>6. 判定</strong>', '基于锁定目录的规则;逐字节可复现,不使用训练模型']
     ]) + '<hr>' +
     '<h2>🌍 全球背景:为何重要</h2>' +
     '<ul><li><strong>肿瘤细菌治疗的悠久历史</strong> — 用细菌对抗肿瘤的设想可追溯到 19 世纪末的“科利毒素”(Coley);如今该方向在新的基因组层面复兴:菌株被定向改造(如 <em>C. novyi-NT</em> 的 α-毒素缺失),而非“拿来即用”。</li>' +
@@ -5169,13 +5318,15 @@
       ['<strong>尸体处理</strong>', '焚烧或石灰深埋;排除炭疽后方可剖检'],
       ['<strong>畜群转移</strong>', '撤离受污染牧场,限制疫点内放牧']
     ]) + '<hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
-    tbl(['组件', '状态'], [['<strong>OnSiteSeq Chauvoei Pipeline</strong>', '🟡 开发中']]) +
-    tbl(['模型', '目标任务'], [
-      ['<strong>CCV-Species-ID</strong>', '<em>C. chauvoei</em> 与 <em>C. septicum</em>、<em>C. perfringens</em> 及其他梭菌的鉴别'],
-      ['<strong>CCV-Anthrax-RuleOut</strong>', '基于 cctA 与 pagA/cap 标志物的“气肿疽/炭疽/其他”分类器'],
-      ['<strong>CCV-Epi-Map</strong>', '分离株分子流行病学聚类与暴发疫点地图']
-    ]) + '<hr>' +
+    '<h2>⚙️ 版本与模型</h2>' +
+    '<h3>主要工具</h3>' +
+    tbl(['组件', '状态'], [
+      ['<strong>注册表中的胶囊</strong>', '🔴 尚未发布 — 任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-184/">CAPS-184</a>']
+    ]) +
+    '<h3>此处哪些属于规则而非模型</h3>' +
+    '<p>这些结论都是确定性的 —— 基于锁定数据库的查找与带明示阈值的规则。它们可以逐项核对、逐字节复现,而在相同输入上训练模型并不会提高准确性:</p>' +
+    '<ul><li><strong>菌种</strong> — 与锁定参考序列组的 ANI 比较(真菌则用全长 ITS / D1–D2)</li><li><strong>与近缘种的鉴别</strong> — 将这些参考序列作为显式阴性对照:「不是该菌种」必须是一个明确结论,而非默认值</li><li><strong>毒素基因</strong> — 依据锁定目录检索,附覆盖度控制与明确的 NO-CALL</li><li><strong>暴发聚集</strong> — 两两 SNP 距离与明示阈值;阈值由流行病学家决定,而非模型输出</li></ul>' +
+    '<hr>' +
     '<h2>🛠 技术架构:流程依赖与环境</h2>' +
     '<p>流程由 Snakemake 框架管理,运行于相互隔离的 Conda 环境中。</p>' +
     tbl(['流程阶段', '库与工具'], [
@@ -5183,7 +5334,7 @@
       ['<strong>2. 比对 (Mapping)</strong>', '<code>minimap2</code> — 梭菌参考序列面板(<em>C. chauvoei</em>、<em>C. septicum</em>、<em>C. perfringens</em> 等)+ <em>Bacillus anthracis</em>'],
       ['<strong>3. 变异检测 (Variant Calling)</strong>', '<code>clair3</code>、<code>medaka</code>'],
       ['<strong>4. 标志物检出</strong>', '自建种特异性标志物、cctA 基因与炭疽排除标志物 (pagA/cap) 数据库'],
-      ['<strong>5. 机器学习推理</strong>', '<code>PyTorch</code>、<code>pandas</code>、<code>scikit-learn</code>']
+      ['<strong>5. 判定</strong>', '基于锁定目录的规则;逐字节可复现,不使用训练模型']
     ]) + '<hr>' +
     '<h2>🌍 全球背景:为何重要</h2>' +
     '<ul><li><strong>剖检之前做决定</strong> — 牛猝死时,兽医部门的第一个问题永远是:是不是炭疽。两个方向的错误代价都高:误报意味着隔离与养殖场停摆,漏报意味着特别危险感染的扩散。现场快速分子鉴别(地区兽医实验室的 Flongle)把答案从数天缩短到数小时。</li>' +
@@ -5225,13 +5376,17 @@
       ['<strong>rpsJ</strong>', 'V57M', '四环素类(多西环素)'],
       ['<strong>blaTEM-1</strong>', '存在/缺失 (PPNG)', '青霉素类 — 质粒介导耐药']
     ]) + '<hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
-    tbl(['组件', '状态'], [['<strong>OnSiteSeq GC Pipeline</strong>', '🟡 开发中']]) +
-    tbl(['模型', '目标任务'], [
-      ['<strong>GC-Res-Detector</strong>', '基于 WGS 的 AMR 表型预测(全部抗生素类别)'],
-      ['<strong>GC-Typer</strong>', '计算机模拟 MLST(PubMLST NG-MAST / MLST 方案)+ GASP 分型'],
-      ['<strong>GC-NG-STAR</strong>', 'NG-STAR 分型 — GASP AMR 监测标准(penA/mtrR/porB/ponA/gyrA/parC/23S 谱)']
-    ]) + '<hr>' +
+    '<h2>⚙️ 版本与模型</h2>' +
+    '<h3>主要工具</h3>' +
+    tbl(['组件', '状态'], [
+      ['<strong>引擎 А — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a></strong>', '🟢 已发布(按菌株:菌种、MLST、耐药组、毒力)']
+    ]) +
+    '<h3>此处哪些属于规则而非模型</h3>' +
+    '<p>这些结论都是确定性的 —— 基于锁定数据库的查找与带明示阈值的规则。它们可以逐项核对、逐字节复现,而在相同输入上训练模型并不会提高准确性:</p>' +
+    '<ul><li><strong>耐药标志物</strong> — 锁定版本的突变目录,每一条均附来源</li><li><strong>MLST 与克隆复合群</strong> — 在 PubMLST 方案中查找等位基因型,而非分类</li><li><strong>NG-STAR</strong> — 同样是与已发表监测方案的型别比对</li></ul>' +
+    '<h3>何处真正需要模型</h3>' +
+    '<p>训练模型只在目录沉默之处才有价值:结核病项目正是如此 — <a href="/ml/tub/">TB-Res v3</a> 在 WHO 目录之上叠加了基于 CRyPTIC 集合训练的逻辑回归。对本病原体,我们没有同等规模的「基因型—表型」标注集合,因此本卡片上也没有模型:有了集合才会有模型,并附带指标与外部验证。</p>' +
+    '<hr>' +
     '<h2>🛠 技术架构:流程依赖与环境</h2>' +
     tbl(['流程阶段', '库与工具'], [
       ['<strong>1. 质量控制 (QC)</strong>', '<code>porechop_abi</code>、<code>NanoFilt</code>、<code>pigz</code>'],
@@ -5239,7 +5394,7 @@
       ['<strong>3. 变异检测 (Variant Calling)</strong>', '<code>clair3 ≥1.0.4</code>、<code>medaka</code>'],
       ['<strong>4. AMR 基因检出</strong>', '<code>AMRFinderPlus</code> (NCBI)、<code>abricate</code> (CARD, Resfinder)'],
       ['<strong>5. MLST 分型</strong>', '<code>mlst</code>(PubMLST N. gonorrhoeae 方案)+ <strong>NG-STAR</strong> 分型(GASP 标准)'],
-      ['<strong>6. 机器学习推理</strong>', '<code>PyTorch</code>、<code>pandas</code>、<code>scikit-learn</code>']
+      ['<strong>6. 判定</strong>', '基于锁定目录的规则;逐字节可复现,不使用训练模型']
     ]) + '<hr>' +
     '<h2>🌍 全球背景</h2>' +
     '<ul><li><strong>WHO GASP</strong> — 淋病全球抗菌药物监测规划覆盖 70 多个国家的耐药趋势;头孢曲松 MIC 升高是关键信号。</li>' +
@@ -5303,15 +5458,17 @@
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🟡 <strong>开发中</strong>'],
       ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🔴 不可用']
     ]) + '<hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
-    tbl(['组件', '状态'], [['<strong>OnSiteSeq HPV Pipeline</strong>', '🟡 开发中']]) +
-    '<h3>规划中的机器学习模型</h3>' +
-    tbl(['模型', '目标任务'], [
-      ['<strong>HPV-Genotyper</strong>', '基于 L1 的 HPV 基因型分类(沿用 HIV-1-M 亚型架构:CNN + Self-Attention)'],
-      ['<strong>HPV-Integration-Caller</strong>', '基于嵌合读长的整合位点检测与定位'],
-      ['<strong>HPV-Methyl-Triage</strong>', '基于宿主与病毒甲基化模式的 CIN2+ 风险评分']
+    '<h2>⚙️ 版本与模型</h2>' +
+    '<h3>主要工具</h3>' +
+    tbl(['组件', '状态'], [
+      ['<strong>注册表中的胶囊</strong>', '🔴 尚未发布 — 任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-166/">CAPS-166</a>']
     ]) +
-    '<p>计划在开放的 <strong>PaVE (Papillomavirus Episteme, NCBI)</strong> 与 <strong>TCGA-CESC</strong>(甲基化与整合)数据库上训练,并在俄罗斯临床样本上验证。</p><hr>' +
+    '<h3>此处哪些属于规则而非模型</h3>' +
+    '<p>这些结论都是确定性的 —— 基于锁定数据库的查找与带明示阈值的规则。它们可以逐项核对、逐字节复现,而在相同输入上训练模型并不会提高准确性:</p>' +
+    '<ul><li><strong>基因型</strong> — 与锁定的基因型参考序列集比较</li><li><strong>整合位点</strong> — 病毒—宿主嵌合读段,属于比对问题</li></ul>' +
+    '<h3>何处真正需要模型</h3>' +
+    '<p>此处只有一项任务适合训练模型 —— <strong>甲基化分流</strong>:依据病毒与宿主甲基化模式判断 CIN2+ 风险无法写成规则,且已有公开发表的分类器。L1 基因分型与整合位点检测与此无关。自建模型需要带组织学结局的队列,我们目前没有。</p>' +
+    '<hr>' +
     '<h2>🛠 技术架构:流程依赖与环境</h2>' +
     tbl(['流程阶段', '库与工具'], [
       ['<strong>1. 质量控制 (QC)</strong>', '<code>porechop_abi</code>、<code>NanoFilt</code>、<code>pigz</code>'],
@@ -5319,7 +5476,7 @@
       ['<strong>3. 基因分型 / 一致性序列</strong>', '<code>medaka</code>、<code>samtools</code>、自建 L1 基因型数据库'],
       ['<strong>4. 整合检测</strong>', '断裂/嵌合"病毒–宿主"读长搜索(<code>pysam</code>,自研 caller)'],
       ['<strong>5. 甲基化</strong>', '<code>Dorado</code>(5mC/5hmC 修饰)、<code>modkit</code>'],
-      ['<strong>6. 机器学习推理</strong>', '<code>PyTorch</code>、<code>BioPython</code>、<code>pandas</code>、<code>scikit-learn</code>']
+      ['<strong>6. 判定</strong>', '基于锁定目录的规则;逐字节可复现,不使用训练模型']
     ]) + '<hr>' +
     '<h2>🌍 为何重要:在没有筛查的地方做筛查</h2>' +
     '<ul><li><strong>GLOBOCAN 2020</strong> — 全球每年约 <strong>60.4 万新发</strong>宫颈癌病例和 <strong>34.2 万死亡</strong>;女性第四大常见癌症。然而它是少数可完全预防的癌症之一。</li>' +
@@ -5504,13 +5661,18 @@
       ['<strong>nimB</strong>', '甲硝唑还原酶', '甲硝唑(CDI 一线治疗)'],
       ['<strong>vanB</strong>', '细胞壁靶点修饰', '万古霉素(也是一线用药)— 罕见但关键']
     ]) + '<hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
-    tbl(['组件', '状态'], [['<strong>OnSiteSeq CDI Pipeline</strong>', '🟡 开发中']]) +
-    tbl(['模型', '目标任务'], [
-      ['<strong>CDI-Toxin-Classifier</strong>', '毒素谱分类(tcdA/B+/-、cdtA/B+/-)'],
-      ['<strong>CDI-Res-Detector</strong>', '基于 WGS 的 AMR 表型预测'],
-      ['<strong>CDI-Ribotyper</strong>', '计算机模拟 PCR 核糖体分型(RT027/RT078/RT014 等)']
-    ]) + '<hr>' +
+    '<h2>⚙️ 版本与模型</h2>' +
+    '<h3>主要工具</h3>' +
+    tbl(['组件', '状态'], [
+      ['<strong>引擎 А — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a></strong>', '🟢 已发布(按菌株:菌种、MLST、耐药组、毒力)'],
+      ['<strong>毒素型与核糖体分型</strong>', '🟡 胶囊尚未覆盖 — 任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-164/">CAPS-164</a>']
+    ]) +
+    '<h3>此处哪些属于规则而非模型</h3>' +
+    '<p>这些结论都是确定性的 —— 基于锁定数据库的查找与带明示阈值的规则。它们可以逐项核对、逐字节复现,而在相同输入上训练模型并不会提高准确性:</p>' +
+    '<ul><li><strong>毒素基因</strong> — 依据锁定目录检索,附覆盖度控制与明确的 NO-CALL</li><li><strong>毒素型与核糖体分型</strong> — 已知基因、缺失与变异的组合,通过对应表得出</li><li><strong>耐药标志物</strong> — 锁定版本的突变目录,每一条均附来源</li><li><strong>MLST 与克隆复合群</strong> — 在 PubMLST 方案中查找等位基因型,而非分类</li></ul>' +
+    '<h3>何处真正需要模型</h3>' +
+    '<p>训练模型只在目录沉默之处才有价值:结核病项目正是如此 — <a href="/ml/tub/">TB-Res v3</a> 在 WHO 目录之上叠加了基于 CRyPTIC 集合训练的逻辑回归。对本病原体,我们没有同等规模的「基因型—表型」标注集合,因此本卡片上也没有模型:有了集合才会有模型,并附带指标与外部验证。</p>' +
+    '<hr>' +
     '<h2>🛠 技术架构:流程依赖与环境</h2>' +
     tbl(['流程阶段', '库与工具'], [
       ['<strong>1. 质量控制 (QC)</strong>', '<code>porechop_abi</code>、<code>NanoFilt</code>'],
@@ -5518,7 +5680,7 @@
       ['<strong>3. 毒素基因检出</strong>', '<code>abricate</code>(VFDB,自建毒素数据库)'],
       ['<strong>4. AMR 基因</strong>', '<code>AMRFinderPlus</code> (NCBI)、<code>abricate</code> (CARD, Resfinder)'],
       ['<strong>5. 核糖体分型</strong>', '计算机模拟 PCR + ML 分类器(RT027/RT078)'],
-      ['<strong>6. 机器学习推理</strong>', '<code>PyTorch</code>、<code>pandas</code>、<code>scikit-learn</code>']
+      ['<strong>6. 判定</strong>', '基于锁定目录的规则;逐字节可复现,不使用训练模型']
     ]) + '<hr>' +
     '<h2>🌍 全球背景</h2>' +
     '<ul><li><strong>WHO</strong> — 艰难梭菌是全球最严重的抗生素相关性感染威胁之一;RT027/NAP1/BI — 大流行高毒力克隆株。</li>' +
@@ -5605,13 +5767,17 @@
       ['<strong>万古霉素治疗失败</strong>', '疑似 hVISA/VISA — 及时换用利奈唑胺或达托霉素'],
       ['<strong>去定植失败</strong>', 'mupA → 高水平莫匹罗星耐药,更换方案']
     ]) + '<hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
-    tbl(['组件', '状态'], [['<strong>OnSiteSeq SA Pipeline</strong>', '🟡 开发中']]) +
-    tbl(['模型', '目标任务'], [
-      ['<strong>SA-Res-Detector</strong>', '基于 WGS 的 AMR 表型预测(全部抗生素类别)'],
-      ['<strong>SA-Virulence-Classifier</strong>', '毒力谱分类(PVL+/-、生物膜+/-)'],
-      ['<strong>SA-Typer</strong>', '计算机模拟 MLST 与 SCCmec 分型(CC8/USA300、CC5、CC22、CC398)']
-    ]) + '<hr>' +
+    '<h2>⚙️ 版本与模型</h2>' +
+    '<h3>主要工具</h3>' +
+    tbl(['组件', '状态'], [
+      ['<strong>引擎 А — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a></strong>', '🟢 已发布(按菌株:菌种、MLST、耐药组、毒力)']
+    ]) +
+    '<h3>此处哪些属于规则而非模型</h3>' +
+    '<p>这些结论都是确定性的 —— 基于锁定数据库的查找与带明示阈值的规则。它们可以逐项核对、逐字节复现,而在相同输入上训练模型并不会提高准确性:</p>' +
+    '<ul><li><strong>耐药标志物</strong> — 锁定版本的突变目录,每一条均附来源</li><li><strong>MLST 与克隆复合群</strong> — 在 PubMLST 方案中查找等位基因型,而非分类</li><li><strong>spa 与 SCCmec 分型</strong> — 与锁定版本的型别方案比对</li><li><strong>毒力谱</strong> — 同样是基因目录检索,不作「风险多高」的解读</li></ul>' +
+    '<h3>何处真正需要模型</h3>' +
+    '<p>训练模型只在目录沉默之处才有价值:结核病项目正是如此 — <a href="/ml/tub/">TB-Res v3</a> 在 WHO 目录之上叠加了基于 CRyPTIC 集合训练的逻辑回归。对本病原体,我们没有同等规模的「基因型—表型」标注集合,因此本卡片上也没有模型:有了集合才会有模型,并附带指标与外部验证。</p>' +
+    '<hr>' +
     '<h2>🛠 技术架构:流程依赖与环境</h2>' +
     tbl(['流程阶段', '库与工具'], [
       ['<strong>1. 质量控制 (QC)</strong>', '<code>porechop_abi</code>、<code>NanoFilt</code>、<code>pigz</code>'],
@@ -5619,7 +5785,7 @@
       ['<strong>3. 变异检测 (Variant Calling)</strong>', '<code>clair3 ≥1.0.4</code>、<code>medaka</code>'],
       ['<strong>4. AMR 与毒力基因检出</strong>', '<code>AMRFinderPlus</code> (NCBI)、<code>abricate</code> (CARD, Resfinder, VFDB)'],
       ['<strong>5. SCCmec、MLST 与 spa 分型</strong>', '<code>sccmec</code> (SCCmecFinder)、<code>mlst</code> (PubMLST S. aureus)、<code>spaTyper</code>'],
-      ['<strong>6. 机器学习推理</strong>', '<code>PyTorch</code>、<code>pandas</code>、<code>scikit-learn</code>']
+      ['<strong>6. 判定</strong>', '基于锁定目录的规则;逐字节可复现,不使用训练模型']
     ]) + '<hr>' +
     '<h2>🌍 全球背景</h2>' +
     '<ul><li><strong>WHO,2017</strong> — MRSA 列入重点病原体名单(高优先级类别)。</li>' +
@@ -5672,13 +5838,15 @@
     '<h2>💉 疫苗学与监测</h2>' +
     '<p>亚型分型与抗原分析数据直接汇入 <strong>WHO GISRS</strong>(>150 个国家中心),用于季节性疫苗株选择。对流行毒株的本地监测既是对全球体系的贡献,也能对疫苗株与流行株不匹配提供早期预警。另一条独立战线是<strong>高致病性禽流感 (H5N1、H5N8) 监测</strong>:在人源样本中检出携带禽源节段的重配株是流行病学预警信号。</p>' +
     '<p>流感与其他呼吸道病毒(RSV、鼻病毒、SARS-CoV-2)的宏基因组鉴别,请参阅 <a href="/flu/">OnSiteSeq 急性呼吸道病毒感染流程</a>。</p><hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
-    tbl(['组件', '状态'], [['<strong>OnSiteSeq Flu-Track Pipeline</strong>', '🟡 开发中']]) +
-    tbl(['模型', '目标任务'], [
-      ['<strong>Flu-Subtyper</strong>', '基于 WGS 的 HA/NA 亚型分型(H1N1pdm09/H3N2,B 型 Victoria/Yamagata)'],
-      ['<strong>Flu-Reassort-Detector</strong>', '重配节段检测(PanG 图比对)'],
-      ['<strong>Flu-Res-Detector</strong>', '奥司他韦与玛巴洛沙韦耐药预测']
-    ]) + '<hr>' +
+    '<h2>⚙️ 版本与模型</h2>' +
+    '<h3>主要工具</h3>' +
+    tbl(['组件', '状态'], [
+      ['<strong>注册表中的胶囊</strong>', '🔴 尚未发布 — 任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-182/">CAPS-182</a>']
+    ]) +
+    '<h3>此处哪些属于规则而非模型</h3>' +
+    '<p>这些结论都是确定性的 —— 基于锁定数据库的查找与带明示阈值的规则。它们可以逐项核对、逐字节复现,而在相同输入上训练模型并不会提高准确性:</p>' +
+    '<ul><li><strong>读段归属到各节段</strong> — 比对到节段参考序列</li><li><strong>谱系、变异株、分支</strong> — 在已发表进化树上(pangolin、Nextclade)按锁定版本数据库归类</li><li><strong>基因重组</strong> — 各节段归类之间的不一致,即基于结论的规则</li><li><strong>耐药标志物</strong> — 锁定版本的突变目录,每一条均附来源</li></ul>' +
+    '<hr>' +
     '<h2>🛠 技术架构:流程依赖与环境</h2>' +
     tbl(['流程阶段', '库与工具'], [
       ['<strong>1. 质量控制 (QC)</strong>', '<code>porechop_abi</code>、<code>NanoFilt</code>、<code>pigz</code>'],
@@ -5687,7 +5855,7 @@
       ['<strong>4. 变异检测 (Variant Calling)</strong>', '<code>clair3</code>、<code>medaka</code>'],
       ['<strong>5. 进化枝分类</strong>', '<code>Nextclade</code>(甲/乙型流感进化枝,抗原匹配评估)'],
       ['<strong>6. 耐药注释</strong>', '自建 NA/PA/M2 突变数据库 + <code>snpEff</code>'],
-      ['<strong>7. 机器学习推理</strong>', '<code>PyTorch</code>、<code>pandas</code>、<code>scikit-learn</code>']
+      ['<strong>7. 判定</strong>', '基于锁定目录的规则;逐字节可复现,不使用训练模型']
     ]) + '<hr>' +
     '<h2>🌍 全球背景</h2>' +
     '<ul><li><strong>WHO GISRS</strong> — 根据流行毒株数据确定每年的疫苗组成;基因组监测是该体系的基石。</li>' +
@@ -5729,12 +5897,15 @@
     '<p><em>hrp2</em> 和 <em>hrp3</em> 缺失会使寄生虫对基于 HRP2 的快速诊断试条 (RDT) "隐形" — 真实感染却出现假阴性结果。纳米孔长读长无需基因组组装即可直接检测这些缺失。报告包含 <em>hrp2/hrp3</em> 状态及临床解读:存在缺失时,RDT 阴性不能排除疟疾 — 应进行 PCR/镜检。</p>' +
     '<h3>虫种鉴定</h3>' +
     '<p>除 <em>恶性疟原虫</em>外,流程还可通过 18S rRNA 位点区分 <em>间日疟原虫</em>、<em>卵形疟原虫</em>、<em>三日疟原虫</em>和人兽共患的 <em>诺氏疟原虫</em> — 虫种决定治疗方案(对间日疟/卵形疟,必须结合 G6PD 状态使用伯氨喹抗复发治疗)。</p><hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
-    tbl(['组件', '状态'], [['<strong>OnSiteSeq Malaria Pipeline</strong>', '🟡 开发中']]) +
-    tbl(['模型', '目标任务'], [
-      ['<strong>Malaria-Res-Detector</strong>', '基于 WHO 验证标志物 (k13 等) 的耐药预测'],
-      ['<strong>Malaria-Species-Typer</strong>', '基于 18S rRNA 的疟原虫虫种鉴定']
-    ]) + '<hr>' +
+    '<h2>⚙️ 版本与模型</h2>' +
+    '<h3>主要工具</h3>' +
+    tbl(['组件', '状态'], [
+      ['<strong>注册表中的胶囊</strong>', '🔴 尚未发布 — 任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-181/">CAPS-181</a>']
+    ]) +
+    '<h3>此处哪些属于规则而非模型</h3>' +
+    '<p>这些结论都是确定性的 —— 基于锁定数据库的查找与带明示阈值的规则。它们可以逐项核对、逐字节复现,而在相同输入上训练模型并不会提高准确性:</p>' +
+    '<ul><li><strong>菌种</strong> — 与锁定参考序列组的 ANI 比较(真菌则用全长 ITS / D1–D2)</li><li><strong>耐药标志物</strong> — 锁定版本的突变目录,每一条均附来源</li><li><strong>缺失与拷贝数</strong> — 覆盖度曲线与断裂读段;覆盖缺失必须如实报告为覆盖缺失</li></ul>' +
+    '<hr>' +
     '<h2>🛠 技术架构:流程依赖与环境</h2>' +
     tbl(['流程阶段', '库与工具'], [
       ['<strong>1. 质量控制 (QC)</strong>', '<code>porechop_abi</code>、<code>NanoFilt</code>、<code>pigz</code>'],
@@ -5743,7 +5914,7 @@
       ['<strong>4. 耐药注释</strong>', '自建 WHO 验证标志物数据库(k13/pfcrt/pfmdr1/dhfr/dhps)'],
       ['<strong>5. 缺失检测</strong>', '基于长读长的 <em>hrp2/hrp3</em> 位点覆盖度分析'],
       ['<strong>6. 虫种鉴定</strong>', '<code>minimap2</code> + 18S rRNA 面板分类'],
-      ['<strong>7. 机器学习推理</strong>', '<code>PyTorch</code>、<code>pandas</code>、<code>scikit-learn</code>']
+      ['<strong>7. 判定</strong>', '基于锁定目录的规则;逐字节可复现,不使用训练模型']
     ]) + '<hr>' +
     '<h2>🌍 全球背景</h2>' +
     '<ul><li><strong>WHO《世界疟疾报告》</strong> — 每年约 2.5 亿病例、约 60 万死亡;基因组耐药监测被列为优先事项。</li>' +
@@ -5809,13 +5980,15 @@
     '<li><strong>灵敏度阈值</strong> — 可靠检出与亚型分型要求病毒占读长 ≥ 0.1%(约 Ct ≤ 30–32);阴性结果不能排除低滴度感染。</li>' +
     '<li><strong>多样本混合</strong> — 每张 Flongle 2–4 个条形码样本,可将单样本成本控制在数千卢布。</li></ul>' +
     '<p><em>随着芯片产出和 ONT 化学体系准确度的提升,相同流程无需改动即可迁移到更深覆盖度 — 灵敏度阈值由运行配置决定,而非硬编码。</em></p><hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
-    tbl(['组件', '状态'], [['<strong>OnSiteSeq ARVI Pipeline</strong>', '🟡 开发中']]) +
-    tbl(['模型', '目标任务'], [
-      ['<strong>RespiVirus-Classifier</strong>', '病毒病原体的宏基因组分类(基于 k-mer 的 CNN)'],
-      ['<strong>Flu-Subtyper</strong>', '基于 WGS 的甲型 (H1N1/H3N2) 与乙型 (Victoria/Yamagata) 流感亚型分型'],
-      ['<strong>Flu-Res-Detector</strong>', '奥司他韦与玛巴洛沙韦耐药预测']
-    ]) + '<hr>' +
+    '<h2>⚙️ 版本与模型</h2>' +
+    '<h3>主要工具</h3>' +
+    tbl(['组件', '状态'], [
+      ['<strong>注册表中的胶囊</strong>', '🔴 尚未发布 — 任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-179/">CAPS-179</a>']
+    ]) +
+    '<h3>此处哪些属于规则而非模型</h3>' +
+    '<p>这些结论都是确定性的 —— 基于锁定数据库的查找与带明示阈值的规则。它们可以逐项核对、逐字节复现,而在相同输入上训练模型并不会提高准确性:</p>' +
+    '<ul><li><strong>样本组成</strong> — 基于锁定数据库的 k-mer 分类器(Kraken2、Bracken、sourmash),并非神经网络;必须给出人源读段比例与检出下限</li><li><strong>谱系、变异株、分支</strong> — 在已发表进化树上(pangolin、Nextclade)按锁定版本数据库归类</li><li><strong>耐药标志物</strong> — 锁定版本的突变目录,每一条均附来源</li></ul>' +
+    '<hr>' +
     '<h2>🛠 技术架构:流程依赖与环境</h2>' +
     tbl(['流程阶段', '库与工具'], [
       ['<strong>1. 质量控制 (QC)</strong>', '<code>porechop_abi</code>、<code>NanoFilt</code>、<code>pigz</code>'],
@@ -5824,7 +5997,7 @@
       ['<strong>4. 靶向比对</strong>', '<code>minimap2</code> 比对至已检出病原体的参考序列'],
       ['<strong>5. 流感亚型分型</strong>', '<code>IRMA</code>(迭代优化宏组装器,CDC)'],
       ['<strong>6. 耐药注释</strong>', '自建 NA/PA/M2 突变数据库 + <code>snpEff</code>'],
-      ['<strong>7. 机器学习推理</strong>', '<code>PyTorch</code>、<code>pandas</code>、<code>scikit-learn</code>']
+      ['<strong>7. 判定</strong>', '基于锁定目录的规则;逐字节可复现,不使用训练模型']
     ]) + '<hr>' +
     '<h2>🌍 全球背景</h2>' +
     '<ul><li><strong>WHO</strong> — 全球流感监测与应对系统 (GISRS) 包含 150 多个国家中心;流行毒株数据决定每年的疫苗组成。</li>' +
@@ -5880,12 +6053,15 @@
     '<li><strong>AMR 标志物</strong> — 耐药基因仅在覆盖度足够时报告:"未检出"意味着灵敏度极限,而非确认敏感;报告中相应注明"AMR 谱未确定"。</li>' +
     '<li><strong>多样本混合</strong> — 每张 Flongle 2–4 个条形码样本,可将单样本成本控制在数千卢布。</li></ul>' +
     '<p><em>随着芯片产出和 ONT 化学体系准确度的提升,相同流程无需改动即可迁移到更深覆盖度 — 灵敏度阈值由运行配置决定,而非硬编码。</em></p><hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
-    tbl(['组件', '状态'], [['<strong>OnSiteSeq ARI Pipeline</strong>', '🟡 开发中']]) +
-    tbl(['模型', '目标任务'], [
-      ['<strong>BactResp-Classifier</strong>', '细菌病原体的宏基因组分类(基于 k-mer)'],
-      ['<strong>BactResp-Res-Detector</strong>', '基于宏基因组数据的 AMR 表型预测']
-    ]) + '<hr>' +
+    '<h2>⚙️ 版本与模型</h2>' +
+    '<h3>主要工具</h3>' +
+    tbl(['组件', '状态'], [
+      ['<strong>注册表中的胶囊</strong>', '🔴 尚未发布 — 任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-180/">CAPS-180</a>']
+    ]) +
+    '<h3>此处哪些属于规则而非模型</h3>' +
+    '<p>这些结论都是确定性的 —— 基于锁定数据库的查找与带明示阈值的规则。它们可以逐项核对、逐字节复现,而在相同输入上训练模型并不会提高准确性:</p>' +
+    '<ul><li><strong>样本组成</strong> — 基于锁定数据库的 k-mer 分类器(Kraken2、Bracken、sourmash),并非神经网络;必须给出人源读段比例与检出下限</li><li><strong>耐药标志物</strong> — 锁定版本的突变目录,每一条均附来源</li><li><strong>基于荚膜位点的血清型</strong> — 将组装位点与锁定版本的血清型数据库比对</li></ul>' +
+    '<hr>' +
     '<h2>🛠 技术架构:流程依赖与环境</h2>' +
     tbl(['流程阶段', '库与工具'], [
       ['<strong>1. 质量控制 (QC)</strong>', '<code>porechop_abi</code>、<code>NanoFilt</code>、<code>pigz</code>'],
@@ -5893,7 +6069,7 @@
       ['<strong>3. 宏基因组分类</strong>', '<code>Kraken2</code> + <code>Bracken</code>(RefSeq 细菌数据库)'],
       ['<strong>4. AMR 基因检出</strong>', '<code>AMRFinderPlus</code> (NCBI)、<code>abricate</code> (CARD, Resfinder)'],
       ['<strong>5. MLST 分型</strong>', '<code>mlst</code>(已检出菌种的 PubMLST 方案)'],
-      ['<strong>6. 机器学习推理</strong>', '<code>PyTorch</code>、<code>pandas</code>、<code>scikit-learn</code>']
+      ['<strong>6. 判定</strong>', '基于锁定目录的规则;逐字节可复现,不使用训练模型']
     ]) + '<hr>' +
     '<h2>🌍 全球背景</h2>' +
     '<ul><li><strong>WHO AMR 行动计划</strong> — 社区获得性肺炎是全球 AMR 相关死亡的主要原因之一。</li>' +
@@ -5939,20 +6115,24 @@
       ['<strong>β-微管蛋白</strong>', 'E198A/K/G、F200Y', 'MBC — 多菌灵、甲基硫菌灵 (FRAC 1)'],
       ['<strong>PiORP1</strong>(致病疫霉氧化固醇受体)', 'V1109L、G1105S', '对羧酸酰胺类杀菌剂的抗性']
     ]) + '<hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
-    tbl(['组件', '状态'], [['<strong>OnSiteSeq Phyto Pipeline</strong>', '🟡 开发中']]) +
-    tbl(['模型', '目标任务'], [
-      ['<strong>PlantPath-Classifier</strong>', '基于 ITS 的植物病原体宏基因组分类'],
-      ['<strong>FungRes-Detector</strong>', '杀菌剂抗性预测 (CYP51、SDHI、QoI 靶标)'],
-      ['<strong>Phyto-Subtyper</strong>', '致病疫霉基因型的分子分型']
-    ]) + '<hr>' +
+    '<h2>⚙️ 版本与模型</h2>' +
+    '<h3>主要工具</h3>' +
+    tbl(['组件', '状态'], [
+      ['<strong>各方向已迁至 <a href="/agro/">OnSiteSeq Agro</a></strong>', '🟡 按病原体分卡片,作为独立知识包']
+    ]) +
+    '<h3>此处哪些属于规则而非模型</h3>' +
+    '<p>这些结论都是确定性的 —— 基于锁定数据库的查找与带明示阈值的规则。它们可以逐项核对、逐字节复现,而在相同输入上训练模型并不会提高准确性:</p>' +
+    '<ul><li><strong>样本组成</strong> — 基于锁定数据库的 k-mer 分类器(Kraken2、Bracken、sourmash),并非神经网络;必须给出人源读段比例与检出下限</li><li><strong>耐药标志物</strong> — 锁定版本的突变目录,每一条均附来源</li><li><strong>定量</strong> — 病原体读段比例并控制基质,而非「感染严重程度」</li></ul>' +
+    '<h3>关于本页面</h3>' +
+    '<p>本页面是早期留下的概览页:各具体方向已迁至 <a href="/agro/">OnSiteSeq Agro</a>,并作为独立知识包按病原体分卡片推进。那里也能看到真正就绪的内容:稻瘟病(胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00016">CAPS-2026-00016</a>)与晚疫病 RUO 原型。</p>' +
+    '<hr>' +
     '<h2>🛠 技术架构:流程依赖与环境</h2>' +
     tbl(['流程阶段', '库与工具'], [
       ['<strong>1. 质量控制 (QC)</strong>', '<code>porechop_abi</code>、<code>NanoFilt</code>'],
       ['<strong>2. ITS 扩增子处理</strong>', '<code>minimap2</code>、自定义 ITS1/ITS2 引物修剪'],
       ['<strong>3. 分类学分类</strong>', '<code>Kraken2</code> + <code>Bracken</code>(UNITE ITS 数据库 + 自定义卵菌数据)'],
       ['<strong>4. 杀菌剂抗性突变检测</strong>', '<code>clair3</code> / <code>medaka</code> + 自定义 FRAC 突变数据库'],
-      ['<strong>5. 机器学习推理</strong>', '<code>PyTorch</code>、<code>pandas</code>、<code>scikit-learn</code>']
+      ['<strong>5. 判定</strong>', '基于锁定目录的规则;逐字节可复现,不使用训练模型']
     ]) + '<hr>' +
     '<h2>🌍 全球背景</h2>' +
     '<ul><li><strong>FRAC(杀菌剂抗性行动委员会)</strong> — 监测杀菌剂抗性的国际工作组;作用机制 (MoA) 分类与交互抗性分组是全球标准。</li>' +
@@ -5972,6 +6152,7 @@
     '<h2>说明</h2>' +
     '<p>致病疫霉(<em>Phytophthora infestans</em>)是马铃薯和番茄晚疫病的病原。不同群体具有不同克隆谱系、交配型和倍性。本面板测量特定位点的覆盖深度和等位基因比例,不利用两个基因推断全基因组倍性。</p>' +
     '<p>首个 OnSiteSeq Agro 知识包已在 <a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">onsiteseq_agro</a> 实现:<code>FASTQ → minimap2 → 同一性过滤 → samtools mpileup → JSON + HTML</code>。不使用 Clair3,因此不会移植水稻流程的单倍体假设。</p>' +
+    '<p><img src="/releases/agro-phytophthora/0.1.0/diagrams/flow.svg" alt="FASTQ 处理及 REF、ALT、MIX、OTHER、NO-CALL 和 REFERENCE_MISMATCH 分支示意图" style="max-width:100%"></p>' +
     '<ul><li><strong>输入:</strong> <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>;测序化学体系和碱基识别模型记录在研究元数据中。</li>' +
     '<li><strong>输出:</strong>符合 <code>onsiteseq-step-summary/1</code> 的 <code>results/summary.json</code>、逐样本 <code>results/summary/</code>、<code>results/calls/</code> 以及 <code>results/archive/</code> 中的研究用 HTML 报告。</li></ul><hr>' +
     '<h2>可用性</h2>' +
@@ -6346,13 +6527,14 @@
     '<li><strong>降解 DNA</strong> — 片段低于 150 bp 对扩增子方案是关键问题;长读长纳米孔读段通过 WGS 方法可部分补偿。</li>' +
     '<li><strong>概率性质</strong> — FDP 输出的是带概率的类别(如"棕色眼睛,P=0.87"),而非照片;结果是侦查情报,而非证据。</li>' +
     '<li><strong>群体校准</strong> — 模型基于特定队列训练;对混合祖源群体误差更高,报告中会相应注明。</li></ul><hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
-    tbl(['组件', '状态'], [['<strong>OnSiteSeq FDP Pipeline</strong>', '🟡 开发中']]) +
-    tbl(['模型', '目标任务'], [
-      ['<strong>HIrisPlex-Nano</strong>', '基于 HIrisPlex-S 标志物纳米孔读段的 EVC 预测'],
-      ['<strong>AIM-Classifier</strong>', '生物地理祖源分类(RF + NN 集成)'],
-      ['<strong>EpiAge-Nano</strong>', '基于纳米孔数据 CpG 甲基化的生物学年龄估计']
-    ]) + '<hr>' +
+    '<h2>⚙️ 版本与模型</h2>' +
+    '<h3>主要工具</h3>' +
+    tbl(['组件', '状态'], [
+      ['<strong>注册表中的胶囊</strong>', '🔴 尚未发布 — 任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-186/">CAPS-186</a>']
+    ]) +
+    '<h3>何处真正需要模型</h3>' +
+    '<p>这是唯一一张机器学习构成任务本身而非装饰的卡片:外貌、祖源与年龄的预测离不开训练模型。但即便如此,诚实的表述也不同:应当<strong>复现已发表模型</strong>(HIrisPlex-S、祖源标志物集成模型、表观遗传时钟)及其各自声明的区间与局限,而不是自创名称。该卡片本身的去向尚未确定:它有独立的法律与伦理框架,相关决定见任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-186/">CAPS-186</a>。</p>' +
+    '<hr>' +
     '<h2>🛠 技术架构:流程依赖与环境</h2>' +
     tbl(['流程阶段', '库与工具'], [
       ['<strong>1. 质量控制 (QC)</strong>', '<code>porechop_abi</code>、<code>NanoFilt</code>(针对降解 DNA 的设置)'],
@@ -6360,7 +6542,7 @@
       ['<strong>3. SNP 基因分型</strong>', '<code>clair3</code>、<code>medaka</code>(目标:HIrisPlex-S 与 AIMs 位点)'],
       ['<strong>4. 甲基化检测</strong>', '<code>modkit</code>(来自天然 DNA 的 Nanopore 5mC 模式)'],
       ['<strong>5. 性别(牙釉质蛋白基因)</strong>', '自定义 AMEL X/Y 覆盖度脚本'],
-      ['<strong>6. 机器学习推理</strong>', '<code>PyTorch</code>、<code>scikit-learn</code>(HIrisPlex-S 模型 + AIM 分类器)']
+      ['<strong>6. 机器学习推理</strong>', '<code>PyTorch</code>、<code>scikit-learn</code> — 复现已发表模型(HIrisPlex-S、祖源标志物集成模型、表观遗传时钟)及其声明的区间']
     ]) + '<hr>' +
     '<h2>⚖️ 法律与伦理背景</h2>' +
     tbl(['方面', '规范框架'], [
@@ -6738,14 +6920,18 @@
       ['<strong>利福平</strong>', '化学预防', '接触者的替代方案'],
       ['<strong>阿奇霉素</strong>', '化学预防', '喹诺酮耐药时的替代方案']
     ]) + '<hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
-    tbl(['组件', '状态'], [['<strong>OnSiteSeq Meningo Pipeline</strong>', '🟡 开发中']]) +
-    tbl(['模型', '目标任务'], [
-      ['<strong>Meningo-Serogroup</strong>', '直接从原始读长中基于荚膜位点确定血清群'],
-      ['<strong>Meningo-Res-Detector</strong>', '预测对青霉素和环丙沙星的耐药性'],
-      ['<strong>Meningo-MLST</strong>', '按 PubMLST 方案确定克隆复合体 (cc),用于流行病学监测']
+    '<h2>⚙️ 版本与模型</h2>' +
+    '<h3>主要工具</h3>' +
+    tbl(['组件', '状态'], [
+      ['<strong>引擎 А — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a></strong>', '🟢 已发布(按菌株:菌种、MLST、耐药组、毒力)'],
+      ['<strong>血清群</strong>', '🟡 胶囊尚未覆盖 — 任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-162/">CAPS-162</a>']
     ]) +
-    '<p>计划基于 <strong>PubMLST 奈瑟菌数据库</strong>(>50,000 个基因组)及国家脑膜炎球菌分离株收藏进行训练。</p><hr>' +
+    '<h3>此处哪些属于规则而非模型</h3>' +
+    '<p>这些结论都是确定性的 —— 基于锁定数据库的查找与带明示阈值的规则。它们可以逐项核对、逐字节复现,而在相同输入上训练模型并不会提高准确性:</p>' +
+    '<ul><li><strong>基于荚膜位点的血清型</strong> — 将组装位点与锁定版本的血清型数据库比对</li><li><strong>耐药标志物</strong> — 锁定版本的突变目录,每一条均附来源</li><li><strong>MLST 与克隆复合群</strong> — 在 PubMLST 方案中查找等位基因型,而非分类</li></ul>' +
+    '<h3>何处真正需要模型</h3>' +
+    '<p>训练模型只在目录沉默之处才有价值:结核病项目正是如此 — <a href="/ml/tub/">TB-Res v3</a> 在 WHO 目录之上叠加了基于 CRyPTIC 集合训练的逻辑回归。对本病原体,我们没有同等规模的「基因型—表型」标注集合,因此本卡片上也没有模型:有了集合才会有模型,并附带指标与外部验证。</p>' +
+    '<hr>' +
     '<h2>🛠 技术架构:流程依赖与环境</h2>' +
     '<p>流程由 Snakemake 框架管理,运行于隔离的 Conda 环境中。</p>' +
     tbl(['流程阶段', '库与工具'], [
@@ -6803,12 +6989,15 @@
       ['<strong>普那霉素</strong>', '链阳菌素类', '多重耐药时的备用方案(并非所有国家均可获得)'],
       ['<strong>米诺环素</strong>', '四环素类', '多重耐药时的替代方案']
     ]) + '<hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
-    tbl(['组件', '状态'], [['<strong>OnSiteSeq Mgen Pipeline</strong>', '🟡 开发中']]) +
-    tbl(['模型', '目标任务'], [
-      ['<strong>Mgen-Res-Detector</strong>', '基于突变谱预测大环内酯类和氟喹诺酮类耐药性'],
-      ['<strong>Mgen-Typing</strong>', '菌株基因分型与耐药克隆传播追踪']
-    ]) + '<hr>' +
+    '<h2>⚙️ 版本与模型</h2>' +
+    '<h3>主要工具</h3>' +
+    tbl(['组件', '状态'], [
+      ['<strong>注册表中的胶囊</strong>', '🔴 尚未发布 — 任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-176/">CAPS-176</a>']
+    ]) +
+    '<h3>此处哪些属于规则而非模型</h3>' +
+    '<p>这些结论都是确定性的 —— 基于锁定数据库的查找与带明示阈值的规则。它们可以逐项核对、逐字节复现,而在相同输入上训练模型并不会提高准确性:</p>' +
+    '<ul><li><strong>耐药标志物</strong> — 锁定版本的突变目录,每一条均附来源</li><li><strong>MLST 与克隆复合群</strong> — 在 PubMLST 方案中查找等位基因型,而非分类</li></ul>' +
+    '<hr>' +
     '<h2>🛠 技术架构:流程依赖与环境</h2>' +
     '<p>流程由 Snakemake 框架管理,运行于隔离的 Conda 环境中。</p>' +
     tbl(['流程阶段', '库与工具'], [
@@ -6816,7 +7005,7 @@
       ['<strong>2. 比对 (Mapping)</strong>', '<code>minimap2</code>(参考基因组:生殖支原体 G37)'],
       ['<strong>3. 变异检测 (Variant Calling)</strong>', '<code>clair3</code>、<code>medaka</code>'],
       ['<strong>4. 耐药注释</strong>', '自建突变数据库 23S rRNA/gyrA/parC'],
-      ['<strong>5. 机器学习推理</strong>', '<code>PyTorch</code>、<code>pandas</code>、<code>scikit-learn</code>']
+      ['<strong>5. 判定</strong>', '基于锁定目录的规则;逐字节可复现,不使用训练模型']
     ]) + '<hr>' +
     '<h2>🌍 全球背景</h2>' +
     '<ul><li><strong>耐药率 >50%</strong> — 澳大利亚、西欧和日本的<em>生殖支原体</em>大环内酯类耐药株比例已超过 50%;双重耐药(大环内酯类 + 氟喹诺酮类)正在上升。</li>' +
@@ -6861,11 +7050,13 @@
       ['<strong>多西环素</strong>', '四环素类', '青霉素过敏时的二线替代方案'],
       ['<strong>头孢曲松</strong>', '第三代头孢菌素', '神经梅毒时的替代方案']
     ]) + '<hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
-    '<p>我们持续改进流程和机器学习模型,以确保最高准确性。</p>' +
+    '<h2>⚙️ 版本与模型</h2>' +
     '<h3>核心工具</h3>' +
-    tbl(['组件', '当前版本'], [['<strong>OnSiteSeq Syphilis Pipeline</strong>', '<code>1.0</code>']]) +
-    '<h3>分析模块</h3>' +
+    tbl(['组件', '状态'], [
+      ['<strong>注册表中的胶囊</strong>', '🔴 尚未发布 — 任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-174/">CAPS-174</a>']
+    ]) +
+    '<h3>分析计划</h3>' +
+    '<p>以下是分析计划:胶囊应当给出哪些结论。版本号将随已发布的胶囊一同出现;目前这只是任务清单,而非已发布模块。它们都是确定性的 —— 目录、分型方案与带阈值的规则,此处没有训练模型。</p>' +
     tbl(['模块', '版本', '描述'], [
       ['<strong>T. pallidum MLST &amp; Genotyping</strong>', '<code>1.0</code>', '确定病原体的分子型别'],
       ['<strong>Macrolide Resistance Detection (23S rRNA)</strong>', '<code>1.1</code>', '检测与阿奇霉素耐药相关的 A2058G 和 A2059G 突变']
@@ -6939,10 +7130,14 @@
       ['<strong>环丙沙星</strong>', '氟喹诺酮类', '常见耐药;作为对照'],
       ['<strong>庆大霉素 / 阿米卡星</strong>', '氨基糖苷类', '无 armA/rmt 时可能有效']
     ]) + '<hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
+    '<h2>⚙️ 版本与模型</h2>' +
     '<h3>核心工具</h3>' +
-    tbl(['组件', '状态'], [['<strong>OnSiteSeq AB Pipeline</strong>', '🟡 开发中']]) +
-    '<h3>计划中的分析模块</h3>' +
+    tbl(['组件', '状态'], [
+      ['<strong>引擎 А — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a></strong>', '🟢 已发布(按菌株:菌种、MLST、耐药组、毒力)'],
+      ['<strong>OXA-51 与 ADC 前的 ISAba1 启动子插入</strong>', '🟡 胶囊尚未覆盖 — 任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-165/">CAPS-165</a>']
+    ]) +
+    '<h3>分析计划</h3>' +
+    '<p>以下是分析计划:胶囊应当给出哪些结论。版本号将随已发布的胶囊一同出现;目前这只是任务清单,而非已发布模块。它们都是确定性的 —— 目录、分型方案与带阈值的规则,此处没有训练模型。</p>' +
     tbl(['模块', '版本', '描述'], [
       ['<strong>AB-Carbapenemase-Detector</strong>', '<code>1.0</code>', '检测 OXA-23/40/58、NDM、VIM、IMP — 各类碳青霉烯酶'],
       ['<strong>AB-AMR-Profiler</strong>', '<code>1.0</code>', '覆盖 7 类抗生素的完整耐药谱'],
@@ -7032,10 +7227,13 @@
       ['<strong>黏菌素 / 多黏菌素 B</strong>', '多黏菌素类', '泛耐药时的最后手段'],
       ['<strong>氨曲南/阿维巴坦</strong>', '单环 β-内酰胺类 + 抑制剂', '对产 MBL 菌株有活性']
     ]) + '<hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
+    '<h2>⚙️ 版本与模型</h2>' +
     '<h3>核心工具</h3>' +
-    tbl(['组件', '状态'], [['<strong>OnSiteSeq PA Pipeline</strong>', '🟡 开发中']]) +
-    '<h3>计划中的分析模块</h3>' +
+    tbl(['组件', '状态'], [
+      ['<strong>引擎 А — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a></strong>', '🟢 已发布(按菌株:菌种、MLST、耐药组、毒力)']
+    ]) +
+    '<h3>分析计划</h3>' +
+    '<p>以下是分析计划:胶囊应当给出哪些结论。版本号将随已发布的胶囊一同出现;目前这只是任务清单,而非已发布模块。它们都是确定性的 —— 目录、分型方案与带阈值的规则,此处没有训练模型。</p>' +
     tbl(['模块', '版本', '描述'], [
       ['<strong>PA-Carbapenemase-Detector</strong>', '<code>1.0</code>', '检测 NDM、VIM、IMP、KPC、OXA — 各类 MBL 与丝氨酸碳青霉烯酶'],
       ['<strong>PA-Efflux-Profiler</strong>', '<code>1.0</code>', '分析外排泵调控因子 MexR、NfxB、MexT、MexZ 的突变'],
@@ -7113,11 +7311,13 @@
       ['<strong>克拉霉素</strong>', '大环内酯类', '与阿奇霉素交叉耐药'],
       ['<strong>阿莫西林</strong>', 'β-内酰胺类', '仅限妊娠期(疗效有限)']
     ]) + '<hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
-    '<p>我们持续改进流程和机器学习模型,以确保最高准确性。</p>' +
+    '<h2>⚙️ 版本与模型</h2>' +
     '<h3>核心工具</h3>' +
-    tbl(['组件', '状态'], [['<strong>OnSiteSeq Chlamydia Pipeline</strong>', '🟡 开发中']]) +
-    '<h3>计划中的分析模块</h3>' +
+    tbl(['组件', '状态'], [
+      ['<strong>注册表中的胶囊</strong>', '🔴 尚未发布 — 任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-175/">CAPS-175</a>']
+    ]) +
+    '<h3>分析计划</h3>' +
+    '<p>以下是分析计划:胶囊应当给出哪些结论。版本号将随已发布的胶囊一同出现;目前这只是任务清单,而非已发布模块。它们都是确定性的 —— 目录、分型方案与带阈值的规则,此处没有训练模型。</p>' +
     tbl(['模块', '版本', '描述'], [
       ['<strong>CT-Serovar-Typer</strong>', '<code>1.0</code>', '基于 <em>ompA</em> 基因(主要外膜蛋白)鉴定血清型(A–L3)'],
       ['<strong>CT-Resistance-Detector</strong>', '<code>1.0</code>', '检测大环内酯类(23S rRNA)和氟喹诺酮类(<em>gyrA</em>、<em>parC</em>)耐药突变'],
@@ -7186,13 +7386,17 @@
       ['<strong>染色体重复/非整倍体</strong>', '基因剂量改变', '二倍体念珠菌适应抗真菌药物的常见机制'],
       ['<strong>AMR 基因座 CNV</strong>', 'ERG11、CDR1/CDR2、MDR1 扩增', '无点突变的过表达——面向 SNV 的流程无法发现']
     ]) + '<hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
-    tbl(['组件', '状态'], [['<strong>OnSiteSeq Albicans Pipeline</strong>', '🟡 开发中']]) +
-    tbl(['模型', '目标任务'], [
-      ['<strong>CAL-Azole-Profiler</strong>', '基于 ERG11/UPC2/TAC1/MRR1 谱与 CNV 预测唑类耐药'],
-      ['<strong>CAL-FKS-Detector</strong>', '检测 FKS1 热点突变 (HS1/HS2)——棘白菌素耐药风险'],
-      ['<strong>CAL-Aneuploidy-Scanner</strong>', '基于覆盖度和结构变异识别非整倍体与 5L 等臂染色体']
-    ]) + '<hr>' +
+    '<h2>⚙️ 版本与模型</h2>' +
+    '<h3>主要工具</h3>' +
+    tbl(['组件', '状态'], [
+      ['<strong>注册表中的胶囊</strong>', '🔴 尚未发布 — 任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-183/">CAPS-183</a>']
+    ]) +
+    '<h3>此处哪些属于规则而非模型</h3>' +
+    '<p>这些结论都是确定性的 —— 基于锁定数据库的查找与带明示阈值的规则。它们可以逐项核对、逐字节复现,而在相同输入上训练模型并不会提高准确性:</p>' +
+    '<ul><li><strong>耐药标志物</strong> — 锁定版本的突变目录,每一条均附来源</li><li><strong>缺失与拷贝数</strong> — 覆盖度曲线与断裂读段;覆盖缺失必须如实报告为覆盖缺失</li><li><strong>菌种</strong> — 与锁定参考序列组的 ANI 比较(真菌则用全长 ITS / D1–D2)</li></ul>' +
+    '<h3>何处真正需要模型</h3>' +
+    '<p>训练模型只在目录沉默之处才有价值:结核病项目正是如此 — <a href="/ml/tub/">TB-Res v3</a> 在 WHO 目录之上叠加了基于 CRyPTIC 集合训练的逻辑回归。对本病原体,我们没有同等规模的「基因型—表型」标注集合,因此本卡片上也没有模型:有了集合才会有模型,并附带指标与外部验证。</p>' +
+    '<hr>' +
     '<h2>🛠 技术架构:流程依赖与环境</h2>' +
     '<p>流程由 Snakemake 框架管理,运行于相互隔离的 Conda 环境中。</p>' +
     tbl(['流程阶段', '库与工具'], [
@@ -7201,7 +7405,7 @@
       ['<strong>3. 变异检测 (Variant Calling)</strong>', '<code>clair3</code>、<code>medaka</code> — 带等位基因定相的 SNV/插入缺失'],
       ['<strong>4. 结构变异与 CNV</strong>', '<code>sniffles2</code>、<code>cuteSV</code> — SV、非整倍体、按染色体覆盖度分析(5L 等臂染色体)'],
       ['<strong>5. AMR 标志物检出</strong>', '自建靶标数据库:ERG11、FKS1 HS1/HS2、UPC2/TAC1/MRR1 GoF、生物膜标志物'],
-      ['<strong>6. 机器学习推理</strong>', '<code>PyTorch</code>、<code>pandas</code>、<code>scikit-learn</code>']
+      ['<strong>6. 判定</strong>', '基于锁定目录的规则;逐字节可复现,不使用训练模型']
     ]) + '<hr>' +
     '<h2>🌍 全球背景:为何重要</h2>' +
     '<ul><li><strong>ICU 念珠菌血症</strong> — 念珠菌所致血流感染在重症监护室院内感染中的占比不断上升;念珠菌血症死亡率高,延误充分的抗真菌治疗会恶化预后。数小时内获得基因组学答案,可在经验性用药错误累积之前调整策略。</li>' +
@@ -7262,13 +7466,17 @@
       ['<strong>治疗选择</strong>', 'AMR 谱(ERG11、FKS1)——默认排除氟康唑,核查棘白菌素风险'],
       ['<strong>流行病学监测</strong>', '进化分支判定 (I–VI)——输入性分离株还是本地流行']
     ]) + '<hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
-    tbl(['组件', '状态'], [['<strong>OnSiteSeq Auris Pipeline</strong>', '🟡 开发中']]) +
-    tbl(['模型', '目标任务'], [
-      ['<strong>CAU-Clade-Typer</strong>', '基于 SNP 谱判定进化分支 (I–VI)'],
-      ['<strong>CAU-Res-Detector</strong>', '基于基因组数据预测抗真菌药物耐药性(ERG11、FKS1)'],
-      ['<strong>CAU-Outbreak-Tracker</strong>', '基于 SNP 亲缘关系对暴发分离株聚类,用于流行病学调查']
-    ]) + '<hr>' +
+    '<h2>⚙️ 版本与模型</h2>' +
+    '<h3>主要工具</h3>' +
+    tbl(['组件', '状态'], [
+      ['<strong>注册表中的胶囊</strong>', '🔴 尚未发布 — 任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-172/">CAPS-172</a>']
+    ]) +
+    '<h3>此处哪些属于规则而非模型</h3>' +
+    '<p>这些结论都是确定性的 —— 基于锁定数据库的查找与带明示阈值的规则。它们可以逐项核对、逐字节复现,而在相同输入上训练模型并不会提高准确性:</p>' +
+    '<ul><li><strong>菌种</strong> — 与锁定参考序列组的 ANI 比较(真菌则用全长 ITS / D1–D2)</li><li><strong>进化分支与分子型</strong> — 相对于锁定分支参考序列的 SNP 位置</li><li><strong>耐药标志物</strong> — 锁定版本的突变目录,每一条均附来源</li><li><strong>暴发聚集</strong> — 两两 SNP 距离与明示阈值;阈值由流行病学家决定,而非模型输出</li></ul>' +
+    '<h3>何处真正需要模型</h3>' +
+    '<p>训练模型只在目录沉默之处才有价值:结核病项目正是如此 — <a href="/ml/tub/">TB-Res v3</a> 在 WHO 目录之上叠加了基于 CRyPTIC 集合训练的逻辑回归。对本病原体,我们没有同等规模的「基因型—表型」标注集合,因此本卡片上也没有模型:有了集合才会有模型,并附带指标与外部验证。</p>' +
+    '<hr>' +
     '<h2>🛠 技术架构:流程依赖与环境</h2>' +
     '<p>流程由 Snakemake 框架管理,运行于相互隔离的 Conda 环境中。</p>' +
     tbl(['流程阶段', '库与工具'], [
@@ -7276,7 +7484,7 @@
       ['<strong>2. 比对 (Mapping)</strong>', '<code>minimap2</code> — 耳念珠菌各分支 (I–VI) 及近缘物种参考序列,用于鉴别'],
       ['<strong>3. 变异检测 (Variant Calling)</strong>', '<code>clair3</code>、<code>medaka</code>'],
       ['<strong>4. 系统发育与聚类</strong>', '分离株亲缘关系 SNP 分析、进化树构建、自建分支数据库'],
-      ['<strong>5. 机器学习推理</strong>', '<code>PyTorch</code>、<code>pandas</code>、<code>scikit-learn</code>']
+      ['<strong>5. 判定</strong>', '基于锁定目录的规则;逐字节可复现,不使用训练模型']
     ]) +
     '<p>Oxford Nanopore 长读长还能获得<strong>分离株完整组装</strong>并检出短读长技术无法获得的<strong>结构变异</strong>。</p><hr>' +
     '<h2>🌍 全球背景:为何重要</h2>' +
@@ -7335,13 +7543,17 @@
       ['<strong>多重耐药分离株</strong>', '同时对唑类+棘白菌素类耐药', 'PDR1 + FKS 谱 → 为换用<strong>两性霉素 B</strong> 提供依据'],
       ['<strong>复发性念珠菌血症</strong>', '菌株持留还是再次感染', '比较连续分离株基因组:是否为同源菌株']
     ]) + '<hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
-    tbl(['组件', '状态'], [['<strong>OnSiteSeq Glabrata Pipeline</strong>', '🟡 开发中']]) +
-    tbl(['模型', '目标任务'], [
-      ['<strong>CGL-FKS-Caller</strong>', '检测 FKS1/FKS2 热点突变并预测棘白菌素耐药'],
-      ['<strong>CGL-Res-Evolution</strong>', '基于 PDR1/MSH2 谱和连续分离株动态预测耐药进化风险'],
-      ['<strong>CGL-Species-ID</strong>', '基于 ITS 和基因组特征的非白念珠菌菌种鉴定']
-    ]) + '<hr>' +
+    '<h2>⚙️ 版本与模型</h2>' +
+    '<h3>主要工具</h3>' +
+    tbl(['组件', '状态'], [
+      ['<strong>注册表中的胶囊</strong>', '🔴 尚未发布 — 任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-183/">CAPS-183</a>']
+    ]) +
+    '<h3>此处哪些属于规则而非模型</h3>' +
+    '<p>这些结论都是确定性的 —— 基于锁定数据库的查找与带明示阈值的规则。它们可以逐项核对、逐字节复现,而在相同输入上训练模型并不会提高准确性:</p>' +
+    '<ul><li><strong>耐药标志物</strong> — 锁定版本的突变目录,每一条均附来源</li><li><strong>菌种</strong> — 与锁定参考序列组的 ANI 比较(真菌则用全长 ITS / D1–D2)</li></ul>' +
+    '<h3>何处真正需要模型</h3>' +
+    '<p><strong>预测治疗期间的耐药演化</strong>是此处唯一适合建模的任务:结局取决于 PDR1、MSH2 突变子表型与药物压力的组合。但这需要同一患者的连续分离株及其结局,而非单个基因组;我们没有这样的集合。</p>' +
+    '<hr>' +
     '<h2>🛠 技术架构:流程依赖与环境</h2>' +
     '<p>流程由 Snakemake 框架管理,运行于相互隔离的 Conda 环境中。</p>' +
     tbl(['流程阶段', '库与工具'], [
@@ -7349,7 +7561,7 @@
       ['<strong>2. 比对 (Mapping)</strong>', '<code>minimap2</code> — 光滑念珠菌参考基因组 + 非白念珠菌物种面板'],
       ['<strong>3. 变异检测 (Variant Calling)</strong>', '<code>clair3</code>、<code>medaka</code> — PDR1/FKS1/FKS2/MSH2 的 SNP,基于长读长覆盖度的 CNV 控制'],
       ['<strong>4. 耐药靶标检出</strong>', '自建靶标数据库(PDR1、CDR1/CDR2、FKS1/FKS2、MSH2)+ 用于菌种鉴定的 ITS'],
-      ['<strong>5. 机器学习推理</strong>', '<code>PyTorch</code>、<code>pandas</code>、<code>scikit-learn</code>']
+      ['<strong>5. 判定</strong>', '基于锁定目录的规则;逐字节可复现,不使用训练模型']
     ]) + '<hr>' +
     '<h2>🌍 全球背景:为何重要</h2>' +
     '<ul><li><strong>向非白念珠菌转移</strong> — 发达国家中非白色念珠菌引起的念珠菌血症占比稳步上升,光滑念珠菌是这一转变的领头羊:按白色念珠菌设计的经验性方案越来越不够用。</li>' +
@@ -7399,13 +7611,15 @@
       ['<strong>来源</strong>', '将患者分离株与医护人员手和设备拭子比较', '定位储存宿主:医护人员的手 / 导管 / 肠外营养系统'],
       ['<strong>治疗</strong>', 'AMR 谱(ERG11、TAC1、FKS1)', '建议:Y132F 时用棘白菌素类;ERG11 野生型时用氟康唑']
     ]) + '<hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
-    tbl(['组件', '状态'], [['<strong>OnSiteSeq Parapsilosis Pipeline</strong>', '🟡 开发中']]) +
-    tbl(['模型', '目标任务'], [
-      ['<strong>CPAR-Species-ID</strong>', '基于 ITS 鉴别 <em>C. parapsilosis</em> / <em>C. orthopsilosis</em> / <em>C. metapsilosis</em> 复合体'],
-      ['<strong>CPAR-Res-Detector</strong>', '基于基因组数据预测耐药谱(ERG11 Y132F、TAC1、FKS1)'],
-      ['<strong>CPAR-Outbreak-Tracker</strong>', '暴发分离株 SNP 聚类与来源查找']
-    ]) + '<hr>' +
+    '<h2>⚙️ 版本与模型</h2>' +
+    '<h3>主要工具</h3>' +
+    tbl(['组件', '状态'], [
+      ['<strong>注册表中的胶囊</strong>', '🔴 尚未发布 — 任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-183/">CAPS-183</a>']
+    ]) +
+    '<h3>此处哪些属于规则而非模型</h3>' +
+    '<p>这些结论都是确定性的 —— 基于锁定数据库的查找与带明示阈值的规则。它们可以逐项核对、逐字节复现,而在相同输入上训练模型并不会提高准确性:</p>' +
+    '<ul><li><strong>菌种</strong> — 与锁定参考序列组的 ANI 比较(真菌则用全长 ITS / D1–D2)</li><li><strong>耐药标志物</strong> — 锁定版本的突变目录,每一条均附来源</li><li><strong>暴发聚集</strong> — 两两 SNP 距离与明示阈值;阈值由流行病学家决定,而非模型输出</li></ul>' +
+    '<hr>' +
     '<h2>🛠 技术架构:流程依赖与环境</h2>' +
     '<p>流程由 Snakemake 框架管理,运行于相互隔离的 Conda 环境中。</p>' +
     tbl(['流程阶段', '库与工具'], [
@@ -7413,7 +7627,7 @@
       ['<strong>2. 比对 (Mapping)</strong>', '<code>minimap2</code> — 物种复合体参考面板(<em>C. parapsilosis</em>、<em>C. orthopsilosis</em>、<em>C. metapsilosis</em>)'],
       ['<strong>3. 变异检测 (Variant Calling)</strong>', '<code>clair3</code>、<code>medaka</code> — 长读长上的完整基因与分离株组装'],
       ['<strong>4. AMR 标志物检出与 SNP 聚类</strong>', '自建标志物数据库(ERG11、TAC1、FKS1)与暴发分离株 SNP 聚类'],
-      ['<strong>5. 机器学习推理</strong>', '<code>PyTorch</code>、<code>pandas</code>、<code>scikit-learn</code>']
+      ['<strong>5. 判定</strong>', '基于锁定目录的规则;逐字节可复现,不使用训练模型']
     ]) + '<hr>' +
     '<h2>🌍 全球背景:为何重要</h2>' +
     '<ul><li><strong>新生儿 ICU</strong> — 新生儿科近平滑念珠菌暴发是文献中的常见主题:带中心静脉导管和肠外营养的早产儿是最高风险人群。基于 SNP 的克隆追踪能快速找到来源(医护人员的手、设备)并终止暴发。</li>' +
@@ -7467,13 +7681,15 @@
       ['<strong>ITS → <em>C. tropicalis</em>,ERG11 Y132F/A395T+</strong>', '可能存在唑类交叉耐药——优选棘白菌素', 'FKS1 谱 + 耐药克隆 SNP 聚类'],
       ['<strong>ITS → <em>C. tropicalis</em>,ERG11 野生型</strong>', '唑类仍是选择', '确认敏感背景,无 TAC1 过表达']
     ]) + '<hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
-    tbl(['组件', '状态'], [['<strong>OnSiteSeq Tropicalis Pipeline</strong>', '🟡 开发中']]) +
-    tbl(['模型', '目标任务'], [
-      ['<strong>CTR-Species-ID</strong>', '基于 ITS 的菌种鉴定:克鲁斯 vs 热带及与其他非白念珠菌鉴别'],
-      ['<strong>CTR-Azole-Res</strong>', '基于 ERG11 (Y132F/A395T) 和 TAC1 谱预测唑类交叉耐药'],
-      ['<strong>CTR-Clone-Tracker</strong>', 'SNP 聚类与耐药克隆传播追踪']
-    ]) + '<hr>' +
+    '<h2>⚙️ 版本与模型</h2>' +
+    '<h3>主要工具</h3>' +
+    tbl(['组件', '状态'], [
+      ['<strong>注册表中的胶囊</strong>', '🔴 尚未发布 — 任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-183/">CAPS-183</a>']
+    ]) +
+    '<h3>此处哪些属于规则而非模型</h3>' +
+    '<p>这些结论都是确定性的 —— 基于锁定数据库的查找与带明示阈值的规则。它们可以逐项核对、逐字节复现,而在相同输入上训练模型并不会提高准确性:</p>' +
+    '<ul><li><strong>菌种</strong> — 与锁定参考序列组的 ANI 比较(真菌则用全长 ITS / D1–D2)</li><li><strong>耐药标志物</strong> — 锁定版本的突变目录,每一条均附来源</li><li><strong>暴发聚集</strong> — 两两 SNP 距离与明示阈值;阈值由流行病学家决定,而非模型输出</li></ul>' +
+    '<hr>' +
     '<h2>🛠 技术架构:流程依赖与环境</h2>' +
     '<p>流程由 Snakemake 框架管理,运行于相互隔离的 Conda 环境中。</p>' +
     tbl(['流程阶段', '库与工具'], [
@@ -7481,7 +7697,7 @@
       ['<strong>2. 比对 (Mapping)</strong>', '<code>minimap2</code> — 热带念珠菌、克鲁斯念珠菌 (<em>P. kudriavzevii</em>) 及其他非白念珠菌参考面板'],
       ['<strong>3. 变异检测 (Variant Calling)</strong>', '<code>clair3</code>、<code>medaka</code>'],
       ['<strong>4. AMR 基因检出</strong>', '自建 ERG11/TAC1/FKS1 等位基因与 ITS 标志物数据库,兼容 CARD/ResFinder 格式'],
-      ['<strong>5. 机器学习推理</strong>', '<code>PyTorch</code>、<code>pandas</code>、<code>scikit-learn</code>']
+      ['<strong>5. 判定</strong>', '基于锁定目录的规则;逐字节可复现,不使用训练模型']
     ]) + '<hr>' +
     '<h2>🌍 全球背景:为何重要</h2>' +
     '<ul><li><strong>念珠菌血症菌种谱转变</strong> — 非白念珠菌占比稳步上升;在亚太地区热带念珠菌是念珠菌血症的领先病原之一,针对白色念珠菌的经验性氟康唑越来越脱靶。</li>' +
@@ -7534,13 +7750,15 @@
       ['<strong>"人–宠物"比对</strong>', '证明<em>厚皮马拉色菌</em>由某位员工的犬只人畜共患带入——是采取针对性措施而非关闭病房的依据'],
       ['<strong>与导管的关联</strong>', '血液分离株与导管尖端分离株的一致性证实导管相关真菌血症']
     ]) + '<hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
-    tbl(['组件', '状态'], [['<strong>OnSiteSeq Malassezia Pipeline</strong>', '🟡 开发中']]) +
-    tbl(['模型', '目标任务'], [
-      ['<strong>MAL-Species-ID</strong>', '基于全长 ITS + D1/D2 的菌种鉴定(覆盖该属全部约 18 个物种)'],
-      ['<strong>MAL-Azole-Res</strong>', '基于 ERG11 突变和外排泵特征预测唑类耐药'],
-      ['<strong>MAL-Outbreak-Tracer</strong>', '暴发分离株 SNP 聚类并评估源头(患者/员工/宠物)']
-    ]) + '<hr>' +
+    '<h2>⚙️ 版本与模型</h2>' +
+    '<h3>主要工具</h3>' +
+    tbl(['组件', '状态'], [
+      ['<strong>注册表中的胶囊</strong>', '🔴 尚未发布 — 任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-183/">CAPS-183</a>']
+    ]) +
+    '<h3>此处哪些属于规则而非模型</h3>' +
+    '<p>这些结论都是确定性的 —— 基于锁定数据库的查找与带明示阈值的规则。它们可以逐项核对、逐字节复现,而在相同输入上训练模型并不会提高准确性:</p>' +
+    '<ul><li><strong>菌种</strong> — 与锁定参考序列组的 ANI 比较(真菌则用全长 ITS / D1–D2)</li><li><strong>耐药标志物</strong> — 锁定版本的突变目录,每一条均附来源</li><li><strong>暴发聚集</strong> — 两两 SNP 距离与明示阈值;阈值由流行病学家决定,而非模型输出</li></ul>' +
+    '<hr>' +
     '<h2>🛠 技术架构:流程依赖与环境</h2>' +
     '<p>流程由 Snakemake 框架管理,运行于相互隔离的 Conda 环境中。</p>' +
     tbl(['流程阶段', '库与工具'], [
@@ -7549,7 +7767,7 @@
       ['<strong>3. 比对 (Mapping)</strong>', '<code>minimap2</code> — 马拉色菌属参考面板(<em>糠秕马拉色菌</em>、<em>厚皮马拉色菌</em>、<em>球形马拉色菌</em>、<em>限制性马拉色菌</em>等)'],
       ['<strong>4. 变异检测 (Variant Calling)</strong>', '<code>clair3</code>、<code>medaka</code> — 用于溯源的 ERG11 与 SNP 核心'],
       ['<strong>5. 分离株聚类</strong>', 'SNP 矩阵、暴发系统发育分析、与兽医分离株比对'],
-      ['<strong>6. 机器学习推理</strong>', '<code>PyTorch</code>、<code>pandas</code>、<code>scikit-learn</code>']
+      ['<strong>6. 判定</strong>', '基于锁定目录的规则;逐字节可复现,不使用训练模型']
     ]) + '<hr>' +
     '<h2>🌍 全球背景:为何重要</h2>' +
     '<ul><li><strong>看不见的 NICU 真菌血症</strong> — 马拉色菌在标准血培养中不生长:没有脂质添加、没有实验室的警觉,培养就是无菌,而带导管、接受肠外营养脂质乳剂的患儿仍在输注喂养真菌的营养液。从血液直接进行分子诊断摆脱了对培养的依赖,将出结果时间从数天缩短到数小时。</li>' +
@@ -7602,13 +7820,15 @@
       ['<strong>CAP59 / CAP64</strong>', '多糖荚膜合成基因——主要毒力因子;无荚膜突变体无毒力'],
       ['<strong>LAC1</strong>', '漆酶、黑色素合成——抵御巨噬细胞内氧化应激,毒力标志物']
     ]) + '<hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
-    tbl(['组件', '状态'], [['<strong>OnSiteSeq Cryptococcus Pipeline</strong>', '🟡 开发中']]) +
-    tbl(['模型', '目标任务'], [
-      ['<strong>CRY-Species-Typer</strong>', '基于 ITS 和 D1/D2 鉴别<em>新生隐球菌</em> / <em>格特隐球菌</em>及分子型 VNI–VNIV / VGI–VGIV'],
-      ['<strong>CRY-Azole-Profiler</strong>', '基于 ERG11、AFR1 和 CNV 预测氟康唑耐药'],
-      ['<strong>CRY-Heterores-Scanner</strong>', '检测异质性耐药亚群:基于覆盖度谱的 1 号染色体二体与非整倍体']
-    ]) + '<hr>' +
+    '<h2>⚙️ 版本与模型</h2>' +
+    '<h3>主要工具</h3>' +
+    tbl(['组件', '状态'], [
+      ['<strong>注册表中的胶囊</strong>', '🔴 尚未发布 — 任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-183/">CAPS-183</a>']
+    ]) +
+    '<h3>此处哪些属于规则而非模型</h3>' +
+    '<p>这些结论都是确定性的 —— 基于锁定数据库的查找与带明示阈值的规则。它们可以逐项核对、逐字节复现,而在相同输入上训练模型并不会提高准确性:</p>' +
+    '<ul><li><strong>菌种</strong> — 与锁定参考序列组的 ANI 比较(真菌则用全长 ITS / D1–D2)</li><li><strong>进化分支与分子型</strong> — 相对于锁定分支参考序列的 SNP 位置</li><li><strong>耐药标志物</strong> — 锁定版本的突变目录,每一条均附来源</li><li><strong>缺失与拷贝数</strong> — 覆盖度曲线与断裂读段;覆盖缺失必须如实报告为覆盖缺失</li></ul>' +
+    '<hr>' +
     '<h2>🛠 技术架构:流程依赖与环境</h2>' +
     '<p>流程由 Snakemake 框架管理,运行于相互隔离的 Conda 环境中。</p>' +
     tbl(['流程阶段', '库与工具'], [
@@ -7617,7 +7837,7 @@
       ['<strong>3. 变异检测 (Variant Calling)</strong>', '<code>clair3</code>、<code>medaka</code>'],
       ['<strong>4. CNV 与非整倍体</strong>', '<code>sniffles2</code>、逐染色体覆盖度分析 — chr1 二体、深覆盖下的异质性耐药亚群'],
       ['<strong>5. 标志物检测</strong>', '自建数据库:ITS、D1/D2、ERG11、AFR1、CAP59/CAP64、LAC1、分子型标志物'],
-      ['<strong>6. 机器学习推理</strong>', '<code>PyTorch</code>、<code>pandas</code>、<code>scikit-learn</code>']
+      ['<strong>6. 判定</strong>', '基于锁定目录的规则;逐字节可复现,不使用训练模型']
     ]) + '<hr>' +
     '<h2>🌍 全球背景:为何重要</h2>' +
     '<ul><li><strong>WHO 关键优先级</strong> — 隐球菌性脑膜炎每年导致 112 000–152 000 人死亡,占 HIV 相关死亡的 19%;2022 年 WHO 将隐球菌列入真菌重点病原体的关键优先级组。</li>' +
@@ -7674,13 +7894,18 @@
       ['<strong>PCV13 疫苗血清型</strong>', '1、3、4、5、6A、6B、7F、9V、14、18C、19F、23F——监测疫苗接种后其占比变化'],
       ['<strong>非疫苗("逃逸")血清型</strong>', '<strong>19A、22F、33F、8</strong>、15A、35B 等——PCV13 引入后上升;需要监测并修订疫苗面板']
     ]) + '<hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
-    tbl(['组件', '状态'], [['<strong>OnSiteSeq Pneumoniae Pipeline</strong>', '🟡 开发中']]) +
-    tbl(['模型', '目标任务'], [
-      ['<strong>SPN-PBP-Mosaic</strong>', '重建 pbp2x/pbp2b/pbp1a 镶嵌结构并预测青霉素和头孢曲松 MIC'],
-      ['<strong>SPN-SeroTyper</strong>', '基于 cps 基因座的 WGS 血清分型(SeroBA 方法),检出非疫苗血清型'],
-      ['<strong>SPN-Res-Detector</strong>', '基于基因组数据预测完整 AMR 耐药谱(β-内酰胺类、大环内酯类、氟喹诺酮类)']
-    ]) + '<hr>' +
+    '<h2>⚙️ 版本与模型</h2>' +
+    '<h3>主要工具</h3>' +
+    tbl(['组件', '状态'], [
+      ['<strong>引擎 А — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a></strong>', '🟢 已发布(按菌株:菌种、MLST、耐药组、毒力)'],
+      ['<strong>基于 cps 位点的血清型</strong>', '🟡 胶囊尚未覆盖 — 任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-159/">CAPS-159</a>']
+    ]) +
+    '<h3>此处哪些属于规则而非模型</h3>' +
+    '<p>这些结论都是确定性的 —— 基于锁定数据库的查找与带明示阈值的规则。它们可以逐项核对、逐字节复现,而在相同输入上训练模型并不会提高准确性:</p>' +
+    '<ul><li><strong>耐药标志物</strong> — 锁定版本的突变目录,每一条均附来源</li><li><strong>嵌合型 pbp 基因结构</strong> — 与锁定等位基因数据库进行分型</li><li><strong>基于荚膜位点的血清型</strong> — 将组装位点与锁定版本的血清型数据库比对</li><li><strong>MLST 与克隆复合群</strong> — 在 PubMLST 方案中查找等位基因型,而非分类</li></ul>' +
+    '<h3>何处真正需要模型</h3>' +
+    '<p>一个例外:<strong>依据嵌合型 pbp 组合预测 β-内酰胺类 MIC</strong> 是真正的学习问题,且已有基于实测 MIC 的肺炎链球菌集合训练的公开模型。待胶囊能稳定完成 pbp 分型后,这是候选模型;我们目前没有自己的 MIC 集合。</p>' +
+    '<hr>' +
     '<h2>🛠 技术架构:流程依赖与环境</h2>' +
     '<p>流程由 Snakemake 框架管理,运行于相互隔离的 Conda 环境中。</p>' +
     tbl(['流程阶段', '库与工具'], [
@@ -7689,7 +7914,7 @@
       ['<strong>3. 变异检测 (Variant Calling)</strong>', '<code>clair3</code>、<code>medaka</code>'],
       ['<strong>4. AMR 基因与 pbp 镶嵌结构检出</strong>', '自建 pbp 等位基因与耐药基因数据库,兼容 CARD/ResFinder'],
       ['<strong>5. 基于 cps 基因座的血清分型</strong>', '荚膜基因座数据库(SeroBA 方法),基因座长读长组装'],
-      ['<strong>6. 机器学习推理</strong>', '<code>PyTorch</code>、<code>pandas</code>、<code>scikit-learn</code>']
+      ['<strong>6. 判定</strong>', '基于锁定目录的规则;逐字节可复现,不使用训练模型']
     ]) + '<hr>' +
     '<h2>🌍 全球背景:为何重要</h2>' +
     '<ul><li><strong>疾病负担</strong> — 肺炎球菌仍是下呼吸道感染死亡的首要细菌性病因:据 WHO 估计每年数十万人死亡,主要是 5 岁以下儿童和老年人。脑膜炎和菌血症要求立即给予恰当治疗。</li>' +
@@ -7747,13 +7972,18 @@
       ['<strong>侵袭性 GAS(筋膜炎、STSS)</strong>', '急诊外科清创 + 青霉素 G + <strong>克林霉素</strong>(抑制毒素合成)', '快速确认 GAS 及 speA/speC/ssa 谱;ermB 排除克林霉素'],
       ['<strong>携带状态 / 流行病学监测</strong>', '集体机构暴发时进行根除', 'emm 分型用于确认病例间的克隆关联']
     ]) + '<hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
-    tbl(['组件', '状态'], [['<strong>OnSiteSeq Pyogenes Pipeline</strong>', '🟡 开发中']]) +
-    tbl(['模型', '目标任务'], [
-      ['<strong>SPY-Emm-Typer</strong>', '基于 emm 基因 5\' 端扩增子的 emm 分型,包括新型变异'],
-      ['<strong>SPY-Res-Detector</strong>', '预测大环内酯类耐药(ermB/mefA 及 23S/L4/L22 点突变)'],
-      ['<strong>SPY-Invasive-Risk</strong>', '基于超抗原与荚膜谱评估侵袭性病程风险']
-    ]) + '<hr>' +
+    '<h2>⚙️ 版本与模型</h2>' +
+    '<h3>主要工具</h3>' +
+    tbl(['组件', '状态'], [
+      ['<strong>引擎 А — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a></strong>', '🟢 已发布(按菌株:菌种、MLST、耐药组、毒力)'],
+      ['<strong>emm 分型</strong>', '🟡 胶囊尚未覆盖 — 任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-160/">CAPS-160</a>']
+    ]) +
+    '<h3>此处哪些属于规则而非模型</h3>' +
+    '<p>这些结论都是确定性的 —— 基于锁定数据库的查找与带明示阈值的规则。它们可以逐项核对、逐字节复现,而在相同输入上训练模型并不会提高准确性:</p>' +
+    '<ul><li><strong>emm 型</strong> — 依据基因 5\' 端在 CDC 数据库中查找等位基因</li><li><strong>耐药标志物</strong> — 锁定版本的突变目录,每一条均附来源</li><li><strong>毒力谱</strong> — 同样是基因目录检索,不作「风险多高」的解读</li></ul>' +
+    '<h3>何处真正需要模型</h3>' +
+    '<p>训练模型只在目录沉默之处才有价值:结核病项目正是如此 — <a href="/ml/tub/">TB-Res v3</a> 在 WHO 目录之上叠加了基于 CRyPTIC 集合训练的逻辑回归。对本病原体,我们没有同等规模的「基因型—表型」标注集合,因此本卡片上也没有模型:有了集合才会有模型,并附带指标与外部验证。</p>' +
+    '<hr>' +
     '<h2>🛠 技术架构:流程依赖与环境</h2>' +
     '<p>流程由 Snakemake 框架管理,运行于相互隔离的 Conda 环境中。</p>' +
     tbl(['流程阶段', '库与工具'], [
@@ -7761,7 +7991,7 @@
       ['<strong>2. 比对 (Mapping)</strong>', '<code>minimap2</code> — β-溶血性链球菌参考面板(<em>S. pyogenes</em>、<em>S. dysgalactiae</em>、<em>S. agalactiae</em>)'],
       ['<strong>3. 变异检测 (Variant Calling)</strong>', '<code>clair3</code>、<code>medaka</code>'],
       ['<strong>4. emm 分型与毒素/AMR 检出</strong>', 'CDC Blast 型别 emm 数据库,自建超抗原与耐药基因数据库,兼容 CARD/ResFinder'],
-      ['<strong>5. 机器学习推理</strong>', '<code>PyTorch</code>、<code>pandas</code>、<code>scikit-learn</code>']
+      ['<strong>5. 判定</strong>', '基于锁定目录的规则;逐字节可复现,不使用训练模型']
     ]) + '<hr>' +
     '<h2>🌍 全球背景:为何重要</h2>' +
     '<ul><li><strong>猩红热回归</strong> — 经历数十年下降后,GAS 正在全球范围内回升:英国和东亚猩红热发病率创纪录,欧洲和澳大利亚 M1global 克隆侵袭性感染上升。流行病学监测需要大规模 emm 分型,而 Sanger 法已成为瓶颈。</li>' +
@@ -7819,13 +8049,18 @@
       ['<strong>未筛查即入院分娩</strong>', '按危险因素经验性决策', '数小时的 PCR/测序替代 18–48 小时培养 → 有依据的预防用药'],
       ['<strong>青霉素过敏</strong>', '确认敏感后用克林霉素', 'ermB/mefE/mefA/lsaB/lnuB 谱 → 在克林霉素与万古霉素之间选择']
     ]) + '<hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
-    tbl(['组件', '状态'], [['<strong>OnSiteSeq Agalactiae Pipeline</strong>', '🟡 开发中']]) +
-    tbl(['模型', '目标任务'], [
-      ['<strong>GBS-Sero-Typer</strong>', '基于 cps 基因的荚膜血清分型(Ia、Ib、II–IX)'],
-      ['<strong>GBS-CC17-Detector</strong>', '检出高毒力克隆 CC17 (ST-17)'],
-      ['<strong>GBS-Res-Predictor</strong>', '基于基因组数据预测大环内酯类和克林霉素耐药']
-    ]) + '<hr>' +
+    '<h2>⚙️ 版本与模型</h2>' +
+    '<h3>主要工具</h3>' +
+    tbl(['组件', '状态'], [
+      ['<strong>引擎 А — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a></strong>', '🟢 已发布(按菌株:菌种、MLST、耐药组、毒力)'],
+      ['<strong>荚膜血清型</strong>', '🟡 胶囊尚未覆盖 — 任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-161/">CAPS-161</a>']
+    ]) +
+    '<h3>此处哪些属于规则而非模型</h3>' +
+    '<p>这些结论都是确定性的 —— 基于锁定数据库的查找与带明示阈值的规则。它们可以逐项核对、逐字节复现,而在相同输入上训练模型并不会提高准确性:</p>' +
+    '<ul><li><strong>基于荚膜位点的血清型</strong> — 将组装位点与锁定版本的血清型数据库比对</li><li><strong>MLST 与克隆复合群</strong> — 在 PubMLST 方案中查找等位基因型,而非分类</li><li><strong>耐药标志物</strong> — 锁定版本的突变目录,每一条均附来源</li></ul>' +
+    '<h3>何处真正需要模型</h3>' +
+    '<p>训练模型只在目录沉默之处才有价值:结核病项目正是如此 — <a href="/ml/tub/">TB-Res v3</a> 在 WHO 目录之上叠加了基于 CRyPTIC 集合训练的逻辑回归。对本病原体,我们没有同等规模的「基因型—表型」标注集合,因此本卡片上也没有模型:有了集合才会有模型,并附带指标与外部验证。</p>' +
+    '<hr>' +
     '<h2>🛠 技术架构:流程依赖与环境</h2>' +
     '<p>流程由 Snakemake 框架管理,运行于相互隔离的 Conda 环境中。</p>' +
     tbl(['流程阶段', '库与工具'], [
@@ -7833,7 +8068,7 @@
       ['<strong>2. 比对 (Mapping)</strong>', '<code>minimap2</code> — <em>S. agalactiae</em> 参考序列(约 2.2 Mb)及近缘链球菌面板'],
       ['<strong>3. 变异检测 (Variant Calling)</strong>', '<code>clair3</code>、<code>medaka</code> — 包括 <strong>pbp2x</strong> 突变'],
       ['<strong>4. 血清分型与 AMR 检出</strong>', '自建 cps 基因与耐药标志物数据库,兼容 CARD/ResFinder'],
-      ['<strong>5. 机器学习推理</strong>', '<code>PyTorch</code>、<code>pandas</code>、<code>scikit-learn</code>']
+      ['<strong>5. 判定</strong>', '基于锁定目录的规则;逐字节可复现,不使用训练模型']
     ]) + '<hr>' +
     '<h2>🌍 全球背景:为何重要</h2>' +
     '<ul><li><strong>新生儿负担</strong> — GBS 仍是新生儿脓毒症和脑膜炎的首要病因:据 WHO 估计每年数十万例侵袭性感染,包括早发型(分娩时垂直传播)和晚发型,神经系统后遗症比例高。</li>' +
@@ -7886,13 +8121,18 @@
       ['<strong>定植筛查</strong>', '直肠拭子,在 <strong>Flongle</strong> 上做 vanA/vanB 扩增子测序', '数小时出结果,而外送 PCR 实验室需数天——在传播发生前隔离携带者'],
       ['<strong>流行病学风险</strong>', '长读长解析 <strong>vanA 的质粒背景</strong>(Tn1546 上约 10 kb):拷贝数、可移动性', '评估基因簇水平传播潜力——短读长无法做到']
     ]) + '<hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
-    tbl(['组件', '状态'], [['<strong>OnSiteSeq Faecium Pipeline</strong>', '🟡 开发中']]) +
-    tbl(['模型', '目标任务'], [
-      ['<strong>EFM-Van-Typer</strong>', 'vanA/vanB 基因分型及治疗解读(vanB 时可用替考拉宁)'],
-      ['<strong>EFM-Res-Detector</strong>', '预测完整 AMR 耐药谱,包括利奈唑胺 (cfr/optrA) 和达托霉素'],
-      ['<strong>EFM-Outbreak-Tracer</strong>', '分离株聚类分析 (cgMLST/SNP),追踪 ICU 暴发']
-    ]) + '<hr>' +
+    '<h2>⚙️ 版本与模型</h2>' +
+    '<h3>主要工具</h3>' +
+    tbl(['组件', '状态'], [
+      ['<strong>引擎 А — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a></strong>', '🟢 已发布(按菌株:菌种、MLST、耐药组、毒力)'],
+      ['<strong>vanA 的质粒背景与 Tn1546 结构</strong>', '🟡 胶囊尚未覆盖 — 任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-163/">CAPS-163</a>']
+    ]) +
+    '<h3>此处哪些属于规则而非模型</h3>' +
+    '<p>这些结论都是确定性的 —— 基于锁定数据库的查找与带明示阈值的规则。它们可以逐项核对、逐字节复现,而在相同输入上训练模型并不会提高准确性:</p>' +
+    '<ul><li><strong>vanA/vanB 基因型</strong> — 基因存在与目录比对;治疗选择仍由临床医生决定</li><li><strong>耐药标志物</strong> — 锁定版本的突变目录,每一条均附来源</li><li><strong>MLST 与克隆复合群</strong> — 在 PubMLST 方案中查找等位基因型,而非分类</li><li><strong>暴发聚集</strong> — 两两 SNP 距离与明示阈值;阈值由流行病学家决定,而非模型输出</li></ul>' +
+    '<h3>何处真正需要模型</h3>' +
+    '<p>训练模型只在目录沉默之处才有价值:结核病项目正是如此 — <a href="/ml/tub/">TB-Res v3</a> 在 WHO 目录之上叠加了基于 CRyPTIC 集合训练的逻辑回归。对本病原体,我们没有同等规模的「基因型—表型」标注集合,因此本卡片上也没有模型:有了集合才会有模型,并附带指标与外部验证。</p>' +
+    '<hr>' +
     '<h2>🛠 技术架构:流程依赖与环境</h2>' +
     '<p>流程由 Snakemake 框架管理,运行于相互隔离的 Conda 环境中。</p>' +
     tbl(['流程阶段', '库与工具'], [
@@ -7901,7 +8141,7 @@
       ['<strong>3. 变异检测 (Variant Calling)</strong>', '<code>clair3</code>、<code>medaka</code> — pbp5、liaFSR 突变'],
       ['<strong>4. van 基因簇与 AMR 基因检出</strong>', '自建 vanA/vanB (Tn1546) 及耐药数据库,兼容 CARD/ResFinder'],
       ['<strong>5. 组装与质粒背景</strong>', '<code>flye</code> — 解析 Tn1546 约 10 kb:拷贝数、可移动性'],
-      ['<strong>6. 机器学习推理</strong>', '<code>PyTorch</code>、<code>pandas</code>、<code>scikit-learn</code>']
+      ['<strong>6. 判定</strong>', '基于锁定目录的规则;逐字节可复现,不使用训练模型']
     ]) + '<hr>' +
     '<h2>🌍 全球背景:为何重要</h2>' +
     '<ul><li><strong>ESKAPE 与 ICU</strong> — 重症监护、血液肿瘤和移植科的 VRE 菌血症病死率高;每一次正确治疗的延误都会恶化预后。数小时获得 vanA/vanB 基因型,可在 vanB 时立即选用替考拉宁,不必为等表型结果浪费数天。</li>' +
@@ -7962,15 +8202,18 @@
       ['<strong>中耳炎、鼻窦炎</strong>', '阿莫西林(一线)', 'blaTEM-1 + ftsI 谱 → 在加克拉维酸与换药类别之间选择'],
       ['<strong>侵袭性感染(会厌炎、脑膜炎、脓毒症)</strong>', '经验性头孢曲松', '血清型(Hib?Hia?NTHi?)+ AMR → 调整方案并评估流行病学']
     ]) + '<hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
-    '<h3>核心工具</h3>' +
-    tbl(['组件', '状态'], [['<strong>OnSiteSeq Haemophilus Pipeline</strong>', '🟡 开发中']]) +
-    '<h3>计划中的机器学习模型</h3>' +
-    tbl(['模型', '目标任务'], [
-      ['<strong>HI-BLNAR-Detector</strong>', '根据 ftsI 突变谱分类 BLNAR / low-BLNAR / 敏感'],
-      ['<strong>HI-Sero-Typer</strong>', '基于荚膜基因座和 bexA 的血清分型 a–f / NTHi'],
-      ['<strong>HI-Species-ID</strong>', '基于复合标志物(iga、lgtC)鉴别<em>流感嗜血杆菌</em>与<em>溶血嗜血杆菌</em>']
-    ]) + '<hr>' +
+    '<h2>⚙️ 版本与模型</h2>' +
+    '<h3>主要工具</h3>' +
+    tbl(['组件', '状态'], [
+      ['<strong>引擎 А — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a></strong>', '🟢 已发布(按菌株:菌种、MLST、耐药组、毒力)'],
+      ['<strong>a–f/NTHi 血清型</strong>', '🟡 胶囊尚未覆盖 — 任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-158/">CAPS-158</a>']
+    ]) +
+    '<h3>此处哪些属于规则而非模型</h3>' +
+    '<p>这些结论都是确定性的 —— 基于锁定数据库的查找与带明示阈值的规则。它们可以逐项核对、逐字节复现,而在相同输入上训练模型并不会提高准确性:</p>' +
+    '<ul><li><strong>ftsI (PBP3) 突变谱</strong> — 来自 AMRFinderPlus 目录的点突变</li><li><strong>基于荚膜位点的血清型</strong> — 将组装位点与锁定版本的血清型数据库比对</li><li><strong>与近缘种的鉴别</strong> — 将这些参考序列作为显式阴性对照:「不是该菌种」必须是一个明确结论,而非默认值</li></ul>' +
+    '<h3>何处真正需要模型</h3>' +
+    '<p>训练模型只在目录沉默之处才有价值:结核病项目正是如此 — <a href="/ml/tub/">TB-Res v3</a> 在 WHO 目录之上叠加了基于 CRyPTIC 集合训练的逻辑回归。对本病原体,我们没有同等规模的「基因型—表型」标注集合,因此本卡片上也没有模型:有了集合才会有模型,并附带指标与外部验证。</p>' +
+    '<hr>' +
     '<h2>🛠 技术架构 (Pipeline Stack)</h2>' +
     '<p>流程由 Snakemake 框架管理,运行于相互隔离的 Conda 环境中。</p>' +
     tbl(['流程阶段', '库与工具'], [
@@ -7978,7 +8221,7 @@
       ['<strong>2. 比对 (Mapping)</strong>', '<code>minimap2</code> — 参考序列面板(<em>H. influenzae</em> Rd KW20、86-028NP、<em>H. haemolyticus</em>)'],
       ['<strong>3. 变异检测 (Variant Calling)</strong>', '<code>clair3</code>、<code>medaka</code> — ftsI、gyrA/parC 突变'],
       ['<strong>4. AMR 与血清型基因检出</strong>', '自建数据库(blaTEM-1/blaROB-1、荚膜基因座 a–f、bexA、iga、lgtC),兼容 CARD/ResFinder'],
-      ['<strong>5. 机器学习推理</strong>', '<code>PyTorch</code>、<code>pandas</code>、<code>scikit-learn</code>']
+      ['<strong>5. 判定</strong>', '基于锁定目录的规则;逐字节可复现,不使用训练模型']
     ]) + '<hr>' +
     '<h2>🌍 全球背景:为何重要</h2>' +
     '<ul><li><strong>BLNAR 陷阱正在扩大</strong> — BLNAR 菌株的比例在全球上升,在东亚(日本、韩国、中国)已达临床分离株的数十个百分点;low-BLNAR 也在上升。β-内酰胺酶检测"看不见"这类菌株,表型药敏又需要培养苛养菌——只有 ftsI 测序能立即给出正确答案。</li>' +
@@ -8041,15 +8284,15 @@
     ]) +
     '<h3>同一数据中的病毒载量</h3>' +
     '<p>同一次运行中病毒基因组的覆盖度是<strong>病毒载量的替代指标</strong>:无需单独的 PCR 参考即可追踪治疗下载量的动态,并与耐药亚群比例的变化同步。</p><hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
-    '<h3>核心工具</h3>' +
-    tbl(['组件', '状态'], [['<strong>OnSiteSeq CMV Pipeline</strong>', '🟡 开发中']]) +
-    '<h3>计划中的机器学习模型</h3>' +
-    tbl(['模型', '目标任务'], [
-      ['<strong>CMV-Res-Genotyper</strong>', '按药物及耐药水平对 UL97/UL54/UL56/UL51/UL89 突变进行分类'],
-      ['<strong>CMV-Subpop-Phaser</strong>', '利用长读长对突变进行定相:同一染色体还是不同亚群'],
-      ['<strong>CMV-Load-Tracker</strong>', '由覆盖度估算病毒载量及其动态']
-    ]) + '<hr>' +
+    '<h2>⚙️ 版本与模型</h2>' +
+    '<h3>主要工具</h3>' +
+    tbl(['组件', '状态'], [
+      ['<strong>注册表中的胶囊</strong>', '🔴 尚未发布 — 任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-173/">CAPS-173</a>']
+    ]) +
+    '<h3>此处哪些属于规则而非模型</h3>' +
+    '<p>这些结论都是确定性的 —— 基于锁定数据库的查找与带明示阈值的规则。它们可以逐项核对、逐字节复现,而在相同输入上训练模型并不会提高准确性:</p>' +
+    '<ul><li><strong>耐药标志物</strong> — 锁定版本的突变目录,每一条均附来源</li><li><strong>变异定相</strong> — 直接依据长读长本身,并给出等位基因比例</li><li><strong>载量与拷贝数</strong> — 依据明示的归一化规则从覆盖度计算</li></ul>' +
+    '<hr>' +
     '<h2>🛠 技术架构 (Pipeline Stack)</h2>' +
     '<p>流程由 Snakemake 框架管理,运行于相互隔离的 Conda 环境中。</p>' +
     tbl(['流程阶段', '库与工具'], [
@@ -8057,7 +8300,7 @@
       ['<strong>2. 比对 (Mapping)</strong>', '<code>minimap2</code> — CMV 参考序列 (Merlin/AD169),穿越约 235 kb 基因组的重复序列完成组装'],
       ['<strong>3. 变异检测 (Variant Calling)</strong>', '<code>clair3</code>、<code>medaka</code> — 设深度阈值以捕获低频变异 (5–20%)'],
       ['<strong>4. 耐药基因分型</strong>', '基于临床参考目录的 UL97/UL54/UL56/UL51/UL89 自建突变数据库'],
-      ['<strong>5. 机器学习推理</strong>', '<code>PyTorch</code>、<code>pandas</code>、<code>scikit-learn</code>']
+      ['<strong>5. 判定</strong>', '基于锁定目录的规则;逐字节可复现,不使用训练模型']
     ]) + '<hr>' +
     '<h2>🌍 全球背景:为何重要</h2>' +
     '<ul><li><strong>难治性 CMV 意味着数周的不确定性。</strong>今天的标准是在参考实验室做 Sanger 基因分型:物流、排队,1–3 周才有答复。在此期间,病毒要么在无效的更昔洛韦下继续增殖,要么患者被迫改用具有肾毒性的膦甲酸。现场 Edge 测序将这一周期压缩到数小时。</li>' +
@@ -8124,15 +8367,15 @@
     '<ul><li>精确绘制 UL23 中的缺失/插入,包括同聚物区(C₇–C₈、G 串)——耐药最常在此产生;</li>' +
     '<li>HSV-1/HSV-2 毒株的<strong>全基因组流行病学</strong>——无需对单个位点做 PCR 扩增,即可进行医院内与新生儿暴发的系统发育分析;</li>' +
     '<li>按读长比例检测混合群体(耐药准种的潜伏库)。</li></ul><hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
-    '<h3>核心工具</h3>' +
-    tbl(['组件', '状态'], [['<strong>OnSiteSeq HSV Pipeline</strong>', '🟡 开发中']]) +
-    '<h3>计划中的机器学习模型</h3>' +
-    tbl(['模型', '目标任务'], [
-      ['<strong>HSV-Res-Geno</strong>', '解读 UL23/UL30 突变:耐药还是多态性(依据人工审核的基因型数据库)'],
-      ['<strong>HSV-Typer</strong>', '基于 US6/UL27 及全基因组特征的 HSV-1/HSV-2 鉴别'],
-      ['<strong>CNS-mNGS-Classifier</strong>', '脑脊液 mNGS 中的病原体优先级排序:HSV、VZV、肠道病毒与细菌谱']
-    ]) + '<hr>' +
+    '<h2>⚙️ 版本与模型</h2>' +
+    '<h3>主要工具</h3>' +
+    tbl(['组件', '状态'], [
+      ['<strong>注册表中的胶囊</strong>', '🔴 尚未发布 — 任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-185/">CAPS-185</a>']
+    ]) +
+    '<h3>此处哪些属于规则而非模型</h3>' +
+    '<p>这些结论都是确定性的 —— 基于锁定数据库的查找与带明示阈值的规则。它们可以逐项核对、逐字节复现,而在相同输入上训练模型并不会提高准确性:</p>' +
+    '<ul><li><strong>耐药标志物</strong> — 锁定版本的突变目录,每一条均附来源</li><li><strong>型别与变异</strong> — 相对参考序列的变异检出及种特异位点</li><li><strong>样本组成</strong> — 基于锁定数据库的 k-mer 分类器(Kraken2、Bracken、sourmash),并非神经网络;必须给出人源读段比例与检出下限</li></ul>' +
+    '<hr>' +
     '<h2>🛠 技术架构 (Pipeline Stack)</h2>' +
     '<p>流程由 Snakemake 框架管理,运行于相互隔离的 Conda 环境中。</p>' +
     tbl(['流程阶段', '库与工具'], [
@@ -8141,7 +8384,7 @@
       ['<strong>3. 比对 (Mapping)</strong>', '<code>minimap2</code> — HSV-1 (strain 17) 与 HSV-2 (strain HG52) 参考序列'],
       ['<strong>4. 变异检测 (Variant Calling)</strong>', '<code>clair3</code>、<code>medaka</code> — 含 UL23 同聚物区中的插入缺失'],
       ['<strong>5. 全基因组组装</strong>', '<code>flye</code> / <code>medaka</code> — 穿越 RL/RS 重复区的贯通组装'],
-      ['<strong>6. 机器学习推理</strong>', '<code>PyTorch</code>、<code>pandas</code>、<code>scikit-learn</code>']
+      ['<strong>6. 判定</strong>', '基于锁定目录的规则;逐字节可复现,不使用训练模型']
     ]) + '<hr>' +
     '<h2>🌍 全球背景:为何重要</h2>' +
     '<ul><li><strong>每一小时都是神经元</strong>——疱疹性脑炎年发病率约为每百万人口 2–4 例,但仍是致死性散发性脑炎最常见的病因。早期 PCR 阴性(最初 24–72 小时)会诱使临床停用阿昔洛韦——导致患者死亡;mNGS 随测序进程累积数据,可提高早期敏感性。</li>' +
@@ -8218,16 +8461,17 @@
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🟡 <strong>开发中</strong>'],
       ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🔴 不可用']
     ]) + '<hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
-    '<h3>核心工具</h3>' +
-    tbl(['组件', '状态'], [['<strong>OnSiteSeq EBV Pipeline</strong>', '🟡 开发中']]) +
-    '<h3>计划中的机器学习模型</h3>' +
-    tbl(['模型', '目标任务'], [
-      ['<strong>EBV-Strain-Typer</strong>', 'EBV-1/EBV-2 毒株分型与 LMP1/EBNA-1 变异检测(架构同 <a href="/ml/hiv/">HIV-1-M-Env-Rus</a>:CNN + Self-Attention)'],
-      ['<strong>EBV-Clonality-Caller</strong>', '根据读长中末端重复数目的分布评估克隆性'],
-      ['<strong>EBV-Latency-Methyl</strong>', '根据 Cp/Wp 与 BART 甲基化模式分类潜伏程序(0/I/II/III 或裂解周期)']
+    '<h2>⚙️ 版本与模型</h2>' +
+    '<h3>主要工具</h3>' +
+    tbl(['组件', '状态'], [
+      ['<strong>注册表中的胶囊</strong>', '🔴 尚未发布 — 任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-185/">CAPS-185</a>']
     ]) +
-    '<p>计划使用参考基因组 <strong>NCBI RefSeq(NC_007605,1 型;AG876,2 型)</strong> 和公开鼻咽癌队列数据进行训练,并在临床样本上验证。</p><hr>' +
+    '<h3>此处哪些属于规则而非模型</h3>' +
+    '<p>这些结论都是确定性的 —— 基于锁定数据库的查找与带明示阈值的规则。它们可以逐项核对、逐字节复现,而在相同输入上训练模型并不会提高准确性:</p>' +
+    '<ul><li><strong>型别与变异</strong> — 相对参考序列的变异检出及种特异位点</li><li><strong>载量与拷贝数</strong> — 依据明示的归一化规则从覆盖度计算</li></ul>' +
+    '<h3>何处真正需要模型</h3>' +
+    '<p>本卡片上唯一适合训练模型的任务是<strong>依据 Cp/Wp 与 BART 甲基化模式判定潜伏程序</strong>:此处没有规则可循,需要已知程序的标注样本集。我们目前没有该集合,因此卡片上也不作此承诺。</p>' +
+    '<hr>' +
     '<h2>🛠 内部实现:依赖与环境 (Pipeline Stack)</h2>' +
     '<p>流程由 Snakemake 框架管理,运行于相互隔离的 Conda 环境中。</p>' +
     tbl(['流程阶段', '库与工具'], [
@@ -8236,7 +8480,7 @@
       ['<strong>3. 组装与变异</strong>', '<code>medaka</code>、<code>clair3</code>、<code>samtools</code>;高载量时进行从头组装(<code>flye</code>)'],
       ['<strong>4. 克隆性与重复区</strong>', '基于跨越读长统计末端/内部重复次数(<code>pysam</code>,自研 caller)'],
       ['<strong>5. 甲基化</strong>', '<code>Dorado</code>(5mC/5hmC 修饰)、<code>modkit</code> — 潜伏期与裂解周期鉴别'],
-      ['<strong>6. 机器学习推理</strong>', '<code>PyTorch</code>、<code>BioPython</code>、<code>pandas</code>、<code>scikit-learn</code>']
+      ['<strong>6. 判定</strong>', '基于锁定目录的规则;逐字节可复现,不使用训练模型']
     ]) + '<hr>' +
     '<h2>🌍 全球背景:为何重要</h2>' +
     '<ul><li><strong>约 95% 的成人血清阳性</strong>——几乎人人携带 EBV;问题不在于感染本身,而在于谁的潜伏感染会走向肿瘤剧本。</li>' +
@@ -8307,15 +8551,15 @@
       ['<strong>HHV-6A/6B 鉴别</strong>', '含型特异性多态性的基因组区域(U90–U100、末端 DR 重复)', '6B——幼儿急疹与移植再激活;6A——更多见于 iciHHV-6 及中枢神经系统'],
       ['<strong>端粒连接点</strong>', 'HHV-6 末端重复 (DR-L/DR-R) ↔ 染色体 (TTAGGG)n', '染色体整合的直接证据;插入位点定位']
     ]) + '<hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
-    '<h3>核心工具</h3>' +
-    tbl(['组件', '状态'], [['<strong>OnSiteSeq HHV-6 Pipeline</strong>', '🟡 开发中']]) +
-    '<h3>计划中的机器学习模型</h3>' +
-    tbl(['模型', '目标任务'], [
-      ['<strong>HHV6-Integration-Caller</strong>', '基于嵌合读长与端粒连接点检测并定位 iciHHV-6(逻辑继承自 <a href="/hpv/">HPV-Integration-Caller</a>)'],
-      ['<strong>HHV6-Copy-Estimator</strong>', '估算每个细胞的病毒拷贝数:整合(约 1)与复制(上升)'],
-      ['<strong>HHV6-AB-Typer</strong>', '基于型特异性 SNP 鉴别 HHV-6A/HHV-6B']
-    ]) + '<hr>' +
+    '<h2>⚙️ 版本与模型</h2>' +
+    '<h3>主要工具</h3>' +
+    tbl(['组件', '状态'], [
+      ['<strong>注册表中的胶囊</strong>', '🔴 尚未发布 — 任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-185/">CAPS-185</a>']
+    ]) +
+    '<h3>此处哪些属于规则而非模型</h3>' +
+    '<p>这些结论都是确定性的 —— 基于锁定数据库的查找与带明示阈值的规则。它们可以逐项核对、逐字节复现,而在相同输入上训练模型并不会提高准确性:</p>' +
+    '<ul><li><strong>整合位点</strong> — 病毒—宿主嵌合读段,属于比对问题</li><li><strong>载量与拷贝数</strong> — 依据明示的归一化规则从覆盖度计算</li><li><strong>型别与变异</strong> — 相对参考序列的变异检出及种特异位点</li></ul>' +
+    '<hr>' +
     '<h2>🛠 技术架构 (Pipeline Stack)</h2>' +
     '<p>流程由 Snakemake 框架管理,运行于相互隔离的 Conda 环境中。</p>' +
     tbl(['流程阶段', '库与工具'], [
@@ -8323,7 +8567,7 @@
       ['<strong>2. 比对 (Mapping)</strong>', '<code>minimap2</code> — HHV-6A (U1102)、HHV-6B (Z29/HST) 参考序列 + <code>GRCh38</code> 用于查找整合位点'],
       ['<strong>3. 嵌合读长检测</strong>', '搜索"病毒-染色体" split/supplementary 比对(<code>pysam</code>,自研 caller),连接点 (TTAGGG)n 过滤'],
       ['<strong>4. 拷贝数与覆盖度</strong>', '<code>samtools</code>,病毒/染色体覆盖度比值自研脚本'],
-      ['<strong>5. 机器学习推理</strong>', '<code>PyTorch</code>、<code>pandas</code>、<code>scikit-learn</code>']
+      ['<strong>5. 判定</strong>', '基于锁定目录的规则;逐字节可复现,不使用训练模型']
     ]) + '<hr>' +
     '<h2>🌍 全球背景:为何重要</h2>' +
     '<ul><li><strong>约 1% 的人类</strong>携带 iciHHV-6:这是数千万人,他们任何一次 HHV-6 血液 PCR 都会"爆表"。在疱疹病毒 PCR 监测已成常规的移植领域,iciHHV-6 是系统性假警报和医源性伤害的源头。</li>' +
@@ -8448,15 +8692,17 @@
       ['<strong>L. crispatus 的 SNV 菌株追踪</strong>', '不可能', '可行——治疗与妊娠过程中的菌株动态追踪'],
       ['<strong>模式</strong>', '固定实验室', '自取样本 → Flongle → 数小时出结果;低生物量无妨']
     ]) + '<hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
-    '<h3>核心工具</h3>' +
-    tbl(['组件', '状态'], [['<strong>OnSiteSeq Vaginal Microbiome Pipeline</strong>', '🟡 开发中']]) +
-    '<h3>计划中的机器学习模型</h3>' +
-    tbl(['模型', '目标任务'], [
-      ['<strong>VM-CST-Classifier</strong>', '基于全长 16S 谱自动进行 CST 分型 (I–V)'],
-      ['<strong>VM-PTB-Risk</strong>', '基于孕中期微生物组组成评估早产风险'],
-      ['<strong>VM-BV-Relapse</strong>', '基于 <em>Atopobium</em> / 加德纳菌分支谱预测治疗后 BV 复发']
-    ]) + '<hr>' +
+    '<h2>⚙️ 版本与模型</h2>' +
+    '<h3>主要工具</h3>' +
+    tbl(['组件', '状态'], [
+      ['<strong>注册表中的胶囊</strong>', '🔴 尚未发布 — 任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-171/">CAPS-171</a>']
+    ]) +
+    '<h3>此处哪些属于规则而非模型</h3>' +
+    '<p>这些结论都是确定性的 —— 基于锁定数据库的查找与带明示阈值的规则。它们可以逐项核对、逐字节复现,而在相同输入上训练模型并不会提高准确性:</p>' +
+    '<ul><li><strong>样本组成</strong> — 基于锁定数据库的 k-mer 分类器(Kraken2、Bracken、sourmash),并非神经网络;必须给出人源读段比例与检出下限</li><li><strong>CST 类型</strong> — 按已发表方案(VALENCIA)归类,属于型别比对</li></ul>' +
+    '<h3>何处真正需要模型</h3>' +
+    '<p><strong>早产风险与细菌性阴道病复发</strong>是真正的队列预测问题,这也正是它们不能成为「胶囊内的模型」的原因:胶囊回答「该样本中有什么」,而风险需在带结局的队列上计算,而我们没有这样的队列。目前这是研究假设,不是报告中的结论。</p>' +
+    '<hr>' +
     '<h2>🛠 技术架构 (Pipeline Stack)</h2>' +
     '<p>流程由 Snakemake 框架管理,运行于相互隔离的 Conda 环境中。</p>' +
     tbl(['流程阶段', '库与工具'], [
@@ -8464,7 +8710,7 @@
       ['<strong>2. 全长 16S 分类学分析</strong>', '<code>minimap2</code> + 阴道生物群系 16S 人工整编数据库(乳杆菌与加德纳菌分支的物种级分辨率)'],
       ['<strong>3. CST 分型</strong>', '对照 CST I–V 参考谱进行聚类(VALENCIA 的改进版)'],
       ['<strong>4. SNV 分析</strong>', '<code>clair3</code>、<code>medaka</code>——<em>L. crispatus</em> 菌株动态追踪'],
-      ['<strong>5. 机器学习推理</strong>', '<code>PyTorch</code>、<code>pandas</code>、<code>scikit-learn</code>']
+      ['<strong>5. 判定</strong>', '基于锁定目录的规则;逐字节可复现,不使用训练模型']
     ]) + '<hr>' +
     '<h2>🌍 全球背景:为何重要</h2>' +
     '<ul><li><strong>早产</strong>——全球每年约 1500 万例,是 5 岁以下儿童死亡的首要原因。阴道菌群失调(CST IV、卷曲乳杆菌耗竭)是可干预的危险因素:孕中期微生物组筛查为预防打开了窗口。</li>' +

@@ -286,7 +286,7 @@ window.addEventListener('load', function() {
 
 <hr />
 
-<h2 id="️-версии-и-ml-модели">⚙️ Версии и ML-модели</h2>
+<h2 id="️-версии-и-модели">⚙️ Версии и модели</h2>
 
 <h3 id="основной-инструмент">Основной инструмент</h3>
 
@@ -299,36 +299,24 @@ window.addEventListener('load', function() {
   </thead>
   <tbody>
     <tr>
-      <td style="text-align: left"><strong>OnSiteSeq Vaginal Microbiome Pipeline</strong></td>
-      <td style="text-align: left">🟡 В разработке</td>
+      <td style="text-align: left"><strong>Капсула в реестре</strong></td>
+      <td style="text-align: left">🔴 Не опубликована — задача <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-171/">CAPS-171</a></td>
     </tr>
   </tbody>
 </table>
 
-<h3 id="планируемые-ml-модели">Планируемые ML-модели</h3>
+<h3 id="что-здесь-считается-правилом-а-не-моделью">Что здесь считается правилом, а не моделью</h3>
 
-<table>
-  <thead>
-    <tr>
-      <th style="text-align: left">Модель</th>
-      <th style="text-align: left">Целевая задача</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="text-align: left"><strong>VM-CST-Classifier</strong></td>
-      <td style="text-align: left">Автоматическая CST-классификация (I–V) по профилю полнодлины 16S</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>VM-PTB-Risk</strong></td>
-      <td style="text-align: left">Оценка риска преждевременных родов по составу микробиома II триместра</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>VM-BV-Relapse</strong></td>
-      <td style="text-align: left">Предсказание рецидива БВ после терапии по профилю <em>Atopobium</em> / кладов <em>Gardnerella</em></td>
-    </tr>
-  </tbody>
-</table>
+<p>Эти вызовы детерминированы — поиск по закреплённой базе и правила с объявленными порогами. Их можно проверить глазами и воспроизвести побайтово, а обученная модель на том же входе точности не добавит:</p>
+
+<ul>
+  <li><strong>состав образца</strong> — классификатор k-меров по закреплённой базе (Kraken2, Bracken, sourmash), не нейросеть; обязательны доля прочтений человека и предел детекции</li>
+  <li><strong>CST-тип</strong> — назначение по опубликованной схеме (VALENCIA), сверка профиля</li>
+</ul>
+
+<h3 id="где-модель-действительно-нужна">Где модель действительно нужна</h3>
+
+<p><strong>Риск преждевременных родов и рецидива бактериального вагиноза</strong> — это настоящие задачи предсказания на когортах, и именно поэтому они не могут быть «моделью внутри капсулы»: капсула отвечает на вопрос «что в этом образце», а риск считается на когорте с исходами, которой у нас нет. Пока это исследовательская гипотеза, а не вызов в отчёте.</p>
 
 <hr />
 
@@ -361,8 +349,8 @@ window.addEventListener('load', function() {
       <td style="text-align: left"><code class="language-plaintext highlighter-rouge">clair3</code>, <code class="language-plaintext highlighter-rouge">medaka</code> — штаммирование <em>L. crispatus</em> в динамике</td>
     </tr>
     <tr>
-      <td style="text-align: left"><strong>5. ML-инференс</strong></td>
-      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">PyTorch</code>, <code class="language-plaintext highlighter-rouge">pandas</code>, <code class="language-plaintext highlighter-rouge">scikit-learn</code></td>
+      <td style="text-align: left"><strong>5. Заключение</strong></td>
+      <td style="text-align: left">Правила над закреплённым каталогом; воспроизводится побайтово, без обученных моделей</td>
     </tr>
   </tbody>
 </table>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.2.2">Jekyll</generator><link href="https://onsiteseq.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://onsiteseq.io/" rel="alternate" type="text/html" /><updated>2026-11-29T23:24:37+01:00</updated><id>https://onsiteseq.io/feed.xml</id><title type="html">OnSiteSeq</title><subtitle>Мы верим, что в скором времени методы секвенирования на месте взятия образца станут такими же рутинными инструментальными методами, какими сейчас являются измерение температуры (термометр), измерение давления (тонометр), измерение сатурации крови (пульсоксиметр) или измерение уровня сахара (глюкометр). Чтобы этот момент наступил как можно скорее, мы разрабатываем программно-аппаратный комплекс OnSiteSeq, объединяющий в себе инновации нанопорового секвенирования, искусственного интеллекта и GPU-вычислений. Сегодня OnSiteSeq — исследовательская платформа (RUO): продукт не является медицинским изделием и не предназначен для диагностики. Также мы верим, что в дальнейшем секвенирование и анализ данных на месте окажут незаменимую помощь фермерам, криминалистам и будут применяться ещё во множестве других сфер. Есть идеи, в каких? OnSiteSeq — это открытая платформа, работающая по принципу биоинформатического маркетплейса. Добавить своё решение помогут руководство пользователя и руководство разработчика.
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.2.2">Jekyll</generator><link href="https://onsiteseq.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://onsiteseq.io/" rel="alternate" type="text/html" /><updated>2026-11-29T23:36:20+01:00</updated><id>https://onsiteseq.io/feed.xml</id><title type="html">OnSiteSeq</title><subtitle>Мы верим, что в скором времени методы секвенирования на месте взятия образца станут такими же рутинными инструментальными методами, какими сейчас являются измерение температуры (термометр), измерение давления (тонометр), измерение сатурации крови (пульсоксиметр) или измерение уровня сахара (глюкометр). Чтобы этот момент наступил как можно скорее, мы разрабатываем программно-аппаратный комплекс OnSiteSeq, объединяющий в себе инновации нанопорового секвенирования, искусственного интеллекта и GPU-вычислений. Сегодня OnSiteSeq — исследовательская платформа (RUO): продукт не является медицинским изделием и не предназначен для диагностики. Также мы верим, что в дальнейшем секвенирование и анализ данных на месте окажут незаменимую помощь фермерам, криминалистам и будут применяться ещё во множестве других сфер. Есть идеи, в каких? OnSiteSeq — это открытая платформа, работающая по принципу биоинформатического маркетплейса. Добавить своё решение помогут руководство пользователя и руководство разработчика.
 </subtitle><author><name>Roman Gorbenko</name></author><entry><title type="html">РНИМУ — кузница медицинских инноваций</title><link href="https://onsiteseq.io/rnimu/" rel="alternate" type="text/html" title="РНИМУ — кузница медицинских инноваций" /><published>2026-10-11T00:00:00+02:00</published><updated>2026-10-11T00:00:00+02:00</updated><id>https://onsiteseq.io/rnimu</id><content type="html" xml:base="https://onsiteseq.io/rnimu/">&lt;div style=&quot;text-align: center; margin-bottom: 2rem;&quot;&gt;
   &lt;img src=&quot;/assets/images/rnimu/rnimu.png&quot; alt=&quot;Российский национальный исследовательский медицинский университет имени Н. И. Пирогова&quot; style=&quot;max-width: 320px; width: 100%; border-radius: 8px;&quot; /&gt;
 &lt;/div&gt;
@@ -647,7 +647,7 @@ CI: Lint → Tests
 
 &lt;hr /&gt;
 
-&lt;h2 id=&quot;️-версии-и-ml-модели&quot;&gt;⚙️ Версии и ML-модели&lt;/h2&gt;
+&lt;h2 id=&quot;️-версии-и-модели&quot;&gt;⚙️ Версии и модели&lt;/h2&gt;
 
 &lt;h3 id=&quot;основной-инструмент&quot;&gt;Основной инструмент&lt;/h3&gt;
 
@@ -660,38 +660,21 @@ CI: Lint → Tests
   &lt;/thead&gt;
   &lt;tbody&gt;
     &lt;tr&gt;
-      &lt;td style=&quot;text-align: left&quot;&gt;&lt;strong&gt;OnSiteSeq ОРЗ Pipeline&lt;/strong&gt;&lt;/td&gt;
-      &lt;td style=&quot;text-align: left&quot;&gt;🟡 В разработке&lt;/td&gt;
+      &lt;td style=&quot;text-align: left&quot;&gt;&lt;strong&gt;Капсула в реестре&lt;/strong&gt;&lt;/td&gt;
+      &lt;td style=&quot;text-align: left&quot;&gt;🔴 Не опубликована — задача &lt;a href=&quot;https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-180/&quot;&gt;CAPS-180&lt;/a&gt;&lt;/td&gt;
     &lt;/tr&gt;
   &lt;/tbody&gt;
 &lt;/table&gt;
 
-&lt;h3 id=&quot;планируемые-ml-модели&quot;&gt;Планируемые ML-модели&lt;/h3&gt;
+&lt;h3 id=&quot;что-здесь-считается-правилом-а-не-моделью&quot;&gt;Что здесь считается правилом, а не моделью&lt;/h3&gt;
 
-&lt;table&gt;
-  &lt;thead&gt;
-    &lt;tr&gt;
-      &lt;th style=&quot;text-align: left&quot;&gt;Модель&lt;/th&gt;
-      &lt;th style=&quot;text-align: left&quot;&gt;Целевая задача&lt;/th&gt;
-    &lt;/tr&gt;
-  &lt;/thead&gt;
-  &lt;tbody&gt;
-    &lt;tr&gt;
-      &lt;td style=&quot;text-align: left&quot;&gt;&lt;strong&gt;BactResp-Classifier&lt;/strong&gt;&lt;/td&gt;
-      &lt;td style=&quot;text-align: left&quot;&gt;Метагеномная классификация бактериальных патогенов (k-мерный классификатор)&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td style=&quot;text-align: left&quot;&gt;&lt;strong&gt;BactResp-AMR-Detector&lt;/strong&gt;&lt;/td&gt;
-      &lt;td style=&quot;text-align: left&quot;&gt;Предсказание AMR-фенотипа по выявленным генам резистентности&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td style=&quot;text-align: left&quot;&gt;&lt;strong&gt;Pneumo-Serotyper&lt;/strong&gt;&lt;/td&gt;
-      &lt;td style=&quot;text-align: left&quot;&gt;In silico серотипирование &lt;em&gt;S. pneumoniae&lt;/em&gt; (важно для оценки охвата вакциной PCV)&lt;/td&gt;
-    &lt;/tr&gt;
-  &lt;/tbody&gt;
-&lt;/table&gt;
+&lt;p&gt;Эти вызовы детерминированы — поиск по закреплённой базе и правила с объявленными порогами. Их можно проверить глазами и воспроизвести побайтово, а обученная модель на том же входе точности не добавит:&lt;/p&gt;
 
-&lt;p&gt;Обучение планируется на геномах из &lt;strong&gt;NCBI Pathogen Database&lt;/strong&gt; и европейской коллекции &lt;strong&gt;ECDC Surveillance Atlas of Infectious Diseases&lt;/strong&gt;.&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;состав образца&lt;/strong&gt; — классификатор k-меров по закреплённой базе (Kraken2, Bracken, sourmash), не нейросеть; обязательны доля прочтений человека и предел детекции&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;маркеры устойчивости&lt;/strong&gt; — закреплённый по версии каталог мутаций с источником для каждой строки&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;серотип по капсульному локусу&lt;/strong&gt; — сверка собранного локуса с закреплённой базой серотипов&lt;/li&gt;
+&lt;/ul&gt;
 
 &lt;hr /&gt;
 
@@ -730,8 +713,8 @@ CI: Lint → Tests
       &lt;td style=&quot;text-align: left&quot;&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;mlst&lt;/code&gt; (схемы PubMLST: пневмококк, K. pneumoniae, S. aureus)&lt;/td&gt;
     &lt;/tr&gt;
     &lt;tr&gt;
-      &lt;td style=&quot;text-align: left&quot;&gt;&lt;strong&gt;7. ML-инференс&lt;/strong&gt;&lt;/td&gt;
-      &lt;td style=&quot;text-align: left&quot;&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;PyTorch&lt;/code&gt;, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;pandas&lt;/code&gt;, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;scikit-learn&lt;/code&gt;&lt;/td&gt;
+      &lt;td style=&quot;text-align: left&quot;&gt;&lt;strong&gt;7. Заключение&lt;/strong&gt;&lt;/td&gt;
+      &lt;td style=&quot;text-align: left&quot;&gt;Правила над закреплённым каталогом; воспроизводится побайтово, без обученных моделей&lt;/td&gt;
     &lt;/tr&gt;
   &lt;/tbody&gt;
 &lt;/table&gt;

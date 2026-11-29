@@ -156,6 +156,8 @@ window.addEventListener('load', function() {
 
 <p>Первый пакет OnSiteSeq Agro реализован в <a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">onsiteseq_agro</a>: <code class="language-plaintext highlighter-rouge">FASTQ → minimap2 → фильтр идентичности → samtools mpileup → JSON + HTML</code>. Модель Clair3 не используется, поэтому результат не зависит от гаплоидного предположения рисового пайплайна.</p>
 
+<p><img src="/releases/agro-phytophthora/0.1.0/diagrams/flow.svg" alt="Схема обработки FASTQ и ветвления статусов REF, ALT, MIX, OTHER, NO-CALL и REFERENCE_MISMATCH" /></p>
+
 <ul>
   <li><strong>На входе:</strong> <code class="language-plaintext highlighter-rouge">data/raw/SRA/&lt;образец&gt;.fastq.gz</code>; химия секвенирования и модель базколлинга должны фиксироваться в метаданных исследования.</li>
   <li><strong>На выходе:</strong> <code class="language-plaintext highlighter-rouge">results/summary.json</code> схемы <code class="language-plaintext highlighter-rouge">onsiteseq-step-summary/1</code>, пообразцовые <code class="language-plaintext highlighter-rouge">results/summary/</code>, <code class="language-plaintext highlighter-rouge">results/calls/</code> и исследовательский HTML в <code class="language-plaintext highlighter-rouge">results/archive/</code> с глубиной, AF, доказательностью маркера и ограничениями.</li>

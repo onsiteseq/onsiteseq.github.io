@@ -318,7 +318,7 @@ window.addEventListener('load', function() {
 
 <hr />
 
-<h2 id="️-версии-и-ml-модели">⚙️ Версии и ML-модели</h2>
+<h2 id="️-версии-и-модели">⚙️ Версии и модели</h2>
 
 <h3 id="основной-инструмент">Основной инструмент</h3>
 
@@ -331,38 +331,29 @@ window.addEventListener('load', function() {
   </thead>
   <tbody>
     <tr>
-      <td style="text-align: left"><strong>OnSiteSeq Meningo Pipeline</strong></td>
-      <td style="text-align: left">🟡 В разработке</td>
+      <td style="text-align: left"><strong>Движок А — капсула <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a></strong></td>
+      <td style="text-align: left">🟢 Опубликована (по изоляту: вид, MLST, резистом, вирулентность)</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Серогруппа</strong></td>
+      <td style="text-align: left">🟡 Капсулой не закрыто — задача <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-162/">CAPS-162</a></td>
     </tr>
   </tbody>
 </table>
 
-<h3 id="планируемые-ml-модели">Планируемые ML-модели</h3>
+<h3 id="что-здесь-считается-правилом-а-не-моделью">Что здесь считается правилом, а не моделью</h3>
 
-<table>
-  <thead>
-    <tr>
-      <th style="text-align: left">Модель</th>
-      <th style="text-align: left">Целевая задача</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="text-align: left"><strong>Meningo-Serogroup</strong></td>
-      <td style="text-align: left">Определение серогруппы по капсульному локусу напрямую из сырых ридов</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>Meningo-Res-Detector</strong></td>
-      <td style="text-align: left">Предсказание резистентности к пенициллину и ципрофлоксацину</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>Meningo-MLST</strong></td>
-      <td style="text-align: left">Определение клонального комплекса (cc) по схеме PubMLST для эпиднадзора</td>
-    </tr>
-  </tbody>
-</table>
+<p>Эти вызовы детерминированы — поиск по закреплённой базе и правила с объявленными порогами. Их можно проверить глазами и воспроизвести побайтово, а обученная модель на том же входе точности не добавит:</p>
 
-<p>Обучение планируется на данных <strong>PubMLST Neisseria Database</strong> (&gt;50 000 геномов) и национальных коллекциях менингококковых изолятов.</p>
+<ul>
+  <li><strong>серотип по капсульному локусу</strong> — сверка собранного локуса с закреплённой базой серотипов</li>
+  <li><strong>маркеры устойчивости</strong> — закреплённый по версии каталог мутаций с источником для каждой строки</li>
+  <li><strong>MLST и клональный комплекс</strong> — поиск профиля аллелей в схеме PubMLST, а не классификация</li>
+</ul>
+
+<h3 id="где-модель-действительно-нужна">Где модель действительно нужна</h3>
+
+<p>Обученная модель оправдана там, где каталог молчит: так сделано в туберкулёзе — <a href="/ml/tub/">TB-Res v3</a> добавляет логистическую регрессию на коллекции CRyPTIC поверх каталога ВОЗ. Для этого возбудителя размеченной коллекции «генотип — фенотип» такого размера у нас нет, поэтому модели в карточке и нет: появится коллекция — появится модель, с метриками и внешней проверкой.</p>
 
 <hr />
 

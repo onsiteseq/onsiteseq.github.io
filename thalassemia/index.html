@@ -308,7 +308,7 @@ window.addEventListener('load', function() {
 
 <hr />
 
-<h2 id="️-версии-и-ml-модели">⚙️ Версии и ML-модели</h2>
+<h2 id="️-версии-и-модели">⚙️ Версии и модели</h2>
 
 <h3 id="основной-инструмент">Основной инструмент</h3>
 
@@ -321,32 +321,25 @@ window.addEventListener('load', function() {
   </thead>
   <tbody>
     <tr>
-      <td style="text-align: left"><strong>OnSiteSeq Thalassemia Pipeline</strong></td>
-      <td style="text-align: left">🟡 В разработке</td>
+      <td style="text-align: left"><strong>Капсула в реестре</strong></td>
+      <td style="text-align: left">🔴 Не опубликована — задача <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-178/">CAPS-178</a></td>
     </tr>
   </tbody>
 </table>
 
-<h3 id="планируемые-ml-модели">Планируемые ML-модели</h3>
+<h3 id="что-здесь-считается-правилом-а-не-моделью">Что здесь считается правилом, а не моделью</h3>
 
-<table>
-  <thead>
-    <tr>
-      <th style="text-align: left">Модель</th>
-      <th style="text-align: left">Целевая задача</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="text-align: left"><strong>THAL-SV-Caller</strong></td>
-      <td style="text-align: left">Классификация делеций/дупликаций кластера HBA по профилю покрытия и split-reads</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>THAL-Interpreter</strong></td>
-      <td style="text-align: left">Интерпретация генотипа α+β: носительство, тяжесть фенотипа, риск для пары</td>
-    </tr>
-  </tbody>
-</table>
+<p>Эти вызовы детерминированы — поиск по закреплённой базе и правила с объявленными порогами. Их можно проверить глазами и воспроизвести побайтово, а обученная модель на том же входе точности не добавит:</p>
+
+<ul>
+  <li><strong>делеции и копийность</strong> — профиль покрытия и прочтения с разрывом; отсутствие покрытия должно называться отсутствием покрытия</li>
+  <li><strong>фазирование вариантов</strong> — по самим длинным прочтениям, с долей аллеля</li>
+  <li><strong>маркеры устойчивости</strong> — закреплённый по версии каталог мутаций с источником для каждой строки</li>
+</ul>
+
+<h3 id="где-модель-действительно-нужна">Где модель действительно нужна</h3>
+
+<p>Разделить здесь нужно честно. <strong>Вызов делеций и фазирование</strong> — алгоритмы, не модель. А вот <strong>интерпретация «генотип → тяжесть фенотипа»</strong> действительно задача обучения на когорте, и именно она ближе всего к границе исследовательского назначения: это информация о носительстве и репродуктивном риске. Пока нет ни когорты, ни решения по рамке работы с персональными данными, карточка такого вызова не обещает.</p>
 
 <hr />
 
@@ -383,8 +376,8 @@ window.addEventListener('load', function() {
       <td style="text-align: left"><code class="language-plaintext highlighter-rouge">WhatsHap</code> — cis/trans-конфигурация вариантов по длинным прочтениям</td>
     </tr>
     <tr>
-      <td style="text-align: left"><strong>6. ML-инференс</strong></td>
-      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">PyTorch</code>, <code class="language-plaintext highlighter-rouge">pandas</code>, <code class="language-plaintext highlighter-rouge">scikit-learn</code></td>
+      <td style="text-align: left"><strong>6. Заключение</strong></td>
+      <td style="text-align: left">Правила над закреплённым каталогом; воспроизводится побайтово, без обученных моделей</td>
     </tr>
   </tbody>
 </table>

@@ -413,7 +413,7 @@ window.addEventListener('load', function() {
 
 <hr />
 
-<h2 id="️-версии-и-ml-модели">⚙️ Версии и ML-модели</h2>
+<h2 id="️-версии-и-модели">⚙️ Версии и модели</h2>
 
 <h3 id="основной-инструмент">Основной инструмент</h3>
 
@@ -426,38 +426,15 @@ window.addEventListener('load', function() {
   </thead>
   <tbody>
     <tr>
-      <td style="text-align: left"><strong>OnSiteSeq FDP Pipeline</strong></td>
-      <td style="text-align: left">🟡 В разработке</td>
+      <td style="text-align: left"><strong>Капсула в реестре</strong></td>
+      <td style="text-align: left">🔴 Не опубликована — задача <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-186/">CAPS-186</a></td>
     </tr>
   </tbody>
 </table>
 
-<h3 id="планируемые-ml-модели">Планируемые ML-модели</h3>
+<h3 id="где-модель-действительно-нужна">Где модель действительно нужна</h3>
 
-<table>
-  <thead>
-    <tr>
-      <th style="text-align: left">Модель</th>
-      <th style="text-align: left">Целевая задача</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="text-align: left"><strong>HIrisPlex-Nano</strong></td>
-      <td style="text-align: left">Предсказание EVCs по нанопоровым ридам HIrisPlex-S маркеров</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>AIM-Classifier</strong></td>
-      <td style="text-align: left">Классификация биогеографического происхождения (ансамбль RF + NN)</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>EpiAge-Nano</strong></td>
-      <td style="text-align: left">Оценка биологического возраста по метилированию CpG из нанопоровых данных</td>
-    </tr>
-  </tbody>
-</table>
-
-<p>Обучение на публичных когортах <strong>1000 Genomes Project</strong>, <strong>HGDP</strong> (Human Genome Diversity Project) и валидация на данных ENFSI-партнёров.</p>
+<p>Это единственная карточка, где машинное обучение — суть задачи, а не украшение: предсказание внешности, происхождения и возраста без обученных моделей невозможно. Но и здесь правильная формулировка другая: нужно <strong>воспроизвести опубликованные модели</strong> (HIrisPlex-S, ансамбли маркеров происхождения, эпигенетические часы) с их собственными заявленными интервалами и ограничениями, а не придумывать свои имена. Сама судьба карточки — вопрос открытый: у неё своя правовая и этическая рамка, решение по ней — задача <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-186/">CAPS-186</a>.</p>
 
 <hr />
 
@@ -493,7 +470,7 @@ window.addEventListener('load', function() {
     </tr>
     <tr>
       <td style="text-align: left"><strong>6. ML-инференс</strong></td>
-      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">PyTorch</code>, <code class="language-plaintext highlighter-rouge">scikit-learn</code> (HIrisPlex-S модели + AIM-классификатор)</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">PyTorch</code>, <code class="language-plaintext highlighter-rouge">scikit-learn</code> — воспроизведение опубликованных моделей (HIrisPlex-S, ансамбль маркеров происхождения, эпигенетические часы) с их заявленными интервалами</td>
     </tr>
   </tbody>
 </table>

@@ -328,7 +328,7 @@ window.addEventListener('load', function() {
 
 <hr />
 
-<h2 id="️-версии-и-ml-модели">⚙️ Версии и ML-модели</h2>
+<h2 id="️-версии-и-модели">⚙️ Версии и модели</h2>
 
 <h3 id="основной-инструмент">Основной инструмент</h3>
 
@@ -341,36 +341,21 @@ window.addEventListener('load', function() {
   </thead>
   <tbody>
     <tr>
-      <td style="text-align: left"><strong>OnSiteSeq SFTS Pipeline</strong></td>
-      <td style="text-align: left">🟡 В разработке</td>
+      <td style="text-align: left"><strong>Капсула в реестре</strong></td>
+      <td style="text-align: left">🔴 Не опубликована — задача <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-177/">CAPS-177</a></td>
     </tr>
   </tbody>
 </table>
 
-<h3 id="планируемые-ml-модели">Планируемые ML-модели</h3>
+<h3 id="что-здесь-считается-правилом-а-не-моделью">Что здесь считается правилом, а не моделью</h3>
 
-<table>
-  <thead>
-    <tr>
-      <th style="text-align: left">Модель</th>
-      <th style="text-align: left">Целевая задача</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="text-align: left"><strong>SFTS-Classifier</strong></td>
-      <td style="text-align: left">Идентификация Dabie bandavirus и атрибуция прочтений к сегментам L/M/S</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>SFTS-Reassort</strong></td>
-      <td style="text-align: left">Детекция реассортации по несогласованности сегментных филогений</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>FeverDiff-Panel</strong></td>
-      <td style="text-align: left">Дифференциация возбудителя в ряду «неясная лихорадка» (хантавирусы, риккетсии, лептоспиры)</td>
-    </tr>
-  </tbody>
-</table>
+<p>Эти вызовы детерминированы — поиск по закреплённой базе и правила с объявленными порогами. Их можно проверить глазами и воспроизвести побайтово, а обученная модель на том же входе точности не добавит:</p>
+
+<ul>
+  <li><strong>атрибуция прочтений к сегментам</strong> — выравнивание на референсы сегментов</li>
+  <li><strong>реассортация</strong> — несогласованность назначений по сегментам, то есть правило над вызовами</li>
+  <li><strong>состав образца</strong> — классификатор k-меров по закреплённой базе (Kraken2, Bracken, sourmash), не нейросеть; обязательны доля прочтений человека и предел детекции</li>
+</ul>
 
 <hr />
 
@@ -407,8 +392,8 @@ window.addEventListener('load', function() {
       <td style="text-align: left">Множественное выравнивание (<code class="language-plaintext highlighter-rouge">mafft</code>), филогенетический анализ (<code class="language-plaintext highlighter-rouge">IQ-TREE</code>), Nextclade-подобная классификация линий; сравнение деревьев сегментов для детекции реассортации</td>
     </tr>
     <tr>
-      <td style="text-align: left"><strong>6. ML-инференс</strong></td>
-      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">PyTorch</code>, <code class="language-plaintext highlighter-rouge">pandas</code>, <code class="language-plaintext highlighter-rouge">scikit-learn</code></td>
+      <td style="text-align: left"><strong>6. Заключение</strong></td>
+      <td style="text-align: left">Правила над закреплённым каталогом; воспроизводится побайтово, без обученных моделей</td>
     </tr>
   </tbody>
 </table>
