@@ -31,7 +31,7 @@ permalink: /pneumoniae/
 | :--- | :--- |
 | **OnSiteSeq Cockpit Edge** | 🟡 **В разработке (ограниченно)** |
 | **OnSiteSeq Cockpit Desktop** | 🟡 **В разработке** |
-| **OnSiteSeq Cockpit Cloud** | 🔴 Недоступно |
+| **OnSiteSeq Cockpit Cloud** | 🟢 **Доступно частично** — по изоляту: [CAPS-2026-00026](https://caps.onsiteseq.io/CAPS-2026-00026) (AMR, точечные мутации pbp, MLST). Серотип по cps-локусу — задача [CAPS-159](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-159/) |
 
 ---
 

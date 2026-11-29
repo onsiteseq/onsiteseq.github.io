@@ -45,7 +45,7 @@ permalink: /hiv/
 | :--- | :--- | :--- |
 | **OnSiteSeq Cockpit Edge** | 🟢 **Доступно** | 🔴 Недоступно |
 | **OnSiteSeq Cockpit Desktop** | 🟢 **Доступно** | 🔴 Недоступно |
-| **OnSiteSeq Cockpit Cloud** ([cloud.onsiteseq.io](https://cloud.onsiteseq.io)) | 🟢 **Доступно** | 🟢 **Доступно** |
+| **OnSiteSeq Cockpit Cloud** ([cloud.onsiteseq.io](https://cloud.onsiteseq.io)) | 🟢 **Доступно** — капсула [CAPS-2026-00033](https://caps.onsiteseq.io/CAPS-2026-00033) | 🟢 **Доступно** — капсула [CAPS-2026-00034](https://caps.onsiteseq.io/CAPS-2026-00034) |
 
 ---
 

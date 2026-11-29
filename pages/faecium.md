@@ -29,7 +29,7 @@ permalink: /faecium/
 | :--- | :--- |
 | **OnSiteSeq Cockpit Edge** | 🟡 **В разработке** |
 | **OnSiteSeq Cockpit Desktop** | 🟡 **В разработке** |
-| **OnSiteSeq Cockpit Cloud** | 🔴 Недоступно |
+| **OnSiteSeq Cockpit Cloud** | 🟢 **Доступно частично** — по изоляту: [CAPS-2026-00026](https://caps.onsiteseq.io/CAPS-2026-00026) (vanA/vanB, MLST). Плазмидный контекст и структура Tn1546 — задача [CAPS-163](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-163/) |
 
 ---
 

@@ -31,7 +31,7 @@ permalink: /acinetobacter/
 | :--- | :--- |
 | **OnSiteSeq Cockpit Edge** | 🟡 **В разработке** |
 | **OnSiteSeq Cockpit Desktop** | 🟡 **В разработке** |
-| **OnSiteSeq Cockpit Cloud** | 🔴 Недоступно |
+| **OnSiteSeq Cockpit Cloud** | 🟢 **Доступно частично** — по изоляту: [CAPS-2026-00026](https://caps.onsiteseq.io/CAPS-2026-00026) (AMR, карбапенемазы, MLST, капсульный тип). Вставка ISAba1 перед природным OXA-51 и ADC не проверяется — задача [CAPS-165](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-165/) |
 
 ---
 

@@ -31,7 +31,7 @@ permalink: /pseudomonas/
 | :--- | :--- |
 | **OnSiteSeq Cockpit Edge** | 🟡 **В разработке** |
 | **OnSiteSeq Cockpit Desktop** | 🟡 **В разработке** |
-| **OnSiteSeq Cockpit Cloud** | 🔴 Недоступно |
+| **OnSiteSeq Cockpit Cloud** | 🟢 **Доступно** — по изоляту: [CAPS-2026-00026](https://caps.onsiteseq.io/CAPS-2026-00026) (AMR, точечные мутации, серотип) |
 
 ---
 

@@ -31,7 +31,7 @@ permalink: /hvkp/
 | :--- | :--- |
 | **OnSiteSeq Cockpit Edge** | 🟡 **В разработке** |
 | **OnSiteSeq Cockpit Desktop** | 🟡 **В разработке** |
-| **OnSiteSeq Cockpit Cloud** | 🔴 Недоступно |
+| **OnSiteSeq Cockpit Cloud** | 🟢 **Доступно частично** — по изоляту: движок А [CAPS-2026-00026](https://caps.onsiteseq.io/CAPS-2026-00026), пангеномный движок Б [CAPS-2026-00027](https://caps.onsiteseq.io/CAPS-2026-00027), решение — Арбитр [CAPS-2026-00028](https://caps.onsiteseq.io/CAPS-2026-00028) |
 
 ---
 

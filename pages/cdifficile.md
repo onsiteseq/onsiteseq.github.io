@@ -28,7 +28,7 @@ permalink: /cdifficile/
 | :--- | :--- |
 | **OnSiteSeq Cockpit Edge** | 🟡 **В разработке** |
 | **OnSiteSeq Cockpit Desktop** | 🟡 **В разработке** |
-| **OnSiteSeq Cockpit Cloud** | 🔴 Недоступно |
+| **OnSiteSeq Cockpit Cloud** | 🟢 **Доступно частично** — по изоляту: [CAPS-2026-00026](https://caps.onsiteseq.io/CAPS-2026-00026) (маркеры устойчивости, гены токсинов, MLST). Токсинотип и риботип — задача [CAPS-164](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-164/) |
 
 ---
 

@@ -35,12 +35,12 @@ component_entries:
 project_entries:
   - title: ВИЧ
     url: hiv
-    desc: Определение лекарственной устойчивости и субтипа ВИЧ-1
+    desc: "Определение лекарственной устойчивости и субтипа ВИЧ-1. Капсулы CAPS-2026-00033 (ONT) и CAPS-2026-00034 (Sanger)."
     image: /assets/images/logo/icon_hiv.svg
 
   - title: Туберкулёз
     url: tuberculosis
-    desc: Определение лекарственной устойчивости и линий Mycobacterium tuberculosis
+    desc: "Определение лекарственной устойчивости и линий Mycobacterium tuberculosis. Капсула CAPS-2026-00005."
     image: /assets/images/logo/tub.png
 
   - title: Пирикуляриоз риса (Magnaporthe oryzae)
@@ -62,12 +62,12 @@ old_project_entries:
 
   - title: Acinetobacter baumannii (CRAB)
     url: acinetobacter
-    desc: Полный профиль AMR и детекция карбапенемаз (OXA-23, NDM, VIM) — приоритетный патоген ВОЗ категории «критический», главная угроза ОРИТ
+    desc: "Полный профиль AMR и детекция карбапенемаз (OXA-23, NDM, VIM) — приоритетный патоген ВОЗ категории «критический», главная угроза ОРИТ. В облаке по изоляту — капсула CAPS-2026-00026, без промоторных вставок ISAba1."
     image: /assets/images/logo/acinetobacter.png
 
   - title: Pseudomonas aeruginosa (CRPA)
     url: pseudomonas
-    desc: Полный AMR-профиль, детекция МБЛ (VIM, NDM) и насосов эффлюкса (MexAB) — мастер адаптации, ключевой патоген ОРИТ и муковисцидоза
+    desc: "Полный AMR-профиль, детекция МБЛ (VIM, NDM) и насосов эффлюкса (MexAB) — мастер адаптации, ключевой патоген ОРИТ и муковисцидоза. В облаке по изоляту — капсула CAPS-2026-00026."
     image: /assets/images/logo/pseudomonas.png
 
   - title: Хламидиоз (C. trachomatis)
@@ -87,7 +87,7 @@ old_project_entries:
 
   - title: Гипервирулентная клебсиелла (hvKP)
     url: hvkp
-    desc: Маркеры вирулентности (rmpA, iucA, peg-344), капсульные типы K1/K2 и конвергенция с карбапенем-резистентностью — абсцесс печени и метастатические инфекции
+    desc: "Маркеры вирулентности (rmpA, iucA, peg-344), капсульные типы K1/K2 и конвергенция с карбапенем-резистентностью — абсцесс печени и метастатические инфекции. В облаке по изоляту — капсулы CAPS-2026-00026 и CAPS-2026-00027 (пангеном)."
     image: /assets/images/logo/icon_hvkp.svg
 
   - title: СТЛТ (SFTS, Dabie bandavirus)
@@ -117,7 +117,7 @@ old_project_entries:
 
   - title: Палочка Пфайфера (H. influenzae)
     url: haemophilus
-    desc: "BLNAR через мутации ftsI (PBP3), которую не видит ПЦР на β-лактамазу, серотипирование a–f/NTHi и дифференциация от H. haemolyticus — отит, ХОБЛ, эпиглоттит"
+    desc: "BLNAR через мутации ftsI (PBP3), которую не видит ПЦР на β-лактамазу, серотипирование a–f/NTHi и дифференциация от H. haemolyticus — отит, ХОБЛ, эпиглоттит. В облаке по изоляту — капсула CAPS-2026-00026, без серотипа."
     image: /assets/images/logo/icon_haemophilus.svg
 
   - title: Микробиом кишечника
@@ -148,7 +148,7 @@ old_project_entries:
 clostridia_entries:
   - title: Клостридии (C. difficile)
     url: cdifficile
-    desc: Определение лекарственной устойчивости и токсигенности Clostridioides difficile — возбудитель антибиотик-ассоциированного колита
+    desc: "Определение лекарственной устойчивости и токсигенности Clostridioides difficile — возбудитель антибиотик-ассоциированного колита. В облаке по изоляту — капсула CAPS-2026-00026, без токсинотипа."
     image: /assets/images/logo/icon_cdifficile.svg
 
   - title: Газовая гангрена (C. perfringens)
@@ -215,37 +215,37 @@ candida_entries:
 cocci_entries:
   - title: Золотистый стафилококк (S. aureus)
     url: staphylococcus
-    desc: Определение MRSA/VRSA и полного профиля AMR Staphylococcus aureus — ведущего возбудителя нозокомиальных инфекций
+    desc: "Определение MRSA/VRSA и полного профиля AMR Staphylococcus aureus — ведущего возбудителя нозокомиальных инфекций. В облаке по изоляту — капсула CAPS-2026-00026."
     image: /assets/images/logo/icon_staphylococcus.svg
 
   - title: Пневмококк (S. pneumoniae)
     url: pneumoniae
-    desc: "Мозаичные pbp2x/pbp2b/pbp1a и серотипирование по cps-локусу: вакцинный эскейп (19A, 22F, 33F) и пенициллин-резистентность, которые фенотип не предсказывает"
+    desc: "Мозаичные pbp2x/pbp2b/pbp1a и серотипирование по cps-локусу: вакцинный эскейп (19A, 22F, 33F) и пенициллин-резистентность, которые фенотип не предсказывает. В облаке по изоляту — капсула CAPS-2026-00026, без серотипа."
     image: /assets/images/logo/icon_pneumoniae.svg
 
   - title: Стрептококк группы A (S. pyogenes)
     url: pyogenes
-    desc: "emm-типирование вместо Сэнжера, суперантигены speA/speC/ssa и макролидная резистентность (ermB/mefA) — от ангины до некротического фасциита"
+    desc: "emm-типирование вместо Сэнжера, суперантигены speA/speC/ssa и макролидная резистентность (ermB/mefA) — от ангины до некротического фасциита. В облаке по изоляту — капсула CAPS-2026-00026, без emm-типа."
     image: /assets/images/logo/icon_pyogenes.svg
 
   - title: Стрептококк группы B (S. agalactiae)
     url: agalactiae
-    desc: Исследовательский анализ GBS за часы вместо 18–48 ч культуры (RUO) — серотипы, клон CC17 и маркеры резистентности при аллергии на пенициллин
+    desc: "Исследовательский анализ GBS за часы вместо 18–48 ч культуры (RUO) — серотипы, клон CC17 и маркеры резистентности при аллергии на пенициллин. В облаке по изоляту — капсула CAPS-2026-00026, без серотипа."
     image: /assets/images/logo/icon_agalactiae.svg
 
   - title: Гонорея (N. gonorrhoeae)
     url: gonorrhoeae
-    desc: Определение лекарственной устойчивости Neisseria gonorrhoeae — приоритетный патоген ВОЗ по АМР
+    desc: "Определение лекарственной устойчивости Neisseria gonorrhoeae — приоритетный патоген ВОЗ по АМР. В облаке по изоляту — капсула CAPS-2026-00026."
     image: /assets/images/logo/icon_gonorrhoeae.svg
 
   - title: Менингококк (N. meningitidis)
     url: meningitidis
-    desc: Серогруппирование и определение резистентности Neisseria meningitidis на месте отбора проб — молниеносный менингит, где каждый час критичен
+    desc: "Серогруппирование и определение резистентности Neisseria meningitidis на месте отбора проб — молниеносный менингит, где каждый час критичен. В облаке по изоляту — капсула CAPS-2026-00026, без серогруппы."
     image: /assets/images/logo/icon_meningitidis.svg
 
   - title: Ванкомицин-резистентный энтерококк (E. faecium)
     url: faecium
-    desc: "vanA/vanB с резолюцией плазмидного контекста Tn1546 на длинных прочтениях — трассировка вспышек ОРИТ и генотипические маркеры резистентности"
+    desc: "vanA/vanB с резолюцией плазмидного контекста Tn1546 на длинных прочтениях — трассировка вспышек ОРИТ и генотипические маркеры резистентности. В облаке по изоляту — капсула CAPS-2026-00026, без плазмидного контекста."
     image: /assets/images/logo/icon_faecium.svg
 
 herpes_entries:

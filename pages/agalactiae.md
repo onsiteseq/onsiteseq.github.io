@@ -29,7 +29,7 @@ permalink: /agalactiae/
 | :--- | :--- |
 | **OnSiteSeq Cockpit Edge** | 🟡 **В разработке** |
 | **OnSiteSeq Cockpit Desktop** | 🟡 **В разработке** |
-| **OnSiteSeq Cockpit Cloud** | 🔴 Недоступно |
+| **OnSiteSeq Cockpit Cloud** | 🟢 **Доступно частично** — по изоляту: [CAPS-2026-00026](https://caps.onsiteseq.io/CAPS-2026-00026) (маркеры устойчивости, MLST, клон CC17). Капсульный серотип — задача [CAPS-161](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-161/) |
 
 ---
 

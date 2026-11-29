@@ -27,7 +27,7 @@ permalink: /tuberculosis/
 | :--- | :--- |
 | **OnSiteSeq Cockpit Edge** | 🟢 **Доступно** |
 | **OnSiteSeq Cockpit Desktop** | 🟢 **Доступно** |
-| **OnSiteSeq Cockpit Cloud** | 🔴 Недоступно |
+| **OnSiteSeq Cockpit Cloud** | 🟢 **Доступно** (капсула [CAPS-2026-00005](https://caps.onsiteseq.io/CAPS-2026-00005)) |
 
 ---
 
