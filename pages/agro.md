@@ -24,19 +24,19 @@ permalink: /agro/
 
 | Компонент | Текущее состояние |
 | :--- | :--- |
-| **Каталог OnSiteSeq Agro 0.2.0** | Схема, валидатор и офлайн-отчёт о составе каталога |
+| **Каталог OnSiteSeq Agro 0.2.1** | Схема, валидатор и офлайн-отчёт о составе каталога |
 | **Пирикуляриоз риса на Edge** | Реализован исследовательский пайплайн; есть демонстрационный прогон на ПАК |
-| **Фитофтороз** | RUO-прототип: RefCheck и offline x86-64 Docker проверены; ARM64/Jetson ещё не собран |
+| **Фитофтороз** | **[CAPS-2026-00043](https://caps.onsiteseq.io/CAPS-2026-00043), active, cloud-amd64: verified**; ARM64/Jetson ещё не собран |
 | **Другие патогены** | В научной проработке или запланированы; готовые капсулы не заявляются |
 | **Cockpit Desktop** | В разработке |
-| **Cockpit Cloud** | Доступна капсула модели Clair3 для риса [CAPS-2026-00016](https://caps.onsiteseq.io/CAPS-2026-00016), а не весь агро-ПАК |
+| **OnSiteSeq Caps (AMD64)** | Рис [CAPS-2026-00016](https://caps.onsiteseq.io/CAPS-2026-00016) и фитофтороз [CAPS-2026-00043](https://caps.onsiteseq.io/CAPS-2026-00043); остальные направления не опубликованы |
 
 ## Каталог направлений
 
 | Направление | Возбудитель / область | Статус | Задача |
 | :--- | :--- | :--- | :--- |
 | [Пирикуляриоз риса](/magnaporthe/) | *Magnaporthe oryzae* | **Реализовано для RUO**, валидация продолжается | [CAPS-142](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-142/), [ML-3](https://tasks.onsiteseq.io/onsiteseq/browse/ML-3/), [ML-4](https://tasks.onsiteseq.io/onsiteseq/browse/ML-4/), [ML-5](https://tasks.onsiteseq.io/onsiteseq/browse/ML-5/), [ML-6](https://tasks.onsiteseq.io/onsiteseq/browse/ML-6/) |
-| [Фитофтороз](/phytophthora-infestans/) | *Phytophthora infestans* | **RUO-прототип реализован**; offline x86-64 проверен, Jetson ARM64 не собран | [CAPS-143](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-143/) |
+| [Фитофтороз](/phytophthora-infestans/) | *Phytophthora infestans* | **[CAPS-2026-00043](https://caps.onsiteseq.io/CAPS-2026-00043), active, cloud-amd64: verified**; Jetson ARM64 не собран | [CAPS-143](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-143/) |
 | [Корневая гниль сои](/phytophthora-sojae/) | *Phytophthora sojae* | Запланировано | [CAPS-144](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-144/) |
 | [Фузариозное увядание](/fusarium-oxysporum/) | Комплекс *Fusarium oxysporum* | Запланировано | [CAPS-145](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-145/) |
 | [Фузариоз колоса](/fusarium-graminearum/) | Комплекс *Fusarium graminearum* | Запланировано | [CAPS-146](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-146/) |

@@ -272,7 +272,7 @@ herpes_entries:
 farmer_entries:
   - title: Фитофтороз (Phytophthora infestans)
     url: phytophthora-infestans
-    desc: RUO-прототип прямого генотипирования CesA3 G1105S/V/A и RPA190 Y382F — offline x86-64 проверен; Jetson ARM64 впереди
+    desc: Панель CesA3 G1105S/V/A и RPA190 Y382F — AMD64-капсула CAPS-2026-00043, active и cloud-amd64 verified; Jetson ARM64 впереди
     image: /assets/images/logo/icon_phytophthora_infestans.svg
 
   - title: Корневая гниль сои (Phytophthora sojae)

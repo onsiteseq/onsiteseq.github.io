@@ -19,7 +19,7 @@ permalink: /phytophthora-infestans/
 Первый пакет OnSiteSeq Agro реализован в [onsiteseq_agro](https://gitverse.ru/onsiteseq/onsiteseq_agro): `FASTQ → minimap2 → фильтр идентичности → samtools mpileup → JSON + HTML`. Модель Clair3 не используется, поэтому результат не зависит от гаплоидного предположения рисового пайплайна.
 
 * **На входе:** `data/raw/SRA/<образец>.fastq.gz`; химия секвенирования и модель базколлинга должны фиксироваться в метаданных исследования.
-* **На выходе:** `results/calls/`, `results/summary/` и исследовательский HTML в `results/archive/` с глубиной, AF, доказательностью маркера и ограничениями.
+* **На выходе:** `results/summary.json` схемы `onsiteseq-step-summary/1`, пообразцовые `results/summary/`, `results/calls/` и исследовательский HTML в `results/archive/` с глубиной, AF, доказательностью маркера и ограничениями.
 
 ## Доступность продукта
 
@@ -27,7 +27,7 @@ permalink: /phytophthora-infestans/
 | :--- | :--- |
 | **OnSiteSeq Cockpit Edge** | В разработке: ARM64-образ на Jetson ещё не собран |
 | **OnSiteSeq Cockpit Desktop / исходный Snakemake** | RUO-прототип реализован |
-| **Локальный x86-64 Docker** | Проверен на A4H с `--network none`; в Harbor и Cockpit не зарегистрирован |
+| **OnSiteSeq Caps (AMD64)** | **[CAPS-2026-00043](https://caps.onsiteseq.io/CAPS-2026-00043), active, cloud-amd64: verified** |
 
 Задача: [CAPS-143](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-143/).
 
@@ -63,8 +63,8 @@ CAA-резистентность рецессивна. `ALT` или `MIX` соо
 
 * 11 синтетических образцов: WT, три CAA-варианта, смесь, Y382F, низкая глубина, отсутствие локуса и три отрицательных контроля.
 * **44/44 вызова совпали с истиной**; *P. capsici*, *P. sojae* и случайная последовательность дали `NO_TARGET_SIGNAL`.
-* Два запуска на A4H с отключённой сетью и входом только для чтения дали **44 побайтно совпадающих summary/calls/HTML-файла**.
-* Проверенный образ: `onsiteseq_agro_phytophthora:0.1.0-82fa2ad3-cloud`, revision `82fa2ad324cb8e0142b87e487bcdbe502b4194e9`.
+* Два запуска на A4H с отключённой сетью и входом только для чтения дали **45 побайтно совпадающих summary/calls/HTML-файлов**, включая корневой `summary.json`.
+* Опубликованный образ: `harbor.onsiteseq.io/onsiteseq_pipelines/onsiteseq_agro_phytophthora@sha256:41d3c84dd913b913ba749642ec656c06f20a8f80cd80c6d1cf1fb1e19312052f`, исходный коммит `a0c442dc03eab0986b1f4365e0386cc15d7b3470`; зарегистрированный digest повторно прошёл offline-проверку.
 
 Прежняя версия страницы содержала **RPA70 V799A**. Запись удалена: маркер не подтверждён для заявленного назначения.
 
