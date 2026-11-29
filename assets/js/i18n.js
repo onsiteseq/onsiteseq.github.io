@@ -295,8 +295,9 @@
     '<p>This is not one universal test. A shared execution engine does not replace organism-specific validation. <strong>RUO: research use only; not for diagnosis or automatic treatment recommendations.</strong></p><hr>' +
     '<h2>Availability</h2>' +
     tbl(['Component', 'Current status'], [
-      ['<strong>Agro catalogue 0.1.0</strong>', 'In development: schema, validator and offline catalogue report'],
+      ['<strong>Agro catalogue 0.2.0</strong>', 'Schema, validator and offline catalogue report'],
       ['<strong>Rice blast on Edge</strong>', 'Research pipeline implemented; demonstration run completed on the device'],
+      ['<strong>Late blight</strong>', 'RUO prototype: RefCheck and offline x86-64 Docker verified; ARM64/Jetson not built'],
       ['<strong>Other pathogens</strong>', 'Under scientific review or planned; no ready-made capsules are claimed'],
       ['<strong>Cockpit Desktop</strong>', 'In development'],
       ['<strong>Cockpit Cloud</strong>', 'Only the rice Clair3 model capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00016">CAPS-2026-00016</a>, not the complete Agro complex']
@@ -304,7 +305,7 @@
     '<h2>Catalogue</h2>' +
     tbl(['Direction', 'Organism / scope', 'Status', 'Task'], [
       ['<a href="/magnaporthe/">Rice blast</a>', '<em>Magnaporthe oryzae</em>', 'Implemented for RUO; validation continues', '<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-142/">CAPS-142</a>, <a href="https://tasks.onsiteseq.io/onsiteseq/browse/ML-3/">ML-3</a>, <a href="https://tasks.onsiteseq.io/onsiteseq/browse/ML-4/">ML-4</a>, <a href="https://tasks.onsiteseq.io/onsiteseq/browse/ML-5/">ML-5</a>, <a href="https://tasks.onsiteseq.io/onsiteseq/browse/ML-6/">ML-6</a>'],
-      ['<a href="/phytophthora-infestans/">Late blight</a>', '<em>Phytophthora infestans</em>', 'Scientific review; markers require verification', '<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-143/">CAPS-143</a>'],
+      ['<a href="/phytophthora-infestans/">Late blight</a>', '<em>Phytophthora infestans</em>', 'RUO prototype implemented; offline x86-64 verified, Jetson ARM64 not built', '<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-143/">CAPS-143</a>'],
       ['<a href="/phytophthora-sojae/">Soybean root rot</a>', '<em>Phytophthora sojae</em>', 'Planned', '<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-144/">CAPS-144</a>'],
       ['<a href="/fusarium-oxysporum/">Fusarium wilt</a>', '<em>Fusarium oxysporum</em> complex', 'Planned', '<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-145/">CAPS-145</a>'],
       ['<a href="/fusarium-graminearum/">Fusarium head blight</a>', '<em>Fusarium graminearum</em> complex', 'Planned', '<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-146/">CAPS-146</a>'],
@@ -781,31 +782,46 @@
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
     '<img src="/assets/images/logo/icon_phytophthora_infestans.svg" alt="Phytophthora infestans" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>Late Blight — Phytophthora infestans</h1>' +
-    '<p style="font-size:1.2em;color:#555">Research detection, population monitoring and verification of fungicide-resistance markers</p></div><hr>' +
-    '<h2>Direction</h2>' +
-    '<p><em>Phytophthora infestans</em> is an oomycete that causes late blight of potato and tomato. Populations differ in clonal lineage, mating type and ploidy. The haploid rice pipeline and its model therefore cannot be transferred directly: this package requires its own reference, allele-fraction rules and explicit handling of mixed or unresolved calls.</p>' +
-    '<p>The OnSiteSeq Agro package starts with species detection and quality control. Clonal-lineage monitoring is added only with a validated barcode for the target populations. Resistance conclusions are limited to markers supported by primary evidence specifically in <em>P. infestans</em>.</p>' +
-    '<ul><li><strong>Input:</strong> <code>FASTQ</code> after basecalling of infected tissue; sequencing chemistry and the basecalling model are recorded as metadata.</li>' +
-    '<li><strong>Output after implementation:</strong> a research-use-only HTML report with detection, locus coverage, ploidy or allele fraction where applicable, and evidence-backed markers with limitations.</li></ul><hr>' +
-    av('dev', 'dev', 'none') +
-    '<p>Tracked as <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-143/">CAPS-143</a>.</p><hr>' +
-    '<h2>Scientific status of markers</h2>' +
-    tbl(['Target', 'Evidence and limitation', 'Project rule'], [
-      ['<strong>RPA190</strong> (RNA polymerase I)', 'Y382F is a candidate that may explain only part of phenylamide resistance', 'Verify the primary source, numbering and predictive value; never present one marker as a complete profile'],
-      ['<strong>CesA3</strong>', 'Substitutions around G1105 have been described in some other oomycetes', 'Do not transfer them to field <em>P. infestans</em> without direct evidence'],
-      ['<strong>Cytb</strong>', 'Classical QoI markers from other pathogens do not automatically form a validated catalogue for <em>P. infestans</em>', 'Do not include G143A/F129L in a resistance conclusion before verification'],
-      ['<strong>Population markers</strong>', 'A clonal lineage is not identical to a phenotype', 'Use lineage as epidemiological evidence, not as an automatic fungicide recommendation']
+    '<p style="font-size:1.2em;color:#555">Research panel for direct CesA3 and RPA190 genotyping from nanopore FASTQ</p></div><hr>' +
+    '<h2>Description</h2>' +
+    '<p><em>Phytophthora infestans</em> causes late blight of potato and tomato. Populations differ in clonal lineage, mating type and ploidy. This panel measures depth and allele fraction at specific positions; two genes are not used to infer genome-wide ploidy.</p>' +
+    '<p>The first OnSiteSeq Agro package is implemented in <a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">onsiteseq_agro</a>: <code>FASTQ → minimap2 → identity filter → samtools mpileup → JSON + HTML</code>. No Clair3 model is used, so the rice haploid assumption is not transferred.</p>' +
+    '<ul><li><strong>Input:</strong> <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>; sequencing chemistry and the basecalling model belong in the study metadata.</li>' +
+    '<li><strong>Output:</strong> <code>results/calls/</code>, <code>results/summary/</code> and a research HTML report in <code>results/archive/</code> with depth, AF, evidence and limitations.</li></ul><hr>' +
+    '<h2>Availability</h2>' +
+    tbl(['Platform', 'Status'], [
+      ['<strong>OnSiteSeq Cockpit Edge</strong>', 'In development: the ARM64 image has not been built on Jetson'],
+      ['<strong>Desktop / source Snakemake</strong>', 'RUO prototype implemented'],
+      ['<strong>Local x86-64 Docker</strong>', 'Verified on A4H with <code>--network none</code>; not registered in Harbor or Cockpit']
+    ]) + '<p>Tracked as <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-143/">CAPS-143</a>.</p><hr>' +
+    '<h2>Marker panel 0.1.0</h2>' +
+    tbl(['Target', 'Marker', 'Evidence and interpretation'], [
+      ['<strong>CesA3</strong>', '<strong>G1105S</strong>', 'Confirmed in field CAA-resistant <em>P. infestans</em> and independently validated by ddPCR'],
+      ['<strong>CesA3</strong>', '<strong>G1105V, G1105A</strong>', 'Laboratory-confirmed; no field prevalence is claimed'],
+      ['<strong>RPA190</strong>', '<strong>Y382F</strong>', 'Association with mefenoxam insensitivity only, not a stand-alone diagnostic test'],
+      ['<strong>Cytb / QoI</strong>', 'Not included', 'No transfer of G143A/F129L from other pathogens without direct evidence'],
+      ['<strong>Clonal lineage</strong>', 'Not called', 'Lineage does not replace phenotype; EU_43_A1 includes both resistant and sensitive isolates']
     ]) +
-    '<p>The previous version listed <strong>RPA70 V799A</strong>. It was removed because the project review did not confirm that marker for the claimed purpose.</p><hr>' +
-    '<h2>Reporting rules and sources</h2>' +
-    '<ul><li>An uncovered position yields <code>NO-CALL</code>, not a susceptible result.</li>' +
-    '<li>A candidate marker never becomes a fungicide recommendation.</li>' +
-    '<li>Related oomycetes and plant-matrix controls are required.</li>' +
-    '<li>Synthetic reads test software but do not replace independent field validation.</li></ul>' +
-    '<ul><li><a href="https://www.frac.info/">FRAC — Fungicide Resistance Action Committee</a></li>' +
-    '<li><a href="https://euroblight.net/">EUROBLIGHT — P. infestans population monitoring</a></li>' +
-    '<li><a href="http://www.phi-base.org/">PHI-base — pathogen-host interactions</a></li>' +
-    '<li><a href="/agro/">OnSiteSeq Agro — shared catalogue</a></li></ul>';
+    '<p>CAA resistance is recessive. <code>ALT</code> and <code>MIX</code> report the allele and its fraction, not an automatic resistant phenotype. <code>REF</code> means only that the target allele was not detected, not susceptible. Depth below 30x gives <code>NO-CALL</code>; another variant gives <code>OTHER</code>, and a reference discrepancy gives <code>REFERENCE_MISMATCH</code>.</p><hr>' +
+    '<h2>Coordinate and software verification</h2>' +
+    '<ul><li>CesA3: <code>EF563995.1</code>, isolate 88069, CDS 213..3641.</li>' +
+    '<li>RPA190: <code>PITG_03855</code>, protein <code>EEY66296.1</code>, minus-strand CDS <code>DS028121.1:3688707..3694142</code>.</li>' +
+    '<li>Both plus-genome <code>T&gt;A</code> (literature T1145A) and coding <code>c.1145A&gt;T</code>, <code>TAT→TTT</code>, are recorded.</li>' +
+    '<li><strong>RefCheck PASS: 32/32 checks, zero mismatches.</strong></li></ul>' +
+    tbl(['Public assembly', 'Isolate', 'CesA3 G1105', 'RPA190 382'], [
+      ['<code>GCA_012552325.1</code>', 'KR_2_A2', 'GGC / G', 'TTT / F'],
+      ['<code>GCA_012295175.1</code>', 'KR_1_A1', 'GGC / G', 'TTT / F']
+    ]) +
+    '<p>These are consensus alleles, not depth, AF or phenotype; no phenotypes are present in the assembly metadata.</p>' +
+    '<p>Eleven synthetic samples produced <strong>44/44 expected calls</strong>. Two A4H Docker runs with no network and read-only input produced <strong>44 byte-identical summary/calls/HTML files</strong>. Verified image: <code>onsiteseq_agro_phytophthora:0.1.0-82fa2ad3-cloud</code>.</p>' +
+    '<p>The earlier <strong>RPA70 V799A</strong> entry remains removed because it was not confirmed for the claimed purpose.</p><hr>' +
+    '<h2>Primary sources</h2>' +
+    '<ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12441776/">Kaur et al., 2025 — PiCesA3 G1105S and CAA resistance</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/24521429/">Randall et al., 2014 — RPA190 and mefenoxam</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/26551315/">Matson et al., 2015 — limitations of RPA190 as a diagnostic test</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/27957885/">Li et al., 2017 — ploidy changes</a></li>' +
+    '<li><a href="/agro/">OnSiteSeq Agro</a></li></ul>' +
+    '<p><strong>RUO. Not for diagnosis or automatic treatment recommendations.</strong></p>';
 
   /* ── phytophthora-sojae ── */
   EN['/phytophthora-sojae/'] =
@@ -5944,32 +5960,46 @@
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
     '<img src="/assets/images/logo/icon_phytophthora_infestans.svg" alt="致病疫霉 (Phytophthora infestans)" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>晚疫病 — 致病疫霉 Phytophthora infestans</h1>' +
-    '<p style="font-size:1.2em;color:#555">研究性病原检测、群体监测与杀菌剂抗性标志物验证</p></div><hr>' +
-    '<h2>研究方向</h2>' +
-    '<p>致病疫霉(<em>Phytophthora infestans</em>)是马铃薯和番茄晚疫病的卵菌病原。不同群体可具有不同克隆谱系、交配型和倍性。因此不能直接移植水稻流程的单倍体模式与模型:本知识包需要独立参考序列、等位基因比例规则以及混合或不确定判读的处理。</p>' +
-    '<p>OnSiteSeq Agro 首先进行菌种检测与质量控制。只有在目标群体具有经验证的条形码时才判定克隆谱系;抗性结论仅限于在致病疫霉中具有原始文献证据的标志物。</p>' +
-    '<ul><li><strong>输入:</strong> 感病组织经碱基识别后的 <code>FASTQ</code>;测序化学体系与碱基识别模型记录在元数据中。</li>' +
-    '<li><strong>实现后的输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告,包含检测结果、位点覆盖度、适用时的倍性/等位基因比例及有证据支持的标志物和局限性。</li></ul><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    tbl(['平台', '可用状态'], [
-      ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟡 <strong>开发中</strong>;任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-143/">CAPS-143</a>'],
-      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🔴 不可用']
-    ]) + '<hr>' +
-    '<h2>标志物的科学状态</h2>' +
-    tbl(['靶点', '证据与局限', '项目规则'], [
-      ['<strong>RPA190</strong>(RNA 聚合酶 I)', 'Y382F 是候选标志物,可能只解释部分苯基酰胺类抗性', '核查原始文献、编号与预测价值;不得将单一标志物当作完整抗性谱'],
-      ['<strong>CesA3</strong>', 'G1105 附近的替换已在部分其他卵菌中描述', '没有直接证据前不得移植到田间致病疫霉'],
-      ['<strong>Cytb</strong>', '其他病原的经典 QoI 标志物不会自动构成致病疫霉的已验证目录', '验证前不得用 G143A/F129L 作出抗性结论'],
-      ['<strong>群体标志物</strong>', '克隆谱系不等于表型', '谱系仅作流行病学证据,不自动推荐杀菌剂']
+    '<p style="font-size:1.2em;color:#555">基于纳米孔 FASTQ 的 CesA3 与 RPA190 直接基因分型研究面板</p></div><hr>' +
+    '<h2>说明</h2>' +
+    '<p>致病疫霉(<em>Phytophthora infestans</em>)是马铃薯和番茄晚疫病的病原。不同群体具有不同克隆谱系、交配型和倍性。本面板测量特定位点的覆盖深度和等位基因比例,不利用两个基因推断全基因组倍性。</p>' +
+    '<p>首个 OnSiteSeq Agro 知识包已在 <a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">onsiteseq_agro</a> 实现:<code>FASTQ → minimap2 → 同一性过滤 → samtools mpileup → JSON + HTML</code>。不使用 Clair3,因此不会移植水稻流程的单倍体假设。</p>' +
+    '<ul><li><strong>输入:</strong> <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>;测序化学体系和碱基识别模型记录在研究元数据中。</li>' +
+    '<li><strong>输出:</strong> <code>results/calls/</code>、<code>results/summary/</code> 以及 <code>results/archive/</code> 中的研究用 HTML 报告。</li></ul><hr>' +
+    '<h2>可用性</h2>' +
+    tbl(['平台', '状态'], [
+      ['<strong>OnSiteSeq Cockpit Edge</strong>', '开发中:尚未在 Jetson 上构建 ARM64 镜像'],
+      ['<strong>Desktop / Snakemake 源码</strong>', 'RUO 原型已实现'],
+      ['<strong>本地 x86-64 Docker</strong>', '已在 A4H 通过 <code>--network none</code> 验证;未注册到 Harbor 或 Cockpit']
+    ]) + '<p>任务:<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-143/">CAPS-143</a>。</p><hr>' +
+    '<h2>面板 0.1.0</h2>' +
+    tbl(['靶点', '标志物', '证据与判读'], [
+      ['<strong>CesA3</strong>', '<strong>G1105S</strong>', '已在田间 CAA 抗性致病疫霉中确认,并经独立 ddPCR 验证'],
+      ['<strong>CesA3</strong>', '<strong>G1105V、G1105A</strong>', '经实验室确认;不声明其田间流行率'],
+      ['<strong>RPA190</strong>', '<strong>Y382F</strong>' , '仅为精甲霜灵不敏感的关联标志物,不是独立诊断试验'],
+      ['<strong>Cytb / QoI</strong>', '未纳入', '没有直接证据时不移植其他病原的 G143A/F129L'],
+      ['<strong>克隆谱系</strong>', '不判定', '谱系不能替代表型;EU_43_A1 中同时存在抗性与敏感分离株']
     ]) +
-    '<p>旧版页面列出的 <strong>RPA70 V799A</strong> 已删除:项目科学核查未确认该标志物适用于所述用途。</p><hr>' +
-    '<h2>报告原则与来源</h2>' +
-    '<ul><li>未覆盖位点给出 <code>NO-CALL</code>,而不是敏感结论。</li><li>候选标志物不构成杀菌剂建议。</li><li>必须包含近缘卵菌和植物基质对照。</li><li>合成读段只能测试软件,不能替代独立田间验证。</li></ul>' +
-    '<ul><li><a href="https://www.frac.info/">FRAC — 杀菌剂抗性行动委员会</a></li>' +
-    '<li><a href="https://euroblight.net/">EUROBLIGHT — 致病疫霉群体监测</a></li>' +
-    '<li><a href="http://www.phi-base.org/">PHI-base — 病原-宿主互作数据库</a></li>' +
-    '<li><a href="/agro/">OnSiteSeq Agro — 共同目录</a></li></ul>';
+    '<p>CAA 抗性为隐性。<code>ALT</code> 和 <code>MIX</code> 仅报告等位基因及其比例,不自动判定抗性表型。<code>REF</code> 只表示未检出目标等位基因,而不是敏感。位点深度低于 30× 时给出 <code>NO-CALL</code>;其他变异为 <code>OTHER</code>;参考序列不符时为 <code>REFERENCE_MISMATCH</code>。</p><hr>' +
+    '<h2>坐标与软件验证</h2>' +
+    '<ul><li>CesA3:<code>EF563995.1</code>,分离株 88069,CDS 213..3641。</li>' +
+    '<li>RPA190:<code>PITG_03855</code>,蛋白 <code>EEY66296.1</code>,负链 CDS <code>DS028121.1:3688707..3694142</code>。</li>' +
+    '<li>同时记录正链 <code>T&gt;A</code>(文献 T1145A)与编码链 <code>c.1145A&gt;T</code>(<code>TAT→TTT</code>)。</li>' +
+    '<li><strong>RefCheck PASS:32/32 项检查,0 个不符。</strong></li></ul>' +
+    tbl(['公共组装', '分离株', 'CesA3 G1105', 'RPA190 382'], [
+      ['<code>GCA_012552325.1</code>', 'KR_2_A2', 'GGC / G', 'TTT / F'],
+      ['<code>GCA_012295175.1</code>', 'KR_1_A1', 'GGC / G', 'TTT / F']
+    ]) +
+    '<p>这些是组装的一致性等位基因,不是深度、AF 或表型;组装元数据中没有表型。</p>' +
+    '<p>11 个合成样本的 <strong>44/44 个判读均符合预期</strong>。A4H 上两次无网络、只读输入的 Docker 运行产生了 <strong>44 个逐字节一致的 summary/calls/HTML 文件</strong>。验证镜像:<code>onsiteseq_agro_phytophthora:0.1.0-82fa2ad3-cloud</code>。</p>' +
+    '<p>旧版 <strong>RPA70 V799A</strong> 条目保持删除状态,因为其所述用途未获确认。</p><hr>' +
+    '<h2>原始文献</h2>' +
+    '<ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12441776/">Kaur 等,2025 — PiCesA3 G1105S 与 CAA 抗性</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/24521429/">Randall 等,2014 — RPA190 与精甲霜灵</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/26551315/">Matson 等,2015 — RPA190 诊断局限</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/27957885/">Li 等,2017 — 倍性变化</a></li>' +
+    '<li><a href="/agro/">OnSiteSeq Agro</a></li></ul>' +
+    '<p><strong>RUO。仅供研究使用,不用于诊断或自动处理建议。</strong></p>';
 
   /* ── 大豆根腐病 (phytophthora-sojae) ── */
   ZH['/phytophthora-sojae/'] =
@@ -8590,7 +8620,7 @@
       'hhv6':         ['HHV-6 & iciHHV-6', 'The integration trap: ~1% of people carry HHV-6 in the germline — chimeric virus–telomere reads tell it from reactivation and spare unneeded ganciclovir'],
       'identikit':    ['DNA Forensic Portrait', 'Appearance, ancestry and age prediction from crime scene DNA — Forensic DNA Phenotyping via nanopore sequencing'],
       'phytophthora': ['Phytophthora & Plant Pathogens', 'Metagenomic identification of plant pathogens and fungicide resistance — P. infestans, Fusarium, Botrytis, etc. Right in the field.'],
-      'phytophthora-infestans': ['Late Blight (Phytophthora infestans)', 'Late blight of potato and tomato — detection, lineage monitoring and fungicide-resistance markers under verification'],
+      'phytophthora-infestans': ['Late Blight (Phytophthora infestans)', 'RUO prototype for direct CesA3 G1105S/V/A and RPA190 Y382F genotyping — offline x86-64 verified; Jetson ARM64 pending'],
       'phytophthora-sojae': ['Soybean Root Rot (Phytophthora sojae)', 'Soybean root and stem rot — species detection and research on race and resistance markers'],
       'fusarium-oxysporum': ['Fusarium Wilt (Fusarium oxysporum)', 'Wilt of tomato, cucumber and other crops — validated markers for specialised forms and resistance'],
       'fusarium-graminearum': ['Fusarium Head Blight (Fusarium graminearum)', 'Head blight of wheat and barley — TRI genetic chemotype and resistance markers under verification'],
@@ -8697,7 +8727,7 @@
       'hiv':  ['HIV(艾滋病病毒)', 'HIV-1 耐药性与亚型鉴定'],
       'identikit': ['DNA 法医画像', '从犯罪现场 DNA 预测外貌、祖源与年龄 — 基于纳米孔测序的法医 DNA 表型分型'],
       'phytophthora': ['疫霉与植物病原体', '植物病原体及杀菌剂抗性的宏基因组鉴定 — 致病疫霉、镰刀菌、灰葡萄孢等。就在田间。'],
-      'phytophthora-infestans': ['晚疫病(致病疫霉)', '马铃薯和番茄晚疫病 — 病原检测、谱系监测与待验证的杀菌剂抗性标志物'],
+      'phytophthora-infestans': ['晚疫病(致病疫霉)', 'CesA3 G1105S/V/A 与 RPA190 Y382F 直接基因分型的 RUO 原型 — 已通过离线 x86-64 验证,Jetson ARM64 待构建'],
       'phytophthora-sojae': ['大豆根腐病(大豆疫霉)', '大豆根腐与茎腐病 — 菌种鉴定及生理小种和抗性标志物研究'],
       'fusarium-oxysporum': ['镰刀菌枯萎病(尖孢镰刀菌)', '番茄、黄瓜及其他作物枯萎病 — 经验证的专化型与抗性标志物'],
       'fusarium-graminearum': ['小麦赤霉病(禾谷镰刀菌)', '小麦和大麦赤霉病 — TRI 遗传化学型与待验证的抗性标志物'],
