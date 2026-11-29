@@ -17,6 +17,11 @@ component_entries:
     desc: Автономный программно-аппаратный комплекс. Секвенирование на месте отбора образцов, в регионах крайнего севера и на выезде. Статус — RUO. Архитектура arm64, GPU Nvidia Jetson AGX.
     image: /assets/images/logo/icon_edge.svg
 
+  - title: OnSiteSeq Agro
+    url: agro
+    desc: Агро-конфигурация Edge для исследовательского анализа патогенов растений и сельского хозяйства. Реализован rice; остальные направления развиваются как отдельные проверяемые пакеты знаний. RUO.
+    image: /assets/images/logo/icon_phytophthora.svg
+
   - title: OnSiteSeq Desktop
     url: desktop
     desc: Система управления пайплайнами Cockpit для рабочего компьютера исследователя или лаборатории. Работает автономно или в паре с Edge. Архитектура x86.
@@ -267,57 +272,57 @@ herpes_entries:
 farmer_entries:
   - title: Фитофтороз (Phytophthora infestans)
     url: phytophthora-infestans
-    desc: Поздний ожог картофеля и томата — маркеры устойчивости к металаксилу, CAA-фунгицидам и стробилуринам
+    desc: Поздний ожог картофеля и томата — детекция, мониторинг линий и проверяемые маркеры устойчивости к фунгицидам
     image: /assets/images/logo/icon_phytophthora_infestans.svg
 
   - title: Корневая гниль сои (Phytophthora sojae)
     url: phytophthora-sojae
-    desc: Корневая и стеблевая гниль сои — мониторинг рас и устойчивости к фениламидам и CAA
+    desc: Корневая и стеблевая гниль сои — детекция вида и исследование маркеров рас и устойчивости
     image: /assets/images/logo/icon_phytophthora_sojae.svg
 
   - title: Фузариозное увядание (Fusarium oxysporum)
     url: fusarium-oxysporum
-    desc: Увядание томата, огурца и зерновых — детекция специализированных форм (f. sp.) и бензимидазол-резистентности
+    desc: Увядание томата, огурца и других культур — проверяемые маркеры специализированных форм и резистентности
     image: /assets/images/logo/icon_fusarium_oxysporum.svg
 
   - title: Фузариоз колоса (Fusarium graminearum)
     url: fusarium-graminearum
-    desc: Фузариоз колоса пшеницы и ячменя — микотоксины ДОН/зеараленон, устойчивость к азолам и карбендазиму
+    desc: Фузариоз колоса пшеницы и ячменя — генетический хемотип TRI и проверяемые маркеры устойчивости
     image: /assets/images/logo/icon_fusarium_graminearum.svg
 
   - title: Ранний ожог (Alternaria solani)
     url: alternaria-solani
-    desc: Альтернариоз картофеля и томата — устойчивость к QoI (стробилуринам) и SDHI-фунгицидам
+    desc: Альтернариоз картофеля и томата — дифференциация вида и проверяемые маркеры QoI/SDHI-резистентности
     image: /assets/images/logo/icon_alternaria_solani.svg
 
   - title: Серая гниль (Botrytis cinerea)
     url: botrytis-cinerea
-    desc: Серая гниль винограда, земляники и овощей — полный профиль мультирезистентности к фунгицидам
+    desc: Серая гниль винограда, земляники и овощей — панель маркеров мультирезистентности с контролем покрытия и NO-CALL
     image: /assets/images/logo/icon_botrytis_cinerea.svg
 
   - title: Питиум (Pythium spp.)
     url: pythium
-    desc: Корневые гнили и демпинг-офф рассады — отличие от Fusarium/Rhizoctonia, устойчивость к мефеноксаму
+    desc: Корневые гнили и демпинг-офф рассады — целевые виды, отличие от Fusarium/Rhizoctonia и проверка маркеров резистентности
     image: /assets/images/logo/icon_pythium.svg
 
   - title: Милдью винограда (Plasmopara viticola)
     url: plasmopara-viticola
-    desc: Ложная мучнистая роса винограда — устойчивость к QoI, CAA и фениламидам
+    desc: Ложная мучнистая роса винограда — детекция и исследование маркеров QoI, CAA и фениламид-резистентности
     image: /assets/images/logo/icon_plasmopara_viticola.svg
 
-  - title: Ложная мучнистая роса (Peronospora spp.)
+  - title: Ложная мучнистая роса подсолнечника и лука
     url: peronospora
-    desc: Ложная мучнистая роса подсолнечника и лука — мониторинг рас и фениламид-резистентности
+    desc: Plasmopara halstedii и Peronospora destructor — два раздельных пакета для детекции и мониторинга популяций
     image: /assets/images/logo/icon_peronospora.svg
 
   - title: Африканская чума свиней (АЧС, ASFV)
     url: asfv
-    desc: Детекция ASFV у ворот фермы за часы — генотип по p72, низковирулентные делеционные варианты (CD2v/MGF), отличие от КЧС
+    desc: Исследовательская детекция ASFV — генотип по p72, анализ делеций CD2v/MGF и дифференцирующих маркеров КЧС
     image: /assets/images/logo/icon_asfv.svg
 
   - title: Хуанлунбин цитрусовых (HLB)
     url: hlb
-    desc: "«Зеленение» цитрусовых — некультивируемый Candidatus Liberibacter asiaticus, переносимый псиллидой: молекулярная детекция, SNP-кластеры и профиль профаг, дифференциация видов CLas/CLaf/CLam"
+    desc: "«Зеленение» цитрусовых — детекция и дифференциация CLas/CLaf/CLam; SNP-кластеры и профаги при достаточном покрытии"
     image: /assets/images/logo/icon_hlb.svg
 
 criminal_entries:

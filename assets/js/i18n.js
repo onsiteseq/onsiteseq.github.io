@@ -277,10 +277,54 @@
     '<li><strong>Review</strong> clinical and bioinformatics report on the built-in screen <strong>(C)</strong></li>' +
     '<li><strong>Print</strong> report on built-in thermal printer <strong>(H)</strong></li></ol><hr>' +
     '<h2>📦 Pipelines</h2>' +
-    '<p>Bioinformatics tools are distributed via <a href="https://harbor.onsiteseq.io">OnSiteSeq Harbor</a> as arm64 Docker containers. Currently available:</p>' +
+    '<p>Bioinformatics tools are distributed via <a href="https://harbor.onsiteseq.io">OnSiteSeq Harbor</a> as arm64 Docker containers.</p>' +
     '<ul><li><a href="/tuberculosis/">OnSiteSeq TUB — Tuberculosis</a></li>' +
-    '<li><a href="/hiv/">OnSiteSeq HIV — HIV-1</a></li></ul>' +
-    '<p>More solutions will be added.</p>';
+    '<li><a href="/hiv/">OnSiteSeq HIV — HIV-1</a></li>' +
+    '<li><a href="/magnaporthe/">OnSiteSeq Rice — Rice blast</a>: research pipeline, Edge demo completed</li>' +
+    '<li><a href="/agro/">OnSiteSeq Agro</a>: agricultural configuration in development</li></ul>' +
+    '<p>More solutions will be added after validation.</p>';
+
+  /* ── AGRO ── */
+  EN['/agro/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
+    '<img src="/assets/images/logo/icon_phytophthora.svg" alt="OnSiteSeq Agro" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>OnSiteSeq Agro</h1>' +
+    '<p style="font-size:1.2em;color:#555">Agricultural configuration of the autonomous OnSiteSeq Edge complex — from a plant or vector sample to an on-site research report</p></div><hr>' +
+    '<h2>Description</h2>' +
+    '<p><strong>OnSiteSeq Agro</strong> is a specialised configuration of OnSiteSeq Edge for agricultural research. The hardware remains the same: Nanoporus sequencer, Nvidia Jetson AGX, touchscreen Cockpit Edge, local storage and thermal printer. Each pathogen requires its own versioned knowledge pack with references, targets, ploidy, thresholds, evidence-backed markers and controls.</p>' +
+    '<p>This is not one universal test. A shared execution engine does not replace organism-specific validation. <strong>RUO: research use only; not for diagnosis or automatic treatment recommendations.</strong></p><hr>' +
+    '<h2>Availability</h2>' +
+    tbl(['Component', 'Current status'], [
+      ['<strong>Agro catalogue 0.1.0</strong>', 'In development: schema, validator and offline catalogue report'],
+      ['<strong>Rice blast on Edge</strong>', 'Research pipeline implemented; demonstration run completed on the device'],
+      ['<strong>Other pathogens</strong>', 'Under scientific review or planned; no ready-made capsules are claimed'],
+      ['<strong>Cockpit Desktop</strong>', 'In development'],
+      ['<strong>Cockpit Cloud</strong>', 'Only the rice Clair3 model capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00016">CAPS-2026-00016</a>, not the complete Agro complex']
+    ]) + '<hr>' +
+    '<h2>Catalogue</h2>' +
+    tbl(['Direction', 'Organism / scope', 'Status', 'Task'], [
+      ['<a href="/magnaporthe/">Rice blast</a>', '<em>Magnaporthe oryzae</em>', 'Implemented for RUO; validation continues', '<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-142/">CAPS-142</a>, <a href="https://tasks.onsiteseq.io/onsiteseq/browse/ML-3/">ML-3</a>, <a href="https://tasks.onsiteseq.io/onsiteseq/browse/ML-4/">ML-4</a>, <a href="https://tasks.onsiteseq.io/onsiteseq/browse/ML-5/">ML-5</a>, <a href="https://tasks.onsiteseq.io/onsiteseq/browse/ML-6/">ML-6</a>'],
+      ['<a href="/phytophthora-infestans/">Late blight</a>', '<em>Phytophthora infestans</em>', 'Scientific review; markers require verification', '<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-143/">CAPS-143</a>'],
+      ['<a href="/phytophthora-sojae/">Soybean root rot</a>', '<em>Phytophthora sojae</em>', 'Planned', '<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-144/">CAPS-144</a>'],
+      ['<a href="/fusarium-oxysporum/">Fusarium wilt</a>', '<em>Fusarium oxysporum</em> complex', 'Planned', '<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-145/">CAPS-145</a>'],
+      ['<a href="/fusarium-graminearum/">Fusarium head blight</a>', '<em>Fusarium graminearum</em> complex', 'Planned', '<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-146/">CAPS-146</a>'],
+      ['<a href="/alternaria-solani/">Early blight</a>', '<em>Alternaria solani</em>', 'Planned', '<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-147/">CAPS-147</a>'],
+      ['<a href="/botrytis-cinerea/">Grey mould</a>', '<em>Botrytis cinerea</em>', 'Knowledge pack and open-data review in progress', '<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-66/">CAPS-66</a>, <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-129/">CAPS-129</a>'],
+      ['<a href="/pythium/">Pythium rots</a>', 'Target <em>Pythium</em> species defined separately', 'Planned', '<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-148/">CAPS-148</a>'],
+      ['<a href="/plasmopara-viticola/">Grape downy mildew</a>', '<em>Plasmopara viticola</em>', 'Planned', '<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-149/">CAPS-149</a>'],
+      ['<a href="/peronospora/">Sunflower and onion downy mildew</a>', '<em>Plasmopara halstedii</em> and <em>Peronospora destructor</em>', 'Two separate packs planned', '<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-150/">CAPS-150</a>'],
+      ['<a href="/asfv/">African swine fever</a>', 'ASFV; open and synthetic data at the first stage', 'Research capsule planned', '<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-151/">CAPS-151</a>'],
+      ['<a href="/hlb/">Citrus huanglongbing</a>', 'CLas / CLaf / CLam', 'Planned', '<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-152/">CAPS-152</a>']
+    ]) + '<hr>' +
+    '<h2>Architecture and scientific gates</h2>' +
+    '<ol><li><strong>Input:</strong> <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>, integrity and quality control before interpretation.</li>' +
+    '<li><strong>Knowledge pack:</strong> crop, material and target organism are fixed before the run; the pack defines the permitted answer.</li>' +
+    '<li><strong>Analysis:</strong> targeted variant calling, metagenomic identification or viral consensus as appropriate; ploidy and models are not transferred automatically.</li>' +
+    '<li><strong>Interpretation:</strong> only evidence-backed species-specific markers. Insufficient coverage gives <code>NO-CALL</code>, never a susceptible result.</li>' +
+    '<li><strong>Output:</strong> JSON and HTML in <code>results/archive/</code>, with versions, limitations and QC; optional report printing on Edge.</li>' +
+    '<li><strong>Offline operation:</strong> no network during analysis and at most four threads on the current Edge profile.</li></ol>' +
+    '<p>Every new capsule requires reference-coordinate checks, positive and related-species negative controls, reproducible offline smoke tests on x86 and ARM64, and independent validation before any field claim. A genetic chemotype is not a measured mycotoxin concentration.</p>' +
+    '<p>Next candidates: grey mould (CAPS-66) and late blight (CAPS-143), followed by the other pathogen-specific packs. Source and machine-readable catalogue: <a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">gitverse.ru/onsiteseq/onsiteseq_agro</a>.</p>';
 
   /* ── DESKTOP ── */
   EN['/desktop/'] =
@@ -737,30 +781,31 @@
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
     '<img src="/assets/images/logo/icon_phytophthora_infestans.svg" alt="Phytophthora infestans" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>Late Blight — Phytophthora infestans</h1>' +
-    '<p style="font-size:1.2em;color:#555">Metagenomic detection of potato and tomato late blight with a fungicide resistance profile — within hours, right in the field</p></div><hr>' +
-    '<h2>🧬 Pipeline Description</h2>' +
-    '<p><em>Phytophthora infestans</em> is an oomycete (not a true fungus), the causal agent of late blight — the most destructive disease of potato and tomato worldwide. The pathogen exists as two mating types (A1 and A2); their co-occurrence in a population enables the formation of persistent oospores and accelerates the evolution of resistance. In rainy seasons, late blight affects up to 50% of potato plantings in Russia.</p>' +
-    '<p>Our pipeline performs <strong>metagenomic nanopore sequencing</strong> (mNGS) of infected tissue directly at the field site. Within a few hours, the agronomist receives confirmation of the pathogen species and — critically for crop protection — a <strong>fungicide resistance profile</strong>: resistance to metalaxyl/mefenoxam is widespread among <em>P. infestans</em> populations in Russia, and spraying an ineffective product is equivalent to losing the crop.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw data in <code>FASTQ</code> format after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: potato leaf/tuber homogenate, tomato leaves and fruits.</li>' +
-    '<li><strong>📤 Output:</strong> A research-use-only (RUO) HTML report for the agronomist — detected pathogen, quantitative abundance, fungicide resistance profile.</li></ul><hr>' +
-    av('dev', 'dev', 'none') + '<hr>' +
-    '<h2>🎯 Fungicide Resistance Markers</h2>' +
-    tbl(['Gene', 'Mutations', 'Fungicide (class)'], [
-      ['<strong>CesA3</strong> (cellulose synthase)', 'G1105S, G1105V', 'Mandipropamid, dimethomorph (CAA fungicides)'],
-      ['<strong>RPA70</strong>', 'V799A', 'CAA fungicides'],
-      ['<strong>—</strong> (polygenic resistance)', 'Population polymorphisms', 'Metalaxyl / Mefenoxam (phenylamides)'],
-      ['<strong>Cytb</strong> (cytochrome b)', 'G143A, F129L', 'Strobilurins / QoI (azoxystrobin, kresoxim-methyl)']
-    ]) + '<hr>' +
-    '<h2>🌍 Global Context</h2>' +
-    '<ul><li><strong>Irish Famine (1845–1852)</strong> — <em>P. infestans</em> destroyed nearly the entire potato crop in Ireland, claiming more than 1 million lives.</li>' +
-    '<li><strong>Economics</strong> — global crop losses from late blight are estimated at <strong>$6–7 billion annually</strong>.</li>' +
-    '<li><strong>Metalaxyl resistance</strong> — resistant populations have been recorded in all potato-producing regions of Russia.</li>' +
-    '<li><strong>EUROBLIGHT</strong> — a European network monitoring <em>P. infestans</em> populations, tracking the spread of new clonal lineages and resistant genotypes.</li></ul><hr>' +
-    '<h2>🔬 Sources</h2>' +
-    '<ul><li>📄 <a href="https://www.frac.info/">FRAC — Fungicide Resistance Action Committee</a></li>' +
-    '<li>📄 <a href="https://euroblight.net/">EUROBLIGHT — European P. infestans monitoring network</a></li>' +
-    '<li>📄 <a href="http://www.phi-base.org/">PHI-base — pathogen-host interactions database</a></li>' +
-    '<li>📄 <a href="https://unite.ut.ee/">UNITE — ITS barcoding database for fungi and oomycetes</a></li></ul>';
+    '<p style="font-size:1.2em;color:#555">Research detection, population monitoring and verification of fungicide-resistance markers</p></div><hr>' +
+    '<h2>Direction</h2>' +
+    '<p><em>Phytophthora infestans</em> is an oomycete that causes late blight of potato and tomato. Populations differ in clonal lineage, mating type and ploidy. The haploid rice pipeline and its model therefore cannot be transferred directly: this package requires its own reference, allele-fraction rules and explicit handling of mixed or unresolved calls.</p>' +
+    '<p>The OnSiteSeq Agro package starts with species detection and quality control. Clonal-lineage monitoring is added only with a validated barcode for the target populations. Resistance conclusions are limited to markers supported by primary evidence specifically in <em>P. infestans</em>.</p>' +
+    '<ul><li><strong>Input:</strong> <code>FASTQ</code> after basecalling of infected tissue; sequencing chemistry and the basecalling model are recorded as metadata.</li>' +
+    '<li><strong>Output after implementation:</strong> a research-use-only HTML report with detection, locus coverage, ploidy or allele fraction where applicable, and evidence-backed markers with limitations.</li></ul><hr>' +
+    av('dev', 'dev', 'none') +
+    '<p>Tracked as <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-143/">CAPS-143</a>.</p><hr>' +
+    '<h2>Scientific status of markers</h2>' +
+    tbl(['Target', 'Evidence and limitation', 'Project rule'], [
+      ['<strong>RPA190</strong> (RNA polymerase I)', 'Y382F is a candidate that may explain only part of phenylamide resistance', 'Verify the primary source, numbering and predictive value; never present one marker as a complete profile'],
+      ['<strong>CesA3</strong>', 'Substitutions around G1105 have been described in some other oomycetes', 'Do not transfer them to field <em>P. infestans</em> without direct evidence'],
+      ['<strong>Cytb</strong>', 'Classical QoI markers from other pathogens do not automatically form a validated catalogue for <em>P. infestans</em>', 'Do not include G143A/F129L in a resistance conclusion before verification'],
+      ['<strong>Population markers</strong>', 'A clonal lineage is not identical to a phenotype', 'Use lineage as epidemiological evidence, not as an automatic fungicide recommendation']
+    ]) +
+    '<p>The previous version listed <strong>RPA70 V799A</strong>. It was removed because the project review did not confirm that marker for the claimed purpose.</p><hr>' +
+    '<h2>Reporting rules and sources</h2>' +
+    '<ul><li>An uncovered position yields <code>NO-CALL</code>, not a susceptible result.</li>' +
+    '<li>A candidate marker never becomes a fungicide recommendation.</li>' +
+    '<li>Related oomycetes and plant-matrix controls are required.</li>' +
+    '<li>Synthetic reads test software but do not replace independent field validation.</li></ul>' +
+    '<ul><li><a href="https://www.frac.info/">FRAC — Fungicide Resistance Action Committee</a></li>' +
+    '<li><a href="https://euroblight.net/">EUROBLIGHT — P. infestans population monitoring</a></li>' +
+    '<li><a href="http://www.phi-base.org/">PHI-base — pathogen-host interactions</a></li>' +
+    '<li><a href="/agro/">OnSiteSeq Agro — shared catalogue</a></li></ul>';
 
   /* ── phytophthora-sojae ── */
   EN['/phytophthora-sojae/'] =
@@ -970,30 +1015,30 @@
   /* ── peronospora ── */
   EN['/peronospora/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_peronospora.svg" alt="Peronospora spp." style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>Downy Mildew — Peronospora spp.</h1>' +
-    '<p style="font-size:1.2em;color:#555">Metagenomic detection of onion and sunflower downy mildew with race and fungicide-resistance monitoring</p></div><hr>' +
-    '<h2>🧬 Pipeline Description</h2>' +
-    '<p><em>Peronospora spp.</em> are oomycetes — obligate plant parasites and the causal agents of downy mildew. This group includes <em>P. destructor</em> (onion downy mildew) and <em>Plasmopara halstedii</em> (sunflower downy mildew), a related oomycete from the same family Peronosporaceae. Pathogen populations have a pronounced <strong>race structure</strong>: the composition of circulating races determines which hybrids and varieties will be resistant and which will succumb. Sunflower downy mildew is an important quarantine-significant pathogen in Russia.</p>' +
-    '<p>Our pipeline performs <strong>metagenomic nanopore sequencing</strong> (mNGS) of infected leaf tissue. Within a few hours, the agronomist receives confirmation of the pathogen, an estimate of the population\'s race composition, and a <strong>fungicide-resistance profile</strong> — data needed both for protecting the current crop and for breeding resistant hybrids.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Sample material: sunflower/onion leaf homogenate.</li>' +
-    '<li><strong>📤 Output:</strong> A research-use-only (RUO) HTML report for the agronomist — detected pathogen, quantitative abundance, fungicide-resistance profile.</li></ul><hr>' +
-    av('dev', 'dev', 'none') + '<hr>' +
-    '<h2>🎯 Fungicide Resistance Markers</h2>' +
-    tbl(['Gene', 'Mutations', 'Fungicide (class)'], [
-      ['<strong>—</strong> (polygenic resistance)', 'Population polymorphisms', 'Metalaxyl / Mefenoxam (phenylamides)'],
-      ['<strong>CesA3</strong> (cellulose synthase)', 'Point substitutions', 'CAA fungicides (mandipropamid)']
-    ]) + '<hr>' +
-    '<h2>🌍 Global Context</h2>' +
-    '<ul><li><strong>Quarantine significance</strong> — sunflower downy mildew (<em>P. halstedii</em>) is a quarantine-significant pathogen in Russia; infected seed lots are subject to control.</li>' +
-    '<li><strong>Race structure</strong> — metalaxyl-resistant races of <em>P. halstedii</em> have long been known; race monitoring is essential for breeding resistant sunflower hybrids.</li>' +
-    '<li><strong>Obligate parasites</strong> — these pathogens cannot be cultured on artificial media; metagenomics is the primary method for their identification and typing.</li>' +
-    '<li><strong>Onion crops</strong> — <em>P. destructor</em> causes systemic infection of onion and long-term persistence of the infection in planting material.</li></ul><hr>' +
-    '<h2>🔬 Sources</h2>' +
-    '<ul><li>📄 <a href="https://www.frac.info/">FRAC — Fungicide Resistance Action Committee</a></li>' +
-    '<li>📄 <a href="http://www.phi-base.org/">PHI-base — Pathogen-Host Interactions database</a></li>' +
-    '<li>📄 <a href="https://unite.ut.ee/">UNITE — ITS barcoding database for fungi and oomycetes</a></li>' +
-    '<li>📄 <a href="https://www.ncbi.nlm.nih.gov/taxonomy">NCBI Taxonomy — Peronospora</a></li></ul>';
+    '<img src="/assets/images/logo/icon_peronospora.svg" alt="Sunflower and onion downy mildew" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>Sunflower and Onion Downy Mildew</h1>' +
+    '<p style="font-size:1.2em;color:#555">Two separate research packs for Plasmopara halstedii and Peronospora destructor</p></div><hr>' +
+    '<h2>Direction</h2>' +
+    '<p>These diseases share symptoms and belong to Peronosporaceae, but their causal agents belong to different genera. Sunflower downy mildew is caused by <em>Plasmopara halstedii</em> (also named <em>P. helianthi</em> in the literature), whereas onion downy mildew is caused by <em>Peronospora destructor</em>. A shared Peronospora spp. label for both crops was therefore taxonomically imprecise.</p>' +
+    '<p>OnSiteSeq Agro separates this direction into two knowledge packs. Each has its own references, discriminatory loci, related-oomycete controls and interpretation rules; only the Edge execution environment is shared.</p>' +
+    '<ul><li><strong>Input:</strong> <code>FASTQ</code> after basecalling; crop, material, sequencing chemistry and basecalling model are recorded in the study metadata.</li>' +
+    '<li><strong>Output after implementation:</strong> a research-use-only HTML report with target-species detection, QC and only independently verified population characteristics.</li></ul><hr>' +
+    av('dev', 'dev', 'none') +
+    '<p>Tracked as <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-150/">CAPS-150</a>.</p><hr>' +
+    '<h2>Interpretation boundaries</h2>' +
+    tbl(['Question', 'Capsule rule'], [
+      ['<strong>Pathogen species</strong>', 'Separate packs for <em>P. halstedii</em> and <em>P. destructor</em>; related-oomycete controls are mandatory'],
+      ['<strong>Race / pathotype</strong>', 'Called only with a validated barcode and sufficient coverage; otherwise unresolved'],
+      ['<strong>Phenylamide resistance</strong>', 'Markers require primary evidence for the corresponding species; population polymorphism alone is not a resistance marker'],
+      ['<strong>Low coverage</strong>', '<code>NO-CALL</code>, never a susceptible result or an absent race']
+    ]) +
+    '<p>The obligate lifestyle complicates culture but does not make metagenomics sufficient by itself: a low pathogen fraction against the plant background must be included in sensitivity evaluation.</p><hr>' +
+    '<h2>Sources</h2>' +
+    '<ul><li><a href="https://www.frac.info/">FRAC — Fungicide Resistance Action Committee</a></li>' +
+    '<li><a href="http://www.phi-base.org/">PHI-base — pathogen-host interactions</a></li>' +
+    '<li><a href="https://www.ncbi.nlm.nih.gov/datasets/taxonomy/?term=Plasmopara%20halstedii">NCBI Taxonomy — Plasmopara halstedii</a></li>' +
+    '<li><a href="https://www.ncbi.nlm.nih.gov/datasets/taxonomy/?term=Peronospora%20destructor">NCBI Taxonomy — Peronospora destructor</a></li>' +
+    '<li><a href="/agro/">OnSiteSeq Agro — shared catalogue</a></li></ul>';
 
   /* ── HBV (гепатит B) ── */
   EN['/hbv/'] =
@@ -5899,35 +5944,32 @@
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
     '<img src="/assets/images/logo/icon_phytophthora_infestans.svg" alt="致病疫霉 (Phytophthora infestans)" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>晚疫病 — 致病疫霉 Phytophthora infestans</h1>' +
-    '<p style="font-size:1.2em;color:#555">马铃薯与番茄晚疫病的宏基因组检测,含杀菌剂抗性谱 — 数小时内完成,就在田间</p></div><hr>' +
-    '<h2>🧬 流程说明</h2>' +
-    '<p>致病疫霉(<em>Phytophthora infestans</em>)是一种卵菌(并非真正的真菌),为晚疫病的病原 — 全球马铃薯和番茄最具破坏性的病害。病原存在两种交配型 (A1 和 A2);它们在群体中共存时可形成持久存活的卵孢子,并加速抗性进化。在多雨季节,俄罗斯多达 50% 的马铃薯种植区受晚疫病侵害。</p>' +
-    '<p>我们的流程在田间直接对感病组织进行<strong>宏基因组纳米孔测序</strong> (mNGS)。数小时内,农艺师即可获得病原种的确认,以及对作物保护至关重要的<strong>杀菌剂抗性谱</strong>:俄罗斯致病疫霉群体中对甲霜灵/精甲霜灵的抗性普遍存在,喷施无效药剂等同于损失收成。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:马铃薯叶片/块茎匀浆、番茄叶片与果实。</li>' +
-    '<li><strong>📤 输出:</strong> 面向农艺师的仅供研究使用 (RUO) HTML 报告 — 检出的病原、定量丰度、杀菌剂抗性谱。</li></ul><hr>' +
+    '<p style="font-size:1.2em;color:#555">研究性病原检测、群体监测与杀菌剂抗性标志物验证</p></div><hr>' +
+    '<h2>研究方向</h2>' +
+    '<p>致病疫霉(<em>Phytophthora infestans</em>)是马铃薯和番茄晚疫病的卵菌病原。不同群体可具有不同克隆谱系、交配型和倍性。因此不能直接移植水稻流程的单倍体模式与模型:本知识包需要独立参考序列、等位基因比例规则以及混合或不确定判读的处理。</p>' +
+    '<p>OnSiteSeq Agro 首先进行菌种检测与质量控制。只有在目标群体具有经验证的条形码时才判定克隆谱系;抗性结论仅限于在致病疫霉中具有原始文献证据的标志物。</p>' +
+    '<ul><li><strong>输入:</strong> 感病组织经碱基识别后的 <code>FASTQ</code>;测序化学体系与碱基识别模型记录在元数据中。</li>' +
+    '<li><strong>实现后的输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告,包含检测结果、位点覆盖度、适用时的倍性/等位基因比例及有证据支持的标志物和局限性。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
-      ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟡 <strong>开发中</strong>'],
+      ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟡 <strong>开发中</strong>;任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-143/">CAPS-143</a>'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🟡 <strong>开发中</strong>'],
       ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🔴 不可用']
     ]) + '<hr>' +
-    '<h2>🎯 杀菌剂抗性标志物</h2>' +
-    tbl(['基因', '突变', '杀菌剂(类别)'], [
-      ['<strong>CesA3</strong>(纤维素合酶)', 'G1105S、G1105V', '双炔酰菌胺、烯酰吗啉 (CAA 杀菌剂)'],
-      ['<strong>RPA70</strong>', 'V799A', 'CAA 杀菌剂'],
-      ['<strong>—</strong>(多基因抗性)', '群体多态性', '甲霜灵 / 精甲霜灵(苯基酰胺类)'],
-      ['<strong>Cytb</strong>(细胞色素 b)', 'G143A、F129L', '甲氧基丙烯酸酯类 / QoI(嘧菌酯、醚菌酯)']
-    ]) + '<hr>' +
-    '<h2>🌍 全球背景</h2>' +
-    '<ul><li><strong>爱尔兰大饥荒 (1845–1852)</strong> — 致病疫霉摧毁了爱尔兰几乎全部马铃薯收成,夺去超过 100 万人的生命。</li>' +
-    '<li><strong>经济</strong> — 晚疫病造成的全球作物损失估计为<strong>每年 60–70 亿美元</strong>。</li>' +
-    '<li><strong>甲霜灵抗性</strong> — 在俄罗斯所有马铃薯产区均已记录到抗性群体。</li>' +
-    '<li><strong>EUROBLIGHT</strong> — 监测致病疫霉群体的欧洲网络,追踪新克隆谱系与抗性基因型的传播。</li></ul><hr>' +
-    '<h2>🔬 参考来源</h2>' +
-    '<ul><li>📄 <a href="https://www.frac.info/">FRAC — 杀菌剂抗性行动委员会</a></li>' +
-    '<li>📄 <a href="https://euroblight.net/">EUROBLIGHT — 欧洲致病疫霉监测网络</a></li>' +
-    '<li>📄 <a href="http://www.phi-base.org/">PHI-base — 病原-宿主互作数据库</a></li>' +
-    '<li>📄 <a href="https://unite.ut.ee/">UNITE — 真菌与卵菌 ITS 条形码数据库</a></li></ul>';
+    '<h2>标志物的科学状态</h2>' +
+    tbl(['靶点', '证据与局限', '项目规则'], [
+      ['<strong>RPA190</strong>(RNA 聚合酶 I)', 'Y382F 是候选标志物,可能只解释部分苯基酰胺类抗性', '核查原始文献、编号与预测价值;不得将单一标志物当作完整抗性谱'],
+      ['<strong>CesA3</strong>', 'G1105 附近的替换已在部分其他卵菌中描述', '没有直接证据前不得移植到田间致病疫霉'],
+      ['<strong>Cytb</strong>', '其他病原的经典 QoI 标志物不会自动构成致病疫霉的已验证目录', '验证前不得用 G143A/F129L 作出抗性结论'],
+      ['<strong>群体标志物</strong>', '克隆谱系不等于表型', '谱系仅作流行病学证据,不自动推荐杀菌剂']
+    ]) +
+    '<p>旧版页面列出的 <strong>RPA70 V799A</strong> 已删除:项目科学核查未确认该标志物适用于所述用途。</p><hr>' +
+    '<h2>报告原则与来源</h2>' +
+    '<ul><li>未覆盖位点给出 <code>NO-CALL</code>,而不是敏感结论。</li><li>候选标志物不构成杀菌剂建议。</li><li>必须包含近缘卵菌和植物基质对照。</li><li>合成读段只能测试软件,不能替代独立田间验证。</li></ul>' +
+    '<ul><li><a href="https://www.frac.info/">FRAC — 杀菌剂抗性行动委员会</a></li>' +
+    '<li><a href="https://euroblight.net/">EUROBLIGHT — 致病疫霉群体监测</a></li>' +
+    '<li><a href="http://www.phi-base.org/">PHI-base — 病原-宿主互作数据库</a></li>' +
+    '<li><a href="/agro/">OnSiteSeq Agro — 共同目录</a></li></ul>';
 
   /* ── 大豆根腐病 (phytophthora-sojae) ── */
   ZH['/phytophthora-sojae/'] =
@@ -6172,35 +6214,34 @@
   /* ── 霜霉病 (peronospora) ── */
   ZH['/peronospora/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_peronospora.svg" alt="霜霉属 (Peronospora spp.)" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>霜霉病 — Peronospora spp.</h1>' +
-    '<p style="font-size:1.2em;color:#555">洋葱和向日葵霜霉病的宏基因组检测,含生理小种与杀菌剂抗性监测</p></div><hr>' +
-    '<h2>🧬 流程说明</h2>' +
-    '<p>霜霉属 (<em>Peronospora spp.</em>) 为卵菌 — 专性植物寄生菌,是霜霉病的病原。该组包括 <em>P. destructor</em>(洋葱霜霉病)和 <em>Plasmopara halstedii</em>(向日葵霜霉病,同为霜霉科 Peronosporaceae 的近缘卵菌)。病原群体具有明显的<strong>生理小种结构</strong>:流行小种的组成决定哪些杂交种和品种会抗病、哪些会感病。向日葵霜霉病在俄罗斯是具有检疫意义的重要病原。</p>' +
-    '<p>我们的流程对感病叶片组织进行<strong>宏基因组纳米孔测序</strong> (mNGS)。数小时内,农艺师即可获得病原确认、群体小种组成评估和<strong>杀菌剂抗性谱</strong> — 这些数据既是保护当季作物所需,也是选育抗病杂交种所需。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:向日葵/洋葱叶片匀浆。</li>' +
-    '<li><strong>📤 输出:</strong> 面向农艺师的仅供研究使用 (RUO) HTML 报告 — 检出的病原、定量丰度、杀菌剂抗性谱。</li></ul><hr>' +
+    '<img src="/assets/images/logo/icon_peronospora.svg" alt="向日葵和洋葱霜霉病" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>向日葵和洋葱霜霉病</h1>' +
+    '<p style="font-size:1.2em;color:#555">针对 Plasmopara halstedii 与 Peronospora destructor 的两个独立研究知识包</p></div><hr>' +
+    '<h2>研究方向</h2>' +
+    '<p>这些病害具有相似症状并同属霜霉科 (Peronosporaceae),但病原属于不同属。向日葵霜霉病由 <em>Plasmopara halstedii</em>(文献中也称 <em>P. helianthi</em>)引起,洋葱霜霉病则由 <em>Peronospora destructor</em> 引起。因此,将两种作物共同标为 Peronospora spp. 在分类学上不够准确。</p>' +
+    '<p>OnSiteSeq Agro 将该方向拆分为两个知识包,分别固定参考序列、鉴别位点、近缘卵菌对照与判读规则;共用的仅为 Edge 执行环境。</p>' +
+    '<ul><li><strong>输入:</strong> 碱基识别后的 <code>FASTQ</code>;作物、材料、测序化学体系和碱基识别模型记录在研究元数据中。</li>' +
+    '<li><strong>实现后的输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告,包含目标菌种检测、QC 以及仅经独立验证的群体特征。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
-      ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟡 <strong>开发中</strong>'],
+      ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟡 <strong>开发中</strong>;任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-150/">CAPS-150</a>'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🟡 <strong>开发中</strong>'],
       ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🔴 不可用']
     ]) + '<hr>' +
-    '<h2>🎯 杀菌剂抗性标志物</h2>' +
-    tbl(['基因', '突变', '杀菌剂(类别)'], [
-      ['<strong>—</strong>(多基因抗性)', '群体多态性', '甲霜灵 / 精甲霜灵(苯基酰胺类)'],
-      ['<strong>CesA3</strong>(纤维素合酶)', '点突变', 'CAA 杀菌剂(双炔酰菌胺)']
-    ]) + '<hr>' +
-    '<h2>🌍 全球背景</h2>' +
-    '<ul><li><strong>检疫意义</strong> — 向日葵霜霉病 (<em>P. halstedii</em>) 在俄罗斯是具有检疫意义的病原;受侵染的种子批次须接受管制。</li>' +
-    '<li><strong>小种结构</strong> — <em>P. halstedii</em> 的抗甲霜灵小种早已为人所知;小种监测对选育抗病向日葵杂交种必不可少。</li>' +
-    '<li><strong>专性寄生菌</strong> — 这些病原无法在人工培养基上培养;宏基因组学是其鉴定与分型的主要方法。</li>' +
-    '<li><strong>洋葱作物</strong> — <em>P. destructor</em> 引起洋葱的系统性侵染,并使侵染在种植材料中长期存在。</li></ul><hr>' +
-    '<h2>🔬 参考来源</h2>' +
-    '<ul><li>📄 <a href="https://www.frac.info/">FRAC — 杀菌剂抗性行动委员会</a></li>' +
-    '<li>📄 <a href="http://www.phi-base.org/">PHI-base — 病原-宿主互作数据库</a></li>' +
-    '<li>📄 <a href="https://unite.ut.ee/">UNITE — 真菌与卵菌 ITS 条形码数据库</a></li>' +
-    '<li>📄 <a href="https://www.ncbi.nlm.nih.gov/taxonomy">NCBI Taxonomy — Peronospora</a></li></ul>';
+    '<h2>判读边界</h2>' +
+    tbl(['问题', '知识包规则'], [
+      ['<strong>病原菌种</strong>', '分别建立 P. halstedii 与 P. destructor 知识包;必须有近缘卵菌对照'],
+      ['<strong>生理小种/致病型</strong>', '只有具备经验证的条形码和足够覆盖度时才判定,否则为未确定'],
+      ['<strong>苯基酰胺类抗性</strong>', '标志物必须具有对应菌种的原始文献证据;群体多态性本身不是抗性标志物'],
+      ['<strong>低覆盖度</strong>', '给出 <code>NO-CALL</code>,而不是敏感或小种不存在']
+    ]) +
+    '<p>专性寄生生活使培养困难,但并不表示宏基因组学天然充分:评估方法灵敏度时必须考虑植物背景中病原读段比例较低的问题。</p><hr>' +
+    '<h2>参考来源</h2>' +
+    '<ul><li><a href="https://www.frac.info/">FRAC — 杀菌剂抗性行动委员会</a></li>' +
+    '<li><a href="http://www.phi-base.org/">PHI-base — 病原-宿主互作数据库</a></li>' +
+    '<li><a href="https://www.ncbi.nlm.nih.gov/datasets/taxonomy/?term=Plasmopara%20halstedii">NCBI Taxonomy — Plasmopara halstedii</a></li>' +
+    '<li><a href="https://www.ncbi.nlm.nih.gov/datasets/taxonomy/?term=Peronospora%20destructor">NCBI Taxonomy — Peronospora destructor</a></li>' +
+    '<li><a href="/agro/">OnSiteSeq Agro — 共同目录</a></li></ul>';
 
   /* ── DNA 法医画像 (identikit) ── */
   ZH['/identikit/'] =
@@ -6347,10 +6388,12 @@
     '<li><strong>查看报告</strong>:在内置屏幕 <strong>(C)</strong> 上查看临床与生物信息学报告</li>' +
     '<li><strong>打印报告</strong>:在内置热敏打印机 <strong>(H)</strong> 上打印</li></ol><hr>' +
     '<h2>📦 分析流程</h2>' +
-    '<p>生物信息学工具通过 <a href="https://harbor.onsiteseq.io">OnSiteSeq Harbor</a> 以 arm64 Docker 容器形式分发。目前已提供:</p>' +
+    '<p>生物信息学工具通过 <a href="https://harbor.onsiteseq.io">OnSiteSeq Harbor</a> 以 arm64 Docker 容器形式分发。</p>' +
     '<ul><li><a href="/tuberculosis/">OnSiteSeq TUB — 结核病</a></li>' +
-    '<li><a href="/hiv/">OnSiteSeq HIV — HIV-1</a></li></ul>' +
-    '<p>更多解决方案将持续加入。</p>';
+    '<li><a href="/hiv/">OnSiteSeq HIV — HIV-1</a></li>' +
+    '<li><a href="/magnaporthe/">OnSiteSeq Rice — 稻瘟病</a>:研究流程,已完成 Edge 演示运行</li>' +
+    '<li><a href="/agro/">OnSiteSeq Agro</a>:开发中的农业配置</li></ul>' +
+    '<p>更多解决方案将在通过目标平台验证后加入。</p>';
 
   /* ── DESKTOP 医生工作站 ── */
   ZH['/desktop/'] =
@@ -8497,6 +8540,7 @@
     },
     cards: {
       'edge':         ['OnSiteSeq Edge', 'Autonomous hardware-software complex. On-site sequencing where samples are collected, in remote regions. Research use only (RUO). arm64 architecture, Nvidia Jetson AGX GPU.'],
+      'agro':         ['OnSiteSeq Agro', 'Agricultural Edge configuration for research on plant and agricultural pathogens. Rice is implemented; other directions use separately validated knowledge packs. RUO.'],
       'desktop':      ['OnSiteSeq Desktop', 'Cockpit pipeline management system for the researcher\'s or laboratory workstation. Runs standalone or paired with Edge. x86 architecture.'],
       'cloud':        ['OnSiteSeq Cloud', 'Cockpit version for cloud providers. Available at cloud.onsiteseq.io. x86 architecture.'],
       'hiv':          ['HIV', 'HIV-1 drug resistance and subtype determination'],
@@ -8546,16 +8590,16 @@
       'hhv6':         ['HHV-6 & iciHHV-6', 'The integration trap: ~1% of people carry HHV-6 in the germline — chimeric virus–telomere reads tell it from reactivation and spare unneeded ganciclovir'],
       'identikit':    ['DNA Forensic Portrait', 'Appearance, ancestry and age prediction from crime scene DNA — Forensic DNA Phenotyping via nanopore sequencing'],
       'phytophthora': ['Phytophthora & Plant Pathogens', 'Metagenomic identification of plant pathogens and fungicide resistance — P. infestans, Fusarium, Botrytis, etc. Right in the field.'],
-      'phytophthora-infestans': ['Late Blight (Phytophthora infestans)', 'Late blight of potato and tomato — resistance markers for metalaxyl, CAA fungicides and strobilurins'],
-      'phytophthora-sojae': ['Soybean Root Rot (Phytophthora sojae)', 'Soybean root and stem rot — race monitoring and resistance to phenylamides and CAA'],
-      'fusarium-oxysporum': ['Fusarium Wilt (Fusarium oxysporum)', 'Wilt of tomato, cucumber and cereals — detection of formae speciales (f. sp.) and benzimidazole resistance'],
-      'fusarium-graminearum': ['Fusarium Head Blight (Fusarium graminearum)', 'Head blight of wheat and barley — DON/zearalenone mycotoxins, resistance to azoles and carbendazim'],
-      'alternaria-solani': ['Early Blight (Alternaria solani)', 'Early blight of potato and tomato — resistance to QoI (strobilurins) and SDHI fungicides'],
-      'botrytis-cinerea': ['Grey Mould (Botrytis cinerea)', 'Grey mould of grape, strawberry and vegetables — full fungicide multidrug resistance profile'],
-      'pythium': ['Pythium spp.', 'Root rots and seedling damping-off — differentiation from Fusarium/Rhizoctonia, mefenoxam resistance'],
-      'plasmopara-viticola': ['Grape Downy Mildew (Plasmopara viticola)', 'Downy mildew of grapevine — resistance to QoI, CAA and phenylamides'],
-      'peronospora': ['Downy Mildew (Peronospora spp.)', 'Downy mildew of sunflower and onion — race monitoring and phenylamide resistance'],
-      'asfv': ['African Swine Fever (ASFV)', 'Farm-gate ASFV detection in hours — p72 genotyping, low-virulence deletion variants (CD2v/MGF), differentiation from classical swine fever']
+      'phytophthora-infestans': ['Late Blight (Phytophthora infestans)', 'Late blight of potato and tomato — detection, lineage monitoring and fungicide-resistance markers under verification'],
+      'phytophthora-sojae': ['Soybean Root Rot (Phytophthora sojae)', 'Soybean root and stem rot — species detection and research on race and resistance markers'],
+      'fusarium-oxysporum': ['Fusarium Wilt (Fusarium oxysporum)', 'Wilt of tomato, cucumber and other crops — validated markers for specialised forms and resistance'],
+      'fusarium-graminearum': ['Fusarium Head Blight (Fusarium graminearum)', 'Head blight of wheat and barley — TRI genetic chemotype and resistance markers under verification'],
+      'alternaria-solani': ['Early Blight (Alternaria solani)', 'Early blight of potato and tomato — species differentiation and QoI/SDHI markers under verification'],
+      'botrytis-cinerea': ['Grey Mould (Botrytis cinerea)', 'Grey mould of grape, strawberry and vegetables — multidrug-resistance marker panel with coverage control and NO-CALL'],
+      'pythium': ['Pythium spp.', 'Root rots and damping-off — target species, differentiation from Fusarium/Rhizoctonia and resistance-marker verification'],
+      'plasmopara-viticola': ['Grape Downy Mildew (Plasmopara viticola)', 'Downy mildew of grapevine — detection and research on QoI, CAA and phenylamide resistance markers'],
+      'peronospora': ['Sunflower and Onion Downy Mildew', 'Plasmopara halstedii and Peronospora destructor — two separate packs for detection and population monitoring'],
+      'asfv': ['African Swine Fever (ASFV)', 'Research ASFV detection — p72 genotyping, CD2v/MGF deletion analysis and markers differentiating classical swine fever']
     },
     footer: {
       'normativ': 'Want to learn about legislation supporting innovation and personalised medicine?',
@@ -8605,7 +8649,7 @@
       'Главная': '首页'
     },
     cards: {
-      'asfv': ['非洲猪瘟 (ASFV)', '猪场门口数小时出结果 — p72 基因分型、低毒力缺失变异株 (CD2v/MGF)、与经典猪瘟鉴别'],
+      'asfv': ['非洲猪瘟 (ASFV)', '研究性 ASFV 检测 — p72 基因分型、CD2v/MGF 缺失分析及经典猪瘟鉴别标志物'],
       'perfringens': ['气性坏疽(产气荚膜梭菌)', '产气荚膜梭菌毒素分型 (cpa/cpb/etx/cpe/netB) 与 AMR 谱分析数小时出结果 — 肌坏死分秒必争:蔓延约 15 厘米/小时,未经治疗致死率可达 100%'],
       'cdifficile': ['艰难梭菌 (C. difficile)', '艰难梭菌(Clostridioides difficile)——抗生素相关性结肠炎病原体——的耐药性与产毒能力检测'],
       'botulinum': ['肉毒中毒 (C. botulinum)', '数小时完成 bont A–G 检测与血清分型 — 已知最剧烈的毒素;抗毒素仅在早期给药时有效'],
@@ -8653,16 +8697,17 @@
       'hiv':  ['HIV(艾滋病病毒)', 'HIV-1 耐药性与亚型鉴定'],
       'identikit': ['DNA 法医画像', '从犯罪现场 DNA 预测外貌、祖源与年龄 — 基于纳米孔测序的法医 DNA 表型分型'],
       'phytophthora': ['疫霉与植物病原体', '植物病原体及杀菌剂抗性的宏基因组鉴定 — 致病疫霉、镰刀菌、灰葡萄孢等。就在田间。'],
-      'phytophthora-infestans': ['晚疫病(致病疫霉)', '马铃薯和番茄晚疫病 — 甲霜灵、CAA 杀菌剂与甲氧基丙烯酸酯类的抗性标志物'],
-      'phytophthora-sojae': ['大豆根腐病(大豆疫霉)', '大豆根腐与茎腐病 — 生理小种监测与苯基酰胺类、CAA 抗性'],
-      'fusarium-oxysporum': ['镰刀菌枯萎病(尖孢镰刀菌)', '番茄、黄瓜和谷类枯萎病 — 专化型 (f. sp.) 检测与苯并咪唑类抗性'],
-      'fusarium-graminearum': ['小麦赤霉病(禾谷镰刀菌)', '小麦和大麦赤霉病 — DON/玉米赤霉烯酮霉菌毒素、唑类与多菌灵抗性'],
-      'alternaria-solani': ['早疫病(茄链格孢)', '马铃薯和番茄早疫病 — 对 QoI(甲氧基丙烯酸酯类)和 SDHI 杀菌剂的抗性'],
-      'botrytis-cinerea': ['灰霉病(灰葡萄孢)', '葡萄、草莓和蔬菜灰霉病 — 完整的杀菌剂多药抗性谱'],
-      'pythium': ['腐霉属 (Pythium spp.)', '根腐病与幼苗猝倒病 — 与镰刀菌/丝核菌鉴别、精甲霜灵抗性'],
-      'plasmopara-viticola': ['葡萄霜霉病(葡萄生单轴霉)', '葡萄霜霉病 — 对 QoI、CAA 和苯基酰胺类的抗性'],
-      'peronospora': ['霜霉病(霜霉属 Peronospora spp.)', '向日葵和洋葱霜霉病 — 生理小种监测与苯基酰胺类抗性'],
+      'phytophthora-infestans': ['晚疫病(致病疫霉)', '马铃薯和番茄晚疫病 — 病原检测、谱系监测与待验证的杀菌剂抗性标志物'],
+      'phytophthora-sojae': ['大豆根腐病(大豆疫霉)', '大豆根腐与茎腐病 — 菌种鉴定及生理小种和抗性标志物研究'],
+      'fusarium-oxysporum': ['镰刀菌枯萎病(尖孢镰刀菌)', '番茄、黄瓜及其他作物枯萎病 — 经验证的专化型与抗性标志物'],
+      'fusarium-graminearum': ['小麦赤霉病(禾谷镰刀菌)', '小麦和大麦赤霉病 — TRI 遗传化学型与待验证的抗性标志物'],
+      'alternaria-solani': ['早疫病(茄链格孢)', '马铃薯和番茄早疫病 — 菌种鉴别与待验证的 QoI/SDHI 抗性标志物'],
+      'botrytis-cinerea': ['灰霉病(灰葡萄孢)', '葡萄、草莓和蔬菜灰霉病 — 含覆盖度控制与 NO-CALL 的多药抗性标志物组合'],
+      'pythium': ['腐霉属 (Pythium spp.)', '根腐病与幼苗猝倒病 — 目标菌种、与镰刀菌/丝核菌鉴别及抗性标志物验证'],
+      'plasmopara-viticola': ['葡萄霜霉病(葡萄生单轴霉)', '葡萄霜霉病 — 病原检测及 QoI、CAA 和苯基酰胺类抗性标志物研究'],
+      'peronospora': ['向日葵和洋葱霜霉病', 'Plasmopara halstedii 与 Peronospora destructor — 两个独立的病原检测与群体监测包'],
       'edge': ['OnSiteSeq Edge(现场测序一体机)', '自主软硬件一体化系统。在样本采集现场和偏远地区测序,仅供研究使用 (RUO)。arm64 架构,Nvidia Jetson AGX GPU。'],
+      'agro': ['OnSiteSeq Agro(农业版)', '用于植物与农业病原体研究的 Edge 农业配置。稻瘟病流程已实现;其他方向采用独立验证的知识包。仅供研究使用 (RUO)。'],
       'desktop': ['OnSiteSeq Desktop(研究工作站)', '面向研究人员或实验室工作站的 Cockpit 流程管理系统。可独立运行,也可与 Edge 配套使用。x86 架构。'],
       'cloud': ['OnSiteSeq Cloud(云端版)', '面向云服务商的 Cockpit 版本。访问地址:cloud.onsiteseq.io。x86 架构。']
     }
