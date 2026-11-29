@@ -18,6 +18,8 @@ permalink: /phytophthora-infestans/
 
 Первый пакет OnSiteSeq Agro реализован в [onsiteseq_agro](https://gitverse.ru/onsiteseq/onsiteseq_agro): `FASTQ → minimap2 → фильтр идентичности → samtools mpileup → JSON + HTML`. Модель Clair3 не используется, поэтому результат не зависит от гаплоидного предположения рисового пайплайна.
 
+![Схема обработки FASTQ и ветвления статусов REF, ALT, MIX, OTHER, NO-CALL и REFERENCE_MISMATCH](/releases/agro-phytophthora/0.1.0/diagrams/flow.svg)
+
 * **На входе:** `data/raw/SRA/<образец>.fastq.gz`; химия секвенирования и модель базколлинга должны фиксироваться в метаданных исследования.
 * **На выходе:** `results/summary.json` схемы `onsiteseq-step-summary/1`, пообразцовые `results/summary/`, `results/calls/` и исследовательский HTML в `results/archive/` с глубиной, AF, доказательностью маркера и ограничениями.
 

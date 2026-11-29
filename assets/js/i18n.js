@@ -786,6 +786,7 @@
     '<h2>Description</h2>' +
     '<p><em>Phytophthora infestans</em> causes late blight of potato and tomato. Populations differ in clonal lineage, mating type and ploidy. This panel measures depth and allele fraction at specific positions; two genes are not used to infer genome-wide ploidy.</p>' +
     '<p>The first OnSiteSeq Agro package is implemented in <a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">onsiteseq_agro</a>: <code>FASTQ → minimap2 → identity filter → samtools mpileup → JSON + HTML</code>. No Clair3 model is used, so the rice haploid assumption is not transferred.</p>' +
+    '<p><img src="/releases/agro-phytophthora/0.1.0/diagrams/flow.svg" alt="FASTQ processing and branching into REF, ALT, MIX, OTHER, NO-CALL and REFERENCE_MISMATCH" style="max-width:100%"></p>' +
     '<ul><li><strong>Input:</strong> <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>; sequencing chemistry and the basecalling model belong in the study metadata.</li>' +
     '<li><strong>Output:</strong> <code>results/summary.json</code> using <code>onsiteseq-step-summary/1</code>, per-sample <code>results/summary/</code>, <code>results/calls/</code> and a research HTML report in <code>results/archive/</code> with depth, AF, evidence and limitations.</li></ul><hr>' +
     '<h2>Availability</h2>' +
@@ -5972,6 +5973,7 @@
     '<h2>说明</h2>' +
     '<p>致病疫霉(<em>Phytophthora infestans</em>)是马铃薯和番茄晚疫病的病原。不同群体具有不同克隆谱系、交配型和倍性。本面板测量特定位点的覆盖深度和等位基因比例,不利用两个基因推断全基因组倍性。</p>' +
     '<p>首个 OnSiteSeq Agro 知识包已在 <a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">onsiteseq_agro</a> 实现:<code>FASTQ → minimap2 → 同一性过滤 → samtools mpileup → JSON + HTML</code>。不使用 Clair3,因此不会移植水稻流程的单倍体假设。</p>' +
+    '<p><img src="/releases/agro-phytophthora/0.1.0/diagrams/flow.svg" alt="FASTQ 处理及 REF、ALT、MIX、OTHER、NO-CALL 和 REFERENCE_MISMATCH 分支示意图" style="max-width:100%"></p>' +
     '<ul><li><strong>输入:</strong> <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>;测序化学体系和碱基识别模型记录在研究元数据中。</li>' +
     '<li><strong>输出:</strong>符合 <code>onsiteseq-step-summary/1</code> 的 <code>results/summary.json</code>、逐样本 <code>results/summary/</code>、<code>results/calls/</code> 以及 <code>results/archive/</code> 中的研究用 HTML 报告。</li></ul><hr>' +
     '<h2>可用性</h2>' +
