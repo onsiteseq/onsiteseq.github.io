@@ -295,17 +295,17 @@
     '<p>This is not one universal test. A shared execution engine does not replace organism-specific validation. <strong>RUO: research use only; not for diagnosis or automatic treatment recommendations.</strong></p><hr>' +
     '<h2>Availability</h2>' +
     tbl(['Component', 'Current status'], [
-      ['<strong>Agro catalogue 0.2.0</strong>', 'Schema, validator and offline catalogue report'],
+      ['<strong>Agro catalogue 0.2.1</strong>', 'Schema, validator and offline catalogue report'],
       ['<strong>Rice blast on Edge</strong>', 'Research pipeline implemented; demonstration run completed on the device'],
-      ['<strong>Late blight</strong>', 'RUO prototype: RefCheck and offline x86-64 Docker verified; ARM64/Jetson not built'],
+      ['<strong>Late blight</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00043">CAPS-2026-00043</a>, active, cloud-amd64: verified; ARM64/Jetson not built'],
       ['<strong>Other pathogens</strong>', 'Under scientific review or planned; no ready-made capsules are claimed'],
       ['<strong>Cockpit Desktop</strong>', 'In development'],
-      ['<strong>Cockpit Cloud</strong>', 'Only the rice Clair3 model capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00016">CAPS-2026-00016</a>, not the complete Agro complex']
+      ['<strong>OnSiteSeq Caps (AMD64)</strong>', 'Rice <a href="https://caps.onsiteseq.io/CAPS-2026-00016">CAPS-2026-00016</a> and late blight <a href="https://caps.onsiteseq.io/CAPS-2026-00043">CAPS-2026-00043</a>; other directions are unpublished']
     ]) + '<hr>' +
     '<h2>Catalogue</h2>' +
     tbl(['Direction', 'Organism / scope', 'Status', 'Task'], [
       ['<a href="/magnaporthe/">Rice blast</a>', '<em>Magnaporthe oryzae</em>', 'Implemented for RUO; validation continues', '<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-142/">CAPS-142</a>, <a href="https://tasks.onsiteseq.io/onsiteseq/browse/ML-3/">ML-3</a>, <a href="https://tasks.onsiteseq.io/onsiteseq/browse/ML-4/">ML-4</a>, <a href="https://tasks.onsiteseq.io/onsiteseq/browse/ML-5/">ML-5</a>, <a href="https://tasks.onsiteseq.io/onsiteseq/browse/ML-6/">ML-6</a>'],
-      ['<a href="/phytophthora-infestans/">Late blight</a>', '<em>Phytophthora infestans</em>', 'RUO prototype implemented; offline x86-64 verified, Jetson ARM64 not built', '<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-143/">CAPS-143</a>'],
+      ['<a href="/phytophthora-infestans/">Late blight</a>', '<em>Phytophthora infestans</em>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00043">CAPS-2026-00043</a>, active, cloud-amd64: verified; Jetson ARM64 not built', '<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-143/">CAPS-143</a>'],
       ['<a href="/phytophthora-sojae/">Soybean root rot</a>', '<em>Phytophthora sojae</em>', 'Planned', '<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-144/">CAPS-144</a>'],
       ['<a href="/fusarium-oxysporum/">Fusarium wilt</a>', '<em>Fusarium oxysporum</em> complex', 'Planned', '<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-145/">CAPS-145</a>'],
       ['<a href="/fusarium-graminearum/">Fusarium head blight</a>', '<em>Fusarium graminearum</em> complex', 'Planned', '<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-146/">CAPS-146</a>'],
@@ -787,12 +787,12 @@
     '<p><em>Phytophthora infestans</em> causes late blight of potato and tomato. Populations differ in clonal lineage, mating type and ploidy. This panel measures depth and allele fraction at specific positions; two genes are not used to infer genome-wide ploidy.</p>' +
     '<p>The first OnSiteSeq Agro package is implemented in <a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">onsiteseq_agro</a>: <code>FASTQ → minimap2 → identity filter → samtools mpileup → JSON + HTML</code>. No Clair3 model is used, so the rice haploid assumption is not transferred.</p>' +
     '<ul><li><strong>Input:</strong> <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>; sequencing chemistry and the basecalling model belong in the study metadata.</li>' +
-    '<li><strong>Output:</strong> <code>results/calls/</code>, <code>results/summary/</code> and a research HTML report in <code>results/archive/</code> with depth, AF, evidence and limitations.</li></ul><hr>' +
+    '<li><strong>Output:</strong> <code>results/summary.json</code> using <code>onsiteseq-step-summary/1</code>, per-sample <code>results/summary/</code>, <code>results/calls/</code> and a research HTML report in <code>results/archive/</code> with depth, AF, evidence and limitations.</li></ul><hr>' +
     '<h2>Availability</h2>' +
     tbl(['Platform', 'Status'], [
       ['<strong>OnSiteSeq Cockpit Edge</strong>', 'In development: the ARM64 image has not been built on Jetson'],
       ['<strong>Desktop / source Snakemake</strong>', 'RUO prototype implemented'],
-      ['<strong>Local x86-64 Docker</strong>', 'Verified on A4H with <code>--network none</code>; not registered in Harbor or Cockpit']
+      ['<strong>OnSiteSeq Caps (AMD64)</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00043">CAPS-2026-00043</a>, active, cloud-amd64: verified']
     ]) + '<p>Tracked as <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-143/">CAPS-143</a>.</p><hr>' +
     '<h2>Marker panel 0.1.0</h2>' +
     tbl(['Target', 'Marker', 'Evidence and interpretation'], [
@@ -813,7 +813,7 @@
       ['<code>GCA_012295175.1</code>', 'KR_1_A1', 'GGC / G', 'TTT / F']
     ]) +
     '<p>These are consensus alleles, not depth, AF or phenotype; no phenotypes are present in the assembly metadata.</p>' +
-    '<p>Eleven synthetic samples produced <strong>44/44 expected calls</strong>. Two A4H Docker runs with no network and read-only input produced <strong>44 byte-identical summary/calls/HTML files</strong>. Verified image: <code>onsiteseq_agro_phytophthora:0.1.0-82fa2ad3-cloud</code>.</p>' +
+    '<p>Eleven synthetic samples produced <strong>44/44 expected calls</strong>. Two A4H Docker runs with no network and read-only input produced <strong>45 byte-identical summary/calls/HTML files</strong>, including the root summary.json. Published image: <code>harbor.onsiteseq.io/onsiteseq_pipelines/onsiteseq_agro_phytophthora@sha256:41d3c84dd913b913ba749642ec656c06f20a8f80cd80c6d1cf1fb1e19312052f</code>, source commit <code>a0c442dc03eab0986b1f4365e0386cc15d7b3470</code>.</p>' +
     '<p>The earlier <strong>RPA70 V799A</strong> entry remains removed because it was not confirmed for the claimed purpose.</p><hr>' +
     '<h2>Primary sources</h2>' +
     '<ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12441776/">Kaur et al., 2025 — PiCesA3 G1105S and CAA resistance</a></li>' +
@@ -2814,20 +2814,24 @@
       ['<strong>MLST</strong>', '<strong>ST23</strong> — classic hvKP; <strong>ST11</strong> — CR-hvKP', 'ST11 CR-hvKP — cause of nosocomial outbreaks in China'],
       ['<strong>Carbapenemases</strong>', '<strong>blaKPC-2</strong>, <strong>blaNDM</strong>', 'Convergence of hypervirulence and resistance — an infection control priority']
     ]) + '<hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
-    tbl(['Component', 'Status'], [['<strong>OnSiteSeq hvKP Pipeline</strong>', '🟡 In development']]) +
-    tbl(['Model', 'Target Task'], [
-      ['<strong>hvKP-Classify</strong>', 'Discrimination of hvKP vs classical cKP from the virulence marker panel'],
-      ['<strong>Convergence-Detector</strong>', 'Prediction of convergent strains (virulence + carbapenem resistance)']
-    ]) + '<hr>' +
+    '<h2>⚙️ Versions and Models</h2>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Engine A — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a></strong>', '🟢 Published (per isolate: species, MLST, Kleborate, Kaptive, resistome)'],
+      ['<strong>Engine B — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00027">CAPS-2026-00027</a></strong>', '🟢 Published (pangenome graphs of 9 resistance loci of <em>K. pneumoniae</em>)'],
+      ['<strong>Arbiter — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00028">CAPS-2026-00028</a></strong>', '🟢 Published (decision when the engines disagree)']
+    ]) +
+    '<h3>Why there is no ML model here</h3>' +
+    '<p>The hvKP versus cKP verdict is a <strong>rule over a panel of known markers</strong> (<code>iucA</code>/<code>iutA</code>, <code>rmpA</code>/<code>rmpA2</code>, <code>iroB</code>, <code>peg-344</code>, capsular type), not a classification problem: Kleborate computes the 0–5 virulence score deterministically from published thresholds, and such a call can be checked by eye and replayed byte for byte. A trained model on the same input would add no accuracy, cost transparency and require a labelled cohort we do not have.</p>' +
+    '<p>Convergence of hypervirulence and carbapenem resistance is likewise an <strong>observation, not a prediction</strong>: either one genome carries both a virulence plasmid and a carbapenemase, or it does not. Which strain will become convergent cannot be predicted from a single isolate.</p>' +
+    '<p>ML in Klebsiella belongs where rules genuinely fail: scoring the damaging effect of indels and rare substitutions in <code>mgrB</code>, <code>ompK35</code> and <code>ompK36</code> (colistin, carbapenems), where the catalogue is silent — tasks <a href="https://tasks.onsiteseq.io/onsiteseq/browse/ML-1/">ML-1</a> and <a href="https://tasks.onsiteseq.io/onsiteseq/browse/ML-2/">ML-2</a>. Precedent: in tuberculosis our CNN lineage classifier was replaced by an SNP barcode that is both more accurate and verifiable.</p><hr>' +
     '<h2>🛠 Under the Hood: Pipeline Stack</h2>' +
     tbl(['Pipeline Stage', 'Libraries and Tools'], [
       ['<strong>1. Quality Control (QC)</strong>', '<code>porechop_abi</code>, <code>NanoFilt</code>, <code>pigz</code>'],
       ['<strong>2. Alignment (Mapping)</strong>', '<code>minimap2</code> (references: K. pneumoniae chromosome and pLVPK plasmid)'],
       ['<strong>3. Variant Calling</strong>', '<code>medaka</code>, <code>clair3</code>'],
       ['<strong>4. Typing</strong>', '<code>mlst</code> (Pasteur/BIGSdb scheme), <code>Kaptive</code> (capsular locus, wzi)'],
-      ['<strong>5. Virulence and resistome annotation</strong>', 'Custom marker database (rmpA/rmpA2, iucA, iroB, peg-344) + carbapenemase database'],
-      ['<strong>6. ML inference</strong>', '<code>PyTorch</code>, <code>pandas</code>, <code>scikit-learn</code>']
+      ['<strong>5. Virulence and resistome annotation</strong>', '<code>Kleborate</code> (pLVPK markers rmpA/rmpA2, iucA, iroB, peg-344; virulence score), <code>AMRFinderPlus</code> (carbapenemases and the rest of the resistome)'],
+      ['<strong>6. Verdict</strong>', 'Rules over a pinned marker catalogue; the score replays byte for byte, with no trained models']
     ]) + '<hr>' +
     '<h2>🌍 Global Context</h2>' +
     '<ul><li><strong>Endemic region</strong> — hvKP is endemic to the Asia-Pacific region (China, Taiwan, South Korea), where hvKP liver abscesses are the leading cause of pyogenic liver lesions; the strain is globalising and increasingly detected outside Asia.</li>' +
@@ -4532,20 +4536,24 @@
       ['<strong>MLST</strong>', '<strong>ST23</strong> — 经典 hvKP;<strong>ST11</strong> — CR-hvKP', 'ST11 CR-hvKP — 中国院内暴发的原因'],
       ['<strong>碳青霉烯酶</strong>', '<strong>blaKPC-2</strong>、<strong>blaNDM</strong>', '高毒力与耐药性汇聚 — 感染控制的重点']
     ]) + '<hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
-    tbl(['组件', '状态'], [['<strong>OnSiteSeq hvKP Pipeline</strong>', '🟡 开发中']]) +
-    tbl(['模型', '目标任务'], [
-      ['<strong>hvKP-Classify</strong>', '基于毒力标志物组合区分 hvKP 与经典 cKP'],
-      ['<strong>Convergence-Detector</strong>', '汇聚型菌株预测(毒力 + 碳青霉烯耐药)']
-    ]) + '<hr>' +
+    '<h2>⚙️ 版本与模型</h2>' +
+    tbl(['组件', '状态'], [
+      ['<strong>引擎 А — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a></strong>', '🟢 已发布(按菌株:菌种、MLST、Kleborate、Kaptive、耐药组)'],
+      ['<strong>引擎 Б — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00027">CAPS-2026-00027</a></strong>', '🟢 已发布(肺炎克雷伯菌 9 个耐药位点的泛基因组图)'],
+      ['<strong>仲裁者 — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00028">CAPS-2026-00028</a></strong>', '🟢 已发布(两个引擎结论不一致时的判定)']
+    ]) +
+    '<h3>这里为什么没有机器学习模型</h3>' +
+    '<p>hvKP 与 cKP 的判定是<strong>基于已知标志物组合的规则</strong>(<code>iucA</code>/<code>iutA</code>、<code>rmpA</code>/<code>rmpA2</code>、<code>iroB</code>、<code>peg-344</code>、荚膜型),并非分类任务:Kleborate 按已发表阈值确定性地计算 0–5 毒力评分,这样的结论可以逐项核对、逐字节复现。在相同输入上训练模型不会提高准确性,却牺牲透明度,还需要我们并不具备的标注队列。</p>' +
+    '<p>毒力与碳青霉烯耐药的汇聚同样是<strong>观察结果,而非预测</strong>:同一基因组要么同时携带毒力质粒和碳青霉烯酶,要么没有。从单一菌株无法预测哪个菌株将来会汇聚。</p>' +
+    '<p>克雷伯菌中真正需要机器学习的地方是规则失效之处:当目录没有记载时,评估 <code>mgrB</code>、<code>ompK35</code>、<code>ompK36</code> 中插入缺失与罕见替换的损伤效应(多黏菌素、碳青霉烯)— 任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/ML-1/">ML-1</a> 与 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/ML-2/">ML-2</a>。先例:结核病项目中的 CNN 谱系分类器已被 SNP 条形码取代,后者更准确且可验证。</p><hr>' +
     '<h2>🛠 技术架构:流程依赖与环境</h2>' +
     tbl(['流程阶段', '库与工具'], [
       ['<strong>1. 质量控制 (QC)</strong>', '<code>porechop_abi</code>、<code>NanoFilt</code>、<code>pigz</code>'],
       ['<strong>2. 比对 (Mapping)</strong>', '<code>minimap2</code>(参考序列:肺炎克雷伯菌染色体与 pLVPK 质粒)'],
       ['<strong>3. 变异检测</strong>', '<code>medaka</code>、<code>clair3</code>'],
       ['<strong>4. 分型</strong>', '<code>mlst</code>(Pasteur/BIGSdb 方案)、<code>Kaptive</code>(荚膜位点、wzi)'],
-      ['<strong>5. 毒力与耐药组注释</strong>', '自建标志物数据库 (rmpA/rmpA2、iucA、iroB、peg-344) + 碳青霉烯酶数据库'],
-      ['<strong>6. 机器学习推理</strong>', '<code>PyTorch</code>、<code>pandas</code>、<code>scikit-learn</code>']
+      ['<strong>5. 毒力与耐药组注释</strong>', '<code>Kleborate</code>(pLVPK 标志物 rmpA/rmpA2、iucA、iroB、peg-344;毒力评分)、<code>AMRFinderPlus</code>(碳青霉烯酶及其余耐药组)'],
+      ['<strong>6. 判定</strong>', '基于锁定版本标志物目录的规则;评分逐字节可复现,不使用训练模型']
     ]) + '<hr>' +
     '<h2>🌍 全球背景</h2>' +
     '<ul><li><strong>流行区域</strong> — hvKP 在亚太地区(中国、台湾、韩国)呈地方性流行,当地 hvKP 肝脓肿是化脓性肝病变的首要病因;该菌株正在全球化,在亚洲以外检出的频率越来越高。</li>' +
@@ -5965,12 +5973,12 @@
     '<p>致病疫霉(<em>Phytophthora infestans</em>)是马铃薯和番茄晚疫病的病原。不同群体具有不同克隆谱系、交配型和倍性。本面板测量特定位点的覆盖深度和等位基因比例,不利用两个基因推断全基因组倍性。</p>' +
     '<p>首个 OnSiteSeq Agro 知识包已在 <a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">onsiteseq_agro</a> 实现:<code>FASTQ → minimap2 → 同一性过滤 → samtools mpileup → JSON + HTML</code>。不使用 Clair3,因此不会移植水稻流程的单倍体假设。</p>' +
     '<ul><li><strong>输入:</strong> <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>;测序化学体系和碱基识别模型记录在研究元数据中。</li>' +
-    '<li><strong>输出:</strong> <code>results/calls/</code>、<code>results/summary/</code> 以及 <code>results/archive/</code> 中的研究用 HTML 报告。</li></ul><hr>' +
+    '<li><strong>输出:</strong>符合 <code>onsiteseq-step-summary/1</code> 的 <code>results/summary.json</code>、逐样本 <code>results/summary/</code>、<code>results/calls/</code> 以及 <code>results/archive/</code> 中的研究用 HTML 报告。</li></ul><hr>' +
     '<h2>可用性</h2>' +
     tbl(['平台', '状态'], [
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '开发中:尚未在 Jetson 上构建 ARM64 镜像'],
       ['<strong>Desktop / Snakemake 源码</strong>', 'RUO 原型已实现'],
-      ['<strong>本地 x86-64 Docker</strong>', '已在 A4H 通过 <code>--network none</code> 验证;未注册到 Harbor 或 Cockpit']
+      ['<strong>OnSiteSeq Caps (AMD64)</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00043">CAPS-2026-00043</a>,active,cloud-amd64: verified']
     ]) + '<p>任务:<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-143/">CAPS-143</a>。</p><hr>' +
     '<h2>面板 0.1.0</h2>' +
     tbl(['靶点', '标志物', '证据与判读'], [
@@ -5991,7 +5999,7 @@
       ['<code>GCA_012295175.1</code>', 'KR_1_A1', 'GGC / G', 'TTT / F']
     ]) +
     '<p>这些是组装的一致性等位基因,不是深度、AF 或表型;组装元数据中没有表型。</p>' +
-    '<p>11 个合成样本的 <strong>44/44 个判读均符合预期</strong>。A4H 上两次无网络、只读输入的 Docker 运行产生了 <strong>44 个逐字节一致的 summary/calls/HTML 文件</strong>。验证镜像:<code>onsiteseq_agro_phytophthora:0.1.0-82fa2ad3-cloud</code>。</p>' +
+    '<p>11 个合成样本的 <strong>44/44 个判读均符合预期</strong>。A4H 上两次无网络、只读输入的 Docker 运行产生了 <strong>45 个逐字节一致的 summary/calls/HTML 文件</strong>,包括根目录 summary.json。发布镜像:<code>harbor.onsiteseq.io/onsiteseq_pipelines/onsiteseq_agro_phytophthora@sha256:41d3c84dd913b913ba749642ec656c06f20a8f80cd80c6d1cf1fb1e19312052f</code>,源提交 <code>a0c442dc03eab0986b1f4365e0386cc15d7b3470</code>。</p>' +
     '<p>旧版 <strong>RPA70 V799A</strong> 条目保持删除状态,因为其所述用途未获确认。</p><hr>' +
     '<h2>原始文献</h2>' +
     '<ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12441776/">Kaur 等,2025 — PiCesA3 G1105S 与 CAA 抗性</a></li>' +
@@ -8620,7 +8628,7 @@
       'hhv6':         ['HHV-6 & iciHHV-6', 'The integration trap: ~1% of people carry HHV-6 in the germline — chimeric virus–telomere reads tell it from reactivation and spare unneeded ganciclovir'],
       'identikit':    ['DNA Forensic Portrait', 'Appearance, ancestry and age prediction from crime scene DNA — Forensic DNA Phenotyping via nanopore sequencing'],
       'phytophthora': ['Phytophthora & Plant Pathogens', 'Metagenomic identification of plant pathogens and fungicide resistance — P. infestans, Fusarium, Botrytis, etc. Right in the field.'],
-      'phytophthora-infestans': ['Late Blight (Phytophthora infestans)', 'RUO prototype for direct CesA3 G1105S/V/A and RPA190 Y382F genotyping — offline x86-64 verified; Jetson ARM64 pending'],
+      'phytophthora-infestans': ['Late Blight (Phytophthora infestans)', 'CesA3 G1105S/V/A and RPA190 Y382F panel — AMD64 capsule CAPS-2026-00043, active and cloud-amd64 verified; Jetson ARM64 pending'],
       'phytophthora-sojae': ['Soybean Root Rot (Phytophthora sojae)', 'Soybean root and stem rot — species detection and research on race and resistance markers'],
       'fusarium-oxysporum': ['Fusarium Wilt (Fusarium oxysporum)', 'Wilt of tomato, cucumber and other crops — validated markers for specialised forms and resistance'],
       'fusarium-graminearum': ['Fusarium Head Blight (Fusarium graminearum)', 'Head blight of wheat and barley — TRI genetic chemotype and resistance markers under verification'],
@@ -8727,7 +8735,7 @@
       'hiv':  ['HIV(艾滋病病毒)', 'HIV-1 耐药性与亚型鉴定。云端胶囊 CAPS-2026-00033(ONT)与 CAPS-2026-00034(Sanger)。'],
       'identikit': ['DNA 法医画像', '从犯罪现场 DNA 预测外貌、祖源与年龄 — 基于纳米孔测序的法医 DNA 表型分型'],
       'phytophthora': ['疫霉与植物病原体', '植物病原体及杀菌剂抗性的宏基因组鉴定 — 致病疫霉、镰刀菌、灰葡萄孢等。就在田间。'],
-      'phytophthora-infestans': ['晚疫病(致病疫霉)', 'CesA3 G1105S/V/A 与 RPA190 Y382F 直接基因分型的 RUO 原型 — 已通过离线 x86-64 验证,Jetson ARM64 待构建'],
+      'phytophthora-infestans': ['晚疫病(致病疫霉)', 'CesA3 G1105S/V/A 与 RPA190 Y382F 面板 — AMD64 胶囊 CAPS-2026-00043,active 且 cloud-amd64 verified,Jetson ARM64 待构建'],
       'phytophthora-sojae': ['大豆根腐病(大豆疫霉)', '大豆根腐与茎腐病 — 菌种鉴定及生理小种和抗性标志物研究'],
       'fusarium-oxysporum': ['镰刀菌枯萎病(尖孢镰刀菌)', '番茄、黄瓜及其他作物枯萎病 — 经验证的专化型与抗性标志物'],
       'fusarium-graminearum': ['小麦赤霉病(禾谷镰刀菌)', '小麦和大麦赤霉病 — TRI 遗传化学型与待验证的抗性标志物'],

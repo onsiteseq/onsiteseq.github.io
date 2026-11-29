@@ -259,7 +259,7 @@ window.addEventListener('load', function() {
 
 <hr />
 
-<h2 id="️-версии-и-ml-модели">⚙️ Версии и ML-модели</h2>
+<h2 id="️-версии-и-модели">⚙️ Версии и модели</h2>
 
 <h3 id="основной-инструмент">Основной инструмент</h3>
 
@@ -272,32 +272,27 @@ window.addEventListener('load', function() {
   </thead>
   <tbody>
     <tr>
-      <td style="text-align: left"><strong>OnSiteSeq hvKP Pipeline</strong></td>
-      <td style="text-align: left">🟡 В разработке</td>
+      <td style="text-align: left"><strong>Движок А — капсула <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a></strong></td>
+      <td style="text-align: left">🟢 Опубликована (по изоляту: вид, MLST, Kleborate, Kaptive, резистом)</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Движок Б — капсула <a href="https://caps.onsiteseq.io/CAPS-2026-00027">CAPS-2026-00027</a></strong></td>
+      <td style="text-align: left">🟢 Опубликована (пангеномные графы 9 локусов устойчивости <em>K. pneumoniae</em>)</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Арбитр — капсула <a href="https://caps.onsiteseq.io/CAPS-2026-00028">CAPS-2026-00028</a></strong></td>
+      <td style="text-align: left">🟢 Опубликована (решение при расхождении движков)</td>
     </tr>
   </tbody>
 </table>
 
-<h3 id="планируемые-ml-модели">Планируемые ML-модели</h3>
+<h3 id="почему-здесь-нет-ml-модели">Почему здесь нет ML-модели</h3>
 
-<table>
-  <thead>
-    <tr>
-      <th style="text-align: left">Модель</th>
-      <th style="text-align: left">Целевая задача</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="text-align: left"><strong>hvKP-Classify</strong></td>
-      <td style="text-align: left">Дискриминация hvKP vs классическая cKP по набору вирулентных маркеров</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>Convergence-Detector</strong></td>
-      <td style="text-align: left">Прогнозирование конвергентных штаммов (вирулентность + карбапенем-резистентность)</td>
-    </tr>
-  </tbody>
-</table>
+<p>Вердикт hvKP против cKP — это <strong>правило над набором известных маркеров</strong> (<code class="language-plaintext highlighter-rouge">iucA</code>/<code class="language-plaintext highlighter-rouge">iutA</code>, <code class="language-plaintext highlighter-rouge">rmpA</code>/<code class="language-plaintext highlighter-rouge">rmpA2</code>, <code class="language-plaintext highlighter-rouge">iroB</code>, <code class="language-plaintext highlighter-rouge">peg-344</code>, капсульный тип), а не задача классификации: Kleborate считает оценку вирулентности 0–5 детерминированно, по опубликованным порогам, и такой вызов можно проверить глазами и воспроизвести побайтово. Обученная модель на том же входе не добавит точности, зато отнимет прозрачность и потребует размеченной когорты, которой у нас нет.</p>
+
+<p>Конвергенция вирулентности и карбапенем-резистентности — тоже <strong>наблюдение, а не прогноз</strong>: либо в одном геноме есть и плазмида вирулентности, и карбапенемаза, либо нет. Предсказывать, какой штамм станет конвергентным, по одному изоляту нельзя.</p>
+
+<p>ML в клебсиелле нужен там, где правило действительно не справляется: оценка повреждающего эффекта инделов и редких замен в <code class="language-plaintext highlighter-rouge">mgrB</code>, <code class="language-plaintext highlighter-rouge">ompK35</code>, <code class="language-plaintext highlighter-rouge">ompK36</code> (колистин, карбапенемы), где каталог молчит — задачи <a href="https://tasks.onsiteseq.io/onsiteseq/browse/ML-1/">ML-1</a> и <a href="https://tasks.onsiteseq.io/onsiteseq/browse/ML-2/">ML-2</a>. Прецедент: в туберкулёзе CNN-классификатор линий был заменён SNP-баркодом, который точнее и проверяем.</p>
 
 <hr />
 
@@ -331,11 +326,11 @@ window.addEventListener('load', function() {
     </tr>
     <tr>
       <td style="text-align: left"><strong>5. Аннотация вирулентности и резистома</strong></td>
-      <td style="text-align: left">Собственная база маркеров (rmpA/rmpA2, iucA, iroB, peg-344) + база карбапенемаз</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">Kleborate</code> (маркеры pLVPK: rmpA/rmpA2, iucA, iroB, peg-344; оценка вирулентности), <code class="language-plaintext highlighter-rouge">AMRFinderPlus</code> (карбапенемазы и прочий резистом)</td>
     </tr>
     <tr>
-      <td style="text-align: left"><strong>6. ML-инференс</strong></td>
-      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">PyTorch</code>, <code class="language-plaintext highlighter-rouge">pandas</code>, <code class="language-plaintext highlighter-rouge">scikit-learn</code></td>
+      <td style="text-align: left"><strong>6. Заключение</strong></td>
+      <td style="text-align: left">Правила над закреплённым каталогом маркеров; оценка воспроизводится побайтово, без обученных моделей</td>
     </tr>
   </tbody>
 </table>

@@ -158,7 +158,7 @@ window.addEventListener('load', function() {
 
 <ul>
   <li><strong>На входе:</strong> <code class="language-plaintext highlighter-rouge">data/raw/SRA/&lt;образец&gt;.fastq.gz</code>; химия секвенирования и модель базколлинга должны фиксироваться в метаданных исследования.</li>
-  <li><strong>На выходе:</strong> <code class="language-plaintext highlighter-rouge">results/calls/</code>, <code class="language-plaintext highlighter-rouge">results/summary/</code> и исследовательский HTML в <code class="language-plaintext highlighter-rouge">results/archive/</code> с глубиной, AF, доказательностью маркера и ограничениями.</li>
+  <li><strong>На выходе:</strong> <code class="language-plaintext highlighter-rouge">results/summary.json</code> схемы <code class="language-plaintext highlighter-rouge">onsiteseq-step-summary/1</code>, пообразцовые <code class="language-plaintext highlighter-rouge">results/summary/</code>, <code class="language-plaintext highlighter-rouge">results/calls/</code> и исследовательский HTML в <code class="language-plaintext highlighter-rouge">results/archive/</code> с глубиной, AF, доказательностью маркера и ограничениями.</li>
 </ul>
 
 <h2 id="доступность-продукта">Доступность продукта</h2>
@@ -180,8 +180,8 @@ window.addEventListener('load', function() {
       <td style="text-align: left">RUO-прототип реализован</td>
     </tr>
     <tr>
-      <td style="text-align: left"><strong>Локальный x86-64 Docker</strong></td>
-      <td style="text-align: left">Проверен на A4H с <code class="language-plaintext highlighter-rouge">--network none</code>; в Harbor и Cockpit не зарегистрирован</td>
+      <td style="text-align: left"><strong>OnSiteSeq Caps (AMD64)</strong></td>
+      <td style="text-align: left"><strong><a href="https://caps.onsiteseq.io/CAPS-2026-00043">CAPS-2026-00043</a>, active, cloud-amd64: verified</strong></td>
     </tr>
   </tbody>
 </table>
@@ -272,8 +272,8 @@ window.addEventListener('load', function() {
 <ul>
   <li>11 синтетических образцов: WT, три CAA-варианта, смесь, Y382F, низкая глубина, отсутствие локуса и три отрицательных контроля.</li>
   <li><strong>44/44 вызова совпали с истиной</strong>; <em>P. capsici</em>, <em>P. sojae</em> и случайная последовательность дали <code class="language-plaintext highlighter-rouge">NO_TARGET_SIGNAL</code>.</li>
-  <li>Два запуска на A4H с отключённой сетью и входом только для чтения дали <strong>44 побайтно совпадающих summary/calls/HTML-файла</strong>.</li>
-  <li>Проверенный образ: <code class="language-plaintext highlighter-rouge">onsiteseq_agro_phytophthora:0.1.0-82fa2ad3-cloud</code>, revision <code class="language-plaintext highlighter-rouge">82fa2ad324cb8e0142b87e487bcdbe502b4194e9</code>.</li>
+  <li>Два запуска на A4H с отключённой сетью и входом только для чтения дали <strong>45 побайтно совпадающих summary/calls/HTML-файлов</strong>, включая корневой <code class="language-plaintext highlighter-rouge">summary.json</code>.</li>
+  <li>Опубликованный образ: <code class="language-plaintext highlighter-rouge">harbor.onsiteseq.io/onsiteseq_pipelines/onsiteseq_agro_phytophthora@sha256:41d3c84dd913b913ba749642ec656c06f20a8f80cd80c6d1cf1fb1e19312052f</code>, исходный коммит <code class="language-plaintext highlighter-rouge">a0c442dc03eab0986b1f4365e0386cc15d7b3470</code>; зарегистрированный digest повторно прошёл offline-проверку.</li>
 </ul>
 
 <p>Прежняя версия страницы содержала <strong>RPA70 V799A</strong>. Запись удалена: маркер не подтверждён для заявленного назначения.</p>
