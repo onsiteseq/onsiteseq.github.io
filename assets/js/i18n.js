@@ -20,7 +20,7 @@
     function ic(s) {
       return s === 'ok' ? '🟢 <strong>Available</strong>'
            : s === 'dev' ? '🟡 <strong>In development</strong>'
-           : '🔴 Not available';
+           : s === 'none' ? '🔴 Not available' : s;
     }
     return '<h2>📊 Product Availability</h2>' +
       tbl(['Platform', 'Availability Status'], [
@@ -60,7 +60,7 @@
     tbl(['Platform', 'HIV-1 (ONT)', 'HIV-1 Sanger'], [
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟢 <strong>Available</strong>', '🔴 Not available'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🟢 <strong>Available</strong>', '🔴 Not available'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong> (<a href="https://cloud.onsiteseq.io">cloud.onsiteseq.io</a>)', '🟢 <strong>Available</strong>', '🟢 <strong>Available</strong>']
+      ['<strong>OnSiteSeq Cockpit Cloud</strong> (<a href="https://cloud.onsiteseq.io">cloud.onsiteseq.io</a>)', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00033">CAPS-2026-00033</a>', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00034">CAPS-2026-00034</a>']
     ]) + '<hr>' +
     '<h2>🎯 Resistance Genes and Mutations</h2>' +
     '<p>The ONT pipeline analyses the entire <em>pol</em> gene — all three enzyme targets of antiretroviral therapy; the Sanger pipeline — within the sequenced amplicons (usually PR+RT; IN if a separate amplicon is available). Mutation interpretation follows <strong>Stanford HIVdb</strong> rules — the global standard for genotypic HIV drug resistance interpretation.</p>' +
@@ -138,7 +138,7 @@
     '<p>Our algorithm provides a complete nanopore sequencing data processing cycle for detecting drug resistance mutations and accurately determining the genetic lineage of the tuberculosis pathogen.</p>' +
     '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data. Optimised for nanopore reads (R10.4.1 chemistry, High Accuracy basecalling).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report with sensitivity profile for 13 key anti-tuberculosis drugs (RIF, INH, EMB, PZA, BDQ, LZD, etc.) and a QC report for the bioinformatician.</li></ul><hr>' +
-    av('ok', 'ok', 'none') + '<hr>' +
+    av('ok', 'ok', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00005">CAPS-2026-00005</a>') + '<hr>' +
     '<h2>🎯 Resistance Genes and Mutations</h2>' +
     '<p>Mutation annotation follows the <strong>WHO catalogue of mutations</strong> in the M. tuberculosis complex (2021; 2023 update) — the international standard for genotypic MTB drug resistance interpretation.</p>' +
     tbl(['Drug', 'Genes', 'Key Mutations'], [
@@ -277,10 +277,55 @@
     '<li><strong>Review</strong> clinical and bioinformatics report on the built-in screen <strong>(C)</strong></li>' +
     '<li><strong>Print</strong> report on built-in thermal printer <strong>(H)</strong></li></ol><hr>' +
     '<h2>📦 Pipelines</h2>' +
-    '<p>Bioinformatics tools are distributed via <a href="https://harbor.onsiteseq.io">OnSiteSeq Harbor</a> as arm64 Docker containers. Currently available:</p>' +
+    '<p>Bioinformatics tools are distributed via <a href="https://harbor.onsiteseq.io">OnSiteSeq Harbor</a> as arm64 Docker containers.</p>' +
     '<ul><li><a href="/tuberculosis/">OnSiteSeq TUB — Tuberculosis</a></li>' +
-    '<li><a href="/hiv/">OnSiteSeq HIV — HIV-1</a></li></ul>' +
-    '<p>More solutions will be added.</p>';
+    '<li><a href="/hiv/">OnSiteSeq HIV — HIV-1</a></li>' +
+    '<li><a href="/magnaporthe/">OnSiteSeq Rice — Rice blast</a>: research pipeline, Edge demo completed</li>' +
+    '<li><a href="/agro/">OnSiteSeq Agro</a>: agricultural configuration in development</li></ul>' +
+    '<p>More solutions will be added after validation.</p>';
+
+  /* ── AGRO ── */
+  EN['/agro/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
+    '<img src="/assets/images/logo/icon_phytophthora.svg" alt="OnSiteSeq Agro" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>OnSiteSeq Agro</h1>' +
+    '<p style="font-size:1.2em;color:#555">Agricultural configuration of the autonomous OnSiteSeq Edge complex — from a plant or vector sample to an on-site research report</p></div><hr>' +
+    '<h2>Description</h2>' +
+    '<p><strong>OnSiteSeq Agro</strong> is a specialised configuration of OnSiteSeq Edge for agricultural research. The hardware remains the same: Nanoporus sequencer, Nvidia Jetson AGX, touchscreen Cockpit Edge, local storage and thermal printer. Each pathogen requires its own versioned knowledge pack with references, targets, ploidy, thresholds, evidence-backed markers and controls.</p>' +
+    '<p>This is not one universal test. A shared execution engine does not replace organism-specific validation. <strong>RUO: research use only; not for diagnosis or automatic treatment recommendations.</strong></p><hr>' +
+    '<h2>Availability</h2>' +
+    tbl(['Component', 'Current status'], [
+      ['<strong>Agro catalogue 0.2.0</strong>', 'Schema, validator and offline catalogue report'],
+      ['<strong>Rice blast on Edge</strong>', 'Research pipeline implemented; demonstration run completed on the device'],
+      ['<strong>Late blight</strong>', 'RUO prototype: RefCheck and offline x86-64 Docker verified; ARM64/Jetson not built'],
+      ['<strong>Other pathogens</strong>', 'Under scientific review or planned; no ready-made capsules are claimed'],
+      ['<strong>Cockpit Desktop</strong>', 'In development'],
+      ['<strong>Cockpit Cloud</strong>', 'Only the rice Clair3 model capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00016">CAPS-2026-00016</a>, not the complete Agro complex']
+    ]) + '<hr>' +
+    '<h2>Catalogue</h2>' +
+    tbl(['Direction', 'Organism / scope', 'Status', 'Task'], [
+      ['<a href="/magnaporthe/">Rice blast</a>', '<em>Magnaporthe oryzae</em>', 'Implemented for RUO; validation continues', '<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-142/">CAPS-142</a>, <a href="https://tasks.onsiteseq.io/onsiteseq/browse/ML-3/">ML-3</a>, <a href="https://tasks.onsiteseq.io/onsiteseq/browse/ML-4/">ML-4</a>, <a href="https://tasks.onsiteseq.io/onsiteseq/browse/ML-5/">ML-5</a>, <a href="https://tasks.onsiteseq.io/onsiteseq/browse/ML-6/">ML-6</a>'],
+      ['<a href="/phytophthora-infestans/">Late blight</a>', '<em>Phytophthora infestans</em>', 'RUO prototype implemented; offline x86-64 verified, Jetson ARM64 not built', '<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-143/">CAPS-143</a>'],
+      ['<a href="/phytophthora-sojae/">Soybean root rot</a>', '<em>Phytophthora sojae</em>', 'Planned', '<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-144/">CAPS-144</a>'],
+      ['<a href="/fusarium-oxysporum/">Fusarium wilt</a>', '<em>Fusarium oxysporum</em> complex', 'Planned', '<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-145/">CAPS-145</a>'],
+      ['<a href="/fusarium-graminearum/">Fusarium head blight</a>', '<em>Fusarium graminearum</em> complex', 'Planned', '<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-146/">CAPS-146</a>'],
+      ['<a href="/alternaria-solani/">Early blight</a>', '<em>Alternaria solani</em>', 'Planned', '<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-147/">CAPS-147</a>'],
+      ['<a href="/botrytis-cinerea/">Grey mould</a>', '<em>Botrytis cinerea</em>', 'Knowledge pack and open-data review in progress', '<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-66/">CAPS-66</a>, <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-129/">CAPS-129</a>'],
+      ['<a href="/pythium/">Pythium rots</a>', 'Target <em>Pythium</em> species defined separately', 'Planned', '<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-148/">CAPS-148</a>'],
+      ['<a href="/plasmopara-viticola/">Grape downy mildew</a>', '<em>Plasmopara viticola</em>', 'Planned', '<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-149/">CAPS-149</a>'],
+      ['<a href="/peronospora/">Sunflower and onion downy mildew</a>', '<em>Plasmopara halstedii</em> and <em>Peronospora destructor</em>', 'Two separate packs planned', '<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-150/">CAPS-150</a>'],
+      ['<a href="/asfv/">African swine fever</a>', 'ASFV; open and synthetic data at the first stage', 'Research capsule planned', '<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-151/">CAPS-151</a>'],
+      ['<a href="/hlb/">Citrus huanglongbing</a>', 'CLas / CLaf / CLam', 'Planned', '<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-152/">CAPS-152</a>']
+    ]) + '<hr>' +
+    '<h2>Architecture and scientific gates</h2>' +
+    '<ol><li><strong>Input:</strong> <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>, integrity and quality control before interpretation.</li>' +
+    '<li><strong>Knowledge pack:</strong> crop, material and target organism are fixed before the run; the pack defines the permitted answer.</li>' +
+    '<li><strong>Analysis:</strong> targeted variant calling, metagenomic identification or viral consensus as appropriate; ploidy and models are not transferred automatically.</li>' +
+    '<li><strong>Interpretation:</strong> only evidence-backed species-specific markers. Insufficient coverage gives <code>NO-CALL</code>, never a susceptible result.</li>' +
+    '<li><strong>Output:</strong> JSON and HTML in <code>results/archive/</code>, with versions, limitations and QC; optional report printing on Edge.</li>' +
+    '<li><strong>Offline operation:</strong> no network during analysis and at most four threads on the current Edge profile.</li></ol>' +
+    '<p>Every new capsule requires reference-coordinate checks, positive and related-species negative controls, reproducible offline smoke tests on x86 and ARM64, and independent validation before any field claim. A genetic chemotype is not a measured mycotoxin concentration.</p>' +
+    '<p>Next candidates: grey mould (CAPS-66) and late blight (CAPS-143), followed by the other pathogen-specific packs. Source and machine-readable catalogue: <a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">gitverse.ru/onsiteseq/onsiteseq_agro</a>.</p>';
 
   /* ── DESKTOP ── */
   EN['/desktop/'] =
@@ -474,7 +519,7 @@
     '<p>Our pipeline delivers a complete nanopore data analysis cycle to detect resistance mutations on site or in the laboratory, without transmitting data to foreign servers.</p>' +
     '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (R10.4.1 chemistry, Dorado SUP). Optimal: amplicon sequencing of <em>penA</em>, <em>gyrA</em>, <em>parC</em>, <em>mtrR</em>, <em>23S rRNA</em> genes <strong>or</strong> whole-genome sequencing (WGS).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report with susceptibility profile for 6 antibiotic classes, and QC report for the bioinformatician.</li></ul><hr>' +
-    av('dev', 'dev', 'none') + '<hr>' +
+    av('dev', 'dev', '🟢 <strong>Available</strong> — per isolate: capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a>') + '<hr>' +
     '<h2>🎯 Resistance Genes and Mutations</h2>' +
     '<p>The pipeline analyses nine key genetic determinants of gonococcal resistance. Ceftriaxone resistance is <strong>cumulative</strong>: mosaic <em>penA</em> + <em>mtrR</em> + <em>penB</em> + <em>ponA</em> each add to MIC elevation, so the full profile matters, not a single gene:</p>' +
     tbl(['Gene / Locus', 'Key Mutations', 'Antibiotic Class'], [
@@ -737,30 +782,46 @@
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
     '<img src="/assets/images/logo/icon_phytophthora_infestans.svg" alt="Phytophthora infestans" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>Late Blight — Phytophthora infestans</h1>' +
-    '<p style="font-size:1.2em;color:#555">Metagenomic detection of potato and tomato late blight with a fungicide resistance profile — within hours, right in the field</p></div><hr>' +
-    '<h2>🧬 Pipeline Description</h2>' +
-    '<p><em>Phytophthora infestans</em> is an oomycete (not a true fungus), the causal agent of late blight — the most destructive disease of potato and tomato worldwide. The pathogen exists as two mating types (A1 and A2); their co-occurrence in a population enables the formation of persistent oospores and accelerates the evolution of resistance. In rainy seasons, late blight affects up to 50% of potato plantings in Russia.</p>' +
-    '<p>Our pipeline performs <strong>metagenomic nanopore sequencing</strong> (mNGS) of infected tissue directly at the field site. Within a few hours, the agronomist receives confirmation of the pathogen species and — critically for crop protection — a <strong>fungicide resistance profile</strong>: resistance to metalaxyl/mefenoxam is widespread among <em>P. infestans</em> populations in Russia, and spraying an ineffective product is equivalent to losing the crop.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw data in <code>FASTQ</code> format after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: potato leaf/tuber homogenate, tomato leaves and fruits.</li>' +
-    '<li><strong>📤 Output:</strong> A research-use-only (RUO) HTML report for the agronomist — detected pathogen, quantitative abundance, fungicide resistance profile.</li></ul><hr>' +
-    av('dev', 'dev', 'none') + '<hr>' +
-    '<h2>🎯 Fungicide Resistance Markers</h2>' +
-    tbl(['Gene', 'Mutations', 'Fungicide (class)'], [
-      ['<strong>CesA3</strong> (cellulose synthase)', 'G1105S, G1105V', 'Mandipropamid, dimethomorph (CAA fungicides)'],
-      ['<strong>RPA70</strong>', 'V799A', 'CAA fungicides'],
-      ['<strong>—</strong> (polygenic resistance)', 'Population polymorphisms', 'Metalaxyl / Mefenoxam (phenylamides)'],
-      ['<strong>Cytb</strong> (cytochrome b)', 'G143A, F129L', 'Strobilurins / QoI (azoxystrobin, kresoxim-methyl)']
-    ]) + '<hr>' +
-    '<h2>🌍 Global Context</h2>' +
-    '<ul><li><strong>Irish Famine (1845–1852)</strong> — <em>P. infestans</em> destroyed nearly the entire potato crop in Ireland, claiming more than 1 million lives.</li>' +
-    '<li><strong>Economics</strong> — global crop losses from late blight are estimated at <strong>$6–7 billion annually</strong>.</li>' +
-    '<li><strong>Metalaxyl resistance</strong> — resistant populations have been recorded in all potato-producing regions of Russia.</li>' +
-    '<li><strong>EUROBLIGHT</strong> — a European network monitoring <em>P. infestans</em> populations, tracking the spread of new clonal lineages and resistant genotypes.</li></ul><hr>' +
-    '<h2>🔬 Sources</h2>' +
-    '<ul><li>📄 <a href="https://www.frac.info/">FRAC — Fungicide Resistance Action Committee</a></li>' +
-    '<li>📄 <a href="https://euroblight.net/">EUROBLIGHT — European P. infestans monitoring network</a></li>' +
-    '<li>📄 <a href="http://www.phi-base.org/">PHI-base — pathogen-host interactions database</a></li>' +
-    '<li>📄 <a href="https://unite.ut.ee/">UNITE — ITS barcoding database for fungi and oomycetes</a></li></ul>';
+    '<p style="font-size:1.2em;color:#555">Research panel for direct CesA3 and RPA190 genotyping from nanopore FASTQ</p></div><hr>' +
+    '<h2>Description</h2>' +
+    '<p><em>Phytophthora infestans</em> causes late blight of potato and tomato. Populations differ in clonal lineage, mating type and ploidy. This panel measures depth and allele fraction at specific positions; two genes are not used to infer genome-wide ploidy.</p>' +
+    '<p>The first OnSiteSeq Agro package is implemented in <a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">onsiteseq_agro</a>: <code>FASTQ → minimap2 → identity filter → samtools mpileup → JSON + HTML</code>. No Clair3 model is used, so the rice haploid assumption is not transferred.</p>' +
+    '<ul><li><strong>Input:</strong> <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>; sequencing chemistry and the basecalling model belong in the study metadata.</li>' +
+    '<li><strong>Output:</strong> <code>results/calls/</code>, <code>results/summary/</code> and a research HTML report in <code>results/archive/</code> with depth, AF, evidence and limitations.</li></ul><hr>' +
+    '<h2>Availability</h2>' +
+    tbl(['Platform', 'Status'], [
+      ['<strong>OnSiteSeq Cockpit Edge</strong>', 'In development: the ARM64 image has not been built on Jetson'],
+      ['<strong>Desktop / source Snakemake</strong>', 'RUO prototype implemented'],
+      ['<strong>Local x86-64 Docker</strong>', 'Verified on A4H with <code>--network none</code>; not registered in Harbor or Cockpit']
+    ]) + '<p>Tracked as <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-143/">CAPS-143</a>.</p><hr>' +
+    '<h2>Marker panel 0.1.0</h2>' +
+    tbl(['Target', 'Marker', 'Evidence and interpretation'], [
+      ['<strong>CesA3</strong>', '<strong>G1105S</strong>', 'Confirmed in field CAA-resistant <em>P. infestans</em> and independently validated by ddPCR'],
+      ['<strong>CesA3</strong>', '<strong>G1105V, G1105A</strong>', 'Laboratory-confirmed; no field prevalence is claimed'],
+      ['<strong>RPA190</strong>', '<strong>Y382F</strong>', 'Association with mefenoxam insensitivity only, not a stand-alone diagnostic test'],
+      ['<strong>Cytb / QoI</strong>', 'Not included', 'No transfer of G143A/F129L from other pathogens without direct evidence'],
+      ['<strong>Clonal lineage</strong>', 'Not called', 'Lineage does not replace phenotype; EU_43_A1 includes both resistant and sensitive isolates']
+    ]) +
+    '<p>CAA resistance is recessive. <code>ALT</code> and <code>MIX</code> report the allele and its fraction, not an automatic resistant phenotype. <code>REF</code> means only that the target allele was not detected, not susceptible. Depth below 30x gives <code>NO-CALL</code>; another variant gives <code>OTHER</code>, and a reference discrepancy gives <code>REFERENCE_MISMATCH</code>.</p><hr>' +
+    '<h2>Coordinate and software verification</h2>' +
+    '<ul><li>CesA3: <code>EF563995.1</code>, isolate 88069, CDS 213..3641.</li>' +
+    '<li>RPA190: <code>PITG_03855</code>, protein <code>EEY66296.1</code>, minus-strand CDS <code>DS028121.1:3688707..3694142</code>.</li>' +
+    '<li>Both plus-genome <code>T&gt;A</code> (literature T1145A) and coding <code>c.1145A&gt;T</code>, <code>TAT→TTT</code>, are recorded.</li>' +
+    '<li><strong>RefCheck PASS: 32/32 checks, zero mismatches.</strong></li></ul>' +
+    tbl(['Public assembly', 'Isolate', 'CesA3 G1105', 'RPA190 382'], [
+      ['<code>GCA_012552325.1</code>', 'KR_2_A2', 'GGC / G', 'TTT / F'],
+      ['<code>GCA_012295175.1</code>', 'KR_1_A1', 'GGC / G', 'TTT / F']
+    ]) +
+    '<p>These are consensus alleles, not depth, AF or phenotype; no phenotypes are present in the assembly metadata.</p>' +
+    '<p>Eleven synthetic samples produced <strong>44/44 expected calls</strong>. Two A4H Docker runs with no network and read-only input produced <strong>44 byte-identical summary/calls/HTML files</strong>. Verified image: <code>onsiteseq_agro_phytophthora:0.1.0-82fa2ad3-cloud</code>.</p>' +
+    '<p>The earlier <strong>RPA70 V799A</strong> entry remains removed because it was not confirmed for the claimed purpose.</p><hr>' +
+    '<h2>Primary sources</h2>' +
+    '<ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12441776/">Kaur et al., 2025 — PiCesA3 G1105S and CAA resistance</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/24521429/">Randall et al., 2014 — RPA190 and mefenoxam</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/26551315/">Matson et al., 2015 — limitations of RPA190 as a diagnostic test</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/27957885/">Li et al., 2017 — ploidy changes</a></li>' +
+    '<li><a href="/agro/">OnSiteSeq Agro</a></li></ul>' +
+    '<p><strong>RUO. Not for diagnosis or automatic treatment recommendations.</strong></p>';
 
   /* ── phytophthora-sojae ── */
   EN['/phytophthora-sojae/'] =
@@ -970,30 +1031,30 @@
   /* ── peronospora ── */
   EN['/peronospora/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_peronospora.svg" alt="Peronospora spp." style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>Downy Mildew — Peronospora spp.</h1>' +
-    '<p style="font-size:1.2em;color:#555">Metagenomic detection of onion and sunflower downy mildew with race and fungicide-resistance monitoring</p></div><hr>' +
-    '<h2>🧬 Pipeline Description</h2>' +
-    '<p><em>Peronospora spp.</em> are oomycetes — obligate plant parasites and the causal agents of downy mildew. This group includes <em>P. destructor</em> (onion downy mildew) and <em>Plasmopara halstedii</em> (sunflower downy mildew), a related oomycete from the same family Peronosporaceae. Pathogen populations have a pronounced <strong>race structure</strong>: the composition of circulating races determines which hybrids and varieties will be resistant and which will succumb. Sunflower downy mildew is an important quarantine-significant pathogen in Russia.</p>' +
-    '<p>Our pipeline performs <strong>metagenomic nanopore sequencing</strong> (mNGS) of infected leaf tissue. Within a few hours, the agronomist receives confirmation of the pathogen, an estimate of the population\'s race composition, and a <strong>fungicide-resistance profile</strong> — data needed both for protecting the current crop and for breeding resistant hybrids.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Sample material: sunflower/onion leaf homogenate.</li>' +
-    '<li><strong>📤 Output:</strong> A research-use-only (RUO) HTML report for the agronomist — detected pathogen, quantitative abundance, fungicide-resistance profile.</li></ul><hr>' +
-    av('dev', 'dev', 'none') + '<hr>' +
-    '<h2>🎯 Fungicide Resistance Markers</h2>' +
-    tbl(['Gene', 'Mutations', 'Fungicide (class)'], [
-      ['<strong>—</strong> (polygenic resistance)', 'Population polymorphisms', 'Metalaxyl / Mefenoxam (phenylamides)'],
-      ['<strong>CesA3</strong> (cellulose synthase)', 'Point substitutions', 'CAA fungicides (mandipropamid)']
-    ]) + '<hr>' +
-    '<h2>🌍 Global Context</h2>' +
-    '<ul><li><strong>Quarantine significance</strong> — sunflower downy mildew (<em>P. halstedii</em>) is a quarantine-significant pathogen in Russia; infected seed lots are subject to control.</li>' +
-    '<li><strong>Race structure</strong> — metalaxyl-resistant races of <em>P. halstedii</em> have long been known; race monitoring is essential for breeding resistant sunflower hybrids.</li>' +
-    '<li><strong>Obligate parasites</strong> — these pathogens cannot be cultured on artificial media; metagenomics is the primary method for their identification and typing.</li>' +
-    '<li><strong>Onion crops</strong> — <em>P. destructor</em> causes systemic infection of onion and long-term persistence of the infection in planting material.</li></ul><hr>' +
-    '<h2>🔬 Sources</h2>' +
-    '<ul><li>📄 <a href="https://www.frac.info/">FRAC — Fungicide Resistance Action Committee</a></li>' +
-    '<li>📄 <a href="http://www.phi-base.org/">PHI-base — Pathogen-Host Interactions database</a></li>' +
-    '<li>📄 <a href="https://unite.ut.ee/">UNITE — ITS barcoding database for fungi and oomycetes</a></li>' +
-    '<li>📄 <a href="https://www.ncbi.nlm.nih.gov/taxonomy">NCBI Taxonomy — Peronospora</a></li></ul>';
+    '<img src="/assets/images/logo/icon_peronospora.svg" alt="Sunflower and onion downy mildew" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>Sunflower and Onion Downy Mildew</h1>' +
+    '<p style="font-size:1.2em;color:#555">Two separate research packs for Plasmopara halstedii and Peronospora destructor</p></div><hr>' +
+    '<h2>Direction</h2>' +
+    '<p>These diseases share symptoms and belong to Peronosporaceae, but their causal agents belong to different genera. Sunflower downy mildew is caused by <em>Plasmopara halstedii</em> (also named <em>P. helianthi</em> in the literature), whereas onion downy mildew is caused by <em>Peronospora destructor</em>. A shared Peronospora spp. label for both crops was therefore taxonomically imprecise.</p>' +
+    '<p>OnSiteSeq Agro separates this direction into two knowledge packs. Each has its own references, discriminatory loci, related-oomycete controls and interpretation rules; only the Edge execution environment is shared.</p>' +
+    '<ul><li><strong>Input:</strong> <code>FASTQ</code> after basecalling; crop, material, sequencing chemistry and basecalling model are recorded in the study metadata.</li>' +
+    '<li><strong>Output after implementation:</strong> a research-use-only HTML report with target-species detection, QC and only independently verified population characteristics.</li></ul><hr>' +
+    av('dev', 'dev', 'none') +
+    '<p>Tracked as <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-150/">CAPS-150</a>.</p><hr>' +
+    '<h2>Interpretation boundaries</h2>' +
+    tbl(['Question', 'Capsule rule'], [
+      ['<strong>Pathogen species</strong>', 'Separate packs for <em>P. halstedii</em> and <em>P. destructor</em>; related-oomycete controls are mandatory'],
+      ['<strong>Race / pathotype</strong>', 'Called only with a validated barcode and sufficient coverage; otherwise unresolved'],
+      ['<strong>Phenylamide resistance</strong>', 'Markers require primary evidence for the corresponding species; population polymorphism alone is not a resistance marker'],
+      ['<strong>Low coverage</strong>', '<code>NO-CALL</code>, never a susceptible result or an absent race']
+    ]) +
+    '<p>The obligate lifestyle complicates culture but does not make metagenomics sufficient by itself: a low pathogen fraction against the plant background must be included in sensitivity evaluation.</p><hr>' +
+    '<h2>Sources</h2>' +
+    '<ul><li><a href="https://www.frac.info/">FRAC — Fungicide Resistance Action Committee</a></li>' +
+    '<li><a href="http://www.phi-base.org/">PHI-base — pathogen-host interactions</a></li>' +
+    '<li><a href="https://www.ncbi.nlm.nih.gov/datasets/taxonomy/?term=Plasmopara%20halstedii">NCBI Taxonomy — Plasmopara halstedii</a></li>' +
+    '<li><a href="https://www.ncbi.nlm.nih.gov/datasets/taxonomy/?term=Peronospora%20destructor">NCBI Taxonomy — Peronospora destructor</a></li>' +
+    '<li><a href="/agro/">OnSiteSeq Agro — shared catalogue</a></li></ul>';
 
   /* ── HBV (гепатит B) ── */
   EN['/hbv/'] =
@@ -1071,7 +1132,7 @@
     '<p>Our pipeline provides the complete nanopore data analysis cycle <strong>on site</strong>: serogroup determination, drug resistance profile and clonal assignment of the strain — on the same day, without transferring data to external servers.</p>' +
     '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: CSF, blood, throat swab; optimal — amplicon sequencing of capsular loci and resistance genes or WGS.</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — serogroup, susceptibility profile; QC report for the bioinformatician.</li></ul><hr>' +
-    av('dev', 'dev', 'none') + '<hr>' +
+    av('dev', 'dev', '🟢 <strong>Partly available</strong> — per isolate: capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a> (serogroup not covered)') + '<hr>' +
     '<h2>🎯 Serogroups and Resistance Markers</h2>' +
     '<h3>Capsular loci (serogrouping)</h3>' +
     tbl(['Locus', 'Serogroup', 'Significance'], [
@@ -1252,7 +1313,7 @@
     '<p>The current standard of AMR diagnostics — culture plus disk diffusion — takes 3–5 days. This is critically long in the ICU, where <strong>every hour of delay in appropriate therapy</strong> increases mortality. Our pipeline cuts the time to a complete AMR profile to <strong>a single working day</strong>, right in the hospital.</p>' +
     '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data (after the Dorado base-caller converts POD5/FAST5 to FASTQ). Both amplicon sequencing of key genes and whole-genome sequencing (WGS) are supported.</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report with a complete AMR profile and a technical QC report for the bioinformatician.</li></ul><hr>' +
-    av('dev', 'dev', 'none') + '<hr>' +
+    av('dev', 'dev', '🟢 <strong>Partly available</strong> — per isolate: capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a> (ISAba1 promoter insertions not covered)') + '<hr>' +
     '<h2>🎯 Resistance Genes and Mechanisms</h2>' +
     '<p><em>Acinetobacter baumannii</em> is one of the most genetically plastic pathogens. The pipeline analyses the full spectrum of key resistance determinants:</p>' +
     '<h3>Carbapenemases (the most critical class)</h3>' +
@@ -1331,7 +1392,7 @@
     '<p>A particular problem is the role of <em>P. aeruginosa</em> in <strong>chronic infections in cystic fibrosis</strong>: the bacterium forms a biofilm and switches to a mucoid phenotype, becoming unreachable for antibiotics and the immune system. For these patients, monitoring the AMR profile of each strain is a matter of survival.</p>' +
     '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data (after the Dorado base-caller converts POD5/FAST5 to FASTQ). Both whole-genome (WGS) and amplicon sequencing are supported.</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report with an AMR profile and a technical QC report for the bioinformatician.</li></ul><hr>' +
-    av('dev', 'dev', 'none') + '<hr>' +
+    av('dev', 'dev', '🟢 <strong>Available</strong> — per isolate: capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a>') + '<hr>' +
     '<h2>🎯 Resistance Genes and Mechanisms</h2>' +
     '<p><em>Pseudomonas aeruginosa</em> is one of the most difficult pathogens to treat: its resistance develops along several independent pathways at once. The pipeline analyses the full spectrum of determinants:</p>' +
     '<h3>Carbapenemases and β-lactamases</h3>' +
@@ -1942,7 +2003,7 @@
     '<p>The second theme is <strong>serotyping from the capsular cps locus</strong>: <strong>more than 90 serotypes</strong> are known, and the capsule is precisely the target of conjugate vaccines. After the introduction of PCV13 the population structure shifted: <strong>non-vaccine serotypes (19A, 22F, 33F, 8 and others)</strong> are on the rise — a classic vaccine escape that requires continuous genomic surveillance. WGS serotyping (the SeroBA approach) is more accurate than the Quellung reaction and requires no panel of antisera.</p>' +
     '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: sputum, CSF, blood, nasopharyngeal swab. The mosaic pbp genes of <strong>2–3 kb</strong> and the capsular locus of <strong>~10–20 kb</strong> fit entirely within long nanopore reads — an ideal scenario for a <strong>Flongle</strong> flow cell on the Nanoporus sequencer in on-site format (Edge, RUO).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — species identification, capsular serotype, susceptibility profile (β-lactams, macrolides, fluoroquinolones) with interpretation of mosaic pbp; technical QC report for the bioinformatician.</li></ul><hr>' +
-    av('dev', 'dev', 'none') + '<hr>' +
+    av('dev', 'dev', '🟢 <strong>Partly available</strong> — per isolate: capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a> (cps serotype not covered)') + '<hr>' +
     '<h2>🎯 Markers: Identification, Resistance, Serotype</h2>' +
     '<h3>Species identification</h3>' +
     tbl(['Marker', 'Significance'], [
@@ -2008,7 +2069,7 @@
     '<p>From nanopore sequencing data our pipeline performs <strong>emm typing</strong> (from the 5\'-end of the <em>emm</em> gene encoding the M protein) — the gold standard of GAS epidemiology with <strong>250+ known types</strong>; determines the <strong>superantigen toxin profile</strong> (speA, speC, ssa) and <strong>macrolide resistance genes</strong> (ermB, mefA). Sequencing replaces Sanger in emm typing and simultaneously answers virulence and susceptibility — from a single run.</p>' +
     '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: throat swab, wound discharge, aspirate from the lesion, blood. The genome is small (~1.9 Mb): an amplicon emm assay on <strong>Flongle</strong> is optimal for the on-site scenario (Edge); whole genome — for invasive forms.</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — emm type, toxin profile (STSS risk), macrolide resistance markers; technical QC report for the bioinformatician.</li></ul><hr>' +
-    av('dev', 'dev', 'none') + '<hr>' +
+    av('dev', 'dev', '🟢 <strong>Partly available</strong> — per isolate: capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a> (emm type not covered)') + '<hr>' +
     '<h2>🎯 Markers: emm Typing, Toxins, Resistance</h2>' +
     '<h3>emm typing and epidemiology</h3>' +
     tbl(['Marker', 'Significance'], [
@@ -2074,7 +2135,7 @@
     '<p>From nanopore sequencing data our pipeline performs <strong>species identification</strong> (cfb — CAMP factor), <strong>capsular serotyping</strong> (Ia, Ib, II–IX from cps genes), detection of the <strong>hypervirulent clone CC17 (ST-17)</strong> — the main culprit of neonatal invasive forms, and determination of <strong>resistance markers</strong> — critical for pregnant women with penicillin allergy. The small genome (~<strong>2.2 Mb</strong>) is ideal for a rapid run on <strong>Flongle</strong> right in the delivery unit.</p>' +
     '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: vaginal-rectal swab, neonatal CSF/blood. Optimal: rapid library preparation and a <strong>Flongle</strong> run for the on-site scenario in the labour ward (Edge).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — GBS species identification, capsular serotype, clonal affiliation (CC17), susceptibility profile; technical QC report for the bioinformatician.</li></ul><hr>' +
-    av('dev', 'dev', 'none') + '<hr>' +
+    av('dev', 'dev', '🟢 <strong>Partly available</strong> — per isolate: capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a> (capsular serotype not covered)') + '<hr>' +
     '<h2>🎯 Markers: Identification, Serotypes, Resistance</h2>' +
     '<h3>Species identification and virulence</h3>' +
     tbl(['Marker', 'Significance'], [
@@ -2141,7 +2202,7 @@
     '<p>The key to therapy and epidemiology is the <strong>vanA/vanB clusters</strong> on plasmids and transposons (Tn1546): <strong>vanA</strong> confers high-level resistance to both vancomycin and teicoplanin, while <strong>vanB</strong> confers variable resistance under which teicoplanin may remain active. Therefore <strong>the genotype matters more than the phenotype</strong> for regimen selection. From nanopore sequencing data our pipeline determines the van genotype, the AMR profile, clonal affiliation and — during outbreaks — WGS tracing of transmission (cgMLST / core-genome SNP), turning rectal screening into a manageable infection-control tool.</p>' +
     '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: rectal swabs (carriage screening), blood culture, urine, intra-abdominal discharge. Optimal: screening sequencing of the vanA/vanB amplicon on <strong>Flongle</strong> for an answer in hours (Edge).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — species identification (<em>ddl</em>), van genotype with interpretation for therapy, AMR profile and, in an outbreak, cluster analysis of isolates; technical QC report for the bioinformatician.</li></ul><hr>' +
-    av('dev', 'dev', 'none') + '<hr>' +
+    av('dev', 'dev', '🟢 <strong>Partly available</strong> — per isolate: capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a> (plasmid context and Tn1546 structure not covered)') + '<hr>' +
     '<h2>🎯 Markers: Identification, van Clusters, Resistance</h2>' +
     '<h3>Species identification</h3>' +
     tbl(['Marker', 'Significance'], [
@@ -2204,7 +2265,7 @@
     '<p>From nanopore sequencing data our pipeline determines the <strong>AMR profile with mandatory analysis of ftsI mutations</strong> (the key point — below), the <strong>serotype (a–f or non-typeable NTHi)</strong> from the capsular locus and <strong>species identification</strong> with differentiation from the non-pathogenic look-alike <em>H. haemolyticus</em>. The genome is small (<strong>~1.8 Mb</strong>), and the key targets — the ftsI + blaTEM amplicon and the capsular locus — deliver an answer <strong>within hours</strong> in a hospital or an outpatient clinic on an Edge unit with Flongle.</p>' +
     '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: sputum, nasopharyngeal swab, middle-ear exudate, CSF, blood. Optimal — rapid library preparation and a run on <strong>Flongle</strong> for the on-site scenario (Edge).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — species identification, serotype, AMR profile (including BLNAR status); technical QC report for the bioinformatician.</li></ul><hr>' +
-    av('dev', 'dev', 'none') + '<hr>' +
+    av('dev', 'dev', '🟢 <strong>Partly available</strong> — per isolate: capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a> (a–f/NTHi serotype not covered)') + '<hr>' +
     '<h2>🎯 Markers: Resistance, Serotype, Identification</h2>' +
     '<h3>Core: mechanisms of β-lactam resistance</h3>' +
     '<p>The main clinical question in <em>H. influenzae</em> is susceptibility to aminopenicillins and cephalosporins. There are two mechanisms, and both must be seen:</p>' +
@@ -2738,7 +2799,7 @@
     '<p>Our pipeline answers the central question of infection control: <strong>convergence of hypervirulence and carbapenem resistance</strong>. Outbreaks of ST11 CR-hvKP (blaKPC-2) with high mortality in Chinese hospitals have shown that tracking such convergent strains is a priority task.</p>' +
     '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: culture, ascitic/puncture fluid, blood. Optimal: whole-genome sequencing of the isolate or targeted/metagenomic enrichment.</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — hvKP/cKP verdict, capsular serotype and wzi allele, ST (MLST), pLVPK virulence marker profile, resistome and convergent-risk assessment.</li></ul><hr>' +
-    av('dev', 'dev', 'none') + '<hr>' +
+    av('dev', 'dev', '🟢 <strong>Partly available</strong> — per isolate: capsules <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a>, <a href="https://caps.onsiteseq.io/CAPS-2026-00027">CAPS-2026-00027</a> (pangenome) and <a href="https://caps.onsiteseq.io/CAPS-2026-00028">CAPS-2026-00028</a> (arbiter)') + '<hr>' +
     '<h2>🎯 Virulence Markers and Typing</h2>' +
     '<h3>Virulence plasmid (pLVPK type)</h3>' +
     tbl(['Marker', 'Function', 'Significance'], [
@@ -3014,7 +3075,7 @@
     '<p>Our pipeline simultaneously determines: toxin gene profile (tcdA/B/C + cdtA/B for hypervirulent strains), antibiotic resistance profile, and PCR ribotype for epidemiological classification.</p>' +
     '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1). Material: stool culture or direct WGS from enriched culture.</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — toxigenicity status, full AMR profile, ribotype; QC report for bioinformatician.</li></ul><hr>' +
-    av('dev', 'dev', 'none') + '<hr>' +
+    av('dev', 'dev', '🟢 <strong>Partly available</strong> — per isolate: capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a> (toxinotype and ribotype not covered)') + '<hr>' +
     '<h2>🎯 Toxin Genes and Resistance Determinants</h2>' +
     '<h3>Toxin genes — key virulence factors</h3>' +
     tbl(['Gene', 'Toxin', 'Clinical Significance'], [
@@ -3636,7 +3697,7 @@
     '<p>The key clinical question for any S. aureus: <strong>MRSA or MSSA</strong>. The answer determines the entire treatment strategy. Our pipeline provides a complete genomic answer: mecA/mecC status, full AMR profile across all antibiotic classes, virulence factors (PVL, TSST-1, biofilm), and molecular strain type.</p>' +
     '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1). Material: blood, pus, sputum, biopsy, wound swab.</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — MRSA/MSSA status, full AMR profile, key virulence factors, SCCmec type; QC report for bioinformatician.</li></ul><hr>' +
-    av('dev', 'dev', 'none') + '<hr>' +
+    av('dev', 'dev', '🟢 <strong>Available</strong> — per isolate: capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a>') + '<hr>' +
     '<h2>🎯 Resistance Genes and Clinical Phenotypes</h2>' +
     '<h3>Beta-lactams — key question: MRSA or MSSA</h3>' +
     tbl(['Gene', 'Mechanism', 'Phenotype'], [
@@ -4243,7 +4304,7 @@
     tbl(['平台', '可用状态'], [
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟢 <strong>可用</strong>'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🟢 <strong>可用</strong>'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🔴 不可用']
+      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00005">CAPS-2026-00005</a>']
     ]) + '<hr>' +
     '<h2>🎯 耐药基因与突变</h2>' +
     '<p>突变注释遵循 <strong>WHO 突变目录</strong>(结核分枝杆菌复合群,2021 年;2023 年更新)— 结核分枝杆菌基因型耐药解读的国际标准。</p>' +
@@ -4455,7 +4516,7 @@
     tbl(['平台', '可用状态'], [
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟡 <strong>开发中</strong>'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🔴 不可用']
+      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>部分可用</strong> — 按菌株:胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a>、<a href="https://caps.onsiteseq.io/CAPS-2026-00027">CAPS-2026-00027</a>(泛基因组)与 <a href="https://caps.onsiteseq.io/CAPS-2026-00028">CAPS-2026-00028</a>(仲裁者)']
     ]) + '<hr>' +
     '<h2>🎯 毒力标志物与分型</h2>' +
     '<h3>毒力质粒 (pLVPK 型)</h3>' +
@@ -5141,7 +5202,7 @@
     tbl(['平台', '可用状态'], [
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟡 <strong>开发中</strong>'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🔴 不可用']
+      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用</strong> — 按菌株:胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a>']
     ]) + '<hr>' +
     '<h2>🎯 耐药基因与突变</h2>' +
     '<p>流程分析淋球菌耐药的九个关键遗传决定因子。头孢曲松耐药是<strong>累积性</strong>的:镶嵌型 <em>penA</em> + <em>mtrR</em> + <em>penB</em> + <em>ponA</em> 各自推高 MIC,因此完整谱比单个基因更重要:</p>' +
@@ -5293,7 +5354,7 @@
     tbl(['平台', '可用状态'], [
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟢 <strong>可用</strong>', '🔴 不可用'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🟢 <strong>可用</strong>', '🔴 不可用'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>(<a href="https://cloud.onsiteseq.io">cloud.onsiteseq.io</a>)', '🟢 <strong>可用</strong>', '🟢 <strong>可用</strong>']
+      ['<strong>OnSiteSeq Cockpit Cloud</strong>(<a href="https://cloud.onsiteseq.io">cloud.onsiteseq.io</a>)', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00033">CAPS-2026-00033</a>', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00034">CAPS-2026-00034</a>']
     ]) + '<hr>' +
     '<h2>🎯 耐药基因与突变</h2>' +
     '<p>ONT 流程分析整个 <em>pol</em> 基因 — 抗逆转录病毒治疗的全部三个酶靶点;Sanger 流程分析已测序的扩增子范围(通常为 PR+RT;若有单独扩增子则包括 IN)。突变解读遵循 <strong>Stanford HIVdb</strong> 规则 — HIV 基因型耐药解读的全球标准。</p>' +
@@ -5416,7 +5477,7 @@
     tbl(['平台', '可用状态'], [
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟡 <strong>开发中</strong>'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🔴 不可用']
+      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>部分可用</strong> — 按菌株:胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a>(不含毒素型与核糖体分型)']
     ]) + '<hr>' +
     '<h2>🎯 毒素基因与耐药决定因子</h2>' +
     '<h3>毒素基因 — 关键毒力因子</h3>' +
@@ -5476,7 +5537,7 @@
     tbl(['平台', '可用状态'], [
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟡 <strong>开发中</strong>'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🔴 不可用']
+      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用</strong> — 按菌株:胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a>']
     ]) + '<hr>' +
     '<h2>🎯 耐药基因与临床表型</h2>' +
     '<h3>β-内酰胺类 — 关键问题:MRSA 还是 MSSA</h3>' +
@@ -5899,35 +5960,46 @@
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
     '<img src="/assets/images/logo/icon_phytophthora_infestans.svg" alt="致病疫霉 (Phytophthora infestans)" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>晚疫病 — 致病疫霉 Phytophthora infestans</h1>' +
-    '<p style="font-size:1.2em;color:#555">马铃薯与番茄晚疫病的宏基因组检测,含杀菌剂抗性谱 — 数小时内完成,就在田间</p></div><hr>' +
-    '<h2>🧬 流程说明</h2>' +
-    '<p>致病疫霉(<em>Phytophthora infestans</em>)是一种卵菌(并非真正的真菌),为晚疫病的病原 — 全球马铃薯和番茄最具破坏性的病害。病原存在两种交配型 (A1 和 A2);它们在群体中共存时可形成持久存活的卵孢子,并加速抗性进化。在多雨季节,俄罗斯多达 50% 的马铃薯种植区受晚疫病侵害。</p>' +
-    '<p>我们的流程在田间直接对感病组织进行<strong>宏基因组纳米孔测序</strong> (mNGS)。数小时内,农艺师即可获得病原种的确认,以及对作物保护至关重要的<strong>杀菌剂抗性谱</strong>:俄罗斯致病疫霉群体中对甲霜灵/精甲霜灵的抗性普遍存在,喷施无效药剂等同于损失收成。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:马铃薯叶片/块茎匀浆、番茄叶片与果实。</li>' +
-    '<li><strong>📤 输出:</strong> 面向农艺师的仅供研究使用 (RUO) HTML 报告 — 检出的病原、定量丰度、杀菌剂抗性谱。</li></ul><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    tbl(['平台', '可用状态'], [
-      ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🔴 不可用']
-    ]) + '<hr>' +
-    '<h2>🎯 杀菌剂抗性标志物</h2>' +
-    tbl(['基因', '突变', '杀菌剂(类别)'], [
-      ['<strong>CesA3</strong>(纤维素合酶)', 'G1105S、G1105V', '双炔酰菌胺、烯酰吗啉 (CAA 杀菌剂)'],
-      ['<strong>RPA70</strong>', 'V799A', 'CAA 杀菌剂'],
-      ['<strong>—</strong>(多基因抗性)', '群体多态性', '甲霜灵 / 精甲霜灵(苯基酰胺类)'],
-      ['<strong>Cytb</strong>(细胞色素 b)', 'G143A、F129L', '甲氧基丙烯酸酯类 / QoI(嘧菌酯、醚菌酯)']
-    ]) + '<hr>' +
-    '<h2>🌍 全球背景</h2>' +
-    '<ul><li><strong>爱尔兰大饥荒 (1845–1852)</strong> — 致病疫霉摧毁了爱尔兰几乎全部马铃薯收成,夺去超过 100 万人的生命。</li>' +
-    '<li><strong>经济</strong> — 晚疫病造成的全球作物损失估计为<strong>每年 60–70 亿美元</strong>。</li>' +
-    '<li><strong>甲霜灵抗性</strong> — 在俄罗斯所有马铃薯产区均已记录到抗性群体。</li>' +
-    '<li><strong>EUROBLIGHT</strong> — 监测致病疫霉群体的欧洲网络,追踪新克隆谱系与抗性基因型的传播。</li></ul><hr>' +
-    '<h2>🔬 参考来源</h2>' +
-    '<ul><li>📄 <a href="https://www.frac.info/">FRAC — 杀菌剂抗性行动委员会</a></li>' +
-    '<li>📄 <a href="https://euroblight.net/">EUROBLIGHT — 欧洲致病疫霉监测网络</a></li>' +
-    '<li>📄 <a href="http://www.phi-base.org/">PHI-base — 病原-宿主互作数据库</a></li>' +
-    '<li>📄 <a href="https://unite.ut.ee/">UNITE — 真菌与卵菌 ITS 条形码数据库</a></li></ul>';
+    '<p style="font-size:1.2em;color:#555">基于纳米孔 FASTQ 的 CesA3 与 RPA190 直接基因分型研究面板</p></div><hr>' +
+    '<h2>说明</h2>' +
+    '<p>致病疫霉(<em>Phytophthora infestans</em>)是马铃薯和番茄晚疫病的病原。不同群体具有不同克隆谱系、交配型和倍性。本面板测量特定位点的覆盖深度和等位基因比例,不利用两个基因推断全基因组倍性。</p>' +
+    '<p>首个 OnSiteSeq Agro 知识包已在 <a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">onsiteseq_agro</a> 实现:<code>FASTQ → minimap2 → 同一性过滤 → samtools mpileup → JSON + HTML</code>。不使用 Clair3,因此不会移植水稻流程的单倍体假设。</p>' +
+    '<ul><li><strong>输入:</strong> <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>;测序化学体系和碱基识别模型记录在研究元数据中。</li>' +
+    '<li><strong>输出:</strong> <code>results/calls/</code>、<code>results/summary/</code> 以及 <code>results/archive/</code> 中的研究用 HTML 报告。</li></ul><hr>' +
+    '<h2>可用性</h2>' +
+    tbl(['平台', '状态'], [
+      ['<strong>OnSiteSeq Cockpit Edge</strong>', '开发中:尚未在 Jetson 上构建 ARM64 镜像'],
+      ['<strong>Desktop / Snakemake 源码</strong>', 'RUO 原型已实现'],
+      ['<strong>本地 x86-64 Docker</strong>', '已在 A4H 通过 <code>--network none</code> 验证;未注册到 Harbor 或 Cockpit']
+    ]) + '<p>任务:<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-143/">CAPS-143</a>。</p><hr>' +
+    '<h2>面板 0.1.0</h2>' +
+    tbl(['靶点', '标志物', '证据与判读'], [
+      ['<strong>CesA3</strong>', '<strong>G1105S</strong>', '已在田间 CAA 抗性致病疫霉中确认,并经独立 ddPCR 验证'],
+      ['<strong>CesA3</strong>', '<strong>G1105V、G1105A</strong>', '经实验室确认;不声明其田间流行率'],
+      ['<strong>RPA190</strong>', '<strong>Y382F</strong>' , '仅为精甲霜灵不敏感的关联标志物,不是独立诊断试验'],
+      ['<strong>Cytb / QoI</strong>', '未纳入', '没有直接证据时不移植其他病原的 G143A/F129L'],
+      ['<strong>克隆谱系</strong>', '不判定', '谱系不能替代表型;EU_43_A1 中同时存在抗性与敏感分离株']
+    ]) +
+    '<p>CAA 抗性为隐性。<code>ALT</code> 和 <code>MIX</code> 仅报告等位基因及其比例,不自动判定抗性表型。<code>REF</code> 只表示未检出目标等位基因,而不是敏感。位点深度低于 30× 时给出 <code>NO-CALL</code>;其他变异为 <code>OTHER</code>;参考序列不符时为 <code>REFERENCE_MISMATCH</code>。</p><hr>' +
+    '<h2>坐标与软件验证</h2>' +
+    '<ul><li>CesA3:<code>EF563995.1</code>,分离株 88069,CDS 213..3641。</li>' +
+    '<li>RPA190:<code>PITG_03855</code>,蛋白 <code>EEY66296.1</code>,负链 CDS <code>DS028121.1:3688707..3694142</code>。</li>' +
+    '<li>同时记录正链 <code>T&gt;A</code>(文献 T1145A)与编码链 <code>c.1145A&gt;T</code>(<code>TAT→TTT</code>)。</li>' +
+    '<li><strong>RefCheck PASS:32/32 项检查,0 个不符。</strong></li></ul>' +
+    tbl(['公共组装', '分离株', 'CesA3 G1105', 'RPA190 382'], [
+      ['<code>GCA_012552325.1</code>', 'KR_2_A2', 'GGC / G', 'TTT / F'],
+      ['<code>GCA_012295175.1</code>', 'KR_1_A1', 'GGC / G', 'TTT / F']
+    ]) +
+    '<p>这些是组装的一致性等位基因,不是深度、AF 或表型;组装元数据中没有表型。</p>' +
+    '<p>11 个合成样本的 <strong>44/44 个判读均符合预期</strong>。A4H 上两次无网络、只读输入的 Docker 运行产生了 <strong>44 个逐字节一致的 summary/calls/HTML 文件</strong>。验证镜像:<code>onsiteseq_agro_phytophthora:0.1.0-82fa2ad3-cloud</code>。</p>' +
+    '<p>旧版 <strong>RPA70 V799A</strong> 条目保持删除状态,因为其所述用途未获确认。</p><hr>' +
+    '<h2>原始文献</h2>' +
+    '<ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12441776/">Kaur 等,2025 — PiCesA3 G1105S 与 CAA 抗性</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/24521429/">Randall 等,2014 — RPA190 与精甲霜灵</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/26551315/">Matson 等,2015 — RPA190 诊断局限</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/27957885/">Li 等,2017 — 倍性变化</a></li>' +
+    '<li><a href="/agro/">OnSiteSeq Agro</a></li></ul>' +
+    '<p><strong>RUO。仅供研究使用,不用于诊断或自动处理建议。</strong></p>';
 
   /* ── 大豆根腐病 (phytophthora-sojae) ── */
   ZH['/phytophthora-sojae/'] =
@@ -6172,35 +6244,34 @@
   /* ── 霜霉病 (peronospora) ── */
   ZH['/peronospora/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_peronospora.svg" alt="霜霉属 (Peronospora spp.)" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>霜霉病 — Peronospora spp.</h1>' +
-    '<p style="font-size:1.2em;color:#555">洋葱和向日葵霜霉病的宏基因组检测,含生理小种与杀菌剂抗性监测</p></div><hr>' +
-    '<h2>🧬 流程说明</h2>' +
-    '<p>霜霉属 (<em>Peronospora spp.</em>) 为卵菌 — 专性植物寄生菌,是霜霉病的病原。该组包括 <em>P. destructor</em>(洋葱霜霉病)和 <em>Plasmopara halstedii</em>(向日葵霜霉病,同为霜霉科 Peronosporaceae 的近缘卵菌)。病原群体具有明显的<strong>生理小种结构</strong>:流行小种的组成决定哪些杂交种和品种会抗病、哪些会感病。向日葵霜霉病在俄罗斯是具有检疫意义的重要病原。</p>' +
-    '<p>我们的流程对感病叶片组织进行<strong>宏基因组纳米孔测序</strong> (mNGS)。数小时内,农艺师即可获得病原确认、群体小种组成评估和<strong>杀菌剂抗性谱</strong> — 这些数据既是保护当季作物所需,也是选育抗病杂交种所需。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:向日葵/洋葱叶片匀浆。</li>' +
-    '<li><strong>📤 输出:</strong> 面向农艺师的仅供研究使用 (RUO) HTML 报告 — 检出的病原、定量丰度、杀菌剂抗性谱。</li></ul><hr>' +
+    '<img src="/assets/images/logo/icon_peronospora.svg" alt="向日葵和洋葱霜霉病" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>向日葵和洋葱霜霉病</h1>' +
+    '<p style="font-size:1.2em;color:#555">针对 Plasmopara halstedii 与 Peronospora destructor 的两个独立研究知识包</p></div><hr>' +
+    '<h2>研究方向</h2>' +
+    '<p>这些病害具有相似症状并同属霜霉科 (Peronosporaceae),但病原属于不同属。向日葵霜霉病由 <em>Plasmopara halstedii</em>(文献中也称 <em>P. helianthi</em>)引起,洋葱霜霉病则由 <em>Peronospora destructor</em> 引起。因此,将两种作物共同标为 Peronospora spp. 在分类学上不够准确。</p>' +
+    '<p>OnSiteSeq Agro 将该方向拆分为两个知识包,分别固定参考序列、鉴别位点、近缘卵菌对照与判读规则;共用的仅为 Edge 执行环境。</p>' +
+    '<ul><li><strong>输入:</strong> 碱基识别后的 <code>FASTQ</code>;作物、材料、测序化学体系和碱基识别模型记录在研究元数据中。</li>' +
+    '<li><strong>实现后的输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告,包含目标菌种检测、QC 以及仅经独立验证的群体特征。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
-      ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟡 <strong>开发中</strong>'],
+      ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟡 <strong>开发中</strong>;任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-150/">CAPS-150</a>'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🟡 <strong>开发中</strong>'],
       ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🔴 不可用']
     ]) + '<hr>' +
-    '<h2>🎯 杀菌剂抗性标志物</h2>' +
-    tbl(['基因', '突变', '杀菌剂(类别)'], [
-      ['<strong>—</strong>(多基因抗性)', '群体多态性', '甲霜灵 / 精甲霜灵(苯基酰胺类)'],
-      ['<strong>CesA3</strong>(纤维素合酶)', '点突变', 'CAA 杀菌剂(双炔酰菌胺)']
-    ]) + '<hr>' +
-    '<h2>🌍 全球背景</h2>' +
-    '<ul><li><strong>检疫意义</strong> — 向日葵霜霉病 (<em>P. halstedii</em>) 在俄罗斯是具有检疫意义的病原;受侵染的种子批次须接受管制。</li>' +
-    '<li><strong>小种结构</strong> — <em>P. halstedii</em> 的抗甲霜灵小种早已为人所知;小种监测对选育抗病向日葵杂交种必不可少。</li>' +
-    '<li><strong>专性寄生菌</strong> — 这些病原无法在人工培养基上培养;宏基因组学是其鉴定与分型的主要方法。</li>' +
-    '<li><strong>洋葱作物</strong> — <em>P. destructor</em> 引起洋葱的系统性侵染,并使侵染在种植材料中长期存在。</li></ul><hr>' +
-    '<h2>🔬 参考来源</h2>' +
-    '<ul><li>📄 <a href="https://www.frac.info/">FRAC — 杀菌剂抗性行动委员会</a></li>' +
-    '<li>📄 <a href="http://www.phi-base.org/">PHI-base — 病原-宿主互作数据库</a></li>' +
-    '<li>📄 <a href="https://unite.ut.ee/">UNITE — 真菌与卵菌 ITS 条形码数据库</a></li>' +
-    '<li>📄 <a href="https://www.ncbi.nlm.nih.gov/taxonomy">NCBI Taxonomy — Peronospora</a></li></ul>';
+    '<h2>判读边界</h2>' +
+    tbl(['问题', '知识包规则'], [
+      ['<strong>病原菌种</strong>', '分别建立 P. halstedii 与 P. destructor 知识包;必须有近缘卵菌对照'],
+      ['<strong>生理小种/致病型</strong>', '只有具备经验证的条形码和足够覆盖度时才判定,否则为未确定'],
+      ['<strong>苯基酰胺类抗性</strong>', '标志物必须具有对应菌种的原始文献证据;群体多态性本身不是抗性标志物'],
+      ['<strong>低覆盖度</strong>', '给出 <code>NO-CALL</code>,而不是敏感或小种不存在']
+    ]) +
+    '<p>专性寄生生活使培养困难,但并不表示宏基因组学天然充分:评估方法灵敏度时必须考虑植物背景中病原读段比例较低的问题。</p><hr>' +
+    '<h2>参考来源</h2>' +
+    '<ul><li><a href="https://www.frac.info/">FRAC — 杀菌剂抗性行动委员会</a></li>' +
+    '<li><a href="http://www.phi-base.org/">PHI-base — 病原-宿主互作数据库</a></li>' +
+    '<li><a href="https://www.ncbi.nlm.nih.gov/datasets/taxonomy/?term=Plasmopara%20halstedii">NCBI Taxonomy — Plasmopara halstedii</a></li>' +
+    '<li><a href="https://www.ncbi.nlm.nih.gov/datasets/taxonomy/?term=Peronospora%20destructor">NCBI Taxonomy — Peronospora destructor</a></li>' +
+    '<li><a href="/agro/">OnSiteSeq Agro — 共同目录</a></li></ul>';
 
   /* ── DNA 法医画像 (identikit) ── */
   ZH['/identikit/'] =
@@ -6347,10 +6418,12 @@
     '<li><strong>查看报告</strong>:在内置屏幕 <strong>(C)</strong> 上查看临床与生物信息学报告</li>' +
     '<li><strong>打印报告</strong>:在内置热敏打印机 <strong>(H)</strong> 上打印</li></ol><hr>' +
     '<h2>📦 分析流程</h2>' +
-    '<p>生物信息学工具通过 <a href="https://harbor.onsiteseq.io">OnSiteSeq Harbor</a> 以 arm64 Docker 容器形式分发。目前已提供:</p>' +
+    '<p>生物信息学工具通过 <a href="https://harbor.onsiteseq.io">OnSiteSeq Harbor</a> 以 arm64 Docker 容器形式分发。</p>' +
     '<ul><li><a href="/tuberculosis/">OnSiteSeq TUB — 结核病</a></li>' +
-    '<li><a href="/hiv/">OnSiteSeq HIV — HIV-1</a></li></ul>' +
-    '<p>更多解决方案将持续加入。</p>';
+    '<li><a href="/hiv/">OnSiteSeq HIV — HIV-1</a></li>' +
+    '<li><a href="/magnaporthe/">OnSiteSeq Rice — 稻瘟病</a>:研究流程,已完成 Edge 演示运行</li>' +
+    '<li><a href="/agro/">OnSiteSeq Agro</a>:开发中的农业配置</li></ul>' +
+    '<p>更多解决方案将在通过目标平台验证后加入。</p>';
 
   /* ── DESKTOP 医生工作站 ── */
   ZH['/desktop/'] =
@@ -6629,7 +6702,7 @@
     tbl(['平台', '可用状态'], [
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟡 <strong>开发中</strong>'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🔴 不可用']
+      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>部分可用</strong> — 按菌株:胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a>(不含血清群)']
     ]) + '<hr>' +
     '<h2>🎯 血清群与耐药标志物</h2>' +
     '<h3>荚膜位点(血清分群)</h3>' +
@@ -6825,7 +6898,7 @@
     tbl(['平台', '可用状态'], [
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟡 <strong>开发中</strong>'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🔴 不可用']
+      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>部分可用</strong> — 按菌株:胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a>(不含ISAba1 启动子插入)']
     ]) + '<hr>' +
     '<h2>🎯 耐药基因与机制</h2>' +
     '<p><em>鲍曼不动杆菌</em>是遗传可塑性最强的病原体之一。流程分析全部关键耐药决定因素:</p>' +
@@ -6909,7 +6982,7 @@
     tbl(['平台', '可用状态'], [
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟡 <strong>开发中</strong>'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🔴 不可用']
+      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用</strong> — 按菌株:胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a>']
     ]) + '<hr>' +
     '<h2>🎯 耐药基因与机制</h2>' +
     '<p><em>铜绿假单胞菌</em>是最难治疗的病原体之一:其耐药性沿多条独立途径同时形成。流程分析全部决定因素:</p>' +
@@ -7565,7 +7638,7 @@
     tbl(['平台', '可用状态'], [
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟡 <strong>开发中</strong>'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🔴 不可用']
+      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>部分可用</strong> — 按菌株:胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a>(不含cps 血清型)']
     ]) + '<hr>' +
     '<h2>🎯 标志物:鉴定、耐药、血清型</h2>' +
     '<h3>菌种鉴定</h3>' +
@@ -7636,7 +7709,7 @@
     tbl(['平台', '可用状态'], [
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟡 <strong>开发中</strong>'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🔴 不可用']
+      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>部分可用</strong> — 按菌株:胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a>(不含emm 分型)']
     ]) + '<hr>' +
     '<h2>🎯 标志物:emm 分型、毒素、耐药</h2>' +
     '<h3>emm 分型与流行病学</h3>' +
@@ -7707,7 +7780,7 @@
     tbl(['平台', '可用状态'], [
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟡 <strong>开发中</strong>'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🔴 不可用']
+      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>部分可用</strong> — 按菌株:胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a>(不含荚膜血清型)']
     ]) + '<hr>' +
     '<h2>🎯 标志物:鉴定、血清型、耐药</h2>' +
     '<h3>菌种鉴定与毒力</h3>' +
@@ -7779,7 +7852,7 @@
     tbl(['平台', '可用状态'], [
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟡 <strong>开发中</strong>'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🔴 不可用']
+      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>部分可用</strong> — 按菌株:胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a>(不含质粒背景与 Tn1546 结构)']
     ]) + '<hr>' +
     '<h2>🎯 标志物:鉴定、van 基因簇、耐药</h2>' +
     '<h3>菌种鉴定</h3>' +
@@ -7847,7 +7920,7 @@
     tbl(['平台', '可用状态'], [
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟡 <strong>开发中</strong>'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🔴 不可用']
+      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>部分可用</strong> — 按菌株:胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a>(不含a–f/NTHi 血清型)']
     ]) + '<hr>' +
     '<h2>🎯 标志物:耐药、血清型、鉴定</h2>' +
     '<h3>核心:β-内酰胺类耐药机制</h3>' +
@@ -8497,22 +8570,23 @@
     },
     cards: {
       'edge':         ['OnSiteSeq Edge', 'Autonomous hardware-software complex. On-site sequencing where samples are collected, in remote regions. Research use only (RUO). arm64 architecture, Nvidia Jetson AGX GPU.'],
+      'agro':         ['OnSiteSeq Agro', 'Agricultural Edge configuration for research on plant and agricultural pathogens. Rice is implemented; other directions use separately validated knowledge packs. RUO.'],
       'desktop':      ['OnSiteSeq Desktop', 'Cockpit pipeline management system for the researcher\'s or laboratory workstation. Runs standalone or paired with Edge. x86 architecture.'],
       'cloud':        ['OnSiteSeq Cloud', 'Cockpit version for cloud providers. Available at cloud.onsiteseq.io. x86 architecture.'],
-      'hiv':          ['HIV', 'HIV-1 drug resistance and subtype determination'],
-      'tuberculosis': ['Tuberculosis', 'Drug resistance and lineage determination of Mycobacterium tuberculosis'],
+      'hiv':          ['HIV', 'HIV-1 drug resistance and subtype determination. Cloud capsules CAPS-2026-00033 (ONT) and CAPS-2026-00034 (Sanger).'],
+      'tuberculosis': ['Tuberculosis', 'Drug resistance and lineage determination of Mycobacterium tuberculosis. Cloud capsule CAPS-2026-00005.'],
       'hpv':          ['Human Papillomavirus (HPV)', 'High-risk HPV genotyping, host-genome integration status and methylation triage for cervical cancer prevention — from the root cause to the key element of prevention'],
-      'cdifficile':   ['C. difficile (Clostridia)', 'Drug resistance and toxigenicity determination of Clostridioides difficile — causative agent of antibiotic-associated colitis'],
+      'cdifficile':   ['C. difficile (Clostridia)', 'Drug resistance and toxigenicity determination of Clostridioides difficile — causative agent of antibiotic-associated colitis. In the cloud, per isolate — capsule CAPS-2026-00026, toxinotype not covered.'],
       'perfringens':  ['Gas Gangrene (C. perfringens)', 'Toxinotyping (cpa/cpb/etx/cpe/netB) and AMR profiling of Clostridium perfringens in hours — in myonecrosis every hour counts: ~15 cm/hour spread, up to 100% untreated lethality'],
       'botulinum':    ['Botulism (C. botulinum)', 'bont A–G detection and serotyping in hours — the most potent toxin known; antitoxin works only when given early'],
       'sordellii':    ['Toxic Shock (P. sordellii & C. septicum)', 'Shock without fever after childbirth and spontaneous gangrene as a marker of occult cancer — tcsL/tcsH and csa detection from blood and tissue in hours'],
       'novyi':        ['C. novyi-NT Oncolytic', 'Oncolytic clostridia — genomic QC of the therapeutic strain and monitoring of spore germination in the hypoxic tumour core'],
       'chauvoei':     ['Blackleg (C. chauvoei)', 'Emphysematous carbuncle of cattle — field differentiation from anthrax, cctA detection, molecular epidemiology of outbreaks'],
-      'gonorrhoeae':  ['Gonorrhoea (N. gonorrhoeae)', 'Drug resistance determination of Neisseria gonorrhoeae — WHO priority AMR pathogen'],
+      'gonorrhoeae':  ['Gonorrhoea (N. gonorrhoeae)', 'Drug resistance determination of Neisseria gonorrhoeae — WHO priority AMR pathogen. In the cloud, per isolate — capsule CAPS-2026-00026.'],
       'mycoplasma':   ['Mycoplasma genitalium', 'Pre-treatment resistance testing of M. genitalium to macrolides and fluoroquinolones — rapidly emerging multidrug resistance, frequently missed STI pathogen'],
       'syphilis':     ['Syphilis (T. pallidum)', 'Macrolide resistance determination and genotyping of Treponema pallidum'],
-      'acinetobacter': ['Acinetobacter baumannii (CRAB)', 'Complete AMR profile and carbapenemase detection (OXA-23, NDM, VIM) — WHO priority "critical" pathogen, the main ICU threat'],
-      'pseudomonas':  ['Pseudomonas aeruginosa (CRPA)', 'Complete AMR profile, MBL (VIM, NDM) and efflux pump (MexAB) detection — a master of adaptation, key pathogen of ICUs and cystic fibrosis'],
+      'acinetobacter': ['Acinetobacter baumannii (CRAB)', 'Complete AMR profile and carbapenemase detection (OXA-23, NDM, VIM) — WHO priority "critical" pathogen, the main ICU threat. In the cloud, per isolate — capsule CAPS-2026-00026, ISAba1 promoter insertions not covered.'],
+      'pseudomonas':  ['Pseudomonas aeruginosa (CRPA)', 'Complete AMR profile, MBL (VIM, NDM) and efflux pump (MexAB) detection — a master of adaptation, key pathogen of ICUs and cystic fibrosis. In the cloud, per isolate — capsule CAPS-2026-00026.'],
       'chlamydia':    ['Chlamydia (C. trachomatis)', 'Serovar (A–L) genotyping and macrolide/fluoroquinolone resistance determination — the most common bacterial STI in the world'],
       'albicans':     ['Candida albicans', 'Azole (ERG11, TAC1, efflux) and echinocandin (FKS1) resistance + aneuploidies (isochromosome 5L) — SNV, CNV and structural variants in a single long-read run'],
       'auris':        ['Candida auris Superbug', 'Molecular identification (phenotyping gets it wrong), clade I–VI determination, MDR profile and SNP tracking of nosocomial outbreaks'],
@@ -8521,23 +8595,23 @@
       'tropicalis':   ['Candida tropicalis & C. krusei', 'Asian azole-resistant tropicalis clones (ERG11 Y132F/A395T) and intrinsic fluconazole resistance of krusei — species identification decides the starting therapy'],
       'malassezia':   ['Malassezia (lipophilic yeasts)', 'NICU fungaemia in infants on lipid emulsions and zoonotic M. pachydermatis outbreaks from dogs — culture is painful (Dixon agar), molecular ID and SNP tracing solve it'],
       'cryptococcus': ['Cryptococcus neoformans / gattii', 'Cryptococcal meningitis — up to 19% of HIV-related mortality: neoformans/gattii species differentiation, VNI–VNIV/VGI–VGIV typing and azole heteroresistance via chromosome 1 disomy'],
-      'meningitidis': ['Meningococcus (N. meningitidis)', 'On-site serogrouping and resistance-marker analysis of Neisseria meningitidis — fulminant meningitis where every hour counts'],
+      'meningitidis': ['Meningococcus (N. meningitidis)', 'On-site serogrouping and resistance-marker analysis of Neisseria meningitidis — fulminant meningitis where every hour counts. In the cloud, per isolate — capsule CAPS-2026-00026, serogroup not covered.'],
       'hbv':          ['Hepatitis B (HBV)', 'HBV genotyping (A–J), polymerase resistance mutations (YMDD), HBeAg status and liver cancer risk markers — from a single assay'],
-      'hvkp':         ['Hypervirulent Klebsiella (hvKP)', 'Virulence markers (rmpA, iucA, peg-344), K1/K2 capsular types and convergence with carbapenem resistance — liver abscess and metastatic infections'],
+      'hvkp':         ['Hypervirulent Klebsiella (hvKP)', 'Virulence markers (rmpA, iucA, peg-344), K1/K2 capsular types and convergence with carbapenem resistance — liver abscess and metastatic infections. In the cloud, per isolate — capsules CAPS-2026-00026 and CAPS-2026-00027 (pangenome).'],
       'sfts':         ['SFTS (Dabie bandavirus)', 'On-site mNGS for severe fever with thrombocytopenia syndrome — L/M/S segment analysis and differential diagnosis of haemorrhagic fevers in endemic areas'],
       'thalassemia':  ['Thalassemia (HBA/HBB)', 'One assay instead of gap-PCR + MLPA + Sanger: α-cluster deletions, HBB mutations and cis/trans phasing on long reads — carrier couple screening and prenatal diagnosis'],
       'magnaporthe':  ['Rice Blast (Magnaporthe oryzae)', 'The most devastating rice disease — race and Avr-effector monitoring, Triticum pathotype (wheat blast), fungicide sensitivity'],
       'hlb': ['Citrus Huanglongbing (HLB)', 'Citrus greening — unculturable Candidatus Liberibacter asiaticus vectored by psyllids: molecular detection, SNP clusters and prophage profiling, CLas/CLaf/CLam species differentiation'],
       'sarscov2':     ['Coronavirus SARS-CoV-2', 'Variant (subtype) and antiviral drug resistance determination'],
       'helicobacter': ['Helicobacter pylori', 'Resistance and virulence profile (cagA/vacA) of H. pylori from a biopsy in one day — for personalised eradication therapy'],
-      'staphylococcus': ['S. aureus (Staphylococcus)', 'MRSA/VRSA and full AMR profile determination — leading nosocomial pathogen'],
-      'pneumoniae':   ['Pneumococcus (S. pneumoniae)', 'Mosaic pbp2x/pbp2b/pbp1a and cps-locus serotyping: vaccine escape (19A, 22F, 33F) and penicillin resistance that phenotype cannot predict'],
-      'pyogenes':     ['Group A Streptococcus (S. pyogenes)', 'emm-typing instead of Sanger, superantigens speA/speC/ssa and macrolide resistance (ermB/mefA) — from pharyngitis to necrotising fasciitis'],
-      'agalactiae':   ['Group B Streptococcus (S. agalactiae)', 'Research GBS analysis in hours instead of an 18–48 h culture (RUO) — serotypes, CC17 clone and resistance markers in penicillin allergy'],
-      'faecium':      ['Vancomycin-Resistant Enterococcus (E. faecium)', 'vanA/vanB with plasmid-context resolution of Tn1546 on long reads — ICU outbreak tracing and genotype over phenotype for therapy choice'],
+      'staphylococcus': ['S. aureus (Staphylococcus)', 'MRSA/VRSA and full AMR profile determination — leading nosocomial pathogen. In the cloud, per isolate — capsule CAPS-2026-00026.'],
+      'pneumoniae':   ['Pneumococcus (S. pneumoniae)', 'Mosaic pbp2x/pbp2b/pbp1a and cps-locus serotyping: vaccine escape (19A, 22F, 33F) and penicillin resistance that phenotype cannot predict. In the cloud, per isolate — capsule CAPS-2026-00026, serotype not covered.'],
+      'pyogenes':     ['Group A Streptococcus (S. pyogenes)', 'emm-typing instead of Sanger, superantigens speA/speC/ssa and macrolide resistance (ermB/mefA) — from pharyngitis to necrotising fasciitis. In the cloud, per isolate — capsule CAPS-2026-00026, emm type not covered.'],
+      'agalactiae':   ['Group B Streptococcus (S. agalactiae)', 'Research GBS analysis in hours instead of an 18–48 h culture (RUO) — serotypes, CC17 clone and resistance markers in penicillin allergy. In the cloud, per isolate — capsule CAPS-2026-00026, serotype not covered.'],
+      'faecium':      ['Vancomycin-Resistant Enterococcus (E. faecium)', 'vanA/vanB with plasmid-context resolution of Tn1546 on long reads — ICU outbreak tracing and genotype over phenotype for therapy choice. In the cloud, per isolate — capsule CAPS-2026-00026, plasmid context not covered.'],
       'flu':          ['Viral ARTI', 'Metagenomic identification of viral respiratory pathogens — influenza A/B, RSV, rhinovirus, coronaviruses, adenovirus, etc.'],
       'cold':         ['Bacterial ARI', 'Metagenomic identification of bacterial respiratory pathogens and AMR — S. pneumoniae, H. influenzae, K. pneumoniae, etc.'],
-      'haemophilus':  ['H. influenzae (Pfeiffer\'s bacillus)', 'BLNAR via ftsI (PBP3) mutations invisible to β-lactamase PCR, a–f/NTHi serotyping and differentiation from H. haemolyticus — otitis, COPD, epiglottitis'],
+      'haemophilus':  ['H. influenzae (Pfeiffer\'s bacillus)', 'BLNAR via ftsI (PBP3) mutations invisible to β-lactamase PCR, a–f/NTHi serotyping and differentiation from H. haemolyticus — otitis, COPD, epiglottitis. In the cloud, per isolate — capsule CAPS-2026-00026, serotype not covered.'],
       'microbiome':   ['Gut Microbiome', 'In the footsteps of HMP and MetaHIT: full-length 16S to species level, before/after FMT profiling in recurrent C. difficile, ICU resistome — enterotypes and functions over genus lists'],
       'vaginal':      ['Vaginal Microbiome', 'CST typing and L. crispatus vs L. iners on full-length 16S — a predictor of preterm birth and bacterial vaginosis relapse'],
       'cmv':          ['Cytomegalovirus (CMV)', 'Resistance genotyping in transplant care: UL97 (ganciclovir), UL54, UL56 (letermovir) — 5–20% minority subpopulations that Sanger cannot see'],
@@ -8546,16 +8620,16 @@
       'hhv6':         ['HHV-6 & iciHHV-6', 'The integration trap: ~1% of people carry HHV-6 in the germline — chimeric virus–telomere reads tell it from reactivation and spare unneeded ganciclovir'],
       'identikit':    ['DNA Forensic Portrait', 'Appearance, ancestry and age prediction from crime scene DNA — Forensic DNA Phenotyping via nanopore sequencing'],
       'phytophthora': ['Phytophthora & Plant Pathogens', 'Metagenomic identification of plant pathogens and fungicide resistance — P. infestans, Fusarium, Botrytis, etc. Right in the field.'],
-      'phytophthora-infestans': ['Late Blight (Phytophthora infestans)', 'Late blight of potato and tomato — resistance markers for metalaxyl, CAA fungicides and strobilurins'],
-      'phytophthora-sojae': ['Soybean Root Rot (Phytophthora sojae)', 'Soybean root and stem rot — race monitoring and resistance to phenylamides and CAA'],
-      'fusarium-oxysporum': ['Fusarium Wilt (Fusarium oxysporum)', 'Wilt of tomato, cucumber and cereals — detection of formae speciales (f. sp.) and benzimidazole resistance'],
-      'fusarium-graminearum': ['Fusarium Head Blight (Fusarium graminearum)', 'Head blight of wheat and barley — DON/zearalenone mycotoxins, resistance to azoles and carbendazim'],
-      'alternaria-solani': ['Early Blight (Alternaria solani)', 'Early blight of potato and tomato — resistance to QoI (strobilurins) and SDHI fungicides'],
-      'botrytis-cinerea': ['Grey Mould (Botrytis cinerea)', 'Grey mould of grape, strawberry and vegetables — full fungicide multidrug resistance profile'],
-      'pythium': ['Pythium spp.', 'Root rots and seedling damping-off — differentiation from Fusarium/Rhizoctonia, mefenoxam resistance'],
-      'plasmopara-viticola': ['Grape Downy Mildew (Plasmopara viticola)', 'Downy mildew of grapevine — resistance to QoI, CAA and phenylamides'],
-      'peronospora': ['Downy Mildew (Peronospora spp.)', 'Downy mildew of sunflower and onion — race monitoring and phenylamide resistance'],
-      'asfv': ['African Swine Fever (ASFV)', 'Farm-gate ASFV detection in hours — p72 genotyping, low-virulence deletion variants (CD2v/MGF), differentiation from classical swine fever']
+      'phytophthora-infestans': ['Late Blight (Phytophthora infestans)', 'RUO prototype for direct CesA3 G1105S/V/A and RPA190 Y382F genotyping — offline x86-64 verified; Jetson ARM64 pending'],
+      'phytophthora-sojae': ['Soybean Root Rot (Phytophthora sojae)', 'Soybean root and stem rot — species detection and research on race and resistance markers'],
+      'fusarium-oxysporum': ['Fusarium Wilt (Fusarium oxysporum)', 'Wilt of tomato, cucumber and other crops — validated markers for specialised forms and resistance'],
+      'fusarium-graminearum': ['Fusarium Head Blight (Fusarium graminearum)', 'Head blight of wheat and barley — TRI genetic chemotype and resistance markers under verification'],
+      'alternaria-solani': ['Early Blight (Alternaria solani)', 'Early blight of potato and tomato — species differentiation and QoI/SDHI markers under verification'],
+      'botrytis-cinerea': ['Grey Mould (Botrytis cinerea)', 'Grey mould of grape, strawberry and vegetables — multidrug-resistance marker panel with coverage control and NO-CALL'],
+      'pythium': ['Pythium spp.', 'Root rots and damping-off — target species, differentiation from Fusarium/Rhizoctonia and resistance-marker verification'],
+      'plasmopara-viticola': ['Grape Downy Mildew (Plasmopara viticola)', 'Downy mildew of grapevine — detection and research on QoI, CAA and phenylamide resistance markers'],
+      'peronospora': ['Sunflower and Onion Downy Mildew', 'Plasmopara halstedii and Peronospora destructor — two separate packs for detection and population monitoring'],
+      'asfv': ['African Swine Fever (ASFV)', 'Research ASFV detection — p72 genotyping, CD2v/MGF deletion analysis and markers differentiating classical swine fever']
     },
     footer: {
       'normativ': 'Want to learn about legislation supporting innovation and personalised medicine?',
@@ -8605,29 +8679,29 @@
       'Главная': '首页'
     },
     cards: {
-      'asfv': ['非洲猪瘟 (ASFV)', '猪场门口数小时出结果 — p72 基因分型、低毒力缺失变异株 (CD2v/MGF)、与经典猪瘟鉴别'],
+      'asfv': ['非洲猪瘟 (ASFV)', '研究性 ASFV 检测 — p72 基因分型、CD2v/MGF 缺失分析及经典猪瘟鉴别标志物'],
       'perfringens': ['气性坏疽(产气荚膜梭菌)', '产气荚膜梭菌毒素分型 (cpa/cpb/etx/cpe/netB) 与 AMR 谱分析数小时出结果 — 肌坏死分秒必争:蔓延约 15 厘米/小时,未经治疗致死率可达 100%'],
-      'cdifficile': ['艰难梭菌 (C. difficile)', '艰难梭菌(Clostridioides difficile)——抗生素相关性结肠炎病原体——的耐药性与产毒能力检测'],
+      'cdifficile': ['艰难梭菌 (C. difficile)', '艰难梭菌(Clostridioides difficile)——抗生素相关性结肠炎病原体——的耐药性与产毒能力检测。云端按菌株分析:胶囊 CAPS-2026-00026,不含毒素型。'],
       'botulinum': ['肉毒中毒 (C. botulinum)', '数小时完成 bont A–G 检测与血清分型 — 已知最剧烈的毒素;抗毒素仅在早期给药时有效'],
       'sordellii': ['中毒性休克 (P. sordellii 与 C. septicum)', '产后无发热休克与作为隐匿癌症标志的自发性坏疽 — 数小时内从血液和组织检测 tcsL/tcsH 与 csa'],
       'novyi': ['溶瘤梭菌 C. novyi-NT', '溶瘤梭菌 — 治疗菌株基因组质控与肿瘤缺氧核心孢子萌发监测'],
       'chauvoei': ['气肿疽 (C. chauvoei)', '牛气肿疽 — 现场与炭疽鉴别、cctA 检测、暴发的分子流行病学'],
       'hbv':  ['乙型肝炎 (HBV)', 'HBV 基因分型 (A–J)、聚合酶耐药突变 (YMDD)、HBeAg 状态与肝癌风险标志物 — 一次检测完成'],
-      'hvkp': ['高毒力肺炎克雷伯菌 (hvKP)', '毒力标志物 (rmpA、iucA、peg-344)、K1/K2 荚膜血清型与碳青霉烯耐药性汇聚 — 肝脓肿与转移性感染'],
+      'hvkp': ['高毒力肺炎克雷伯菌 (hvKP)', '毒力标志物 (rmpA、iucA、peg-344)、K1/K2 荚膜血清型与碳青霉烯耐药性汇聚 — 肝脓肿与转移性感染。云端按菌株分析:胶囊 CAPS-2026-00026 与 CAPS-2026-00027(泛基因组)。'],
       'sfts': ['发热伴血小板减少综合征 (SFTS)', '现场 mNGS 检测发热伴血小板减少综合征 — L/M/S 节段分析与流行区出血热鉴别诊断'],
       'thalassemia': ['地中海贫血 (HBA/HBB)', '一次检测替代 gap-PCR + MLPA + Sanger:α-簇缺失、HBB 突变与长读长顺/反式定相 — 携带者夫妇筛查与产前诊断'],
       'magnaporthe': ['稻瘟病 (Magnaporthe oryzae)', '最具破坏性的水稻病害 — 生理小种与 Avr 效应蛋白监测、Triticum 致病型(小麦瘟病)、杀菌剂敏感性'],
       'hlb': ['柑橘黄龙病 (HLB)', '柑橘"青果病" — 由木虱传播、无法人工培养的亚洲韧皮部杆菌 (Candidatus Liberibacter asiaticus):分子检测、SNP 簇与前噬菌体谱分析、CLas/CLaf/CLam 种间鉴别'],
-      'tuberculosis': ['结核病', '结核分枝杆菌耐药性与谱系(基因型)鉴定'],
+      'tuberculosis': ['结核病', '结核分枝杆菌耐药性与谱系(基因型)鉴定。云端胶囊 CAPS-2026-00005。'],
       'helicobacter': ['幽门螺杆菌 (H. pylori)', '基于基因组的耐药与毒力谱分析,用于个体化根除治疗'],
       'sarscov2': ['新型冠状病毒 SARS-CoV-2', '变异株(亚型)鉴定与抗病毒药物耐药性检测'],
       'hpv': ['人乳头瘤病毒 (HPV)', '高危型 HPV 基因分型、宿主基因组整合状态与甲基化分流,用于宫颈癌预防 — 从病因到预防的关键环节'],
-      'gonorrhoeae': ['淋病 (淋病奈瑟菌)', '淋病奈瑟菌耐药性检测 — WHO 重点 AMR 病原体'],
-      'meningitidis': ['脑膜炎奈瑟菌 (N. meningitidis)', '脑膜炎奈瑟菌现场血清分群与耐药标志物分析 — 暴发性脑膜炎,分秒必争'],
+      'gonorrhoeae': ['淋病 (淋病奈瑟菌)', '淋病奈瑟菌耐药性检测 — WHO 重点 AMR 病原体。云端按菌株分析:胶囊 CAPS-2026-00026。'],
+      'meningitidis': ['脑膜炎奈瑟菌 (N. meningitidis)', '脑膜炎奈瑟菌现场血清分群与耐药标志物分析 — 暴发性脑膜炎,分秒必争。云端按菌株分析:胶囊 CAPS-2026-00026,不含血清群。'],
       'mycoplasma': ['生殖支原体 (Mycoplasma genitalium)', '生殖支原体大环内酯类和氟喹诺酮类耐药的遗传标志物 (RUO) — 快速发展的多重耐药,常被漏诊的性传播病原体'],
       'syphilis': ['梅毒 (梅毒螺旋体)', '梅毒螺旋体大环内酯类耐药性检测与基因分型'],
-      'acinetobacter': ['鲍曼不动杆菌 (CRAB)', '完整 AMR 谱与碳青霉烯酶检测 (OXA-23、NDM、VIM) — WHO"危急"级别重点病原体,ICU 的首要威胁'],
-      'pseudomonas': ['铜绿假单胞菌 (CRPA)', '完整 AMR 谱、金属 β-内酰胺酶 (VIM、NDM) 与外排泵 (MexAB) 检测 — 适应性大师,ICU 与囊性纤维化的关键病原体'],
+      'acinetobacter': ['鲍曼不动杆菌 (CRAB)', '完整 AMR 谱与碳青霉烯酶检测 (OXA-23、NDM、VIM) — WHO"危急"级别重点病原体,ICU 的首要威胁。云端按菌株分析:胶囊 CAPS-2026-00026,不含 ISAba1 启动子插入。'],
+      'pseudomonas': ['铜绿假单胞菌 (CRPA)', '完整 AMR 谱、金属 β-内酰胺酶 (VIM、NDM) 与外排泵 (MexAB) 检测 — 适应性大师,ICU 与囊性纤维化的关键病原体。云端按菌株分析:胶囊 CAPS-2026-00026。'],
       'chlamydia': ['衣原体感染 (沙眼衣原体)', '血清型 (A–L) 基因分型与大环内酯类/氟喹诺酮类耐药性检测 — 全球最常见的细菌性传播感染'],
       'albicans': ['白色念珠菌', '唑类(ERG11、TAC1、外排泵)与棘白菌素类(FKS1)耐药 + 非整倍体(5L 等臂染色体)— 长读长单次运行完成 SNV、CNV 与结构变异分析'],
       'auris': ['超级真菌耳念珠菌', '分子鉴定(表型易误判)、进化分支 I–VI 判定、MDR 谱与院内暴发的 SNP 追踪'],
@@ -8636,33 +8710,34 @@
       'tropicalis': ['热带念珠菌与克鲁斯念珠菌', '亚洲唑类耐药热带念珠菌克隆(ERG11 Y132F/A395T)与克鲁斯念珠菌先天氟康唑耐药 — 菌种鉴定决定起始治疗'],
       'malassezia': ['马拉色菌(亲脂性酵母)', '接受脂质乳剂新生儿的 NICU 真菌血症与源自犬类的厚皮马拉色菌暴发 — 培养困难(Dixon 琼脂),分子鉴定与 SNP 溯源一锤定音'],
       'cryptococcus': ['隐球菌(新生隐球菌/格特隐球菌)', '隐球菌性脑膜炎 — 占 HIV 相关死亡的 19%:新生/格特种鉴别、VNI–VNIV/VGI–VGIV 分型与 1 号染色体二体导致的唑类异质性耐药'],
-      'staphylococcus': ['金黄色葡萄球菌 (S. aureus)', 'MRSA/VRSA 鉴定与完整 AMR 谱分析 — 主要的医院感染病原体'],
-      'pneumoniae': ['肺炎链球菌 (S. pneumoniae)', '嵌合型 pbp2x/pbp2b/pbp1a 与 cps 基因座血清分型:表型无法预测的疫苗逃逸 (19A、22F、33F) 与青霉素耐药'],
-      'pyogenes': ['A 组链球菌 (S. pyogenes)', 'emm 分型取代 Sanger 测序、超抗原 speA/speC/ssa 与大环内酯类耐药 (ermB/mefA) — 从咽炎到坏死性筋膜炎'],
-      'agalactiae': ['B 组链球菌 (S. agalactiae)', 'GBS 研究性分析数小时完成,替代 18–48 小时培养 (RUO) — 血清型、CC17 克隆与青霉素过敏时的耐药标志物'],
-      'faecium': ['万古霉素耐药肠球菌 (E. faecium)', 'vanA/vanB 检测与长读长解析 Tn1546 质粒背景 — ICU 暴发追踪,基因型耐药标志物'],
+      'staphylococcus': ['金黄色葡萄球菌 (S. aureus)', 'MRSA/VRSA 鉴定与完整 AMR 谱分析 — 主要的医院感染病原体。云端按菌株分析:胶囊 CAPS-2026-00026。'],
+      'pneumoniae': ['肺炎链球菌 (S. pneumoniae)', '嵌合型 pbp2x/pbp2b/pbp1a 与 cps 基因座血清分型:表型无法预测的疫苗逃逸 (19A、22F、33F) 与青霉素耐药。云端按菌株分析:胶囊 CAPS-2026-00026,不含血清型。'],
+      'pyogenes': ['A 组链球菌 (S. pyogenes)', 'emm 分型取代 Sanger 测序、超抗原 speA/speC/ssa 与大环内酯类耐药 (ermB/mefA) — 从咽炎到坏死性筋膜炎。云端按菌株分析:胶囊 CAPS-2026-00026,不含 emm 分型。'],
+      'agalactiae': ['B 组链球菌 (S. agalactiae)', 'GBS 研究性分析数小时完成,替代 18–48 小时培养 (RUO) — 血清型、CC17 克隆与青霉素过敏时的耐药标志物。云端按菌株分析:胶囊 CAPS-2026-00026,不含血清型。'],
+      'faecium': ['万古霉素耐药肠球菌 (E. faecium)', 'vanA/vanB 检测与长读长解析 Tn1546 质粒背景 — ICU 暴发追踪,基因型耐药标志物。云端按菌株分析:胶囊 CAPS-2026-00026,不含质粒背景。'],
       'flu': ['病毒性急性呼吸道感染', '病毒性呼吸道病原体的宏基因组鉴定 — 甲/乙型流感、RSV、鼻病毒、冠状病毒、腺病毒等'],
       'cold': ['细菌性急性呼吸道感染', '细菌性呼吸道病原体及 AMR 的宏基因组鉴定 — 肺炎链球菌、流感嗜血杆菌、肺炎克雷伯菌等'],
-      'haemophilus': ['流感嗜血杆菌(法伊弗杆菌)', 'ftsI (PBP3) 突变导致的 BLNAR — β-内酰胺酶 PCR 无法发现;a–f/NTHi 血清分型与溶血嗜血杆菌鉴别 — 中耳炎、慢阻肺、会厌炎'],
+      'haemophilus': ['流感嗜血杆菌(法伊弗杆菌)', 'ftsI (PBP3) 突变导致的 BLNAR — β-内酰胺酶 PCR 无法发现;a–f/NTHi 血清分型与溶血嗜血杆菌鉴别 — 中耳炎、慢阻肺、会厌炎。云端按菌株分析:胶囊 CAPS-2026-00026,不含血清型。'],
       'microbiome': ['肠道微生物组', '沿袭 HMP 与 MetaHIT:全长 16S 精确到种、复发性艰难梭菌感染 FMT 前后谱分析、ICU 耐药组 — 肠型与功能胜过属级清单'],
       'vaginal': ['阴道微生物组', '基于全长 16S 的 CST 分型与卷曲乳杆菌/惰性乳杆菌鉴别 — 早产与细菌性阴道病复发的预测指标'],
       'cmv': ['巨细胞病毒 (CMV)', '移植医学中的耐药基因分型:UL97(更昔洛韦)、UL54、UL56(莱特莫韦)— Sanger 测序无法发现的 5–20% 少数亚群'],
       'hsv': ['单纯疱疹病毒 (HSV-1/HSV-2)', '脑炎 — 每小时都是神经元:脑脊液 mNGS 与免疫抑制患者的阿昔洛韦耐药 (UL23/UL30),数小时出结果'],
       'ebv': ['EB 病毒 (EBV)', '"广东癌" — 血浆 EBV DNA 鼻咽癌筛查、株型分型 (del-LMP1) 与末端重复序列克隆性分析;PTLD'],
       'hhv6': ['HHV-6 与 iciHHV-6', '整合陷阱:约 1% 人群生殖系携带 HHV-6 — 病毒-端粒嵌合读段区分整合与再激活,避免不必要的更昔洛韦'],
-      'hiv':  ['HIV(艾滋病病毒)', 'HIV-1 耐药性与亚型鉴定'],
+      'hiv':  ['HIV(艾滋病病毒)', 'HIV-1 耐药性与亚型鉴定。云端胶囊 CAPS-2026-00033(ONT)与 CAPS-2026-00034(Sanger)。'],
       'identikit': ['DNA 法医画像', '从犯罪现场 DNA 预测外貌、祖源与年龄 — 基于纳米孔测序的法医 DNA 表型分型'],
       'phytophthora': ['疫霉与植物病原体', '植物病原体及杀菌剂抗性的宏基因组鉴定 — 致病疫霉、镰刀菌、灰葡萄孢等。就在田间。'],
-      'phytophthora-infestans': ['晚疫病(致病疫霉)', '马铃薯和番茄晚疫病 — 甲霜灵、CAA 杀菌剂与甲氧基丙烯酸酯类的抗性标志物'],
-      'phytophthora-sojae': ['大豆根腐病(大豆疫霉)', '大豆根腐与茎腐病 — 生理小种监测与苯基酰胺类、CAA 抗性'],
-      'fusarium-oxysporum': ['镰刀菌枯萎病(尖孢镰刀菌)', '番茄、黄瓜和谷类枯萎病 — 专化型 (f. sp.) 检测与苯并咪唑类抗性'],
-      'fusarium-graminearum': ['小麦赤霉病(禾谷镰刀菌)', '小麦和大麦赤霉病 — DON/玉米赤霉烯酮霉菌毒素、唑类与多菌灵抗性'],
-      'alternaria-solani': ['早疫病(茄链格孢)', '马铃薯和番茄早疫病 — 对 QoI(甲氧基丙烯酸酯类)和 SDHI 杀菌剂的抗性'],
-      'botrytis-cinerea': ['灰霉病(灰葡萄孢)', '葡萄、草莓和蔬菜灰霉病 — 完整的杀菌剂多药抗性谱'],
-      'pythium': ['腐霉属 (Pythium spp.)', '根腐病与幼苗猝倒病 — 与镰刀菌/丝核菌鉴别、精甲霜灵抗性'],
-      'plasmopara-viticola': ['葡萄霜霉病(葡萄生单轴霉)', '葡萄霜霉病 — 对 QoI、CAA 和苯基酰胺类的抗性'],
-      'peronospora': ['霜霉病(霜霉属 Peronospora spp.)', '向日葵和洋葱霜霉病 — 生理小种监测与苯基酰胺类抗性'],
+      'phytophthora-infestans': ['晚疫病(致病疫霉)', 'CesA3 G1105S/V/A 与 RPA190 Y382F 直接基因分型的 RUO 原型 — 已通过离线 x86-64 验证,Jetson ARM64 待构建'],
+      'phytophthora-sojae': ['大豆根腐病(大豆疫霉)', '大豆根腐与茎腐病 — 菌种鉴定及生理小种和抗性标志物研究'],
+      'fusarium-oxysporum': ['镰刀菌枯萎病(尖孢镰刀菌)', '番茄、黄瓜及其他作物枯萎病 — 经验证的专化型与抗性标志物'],
+      'fusarium-graminearum': ['小麦赤霉病(禾谷镰刀菌)', '小麦和大麦赤霉病 — TRI 遗传化学型与待验证的抗性标志物'],
+      'alternaria-solani': ['早疫病(茄链格孢)', '马铃薯和番茄早疫病 — 菌种鉴别与待验证的 QoI/SDHI 抗性标志物'],
+      'botrytis-cinerea': ['灰霉病(灰葡萄孢)', '葡萄、草莓和蔬菜灰霉病 — 含覆盖度控制与 NO-CALL 的多药抗性标志物组合'],
+      'pythium': ['腐霉属 (Pythium spp.)', '根腐病与幼苗猝倒病 — 目标菌种、与镰刀菌/丝核菌鉴别及抗性标志物验证'],
+      'plasmopara-viticola': ['葡萄霜霉病(葡萄生单轴霉)', '葡萄霜霉病 — 病原检测及 QoI、CAA 和苯基酰胺类抗性标志物研究'],
+      'peronospora': ['向日葵和洋葱霜霉病', 'Plasmopara halstedii 与 Peronospora destructor — 两个独立的病原检测与群体监测包'],
       'edge': ['OnSiteSeq Edge(现场测序一体机)', '自主软硬件一体化系统。在样本采集现场和偏远地区测序,仅供研究使用 (RUO)。arm64 架构,Nvidia Jetson AGX GPU。'],
+      'agro': ['OnSiteSeq Agro(农业版)', '用于植物与农业病原体研究的 Edge 农业配置。稻瘟病流程已实现;其他方向采用独立验证的知识包。仅供研究使用 (RUO)。'],
       'desktop': ['OnSiteSeq Desktop(研究工作站)', '面向研究人员或实验室工作站的 Cockpit 流程管理系统。可独立运行,也可与 Edge 配套使用。x86 架构。'],
       'cloud': ['OnSiteSeq Cloud(云端版)', '面向云服务商的 Cockpit 版本。访问地址:cloud.onsiteseq.io。x86 架构。']
     }
