@@ -2814,20 +2814,24 @@
       ['<strong>MLST</strong>', '<strong>ST23</strong> — classic hvKP; <strong>ST11</strong> — CR-hvKP', 'ST11 CR-hvKP — cause of nosocomial outbreaks in China'],
       ['<strong>Carbapenemases</strong>', '<strong>blaKPC-2</strong>, <strong>blaNDM</strong>', 'Convergence of hypervirulence and resistance — an infection control priority']
     ]) + '<hr>' +
-    '<h2>⚙️ Versions and ML Models</h2>' +
-    tbl(['Component', 'Status'], [['<strong>OnSiteSeq hvKP Pipeline</strong>', '🟡 In development']]) +
-    tbl(['Model', 'Target Task'], [
-      ['<strong>hvKP-Classify</strong>', 'Discrimination of hvKP vs classical cKP from the virulence marker panel'],
-      ['<strong>Convergence-Detector</strong>', 'Prediction of convergent strains (virulence + carbapenem resistance)']
-    ]) + '<hr>' +
+    '<h2>⚙️ Versions and Models</h2>' +
+    tbl(['Component', 'Status'], [
+      ['<strong>Engine A — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a></strong>', '🟢 Published (per isolate: species, MLST, Kleborate, Kaptive, resistome)'],
+      ['<strong>Engine B — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00027">CAPS-2026-00027</a></strong>', '🟢 Published (pangenome graphs of 9 resistance loci of <em>K. pneumoniae</em>)'],
+      ['<strong>Arbiter — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00028">CAPS-2026-00028</a></strong>', '🟢 Published (decision when the engines disagree)']
+    ]) +
+    '<h3>Why there is no ML model here</h3>' +
+    '<p>The hvKP versus cKP verdict is a <strong>rule over a panel of known markers</strong> (<code>iucA</code>/<code>iutA</code>, <code>rmpA</code>/<code>rmpA2</code>, <code>iroB</code>, <code>peg-344</code>, capsular type), not a classification problem: Kleborate computes the 0–5 virulence score deterministically from published thresholds, and such a call can be checked by eye and replayed byte for byte. A trained model on the same input would add no accuracy, cost transparency and require a labelled cohort we do not have.</p>' +
+    '<p>Convergence of hypervirulence and carbapenem resistance is likewise an <strong>observation, not a prediction</strong>: either one genome carries both a virulence plasmid and a carbapenemase, or it does not. Which strain will become convergent cannot be predicted from a single isolate.</p>' +
+    '<p>ML in Klebsiella belongs where rules genuinely fail: scoring the damaging effect of indels and rare substitutions in <code>mgrB</code>, <code>ompK35</code> and <code>ompK36</code> (colistin, carbapenems), where the catalogue is silent — tasks <a href="https://tasks.onsiteseq.io/onsiteseq/browse/ML-1/">ML-1</a> and <a href="https://tasks.onsiteseq.io/onsiteseq/browse/ML-2/">ML-2</a>. Precedent: in tuberculosis our CNN lineage classifier was replaced by an SNP barcode that is both more accurate and verifiable.</p><hr>' +
     '<h2>🛠 Under the Hood: Pipeline Stack</h2>' +
     tbl(['Pipeline Stage', 'Libraries and Tools'], [
       ['<strong>1. Quality Control (QC)</strong>', '<code>porechop_abi</code>, <code>NanoFilt</code>, <code>pigz</code>'],
       ['<strong>2. Alignment (Mapping)</strong>', '<code>minimap2</code> (references: K. pneumoniae chromosome and pLVPK plasmid)'],
       ['<strong>3. Variant Calling</strong>', '<code>medaka</code>, <code>clair3</code>'],
       ['<strong>4. Typing</strong>', '<code>mlst</code> (Pasteur/BIGSdb scheme), <code>Kaptive</code> (capsular locus, wzi)'],
-      ['<strong>5. Virulence and resistome annotation</strong>', 'Custom marker database (rmpA/rmpA2, iucA, iroB, peg-344) + carbapenemase database'],
-      ['<strong>6. ML inference</strong>', '<code>PyTorch</code>, <code>pandas</code>, <code>scikit-learn</code>']
+      ['<strong>5. Virulence and resistome annotation</strong>', '<code>Kleborate</code> (pLVPK markers rmpA/rmpA2, iucA, iroB, peg-344; virulence score), <code>AMRFinderPlus</code> (carbapenemases and the rest of the resistome)'],
+      ['<strong>6. Verdict</strong>', 'Rules over a pinned marker catalogue; the score replays byte for byte, with no trained models']
     ]) + '<hr>' +
     '<h2>🌍 Global Context</h2>' +
     '<ul><li><strong>Endemic region</strong> — hvKP is endemic to the Asia-Pacific region (China, Taiwan, South Korea), where hvKP liver abscesses are the leading cause of pyogenic liver lesions; the strain is globalising and increasingly detected outside Asia.</li>' +
@@ -4532,20 +4536,24 @@
       ['<strong>MLST</strong>', '<strong>ST23</strong> — 经典 hvKP;<strong>ST11</strong> — CR-hvKP', 'ST11 CR-hvKP — 中国院内暴发的原因'],
       ['<strong>碳青霉烯酶</strong>', '<strong>blaKPC-2</strong>、<strong>blaNDM</strong>', '高毒力与耐药性汇聚 — 感染控制的重点']
     ]) + '<hr>' +
-    '<h2>⚙️ 版本与机器学习模型</h2>' +
-    tbl(['组件', '状态'], [['<strong>OnSiteSeq hvKP Pipeline</strong>', '🟡 开发中']]) +
-    tbl(['模型', '目标任务'], [
-      ['<strong>hvKP-Classify</strong>', '基于毒力标志物组合区分 hvKP 与经典 cKP'],
-      ['<strong>Convergence-Detector</strong>', '汇聚型菌株预测(毒力 + 碳青霉烯耐药)']
-    ]) + '<hr>' +
+    '<h2>⚙️ 版本与模型</h2>' +
+    tbl(['组件', '状态'], [
+      ['<strong>引擎 А — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a></strong>', '🟢 已发布(按菌株:菌种、MLST、Kleborate、Kaptive、耐药组)'],
+      ['<strong>引擎 Б — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00027">CAPS-2026-00027</a></strong>', '🟢 已发布(肺炎克雷伯菌 9 个耐药位点的泛基因组图)'],
+      ['<strong>仲裁者 — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00028">CAPS-2026-00028</a></strong>', '🟢 已发布(两个引擎结论不一致时的判定)']
+    ]) +
+    '<h3>这里为什么没有机器学习模型</h3>' +
+    '<p>hvKP 与 cKP 的判定是<strong>基于已知标志物组合的规则</strong>(<code>iucA</code>/<code>iutA</code>、<code>rmpA</code>/<code>rmpA2</code>、<code>iroB</code>、<code>peg-344</code>、荚膜型),并非分类任务:Kleborate 按已发表阈值确定性地计算 0–5 毒力评分,这样的结论可以逐项核对、逐字节复现。在相同输入上训练模型不会提高准确性,却牺牲透明度,还需要我们并不具备的标注队列。</p>' +
+    '<p>毒力与碳青霉烯耐药的汇聚同样是<strong>观察结果,而非预测</strong>:同一基因组要么同时携带毒力质粒和碳青霉烯酶,要么没有。从单一菌株无法预测哪个菌株将来会汇聚。</p>' +
+    '<p>克雷伯菌中真正需要机器学习的地方是规则失效之处:当目录没有记载时,评估 <code>mgrB</code>、<code>ompK35</code>、<code>ompK36</code> 中插入缺失与罕见替换的损伤效应(多黏菌素、碳青霉烯)— 任务 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/ML-1/">ML-1</a> 与 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/ML-2/">ML-2</a>。先例:结核病项目中的 CNN 谱系分类器已被 SNP 条形码取代,后者更准确且可验证。</p><hr>' +
     '<h2>🛠 技术架构:流程依赖与环境</h2>' +
     tbl(['流程阶段', '库与工具'], [
       ['<strong>1. 质量控制 (QC)</strong>', '<code>porechop_abi</code>、<code>NanoFilt</code>、<code>pigz</code>'],
       ['<strong>2. 比对 (Mapping)</strong>', '<code>minimap2</code>(参考序列:肺炎克雷伯菌染色体与 pLVPK 质粒)'],
       ['<strong>3. 变异检测</strong>', '<code>medaka</code>、<code>clair3</code>'],
       ['<strong>4. 分型</strong>', '<code>mlst</code>(Pasteur/BIGSdb 方案)、<code>Kaptive</code>(荚膜位点、wzi)'],
-      ['<strong>5. 毒力与耐药组注释</strong>', '自建标志物数据库 (rmpA/rmpA2、iucA、iroB、peg-344) + 碳青霉烯酶数据库'],
-      ['<strong>6. 机器学习推理</strong>', '<code>PyTorch</code>、<code>pandas</code>、<code>scikit-learn</code>']
+      ['<strong>5. 毒力与耐药组注释</strong>', '<code>Kleborate</code>(pLVPK 标志物 rmpA/rmpA2、iucA、iroB、peg-344;毒力评分)、<code>AMRFinderPlus</code>(碳青霉烯酶及其余耐药组)'],
+      ['<strong>6. 判定</strong>', '基于锁定版本标志物目录的规则;评分逐字节可复现,不使用训练模型']
     ]) + '<hr>' +
     '<h2>🌍 全球背景</h2>' +
     '<ul><li><strong>流行区域</strong> — hvKP 在亚太地区(中国、台湾、韩国)呈地方性流行,当地 hvKP 肝脓肿是化脓性肝病变的首要病因;该菌株正在全球化,在亚洲以外检出的频率越来越高。</li>' +
