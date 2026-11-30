@@ -31,7 +31,7 @@ permalink: /acinetobacter/
 | :--- | :--- |
 | **OnSiteSeq Cockpit Edge** | 🟡 **В разработке** |
 | **OnSiteSeq Cockpit Desktop** | 🟡 **В разработке** |
-| **OnSiteSeq Cockpit Cloud** | 🟢 **Доступно частично** — по изоляту: [CAPS-2026-00026](https://caps.onsiteseq.io/CAPS-2026-00026) (AMR, карбапенемазы, MLST, капсульный тип). Вставка ISAba1 перед природным OXA-51 и ADC не проверяется — задача [CAPS-165](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-165/) |
+| **OnSiteSeq Cockpit Cloud** | 🟢 **Доступно частично** — по изоляту: [CAPS-2026-00026](https://caps.onsiteseq.io/CAPS-2026-00026) (AMR, карбапенемазы, MLST, капсульный тип). Вставка ISAba1 перед природным OXA-51 и ADC не проверяется |
 
 ---
 
@@ -83,7 +83,7 @@ permalink: /acinetobacter/
 | Компонент | Статус |
 | :--- | :--- |
 | **Движок А — капсула [CAPS-2026-00026](https://caps.onsiteseq.io/CAPS-2026-00026)** | 🟢 Опубликована (по изоляту: вид, MLST, резистом, вирулентность) |
-| **Промоторные вставки ISAba1 перед OXA-51 и ADC** | 🟡 Капсулой не закрыто — задача [CAPS-165](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-165/) |
+| **Промоторные вставки ISAba1 перед OXA-51 и ADC** | 🟡 Капсулой не закрыто |
 
 ### План анализа
 

@@ -31,7 +31,7 @@ permalink: /meningitidis/
 | :--- | :--- |
 | **OnSiteSeq Cockpit Edge** | 🟡 **В разработке** |
 | **OnSiteSeq Cockpit Desktop** | 🟡 **В разработке** |
-| **OnSiteSeq Cockpit Cloud** | 🟢 **Доступно частично** — по изоляту: [CAPS-2026-00026](https://caps.onsiteseq.io/CAPS-2026-00026) (маркеры устойчивости, MLST). Серогруппа — задача [CAPS-162](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-162/) |
+| **OnSiteSeq Cockpit Cloud** | 🟢 **Доступно частично** — по изоляту: [CAPS-2026-00026](https://caps.onsiteseq.io/CAPS-2026-00026) (маркеры устойчивости, MLST). Серогруппа |
 
 ---
 
@@ -77,7 +77,7 @@ permalink: /meningitidis/
 | Компонент | Статус |
 | :--- | :--- |
 | **Движок А — капсула [CAPS-2026-00026](https://caps.onsiteseq.io/CAPS-2026-00026)** | 🟢 Опубликована (по изоляту: вид, MLST, резистом, вирулентность) |
-| **Серогруппа** | 🟡 Капсулой не закрыто — задача [CAPS-162](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-162/) |
+| **Серогруппа** | 🟡 Капсулой не закрыто |
 
 ### Что здесь считается правилом, а не моделью
 

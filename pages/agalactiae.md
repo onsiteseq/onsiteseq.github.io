@@ -29,7 +29,7 @@ permalink: /agalactiae/
 | :--- | :--- |
 | **OnSiteSeq Cockpit Edge** | 🟡 **В разработке** |
 | **OnSiteSeq Cockpit Desktop** | 🟡 **В разработке** |
-| **OnSiteSeq Cockpit Cloud** | 🟢 **Доступно частично** — по изоляту: [CAPS-2026-00026](https://caps.onsiteseq.io/CAPS-2026-00026) (маркеры устойчивости, MLST, клон CC17). Капсульный серотип — задача [CAPS-161](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-161/) |
+| **OnSiteSeq Cockpit Cloud** | 🟢 **Доступно частично** — по изоляту: [CAPS-2026-00026](https://caps.onsiteseq.io/CAPS-2026-00026) (маркеры устойчивости, MLST, клон CC17). Капсульный серотип |
 
 ---
 
@@ -82,7 +82,7 @@ permalink: /agalactiae/
 | Компонент | Статус |
 | :--- | :--- |
 | **Движок А — капсула [CAPS-2026-00026](https://caps.onsiteseq.io/CAPS-2026-00026)** | 🟢 Опубликована (по изоляту: вид, MLST, резистом, вирулентность) |
-| **Капсульный серотип** | 🟡 Капсулой не закрыто — задача [CAPS-161](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-161/) |
+| **Капсульный серотип** | 🟡 Капсулой не закрыто |
 
 ### Что здесь считается правилом, а не моделью
 

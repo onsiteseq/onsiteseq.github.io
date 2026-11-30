@@ -29,7 +29,7 @@ permalink: /faecium/
 | :--- | :--- |
 | **OnSiteSeq Cockpit Edge** | 🟡 **В разработке** |
 | **OnSiteSeq Cockpit Desktop** | 🟡 **В разработке** |
-| **OnSiteSeq Cockpit Cloud** | 🟢 **Доступно частично** — по изоляту: [CAPS-2026-00026](https://caps.onsiteseq.io/CAPS-2026-00026) (vanA/vanB, MLST). Плазмидный контекст и структура Tn1546 — задача [CAPS-163](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-163/) |
+| **OnSiteSeq Cockpit Cloud** | 🟢 **Доступно частично** — по изоляту: [CAPS-2026-00026](https://caps.onsiteseq.io/CAPS-2026-00026) (vanA/vanB, MLST). Плазмидный контекст и структура Tn1546 |
 
 ---
 
@@ -75,7 +75,7 @@ permalink: /faecium/
 | Компонент | Статус |
 | :--- | :--- |
 | **Движок А — капсула [CAPS-2026-00026](https://caps.onsiteseq.io/CAPS-2026-00026)** | 🟢 Опубликована (по изоляту: вид, MLST, резистом, вирулентность) |
-| **Плазмидный контекст vanA и структура Tn1546** | 🟡 Капсулой не закрыто — задача [CAPS-163](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-163/) |
+| **Плазмидный контекст vanA и структура Tn1546** | 🟡 Капсулой не закрыто |
 
 ### Что здесь считается правилом, а не моделью
 

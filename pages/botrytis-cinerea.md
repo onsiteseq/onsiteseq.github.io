@@ -33,7 +33,6 @@ permalink: /botrytis-cinerea/
 | **OnSiteSeq Cockpit Desktop** | В разработке |
 | **OnSiteSeq Cloud / Caps (AMD64)** | Недоступно: offline Docker-проверка не завершена, образ и капсула не опубликованы |
 
-Задачи: [CAPS-66](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-66/) и [CAPS-129](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-129/).
 
 ## Маркеры панели 0.1.0
 

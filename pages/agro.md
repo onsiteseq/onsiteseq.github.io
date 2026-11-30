@@ -33,20 +33,20 @@ permalink: /agro/
 
 ## Каталог направлений
 
-| Направление | Возбудитель / область | Статус | Задача |
-| :--- | :--- | :--- | :--- |
-| [Пирикуляриоз риса](/magnaporthe/) | *Magnaporthe oryzae* | **Реализовано для RUO**, валидация продолжается | [CAPS-142](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-142/), [ML-3](https://tasks.onsiteseq.io/onsiteseq/browse/ML-3/), [ML-4](https://tasks.onsiteseq.io/onsiteseq/browse/ML-4/), [ML-5](https://tasks.onsiteseq.io/onsiteseq/browse/ML-5/), [ML-6](https://tasks.onsiteseq.io/onsiteseq/browse/ML-6/) |
-| [Фитофтороз](/phytophthora-infestans/) | *Phytophthora infestans* | **[CAPS-2026-00043](https://caps.onsiteseq.io/CAPS-2026-00043), active, cloud-amd64: verified**; Jetson ARM64 не собран | [CAPS-143](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-143/) |
-| [Корневая гниль сои](/phytophthora-sojae/) | *Phytophthora sojae* | Запланировано | [CAPS-144](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-144/) |
-| [Фузариозное увядание](/fusarium-oxysporum/) | Комплекс *Fusarium oxysporum* | Запланировано | [CAPS-145](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-145/) |
-| [Фузариоз колоса](/fusarium-graminearum/) | Комплекс *Fusarium graminearum* | Запланировано | [CAPS-146](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-146/) |
-| [Ранний ожог](/alternaria-solani/) | *Alternaria solani* | Запланировано | [CAPS-147](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-147/) |
-| [Серая гниль](/botrytis-cinerea/) | *Botrytis cinerea* | RUO-прототип реализован; локальные проверки пройдены; offline Docker, Edge и Cloud не заявляются | [CAPS-66](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-66/), [CAPS-129](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-129/) |
-| [Питиозные гнили](/pythium/) | Целевые виды *Pythium* задаются отдельно | Запланировано | [CAPS-148](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-148/) |
-| [Милдью винограда](/plasmopara-viticola/) | *Plasmopara viticola* | Запланировано | [CAPS-149](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-149/) |
-| [Ложная мучнистая роса подсолнечника и лука](/peronospora/) | *Plasmopara halstedii* и *Peronospora destructor* | Два раздельных пакета запланированы | [CAPS-150](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-150/) |
-| [Африканская чума свиней](/asfv/) | ASFV; открытые и синтетические данные на первом этапе | Исследовательская капсула запланирована | [CAPS-151](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-151/) |
-| [Хуанлунбин цитрусовых](/hlb/) | CLas / CLaf / CLam | Запланировано | [CAPS-152](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-152/) |
+| Направление | Возбудитель / область | Статус |
+| :--- | :--- | :--- |
+| [Пирикуляриоз риса](/magnaporthe/) | *Magnaporthe oryzae* | **Реализовано для RUO**, валидация продолжается |
+| [Фитофтороз](/phytophthora-infestans/) | *Phytophthora infestans* | **[CAPS-2026-00043](https://caps.onsiteseq.io/CAPS-2026-00043), active, cloud-amd64: verified**; Jetson ARM64 не собран |
+| [Корневая гниль сои](/phytophthora-sojae/) | *Phytophthora sojae* | Запланировано |
+| [Фузариозное увядание](/fusarium-oxysporum/) | Комплекс *Fusarium oxysporum* | Запланировано |
+| [Фузариоз колоса](/fusarium-graminearum/) | Комплекс *Fusarium graminearum* | Запланировано |
+| [Ранний ожог](/alternaria-solani/) | *Alternaria solani* | Запланировано |
+| [Серая гниль](/botrytis-cinerea/) | *Botrytis cinerea* | RUO-прототип реализован; локальные проверки пройдены; offline Docker, Edge и Cloud не заявляются |
+| [Питиозные гнили](/pythium/) | Целевые виды *Pythium* задаются отдельно | Запланировано |
+| [Милдью винограда](/plasmopara-viticola/) | *Plasmopara viticola* | Запланировано |
+| [Ложная мучнистая роса подсолнечника и лука](/peronospora/) | *Plasmopara halstedii* и *Peronospora destructor* | Два раздельных пакета запланированы |
+| [Африканская чума свиней](/asfv/) | ASFV; открытые и синтетические данные на первом этапе | Исследовательская капсула запланирована |
+| [Хуанлунбин цитрусовых](/hlb/) | CLas / CLaf / CLam | Запланировано |
 
 ## Архитектура
 
@@ -69,9 +69,9 @@ permalink: /agro/
 
 ## Порядок развития
 
-1. **Общий каталог и контракт** — выполнено в [CAPS-142](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-142/).
-2. **Фитофтороз** — AMD64-капсула CAPS-2026-00043 опубликована в [CAPS-143](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-143/); ARM64/Jetson остаётся отдельным платформенным шагом.
-3. **Серая гниль** — RUO-прототип [CAPS-66](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-66/) реализован и проверен локально; RefCheck CAPS-129 выполнен. До offline Docker-проверки капсула не регистрируется, статус Edge/Cloud не заявляется. Далее — Fusarium/Alternaria, оомицеты и Liberibacter; ASFV идёт отдельным ветеринарным RUO-контуром.
+1. **Общий каталог и контракт** — выполнено.
+2. **Фитофтороз** — AMD64-капсула CAPS-2026-00043 опубликована; ARM64/Jetson остаётся отдельным платформенным шагом.
+3. **Серая гниль** — RUO-прототип реализован и проверен локально; сверка каталога маркеров с референсом пройдена. До offline Docker-проверки капсула не регистрируется, статус Edge/Cloud не заявляется. Далее — Fusarium/Alternaria, оомицеты и Liberibacter; ASFV идёт отдельным ветеринарным RUO-контуром.
 4. **Допуск в Agro** — только после проверки пакета знаний, контролей, офлайн-запуска и обновления статуса в каталоге и на этой странице.
 
 Исходный код и машиночитаемый каталог: [gitverse.ru/onsiteseq/onsiteseq_agro](https://gitverse.ru/onsiteseq/onsiteseq_agro).

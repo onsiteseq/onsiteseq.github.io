@@ -29,7 +29,7 @@ permalink: /haemophilus/
 | :--- | :--- |
 | **OnSiteSeq Cockpit Edge** | 🟡 **В разработке** |
 | **OnSiteSeq Cockpit Desktop** | 🟡 **В разработке** |
-| **OnSiteSeq Cockpit Cloud** | 🟢 **Доступно частично** — по изоляту: [CAPS-2026-00026](https://caps.onsiteseq.io/CAPS-2026-00026) (AMR, в том числе ftsI/BLNAR, MLST). Серотип a–f/NTHi — задача [CAPS-158](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-158/) |
+| **OnSiteSeq Cockpit Cloud** | 🟢 **Доступно частично** — по изоляту: [CAPS-2026-00026](https://caps.onsiteseq.io/CAPS-2026-00026) (AMR, в том числе ftsI/BLNAR, MLST). Серотип a–f/NTHi |
 
 ---
 
@@ -89,7 +89,7 @@ permalink: /haemophilus/
 | Компонент | Статус |
 | :--- | :--- |
 | **Движок А — капсула [CAPS-2026-00026](https://caps.onsiteseq.io/CAPS-2026-00026)** | 🟢 Опубликована (по изоляту: вид, MLST, резистом, вирулентность) |
-| **Серотип a–f/NTHi** | 🟡 Капсулой не закрыто — задача [CAPS-158](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-158/) |
+| **Серотип a–f/NTHi** | 🟡 Капсулой не закрыто |
 
 ### Что здесь считается правилом, а не моделью
 

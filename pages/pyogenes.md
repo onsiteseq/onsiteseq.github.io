@@ -29,7 +29,7 @@ permalink: /pyogenes/
 | :--- | :--- |
 | **OnSiteSeq Cockpit Edge** | 🟡 **Ограничено / в разработке** |
 | **OnSiteSeq Cockpit Desktop** | 🟡 **В разработке** |
-| **OnSiteSeq Cockpit Cloud** | 🟢 **Доступно частично** — по изоляту: [CAPS-2026-00026](https://caps.onsiteseq.io/CAPS-2026-00026) (маркеры устойчивости, гены суперантигенов, MLST). emm-типирование — задача [CAPS-160](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-160/) |
+| **OnSiteSeq Cockpit Cloud** | 🟢 **Доступно частично** — по изоляту: [CAPS-2026-00026](https://caps.onsiteseq.io/CAPS-2026-00026) (маркеры устойчивости, гены суперантигенов, MLST). emm-типирование |
 
 ---
 
@@ -81,7 +81,7 @@ permalink: /pyogenes/
 | Компонент | Статус |
 | :--- | :--- |
 | **Движок А — капсула [CAPS-2026-00026](https://caps.onsiteseq.io/CAPS-2026-00026)** | 🟢 Опубликована (по изоляту: вид, MLST, резистом, вирулентность) |
-| **emm-типирование** | 🟡 Капсулой не закрыто — задача [CAPS-160](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-160/) |
+| **emm-типирование** | 🟡 Капсулой не закрыто |
 
 ### Что здесь считается правилом, а не моделью
 

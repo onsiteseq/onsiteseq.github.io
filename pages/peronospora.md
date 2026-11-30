@@ -25,7 +25,7 @@ permalink: /peronospora/
 
 | Платформа | Статус доступности |
 | :--- | :--- |
-| **OnSiteSeq Cockpit Edge** | В разработке; задача [CAPS-150](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-150/) |
+| **OnSiteSeq Cockpit Edge** | В разработке |
 | **OnSiteSeq Cockpit Desktop** | В разработке |
 | **OnSiteSeq Cockpit Cloud** | Недоступно |
 

@@ -31,7 +31,6 @@ permalink: /phytophthora-infestans/
 | **OnSiteSeq Cockpit Desktop / исходный Snakemake** | RUO-прототип реализован |
 | **OnSiteSeq Caps (AMD64)** | **[CAPS-2026-00043](https://caps.onsiteseq.io/CAPS-2026-00043), active, cloud-amd64: verified** |
 
-Задача: [CAPS-143](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-143/).
 
 ## Маркеры панели 0.1.0
 
