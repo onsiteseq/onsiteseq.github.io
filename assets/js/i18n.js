@@ -1306,9 +1306,9 @@
     ]) +
     '<h3>Analysis Plan</h3>' +
     '<p>Below is the analysis plan: the calls the capsule is meant to make. Version numbers will appear together with a published capsule; for now this is a list of tasks, not released modules. All of them are deterministic — catalogues, typing schemes and rules with thresholds; there are no trained models here.</p>' +
-    tbl(['Module', 'Version', 'Description'], [
-      ['<strong>T. pallidum MLST &amp; Genotyping</strong>', '<code>1.0</code>', 'Determination of the molecular type of the pathogen'],
-      ['<strong>Macrolide Resistance Detection (23S rRNA)</strong>', '<code>1.1</code>', 'Detection of A2058G and A2059G mutations associated with azithromycin resistance']
+    tbl(['Call', 'Description'], [
+      ['<strong>T. pallidum MLST &amp; Genotyping</strong>', 'Determination of the molecular type of the pathogen'],
+      ['<strong>Macrolide Resistance Detection (23S rRNA)</strong>', 'Detection of A2058G and A2059G mutations associated with azithromycin resistance']
     ]) + '<hr>' +
     '<h2>🛠 Under the Hood: Pipeline Stack</h2>' +
     '<p>The pipeline is managed by the Snakemake framework and split into isolated Conda environments for maximum reproducibility.</p>' +
@@ -1382,11 +1382,11 @@
     ]) +
     '<h3>Analysis Plan</h3>' +
     '<p>Below is the analysis plan: the calls the capsule is meant to make. Version numbers will appear together with a published capsule; for now this is a list of tasks, not released modules. All of them are deterministic — catalogues, typing schemes and rules with thresholds; there are no trained models here.</p>' +
-    tbl(['Module', 'Version', 'Description'], [
-      ['<strong>AB-Carbapenemase-Detector</strong>', '<code>1.0</code>', 'Detection of OXA-23/40/58, NDM, VIM, IMP — carbapenemases of all classes'],
-      ['<strong>AB-AMR-Profiler</strong>', '<code>1.0</code>', 'Complete resistance profile across 7 antibiotic classes'],
-      ['<strong>AB-MLST</strong>', '<code>1.0</code>', 'Molecular typing under the Pasteur scheme (Institut Pasteur) for epidemiological surveillance'],
-      ['<strong>AB-cgMLST</strong>', '<code>1.0</code>', 'High-resolution typing for ICU outbreak investigation']
+    tbl(['Call', 'Description'], [
+      ['<strong>AB-Carbapenemase-Detector</strong>', 'Detection of OXA-23/40/58, NDM, VIM, IMP — carbapenemases of all classes'],
+      ['<strong>AB-AMR-Profiler</strong>', 'Complete resistance profile across 7 antibiotic classes'],
+      ['<strong>AB-MLST</strong>', 'Molecular typing under the Pasteur scheme (Institut Pasteur) for epidemiological surveillance'],
+      ['<strong>AB-cgMLST</strong>', 'High-resolution typing for ICU outbreak investigation']
     ]) + '<hr>' +
     '<h2>🛠 Under the Hood: Pipeline Stack</h2>' +
     '<p>The pipeline is managed by the Snakemake framework and split into isolated Conda environments for maximum reproducibility.</p>' +
@@ -1473,12 +1473,12 @@
     ]) +
     '<h3>Analysis Plan</h3>' +
     '<p>Below is the analysis plan: the calls the capsule is meant to make. Version numbers will appear together with a published capsule; for now this is a list of tasks, not released modules. All of them are deterministic — catalogues, typing schemes and rules with thresholds; there are no trained models here.</p>' +
-    tbl(['Module', 'Version', 'Description'], [
-      ['<strong>PA-Carbapenemase-Detector</strong>', '<code>1.0</code>', 'Detection of NDM, VIM, IMP, KPC, OXA — all classes of MBLs and serine carbapenemases'],
-      ['<strong>PA-Efflux-Profiler</strong>', '<code>1.0</code>', 'Analysis of mutations in the pump regulators MexR, NfxB, MexT, MexZ'],
-      ['<strong>PA-AMR-Profiler</strong>', '<code>1.0</code>', 'Complete AMR profile across 8 antibiotic classes'],
-      ['<strong>PA-MLST</strong>', '<code>1.0</code>', 'Molecular typing (PubMLST/Pseudomonas scheme) for outbreak surveillance'],
-      ['<strong>PA-Biofilm-Predictor</strong>', '<code>1.0</code>', 'Detection of biofilm genes (<em>pelB</em>, <em>pslA</em>, <em>algD</em>, <em>mucA</em>) — critical in cystic fibrosis']
+    tbl(['Call', 'Description'], [
+      ['<strong>PA-Carbapenemase-Detector</strong>', 'Detection of NDM, VIM, IMP, KPC, OXA — all classes of MBLs and serine carbapenemases'],
+      ['<strong>PA-Efflux-Profiler</strong>', 'Analysis of mutations in the pump regulators MexR, NfxB, MexT, MexZ'],
+      ['<strong>PA-AMR-Profiler</strong>', 'Complete AMR profile across 8 antibiotic classes'],
+      ['<strong>PA-MLST</strong>', 'Molecular typing (PubMLST/Pseudomonas scheme) for outbreak surveillance'],
+      ['<strong>PA-Biofilm-Predictor</strong>', 'Detection of biofilm genes (<em>pelB</em>, <em>pslA</em>, <em>algD</em>, <em>mucA</em>) — critical in cystic fibrosis']
     ]) + '<hr>' +
     '<h2>🛠 Under the Hood: Pipeline Stack</h2>' +
     '<p>The pipeline is managed by the Snakemake framework and split into isolated Conda environments for maximum reproducibility.</p>' +
@@ -1552,10 +1552,10 @@
     ]) +
     '<h3>Analysis Plan</h3>' +
     '<p>Below is the analysis plan: the calls the capsule is meant to make. Version numbers will appear together with a published capsule; for now this is a list of tasks, not released modules. All of them are deterministic — catalogues, typing schemes and rules with thresholds; there are no trained models here.</p>' +
-    tbl(['Module', 'Version', 'Description'], [
-      ['<strong>CT-Serovar-Typer</strong>', '<code>1.0</code>', 'Serovar determination (A–L3) by the <em>ompA</em> gene (major outer membrane protein)'],
-      ['<strong>CT-Resistance-Detector</strong>', '<code>1.0</code>', 'Detection of macrolide (23S rRNA) and fluoroquinolone (<em>gyrA</em>, <em>parC</em>) resistance mutations'],
-      ['<strong>CT-MLST</strong>', '<code>1.0</code>', 'Molecular typing under the PubMLST/Chlamydiales scheme']
+    tbl(['Call', 'Description'], [
+      ['<strong>CT-Serovar-Typer</strong>', 'Serovar determination (A–L3) by the <em>ompA</em> gene (major outer membrane protein)'],
+      ['<strong>CT-Resistance-Detector</strong>', 'Detection of macrolide (23S rRNA) and fluoroquinolone (<em>gyrA</em>, <em>parC</em>) resistance mutations'],
+      ['<strong>CT-MLST</strong>', 'Molecular typing under the PubMLST/Chlamydiales scheme']
     ]) + '<hr>' +
     '<h2>🛠 Under the Hood: Pipeline Stack</h2>' +
     '<p>The pipeline is managed by the Snakemake framework and split into isolated Conda environments for maximum reproducibility.</p>' +
@@ -7057,9 +7057,9 @@
     ]) +
     '<h3>分析计划</h3>' +
     '<p>以下是分析计划:胶囊应当给出哪些结论。版本号将随已发布的胶囊一同出现;目前这只是任务清单,而非已发布模块。它们都是确定性的 —— 目录、分型方案与带阈值的规则,此处没有训练模型。</p>' +
-    tbl(['模块', '版本', '描述'], [
-      ['<strong>T. pallidum MLST &amp; Genotyping</strong>', '<code>1.0</code>', '确定病原体的分子型别'],
-      ['<strong>Macrolide Resistance Detection (23S rRNA)</strong>', '<code>1.1</code>', '检测与阿奇霉素耐药相关的 A2058G 和 A2059G 突变']
+    tbl(['结论', '描述'], [
+      ['<strong>T. pallidum MLST &amp; Genotyping</strong>', '确定病原体的分子型别'],
+      ['<strong>Macrolide Resistance Detection (23S rRNA)</strong>', '检测与阿奇霉素耐药相关的 A2058G 和 A2059G 突变']
     ]) + '<hr>' +
     '<h2>🛠 技术架构:流程依赖与环境</h2>' +
     '<p>流程由 Snakemake 框架管理,运行于隔离的 Conda 环境中,以保证最大可重复性。</p>' +
@@ -7138,11 +7138,11 @@
     ]) +
     '<h3>分析计划</h3>' +
     '<p>以下是分析计划:胶囊应当给出哪些结论。版本号将随已发布的胶囊一同出现;目前这只是任务清单,而非已发布模块。它们都是确定性的 —— 目录、分型方案与带阈值的规则,此处没有训练模型。</p>' +
-    tbl(['模块', '版本', '描述'], [
-      ['<strong>AB-Carbapenemase-Detector</strong>', '<code>1.0</code>', '检测 OXA-23/40/58、NDM、VIM、IMP — 各类碳青霉烯酶'],
-      ['<strong>AB-AMR-Profiler</strong>', '<code>1.0</code>', '覆盖 7 类抗生素的完整耐药谱'],
-      ['<strong>AB-MLST</strong>', '<code>1.0</code>', '按 Pasteur 方案(巴斯德研究所)进行分子分型,用于流行病学监测'],
-      ['<strong>AB-cgMLST</strong>', '<code>1.0</code>', '高分辨率分型,用于 ICU 暴发调查']
+    tbl(['结论', '描述'], [
+      ['<strong>AB-Carbapenemase-Detector</strong>', '检测 OXA-23/40/58、NDM、VIM、IMP — 各类碳青霉烯酶'],
+      ['<strong>AB-AMR-Profiler</strong>', '覆盖 7 类抗生素的完整耐药谱'],
+      ['<strong>AB-MLST</strong>', '按 Pasteur 方案(巴斯德研究所)进行分子分型,用于流行病学监测'],
+      ['<strong>AB-cgMLST</strong>', '高分辨率分型,用于 ICU 暴发调查']
     ]) + '<hr>' +
     '<h2>🛠 技术架构:流程依赖与环境</h2>' +
     '<p>流程由 Snakemake 框架管理,运行于隔离的 Conda 环境中,以保证最大可重复性。</p>' +
@@ -7234,12 +7234,12 @@
     ]) +
     '<h3>分析计划</h3>' +
     '<p>以下是分析计划:胶囊应当给出哪些结论。版本号将随已发布的胶囊一同出现;目前这只是任务清单,而非已发布模块。它们都是确定性的 —— 目录、分型方案与带阈值的规则,此处没有训练模型。</p>' +
-    tbl(['模块', '版本', '描述'], [
-      ['<strong>PA-Carbapenemase-Detector</strong>', '<code>1.0</code>', '检测 NDM、VIM、IMP、KPC、OXA — 各类 MBL 与丝氨酸碳青霉烯酶'],
-      ['<strong>PA-Efflux-Profiler</strong>', '<code>1.0</code>', '分析外排泵调控因子 MexR、NfxB、MexT、MexZ 的突变'],
-      ['<strong>PA-AMR-Profiler</strong>', '<code>1.0</code>', '覆盖 8 类抗生素的完整 AMR 谱'],
-      ['<strong>PA-MLST</strong>', '<code>1.0</code>', '分子分型(PubMLST/假单胞菌方案),用于暴发监测'],
-      ['<strong>PA-Biofilm-Predictor</strong>', '<code>1.0</code>', '检测生物膜基因(<em>pelB</em>、<em>pslA</em>、<em>algD</em>、<em>mucA</em>)— 对囊性纤维化至关重要']
+    tbl(['结论', '描述'], [
+      ['<strong>PA-Carbapenemase-Detector</strong>', '检测 NDM、VIM、IMP、KPC、OXA — 各类 MBL 与丝氨酸碳青霉烯酶'],
+      ['<strong>PA-Efflux-Profiler</strong>', '分析外排泵调控因子 MexR、NfxB、MexT、MexZ 的突变'],
+      ['<strong>PA-AMR-Profiler</strong>', '覆盖 8 类抗生素的完整 AMR 谱'],
+      ['<strong>PA-MLST</strong>', '分子分型(PubMLST/假单胞菌方案),用于暴发监测'],
+      ['<strong>PA-Biofilm-Predictor</strong>', '检测生物膜基因(<em>pelB</em>、<em>pslA</em>、<em>algD</em>、<em>mucA</em>)— 对囊性纤维化至关重要']
     ]) + '<hr>' +
     '<h2>🛠 技术架构:流程依赖与环境</h2>' +
     '<p>流程由 Snakemake 框架管理,运行于隔离的 Conda 环境中,以保证最大可重复性。</p>' +
@@ -7318,10 +7318,10 @@
     ]) +
     '<h3>分析计划</h3>' +
     '<p>以下是分析计划:胶囊应当给出哪些结论。版本号将随已发布的胶囊一同出现;目前这只是任务清单,而非已发布模块。它们都是确定性的 —— 目录、分型方案与带阈值的规则,此处没有训练模型。</p>' +
-    tbl(['模块', '版本', '描述'], [
-      ['<strong>CT-Serovar-Typer</strong>', '<code>1.0</code>', '基于 <em>ompA</em> 基因(主要外膜蛋白)鉴定血清型(A–L3)'],
-      ['<strong>CT-Resistance-Detector</strong>', '<code>1.0</code>', '检测大环内酯类(23S rRNA)和氟喹诺酮类(<em>gyrA</em>、<em>parC</em>)耐药突变'],
-      ['<strong>CT-MLST</strong>', '<code>1.0</code>', '按 PubMLST/Chlamydiales 方案进行分子分型']
+    tbl(['结论', '描述'], [
+      ['<strong>CT-Serovar-Typer</strong>', '基于 <em>ompA</em> 基因(主要外膜蛋白)鉴定血清型(A–L3)'],
+      ['<strong>CT-Resistance-Detector</strong>', '检测大环内酯类(23S rRNA)和氟喹诺酮类(<em>gyrA</em>、<em>parC</em>)耐药突变'],
+      ['<strong>CT-MLST</strong>', '按 PubMLST/Chlamydiales 方案进行分子分型']
     ]) + '<hr>' +
     '<h2>🛠 技术架构:流程依赖与环境</h2>' +
     '<p>流程由 Snakemake 框架管理,运行于隔离的 Conda 环境中,以保证最大可重复性。</p>' +
