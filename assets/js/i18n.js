@@ -310,7 +310,7 @@
       ['<a href="/fusarium-oxysporum/">Fusarium wilt</a>', '<em>Fusarium oxysporum</em> complex', 'Planned', '<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-145/">CAPS-145</a>'],
       ['<a href="/fusarium-graminearum/">Fusarium head blight</a>', '<em>Fusarium graminearum</em> complex', 'Planned', '<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-146/">CAPS-146</a>'],
       ['<a href="/alternaria-solani/">Early blight</a>', '<em>Alternaria solani</em>', 'Planned', '<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-147/">CAPS-147</a>'],
-      ['<a href="/botrytis-cinerea/">Grey mould</a>', '<em>Botrytis cinerea</em>', 'Knowledge pack and open-data review in progress', '<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-66/">CAPS-66</a>, <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-129/">CAPS-129</a>'],
+      ['<a href="/botrytis-cinerea/">Grey mould</a>', '<em>Botrytis cinerea</em>', 'RUO prototype implemented; local checks passed; offline Docker, Edge and Cloud are not claimed', '<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-66/">CAPS-66</a>, <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-129/">CAPS-129</a>'],
       ['<a href="/pythium/">Pythium rots</a>', 'Target <em>Pythium</em> species defined separately', 'Planned', '<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-148/">CAPS-148</a>'],
       ['<a href="/plasmopara-viticola/">Grape downy mildew</a>', '<em>Plasmopara viticola</em>', 'Planned', '<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-149/">CAPS-149</a>'],
       ['<a href="/peronospora/">Sunflower and onion downy mildew</a>', '<em>Plasmopara halstedii</em> and <em>Peronospora destructor</em>', 'Two separate packs planned', '<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-150/">CAPS-150</a>'],
@@ -325,7 +325,7 @@
     '<li><strong>Output:</strong> JSON and HTML in <code>results/archive/</code>, with versions, limitations and QC; optional report printing on Edge.</li>' +
     '<li><strong>Offline operation:</strong> no network during analysis and at most four threads on the current Edge profile.</li></ol>' +
     '<p>Every new capsule requires reference-coordinate checks, positive and related-species negative controls, reproducible offline smoke tests on x86 and ARM64, and independent validation before any field claim. A genetic chemotype is not a measured mycotoxin concentration.</p>' +
-    '<p>Next candidates: grey mould (CAPS-66) and late blight (CAPS-143), followed by the other pathogen-specific packs. Source and machine-readable catalogue: <a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">gitverse.ru/onsiteseq/onsiteseq_agro</a>.</p>';
+    '<p>Late blight (CAPS-143) is published for AMD64. Grey mould (CAPS-66) is a locally verified RUO prototype whose offline Docker verification is pending. Other pathogen-specific packs follow. Source and machine-readable catalogue: <a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">gitverse.ru/onsiteseq/onsiteseq_agro</a>.</p>';
 
   /* ── DESKTOP ── */
   EN['/desktop/'] =
@@ -960,32 +960,48 @@
   EN['/botrytis-cinerea/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
     '<img src="/assets/images/logo/icon_botrytis_cinerea.svg" alt="Botrytis cinerea" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>Gray Mold — Botrytis cinerea</h1>' +
-    '<p style="font-size:1.2em;color:#555">Metagenomic detection of gray mold in grape, strawberry, and vegetables with a comprehensive multidrug-resistance profile</p></div><hr>' +
-    '<h2>🧬 Pipeline Description</h2>' +
-    '<p><em>Botrytis cinerea</em> is the causal agent of gray mold, affecting <strong>more than 200 plant species</strong> and the main pathogen of grape and strawberry both in the field and during storage. FRAC classifies <em>B. cinerea</em> as a <strong>highest-risk resistance pathogen</strong>: multidrug resistance — simultaneous resistance to several fungicide classes — is the norm rather than the exception in field populations.</p>' +
-    '<p>Our pipeline performs <strong>metagenomic nanopore sequencing</strong> (mNGS) of infected berries and plant tissue. Within a few hours, the agronomist receives confirmation of the pathogen species and a detailed <strong>fungicide resistance profile</strong> covering both target-gene mutations and activation of efflux systems (BcMrr1) that drive multidrug resistance. Without such a profile, choosing a working gray mold protection program turns into trial-and-error spraying.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw data in <code>FASTQ</code> format after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Sample material: homogenate of grape/strawberry berries, infected vegetable tissue.</li>' +
-    '<li><strong>📤 Output:</strong> A research-use-only (RUO) HTML report for the agronomist — detected pathogen, quantitative abundance, fungicide resistance profile.</li></ul><hr>' +
-    av('dev', 'dev', 'none') + '<hr>' +
-    '<h2>🎯 Fungicide Resistance Markers</h2>' +
-    tbl(['Gene', 'Mutations', 'Fungicide (class)'], [
-      ['<strong>BcCYP51</strong>', 'Multiple mutations + tandem repeats in the promoter', 'Azoles / DMI (tebuconazole)'],
-      ['<strong>BcMrr1</strong>', 'Activating mutations (efflux)', 'Multidrug resistance, including SDHI'],
-      ['<strong>BcSdhB/C/D</strong>', 'H272R, P225L', 'SDHI (boscalid)'],
-      ['<strong>β-tubulin</strong>', 'E198A, F200Y', 'Benzimidazoles (carbendazim, benomyl)'],
-      ['<strong>Cytb</strong> (cytochrome b)', 'G143A', 'Strobilurins / QoI (azoxystrobin)']
+    '<h1>Grey Mould — Botrytis cinerea</h1>' +
+    '<p style="font-size:1.2em;color:#555">Research panel of 17 nuclear markers with separate cytb G143A and intron analysis</p></div><hr>' +
+    '<h2>Prototype description</h2>' +
+    '<p><em>Botrytis cinerea</em> causes grey mould of grape, strawberry and vegetables. Populations may combine several resistance mechanisms, so one marker does not establish an isolate phenotype or a plant-protection recommendation.</p>' +
+    '<p>A separate RUO prototype is implemented in <a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">onsiteseq_agro</a>: <code>FASTQ → minimap2 → bcftools → amino-acid calls → JSON + HTML</code>. Changes within one codon are combined before translation. Mitochondrial <code>cytb</code> uses a separate anchor method because codon 143 is adjacent to a variable intron.</p>' +
+    '<ul><li><strong>Input:</strong> <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>. ONT is the default alignment mode; the real controls for this version are Illumina WGS. Plant matrices and sample preparation are not validated.</li>' +
+    '<li><strong>Output:</strong> root and per-sample JSON, amino-acid TSV, cytb state and a research HTML report in <code>results/archive/</code>, with depth, allele fraction and <code>NO-CALL</code>.</li>' +
+    '<li><strong>Not included:</strong> quantitative pathogen abundance, efflux activation, CYP51 promoters or automatic fungicide recommendations.</li></ul>' +
+    '<p><strong>RUO. Research use only. Not for diagnosis or automatic treatment recommendations.</strong></p><hr>' +
+    '<h2>Availability</h2>' +
+    tbl(['Platform', 'Status'], [
+      ['<strong>Source Snakemake</strong>', 'RUO prototype implemented; synthetic tests and two real controls passed locally'],
+      ['<strong>OnSiteSeq Cockpit Edge</strong>', 'In development: no ARM64 image has been built on Jetson'],
+      ['<strong>OnSiteSeq Cockpit Desktop</strong>', 'In development'],
+      ['<strong>OnSiteSeq Cloud / Caps (AMD64)</strong>', 'Unavailable: offline Docker verification is incomplete; no image or capsule has been published']
+    ]) +
+    '<p>Tasks: <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-66/">CAPS-66</a> and <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-129/">CAPS-129</a>.</p><hr>' +
+    '<h2>Panel 0.1.0</h2>' +
+    tbl(['Target', 'Markers', 'Interpretation'], [
+      ['<strong>BctubA</strong>', 'A198E, A198V, A198K, F200Y', 'Benzimidazoles; A198E in B05.10 coordinates restores wild-type E198 rather than resistance'],
+      ['<strong>Bos1</strong>', 'I365S/N, Q369P, N373S', 'Dicarboximide associations only, not a standalone phenotype'],
+      ['<strong>Bcsdh2_sdhB</strong>', 'P225L/F, N230I, H272R/Y', 'Catalogued SDHI-resistance alleles; phenotype requires confirmation'],
+      ['<strong>SdhC</strong>', 'P80H', 'Monitoring only; predictive value is not measured'],
+      ['<strong>Bcerg27</strong>', 'F412S/I, T63I', 'Markers associated with fenhexamid resistance'],
+      ['<strong>cytb</strong>', 'G143A', 'QoI; intron state and mitochondrial mixtures are assessed together']
     ]) + '<hr>' +
-    '<h2>🌍 Global Context</h2>' +
-    '<ul><li><strong>Extremely broad host range</strong> — more than 200 plant species, from grape and strawberry to tomatoes and ornamental crops.</li>' +
-    '<li><strong>Highest resistance risk</strong> — FRAC classifies <em>B. cinerea</em> as a highest-risk pathogen; strains resistant to 5 or more fungicide classes have been known for a long time.</li>' +
-    '<li><strong>Storage losses</strong> — gray mold remains the leading cause of post-harvest losses of grapes and berries.</li>' +
-    '<li><strong>Efflux-mediated multidrug resistance</strong> — activation of the BcMrr1 transporter confers resistance to several fungicide classes at once, which cannot be predicted from a single target gene.</li></ul><hr>' +
-    '<h2>🔬 Sources</h2>' +
-    '<ul><li>📄 <a href="https://www.frac.info/">FRAC — Fungicide Resistance Action Committee</a></li>' +
-    '<li>📄 <a href="http://www.phi-base.org/">PHI-base — pathogen-host interactions database</a></li>' +
-    '<li>📄 <a href="https://unite.ut.ee/">UNITE — ITS barcoding database for fungi and oomycetes</a></li>' +
-    '<li>📄 <a href="https://www.ncbi.nlm.nih.gov/taxonomy">NCBI Taxonomy — Botrytis cinerea</a></li></ul>';
+    '<h2>Coordinate controls</h2>' +
+    '<p>The B05.10 reference (<code>GCF_000143535.2</code> plus mitochondrion <code>KC832409.1</code>) itself carries <code>BctubA A198</code>, corresponding to literature <code>E198A</code> in wild-type numbering. Absence of a variant relative to B05.10 therefore does not imply susceptibility. The panel preserves both naming systems.</p>' +
+    '<p>For cytb, an anchor in the read sequence is used to inspect codon 143 and the following junction. At least 30 anchor reads are required; a 5% minor component is used to detect mixtures. Mixed codon or junction states produce <code>HETEROPLASMIC</code>; insufficient data produce <code>NO-CALL</code>.</p><hr>' +
+    '<h2>Verification</h2>' +
+    '<ul><li><strong>RefCheck: PASS, 117 checks, 0 mismatches, 0 not found</strong> for six CDS and 15 single-base markers.</li>' +
+    '<li>Three multi-base markers (<code>A198K</code>, <code>P225F</code>, <code>F412I</code>) are additionally checked by codon and translation. A deliberately incorrect <code>E198A</code> expectation is rejected with <strong>MISMATCH</strong>.</li>' +
+    '<li>The synthetic set covers every nuclear marker, WT, cytb G143A, heteroplasmy, low depth and random input; two runs are compared byte-for-byte. Synthetic reads are not real ONT validation.</li>' +
+    '<li>Real W14 retains <code>Bos1 A1259T</code>, <code>BctubA A198E</code>, <code>SdhC N87S</code> and <code>cytb G143A</code>. PSEUDO1 (<em>B. pseudocinerea</em>) gives <code>SPECIES_REVIEW_REQUIRED</code>.</li></ul>' +
+    '<p>Species thresholds were calibrated on Illumina WGS from 276 <em>B. cinerea</em> isolates and three related species. For ONT this is a research flag, not definitive species identification. Structural differences, including loss of the cytb intron, can also increase the error rate. Public isolates lack matched phenotypes, so marker PPV is not measured.</p><hr>' +
+    '<h2>Primary sources</h2>' +
+    '<ul><li><a href="https://pubmed.ncbi.nlm.nih.gov/18944187/">BctubA and benzimidazoles</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/24156554/">Bos1 associations</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/24119086/">SdhB and SDHI</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/22045588/">Erg27 and fenhexamid</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/30722320/">additional data</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/21702077/">cytb G143A and intron structure</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/25067839/">QoI and the intron</a></li>' +
+    '<li><a href="https://www.frac.info/">FRAC</a> · <a href="/agro/">OnSiteSeq Agro</a></li></ul>';
 
   /* ── pythium ── */
   EN['/pythium/'] =
@@ -6331,36 +6347,45 @@
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
     '<img src="/assets/images/logo/icon_botrytis_cinerea.svg" alt="灰葡萄孢 (Botrytis cinerea)" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>灰霉病 — 灰葡萄孢 Botrytis cinerea</h1>' +
-    '<p style="font-size:1.2em;color:#555">葡萄、草莓和蔬菜灰霉病的宏基因组检测,含全面的多药抗性谱</p></div><hr>' +
-    '<h2>🧬 流程说明</h2>' +
-    '<p>灰葡萄孢(<em>Botrytis cinerea</em>)是灰霉病的病原,可侵染<strong>200 多种植物</strong>,是葡萄和草莓在田间和储藏期的主要病原。FRAC 将灰葡萄孢列为<strong>最高抗性风险病原</strong>:多药抗性 — 同时对多个杀菌剂类别的抗性 — 在田间群体中已是常态而非例外。</p>' +
-    '<p>我们的流程对感病浆果和植物组织进行<strong>宏基因组纳米孔测序</strong> (mNGS)。数小时内,农艺师即可获得病原种的确认和详尽的<strong>杀菌剂抗性谱</strong>,涵盖靶标基因突变和驱动多药抗性的外排系统 (BcMrr1) 激活。没有这样的谱,灰霉病防治方案的选择就会变成试错式喷施。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:葡萄/草莓浆果匀浆、感病蔬菜组织。</li>' +
-    '<li><strong>📤 输出:</strong> 面向农艺师的仅供研究使用 (RUO) HTML 报告 — 检出的病原、定量丰度、杀菌剂抗性谱。</li></ul><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    tbl(['平台', '可用状态'], [
-      ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🔴 不可用']
+    '<p style="font-size:1.2em;color:#555">包含 17 个核基因标志物及独立 cytb G143A/内含子分析的科研流程</p></div><hr>' +
+    '<h2>原型说明</h2>' +
+    '<p>灰葡萄孢(<em>Botrytis cinerea</em>)可引起葡萄、草莓和蔬菜灰霉病。田间群体可同时具有多种抗性机制,因此单个标志物不能确定分离株表型,也不能直接决定植物保护方案。</p>' +
+    '<p>独立 RUO 原型已在 <a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">onsiteseq_agro</a> 中实现:<code>FASTQ → minimap2 → bcftools → 氨基酸变异 → JSON + HTML</code>。同一代码子内的多个替换会在翻译前合并。由于 143 代码子邻近可变内含子,线粒体 <code>cytb</code> 使用独立的锚定序列方法。</p>' +
+    '<ul><li><strong>输入:</strong><code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>。默认比对模式为 ONT;本版本真实对照为 Illumina WGS。植物基质和样本前处理尚未验证。</li>' +
+    '<li><strong>输出:</strong>总体与单样本 JSON、氨基酸变异 TSV、cytb 状态和 <code>results/archive/</code> 中的科研 HTML 报告,保留深度、等位基因比例与 <code>NO-CALL</code>。</li>' +
+    '<li><strong>不包括:</strong>病原定量丰度、外排激活、CYP51 启动子分析或自动杀菌剂建议。</li></ul>' +
+    '<p><strong>仅供科研使用 (RUO)。不用于诊断或自动生成处理建议。</strong></p><hr>' +
+    '<h2>产品可用性</h2>' +
+    tbl(['平台', '状态'], [
+      ['<strong>源代码 Snakemake</strong>', 'RUO 原型已实现;合成测试和两个真实对照已在本地通过'],
+      ['<strong>OnSiteSeq Cockpit Edge</strong>', '开发中:尚未在 Jetson 构建 ARM64 镜像'],
+      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '开发中'],
+      ['<strong>OnSiteSeq Cloud / Caps (AMD64)</strong>', '不可用:离线 Docker 验证尚未完成,镜像和胶囊均未发布']
+    ]) +
+    '<p>任务:<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-66/">CAPS-66</a>、<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-129/">CAPS-129</a>。</p><hr>' +
+    '<h2>面板 0.1.0</h2>' +
+    tbl(['靶标', '标志物', '解释'], [
+      ['<strong>BctubA</strong>', 'A198E、A198V、A198K、F200Y', '苯并咪唑类;B05.10 坐标中的 A198E 恢复野生型 E198,并非抗性'],
+      ['<strong>Bos1</strong>', 'I365S/N、Q369P、N373S', '仅为二甲酰亚胺类相关标志,不是独立表型结论'],
+      ['<strong>Bcsdh2_sdhB</strong>', 'P225L/F、N230I、H272R/Y', '已编目的 SDHI 抗性等位基因;表型仍需确认'],
+      ['<strong>SdhC</strong>', 'P80H', '仅用于监测;预测价值尚未测定'],
+      ['<strong>Bcerg27</strong>', 'F412S/I、T63I', '与环酰菌胺抗性相关的标志物'],
+      ['<strong>cytb</strong>', 'G143A', 'QoI;同时评估内含子状态和线粒体混合群体']
     ]) + '<hr>' +
-    '<h2>🎯 杀菌剂抗性标志物</h2>' +
-    tbl(['基因', '突变', '杀菌剂(类别)'], [
-      ['<strong>BcCYP51</strong>', '多重突变 + 启动子区串联重复', '唑类 / DMI(戊唑醇)'],
-      ['<strong>BcMrr1</strong>', '激活突变(外排)', '多药抗性,包括 SDHI'],
-      ['<strong>BcSdhB/C/D</strong>', 'H272R、P225L', 'SDHI(啶酰菌胺)'],
-      ['<strong>β-微管蛋白</strong>', 'E198A、F200Y', '苯并咪唑类(多菌灵、苯菌灵)'],
-      ['<strong>Cytb</strong>(细胞色素 b)', 'G143A', '甲氧基丙烯酸酯类 / QoI(嘧菌酯)']
-    ]) + '<hr>' +
-    '<h2>🌍 全球背景</h2>' +
-    '<ul><li><strong>极广的寄主范围</strong> — 超过 200 种植物,从葡萄、草莓到番茄和观赏作物。</li>' +
-    '<li><strong>最高抗性风险</strong> — FRAC 将灰葡萄孢列为最高风险病原;对 5 个及以上杀菌剂类别具有抗性的菌株早已为人所知。</li>' +
-    '<li><strong>储藏损失</strong> — 灰霉病仍是葡萄和浆果采后损失的首要原因。</li>' +
-    '<li><strong>外排介导的多药抗性</strong> — BcMrr1 转运体的激活可同时赋予对多个杀菌剂类别的抗性,这是单一靶标基因无法预测的。</li></ul><hr>' +
-    '<h2>🔬 参考来源</h2>' +
-    '<ul><li>📄 <a href="https://www.frac.info/">FRAC — 杀菌剂抗性行动委员会</a></li>' +
-    '<li>📄 <a href="http://www.phi-base.org/">PHI-base — 病原-宿主互作数据库</a></li>' +
-    '<li>📄 <a href="https://unite.ut.ee/">UNITE — 真菌与卵菌 ITS 条形码数据库</a></li>' +
-    '<li>📄 <a href="https://www.ncbi.nlm.nih.gov/taxonomy">NCBI Taxonomy — Botrytis cinerea</a></li></ul>';
+    '<h2>坐标与验证</h2>' +
+    '<p>B05.10 参考基因组(<code>GCF_000143535.2</code> 与线粒体 <code>KC832409.1</code>)本身携带 <code>BctubA A198</code>,对应野生型编号中的文献 <code>E198A</code>。因此相对 B05.10 未检出变异并不表示敏感。面板保留两套命名,不会自动反转结论。</p>' +
+    '<p>cytb 锚定方法直接在读段序列中读取 143 代码子和相邻连接区。至少需要 30 条锚定读段;5% 次要成分用于检出混合状态。代码子或连接区混合时给出 <code>HETEROPLASMIC</code>,数据不足时给出 <code>NO-CALL</code>。</p>' +
+    '<ul><li><strong>RefCheck:PASS,117 项检查,0 个不匹配,0 个未找到</strong>,覆盖六个 CDS 和 15 个单碱基标志物。</li>' +
+    '<li>三个多碱基标志物(<code>A198K</code>、<code>P225F</code>、<code>F412I</code>)另经代码子和翻译检查。故意错误的 <code>E198A</code> 预期会被拒绝并返回 <strong>MISMATCH</strong>。</li>' +
+    '<li>22 个唯一样本覆盖全部 17 个核基因阳性标志物、野生型、cytb G143A、异质性、低深度和随机输入;两次运行逐字节比较。合成读段不等同于真实 ONT 验证。</li>' +
+    '<li>真实 W14 保留 <code>Bos1 A1259T</code>、<code>BctubA A198E</code>、<code>SdhC N87S</code> 和 <code>cytb G143A</code>;PSEUDO1(<em>B. pseudocinerea</em>)给出 <code>SPECIES_REVIEW_REQUIRED</code>。</li></ul>' +
+    '<p>物种阈值根据 276 个灰葡萄孢分离株和三个近缘种的 Illumina WGS 校准。对 ONT 而言,这只是科研审核标志,不是最终物种鉴定。cytb 内含子缺失等结构差异也会提高错误率。公开分离株没有配套表型,因此尚未测定标志物阳性预测值。</p><hr>' +
+    '<h2>主要来源</h2>' +
+    '<ul><li><a href="https://pubmed.ncbi.nlm.nih.gov/18944187/">BctubA 与苯并咪唑类</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/24156554/">Bos1 相关性</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/24119086/">SdhB 与 SDHI</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/22045588/">Erg27 与环酰菌胺</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/30722320/">补充数据</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/21702077/">cytb G143A 与内含子结构</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/25067839/">QoI 与内含子</a></li>' +
+    '<li><a href="https://www.frac.info/">FRAC</a> · <a href="/agro/">OnSiteSeq Agro</a></li></ul>';
 
   /* ── 腐霉根腐病与猝倒病 (pythium) ── */
   ZH['/pythium/'] =
@@ -8879,7 +8904,7 @@
       'fusarium-oxysporum': ['Fusarium Wilt (Fusarium oxysporum)', 'Wilt of tomato, cucumber and other crops — validated markers for specialised forms and resistance'],
       'fusarium-graminearum': ['Fusarium Head Blight (Fusarium graminearum)', 'Head blight of wheat and barley — TRI genetic chemotype and resistance markers under verification'],
       'alternaria-solani': ['Early Blight (Alternaria solani)', 'Early blight of potato and tomato — species differentiation and QoI/SDHI markers under verification'],
-      'botrytis-cinerea': ['Grey Mould (Botrytis cinerea)', 'Grey mould of grape, strawberry and vegetables — multidrug-resistance marker panel with coverage control and NO-CALL'],
+      'botrytis-cinerea': ['Grey Mould (Botrytis cinerea)', 'RUO prototype — 17 nuclear markers plus cytb G143A with intron, heteroplasmy and NO-CALL controls; not published in Caps'],
       'pythium': ['Pythium spp.', 'Root rots and damping-off — target species, differentiation from Fusarium/Rhizoctonia and resistance-marker verification'],
       'plasmopara-viticola': ['Grape Downy Mildew (Plasmopara viticola)', 'Downy mildew of grapevine — detection and research on QoI, CAA and phenylamide resistance markers'],
       'peronospora': ['Sunflower and Onion Downy Mildew', 'Plasmopara halstedii and Peronospora destructor — two separate packs for detection and population monitoring'],
@@ -8986,7 +9011,7 @@
       'fusarium-oxysporum': ['镰刀菌枯萎病(尖孢镰刀菌)', '番茄、黄瓜及其他作物枯萎病 — 经验证的专化型与抗性标志物'],
       'fusarium-graminearum': ['小麦赤霉病(禾谷镰刀菌)', '小麦和大麦赤霉病 — TRI 遗传化学型与待验证的抗性标志物'],
       'alternaria-solani': ['早疫病(茄链格孢)', '马铃薯和番茄早疫病 — 菌种鉴别与待验证的 QoI/SDHI 抗性标志物'],
-      'botrytis-cinerea': ['灰霉病(灰葡萄孢)', '葡萄、草莓和蔬菜灰霉病 — 含覆盖度控制与 NO-CALL 的多药抗性标志物组合'],
+      'botrytis-cinerea': ['灰霉病(灰葡萄孢)', 'RUO 原型 — 17 个核基因标志物及 cytb G143A,含内含子、异质性和 NO-CALL 控制;尚未在 Caps 发布'],
       'pythium': ['腐霉属 (Pythium spp.)', '根腐病与幼苗猝倒病 — 目标菌种、与镰刀菌/丝核菌鉴别及抗性标志物验证'],
       'plasmopara-viticola': ['葡萄霜霉病(葡萄生单轴霉)', '葡萄霜霉病 — 病原检测及 QoI、CAA 和苯基酰胺类抗性标志物研究'],
       'peronospora': ['向日葵和洋葱霜霉病', 'Plasmopara halstedii 与 Peronospora destructor — 两个独立的病原检测与群体监测包'],

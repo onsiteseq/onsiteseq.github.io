@@ -297,7 +297,7 @@ farmer_entries:
 
   - title: Серая гниль (Botrytis cinerea)
     url: botrytis-cinerea
-    desc: Серая гниль винограда, земляники и овощей — панель маркеров мультирезистентности с контролем покрытия и NO-CALL
+    desc: RUO-прототип — 17 ядерных маркеров и cytb G143A с учётом интрона, гетероплазмии и NO-CALL; в Caps не опубликован
     image: /assets/images/logo/icon_botrytis_cinerea.svg
 
   - title: Питиум (Pythium spp.)
