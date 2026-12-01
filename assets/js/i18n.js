@@ -1441,7 +1441,7 @@
     '<p>A particular problem is the role of <em>P. aeruginosa</em> in <strong>chronic infections in cystic fibrosis</strong>: the bacterium forms a biofilm and switches to a mucoid phenotype, becoming unreachable for antibiotics and the immune system. For these patients, monitoring the AMR profile of each strain is a matter of survival.</p>' +
     '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data (after the Dorado base-caller converts POD5/FAST5 to FASTQ). Both whole-genome (WGS) and amplicon sequencing are supported.</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report with an AMR profile and a technical QC report for the bioinformatician.</li></ul><hr>' +
-    av('dev', 'dev', '🟢 <strong>Available</strong> — per isolate: capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a>') + '<hr>' +
+    av('dev', 'dev', '🟢 <strong>Available</strong> — per isolate: capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a>; per assembly: <a href="https://caps.onsiteseq.io/CAPS-2026-00044">CAPS-2026-00044</a> (oprD, efflux, AmpC — loss of function and IS insertions)') + '<hr>' +
     '<h2>🎯 Resistance Genes and Mechanisms</h2>' +
     '<p><em>Pseudomonas aeruginosa</em> is one of the most difficult pathogens to treat: its resistance develops along several independent pathways at once. The pipeline analyses the full spectrum of determinants:</p>' +
     '<h3>Carbapenemases and β-lactamases</h3>' +
@@ -7210,7 +7210,7 @@
     tbl(['平台', '可用状态'], [
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟡 <strong>开发中</strong>'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用</strong> — 按菌株:胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a>']
+      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用</strong> — 按菌株:胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a>;按组装序列:<a href="https://caps.onsiteseq.io/CAPS-2026-00044">CAPS-2026-00044</a>(oprD、外排泵、AmpC — 功能丧失与 IS 插入)']
     ]) + '<hr>' +
     '<h2>🎯 耐药基因与机制</h2>' +
     '<p><em>铜绿假单胞菌</em>是最难治疗的病原体之一:其耐药性沿多条独立途径同时形成。流程分析全部决定因素:</p>' +
@@ -8865,7 +8865,7 @@
       'mycoplasma':   ['Mycoplasma genitalium', 'Pre-treatment resistance testing of M. genitalium to macrolides and fluoroquinolones — rapidly emerging multidrug resistance, frequently missed STI pathogen'],
       'syphilis':     ['Syphilis (T. pallidum)', 'Macrolide resistance determination and genotyping of Treponema pallidum'],
       'acinetobacter': ['Acinetobacter baumannii (CRAB)', 'Complete AMR profile and carbapenemase detection (OXA-23, NDM, VIM) — WHO priority "critical" pathogen, the main ICU threat. In the cloud, per isolate — capsule CAPS-2026-00026, ISAba1 promoter insertions not covered.'],
-      'pseudomonas':  ['Pseudomonas aeruginosa (CRPA)', 'Complete AMR profile, MBL (VIM, NDM) and efflux pump (MexAB) detection — a master of adaptation, key pathogen of ICUs and cystic fibrosis. In the cloud, per isolate — capsule CAPS-2026-00026.'],
+      'pseudomonas':  ['Pseudomonas aeruginosa (CRPA)', 'Complete AMR profile, MBL (VIM, NDM) and efflux pump (MexAB) detection — a master of adaptation, key pathogen of ICUs and cystic fibrosis. In the cloud: per isolate — capsule CAPS-2026-00026, per assembly — CAPS-2026-00044 (oprD, efflux, AmpC: loss of function and IS insertions).'],
       'chlamydia':    ['Chlamydia (C. trachomatis)', 'Serovar (A–L) genotyping and macrolide/fluoroquinolone resistance determination — the most common bacterial STI in the world'],
       'albicans':     ['Candida albicans', 'Azole (ERG11, TAC1, efflux) and echinocandin (FKS1) resistance + aneuploidies (isochromosome 5L) — SNV, CNV and structural variants in a single long-read run'],
       'auris':        ['Candida auris Superbug', 'Molecular identification (phenotyping gets it wrong), clade I–VI determination, MDR profile and SNP tracking of nosocomial outbreaks'],
@@ -8980,7 +8980,7 @@
       'mycoplasma': ['生殖支原体 (Mycoplasma genitalium)', '生殖支原体大环内酯类和氟喹诺酮类耐药的遗传标志物 (RUO) — 快速发展的多重耐药,常被漏诊的性传播病原体'],
       'syphilis': ['梅毒 (梅毒螺旋体)', '梅毒螺旋体大环内酯类耐药性检测与基因分型'],
       'acinetobacter': ['鲍曼不动杆菌 (CRAB)', '完整 AMR 谱与碳青霉烯酶检测 (OXA-23、NDM、VIM) — WHO"危急"级别重点病原体,ICU 的首要威胁。云端按菌株分析:胶囊 CAPS-2026-00026,不含 ISAba1 启动子插入。'],
-      'pseudomonas': ['铜绿假单胞菌 (CRPA)', '完整 AMR 谱、金属 β-内酰胺酶 (VIM、NDM) 与外排泵 (MexAB) 检测 — 适应性大师,ICU 与囊性纤维化的关键病原体。云端按菌株分析:胶囊 CAPS-2026-00026。'],
+      'pseudomonas': ['铜绿假单胞菌 (CRPA)', '完整 AMR 谱、金属 β-内酰胺酶 (VIM、NDM) 与外排泵 (MexAB) 检测 — 适应性大师,ICU 与囊性纤维化的关键病原体。云端:按菌株 — 胶囊 CAPS-2026-00026,按组装序列 — CAPS-2026-00044(oprD、外排泵、AmpC:功能丧失与 IS 插入)。'],
       'chlamydia': ['衣原体感染 (沙眼衣原体)', '血清型 (A–L) 基因分型与大环内酯类/氟喹诺酮类耐药性检测 — 全球最常见的细菌性传播感染'],
       'albicans': ['白色念珠菌', '唑类(ERG11、TAC1、外排泵)与棘白菌素类(FKS1)耐药 + 非整倍体(5L 等臂染色体)— 长读长单次运行完成 SNV、CNV 与结构变异分析'],
       'auris': ['超级真菌耳念珠菌', '分子鉴定(表型易误判)、进化分支 I–VI 判定、MDR 谱与院内暴发的 SNP 追踪'],

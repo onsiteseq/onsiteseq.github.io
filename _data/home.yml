@@ -67,7 +67,7 @@ old_project_entries:
 
   - title: Pseudomonas aeruginosa (CRPA)
     url: pseudomonas
-    desc: "Полный AMR-профиль, детекция МБЛ (VIM, NDM) и насосов эффлюкса (MexAB) — мастер адаптации, ключевой патоген ОРИТ и муковисцидоза. В облаке по изоляту — капсула CAPS-2026-00026."
+    desc: "Полный AMR-профиль, детекция МБЛ (VIM, NDM) и насосов эффлюкса (MexAB) — мастер адаптации, ключевой патоген ОРИТ и муковисцидоза. В облаке по изоляту — капсула CAPS-2026-00026, по сборке — CAPS-2026-00044 (oprD, эффлюкс, AmpC: потеря функции и вставки IS)."
     image: /assets/images/logo/pseudomonas.png
 
   - title: Хламидиоз (C. trachomatis)
