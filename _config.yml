@@ -29,6 +29,7 @@ theme_config:
   show_components: true # show component cards (Edge, Desktop, Cloud)
   show_projects: true # show projects as cards, add in _data/home.yml
   show_blog: false # show blog posts added in _posts
+  show_clinstat: true # show reproducible clinical-statistical studies as cards, add in _data/home.yml
   show_oncology: true # show oncology projects as cards, add in _data/home.yml
   show_old_projects: true # show old projects as cards, add in _data/home.yml
   show_farmer: true # show farmer pipelines as cards, add in _data/home.yml
@@ -44,6 +45,7 @@ theme_config:
   home:
     title_components: Описание компонентов
     title_projects: Реализованные пайплайны
+    title_clinstat: Воспроизводимые клинико-статистические исследования
     title_oncology: Онкология. Пайплайны в работе.
     title_misc_list: Details
     title_blog: Blog
