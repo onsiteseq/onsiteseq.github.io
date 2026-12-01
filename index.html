@@ -47,7 +47,7 @@
   <meta name="theme-color" content="#ffffff">
   <!-- Favicon -->
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=1796131473" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=1796134060" />
   
     <script type="text/javascript">
   window.addEventListener('load', themeChange);
@@ -185,120 +185,63 @@ window.addEventListener('load', function() {
 
   <section class="home-section">
     <h2 class="section-title" id="i18n-sec-components">Описание компонентов</h2>
-    <ul class="horizontal-list">
-  
-
-    <li class="card">
-      <a href="edge">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="edge-logo" src="/assets/images/logo/icon_edge.svg" alt="OnSiteSeq Edge логотип">
-          </div>
-        
-        
-        <span class="header">
-          OnSiteSeq Edge
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Автономный программно-аппаратный комплекс. Секвенирование на месте отбора образцов, в регионах крайнего севера и на выезде. Статус — RUO. Архитектура arm64, GPU Nvidia Jetson AGX.
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="agro">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="agro-logo" src="/assets/images/logo/icon_phytophthora.svg" alt="OnSiteSeq Agro логотип">
-          </div>
-        
-        
-        <span class="header">
-          OnSiteSeq Agro
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Агро-конфигурация Edge для исследовательского анализа патогенов растений и сельского хозяйства. Реализован rice; остальные направления развиваются как отдельные проверяемые пакеты знаний. RUO.
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="desktop">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="desktop-logo" src="/assets/images/logo/icon_desktop.svg" alt="OnSiteSeq Desktop логотип">
-          </div>
-        
-        
-        <span class="header">
-          OnSiteSeq Desktop
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Система управления пайплайнами Cockpit для рабочего компьютера исследователя или лаборатории. Работает автономно или в паре с Edge. Архитектура x86.
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="cloud">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="cloud-logo" src="/assets/images/logo/icon_cloud.svg" alt="OnSiteSeq Cloud логотип">
-          </div>
-        
-        
-        <span class="header">
-          OnSiteSeq Cloud
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Версия Cockpit для запуска в облачных провайдерах. Доступна по адресу cloud.onsiteseq.io. Архитектура x86.
-        </p>
-        
-      </a>
-    </li>
-
-  
+    <ul class="hgrid">
+  <li class="hcard is-live" style="--accent: #4a9eda">
+    <a class="hcard__link" href="edge">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_edge.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">OnSiteSeq Edge</span>
+        <p class="body">Автономный программно-аппаратный комплекс. Секвенирование на месте отбора образцов, в регионах крайнего севера и на выезде. Статус — RUO. Архитектура arm64, GPU Nvidia Jetson AGX.</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--live" data-i18n-badge="live">Работает</span>
+    </span>
+  </li>
+  <li class="hcard is-work" style="--accent: #558b2f">
+    <a class="hcard__link" href="agro">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_phytophthora.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">OnSiteSeq Agro</span>
+        <p class="body">Агро-конфигурация Edge для исследовательского анализа патогенов растений и сельского хозяйства. Реализован rice; остальные направления развиваются как отдельные проверяемые пакеты знаний. RUO.</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+    </span>
+  </li>
+  <li class="hcard is-work" style="--accent: #4a9eda">
+    <a class="hcard__link" href="desktop">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_desktop.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">OnSiteSeq Desktop</span>
+        <p class="body">Система управления пайплайнами Cockpit для рабочего компьютера исследователя или лаборатории. Работает автономно или в паре с Edge. Архитектура x86.</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+    </span>
+  </li>
+  <li class="hcard is-live" style="--accent: #4a9eda">
+    <a class="hcard__link" href="cloud">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_cloud.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">OnSiteSeq Cloud</span>
+        <p class="body">Версия Cockpit для запуска в облачных провайдерах. Доступна по адресу cloud.onsiteseq.io. Архитектура x86.</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--live" data-i18n-badge="live">Работает</span>
+    </span>
+  </li>
 </ul>
 
   </section>
@@ -307,92 +250,50 @@ window.addEventListener('load', function() {
 
   <section class="home-section">
     <h2 class="section-title" id="i18n-sec-projects">Реализованные пайплайны</h2>
-    <ul class="horizontal-list">
-  
-
-    <li class="card">
-      <a href="hiv">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="hiv-logo" src="/assets/images/logo/icon_hiv.svg" alt="ВИЧ логотип">
-          </div>
-        
-        
-        <span class="header">
-          ВИЧ
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Определение лекарственной устойчивости и субтипа ВИЧ-1. Капсулы CAPS-2026-00033 (ONT) и CAPS-2026-00034 (Sanger).
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="tuberculosis">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="tuberculosis-logo" src="/assets/images/logo/tub.png" alt="Туберкулёз логотип">
-          </div>
-        
-        
-        <span class="header">
-          Туберкулёз
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Определение лекарственной устойчивости и линий Mycobacterium tuberculosis. Капсула CAPS-2026-00005.
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="magnaporthe">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="magnaporthe-logo" src="/assets/images/logo/icon_magnaporthe.svg" alt="Пирикуляриоз риса (Magnaporthe oryzae) логотип">
-          </div>
-        
-        
-        <span class="header">
-          Пирикуляриоз риса (Magnaporthe oryzae)
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Экспресс-диагностика пирикуляриоза и фунгицидной резистентности в поле — мультиплексная панель 5 локусов, дообученная под P. oryzae модель Clair3 (капсула CAPS-2026-00016), AVR-профиль расы. Публикация BPPB-2026 (РИНЦ)
-        </p>
-        
-      </a>
-    </li>
-
-  
+    <ul class="hgrid">
+  <li class="hcard is-caps is-multi" style="--accent: #7e57c2">
+    <a class="hcard__link" href="hiv">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_hiv.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">ВИЧ</span>
+        <p class="body">Определение лекарственной устойчивости и субтипа ВИЧ-1. Капсулы CAPS-2026-00033 (ONT) и CAPS-2026-00034 (Sanger).</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00033" title="OnSiteSeq Caps · CAPS-2026-00033">CAPS-2026-00033</a>
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00034" title="OnSiteSeq Caps · CAPS-2026-00034">CAPS-2026-00034</a>
+    </span>
+  </li>
+  <li class="hcard is-caps" style="--accent: #b08d57">
+    <a class="hcard__link" href="tuberculosis">
+      <span class="hcard__art">
+        <img class="is-tile" src="/assets/images/logo/tub.png" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Туберкулёз</span>
+        <p class="body">Определение лекарственной устойчивости и линий Mycobacterium tuberculosis. Капсула CAPS-2026-00005.</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00005" title="OnSiteSeq Caps · CAPS-2026-00005">CAPS-2026-00005</a>
+    </span>
+  </li>
+  <li class="hcard is-caps" style="--accent: #b8912a">
+    <a class="hcard__link" href="magnaporthe">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_magnaporthe.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Пирикуляриоз риса (Magnaporthe oryzae)</span>
+        <p class="body">Экспресс-диагностика пирикуляриоза и фунгицидной резистентности в поле — мультиплексная панель 5 локусов, дообученная под P. oryzae модель Clair3 (капсула CAPS-2026-00016), AVR-профиль расы. Публикация BPPB-2026 (РИНЦ)</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00016" title="OnSiteSeq Caps · CAPS-2026-00016">CAPS-2026-00016</a>
+    </span>
+  </li>
 </ul>
 
   </section>
@@ -401,36 +302,21 @@ window.addEventListener('load', function() {
 
   <section class="home-section">
     <h2 class="section-title" id="i18n-sec-oncology">Онкология. Пайплайны в работе.</h2>
-    <ul class="horizontal-list">
-  
-
-    <li class="card">
-      <a href="hpv">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="hpv-logo" src="/assets/images/logo/icon_hpv.svg" alt="Вирус папилломы человека (ВПЧ) логотип">
-          </div>
-        
-        
-        <span class="header">
-          Вирус папилломы человека (ВПЧ)
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Генотипирование ВПЧ высокого риска, определение статуса интеграции в геном и метилирование-триаж для профилактики рака шейки матки — от главной причины к ключевому элементу профилактики
-        </p>
-        
-      </a>
-    </li>
-
-  
+    <ul class="hgrid">
+  <li class="hcard is-work" style="--accent: #6b5ce7">
+    <a class="hcard__link" href="hpv">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_hpv.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Вирус папилломы человека (ВПЧ)</span>
+        <p class="body">Генотипирование ВПЧ высокого риска, определение статуса интеграции в геном и метилирование-триаж для профилактики рака шейки матки — от главной причины к ключевому элементу профилактики</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+    </span>
+  </li>
 </ul>
 
   </section>
@@ -439,512 +325,261 @@ window.addEventListener('load', function() {
 
   <section class="home-section">
     <h2 class="section-title" id="i18n-sec-old">Пайплайны в работе. Медицинские исследования (RUO).</h2>
-    <ul class="horizontal-list">
-  
-
-    <li class="card">
-      <a href="syphilis">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="syphilis-logo" src="/assets/images/logo/icon_syphilis.svg" alt="Сифилис логотип">
-          </div>
-        
-        
-        <span class="header">
-          Сифилис
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Определение макролидной резистентности и генотипирование Treponema pallidum
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="acinetobacter">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="acinetobacter-logo" src="/assets/images/logo/acinetobacter.png" alt="Acinetobacter baumannii (CRAB) логотип">
-          </div>
-        
-        
-        <span class="header">
-          Acinetobacter baumannii (CRAB)
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Полный профиль AMR и детекция карбапенемаз (OXA-23, NDM, VIM) — приоритетный патоген ВОЗ категории «критический», главная угроза ОРИТ. В облаке по изоляту — капсула CAPS-2026-00026, без промоторных вставок ISAba1.
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="pseudomonas">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="pseudomonas-logo" src="/assets/images/logo/pseudomonas.png" alt="Pseudomonas aeruginosa (CRPA) логотип">
-          </div>
-        
-        
-        <span class="header">
-          Pseudomonas aeruginosa (CRPA)
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Полный AMR-профиль, детекция МБЛ (VIM, NDM) и насосов эффлюкса (MexAB) — мастер адаптации, ключевой патоген ОРИТ и муковисцидоза. В облаке по изоляту — капсула CAPS-2026-00026, по сборке — CAPS-2026-00044 (oprD, эффлюкс, AmpC: потеря функции и вставки IS).
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="chlamydia">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="chlamydia-logo" src="/assets/images/logo/chlamydia.png" alt="Хламидиоз (C. trachomatis) логотип">
-          </div>
-        
-        
-        <span class="header">
-          Хламидиоз (C. trachomatis)
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Генотипирование сероваров (A–L) и определение резистентности к макролидам и фторхинолонам — самая распространённая бактериальная ИППП в мире
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="mycoplasma">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="mycoplasma-logo" src="/assets/images/logo/icon_mycoplasma.svg" alt="Микоплазмоз (M. genitalium) логотип">
-          </div>
-        
-        
-        <span class="header">
-          Микоплазмоз (M. genitalium)
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Генетические маркеры резистентности Mycoplasma genitalium к макролидам и фторхинолонам — быстро развивающаяся МЛУ, часто пропускаемый возбудитель ИППП
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="hbv">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="hbv-logo" src="/assets/images/logo/icon_hbv.svg" alt="Гепатит B (HBV) логотип">
-          </div>
-        
-        
-        <span class="header">
-          Гепатит B (HBV)
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Генотипирование HBV (A–J), мутации резистентности в полимеразе (YMDD), HBeAg-статус и маркеры риска рака печени — из одного анализа
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="hvkp">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="hvkp-logo" src="/assets/images/logo/icon_hvkp.svg" alt="Гипервирулентная клебсиелла (hvKP) логотип">
-          </div>
-        
-        
-        <span class="header">
-          Гипервирулентная клебсиелла (hvKP)
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Маркеры вирулентности (rmpA, iucA, peg-344), капсульные типы K1/K2 и конвергенция с карбапенем-резистентностью — абсцесс печени и метастатические инфекции. В облаке по изоляту — капсулы CAPS-2026-00026 и CAPS-2026-00027 (пангеном).
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="sfts">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="sfts-logo" src="/assets/images/logo/icon_sfts.svg" alt="СТЛТ (SFTS, Dabie bandavirus) логотип">
-          </div>
-        
-        
-        <span class="header">
-          СТЛТ (SFTS, Dabie bandavirus)
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          mNGS на месте отбора проб для вируса тяжёлой лихорадки с тромбоцитопенией — сегментный анализ L/M/S и дифференциация геморрагических лихорадок в эндемичных районах
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="thalassemia">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="thalassemia-logo" src="/assets/images/logo/icon_thalassemia.svg" alt="Талассемия (HBA/HBB) логотип">
-          </div>
-        
-        
-        <span class="header">
-          Талассемия (HBA/HBB)
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Один тест вместо gap-PCR + MLPA + Sanger: делеции α-кластера, мутации HBB и фазирование cis/trans на длинных прочтениях — исследовательский анализ для задач скрининга носительства (RUO)
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="sarscov2">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="sarscov2-logo" src="/assets/images/logo/icon_sarscov2.svg" alt="Коронавирус SARS-COV-2 логотип">
-          </div>
-        
-        
-        <span class="header">
-          Коронавирус SARS-COV-2
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Определение варианта (субтипа) и устойчивости к противовирусным препаратам
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="flu">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="flu-logo" src="/assets/images/logo/icon_flu.svg" alt="ОРВИ (вирусные возбудители) логотип">
-          </div>
-        
-        
-        <span class="header">
-          ОРВИ (вирусные возбудители)
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Метагеномная идентификация вирусных возбудителей ОРВИ — грипп A/B, RSV, риновирус, коронавирусы, аденовирус и др.
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="cold">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="cold-logo" src="/assets/images/logo/icon_cold.svg" alt="ОРЗ (бактериальные возбудители) логотип">
-          </div>
-        
-        
-        <span class="header">
-          ОРЗ (бактериальные возбудители)
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Метагеномная идентификация бактериальных возбудителей ОРЗ и их устойчивости к антибиотикам — S. pneumoniae, H. influenzae, K. pneumoniae и др.
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="haemophilus">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="haemophilus-logo" src="/assets/images/logo/icon_haemophilus.svg" alt="Палочка Пфайфера (H. influenzae) логотип">
-          </div>
-        
-        
-        <span class="header">
-          Палочка Пфайфера (H. influenzae)
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          BLNAR через мутации ftsI (PBP3), которую не видит ПЦР на β-лактамазу, серотипирование a–f/NTHi и дифференциация от H. haemolyticus — отит, ХОБЛ, эпиглоттит. В облаке по изоляту — капсула CAPS-2026-00026, без серотипа.
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="microbiome">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="microbiome-logo" src="/assets/images/logo/icon_microbiome.svg" alt="Микробиом кишечника логотип">
-          </div>
-        
-        
-        <span class="header">
-          Микробиом кишечника
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          По следам HMP и MetaHIT: full-length 16S до вида, профиль до/после FMT при рецидиве C. difficile, резистом ОРИТ — энтеротипы и функции вместо списка родов
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="vaginal">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="vaginal-logo" src="/assets/images/logo/icon_vaginal.svg" alt="Вагинальный микробиом логотип">
-          </div>
-        
-        
-        <span class="header">
-          Вагинальный микробиом
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          CST-типирование и L. crispatus vs L. iners на полноразмерном 16S — предиктор преждевременных родов и рецидивов бактериального вагиноза
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="plasmodium">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="plasmodium-logo" src="/assets/images/logo/icon_plasmodium.png" alt="Малярия логотип">
-          </div>
-        
-        
-        <span class="header">
-          Малярия
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Профиль устойчивости P. falciparum (артемизинин, ACT-партнёры), видовая идентификация и делеции hrp2/hrp3 — верификация завозных случаев
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="influenza">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="influenza-logo" src="/assets/images/logo/icon_influenza.png" alt="Грипп логотип">
-          </div>
-        
-        
-        <span class="header">
-          Грипп
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Субтипирование, реассортация сегментов (антигенный сдвиг) и устойчивость к противовирусным — мониторинг штаммов гриппа
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="helicobacter">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="helicobacter-logo" src="/assets/images/logo/icon_helicobacter.png" alt="Helicobacter pylori логотип">
-          </div>
-        
-        
-        <span class="header">
-          Helicobacter pylori
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Профиль устойчивости и вирулентности (cagA/vacA) H. pylori из биоптата за день — для исследований резистентности к эрадикационным схемам (RUO)
-        </p>
-        
-      </a>
-    </li>
-
-  
+    <ul class="hgrid">
+  <li class="hcard is-work" style="--accent: #5e35b1">
+    <a class="hcard__link" href="syphilis">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_syphilis.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Сифилис</span>
+        <p class="body">Определение макролидной резистентности и генотипирование Treponema pallidum</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+    </span>
+  </li>
+  <li class="hcard is-caps" style="--accent: #e08a1e">
+    <a class="hcard__link" href="acinetobacter">
+      <span class="hcard__art">
+        <img class="is-tile" src="/assets/images/logo/acinetobacter.png" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Acinetobacter baumannii (CRAB)</span>
+        <p class="body">Полный профиль AMR и детекция карбапенемаз (OXA-23, NDM, VIM) — приоритетный патоген ВОЗ категории «критический», главная угроза ОРИТ. В облаке по изоляту — капсула CAPS-2026-00026, без промоторных вставок ISAba1.</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00026" title="OnSiteSeq Caps · CAPS-2026-00026">CAPS-2026-00026</a>
+    </span>
+  </li>
+  <li class="hcard is-caps is-multi" style="--accent: #26a69a">
+    <a class="hcard__link" href="pseudomonas">
+      <span class="hcard__art">
+        <img class="is-tile" src="/assets/images/logo/pseudomonas.png" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Pseudomonas aeruginosa (CRPA)</span>
+        <p class="body">Полный AMR-профиль, детекция МБЛ (VIM, NDM) и насосов эффлюкса (MexAB) — мастер адаптации, ключевой патоген ОРИТ и муковисцидоза. В облаке по изоляту — капсула CAPS-2026-00026, по сборке — CAPS-2026-00044 (oprD, эффлюкс, AmpC: потеря функции и вставки IS).</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00044" title="OnSiteSeq Caps · CAPS-2026-00044">CAPS-2026-00044</a>
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00026" title="OnSiteSeq Caps · CAPS-2026-00026">CAPS-2026-00026</a>
+    </span>
+  </li>
+  <li class="hcard is-work" style="--accent: #9575cd">
+    <a class="hcard__link" href="chlamydia">
+      <span class="hcard__art">
+        <img class="is-tile" src="/assets/images/logo/chlamydia.png" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Хламидиоз (C. trachomatis)</span>
+        <p class="body">Генотипирование сероваров (A–L) и определение резистентности к макролидам и фторхинолонам — самая распространённая бактериальная ИППП в мире</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+    </span>
+  </li>
+  <li class="hcard is-work" style="--accent: #8e24aa">
+    <a class="hcard__link" href="mycoplasma">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_mycoplasma.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Микоплазмоз (M. genitalium)</span>
+        <p class="body">Генетические маркеры резистентности Mycoplasma genitalium к макролидам и фторхинолонам — быстро развивающаяся МЛУ, часто пропускаемый возбудитель ИППП</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+    </span>
+  </li>
+  <li class="hcard is-work" style="--accent: #e65100">
+    <a class="hcard__link" href="hbv">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_hbv.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Гепатит B (HBV)</span>
+        <p class="body">Генотипирование HBV (A–J), мутации резистентности в полимеразе (YMDD), HBeAg-статус и маркеры риска рака печени — из одного анализа</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+    </span>
+  </li>
+  <li class="hcard is-caps is-multi" style="--accent: #4db6ac">
+    <a class="hcard__link" href="hvkp">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_hvkp.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Гипервирулентная клебсиелла (hvKP)</span>
+        <p class="body">Маркеры вирулентности (rmpA, iucA, peg-344), капсульные типы K1/K2 и конвергенция с карбапенем-резистентностью — абсцесс печени и метастатические инфекции. В облаке по изоляту — капсулы CAPS-2026-00026 и CAPS-2026-00027 (пангеном).</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00027" title="OnSiteSeq Caps · CAPS-2026-00027">CAPS-2026-00027</a>
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00026" title="OnSiteSeq Caps · CAPS-2026-00026">CAPS-2026-00026</a>
+    </span>
+  </li>
+  <li class="hcard is-work" style="--accent: #7b1fa2">
+    <a class="hcard__link" href="sfts">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_sfts.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">СТЛТ (SFTS, Dabie bandavirus)</span>
+        <p class="body">mNGS на месте отбора проб для вируса тяжёлой лихорадки с тромбоцитопенией — сегментный анализ L/M/S и дифференциация геморрагических лихорадок в эндемичных районах</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+    </span>
+  </li>
+  <li class="hcard is-work" style="--accent: #ffab00">
+    <a class="hcard__link" href="thalassemia">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_thalassemia.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Талассемия (HBA/HBB)</span>
+        <p class="body">Один тест вместо gap-PCR + MLPA + Sanger: делеции α-кластера, мутации HBB и фазирование cis/trans на длинных прочтениях — исследовательский анализ для задач скрининга носительства (RUO)</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+    </span>
+  </li>
+  <li class="hcard is-work" style="--accent: #bf360c">
+    <a class="hcard__link" href="sarscov2">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_sarscov2.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Коронавирус SARS-COV-2</span>
+        <p class="body">Определение варианта (субтипа) и устойчивости к противовирусным препаратам</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+    </span>
+  </li>
+  <li class="hcard is-work" style="--accent: #283593">
+    <a class="hcard__link" href="flu">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_flu.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">ОРВИ (вирусные возбудители)</span>
+        <p class="body">Метагеномная идентификация вирусных возбудителей ОРВИ — грипп A/B, RSV, риновирус, коронавирусы, аденовирус и др.</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+    </span>
+  </li>
+  <li class="hcard is-work" style="--accent: #7b1fa2">
+    <a class="hcard__link" href="cold">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_cold.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">ОРЗ (бактериальные возбудители)</span>
+        <p class="body">Метагеномная идентификация бактериальных возбудителей ОРЗ и их устойчивости к антибиотикам — S. pneumoniae, H. influenzae, K. pneumoniae и др.</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+    </span>
+  </li>
+  <li class="hcard is-caps" style="--accent: #7b1fa2">
+    <a class="hcard__link" href="haemophilus">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_haemophilus.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Палочка Пфайфера (H. influenzae)</span>
+        <p class="body">BLNAR через мутации ftsI (PBP3), которую не видит ПЦР на β-лактамазу, серотипирование a–f/NTHi и дифференциация от H. haemolyticus — отит, ХОБЛ, эпиглоттит. В облаке по изоляту — капсула CAPS-2026-00026, без серотипа.</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00026" title="OnSiteSeq Caps · CAPS-2026-00026">CAPS-2026-00026</a>
+    </span>
+  </li>
+  <li class="hcard is-work" style="--accent: #e65100">
+    <a class="hcard__link" href="microbiome">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_microbiome.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Микробиом кишечника</span>
+        <p class="body">По следам HMP и MetaHIT: full-length 16S до вида, профиль до/после FMT при рецидиве C. difficile, резистом ОРИТ — энтеротипы и функции вместо списка родов</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+    </span>
+  </li>
+  <li class="hcard is-work" style="--accent: #26a69a">
+    <a class="hcard__link" href="vaginal">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_vaginal.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Вагинальный микробиом</span>
+        <p class="body">CST-типирование и L. crispatus vs L. iners на полноразмерном 16S — предиктор преждевременных родов и рецидивов бактериального вагиноза</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+    </span>
+  </li>
+  <li class="hcard is-work" style="--accent: #7e57c2">
+    <a class="hcard__link" href="plasmodium">
+      <span class="hcard__art">
+        <img class="is-tile" src="/assets/images/logo/icon_plasmodium.png" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Малярия</span>
+        <p class="body">Профиль устойчивости P. falciparum (артемизинин, ACT-партнёры), видовая идентификация и делеции hrp2/hrp3 — верификация завозных случаев</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+    </span>
+  </li>
+  <li class="hcard is-work" style="--accent: #3f6fd8">
+    <a class="hcard__link" href="influenza">
+      <span class="hcard__art">
+        <img class="is-tile" src="/assets/images/logo/icon_influenza.png" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Грипп</span>
+        <p class="body">Субтипирование, реассортация сегментов (антигенный сдвиг) и устойчивость к противовирусным — мониторинг штаммов гриппа</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+    </span>
+  </li>
+  <li class="hcard is-work" style="--accent: #5c6bc0">
+    <a class="hcard__link" href="helicobacter">
+      <span class="hcard__art">
+        <img class="is-tile" src="/assets/images/logo/icon_helicobacter.png" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Helicobacter pylori</span>
+        <p class="body">Профиль устойчивости и вирулентности (cagA/vacA) H. pylori из биоптата за день — для исследований резистентности к эрадикационным схемам (RUO)</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+    </span>
+  </li>
 </ul>
 
   </section>
@@ -953,176 +588,91 @@ window.addEventListener('load', function() {
 
   <section class="home-section">
     <h2 class="section-title" id="i18n-sec-clostridia">Пайплайны в работе. Медицинские исследования (RUO). Вселенная клостридий.</h2>
-    <ul class="horizontal-list">
-  
-
-    <li class="card">
-      <a href="cdifficile">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="cdifficile-logo" src="/assets/images/logo/icon_cdifficile.svg" alt="Клостридии (C. difficile) логотип">
-          </div>
-        
-        
-        <span class="header">
-          Клостридии (C. difficile)
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Определение лекарственной устойчивости и токсигенности Clostridioides difficile — возбудитель антибиотик-ассоциированного колита. В облаке по изоляту — капсула CAPS-2026-00026, без токсинотипа.
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="perfringens">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="perfringens-logo" src="/assets/images/logo/icon_perfringens.svg" alt="Газовая гангрена (C. perfringens) логотип">
-          </div>
-        
-        
-        <span class="header">
-          Газовая гангрена (C. perfringens)
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Токсинотипирование (cpa/cpb/etx/cpe/netB) и AMR-профиль Clostridium perfringens за часы — при мионекрозе счёт идёт на часы: ~15 см/час, летальность без лечения до 100%
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="botulinum">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="botulinum-logo" src="/assets/images/logo/icon_botulinum.svg" alt="Ботулизм (C. botulinum) логотип">
-          </div>
-        
-        
-        <span class="header">
-          Ботулизм (C. botulinum)
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Детекция bont A–G и серотипирование за часы — самый сильный яд из известных; антитоксин эффективен только при раннем введении
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="sordellii">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="sordellii-logo" src="/assets/images/logo/icon_sordellii.svg" alt="Токсический шок (P. sordellii и C. septicum) логотип">
-          </div>
-        
-        
-        <span class="header">
-          Токсический шок (P. sordellii и C. septicum)
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Шок без лихорадки после родов и спонтанная гангрена — маркер скрытого рака — детекция tcsL/tcsH и csa из крови и ткани за часы
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="novyi">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="novyi-logo" src="/assets/images/logo/icon_novyi.svg" alt="Онколитик C. novyi-NT логотип">
-          </div>
-        
-        
-        <span class="header">
-          Онколитик C. novyi-NT
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Онколитические клостридии — геномный QC штамма и мониторинг прорастания спор в гипоксичном ядре опухоли
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="chauvoei">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="chauvoei-logo" src="/assets/images/logo/icon_chauvoei.svg" alt="Эмкар КРС (C. chauvoei) логотип">
-          </div>
-        
-        
-        <span class="header">
-          Эмкар КРС (C. chauvoei)
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Эмфизематозный карбункул — полевая дифференциация от сибирской язвы, детекция cctA, молекулярная эпидемиология вспышек
-        </p>
-        
-      </a>
-    </li>
-
-  
+    <ul class="hgrid">
+  <li class="hcard is-caps" style="--accent: #388e3c">
+    <a class="hcard__link" href="cdifficile">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_cdifficile.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Клостридии (C. difficile)</span>
+        <p class="body">Определение лекарственной устойчивости и токсигенности Clostridioides difficile — возбудитель антибиотик-ассоциированного колита. В облаке по изоляту — капсула CAPS-2026-00026, без токсинотипа.</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00026" title="OnSiteSeq Caps · CAPS-2026-00026">CAPS-2026-00026</a>
+    </span>
+  </li>
+  <li class="hcard is-work" style="--accent: #7e57c2">
+    <a class="hcard__link" href="perfringens">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_perfringens.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Газовая гангрена (C. perfringens)</span>
+        <p class="body">Токсинотипирование (cpa/cpb/etx/cpe/netB) и AMR-профиль Clostridium perfringens за часы — при мионекрозе счёт идёт на часы: ~15 см/час, летальность без лечения до 100%</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+    </span>
+  </li>
+  <li class="hcard is-work" style="--accent: #0288d1">
+    <a class="hcard__link" href="botulinum">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_botulinum.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Ботулизм (C. botulinum)</span>
+        <p class="body">Детекция bont A–G и серотипирование за часы — самый сильный яд из известных; антитоксин эффективен только при раннем введении</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+    </span>
+  </li>
+  <li class="hcard is-work" style="--accent: #f57f17">
+    <a class="hcard__link" href="sordellii">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_sordellii.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Токсический шок (P. sordellii и C. septicum)</span>
+        <p class="body">Шок без лихорадки после родов и спонтанная гангрена — маркер скрытого рака — детекция tcsL/tcsH и csa из крови и ткани за часы</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+    </span>
+  </li>
+  <li class="hcard is-work" style="--accent: #f57f17">
+    <a class="hcard__link" href="novyi">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_novyi.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Онколитик C. novyi-NT</span>
+        <p class="body">Онколитические клостридии — геномный QC штамма и мониторинг прорастания спор в гипоксичном ядре опухоли</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+    </span>
+  </li>
+  <li class="hcard is-work" style="--accent: #b71c1c">
+    <a class="hcard__link" href="chauvoei">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_chauvoei.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Эмкар КРС (C. chauvoei)</span>
+        <p class="body">Эмфизематозный карбункул — полевая дифференциация от сибирской язвы, детекция cctA, молекулярная эпидемиология вспышек</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+    </span>
+  </li>
 </ul>
 
   </section>
@@ -1131,204 +681,105 @@ window.addEventListener('load', function() {
 
   <section class="home-section">
     <h2 class="section-title" id="i18n-sec-candida">Пайплайны в работе. Медицинские исследования (RUO). Вселенная дрожжевых грибов.</h2>
-    <ul class="horizontal-list">
-  
-
-    <li class="card">
-      <a href="albicans">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="albicans-logo" src="/assets/images/logo/icon_albicans.svg" alt="Candida albicans логотип">
-          </div>
-        
-        
-        <span class="header">
-          Candida albicans
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Азольная (ERG11, TAC1, эффлюкс) и эхинокандиновая (FKS1) резистентность + анеуплоидии (изохромосома 5L) — SNV, CNV и структурные варианты в одном запуске на длинных прочтениях
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="auris">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="auris-logo" src="/assets/images/logo/icon_auris.svg" alt="Супергриб Candida auris логотип">
-          </div>
-        
-        
-        <span class="header">
-          Супергриб Candida auris
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Молекулярная идентификация (фенотип ошибается), определение клады I–VI, MDR-профиль и отслеживание внутрибольничных вспышек по SNP
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="glabrata">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="glabrata-logo" src="/assets/images/logo/icon_glabrata.svg" alt="Candida glabrata (Nakaseomyces) логотип">
-          </div>
-        
-        
-        <span class="header">
-          Candida glabrata (Nakaseomyces)
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Эволюция резистентности во время терапии — PDR1, горячие точки FKS1/FKS2, мутаторный фенотип MSH2; мониторинг серийных изолятов
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="parapsilosis">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="parapsilosis-logo" src="/assets/images/logo/icon_parapsilosis.svg" alt="Candida parapsilosis логотип">
-          </div>
-        
-        
-        <span class="header">
-          Candida parapsilosis
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Вспышки в неонатальных ОРИТ и катетер-ассоциированная кандидемия — детекция ERG11 Y132F и SNP-трассировка источника (руки персонала, оборудование)
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="tropicalis">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="tropicalis-logo" src="/assets/images/logo/icon_tropicalis.svg" alt="Candida tropicalis и C. krusei логотип">
-          </div>
-        
-        
-        <span class="header">
-          Candida tropicalis и C. krusei
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Азиатские азоль-резистентные клоны tropicalis (ERG11 Y132F/A395T) и врождённая флуконазол-резистентность krusei — видовая идентификация решает стартовую терапию
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="malassezia">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="malassezia-logo" src="/assets/images/logo/icon_malassezia.svg" alt="Malassezia (липофильные дрожжи) логотип">
-          </div>
-        
-        
-        <span class="header">
-          Malassezia (липофильные дрожжи)
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Фунгемии NICU у детей на липидных эмульсиях, зоонозные вспышки M. pachydermatis с собак — культура мучительна (агар Dixon), молекулярная идентификация и SNP-трассировка решают
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="cryptococcus">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="cryptococcus-logo" src="/assets/images/logo/icon_cryptococcus.svg" alt="Cryptococcus neoformans / gattii логотип">
-          </div>
-        
-        
-        <span class="header">
-          Cryptococcus neoformans / gattii
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Криптококковый менингит — до 19% ВИЧ-смертности: видовая дифференциация neoformans/gattii, типы VNI–VNIV/VGI–VGIV и азольная гетерорезистентность через дисомию хромосомы 1
-        </p>
-        
-      </a>
-    </li>
-
-  
+    <ul class="hgrid">
+  <li class="hcard is-work" style="--accent: #b34700">
+    <a class="hcard__link" href="albicans">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_albicans.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Candida albicans</span>
+        <p class="body">Азольная (ERG11, TAC1, эффлюкс) и эхинокандиновая (FKS1) резистентность + анеуплоидии (изохромосома 5L) — SNV, CNV и структурные варианты в одном запуске на длинных прочтениях</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+    </span>
+  </li>
+  <li class="hcard is-work" style="--accent: #e65100">
+    <a class="hcard__link" href="auris">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_auris.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Супергриб Candida auris</span>
+        <p class="body">Молекулярная идентификация (фенотип ошибается), определение клады I–VI, MDR-профиль и отслеживание внутрибольничных вспышек по SNP</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+    </span>
+  </li>
+  <li class="hcard is-work" style="--accent: #8e24aa">
+    <a class="hcard__link" href="glabrata">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_glabrata.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Candida glabrata (Nakaseomyces)</span>
+        <p class="body">Эволюция резистентности во время терапии — PDR1, горячие точки FKS1/FKS2, мутаторный фенотип MSH2; мониторинг серийных изолятов</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+    </span>
+  </li>
+  <li class="hcard is-work" style="--accent: #f57f17">
+    <a class="hcard__link" href="parapsilosis">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_parapsilosis.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Candida parapsilosis</span>
+        <p class="body">Вспышки в неонатальных ОРИТ и катетер-ассоциированная кандидемия — детекция ERG11 Y132F и SNP-трассировка источника (руки персонала, оборудование)</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+    </span>
+  </li>
+  <li class="hcard is-work" style="--accent: #f57f17">
+    <a class="hcard__link" href="tropicalis">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_tropicalis.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Candida tropicalis и C. krusei</span>
+        <p class="body">Азиатские азоль-резистентные клоны tropicalis (ERG11 Y132F/A395T) и врождённая флуконазол-резистентность krusei — видовая идентификация решает стартовую терапию</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+    </span>
+  </li>
+  <li class="hcard is-work" style="--accent: #a05a12">
+    <a class="hcard__link" href="malassezia">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_malassezia.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Malassezia (липофильные дрожжи)</span>
+        <p class="body">Фунгемии NICU у детей на липидных эмульсиях, зоонозные вспышки M. pachydermatis с собак — культура мучительна (агар Dixon), молекулярная идентификация и SNP-трассировка решают</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+    </span>
+  </li>
+  <li class="hcard is-work" style="--accent: #8d6e63">
+    <a class="hcard__link" href="cryptococcus">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_cryptococcus.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Cryptococcus neoformans / gattii</span>
+        <p class="body">Криптококковый менингит — до 19% ВИЧ-смертности: видовая дифференциация neoformans/gattii, типы VNI–VNIV/VGI–VGIV и азольная гетерорезистентность через дисомию хромосомы 1</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+    </span>
+  </li>
 </ul>
 
   </section>
@@ -1337,204 +788,105 @@ window.addEventListener('load', function() {
 
   <section class="home-section">
     <h2 class="section-title" id="i18n-sec-cocci">Пайплайны в работе. Медицинские исследования (RUO). Вселенная кокков.</h2>
-    <ul class="horizontal-list">
-  
-
-    <li class="card">
-      <a href="staphylococcus">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="staphylococcus-logo" src="/assets/images/logo/icon_staphylococcus.svg" alt="Золотистый стафилококк (S. aureus) логотип">
-          </div>
-        
-        
-        <span class="header">
-          Золотистый стафилококк (S. aureus)
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Определение MRSA/VRSA и полного профиля AMR Staphylococcus aureus — ведущего возбудителя нозокомиальных инфекций. В облаке по изоляту — капсула CAPS-2026-00026.
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="pneumoniae">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="pneumoniae-logo" src="/assets/images/logo/icon_pneumoniae.svg" alt="Пневмококк (S. pneumoniae) логотип">
-          </div>
-        
-        
-        <span class="header">
-          Пневмококк (S. pneumoniae)
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Мозаичные pbp2x/pbp2b/pbp1a и серотипирование по cps-локусу: вакцинный эскейп (19A, 22F, 33F) и пенициллин-резистентность, которые фенотип не предсказывает. В облаке по изоляту — капсула CAPS-2026-00026, без серотипа.
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="pyogenes">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="pyogenes-logo" src="/assets/images/logo/icon_pyogenes.svg" alt="Стрептококк группы A (S. pyogenes) логотип">
-          </div>
-        
-        
-        <span class="header">
-          Стрептококк группы A (S. pyogenes)
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          emm-типирование вместо Сэнжера, суперантигены speA/speC/ssa и макролидная резистентность (ermB/mefA) — от ангины до некротического фасциита. В облаке по изоляту — капсула CAPS-2026-00026, без emm-типа.
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="agalactiae">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="agalactiae-logo" src="/assets/images/logo/icon_agalactiae.svg" alt="Стрептококк группы B (S. agalactiae) логотип">
-          </div>
-        
-        
-        <span class="header">
-          Стрептококк группы B (S. agalactiae)
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Исследовательский анализ GBS за часы вместо 18–48 ч культуры (RUO) — серотипы, клон CC17 и маркеры резистентности при аллергии на пенициллин. В облаке по изоляту — капсула CAPS-2026-00026, без серотипа.
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="gonorrhoeae">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="gonorrhoeae-logo" src="/assets/images/logo/icon_gonorrhoeae.svg" alt="Гонорея (N. gonorrhoeae) логотип">
-          </div>
-        
-        
-        <span class="header">
-          Гонорея (N. gonorrhoeae)
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Определение лекарственной устойчивости Neisseria gonorrhoeae — приоритетный патоген ВОЗ по АМР. В облаке по изоляту — капсула CAPS-2026-00026.
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="meningitidis">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="meningitidis-logo" src="/assets/images/logo/icon_meningitidis.svg" alt="Менингококк (N. meningitidis) логотип">
-          </div>
-        
-        
-        <span class="header">
-          Менингококк (N. meningitidis)
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Серогруппирование и определение резистентности Neisseria meningitidis на месте отбора проб — молниеносный менингит, где каждый час критичен. В облаке по изоляту — капсула CAPS-2026-00026, без серогруппы.
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="faecium">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="faecium-logo" src="/assets/images/logo/icon_faecium.svg" alt="Ванкомицин-резистентный энтерококк (E. faecium) логотип">
-          </div>
-        
-        
-        <span class="header">
-          Ванкомицин-резистентный энтерококк (E. faecium)
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          vanA/vanB с резолюцией плазмидного контекста Tn1546 на длинных прочтениях — трассировка вспышек ОРИТ и генотипические маркеры резистентности. В облаке по изоляту — капсула CAPS-2026-00026, без плазмидного контекста.
-        </p>
-        
-      </a>
-    </li>
-
-  
+    <ul class="hgrid">
+  <li class="hcard is-caps" style="--accent: #e65100">
+    <a class="hcard__link" href="staphylococcus">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_staphylococcus.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Золотистый стафилококк (S. aureus)</span>
+        <p class="body">Определение MRSA/VRSA и полного профиля AMR Staphylococcus aureus — ведущего возбудителя нозокомиальных инфекций. В облаке по изоляту — капсула CAPS-2026-00026.</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00026" title="OnSiteSeq Caps · CAPS-2026-00026">CAPS-2026-00026</a>
+    </span>
+  </li>
+  <li class="hcard is-caps" style="--accent: #0d47a1">
+    <a class="hcard__link" href="pneumoniae">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_pneumoniae.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Пневмококк (S. pneumoniae)</span>
+        <p class="body">Мозаичные pbp2x/pbp2b/pbp1a и серотипирование по cps-локусу: вакцинный эскейп (19A, 22F, 33F) и пенициллин-резистентность, которые фенотип не предсказывает. В облаке по изоляту — капсула CAPS-2026-00026, без серотипа.</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00026" title="OnSiteSeq Caps · CAPS-2026-00026">CAPS-2026-00026</a>
+    </span>
+  </li>
+  <li class="hcard is-caps" style="--accent: #ec407a">
+    <a class="hcard__link" href="pyogenes">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_pyogenes.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Стрептококк группы A (S. pyogenes)</span>
+        <p class="body">emm-типирование вместо Сэнжера, суперантигены speA/speC/ssa и макролидная резистентность (ermB/mefA) — от ангины до некротического фасциита. В облаке по изоляту — капсула CAPS-2026-00026, без emm-типа.</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00026" title="OnSiteSeq Caps · CAPS-2026-00026">CAPS-2026-00026</a>
+    </span>
+  </li>
+  <li class="hcard is-caps" style="--accent: #0d47a1">
+    <a class="hcard__link" href="agalactiae">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_agalactiae.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Стрептококк группы B (S. agalactiae)</span>
+        <p class="body">Исследовательский анализ GBS за часы вместо 18–48 ч культуры (RUO) — серотипы, клон CC17 и маркеры резистентности при аллергии на пенициллин. В облаке по изоляту — капсула CAPS-2026-00026, без серотипа.</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00026" title="OnSiteSeq Caps · CAPS-2026-00026">CAPS-2026-00026</a>
+    </span>
+  </li>
+  <li class="hcard is-caps" style="--accent: #c0392b">
+    <a class="hcard__link" href="gonorrhoeae">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_gonorrhoeae.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Гонорея (N. gonorrhoeae)</span>
+        <p class="body">Определение лекарственной устойчивости Neisseria gonorrhoeae — приоритетный патоген ВОЗ по АМР. В облаке по изоляту — капсула CAPS-2026-00026.</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00026" title="OnSiteSeq Caps · CAPS-2026-00026">CAPS-2026-00026</a>
+    </span>
+  </li>
+  <li class="hcard is-caps" style="--accent: #26a69a">
+    <a class="hcard__link" href="meningitidis">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_meningitidis.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Менингококк (N. meningitidis)</span>
+        <p class="body">Серогруппирование и определение резистентности Neisseria meningitidis на месте отбора проб — молниеносный менингит, где каждый час критичен. В облаке по изоляту — капсула CAPS-2026-00026, без серогруппы.</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00026" title="OnSiteSeq Caps · CAPS-2026-00026">CAPS-2026-00026</a>
+    </span>
+  </li>
+  <li class="hcard is-caps" style="--accent: #bf360c">
+    <a class="hcard__link" href="faecium">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_faecium.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Ванкомицин-резистентный энтерококк (E. faecium)</span>
+        <p class="body">vanA/vanB с резолюцией плазмидного контекста Tn1546 на длинных прочтениях — трассировка вспышек ОРИТ и генотипические маркеры резистентности. В облаке по изоляту — капсула CAPS-2026-00026, без плазмидного контекста.</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00026" title="OnSiteSeq Caps · CAPS-2026-00026">CAPS-2026-00026</a>
+    </span>
+  </li>
 </ul>
 
   </section>
@@ -1543,120 +895,63 @@ window.addEventListener('load', function() {
 
   <section class="home-section">
     <h2 class="section-title" id="i18n-sec-herpes">Пайплайны в работе. Медицинские исследования (RUO). Вселенная герпесвирусов.</h2>
-    <ul class="horizontal-list">
-  
-
-    <li class="card">
-      <a href="cmv">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="cmv-logo" src="/assets/images/logo/icon_cmv.svg" alt="Цитомегаловирус (CMV) логотип">
-          </div>
-        
-        
-        <span class="header">
-          Цитомегаловирус (CMV)
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Генотипирование резистентности в трансплантологии: UL97 (ганцикловир), UL54, UL56 (летермовир) — минорные субпопуляции 5–20%, которые Sanger не видит
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="hsv">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="hsv-logo" src="/assets/images/logo/icon_hsv.svg" alt="Простой герпес (HSV-1/HSV-2) логотип">
-          </div>
-        
-        
-        <span class="header">
-          Простой герпес (HSV-1/HSV-2)
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Энцефалит — каждый час = нейроны: mNGS ликвора и резистентность к ацикловиру (UL23/UL30) у иммуносупрессированных за часы
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="ebv">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="ebv-logo" src="/assets/images/logo/icon_ebv.svg" alt="Вирус Эпштейна–Барр (EBV) логотип">
-          </div>
-        
-        
-        <span class="header">
-          Вирус Эпштейна–Барр (EBV)
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          «Кантонский рак» — скрининг рака носоглотки по ВЭБ-ДНК, штаммотипирование (del-LMP1) и клональность по терминальным репитам; PTLD
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="hhv6">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="hhv6-logo" src="/assets/images/logo/icon_hhv6.svg" alt="HHV-6 и iciHHV-6 логотип">
-          </div>
-        
-        
-        <span class="header">
-          HHV-6 и iciHHV-6
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Ловушка интеграции: ~1% людей несут HHV-6 в зародышевой линии — химерные риды «вирус–теломера» отличают её от реактивации и спасают от лишнего ганцикловира
-        </p>
-        
-      </a>
-    </li>
-
-  
+    <ul class="hgrid">
+  <li class="hcard is-work" style="--accent: #c2185b">
+    <a class="hcard__link" href="cmv">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_cmv.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Цитомегаловирус (CMV)</span>
+        <p class="body">Генотипирование резистентности в трансплантологии: UL97 (ганцикловир), UL54, UL56 (летермовир) — минорные субпопуляции 5–20%, которые Sanger не видит</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+    </span>
+  </li>
+  <li class="hcard is-work" style="--accent: #b45309">
+    <a class="hcard__link" href="hsv">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_hsv.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Простой герпес (HSV-1/HSV-2)</span>
+        <p class="body">Энцефалит — каждый час = нейроны: mNGS ликвора и резистентность к ацикловиру (UL23/UL30) у иммуносупрессированных за часы</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+    </span>
+  </li>
+  <li class="hcard is-work" style="--accent: #3949ab">
+    <a class="hcard__link" href="ebv">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_ebv.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Вирус Эпштейна–Барр (EBV)</span>
+        <p class="body">«Кантонский рак» — скрининг рака носоглотки по ВЭБ-ДНК, штаммотипирование (del-LMP1) и клональность по терминальным репитам; PTLD</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+    </span>
+  </li>
+  <li class="hcard is-work" style="--accent: #c0392b">
+    <a class="hcard__link" href="hhv6">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_hhv6.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">HHV-6 и iciHHV-6</span>
+        <p class="body">Ловушка интеграции: ~1% людей несут HHV-6 в зародышевой линии — химерные риды «вирус–теломера» отличают её от реактивации и спасают от лишнего ганцикловира</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+    </span>
+  </li>
 </ul>
 
   </section>
@@ -1665,316 +960,161 @@ window.addEventListener('load', function() {
 
   <section class="home-section">
     <h2 class="section-title" id="i18n-sec-farmer">Пайплайны в работе. Помощники фермера.</h2>
-    <ul class="horizontal-list">
-  
-
-    <li class="card">
-      <a href="phytophthora-infestans">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="phytophthora-infestans-logo" src="/assets/images/logo/icon_phytophthora_infestans.svg" alt="Фитофтороз (Phytophthora infestans) логотип">
-          </div>
-        
-        
-        <span class="header">
-          Фитофтороз (Phytophthora infestans)
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Панель CesA3 G1105S/V/A и RPA190 Y382F — AMD64-капсула CAPS-2026-00043, active и cloud-amd64 verified; Jetson ARM64 впереди
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="phytophthora-sojae">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="phytophthora-sojae-logo" src="/assets/images/logo/icon_phytophthora_sojae.svg" alt="Корневая гниль сои (Phytophthora sojae) логотип">
-          </div>
-        
-        
-        <span class="header">
-          Корневая гниль сои (Phytophthora sojae)
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Корневая и стеблевая гниль сои — детекция вида и исследование маркеров рас и устойчивости
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="fusarium-oxysporum">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="fusarium-oxysporum-logo" src="/assets/images/logo/icon_fusarium_oxysporum.svg" alt="Фузариозное увядание (Fusarium oxysporum) логотип">
-          </div>
-        
-        
-        <span class="header">
-          Фузариозное увядание (Fusarium oxysporum)
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Увядание томата, огурца и других культур — проверяемые маркеры специализированных форм и резистентности
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="fusarium-graminearum">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="fusarium-graminearum-logo" src="/assets/images/logo/icon_fusarium_graminearum.svg" alt="Фузариоз колоса (Fusarium graminearum) логотип">
-          </div>
-        
-        
-        <span class="header">
-          Фузариоз колоса (Fusarium graminearum)
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Фузариоз колоса пшеницы и ячменя — генетический хемотип TRI и проверяемые маркеры устойчивости
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="alternaria-solani">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="alternaria-solani-logo" src="/assets/images/logo/icon_alternaria_solani.svg" alt="Ранний ожог (Alternaria solani) логотип">
-          </div>
-        
-        
-        <span class="header">
-          Ранний ожог (Alternaria solani)
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Альтернариоз картофеля и томата — дифференциация вида и проверяемые маркеры QoI/SDHI-резистентности
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="botrytis-cinerea">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="botrytis-cinerea-logo" src="/assets/images/logo/icon_botrytis_cinerea.svg" alt="Серая гниль (Botrytis cinerea) логотип">
-          </div>
-        
-        
-        <span class="header">
-          Серая гниль (Botrytis cinerea)
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          17 ядерных маркеров и cytb G143A с интроном и гетероплазмией — AMD64-капсула CAPS-2026-00045, active и cloud-amd64 verified; Jetson ARM64 впереди
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="pythium">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="pythium-logo" src="/assets/images/logo/icon_pythium.svg" alt="Питиум (Pythium spp.) логотип">
-          </div>
-        
-        
-        <span class="header">
-          Питиум (Pythium spp.)
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Корневые гнили и демпинг-офф рассады — целевые виды, отличие от Fusarium/Rhizoctonia и проверка маркеров резистентности
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="plasmopara-viticola">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="plasmopara-viticola-logo" src="/assets/images/logo/icon_plasmopara_viticola.svg" alt="Милдью винограда (Plasmopara viticola) логотип">
-          </div>
-        
-        
-        <span class="header">
-          Милдью винограда (Plasmopara viticola)
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Ложная мучнистая роса винограда — детекция и исследование маркеров QoI, CAA и фениламид-резистентности
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="peronospora">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="peronospora-logo" src="/assets/images/logo/icon_peronospora.svg" alt="Ложная мучнистая роса подсолнечника и лука логотип">
-          </div>
-        
-        
-        <span class="header">
-          Ложная мучнистая роса подсолнечника и лука
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Plasmopara halstedii и Peronospora destructor — два раздельных пакета для детекции и мониторинга популяций
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="asfv">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="asfv-logo" src="/assets/images/logo/icon_asfv.svg" alt="Африканская чума свиней (АЧС, ASFV) логотип">
-          </div>
-        
-        
-        <span class="header">
-          Африканская чума свиней (АЧС, ASFV)
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Исследовательская детекция ASFV — генотип по p72, анализ делеций CD2v/MGF и дифференцирующих маркеров КЧС
-        </p>
-        
-      </a>
-    </li>
-
-  
-
-    <li class="card">
-      <a href="hlb">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="hlb-logo" src="/assets/images/logo/icon_hlb.svg" alt="Хуанлунбин цитрусовых (HLB) логотип">
-          </div>
-        
-        
-        <span class="header">
-          Хуанлунбин цитрусовых (HLB)
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          «Зеленение» цитрусовых — детекция и дифференциация CLas/CLaf/CLam; SNP-кластеры и профаги при достаточном покрытии
-        </p>
-        
-      </a>
-    </li>
-
-  
+    <ul class="hgrid">
+  <li class="hcard is-caps" style="--accent: #2e7d32">
+    <a class="hcard__link" href="phytophthora-infestans">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_phytophthora_infestans.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Фитофтороз (Phytophthora infestans)</span>
+        <p class="body">Панель CesA3 G1105S/V/A и RPA190 Y382F — AMD64-капсула CAPS-2026-00043, active и cloud-amd64 verified; Jetson ARM64 впереди</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00043" title="OnSiteSeq Caps · CAPS-2026-00043">CAPS-2026-00043</a>
+    </span>
+  </li>
+  <li class="hcard is-work" style="--accent: #7cb342">
+    <a class="hcard__link" href="phytophthora-sojae">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_phytophthora_sojae.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Корневая гниль сои (Phytophthora sojae)</span>
+        <p class="body">Корневая и стеблевая гниль сои — детекция вида и исследование маркеров рас и устойчивости</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+    </span>
+  </li>
+  <li class="hcard is-work" style="--accent: #c2185b">
+    <a class="hcard__link" href="fusarium-oxysporum">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_fusarium_oxysporum.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Фузариозное увядание (Fusarium oxysporum)</span>
+        <p class="body">Увядание томата, огурца и других культур — проверяемые маркеры специализированных форм и резистентности</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+    </span>
+  </li>
+  <li class="hcard is-work" style="--accent: #e0607e">
+    <a class="hcard__link" href="fusarium-graminearum">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_fusarium_graminearum.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Фузариоз колоса (Fusarium graminearum)</span>
+        <p class="body">Фузариоз колоса пшеницы и ячменя — генетический хемотип TRI и проверяемые маркеры устойчивости</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+    </span>
+  </li>
+  <li class="hcard is-work" style="--accent: #8d6e63">
+    <a class="hcard__link" href="alternaria-solani">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_alternaria_solani.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Ранний ожог (Alternaria solani)</span>
+        <p class="body">Альтернариоз картофеля и томата — дифференциация вида и проверяемые маркеры QoI/SDHI-резистентности</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+    </span>
+  </li>
+  <li class="hcard is-caps" style="--accent: #607d8b">
+    <a class="hcard__link" href="botrytis-cinerea">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_botrytis_cinerea.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Серая гниль (Botrytis cinerea)</span>
+        <p class="body">17 ядерных маркеров и cytb G143A с интроном и гетероплазмией — AMD64-капсула CAPS-2026-00045, active и cloud-amd64 verified; Jetson ARM64 впереди</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00045" title="OnSiteSeq Caps · CAPS-2026-00045">CAPS-2026-00045</a>
+    </span>
+  </li>
+  <li class="hcard is-work" style="--accent: #00897b">
+    <a class="hcard__link" href="pythium">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_pythium.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Питиум (Pythium spp.)</span>
+        <p class="body">Корневые гнили и демпинг-офф рассады — целевые виды, отличие от Fusarium/Rhizoctonia и проверка маркеров резистентности</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+    </span>
+  </li>
+  <li class="hcard is-work" style="--accent: #7b3fa0">
+    <a class="hcard__link" href="plasmopara-viticola">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_plasmopara_viticola.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Милдью винограда (Plasmopara viticola)</span>
+        <p class="body">Ложная мучнистая роса винограда — детекция и исследование маркеров QoI, CAA и фениламид-резистентности</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+    </span>
+  </li>
+  <li class="hcard is-work" style="--accent: #e0a100">
+    <a class="hcard__link" href="peronospora">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_peronospora.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Ложная мучнистая роса подсолнечника и лука</span>
+        <p class="body">Plasmopara halstedii и Peronospora destructor — два раздельных пакета для детекции и мониторинга популяций</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+    </span>
+  </li>
+  <li class="hcard is-work" style="--accent: #e64a19">
+    <a class="hcard__link" href="asfv">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_asfv.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Африканская чума свиней (АЧС, ASFV)</span>
+        <p class="body">Исследовательская детекция ASFV — генотип по p72, анализ делеций CD2v/MGF и дифференцирующих маркеров КЧС</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+    </span>
+  </li>
+  <li class="hcard is-work" style="--accent: #f57c00">
+    <a class="hcard__link" href="hlb">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_hlb.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Хуанлунбин цитрусовых (HLB)</span>
+        <p class="body">«Зеленение» цитрусовых — детекция и дифференциация CLas/CLaf/CLam; SNP-кластеры и профаги при достаточном покрытии</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+    </span>
+  </li>
 </ul>
 
   </section>
@@ -1983,36 +1123,21 @@ window.addEventListener('load', function() {
 
   <section class="home-section">
     <h2 class="section-title" id="i18n-sec-criminal">Пайплайны в работе. Помощники криминалиста.</h2>
-    <ul class="horizontal-list">
-  
-
-    <li class="card">
-      <a href="identikit">
-        <!-- Добавляем изображения для разных карточек -->
-        
-          <div class="card-image">
-            <img class="identikit-logo" src="/assets/images/logo/icon_identikit.svg" alt="Портрет преступника по ДНК логотип">
-          </div>
-        
-        
-        <span class="header">
-          Портрет преступника по ДНК
-
-          
-
-        </span>
-
-        <hr />
-
-        
-        <p class="body">
-          Предсказание внешности, происхождения и возраста по ДНК с места преступления — Forensic DNA Phenotyping на основе нанопорового секвенирования
-        </p>
-        
-      </a>
-    </li>
-
-  
+    <ul class="hgrid">
+  <li class="hcard is-work" style="--accent: #e53935">
+    <a class="hcard__link" href="identikit">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_identikit.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Портрет преступника по ДНК</span>
+        <p class="body">Предсказание внешности, происхождения и возраста по ДНК с места преступления — Forensic DNA Phenotyping на основе нанопорового секвенирования</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+    </span>
+  </li>
 </ul>
 
   </section>
@@ -2125,7 +1250,7 @@ window.addEventListener('load', function() {
   </footer>
 
 
-<script src="/assets/js/i18n.js?v=1796131473"></script>
+<script src="/assets/js/i18n.js?v=1796134060"></script>
 
         
           <button title="Toggle Theme" class="theme-toggle">

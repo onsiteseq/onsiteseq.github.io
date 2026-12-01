@@ -9034,7 +9034,13 @@
     });
 
     /* Cards — iterate over every li.card, extract slug from href, translate */
-    document.querySelectorAll('li.card').forEach(function (li) {
+    var BADGES = lang === 'zh' ? { live: '运行中', work: '进行中' } : { live: 'Live', work: 'In progress' };
+    document.querySelectorAll('[data-i18n-badge]').forEach(function (b) {
+      var t = BADGES[b.getAttribute('data-i18n-badge')];
+      if (t) b.textContent = t;
+    });
+
+    document.querySelectorAll('li.card, li.hcard').forEach(function (li) {
       var a = li.querySelector('a');
       if (!a) return;
       var href = (a.getAttribute('href') || '').replace(/^\/+/, '').replace(/\/+$/, '');
