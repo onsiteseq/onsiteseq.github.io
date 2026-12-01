@@ -142,166 +142,867 @@ window.addEventListener('load', function() {
 </div>
 
 <div id="i18n-content">
-<div class="product-header" style="text-align: center; margin-bottom: 2rem;">
-  <img src="/assets/images/logo/icon_phytophthora.svg" alt="OnSiteSeq Agro" style="max-height: 120px; margin-bottom: 1rem;" />
-  <h1>OnSiteSeq Agro</h1>
-  <p style="font-size: 1.2em; color: #555;">Агро-конфигурация автономного ПАК OnSiteSeq Edge — от образца растения или материала переносчика до исследовательского отчёта на месте отбора</p>
+<div data-lang-block="ru" lang="ru"><div class="agro">
+
+  <section class="agro-hero agro-wide">
+    <div class="agro-hero__text">
+      <p class="agro-eyebrow">OnSiteSeq Edge · Agro</p>
+      <h1 class="agro-hero__title">OnSiteSeq Agro</h1>
+      <p class="agro-hero__lead">Агро-конфигурация автономного ПАК OnSiteSeq Edge — от образца растения или материала переносчика до исследовательского отчёта на месте отбора.</p>
+      <dl class="agro-stats">
+        <div><dt>3</dt><dd>опубликованные капсулы</dd></div>
+        <div><dt>9</dt><dd>направлений в работе</dd></div>
+        <div><dt>0.2.3</dt><dd>версия каталога</dd></div>
+      </dl>
+    </div>
+    <div class="agro-hero__mosaic" aria-hidden="true"><span style="--accent: #b8912a"><img src="/assets/images/logo/icon_magnaporthe.svg" alt=""></span><span style="--accent: #2e7d32"><img src="/assets/images/logo/icon_phytophthora_infestans.svg" alt=""></span><span style="--accent: #607d8b"><img src="/assets/images/logo/icon_botrytis_cinerea.svg" alt=""></span><span style="--accent: #7cb342"><img src="/assets/images/logo/icon_phytophthora_sojae.svg" alt=""></span><span style="--accent: #c2185b"><img src="/assets/images/logo/icon_fusarium_oxysporum.svg" alt=""></span><span style="--accent: #e0607e"><img src="/assets/images/logo/icon_fusarium_graminearum.svg" alt=""></span><span style="--accent: #8d6e63"><img src="/assets/images/logo/icon_alternaria_solani.svg" alt=""></span><span style="--accent: #00897b"><img src="/assets/images/logo/icon_pythium.svg" alt=""></span><span style="--accent: #7b3fa0"><img src="/assets/images/logo/icon_plasmopara_viticola.svg" alt=""></span><span style="--accent: #e0a100"><img src="/assets/images/logo/icon_peronospora.svg" alt=""></span><span style="--accent: #e64a19"><img src="/assets/images/logo/icon_asfv.svg" alt=""></span><span style="--accent: #f57c00"><img src="/assets/images/logo/icon_hlb.svg" alt=""></span></div>
+  </section>
+
+  <section class="agro-section agro-wide">
+    <header class="agro-head">
+      <p class="agro-eyebrow">Каталог</p>
+      <h2>Направления</h2>
+      <p class="agro-sub">Один возбудитель — один пакет знаний. Бейдж с номером капсулы появляется только после RefCheck, контролей и офлайн-проверки.</p>
+    </header>
+    <ul class="agro-grid">
+      <li class="agro-card is-caps" style="--accent: #b8912a">
+        <div class="agro-card__art">
+          <img src="/assets/images/logo/icon_magnaporthe.svg" alt="" loading="lazy">
+          <a class="agro-badge agro-badge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00016" title="Открыть капсулу в реестре">CAPS-2026-00016</a>
+        </div>
+        <div class="agro-card__body">
+          <h3 class="agro-card__title"><a class="agro-card__link" href="/magnaporthe/">Пирикуляриоз риса</a></h3>
+          <p class="agro-card__latin"><em>Magnaporthe oryzae</em></p>
+          <p class="agro-card__desc">Мультиплексная панель 5 локусов, дообученная под возбудителя модель Clair3 и AVR-профиль расы. Исследовательский пайплайн прогнан на ПАК Edge; валидация продолжается.</p>
+          <div class="agro-chips">
+            <span class="agro-chip agro-chip--ok">Cloud · готово</span>
+            <span class="agro-chip agro-chip--demo">Edge · демо на ПАК</span>
+          </div>
+        </div>
+      </li>
+      <li class="agro-card is-caps" style="--accent: #2e7d32">
+        <div class="agro-card__art">
+          <img src="/assets/images/logo/icon_phytophthora_infestans.svg" alt="" loading="lazy">
+          <a class="agro-badge agro-badge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00043" title="Открыть капсулу в реестре">CAPS-2026-00043</a>
+        </div>
+        <div class="agro-card__body">
+          <h3 class="agro-card__title"><a class="agro-card__link" href="/phytophthora-infestans/">Фитофтороз</a></h3>
+          <p class="agro-card__latin"><em>Phytophthora infestans</em></p>
+          <p class="agro-card__desc">Панель CesA3 G1105S/V/A и RPA190 Y382F — маркеры устойчивости к CAA-фунгицидам и фениламидам. Облачная капсула проверена; сборка для Jetson впереди.</p>
+          <div class="agro-chips">
+            <span class="agro-chip agro-chip--ok">Cloud · готово</span>
+            <span class="agro-chip agro-chip--none">Edge · впереди</span>
+          </div>
+        </div>
+      </li>
+      <li class="agro-card is-caps" style="--accent: #607d8b">
+        <div class="agro-card__art">
+          <img src="/assets/images/logo/icon_botrytis_cinerea.svg" alt="" loading="lazy">
+          <a class="agro-badge agro-badge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00045" title="Открыть капсулу в реестре">CAPS-2026-00045</a>
+        </div>
+        <div class="agro-card__body">
+          <h3 class="agro-card__title"><a class="agro-card__link" href="/botrytis-cinerea/">Серая гниль</a></h3>
+          <p class="agro-card__latin"><em>Botrytis cinerea</em></p>
+          <p class="agro-card__desc">17 ядерных маркеров и cytb G143A с учётом интрона и гетероплазмии. Облачная капсула проверена; сборка для Jetson и полевая валидация впереди.</p>
+          <div class="agro-chips">
+            <span class="agro-chip agro-chip--ok">Cloud · готово</span>
+            <span class="agro-chip agro-chip--none">Edge · впереди</span>
+          </div>
+        </div>
+      </li>
+      <li class="agro-card is-work" style="--accent: #7cb342">
+        <div class="agro-card__art">
+          <img src="/assets/images/logo/icon_phytophthora_sojae.svg" alt="" loading="lazy">
+          <span class="agro-badge agro-badge--work">В работе</span>
+        </div>
+        <div class="agro-card__body">
+          <h3 class="agro-card__title"><a class="agro-card__link" href="/phytophthora-sojae/">Корневая гниль сои</a></h3>
+          <p class="agro-card__latin"><em>Phytophthora sojae</em></p>
+          <p class="agro-card__desc">Корневая и стеблевая гниль сои — детекция вида, маркеры рас и устойчивости.</p>
+        </div>
+      </li>
+      <li class="agro-card is-work" style="--accent: #c2185b">
+        <div class="agro-card__art">
+          <img src="/assets/images/logo/icon_fusarium_oxysporum.svg" alt="" loading="lazy">
+          <span class="agro-badge agro-badge--work">В работе</span>
+        </div>
+        <div class="agro-card__body">
+          <h3 class="agro-card__title"><a class="agro-card__link" href="/fusarium-oxysporum/">Фузариозное увядание</a></h3>
+          <p class="agro-card__latin">Комплекс <em>Fusarium oxysporum</em></p>
+          <p class="agro-card__desc">Увядание томата, огурца и других культур — специализированные формы и маркеры резистентности.</p>
+        </div>
+      </li>
+      <li class="agro-card is-work" style="--accent: #e0607e">
+        <div class="agro-card__art">
+          <img src="/assets/images/logo/icon_fusarium_graminearum.svg" alt="" loading="lazy">
+          <span class="agro-badge agro-badge--work">В работе</span>
+        </div>
+        <div class="agro-card__body">
+          <h3 class="agro-card__title"><a class="agro-card__link" href="/fusarium-graminearum/">Фузариоз колоса</a></h3>
+          <p class="agro-card__latin">Комплекс <em>Fusarium graminearum</em></p>
+          <p class="agro-card__desc">Пшеница и ячмень — генетический хемотип TRI. Хемотип не равен измеренной концентрации микотоксина.</p>
+        </div>
+      </li>
+      <li class="agro-card is-work" style="--accent: #8d6e63">
+        <div class="agro-card__art">
+          <img src="/assets/images/logo/icon_alternaria_solani.svg" alt="" loading="lazy">
+          <span class="agro-badge agro-badge--work">В работе</span>
+        </div>
+        <div class="agro-card__body">
+          <h3 class="agro-card__title"><a class="agro-card__link" href="/alternaria-solani/">Ранний ожог</a></h3>
+          <p class="agro-card__latin"><em>Alternaria solani</em></p>
+          <p class="agro-card__desc">Альтернариоз картофеля и томата — дифференциация вида и маркеры QoI/SDHI-резистентности.</p>
+        </div>
+      </li>
+      <li class="agro-card is-work" style="--accent: #00897b">
+        <div class="agro-card__art">
+          <img src="/assets/images/logo/icon_pythium.svg" alt="" loading="lazy">
+          <span class="agro-badge agro-badge--work">В работе</span>
+        </div>
+        <div class="agro-card__body">
+          <h3 class="agro-card__title"><a class="agro-card__link" href="/pythium/">Питиозные гнили</a></h3>
+          <p class="agro-card__latin"><em>Pythium</em> spp.</p>
+          <p class="agro-card__desc">Корневые гнили и выпревание рассады — целевые виды задаются отдельно, отличие от Fusarium и Rhizoctonia.</p>
+        </div>
+      </li>
+      <li class="agro-card is-work" style="--accent: #7b3fa0">
+        <div class="agro-card__art">
+          <img src="/assets/images/logo/icon_plasmopara_viticola.svg" alt="" loading="lazy">
+          <span class="agro-badge agro-badge--work">В работе</span>
+        </div>
+        <div class="agro-card__body">
+          <h3 class="agro-card__title"><a class="agro-card__link" href="/plasmopara-viticola/">Милдью винограда</a></h3>
+          <p class="agro-card__latin"><em>Plasmopara viticola</em></p>
+          <p class="agro-card__desc">Ложная мучнистая роса винограда — детекция и маркеры устойчивости к QoI, CAA и фениламидам.</p>
+        </div>
+      </li>
+      <li class="agro-card is-work" style="--accent: #e0a100">
+        <div class="agro-card__art">
+          <img src="/assets/images/logo/icon_peronospora.svg" alt="" loading="lazy">
+          <span class="agro-badge agro-badge--work">В работе</span>
+        </div>
+        <div class="agro-card__body">
+          <h3 class="agro-card__title"><a class="agro-card__link" href="/peronospora/">Ложная мучнистая роса подсолнечника и лука</a></h3>
+          <p class="agro-card__latin"><em>Plasmopara halstedii</em> · <em>Peronospora destructor</em></p>
+          <p class="agro-card__desc">Два раздельных пакета знаний — детекция и мониторинг популяций.</p>
+        </div>
+      </li>
+      <li class="agro-card is-work" style="--accent: #e64a19">
+        <div class="agro-card__art">
+          <img src="/assets/images/logo/icon_asfv.svg" alt="" loading="lazy">
+          <span class="agro-badge agro-badge--work">В работе</span>
+        </div>
+        <div class="agro-card__body">
+          <h3 class="agro-card__title"><a class="agro-card__link" href="/asfv/">Африканская чума свиней</a></h3>
+          <p class="agro-card__latin">ASFV</p>
+          <p class="agro-card__desc">Отдельный ветеринарный RUO-контур — генотип по p72, делеции CD2v/MGF; на первом этапе открытые и синтетические данные.</p>
+        </div>
+      </li>
+      <li class="agro-card is-work" style="--accent: #f57c00">
+        <div class="agro-card__art">
+          <img src="/assets/images/logo/icon_hlb.svg" alt="" loading="lazy">
+          <span class="agro-badge agro-badge--work">В работе</span>
+        </div>
+        <div class="agro-card__body">
+          <h3 class="agro-card__title"><a class="agro-card__link" href="/hlb/">Хуанлунбин цитрусовых</a></h3>
+          <p class="agro-card__latin">CLas · CLaf · CLam</p>
+          <p class="agro-card__desc">«Зеленение» цитрусовых — детекция и дифференциация видов Liberibacter; SNP-кластеры и профаги при достаточном покрытии.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="agro-section">
+    <header class="agro-head">
+      <p class="agro-eyebrow">О конфигурации</p>
+      <h2>Одно железо — много пакетов знаний</h2>
+    </header>
+    <p><strong>OnSiteSeq Agro</strong> — специализированная конфигурация OnSiteSeq Edge для сельскохозяйственных исследований. Аппаратная часть общая&nbsp;— секвенатор «Нанопорус», Nvidia Jetson AGX, сенсорный Cockpit Edge, локальное хранилище и термопринтер. Меняются набор анализов, протоколы пробоподготовки и содержимое отчёта агронома.</p>
+    <p>Это не один универсальный тест «на всё». Для каждого возбудителя создаётся отдельный <strong>пакет знаний</strong>&nbsp;— таксономическая область, референсы с контрольными суммами, целевые локусы, плоидность, пороги покрытия и доли аллеля, маркеры с первоисточниками, положительные и отрицательные контроли. Общий движок не подменяет валидацию конкретного патогена.</p>
+    <h3 class="agro-subhead">Где это работает</h3>
+    <div class="agro-platforms">
+      <div class="agro-platform agro-platform--partial">
+        <div class="agro-platform__top"><span class="agro-dot"></span><strong>OnSiteSeq Edge</strong></div>
+        <div class="agro-platform__arch">ARM64 · Jetson</div>
+        <p>Пирикуляриоз риса — исследовательский пайплайн с демонстрационным прогоном на ПАК. Для остальных капсул ARM64-сборка впереди.</p>
+      </div>
+      <div class="agro-platform agro-platform--ok">
+        <div class="agro-platform__top"><span class="agro-dot"></span><strong>OnSiteSeq Cloud</strong></div>
+        <div class="agro-platform__arch">AMD64 · OnSiteSeq Caps</div>
+        <p>Рис, фитофтороз и серая гниль опубликованы как капсулы, сборка cloud-amd64 проверена.</p>
+      </div>
+      <div class="agro-platform agro-platform--dev">
+        <div class="agro-platform__top"><span class="agro-dot"></span><strong>OnSiteSeq Desktop</strong></div>
+        <div class="agro-platform__arch">x86 · рабочая станция</div>
+        <p>В разработке.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="agro-section agro-wide">
+    <header class="agro-head">
+      <p class="agro-eyebrow">Архитектура</p>
+      <h2>Как идёт анализ</h2>
+    </header>
+    <ol class="agro-flow">
+      <li>
+        <span class="agro-flow__n">01</span>
+        <strong>Вход</strong>
+        <p><code>data/raw/SRA/&lt;образец&gt;.fastq.gz</code>; целостность и качество проверяются до интерпретации.</p>
+      </li>
+      <li>
+        <span class="agro-flow__n">02</span>
+        <strong>Пакет знаний</strong>
+        <p>Культура, материал и возбудитель фиксируются до запуска. Пакет определяет, возможен ли ответ о виде, расе, хемотипе или маркере.</p>
+      </li>
+      <li>
+        <span class="agro-flow__n">03</span>
+        <strong>Анализ</strong>
+        <p>Таргетный вызов вариантов, метагеномная идентификация или вирусный консенсус — по задаче. Модель и плоидность не переносятся между организмами.</p>
+      </li>
+      <li>
+        <span class="agro-flow__n">04</span>
+        <strong>Интерпретация</strong>
+        <p>Только проверенные для вида маркеры. При недостаточном покрытии&nbsp;— <code>NO-CALL</code>, а не «чувствителен».</p>
+      </li>
+      <li>
+        <span class="agro-flow__n">05</span>
+        <strong>Результат</strong>
+        <p>JSON и HTML в <code>results/archive/</code> с версиями пакета, референсов, ограничениями и QC; на Edge — печать отчёта.</p>
+      </li>
+      <li>
+        <span class="agro-flow__n">06</span>
+        <strong>Автономность</strong>
+        <p>Сеть во время анализа не нужна; профиль Edge ограничен четырьмя вычислительными потоками.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="agro-section">
+    <header class="agro-head">
+      <p class="agro-eyebrow">Требования</p>
+      <h2>Научные ворота для каждой капсулы</h2>
+    </header>
+    <ul class="agro-gates">
+      <li>Референс и каждая позиция маркера проверены против последовательности через RefCheck.</li>
+      <li>Есть первоисточник именно для целевого организма, без переноса с другого рода или вида.</li>
+      <li>Родственные виды, нецелевые патогены и растительная матрица — в отрицательных контролях.</li>
+      <li>Генетический хемотип не выдаётся за измеренную концентрацию микотоксина.</li>
+      <li>Синтетические данные не выдаются за независимую полевую валидацию.</li>
+      <li>Офлайн-smoke пройден на x86; для заявления доступности на Edge обязателен ARM64-прогон на целевом Jetson.</li>
+      <li>До валидации отчёт не рекомендует конкретное фунгицидное или ветеринарное вмешательство.</li>
+    </ul>
+  </section>
+
+  <section class="agro-section">
+    <header class="agro-head">
+      <p class="agro-eyebrow">Дорожная карта</p>
+      <h2>Порядок развития</h2>
+    </header>
+    <ol class="agro-road">
+      <li class="agro-road__item agro-road__item--done">
+        <strong>Общий каталог и контракт</strong>
+        <p>Схема, валидатор и офлайн-отчёт о составе каталога.</p>
+      </li>
+      <li class="agro-road__item agro-road__item--done">
+        <strong>Фитофтороз</strong>
+        <p>AMD64-капсула CAPS-2026-00043 опубликована; ARM64/Jetson — отдельный платформенный шаг.</p>
+      </li>
+      <li class="agro-road__item agro-road__item--done">
+        <strong>Серая гниль</strong>
+        <p>AMD64-капсула CAPS-2026-00045 опубликована. RefCheck, офлайн-проверка и проверка по опубликованному digest пройдены.</p>
+      </li>
+      <li class="agro-road__item agro-road__item--next">
+        <strong>Следующие пакеты</strong>
+        <p>Fusarium и Alternaria, затем оомицеты и Liberibacter; ASFV — отдельным ветеринарным RUO-контуром. Допуск в Agro — только после проверки пакета, контролей и офлайн-запуска.</p>
+      </li>
+    </ol>
+  </section>
+
+  <footer class="agro-foot">
+    <a class="agro-source" href="https://gitverse.ru/onsiteseq/onsiteseq_agro">
+      <span>Исходный код и машиночитаемый каталог</span>
+      <code>gitverse.ru/onsiteseq/onsiteseq_agro</code>
+    </a>
+    <p class="agro-ruo">RUO — только для научных исследований. Не для диагностики и не для автоматического назначения обработок.</p>
+  </footer>
+
 </div>
+</div>
+<div data-lang-block="en" lang="en" hidden><div class="agro">
 
-<hr />
+  <section class="agro-hero agro-wide">
+    <div class="agro-hero__text">
+      <p class="agro-eyebrow">OnSiteSeq Edge · Agro</p>
+      <h1 class="agro-hero__title">OnSiteSeq Agro</h1>
+      <p class="agro-hero__lead">Agricultural configuration of the autonomous OnSiteSeq Edge complex — from a plant or vector sample to an on-site research report.</p>
+      <dl class="agro-stats">
+        <div><dt>3</dt><dd>published capsules</dd></div>
+        <div><dt>9</dt><dd>directions in progress</dd></div>
+        <div><dt>0.2.3</dt><dd>catalogue version</dd></div>
+      </dl>
+    </div>
+    <div class="agro-hero__mosaic" aria-hidden="true"><span style="--accent: #b8912a"><img src="/assets/images/logo/icon_magnaporthe.svg" alt=""></span><span style="--accent: #2e7d32"><img src="/assets/images/logo/icon_phytophthora_infestans.svg" alt=""></span><span style="--accent: #607d8b"><img src="/assets/images/logo/icon_botrytis_cinerea.svg" alt=""></span><span style="--accent: #7cb342"><img src="/assets/images/logo/icon_phytophthora_sojae.svg" alt=""></span><span style="--accent: #c2185b"><img src="/assets/images/logo/icon_fusarium_oxysporum.svg" alt=""></span><span style="--accent: #e0607e"><img src="/assets/images/logo/icon_fusarium_graminearum.svg" alt=""></span><span style="--accent: #8d6e63"><img src="/assets/images/logo/icon_alternaria_solani.svg" alt=""></span><span style="--accent: #00897b"><img src="/assets/images/logo/icon_pythium.svg" alt=""></span><span style="--accent: #7b3fa0"><img src="/assets/images/logo/icon_plasmopara_viticola.svg" alt=""></span><span style="--accent: #e0a100"><img src="/assets/images/logo/icon_peronospora.svg" alt=""></span><span style="--accent: #e64a19"><img src="/assets/images/logo/icon_asfv.svg" alt=""></span><span style="--accent: #f57c00"><img src="/assets/images/logo/icon_hlb.svg" alt=""></span></div>
+  </section>
 
-<h2 id="описание">Описание</h2>
+  <section class="agro-section agro-wide">
+    <header class="agro-head">
+      <p class="agro-eyebrow">Catalogue</p>
+      <h2>Directions</h2>
+      <p class="agro-sub">One pathogen — one knowledge pack. A capsule badge appears only after RefCheck, controls and an offline check.</p>
+    </header>
+    <ul class="agro-grid">
+      <li class="agro-card is-caps" style="--accent: #b8912a">
+        <div class="agro-card__art">
+          <img src="/assets/images/logo/icon_magnaporthe.svg" alt="" loading="lazy">
+          <a class="agro-badge agro-badge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00016" title="Open the capsule in the registry">CAPS-2026-00016</a>
+        </div>
+        <div class="agro-card__body">
+          <h3 class="agro-card__title"><a class="agro-card__link" href="/magnaporthe/">Rice blast</a></h3>
+          <p class="agro-card__latin"><em>Magnaporthe oryzae</em></p>
+          <p class="agro-card__desc">A five-locus multiplex panel, a Clair3 model fine-tuned for the pathogen and an AVR race profile. The research pipeline has run on the Edge device; validation continues.</p>
+          <div class="agro-chips">
+            <span class="agro-chip agro-chip--ok">Cloud · ready</span>
+            <span class="agro-chip agro-chip--demo">Edge · device demo</span>
+          </div>
+        </div>
+      </li>
+      <li class="agro-card is-caps" style="--accent: #2e7d32">
+        <div class="agro-card__art">
+          <img src="/assets/images/logo/icon_phytophthora_infestans.svg" alt="" loading="lazy">
+          <a class="agro-badge agro-badge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00043" title="Open the capsule in the registry">CAPS-2026-00043</a>
+        </div>
+        <div class="agro-card__body">
+          <h3 class="agro-card__title"><a class="agro-card__link" href="/phytophthora-infestans/">Late blight</a></h3>
+          <p class="agro-card__latin"><em>Phytophthora infestans</em></p>
+          <p class="agro-card__desc">The CesA3 G1105S/V/A and RPA190 Y382F panel — resistance markers for CAA fungicides and phenylamides. The cloud capsule is verified; the Jetson build is ahead.</p>
+          <div class="agro-chips">
+            <span class="agro-chip agro-chip--ok">Cloud · ready</span>
+            <span class="agro-chip agro-chip--none">Edge · ahead</span>
+          </div>
+        </div>
+      </li>
+      <li class="agro-card is-caps" style="--accent: #607d8b">
+        <div class="agro-card__art">
+          <img src="/assets/images/logo/icon_botrytis_cinerea.svg" alt="" loading="lazy">
+          <a class="agro-badge agro-badge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00045" title="Open the capsule in the registry">CAPS-2026-00045</a>
+        </div>
+        <div class="agro-card__body">
+          <h3 class="agro-card__title"><a class="agro-card__link" href="/botrytis-cinerea/">Grey mould</a></h3>
+          <p class="agro-card__latin"><em>Botrytis cinerea</em></p>
+          <p class="agro-card__desc">17 nuclear markers plus cytb G143A, accounting for the intron and heteroplasmy. The cloud capsule is verified; the Jetson build and field validation are ahead.</p>
+          <div class="agro-chips">
+            <span class="agro-chip agro-chip--ok">Cloud · ready</span>
+            <span class="agro-chip agro-chip--none">Edge · ahead</span>
+          </div>
+        </div>
+      </li>
+      <li class="agro-card is-work" style="--accent: #7cb342">
+        <div class="agro-card__art">
+          <img src="/assets/images/logo/icon_phytophthora_sojae.svg" alt="" loading="lazy">
+          <span class="agro-badge agro-badge--work">In progress</span>
+        </div>
+        <div class="agro-card__body">
+          <h3 class="agro-card__title"><a class="agro-card__link" href="/phytophthora-sojae/">Soybean root rot</a></h3>
+          <p class="agro-card__latin"><em>Phytophthora sojae</em></p>
+          <p class="agro-card__desc">Soybean root and stem rot — species detection, race and resistance markers.</p>
+        </div>
+      </li>
+      <li class="agro-card is-work" style="--accent: #c2185b">
+        <div class="agro-card__art">
+          <img src="/assets/images/logo/icon_fusarium_oxysporum.svg" alt="" loading="lazy">
+          <span class="agro-badge agro-badge--work">In progress</span>
+        </div>
+        <div class="agro-card__body">
+          <h3 class="agro-card__title"><a class="agro-card__link" href="/fusarium-oxysporum/">Fusarium wilt</a></h3>
+          <p class="agro-card__latin"><em>Fusarium oxysporum</em> complex</p>
+          <p class="agro-card__desc">Wilt of tomato, cucumber and other crops — specialised forms and resistance markers.</p>
+        </div>
+      </li>
+      <li class="agro-card is-work" style="--accent: #e0607e">
+        <div class="agro-card__art">
+          <img src="/assets/images/logo/icon_fusarium_graminearum.svg" alt="" loading="lazy">
+          <span class="agro-badge agro-badge--work">In progress</span>
+        </div>
+        <div class="agro-card__body">
+          <h3 class="agro-card__title"><a class="agro-card__link" href="/fusarium-graminearum/">Fusarium head blight</a></h3>
+          <p class="agro-card__latin"><em>Fusarium graminearum</em> complex</p>
+          <p class="agro-card__desc">Wheat and barley — the TRI genetic chemotype. A chemotype is not a measured mycotoxin concentration.</p>
+        </div>
+      </li>
+      <li class="agro-card is-work" style="--accent: #8d6e63">
+        <div class="agro-card__art">
+          <img src="/assets/images/logo/icon_alternaria_solani.svg" alt="" loading="lazy">
+          <span class="agro-badge agro-badge--work">In progress</span>
+        </div>
+        <div class="agro-card__body">
+          <h3 class="agro-card__title"><a class="agro-card__link" href="/alternaria-solani/">Early blight</a></h3>
+          <p class="agro-card__latin"><em>Alternaria solani</em></p>
+          <p class="agro-card__desc">Early blight of potato and tomato — species differentiation and QoI/SDHI resistance markers.</p>
+        </div>
+      </li>
+      <li class="agro-card is-work" style="--accent: #00897b">
+        <div class="agro-card__art">
+          <img src="/assets/images/logo/icon_pythium.svg" alt="" loading="lazy">
+          <span class="agro-badge agro-badge--work">In progress</span>
+        </div>
+        <div class="agro-card__body">
+          <h3 class="agro-card__title"><a class="agro-card__link" href="/pythium/">Pythium rots</a></h3>
+          <p class="agro-card__latin"><em>Pythium</em> spp.</p>
+          <p class="agro-card__desc">Root rots and damping-off — target species are defined separately, distinguished from Fusarium and Rhizoctonia.</p>
+        </div>
+      </li>
+      <li class="agro-card is-work" style="--accent: #7b3fa0">
+        <div class="agro-card__art">
+          <img src="/assets/images/logo/icon_plasmopara_viticola.svg" alt="" loading="lazy">
+          <span class="agro-badge agro-badge--work">In progress</span>
+        </div>
+        <div class="agro-card__body">
+          <h3 class="agro-card__title"><a class="agro-card__link" href="/plasmopara-viticola/">Grape downy mildew</a></h3>
+          <p class="agro-card__latin"><em>Plasmopara viticola</em></p>
+          <p class="agro-card__desc">Downy mildew of grapevine — detection and QoI, CAA and phenylamide resistance markers.</p>
+        </div>
+      </li>
+      <li class="agro-card is-work" style="--accent: #e0a100">
+        <div class="agro-card__art">
+          <img src="/assets/images/logo/icon_peronospora.svg" alt="" loading="lazy">
+          <span class="agro-badge agro-badge--work">In progress</span>
+        </div>
+        <div class="agro-card__body">
+          <h3 class="agro-card__title"><a class="agro-card__link" href="/peronospora/">Sunflower and onion downy mildew</a></h3>
+          <p class="agro-card__latin"><em>Plasmopara halstedii</em> · <em>Peronospora destructor</em></p>
+          <p class="agro-card__desc">Two separate knowledge packs — detection and population monitoring.</p>
+        </div>
+      </li>
+      <li class="agro-card is-work" style="--accent: #e64a19">
+        <div class="agro-card__art">
+          <img src="/assets/images/logo/icon_asfv.svg" alt="" loading="lazy">
+          <span class="agro-badge agro-badge--work">In progress</span>
+        </div>
+        <div class="agro-card__body">
+          <h3 class="agro-card__title"><a class="agro-card__link" href="/asfv/">African swine fever</a></h3>
+          <p class="agro-card__latin">ASFV</p>
+          <p class="agro-card__desc">A separate veterinary RUO track — p72 genotype, CD2v/MGF deletions; open and synthetic data at the first stage.</p>
+        </div>
+      </li>
+      <li class="agro-card is-work" style="--accent: #f57c00">
+        <div class="agro-card__art">
+          <img src="/assets/images/logo/icon_hlb.svg" alt="" loading="lazy">
+          <span class="agro-badge agro-badge--work">In progress</span>
+        </div>
+        <div class="agro-card__body">
+          <h3 class="agro-card__title"><a class="agro-card__link" href="/hlb/">Citrus huanglongbing</a></h3>
+          <p class="agro-card__latin">CLas · CLaf · CLam</p>
+          <p class="agro-card__desc">Citrus greening — detection and differentiation of Liberibacter species; SNP clusters and prophages at sufficient coverage.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
 
-<p><strong>OnSiteSeq Agro</strong> — специализированная конфигурация существующего OnSiteSeq Edge для сельскохозяйственных исследований. Аппаратная часть остаётся общей: секвенатор «Нанопорус», Nvidia Jetson AGX, сенсорный Cockpit Edge, локальное хранилище и термопринтер. Меняются набор анализов, протоколы пробоподготовки и содержимое отчёта агронома.</p>
+  <section class="agro-section">
+    <header class="agro-head">
+      <p class="agro-eyebrow">About</p>
+      <h2>One device — many knowledge packs</h2>
+    </header>
+    <p><strong>OnSiteSeq Agro</strong> is a specialised configuration of OnSiteSeq Edge for agricultural research. The hardware is shared&nbsp;— the Nanoporus sequencer, Nvidia Jetson AGX, touchscreen Cockpit Edge, local storage and a thermal printer. What changes is the set of analyses, the sample-preparation protocols and the agronomist's report.</p>
+    <p>This is not one universal test. Each pathogen gets its own <strong>knowledge pack</strong>&nbsp;— taxonomic scope, references with checksums, target loci, ploidy, coverage and allele-fraction thresholds, evidence-backed markers, positive and negative controls. A shared engine does not replace organism-specific validation.</p>
+    <h3 class="agro-subhead">Where it runs</h3>
+    <div class="agro-platforms">
+      <div class="agro-platform agro-platform--partial">
+        <div class="agro-platform__top"><span class="agro-dot"></span><strong>OnSiteSeq Edge</strong></div>
+        <div class="agro-platform__arch">ARM64 · Jetson</div>
+        <p>Rice blast — research pipeline with a demonstration run on the device. ARM64 builds of the other capsules are ahead.</p>
+      </div>
+      <div class="agro-platform agro-platform--ok">
+        <div class="agro-platform__top"><span class="agro-dot"></span><strong>OnSiteSeq Cloud</strong></div>
+        <div class="agro-platform__arch">AMD64 · OnSiteSeq Caps</div>
+        <p>Rice, late blight and grey mould are published as capsules with verified cloud-amd64 builds.</p>
+      </div>
+      <div class="agro-platform agro-platform--dev">
+        <div class="agro-platform__top"><span class="agro-dot"></span><strong>OnSiteSeq Desktop</strong></div>
+        <div class="agro-platform__arch">x86 · workstation</div>
+        <p>In development.</p>
+      </div>
+    </div>
+  </section>
 
-<p>Это не один универсальный тест «на всё». Для каждого возбудителя создаётся отдельный <strong>пакет знаний</strong>: таксономическая область, референсы и их контрольные суммы, целевые локусы, плоидность, пороги покрытия и доли аллеля, маркеры с первоисточниками, положительные и отрицательные контроли. Общий движок исполнения не подменяет валидацию конкретного патогена.</p>
+  <section class="agro-section agro-wide">
+    <header class="agro-head">
+      <p class="agro-eyebrow">Architecture</p>
+      <h2>How the analysis runs</h2>
+    </header>
+    <ol class="agro-flow">
+      <li>
+        <span class="agro-flow__n">01</span>
+        <strong>Input</strong>
+        <p><code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>; integrity and quality are checked before interpretation.</p>
+      </li>
+      <li>
+        <span class="agro-flow__n">02</span>
+        <strong>Knowledge pack</strong>
+        <p>Crop, material and target organism are fixed before the run. The pack defines whether a species, race, chemotype or marker answer is possible.</p>
+      </li>
+      <li>
+        <span class="agro-flow__n">03</span>
+        <strong>Analysis</strong>
+        <p>Targeted variant calling, metagenomic identification or viral consensus, as the task requires. Models and ploidy are never transferred between organisms.</p>
+      </li>
+      <li>
+        <span class="agro-flow__n">04</span>
+        <strong>Interpretation</strong>
+        <p>Only markers validated for the species. Insufficient coverage gives <code>NO-CALL</code>, never “susceptible”.</p>
+      </li>
+      <li>
+        <span class="agro-flow__n">05</span>
+        <strong>Output</strong>
+        <p>JSON and HTML in <code>results/archive/</code> with pack and reference versions, limitations and QC; report printing on Edge.</p>
+      </li>
+      <li>
+        <span class="agro-flow__n">06</span>
+        <strong>Offline</strong>
+        <p>No network during analysis; the Edge profile is limited to four compute threads.</p>
+      </li>
+    </ol>
+  </section>
 
-<p><strong>Статус — RUO. Только для научных исследований. Не для диагностики и не для автоматического назначения обработок.</strong></p>
+  <section class="agro-section">
+    <header class="agro-head">
+      <p class="agro-eyebrow">Requirements</p>
+      <h2>Scientific gates for every capsule</h2>
+    </header>
+    <ul class="agro-gates">
+      <li>The reference and every marker position are checked against the sequence with RefCheck.</li>
+      <li>There is a primary source for the target organism itself, not carried over from another genus or species.</li>
+      <li>Related species, off-target pathogens and the plant matrix are among the negative controls.</li>
+      <li>A genetic chemotype is never presented as a measured mycotoxin concentration.</li>
+      <li>Synthetic data are never presented as independent field validation.</li>
+      <li>An offline smoke test passes on x86; claiming Edge availability also requires an ARM64 run on the target Jetson.</li>
+      <li>Before validation, the report recommends no specific fungicide or veterinary intervention.</li>
+    </ul>
+  </section>
 
-<h2 id="доступность">Доступность</h2>
+  <section class="agro-section">
+    <header class="agro-head">
+      <p class="agro-eyebrow">Roadmap</p>
+      <h2>Development order</h2>
+    </header>
+    <ol class="agro-road">
+      <li class="agro-road__item agro-road__item--done">
+        <strong>Shared catalogue and contract</strong>
+        <p>Schema, validator and an offline catalogue report.</p>
+      </li>
+      <li class="agro-road__item agro-road__item--done">
+        <strong>Late blight</strong>
+        <p>AMD64 capsule CAPS-2026-00043 published; ARM64/Jetson is a separate platform step.</p>
+      </li>
+      <li class="agro-road__item agro-road__item--done">
+        <strong>Grey mould</strong>
+        <p>AMD64 capsule CAPS-2026-00045 published. RefCheck, the offline check and the check against the published digest passed.</p>
+      </li>
+      <li class="agro-road__item agro-road__item--next">
+        <strong>Next packs</strong>
+        <p>Fusarium and Alternaria, then oomycetes and Liberibacter; ASFV as a separate veterinary RUO track. Admission to Agro only after the pack, controls and offline run are checked.</p>
+      </li>
+    </ol>
+  </section>
 
-<table>
-  <thead>
-    <tr>
-      <th style="text-align: left">Компонент</th>
-      <th style="text-align: left">Текущее состояние</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="text-align: left"><strong>Каталог OnSiteSeq Agro 0.2.2</strong></td>
-      <td style="text-align: left">Схема, валидатор и офлайн-отчёт о составе каталога</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>Пирикуляриоз риса на Edge</strong></td>
-      <td style="text-align: left">Реализован исследовательский пайплайн; есть демонстрационный прогон на ПАК</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>Фитофтороз</strong></td>
-      <td style="text-align: left"><strong><a href="https://caps.onsiteseq.io/CAPS-2026-00043">CAPS-2026-00043</a>, active, cloud-amd64: verified</strong>; ARM64/Jetson ещё не собран</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>Другие патогены</strong></td>
-      <td style="text-align: left">В научной проработке или запланированы; готовые капсулы не заявляются</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>Cockpit Desktop</strong></td>
-      <td style="text-align: left">В разработке</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>OnSiteSeq Caps (AMD64)</strong></td>
-      <td style="text-align: left">Рис <a href="https://caps.onsiteseq.io/CAPS-2026-00016">CAPS-2026-00016</a> и фитофтороз <a href="https://caps.onsiteseq.io/CAPS-2026-00043">CAPS-2026-00043</a>; остальные направления не опубликованы</td>
-    </tr>
-  </tbody>
-</table>
+  <footer class="agro-foot">
+    <a class="agro-source" href="https://gitverse.ru/onsiteseq/onsiteseq_agro">
+      <span>Source code and machine-readable catalogue</span>
+      <code>gitverse.ru/onsiteseq/onsiteseq_agro</code>
+    </a>
+    <p class="agro-ruo">RUO — research use only. Not for diagnosis or automatic treatment recommendations.</p>
+  </footer>
 
-<h2 id="каталог-направлений">Каталог направлений</h2>
+</div>
+</div>
+<div data-lang-block="zh" lang="zh" hidden><div class="agro">
 
-<table>
-  <thead>
-    <tr>
-      <th style="text-align: left">Направление</th>
-      <th style="text-align: left">Возбудитель / область</th>
-      <th style="text-align: left">Статус</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="text-align: left"><a href="/magnaporthe/">Пирикуляриоз риса</a></td>
-      <td style="text-align: left"><em>Magnaporthe oryzae</em></td>
-      <td style="text-align: left"><strong>Реализовано для RUO</strong>, валидация продолжается</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><a href="/phytophthora-infestans/">Фитофтороз</a></td>
-      <td style="text-align: left"><em>Phytophthora infestans</em></td>
-      <td style="text-align: left"><strong><a href="https://caps.onsiteseq.io/CAPS-2026-00043">CAPS-2026-00043</a>, active, cloud-amd64: verified</strong>; Jetson ARM64 не собран</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><a href="/phytophthora-sojae/">Корневая гниль сои</a></td>
-      <td style="text-align: left"><em>Phytophthora sojae</em></td>
-      <td style="text-align: left">Запланировано</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><a href="/fusarium-oxysporum/">Фузариозное увядание</a></td>
-      <td style="text-align: left">Комплекс <em>Fusarium oxysporum</em></td>
-      <td style="text-align: left">Запланировано</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><a href="/fusarium-graminearum/">Фузариоз колоса</a></td>
-      <td style="text-align: left">Комплекс <em>Fusarium graminearum</em></td>
-      <td style="text-align: left">Запланировано</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><a href="/alternaria-solani/">Ранний ожог</a></td>
-      <td style="text-align: left"><em>Alternaria solani</em></td>
-      <td style="text-align: left">Запланировано</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><a href="/botrytis-cinerea/">Серая гниль</a></td>
-      <td style="text-align: left"><em>Botrytis cinerea</em></td>
-      <td style="text-align: left">RUO-прототип; AMD64 Docker проверен offline на A4H; Edge и Cloud не заявляются</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><a href="/pythium/">Питиозные гнили</a></td>
-      <td style="text-align: left">Целевые виды <em>Pythium</em> задаются отдельно</td>
-      <td style="text-align: left">Запланировано</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><a href="/plasmopara-viticola/">Милдью винограда</a></td>
-      <td style="text-align: left"><em>Plasmopara viticola</em></td>
-      <td style="text-align: left">Запланировано</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><a href="/peronospora/">Ложная мучнистая роса подсолнечника и лука</a></td>
-      <td style="text-align: left"><em>Plasmopara halstedii</em> и <em>Peronospora destructor</em></td>
-      <td style="text-align: left">Два раздельных пакета запланированы</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><a href="/asfv/">Африканская чума свиней</a></td>
-      <td style="text-align: left">ASFV; открытые и синтетические данные на первом этапе</td>
-      <td style="text-align: left">Исследовательская капсула запланирована</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><a href="/hlb/">Хуанлунбин цитрусовых</a></td>
-      <td style="text-align: left">CLas / CLaf / CLam</td>
-      <td style="text-align: left">Запланировано</td>
-    </tr>
-  </tbody>
-</table>
+  <section class="agro-hero agro-wide">
+    <div class="agro-hero__text">
+      <p class="agro-eyebrow">OnSiteSeq Edge · Agro</p>
+      <h1 class="agro-hero__title">OnSiteSeq Agro</h1>
+      <p class="agro-hero__lead">自主式 OnSiteSeq Edge 软硬件一体机的农业配置 — 从植物样本或传播媒介材料,到采样现场生成的研究报告。</p>
+      <dl class="agro-stats">
+        <div><dt>3</dt><dd>已发布胶囊</dd></div>
+        <div><dt>9</dt><dd>进行中的方向</dd></div>
+        <div><dt>0.2.3</dt><dd>目录版本</dd></div>
+      </dl>
+    </div>
+    <div class="agro-hero__mosaic" aria-hidden="true"><span style="--accent: #b8912a"><img src="/assets/images/logo/icon_magnaporthe.svg" alt=""></span><span style="--accent: #2e7d32"><img src="/assets/images/logo/icon_phytophthora_infestans.svg" alt=""></span><span style="--accent: #607d8b"><img src="/assets/images/logo/icon_botrytis_cinerea.svg" alt=""></span><span style="--accent: #7cb342"><img src="/assets/images/logo/icon_phytophthora_sojae.svg" alt=""></span><span style="--accent: #c2185b"><img src="/assets/images/logo/icon_fusarium_oxysporum.svg" alt=""></span><span style="--accent: #e0607e"><img src="/assets/images/logo/icon_fusarium_graminearum.svg" alt=""></span><span style="--accent: #8d6e63"><img src="/assets/images/logo/icon_alternaria_solani.svg" alt=""></span><span style="--accent: #00897b"><img src="/assets/images/logo/icon_pythium.svg" alt=""></span><span style="--accent: #7b3fa0"><img src="/assets/images/logo/icon_plasmopara_viticola.svg" alt=""></span><span style="--accent: #e0a100"><img src="/assets/images/logo/icon_peronospora.svg" alt=""></span><span style="--accent: #e64a19"><img src="/assets/images/logo/icon_asfv.svg" alt=""></span><span style="--accent: #f57c00"><img src="/assets/images/logo/icon_hlb.svg" alt=""></span></div>
+  </section>
 
-<h2 id="архитектура">Архитектура</h2>
+  <section class="agro-section agro-wide">
+    <header class="agro-head">
+      <p class="agro-eyebrow">目录</p>
+      <h2>研究方向</h2>
+      <p class="agro-sub">一种病原体 — 一个知识包。只有通过 RefCheck、对照与离线检查后,卡片才会显示胶囊编号。</p>
+    </header>
+    <ul class="agro-grid">
+      <li class="agro-card is-caps" style="--accent: #b8912a">
+        <div class="agro-card__art">
+          <img src="/assets/images/logo/icon_magnaporthe.svg" alt="" loading="lazy">
+          <a class="agro-badge agro-badge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00016" title="在注册表中打开胶囊">CAPS-2026-00016</a>
+        </div>
+        <div class="agro-card__body">
+          <h3 class="agro-card__title"><a class="agro-card__link" href="/magnaporthe/">稻瘟病</a></h3>
+          <p class="agro-card__latin"><em>Magnaporthe oryzae</em></p>
+          <p class="agro-card__desc">5 个位点的多重面板、针对该病原体微调的 Clair3 模型以及 AVR 生理小种谱。研究流程已在 Edge 设备上运行;验证仍在进行。</p>
+          <div class="agro-chips">
+            <span class="agro-chip agro-chip--ok">Cloud · 就绪</span>
+            <span class="agro-chip agro-chip--demo">Edge · 设备演示</span>
+          </div>
+        </div>
+      </li>
+      <li class="agro-card is-caps" style="--accent: #2e7d32">
+        <div class="agro-card__art">
+          <img src="/assets/images/logo/icon_phytophthora_infestans.svg" alt="" loading="lazy">
+          <a class="agro-badge agro-badge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00043" title="在注册表中打开胶囊">CAPS-2026-00043</a>
+        </div>
+        <div class="agro-card__body">
+          <h3 class="agro-card__title"><a class="agro-card__link" href="/phytophthora-infestans/">晚疫病</a></h3>
+          <p class="agro-card__latin"><em>Phytophthora infestans</em></p>
+          <p class="agro-card__desc">CesA3 G1105S/V/A 与 RPA190 Y382F 面板 — CAA 类杀菌剂与苯基酰胺类的抗性标志物。云端胶囊已验证;Jetson 版本待构建。</p>
+          <div class="agro-chips">
+            <span class="agro-chip agro-chip--ok">Cloud · 就绪</span>
+            <span class="agro-chip agro-chip--none">Edge · 待构建</span>
+          </div>
+        </div>
+      </li>
+      <li class="agro-card is-caps" style="--accent: #607d8b">
+        <div class="agro-card__art">
+          <img src="/assets/images/logo/icon_botrytis_cinerea.svg" alt="" loading="lazy">
+          <a class="agro-badge agro-badge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00045" title="在注册表中打开胶囊">CAPS-2026-00045</a>
+        </div>
+        <div class="agro-card__body">
+          <h3 class="agro-card__title"><a class="agro-card__link" href="/botrytis-cinerea/">灰霉病</a></h3>
+          <p class="agro-card__latin"><em>Botrytis cinerea</em></p>
+          <p class="agro-card__desc">17 个核基因标志物及 cytb G143A,考虑内含子与异质性。云端胶囊已验证;Jetson 版本与田间验证待进行。</p>
+          <div class="agro-chips">
+            <span class="agro-chip agro-chip--ok">Cloud · 就绪</span>
+            <span class="agro-chip agro-chip--none">Edge · 待构建</span>
+          </div>
+        </div>
+      </li>
+      <li class="agro-card is-work" style="--accent: #7cb342">
+        <div class="agro-card__art">
+          <img src="/assets/images/logo/icon_phytophthora_sojae.svg" alt="" loading="lazy">
+          <span class="agro-badge agro-badge--work">进行中</span>
+        </div>
+        <div class="agro-card__body">
+          <h3 class="agro-card__title"><a class="agro-card__link" href="/phytophthora-sojae/">大豆根腐病</a></h3>
+          <p class="agro-card__latin"><em>Phytophthora sojae</em></p>
+          <p class="agro-card__desc">大豆根腐与茎腐病 — 菌种检测、生理小种与抗性标志物。</p>
+        </div>
+      </li>
+      <li class="agro-card is-work" style="--accent: #c2185b">
+        <div class="agro-card__art">
+          <img src="/assets/images/logo/icon_fusarium_oxysporum.svg" alt="" loading="lazy">
+          <span class="agro-badge agro-badge--work">进行中</span>
+        </div>
+        <div class="agro-card__body">
+          <h3 class="agro-card__title"><a class="agro-card__link" href="/fusarium-oxysporum/">镰刀菌枯萎病</a></h3>
+          <p class="agro-card__latin"><em>Fusarium oxysporum</em> 复合种</p>
+          <p class="agro-card__desc">番茄、黄瓜等作物枯萎病 — 专化型与抗性标志物。</p>
+        </div>
+      </li>
+      <li class="agro-card is-work" style="--accent: #e0607e">
+        <div class="agro-card__art">
+          <img src="/assets/images/logo/icon_fusarium_graminearum.svg" alt="" loading="lazy">
+          <span class="agro-badge agro-badge--work">进行中</span>
+        </div>
+        <div class="agro-card__body">
+          <h3 class="agro-card__title"><a class="agro-card__link" href="/fusarium-graminearum/">小麦赤霉病</a></h3>
+          <p class="agro-card__latin"><em>Fusarium graminearum</em> 复合种</p>
+          <p class="agro-card__desc">小麦和大麦 — TRI 遗传化学型。化学型不等于实测的霉菌毒素浓度。</p>
+        </div>
+      </li>
+      <li class="agro-card is-work" style="--accent: #8d6e63">
+        <div class="agro-card__art">
+          <img src="/assets/images/logo/icon_alternaria_solani.svg" alt="" loading="lazy">
+          <span class="agro-badge agro-badge--work">进行中</span>
+        </div>
+        <div class="agro-card__body">
+          <h3 class="agro-card__title"><a class="agro-card__link" href="/alternaria-solani/">早疫病</a></h3>
+          <p class="agro-card__latin"><em>Alternaria solani</em></p>
+          <p class="agro-card__desc">马铃薯与番茄早疫病 — 菌种鉴别及 QoI/SDHI 抗性标志物。</p>
+        </div>
+      </li>
+      <li class="agro-card is-work" style="--accent: #00897b">
+        <div class="agro-card__art">
+          <img src="/assets/images/logo/icon_pythium.svg" alt="" loading="lazy">
+          <span class="agro-badge agro-badge--work">进行中</span>
+        </div>
+        <div class="agro-card__body">
+          <h3 class="agro-card__title"><a class="agro-card__link" href="/pythium/">腐霉根腐病</a></h3>
+          <p class="agro-card__latin"><em>Pythium</em> spp.</p>
+          <p class="agro-card__desc">根腐病与幼苗猝倒病 — 目标菌种单独设定,并与镰刀菌、丝核菌相区分。</p>
+        </div>
+      </li>
+      <li class="agro-card is-work" style="--accent: #7b3fa0">
+        <div class="agro-card__art">
+          <img src="/assets/images/logo/icon_plasmopara_viticola.svg" alt="" loading="lazy">
+          <span class="agro-badge agro-badge--work">进行中</span>
+        </div>
+        <div class="agro-card__body">
+          <h3 class="agro-card__title"><a class="agro-card__link" href="/plasmopara-viticola/">葡萄霜霉病</a></h3>
+          <p class="agro-card__latin"><em>Plasmopara viticola</em></p>
+          <p class="agro-card__desc">葡萄霜霉病 — 病原检测及 QoI、CAA 与苯基酰胺类抗性标志物。</p>
+        </div>
+      </li>
+      <li class="agro-card is-work" style="--accent: #e0a100">
+        <div class="agro-card__art">
+          <img src="/assets/images/logo/icon_peronospora.svg" alt="" loading="lazy">
+          <span class="agro-badge agro-badge--work">进行中</span>
+        </div>
+        <div class="agro-card__body">
+          <h3 class="agro-card__title"><a class="agro-card__link" href="/peronospora/">向日葵与洋葱霜霉病</a></h3>
+          <p class="agro-card__latin"><em>Plasmopara halstedii</em> · <em>Peronospora destructor</em></p>
+          <p class="agro-card__desc">两个独立的知识包 — 病原检测与群体监测。</p>
+        </div>
+      </li>
+      <li class="agro-card is-work" style="--accent: #e64a19">
+        <div class="agro-card__art">
+          <img src="/assets/images/logo/icon_asfv.svg" alt="" loading="lazy">
+          <span class="agro-badge agro-badge--work">进行中</span>
+        </div>
+        <div class="agro-card__body">
+          <h3 class="agro-card__title"><a class="agro-card__link" href="/asfv/">非洲猪瘟</a></h3>
+          <p class="agro-card__latin">ASFV</p>
+          <p class="agro-card__desc">独立的兽医 RUO 路线 — p72 基因型、CD2v/MGF 缺失;第一阶段使用公开数据与合成数据。</p>
+        </div>
+      </li>
+      <li class="agro-card is-work" style="--accent: #f57c00">
+        <div class="agro-card__art">
+          <img src="/assets/images/logo/icon_hlb.svg" alt="" loading="lazy">
+          <span class="agro-badge agro-badge--work">进行中</span>
+        </div>
+        <div class="agro-card__body">
+          <h3 class="agro-card__title"><a class="agro-card__link" href="/hlb/">柑橘黄龙病</a></h3>
+          <p class="agro-card__latin">CLas · CLaf · CLam</p>
+          <p class="agro-card__desc">柑橘"青果病" — 韧皮部杆菌种的检测与鉴别;覆盖度足够时分析 SNP 簇与前噬菌体。</p>
+        </div>
+      </li>
+    </ul>
+  </section>
 
-<ol>
-  <li><strong>Вход</strong> — <code class="language-plaintext highlighter-rouge">data/raw/SRA/&lt;образец&gt;.fastq.gz</code>; проверка целостности и качества до интерпретации.</li>
-  <li><strong>Выбор пакета</strong> — культура, материал и целевой возбудитель фиксируются до запуска. Пакет определяет, возможен ли ответ о виде, расе, хемотипе или маркере устойчивости.</li>
-  <li><strong>Анализ</strong> — таргетный вызов вариантов, метагеномная идентификация или вирусный консенсус выбираются по задаче; модель и режим плоидности не переносятся между организмами автоматически.</li>
-  <li><strong>Интерпретация</strong> — только проверенные для данного вида маркеры. При недостаточном покрытии или неоднозначности выдаётся <code class="language-plaintext highlighter-rouge">NO-CALL</code> / «не определено», а не «чувствителен».</li>
-  <li><strong>Результат</strong> — машиночитаемый JSON и HTML в <code class="language-plaintext highlighter-rouge">results/archive/</code>, с указанием версий пакета, референсов, ограничений и QC; на Edge возможна печать исследовательского отчёта.</li>
-  <li><strong>Автономность</strong> — сеть во время анализа не требуется; текущий профиль Edge ограничен четырьмя вычислительными потоками.</li>
-</ol>
+  <section class="agro-section">
+    <header class="agro-head">
+      <p class="agro-eyebrow">关于</p>
+      <h2>一套硬件 — 多个知识包</h2>
+    </header>
+    <p><strong>OnSiteSeq Agro</strong> 是面向农业研究的 OnSiteSeq Edge 专用配置。硬件通用:Nanoporus 测序仪、Nvidia Jetson AGX、触控 Cockpit Edge、本地存储和热敏打印机。变化的是分析组合、样本制备方案和农艺报告内容。</p>
+    <p>这不是一个"包罗万象"的通用检测。每种病原体都有独立的<strong>知识包</strong>:分类范围、带校验和的参考序列、目标位点、倍性、覆盖度与等位基因频率阈值、有文献依据的标志物、阳性与阴性对照。通用引擎不能替代针对具体病原体的验证。</p>
+    <h3 class="agro-subhead">运行平台</h3>
+    <div class="agro-platforms">
+      <div class="agro-platform agro-platform--partial">
+        <div class="agro-platform__top"><span class="agro-dot"></span><strong>OnSiteSeq Edge</strong></div>
+        <div class="agro-platform__arch">ARM64 · Jetson</div>
+        <p>稻瘟病 — 研究流程已在设备上完成演示运行。其他胶囊的 ARM64 版本待构建。</p>
+      </div>
+      <div class="agro-platform agro-platform--ok">
+        <div class="agro-platform__top"><span class="agro-dot"></span><strong>OnSiteSeq Cloud</strong></div>
+        <div class="agro-platform__arch">AMD64 · OnSiteSeq Caps</div>
+        <p>水稻、晚疫病与灰霉病已作为胶囊发布,cloud-amd64 构建已验证。</p>
+      </div>
+      <div class="agro-platform agro-platform--dev">
+        <div class="agro-platform__top"><span class="agro-dot"></span><strong>OnSiteSeq Desktop</strong></div>
+        <div class="agro-platform__arch">x86 · 工作站</div>
+        <p>开发中。</p>
+      </div>
+    </div>
+  </section>
 
-<h2 id="научные-ворота-для-каждой-новой-капсулы">Научные ворота для каждой новой капсулы</h2>
+  <section class="agro-section agro-wide">
+    <header class="agro-head">
+      <p class="agro-eyebrow">架构</p>
+      <h2>分析流程</h2>
+    </header>
+    <ol class="agro-flow">
+      <li>
+        <span class="agro-flow__n">01</span>
+        <strong>输入</strong>
+        <p><code>data/raw/SRA/&lt;样本&gt;.fastq.gz</code>;解读前先检查完整性与质量。</p>
+      </li>
+      <li>
+        <span class="agro-flow__n">02</span>
+        <strong>知识包</strong>
+        <p>运行前确定作物、材料与目标病原体。知识包决定能否给出物种、生理小种、化学型或标志物结论。</p>
+      </li>
+      <li>
+        <span class="agro-flow__n">03</span>
+        <strong>分析</strong>
+        <p>按任务选择靶向变异检测、宏基因组鉴定或病毒共识序列。模型与倍性不会在物种间自动迁移。</p>
+      </li>
+      <li>
+        <span class="agro-flow__n">04</span>
+        <strong>解读</strong>
+        <p>仅使用针对该物种验证过的标志物。覆盖度不足时输出 <code>NO-CALL</code>,而不是"敏感"。</p>
+      </li>
+      <li>
+        <span class="agro-flow__n">05</span>
+        <strong>结果</strong>
+        <p>JSON 与 HTML 存放于 <code>results/archive/</code>,注明知识包与参考序列版本、局限性和 QC;Edge 上可打印报告。</p>
+      </li>
+      <li>
+        <span class="agro-flow__n">06</span>
+        <strong>离线运行</strong>
+        <p>分析过程无需网络;Edge 配置限制为四个计算线程。</p>
+      </li>
+    </ol>
+  </section>
 
-<ul>
-  <li>референс и каждая позиция маркера проверены против последовательности через RefCheck;</li>
-  <li>есть первоисточник именно для целевого организма, а не перенос с другого рода или вида;</li>
-  <li>родственные виды, нецелевые патогены и растительная матрица включены в отрицательные контроли;</li>
-  <li>генетический хемотип не выдаётся за измеренную концентрацию микотоксина;</li>
-  <li>синтетические данные не выдаются за независимую полевую валидацию;</li>
-  <li>офлайн-smoke пройден на x86; для заявления доступности на Edge дополнительно обязателен ARM64-прогон на целевом Jetson;</li>
-  <li>до валидации отчёт не содержит рекомендации конкретного фунгицидного или ветеринарного вмешательства.</li>
-</ul>
+  <section class="agro-section">
+    <header class="agro-head">
+      <p class="agro-eyebrow">要求</p>
+      <h2>每个胶囊的科学关卡</h2>
+    </header>
+    <ul class="agro-gates">
+      <li>参考序列与每个标志物位置均经 RefCheck 与序列核对。</li>
+      <li>有针对目标物种本身的原始文献,而非从其他属或种迁移而来。</li>
+      <li>近缘种、非目标病原体与植物基质均列入阴性对照。</li>
+      <li>遗传化学型不冒充实测的霉菌毒素浓度。</li>
+      <li>合成数据不冒充独立的田间验证。</li>
+      <li>在 x86 上通过离线冒烟测试;声明 Edge 可用还须在目标 Jetson 上完成 ARM64 运行。</li>
+      <li>验证完成前,报告不推荐具体的杀菌剂或兽医干预措施。</li>
+    </ul>
+  </section>
 
-<h2 id="порядок-развития">Порядок развития</h2>
+  <section class="agro-section">
+    <header class="agro-head">
+      <p class="agro-eyebrow">路线图</p>
+      <h2>开发顺序</h2>
+    </header>
+    <ol class="agro-road">
+      <li class="agro-road__item agro-road__item--done">
+        <strong>通用目录与契约</strong>
+        <p>架构模式、校验器和离线目录报告。</p>
+      </li>
+      <li class="agro-road__item agro-road__item--done">
+        <strong>晚疫病</strong>
+        <p>AMD64 胶囊 CAPS-2026-00043 已发布;ARM64/Jetson 为单独的平台步骤。</p>
+      </li>
+      <li class="agro-road__item agro-road__item--done">
+        <strong>灰霉病</strong>
+        <p>AMD64 胶囊 CAPS-2026-00045 已发布。RefCheck、离线检查及按已发布 digest 的检查均已通过。</p>
+      </li>
+      <li class="agro-road__item agro-road__item--next">
+        <strong>后续知识包</strong>
+        <p>先镰刀菌与链格孢,再到卵菌与韧皮部杆菌;ASFV 作为独立的兽医 RUO 路线。只有在知识包、对照与离线运行检查通过后才纳入 Agro。</p>
+      </li>
+    </ol>
+  </section>
 
-<ol>
-  <li><strong>Общий каталог и контракт</strong> — выполнено.</li>
-  <li><strong>Фитофтороз</strong> — AMD64-капсула CAPS-2026-00043 опубликована; ARM64/Jetson остаётся отдельным платформенным шагом.</li>
-  <li><strong>Серая гниль</strong> — RUO-прототип реализован; сверка каталога маркеров с референсом и AMD64 offline Docker-проверка на A4H пройдены. Образ остаётся локальным: Harbor/Caps не опубликован, статус Edge/Cloud не заявляется. Далее — Fusarium/Alternaria, оомицеты и Liberibacter; ASFV идёт отдельным ветеринарным RUO-контуром.</li>
-  <li><strong>Допуск в Agro</strong> — только после проверки пакета знаний, контролей, офлайн-запуска и обновления статуса в каталоге и на этой странице.</li>
-</ol>
+  <footer class="agro-foot">
+    <a class="agro-source" href="https://gitverse.ru/onsiteseq/onsiteseq_agro">
+      <span>源代码与机器可读目录</span>
+      <code>gitverse.ru/onsiteseq/onsiteseq_agro</code>
+    </a>
+    <p class="agro-ruo">RUO — 仅供科研使用。不用于诊断,也不用于自动推荐处理方案。</p>
+  </footer>
 
-<p>Исходный код и машиночитаемый каталог: <a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">gitverse.ru/onsiteseq/onsiteseq_agro</a>.</p>
+</div>
+</div>
 
 </div>
 <script src="/assets/js/i18n.js"></script>
