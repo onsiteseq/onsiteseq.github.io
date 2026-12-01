@@ -47,7 +47,7 @@
   <meta name="theme-color" content="#ffffff">
   <!-- Favicon -->
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=1796134060" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=1796136906" />
   
     <script type="text/javascript">
   window.addEventListener('load', themeChange);
@@ -142,119 +142,471 @@ window.addEventListener('load', function() {
 </div>
 
 <div id="i18n-content">
-<div class="product-header" style="text-align: center; margin-bottom: 2rem;">
-  <h1>OnSiteSeq Edge</h1>
-  <p style="font-size: 1.2em; color: #555;">Автономный программно-аппаратный комплекс для секвенирования на месте отбора образцов — только для исследовательских целей (RUO)</p>
+<div data-lang-block="ru" lang="ru"><div class="plat" style="--accent: #2f80c4">
+
+  <section class="plat-hero plat-wide">
+    <div class="plat-hero__art" aria-hidden="true"><img src="/assets/images/logo/icon_edge.svg" alt=""></div>
+    <div class="plat-hero__text">
+      <p class="plat-eyebrow">Компонент платформы OnSiteSeq</p>
+      <h1 class="plat-hero__title">OnSiteSeq Edge</h1>
+      <p class="plat-hero__tagline">Автономный программно-аппаратный комплекс</p>
+      <p class="plat-hero__lead">Секвенирование на месте отбора образцов — от FASTQ до исследовательского отчёта без отправки данных в центральную лабораторию. Только для исследовательских целей (RUO).</p>
+      <div class="plat-hero__row">
+        <span class="hbadge hbadge--live">Работает</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="plat-section plat-wide">
+    <p class="plat-about">OnSiteSeq Edge — автономный программно-аппаратный комплекс (ПАК) для секвенирования на месте отбора образцов. Может использоваться на выезде, в регионах крайнего севера и в других условиях без постоянного доступа к лабораторному оборудованию и серверным мощностям.</p>
+  </section>
+
+  <section class="plat-section plat-wide">
+    <h2 class="plat-h2">Характеристики</h2>
+    <dl class="plat-specs">
+      <div><dt>Архитектура</dt><dd>arm64</dd></div>
+      <div><dt>GPU-модуль</dt><dd>Nvidia Jetson AGX</dd></div>
+      <div><dt>Секвенатор</dt><dd>«Нанопорус», Россия</dd></div>
+      <div><dt>Интерфейс</dt><dd>Сенсорный экран</dd></div>
+      <div><dt>Печать</dt><dd>Встроенный термопринтер</dd></div>
+      <div><dt>Связь</dt><dd>Wi-Fi / 4G</dd></div>
+      <div><dt>Хранилище</dt><dd>NVMe-диск большого объёма</dd></div>
+      <div><dt>Реестр контейнеров</dt><dd>harbor.onsiteseq.io · arm64</dd></div>
+    </dl>
+  </section>
+
+  <section class="plat-section plat-wide">
+    <h2 class="plat-h2">Возможности</h2>
+    <ul class="plat-features">
+      <li>Встроенные инструменты пробоподготовки</li>
+      <li>Получение данных со встроенного секвенатора «Нанопорус»</li>
+      <li>Обработка данных GPU-модулем Nvidia Jetson AGX</li>
+      <li>Печать исследовательского (RUO) и биоинформатического отчёта на встроенном термопринтере</li>
+      <li>OnSiteSeq Cockpit в версии Edge, адаптированной под сенсорный экран</li>
+      <li>Открытая архитектура — постоянно обновляющийся маркетплейс arm64-контейнеров</li>
+    </ul>
+  </section>
+  <section class="plat-section plat-wide">
+    <h2 class="plat-h2">Аппаратная часть</h2>
+    <div class="plat-hw">
+      <figure class="plat-hw__photo"><img src="/assets/images/photo/nvidia_xavier_agx/view.png" alt="OnSiteSeq Edge — Аппаратная часть" loading="lazy"></figure>
+      <div class="plat-hw__legend">
+        <p class="plat-note">Буквы на фото соответствуют компонентам комплекса.</p>
+        <ol>
+          <li><span class="plat-letter">A</span>Кассета Flongle</li>
+          <li><span class="plat-letter">B</span>Нанопоровый секвенатор «Нанопорус»</li>
+          <li><span class="plat-letter">C</span>Сенсорный экран</li>
+          <li><span class="plat-letter">D</span>Шприц-дозатор</li>
+          <li><span class="plat-letter">E</span>Коммуникационный блок Wi-Fi/4G</li>
+          <li><span class="plat-letter">F</span>CPU/GPU на платформе Nvidia Jetson AGX</li>
+          <li><span class="plat-letter">G</span>Амплификатор</li>
+          <li><span class="plat-letter">H</span>Термопринтер</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+  <section class="plat-section plat-wide">
+    <h2 class="plat-h2">Алгоритм работы</h2>
+    <ol class="plat-steps">
+      <li>
+        <span class="plat-steps__n">1</span>
+        <div><strong>Пробоподготовка</strong></div>
+      </li>
+      <li>
+        <span class="plat-steps__n">2</span>
+        <div><strong>Амплификация</strong> <span>на амплификаторе МФТИ YourPCR</span></div><span class="plat-steps__hw"><span class="plat-letter">G</span></span>
+      </li>
+      <li>
+        <span class="plat-steps__n">3</span>
+        <div><strong>Загрузка пробы</strong> <span>дозатором в проточную ячейку Flongle Flow Cell на секвенаторе «Нанопорус»</span></div><span class="plat-steps__hw"><span class="plat-letter">D</span><span class="plat-letter">A</span><span class="plat-letter">B</span></span>
+      </li>
+      <li>
+        <span class="plat-steps__n">4</span>
+        <div><strong>Запуск исследования</strong> <span>в MinKNOW</span></div>
+      </li>
+      <li>
+        <span class="plat-steps__n">5</span>
+        <div><strong>Basecalling</strong> <span>в Dorado — файл сырых прочтений fastq.gz</span></div>
+      </li>
+      <li>
+        <span class="plat-steps__n">6</span>
+        <div><strong>Запуск пайплайна</strong> <span>в OnSiteSeq Cockpit с GPGPU-вычислениями на Nvidia Jetson AGX</span></div><span class="plat-steps__hw"><span class="plat-letter">F</span></span>
+      </li>
+      <li>
+        <span class="plat-steps__n">7</span>
+        <div><strong>Просмотр отчёта</strong> <span>исследовательского (RUO) и биоинформатического — на встроенном экране</span></div><span class="plat-steps__hw"><span class="plat-letter">C</span></span>
+      </li>
+      <li>
+        <span class="plat-steps__n">8</span>
+        <div><strong>Печать</strong> <span>на встроенном термопринтере</span></div><span class="plat-steps__hw"><span class="plat-letter">H</span></span>
+      </li>
+    </ol>
+  </section>
+
+  <section class="plat-section plat-wide">
+    <h2 class="plat-h2">Пайплайны</h2>
+    <p class="plat-note plat-note--lead">Биоинформатические инструменты распространяются через OnSiteSeq Harbor в виде arm64 Docker-контейнеров. Список пополняется после проверки на целевой платформе.</p>
+    <ul class="hgrid plat-pipes">
+      <li class="hcard is-live" style="--accent: #b08d57">
+        <a class="hcard__link" href="/tuberculosis/">
+          <span class="hcard__art"><img class="is-tile" src="/assets/images/logo/tub.png" alt="" loading="lazy"></span>
+          <span class="hcard__body"><span class="header">Туберкулёз</span><p class="body">Лекарственная устойчивость и линия M. tuberculosis</p></span>
+        </a>
+        <span class="hcard__badges"><span class="hbadge hbadge--live">arm64</span></span>
+      </li>
+      <li class="hcard is-live" style="--accent: #7e57c2">
+        <a class="hcard__link" href="/hiv/">
+          <span class="hcard__art"><img class="" src="/assets/images/logo/icon_hiv.svg" alt="" loading="lazy"></span>
+          <span class="hcard__body"><span class="header">ВИЧ-1</span><p class="body">Лекарственная устойчивость и субтип ВИЧ-1</p></span>
+        </a>
+        <span class="hcard__badges"><span class="hbadge hbadge--live">arm64</span></span>
+      </li>
+      <li class="hcard is-work" style="--accent: #b8912a">
+        <a class="hcard__link" href="/magnaporthe/">
+          <span class="hcard__art"><img class="" src="/assets/images/logo/icon_magnaporthe.svg" alt="" loading="lazy"></span>
+          <span class="hcard__body"><span class="header">Пирикуляриоз риса</span><p class="body">Исследовательский пайплайн</p></span>
+        </a>
+        <span class="hcard__badges"><span class="hbadge hbadge--work">Демо на ПАК</span></span>
+      </li>
+      <li class="hcard is-work" style="--accent: #558b2f">
+        <a class="hcard__link" href="/agro/">
+          <span class="hcard__art"><img class="" src="/assets/images/logo/icon_phytophthora.svg" alt="" loading="lazy"></span>
+          <span class="hcard__body"><span class="header">OnSiteSeq Agro</span><p class="body">Агро-конфигурация Edge</p></span>
+        </a>
+        <span class="hcard__badges"><span class="hbadge hbadge--work">В работе</span></span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="plat-section plat-wide">
+    <h2 class="plat-h2">Другие компоненты</h2>
+    <div class="plat-others">
+      <a class="plat-other" href="/desktop/" style="--accent: #6b5ce7">
+        <span class="plat-other__icon"><img src="/assets/images/logo/icon_desktop.svg" alt=""></span>
+        <span class="plat-other__text"><strong>OnSiteSeq Desktop</strong><small>Cockpit для рабочего компьютера</small></span>
+        <span class="hbadge hbadge--work">В работе</span>
+      </a>
+      <a class="plat-other" href="/cloud/" style="--accent: #26a69a">
+        <span class="plat-other__icon"><img src="/assets/images/logo/icon_cloud.svg" alt=""></span>
+        <span class="plat-other__text"><strong>OnSiteSeq Cloud</strong><small>Cockpit в облаке</small></span>
+        <span class="hbadge hbadge--live">Работает</span>
+      </a>
+    </div>
+  </section>
+
+</div>
+</div>
+<div data-lang-block="en" lang="en" hidden><div class="plat" style="--accent: #2f80c4">
+
+  <section class="plat-hero plat-wide">
+    <div class="plat-hero__art" aria-hidden="true"><img src="/assets/images/logo/icon_edge.svg" alt=""></div>
+    <div class="plat-hero__text">
+      <p class="plat-eyebrow">OnSiteSeq platform component</p>
+      <h1 class="plat-hero__title">OnSiteSeq Edge</h1>
+      <p class="plat-hero__tagline">Autonomous hardware-software complex</p>
+      <p class="plat-hero__lead">On-site sequencing where samples are collected — from FASTQ to a research report without sending data to a central laboratory. Research use only (RUO).</p>
+      <div class="plat-hero__row">
+        <span class="hbadge hbadge--live">Live</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="plat-section plat-wide">
+    <p class="plat-about">OnSiteSeq Edge is an autonomous hardware-software complex for on-site sequencing. It can be used in the field, in the Far North and anywhere else without permanent access to laboratory equipment or server capacity.</p>
+  </section>
+
+  <section class="plat-section plat-wide">
+    <h2 class="plat-h2">Specifications</h2>
+    <dl class="plat-specs">
+      <div><dt>Architecture</dt><dd>arm64</dd></div>
+      <div><dt>GPU module</dt><dd>Nvidia Jetson AGX</dd></div>
+      <div><dt>Sequencer</dt><dd>Nanoporus, Russia</dd></div>
+      <div><dt>Interface</dt><dd>Touchscreen</dd></div>
+      <div><dt>Printing</dt><dd>Built-in thermal printer</dd></div>
+      <div><dt>Connectivity</dt><dd>Wi-Fi / 4G</dd></div>
+      <div><dt>Storage</dt><dd>High-capacity NVMe SSD</dd></div>
+      <div><dt>Container registry</dt><dd>harbor.onsiteseq.io · arm64</dd></div>
+    </dl>
+  </section>
+
+  <section class="plat-section plat-wide">
+    <h2 class="plat-h2">Capabilities</h2>
+    <ul class="plat-features">
+      <li>Built-in sample preparation tools</li>
+      <li>Data acquisition from the built-in Nanoporus sequencer</li>
+      <li>Data processing on the Nvidia Jetson AGX GPU module</li>
+      <li>Printing of research (RUO) and bioinformatics reports on the built-in thermal printer</li>
+      <li>OnSiteSeq Cockpit in its Edge version, adapted for the touchscreen</li>
+      <li>Open architecture — a continuously updated marketplace of arm64 containers</li>
+    </ul>
+  </section>
+  <section class="plat-section plat-wide">
+    <h2 class="plat-h2">Hardware</h2>
+    <div class="plat-hw">
+      <figure class="plat-hw__photo"><img src="/assets/images/photo/nvidia_xavier_agx/view.png" alt="OnSiteSeq Edge — Hardware" loading="lazy"></figure>
+      <div class="plat-hw__legend">
+        <p class="plat-note">Letters on the photo match the components of the complex.</p>
+        <ol>
+          <li><span class="plat-letter">A</span>Flongle cassette</li>
+          <li><span class="plat-letter">B</span>Nanoporus nanopore sequencer</li>
+          <li><span class="plat-letter">C</span>Touchscreen</li>
+          <li><span class="plat-letter">D</span>Syringe dispenser</li>
+          <li><span class="plat-letter">E</span>Wi-Fi/4G communication module</li>
+          <li><span class="plat-letter">F</span>CPU/GPU on Nvidia Jetson AGX</li>
+          <li><span class="plat-letter">G</span>Amplifier</li>
+          <li><span class="plat-letter">H</span>Thermal printer</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+  <section class="plat-section plat-wide">
+    <h2 class="plat-h2">Workflow</h2>
+    <ol class="plat-steps">
+      <li>
+        <span class="plat-steps__n">1</span>
+        <div><strong>Sample preparation</strong></div>
+      </li>
+      <li>
+        <span class="plat-steps__n">2</span>
+        <div><strong>Amplification</strong> <span>on the MIPT YourPCR amplifier</span></div><span class="plat-steps__hw"><span class="plat-letter">G</span></span>
+      </li>
+      <li>
+        <span class="plat-steps__n">3</span>
+        <div><strong>Sample loading</strong> <span>with the dispenser into the Flongle Flow Cell on the Nanoporus sequencer</span></div><span class="plat-steps__hw"><span class="plat-letter">D</span><span class="plat-letter">A</span><span class="plat-letter">B</span></span>
+      </li>
+      <li>
+        <span class="plat-steps__n">4</span>
+        <div><strong>Run launch</strong> <span>in MinKNOW</span></div>
+      </li>
+      <li>
+        <span class="plat-steps__n">5</span>
+        <div><strong>Basecalling</strong> <span>in Dorado — raw reads file fastq.gz</span></div>
+      </li>
+      <li>
+        <span class="plat-steps__n">6</span>
+        <div><strong>Pipeline launch</strong> <span>in OnSiteSeq Cockpit with GPGPU computing on Nvidia Jetson AGX</span></div><span class="plat-steps__hw"><span class="plat-letter">F</span></span>
+      </li>
+      <li>
+        <span class="plat-steps__n">7</span>
+        <div><strong>Report review</strong> <span>research (RUO) and bioinformatics — on the built-in screen</span></div><span class="plat-steps__hw"><span class="plat-letter">C</span></span>
+      </li>
+      <li>
+        <span class="plat-steps__n">8</span>
+        <div><strong>Printing</strong> <span>on the built-in thermal printer</span></div><span class="plat-steps__hw"><span class="plat-letter">H</span></span>
+      </li>
+    </ol>
+  </section>
+
+  <section class="plat-section plat-wide">
+    <h2 class="plat-h2">Pipelines</h2>
+    <p class="plat-note plat-note--lead">Bioinformatics tools are distributed via OnSiteSeq Harbor as arm64 Docker containers. The list grows after validation on the target platform.</p>
+    <ul class="hgrid plat-pipes">
+      <li class="hcard is-live" style="--accent: #b08d57">
+        <a class="hcard__link" href="/tuberculosis/">
+          <span class="hcard__art"><img class="is-tile" src="/assets/images/logo/tub.png" alt="" loading="lazy"></span>
+          <span class="hcard__body"><span class="header">Tuberculosis</span><p class="body">Drug resistance and lineage of M. tuberculosis</p></span>
+        </a>
+        <span class="hcard__badges"><span class="hbadge hbadge--live">arm64</span></span>
+      </li>
+      <li class="hcard is-live" style="--accent: #7e57c2">
+        <a class="hcard__link" href="/hiv/">
+          <span class="hcard__art"><img class="" src="/assets/images/logo/icon_hiv.svg" alt="" loading="lazy"></span>
+          <span class="hcard__body"><span class="header">HIV-1</span><p class="body">HIV-1 drug resistance and subtype</p></span>
+        </a>
+        <span class="hcard__badges"><span class="hbadge hbadge--live">arm64</span></span>
+      </li>
+      <li class="hcard is-work" style="--accent: #b8912a">
+        <a class="hcard__link" href="/magnaporthe/">
+          <span class="hcard__art"><img class="" src="/assets/images/logo/icon_magnaporthe.svg" alt="" loading="lazy"></span>
+          <span class="hcard__body"><span class="header">Rice blast</span><p class="body">Research pipeline</p></span>
+        </a>
+        <span class="hcard__badges"><span class="hbadge hbadge--work">Device demo</span></span>
+      </li>
+      <li class="hcard is-work" style="--accent: #558b2f">
+        <a class="hcard__link" href="/agro/">
+          <span class="hcard__art"><img class="" src="/assets/images/logo/icon_phytophthora.svg" alt="" loading="lazy"></span>
+          <span class="hcard__body"><span class="header">OnSiteSeq Agro</span><p class="body">Agricultural Edge configuration</p></span>
+        </a>
+        <span class="hcard__badges"><span class="hbadge hbadge--work">In progress</span></span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="plat-section plat-wide">
+    <h2 class="plat-h2">Other components</h2>
+    <div class="plat-others">
+      <a class="plat-other" href="/desktop/" style="--accent: #6b5ce7">
+        <span class="plat-other__icon"><img src="/assets/images/logo/icon_desktop.svg" alt=""></span>
+        <span class="plat-other__text"><strong>OnSiteSeq Desktop</strong><small>Cockpit for the workstation</small></span>
+        <span class="hbadge hbadge--work">In progress</span>
+      </a>
+      <a class="plat-other" href="/cloud/" style="--accent: #26a69a">
+        <span class="plat-other__icon"><img src="/assets/images/logo/icon_cloud.svg" alt=""></span>
+        <span class="plat-other__text"><strong>OnSiteSeq Cloud</strong><small>Cockpit in the cloud</small></span>
+        <span class="hbadge hbadge--live">Live</span>
+      </a>
+    </div>
+  </section>
+
+</div>
+</div>
+<div data-lang-block="zh" lang="zh" hidden><div class="plat" style="--accent: #2f80c4">
+
+  <section class="plat-hero plat-wide">
+    <div class="plat-hero__art" aria-hidden="true"><img src="/assets/images/logo/icon_edge.svg" alt=""></div>
+    <div class="plat-hero__text">
+      <p class="plat-eyebrow">OnSiteSeq 平台组件</p>
+      <h1 class="plat-hero__title">OnSiteSeq Edge</h1>
+      <p class="plat-hero__tagline">自主式软硬件一体机</p>
+      <p class="plat-hero__lead">在采样现场测序 — 从 FASTQ 到研究报告，无需把数据送往中心实验室。仅供科研使用 (RUO)。</p>
+      <div class="plat-hero__row">
+        <span class="hbadge hbadge--live">运行中</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="plat-section plat-wide">
+    <p class="plat-about">OnSiteSeq Edge 是用于采样现场测序的自主式软硬件一体机，可在野外、极北地区以及其他无法稳定使用实验室设备和服务器算力的场景中使用。</p>
+  </section>
+
+  <section class="plat-section plat-wide">
+    <h2 class="plat-h2">技术参数</h2>
+    <dl class="plat-specs">
+      <div><dt>架构</dt><dd>arm64</dd></div>
+      <div><dt>GPU 模块</dt><dd>Nvidia Jetson AGX</dd></div>
+      <div><dt>测序仪</dt><dd>Nanoporus（俄罗斯）</dd></div>
+      <div><dt>界面</dt><dd>触摸屏</dd></div>
+      <div><dt>打印</dt><dd>内置热敏打印机</dd></div>
+      <div><dt>通信</dt><dd>Wi-Fi / 4G</dd></div>
+      <div><dt>存储</dt><dd>大容量 NVMe 固态硬盘</dd></div>
+      <div><dt>容器注册表</dt><dd>harbor.onsiteseq.io · arm64</dd></div>
+    </dl>
+  </section>
+
+  <section class="plat-section plat-wide">
+    <h2 class="plat-h2">功能</h2>
+    <ul class="plat-features">
+      <li>内置样本制备工具</li>
+      <li>从内置 Nanoporus 测序仪获取数据</li>
+      <li>由 Nvidia Jetson AGX GPU 模块处理数据</li>
+      <li>在内置热敏打印机上打印研究 (RUO) 报告和生物信息学报告</li>
+      <li>适配触摸屏的 OnSiteSeq Cockpit Edge 版</li>
+      <li>开放架构 — 持续更新的 arm64 容器市场</li>
+    </ul>
+  </section>
+  <section class="plat-section plat-wide">
+    <h2 class="plat-h2">硬件组成</h2>
+    <div class="plat-hw">
+      <figure class="plat-hw__photo"><img src="/assets/images/photo/nvidia_xavier_agx/view.png" alt="OnSiteSeq Edge — 硬件组成" loading="lazy"></figure>
+      <div class="plat-hw__legend">
+        <p class="plat-note">照片上的字母对应设备的各个组件。</p>
+        <ol>
+          <li><span class="plat-letter">A</span>Flongle 芯片盒</li>
+          <li><span class="plat-letter">B</span>Nanoporus 纳米孔测序仪</li>
+          <li><span class="plat-letter">C</span>触摸屏</li>
+          <li><span class="plat-letter">D</span>注射式移液器</li>
+          <li><span class="plat-letter">E</span>Wi-Fi/4G 通信模块</li>
+          <li><span class="plat-letter">F</span>基于 Nvidia Jetson AGX 的 CPU/GPU</li>
+          <li><span class="plat-letter">G</span>扩增仪</li>
+          <li><span class="plat-letter">H</span>热敏打印机</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+  <section class="plat-section plat-wide">
+    <h2 class="plat-h2">工作流程</h2>
+    <ol class="plat-steps">
+      <li>
+        <span class="plat-steps__n">1</span>
+        <div><strong>样本制备</strong></div>
+      </li>
+      <li>
+        <span class="plat-steps__n">2</span>
+        <div><strong>扩增</strong> <span>使用 MIPT YourPCR 扩增仪</span></div><span class="plat-steps__hw"><span class="plat-letter">G</span></span>
+      </li>
+      <li>
+        <span class="plat-steps__n">3</span>
+        <div><strong>上样</strong> <span>用移液器将样本加入 Nanoporus 测序仪上的 Flongle Flow Cell</span></div><span class="plat-steps__hw"><span class="plat-letter">D</span><span class="plat-letter">A</span><span class="plat-letter">B</span></span>
+      </li>
+      <li>
+        <span class="plat-steps__n">4</span>
+        <div><strong>启动测序</strong> <span>在 MinKNOW 中</span></div>
+      </li>
+      <li>
+        <span class="plat-steps__n">5</span>
+        <div><strong>碱基识别</strong> <span>在 Dorado 中 — 生成原始读段文件 fastq.gz</span></div>
+      </li>
+      <li>
+        <span class="plat-steps__n">6</span>
+        <div><strong>启动分析流程</strong> <span>在 OnSiteSeq Cockpit 中，Nvidia Jetson AGX 上进行 GPGPU 计算</span></div><span class="plat-steps__hw"><span class="plat-letter">F</span></span>
+      </li>
+      <li>
+        <span class="plat-steps__n">7</span>
+        <div><strong>查看报告</strong> <span>在内置屏幕上查看研究 (RUO) 和生物信息学报告</span></div><span class="plat-steps__hw"><span class="plat-letter">C</span></span>
+      </li>
+      <li>
+        <span class="plat-steps__n">8</span>
+        <div><strong>打印</strong> <span>在内置热敏打印机上</span></div><span class="plat-steps__hw"><span class="plat-letter">H</span></span>
+      </li>
+    </ol>
+  </section>
+
+  <section class="plat-section plat-wide">
+    <h2 class="plat-h2">分析流程</h2>
+    <p class="plat-note plat-note--lead">生物信息学工具通过 OnSiteSeq Harbor 以 arm64 Docker 容器形式分发。在目标平台验证后陆续增加。</p>
+    <ul class="hgrid plat-pipes">
+      <li class="hcard is-live" style="--accent: #b08d57">
+        <a class="hcard__link" href="/tuberculosis/">
+          <span class="hcard__art"><img class="is-tile" src="/assets/images/logo/tub.png" alt="" loading="lazy"></span>
+          <span class="hcard__body"><span class="header">结核病</span><p class="body">结核分枝杆菌耐药性与谱系</p></span>
+        </a>
+        <span class="hcard__badges"><span class="hbadge hbadge--live">arm64</span></span>
+      </li>
+      <li class="hcard is-live" style="--accent: #7e57c2">
+        <a class="hcard__link" href="/hiv/">
+          <span class="hcard__art"><img class="" src="/assets/images/logo/icon_hiv.svg" alt="" loading="lazy"></span>
+          <span class="hcard__body"><span class="header">HIV-1</span><p class="body">HIV-1 耐药性与亚型</p></span>
+        </a>
+        <span class="hcard__badges"><span class="hbadge hbadge--live">arm64</span></span>
+      </li>
+      <li class="hcard is-work" style="--accent: #b8912a">
+        <a class="hcard__link" href="/magnaporthe/">
+          <span class="hcard__art"><img class="" src="/assets/images/logo/icon_magnaporthe.svg" alt="" loading="lazy"></span>
+          <span class="hcard__body"><span class="header">稻瘟病</span><p class="body">研究流程</p></span>
+        </a>
+        <span class="hcard__badges"><span class="hbadge hbadge--work">设备演示</span></span>
+      </li>
+      <li class="hcard is-work" style="--accent: #558b2f">
+        <a class="hcard__link" href="/agro/">
+          <span class="hcard__art"><img class="" src="/assets/images/logo/icon_phytophthora.svg" alt="" loading="lazy"></span>
+          <span class="hcard__body"><span class="header">OnSiteSeq Agro</span><p class="body">Edge 农业配置</p></span>
+        </a>
+        <span class="hcard__badges"><span class="hbadge hbadge--work">进行中</span></span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="plat-section plat-wide">
+    <h2 class="plat-h2">其他组件</h2>
+    <div class="plat-others">
+      <a class="plat-other" href="/desktop/" style="--accent: #6b5ce7">
+        <span class="plat-other__icon"><img src="/assets/images/logo/icon_desktop.svg" alt=""></span>
+        <span class="plat-other__text"><strong>OnSiteSeq Desktop</strong><small>工作站版 Cockpit</small></span>
+        <span class="hbadge hbadge--work">进行中</span>
+      </a>
+      <a class="plat-other" href="/cloud/" style="--accent: #26a69a">
+        <span class="plat-other__icon"><img src="/assets/images/logo/icon_cloud.svg" alt=""></span>
+        <span class="plat-other__text"><strong>OnSiteSeq Cloud</strong><small>云端 Cockpit</small></span>
+        <span class="hbadge hbadge--live">运行中</span>
+      </a>
+    </div>
+  </section>
+
+</div>
 </div>
 
-<hr />
-
-<h2 id="-описание">📋 Описание</h2>
-
-<p>OnSiteSeq Edge — автономный программно-аппаратный комплекс (ПАК) для секвенирования на месте отбора образцов. От FASTQ до исследовательского отчёта прямо на месте отбора образцов, без отправки данных в центральную лабораторию. Может использоваться на выезде, в регионах крайнего севера и других условиях без постоянного доступа к лабораторному оборудованию и серверным мощностям.</p>
-
-<hr />
-
-<h2 id="-ключевые-характеристики">🔧 Ключевые характеристики</h2>
-
-<table>
-  <thead>
-    <tr>
-      <th style="text-align: left">Параметр</th>
-      <th style="text-align: left">Значение</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="text-align: left"><strong>Архитектура</strong></td>
-      <td style="text-align: left">arm64</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>GPU-модуль</strong></td>
-      <td style="text-align: left">Nvidia Jetson AGX</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>Секвенатор</strong></td>
-      <td style="text-align: left">Нанопорус, Россия</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>Интерфейс</strong></td>
-      <td style="text-align: left">Сенсорный экран</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>Печать</strong></td>
-      <td style="text-align: left">Встроенный термопринтер</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>Связь</strong></td>
-      <td style="text-align: left">Встроенный коммуникационный блок WiFi/4G</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>Хранилище</strong></td>
-      <td style="text-align: left">Встроенный NVME-диск большого объёма</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>Реестр контейнеров</strong></td>
-      <td style="text-align: left">harbor.onsiteseq.io (arm64 Docker-образы)</td>
-    </tr>
-  </tbody>
-</table>
-
-<hr />
-
-<h2 id="️-возможности">⚙️ Возможности</h2>
-
-<ul>
-  <li>Встроенные инструменты пробоподготовки</li>
-  <li>Получение данных со встроенного секвенатора Нанопорус</li>
-  <li>Обработка данных GPU-модулем Nvidia Jetson AGX</li>
-  <li>Печать исследовательского (RUO) и биоинформатического отчёта на встроенном термопринтере</li>
-  <li>Система управления пайплайнами OnSiteSeq Cockpit, версия Edge, адаптированная под сенсорный экран</li>
-  <li>Открытая архитектура — постоянно обновляющийся маркетплейс arm64-контейнеров</li>
-</ul>
-
-<hr />
-
-<h2 id="-аппаратная-часть-комплекса">📷 Аппаратная часть комплекса</h2>
-
-<p><img src="/assets/images/photo/nvidia_xavier_agx/view.png" alt="OnSiteSeq Edge — аппаратная часть" /></p>
-
-<p><strong>(A)</strong> Кассета Flongle   <strong>(B)</strong> Нанопоровый NGS секвенатор «Нанопорус»   <strong>(C)</strong> Сенсорный экран   <strong>(D)</strong> Шприц-дозатор   <strong>(E)</strong> Коммуникационный блок Wi-Fi/4G   <strong>(F)</strong> CPU/GPU процессор на базе платформы Nvidia Jetson AGX   <strong>(G)</strong> Амплификатор   <strong>(H)</strong> Термопринтер</p>
-
-<hr />
-
-<h2 id="-алгоритм-работы">🔬 Алгоритм работы</h2>
-
-<p><img src="/assets/images/photo/nvidia_xavier_agx/onsiteseq_diagramm.png" alt="Диаграмма рабочего процесса OnSiteSeq Edge" /></p>
-
-<ol>
-  <li><strong>Пробоподготовка</strong></li>
-  <li><strong>Амплификация</strong> с помощью амплификатора МФТИ YourPCR <strong>(G)</strong></li>
-  <li><strong>Загрузка пробы</strong> дозатором <strong>(D)</strong> в проточную ячейку Flongle Flow Cell <strong>(A)</strong>, подключённую к нанопоровому секвенатору Нанопорус <strong>(B)</strong></li>
-  <li><strong>Запуск исследования</strong> в MinKnow</li>
-  <li><strong>Basecalling</strong> в Dorado с формированием файла сырых прочтений (<code class="language-plaintext highlighter-rouge">fastq.gz</code>)</li>
-  <li><strong>Запуск пайплайна</strong> в OnSiteSeq Cockpit с GPGPU-вычислениями на Nvidia Jetson AGX <strong>(F)</strong></li>
-  <li><strong>Просмотр</strong> исследовательского (RUO) и биоинформатического отчёта на встроенном экране <strong>(C)</strong></li>
-  <li><strong>Печать</strong> данных на встроенном термопринтере <strong>(H)</strong></li>
-</ol>
-
-<hr />
-
-<h2 id="-пайплайны">📦 Пайплайны</h2>
-
-<p>Биоинформатические инструменты распространяются через <a href="https://harbor.onsiteseq.io">OnSiteSeq Harbor</a> в виде arm64 Docker-контейнеров.</p>
-
-<ul>
-  <li><a href="/tuberculosis/">OnSiteSeq TUB — Туберкулёз</a></li>
-  <li><a href="/hiv/">OnSiteSeq HIV — ВИЧ-1</a></li>
-  <li><a href="/magnaporthe/">OnSiteSeq Rice — Пирикуляриоз риса</a> — исследовательский пайплайн, демонстрационный прогон на ПАК выполнен</li>
-  <li><a href="/agro/">OnSiteSeq Agro</a> — агро-конфигурация Edge в разработке; каталог патогенов и статусы отдельных пакетов</li>
-</ul>
-
-<p>Список будет пополняться новыми решениями после проверки на целевой платформе.</p>
-
 </div>
-<script src="/assets/js/i18n.js?v=1796134060"></script>
+<script src="/assets/js/i18n.js?v=1796136906"></script>
 
         
           <button title="Toggle Theme" class="theme-toggle">

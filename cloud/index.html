@@ -47,7 +47,7 @@
   <meta name="theme-color" content="#ffffff">
   <!-- Favicon -->
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=1796134060" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=1796136906" />
   
     <script type="text/javascript">
   window.addEventListener('load', themeChange);
@@ -142,77 +142,318 @@ window.addEventListener('load', function() {
 </div>
 
 <div id="i18n-content">
-<div class="product-header" style="text-align: center; margin-bottom: 2rem;">
-  <h1>OnSiteSeq Cloud</h1>
-  <p style="font-size: 1.2em; color: #555;">Система управления биоинформатическими пайплайнами в облаке</p>
+<div data-lang-block="ru" lang="ru"><div class="plat" style="--accent: #26a69a">
+
+  <section class="plat-hero plat-wide">
+    <div class="plat-hero__art" aria-hidden="true"><img src="/assets/images/logo/icon_cloud.svg" alt=""></div>
+    <div class="plat-hero__text">
+      <p class="plat-eyebrow">Компонент платформы OnSiteSeq</p>
+      <h1 class="plat-hero__title">OnSiteSeq Cloud</h1>
+      <p class="plat-hero__tagline">Cockpit в облаке</p>
+      <p class="plat-hero__lead">Система управления биоинформатическими пайплайнами в облаке — запуск анализа из браузера, без установки программ.</p>
+      <div class="plat-hero__row">
+        <span class="hbadge hbadge--live">Работает</span>
+        <a class="plat-btn plat-btn--primary" href="https://cloud.onsiteseq.io">Открыть cloud.onsiteseq.io ↗</a>
+        <a class="plat-btn" href="https://caps.onsiteseq.io">Реестр капсул ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="plat-section plat-wide">
+    <p class="plat-about">OnSiteSeq Cloud — вариант системы управления биоинформатическими пайплайнами OnSiteSeq Cockpit для облачных провайдеров. Может работать в паре с OnSiteSeq Edge или использовать данные, полученные на другом оборудовании.</p>
+  </section>
+
+  <section class="plat-section plat-wide">
+    <h2 class="plat-h2">Характеристики</h2>
+    <dl class="plat-specs">
+      <div><dt>Архитектура</dt><dd>x86</dd></div>
+      <div><dt>Адрес</dt><dd>cloud.onsiteseq.io</dd></div>
+      <div><dt>Реестр капсул</dt><dd>caps.onsiteseq.io</dd></div>
+      <div><dt>Реестр контейнеров</dt><dd>harbor.onsiteseq.io · x86</dd></div>
+    </dl>
+  </section>
+
+  <section class="plat-section plat-wide">
+    <h2 class="plat-h2">Возможности</h2>
+    <ul class="plat-features">
+      <li>Запуск анализа через браузер без установки ПО</li>
+      <li>Масштабирование под облачных провайдеров</li>
+      <li>Пайплайны — капсулы с постоянным идентификатором Caps ID</li>
+      <li>Данные с любого оборудования в формате FASTQ</li>
+    </ul>
+  </section>
+
+  <section class="plat-section plat-wide">
+    <h2 class="plat-h2">Капсулы в облаке</h2>
+    <p class="plat-note plat-note--lead">В Cloud пайплайны запускаются как капсулы — неизменяемые образы с постоянным Caps ID. Реестр разбит на категории; ссылка открывает его с нужной категорией.</p>
+    <ul class="hgrid plat-pipes">
+      <li class="hcard is-caps" style="--accent: #7e57c2">
+        <a class="hcard__link" href="https://caps.onsiteseq.io/?cat=clinical">
+          <span class="hcard__art"><img src="/assets/images/caps/bact-amr.svg" alt="" loading="lazy"></span>
+          <span class="hcard__body"><span class="header">Клинические патогены</span></span>
+        </a>
+      </li>
+      <li class="hcard is-caps" style="--accent: #2e7d32">
+        <a class="hcard__link" href="https://caps.onsiteseq.io/?cat=agro">
+          <span class="hcard__art"><img src="/assets/images/caps/rice.svg" alt="" loading="lazy"></span>
+          <span class="hcard__body"><span class="header">Агро</span></span>
+        </a>
+      </li>
+      <li class="hcard is-caps" style="--accent: #d81b60">
+        <a class="hcard__link" href="https://caps.onsiteseq.io/?cat=microbiome">
+          <span class="hcard__art"><img src="/assets/images/caps/oral.svg" alt="" loading="lazy"></span>
+          <span class="hcard__body"><span class="header">Микробиом</span></span>
+        </a>
+      </li>
+      <li class="hcard is-caps" style="--accent: #ef6c00">
+        <a class="hcard__link" href="https://caps.onsiteseq.io/?cat=omics">
+          <span class="hcard__art"><img src="/assets/images/caps/rnaseq-quant.svg" alt="" loading="lazy"></span>
+          <span class="hcard__body"><span class="header">Геномы и транскриптомы</span></span>
+        </a>
+      </li>
+      <li class="hcard is-caps" style="--accent: #00838f">
+        <a class="hcard__link" href="https://caps.onsiteseq.io/?cat=plasmids">
+          <span class="hcard__art"><img src="/assets/images/caps/plasmid-assemble.svg" alt="" loading="lazy"></span>
+          <span class="hcard__body"><span class="header">Плазмиды и клонирование</span></span>
+        </a>
+      </li>
+      <li class="hcard is-caps" style="--accent: #1e88e5">
+        <a class="hcard__link" href="https://caps.onsiteseq.io/?cat=service">
+          <span class="hcard__art"><img src="/assets/images/caps/input-check.svg" alt="" loading="lazy"></span>
+          <span class="hcard__body"><span class="header">Служебные</span></span>
+        </a>
+      </li>
+    </ul>
+    <p class="plat-more"><a href="https://caps.onsiteseq.io/">Весь реестр капсул →</a></p>
+  </section>
+
+  <section class="plat-section plat-wide">
+    <h2 class="plat-h2">Другие компоненты</h2>
+    <div class="plat-others">
+      <a class="plat-other" href="/edge/" style="--accent: #2f80c4">
+        <span class="plat-other__icon"><img src="/assets/images/logo/icon_edge.svg" alt=""></span>
+        <span class="plat-other__text"><strong>OnSiteSeq Edge</strong><small>Автономный программно-аппаратный комплекс</small></span>
+        <span class="hbadge hbadge--live">Работает</span>
+      </a>
+      <a class="plat-other" href="/desktop/" style="--accent: #6b5ce7">
+        <span class="plat-other__icon"><img src="/assets/images/logo/icon_desktop.svg" alt=""></span>
+        <span class="plat-other__text"><strong>OnSiteSeq Desktop</strong><small>Cockpit для рабочего компьютера</small></span>
+        <span class="hbadge hbadge--work">В работе</span>
+      </a>
+    </div>
+  </section>
+
+</div>
+</div>
+<div data-lang-block="en" lang="en" hidden><div class="plat" style="--accent: #26a69a">
+
+  <section class="plat-hero plat-wide">
+    <div class="plat-hero__art" aria-hidden="true"><img src="/assets/images/logo/icon_cloud.svg" alt=""></div>
+    <div class="plat-hero__text">
+      <p class="plat-eyebrow">OnSiteSeq platform component</p>
+      <h1 class="plat-hero__title">OnSiteSeq Cloud</h1>
+      <p class="plat-hero__tagline">Cockpit in the cloud</p>
+      <p class="plat-hero__lead">Cloud bioinformatics pipeline management — run analyses from the browser, with nothing to install.</p>
+      <div class="plat-hero__row">
+        <span class="hbadge hbadge--live">Live</span>
+        <a class="plat-btn plat-btn--primary" href="https://cloud.onsiteseq.io">Open cloud.onsiteseq.io ↗</a>
+        <a class="plat-btn" href="https://caps.onsiteseq.io">Capsule registry ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="plat-section plat-wide">
+    <p class="plat-about">OnSiteSeq Cloud is the cloud-provider variant of the OnSiteSeq Cockpit pipeline management system. It can work paired with OnSiteSeq Edge or use data from other equipment.</p>
+  </section>
+
+  <section class="plat-section plat-wide">
+    <h2 class="plat-h2">Specifications</h2>
+    <dl class="plat-specs">
+      <div><dt>Architecture</dt><dd>x86</dd></div>
+      <div><dt>Address</dt><dd>cloud.onsiteseq.io</dd></div>
+      <div><dt>Capsule registry</dt><dd>caps.onsiteseq.io</dd></div>
+      <div><dt>Container registry</dt><dd>harbor.onsiteseq.io · x86</dd></div>
+    </dl>
+  </section>
+
+  <section class="plat-section plat-wide">
+    <h2 class="plat-h2">Capabilities</h2>
+    <ul class="plat-features">
+      <li>Run analyses in the browser without installing software</li>
+      <li>Scales across cloud providers</li>
+      <li>Pipelines are capsules with a persistent Caps ID</li>
+      <li>FASTQ data from any equipment</li>
+    </ul>
+  </section>
+
+  <section class="plat-section plat-wide">
+    <h2 class="plat-h2">Capsules in the cloud</h2>
+    <p class="plat-note plat-note--lead">In Cloud, pipelines run as capsules — immutable images with a persistent Caps ID. The registry is split into categories; each link opens it filtered to that category.</p>
+    <ul class="hgrid plat-pipes">
+      <li class="hcard is-caps" style="--accent: #7e57c2">
+        <a class="hcard__link" href="https://caps.onsiteseq.io/en/?cat=clinical">
+          <span class="hcard__art"><img src="/assets/images/caps/bact-amr.svg" alt="" loading="lazy"></span>
+          <span class="hcard__body"><span class="header">Clinical pathogens</span></span>
+        </a>
+      </li>
+      <li class="hcard is-caps" style="--accent: #2e7d32">
+        <a class="hcard__link" href="https://caps.onsiteseq.io/en/?cat=agro">
+          <span class="hcard__art"><img src="/assets/images/caps/rice.svg" alt="" loading="lazy"></span>
+          <span class="hcard__body"><span class="header">Agro</span></span>
+        </a>
+      </li>
+      <li class="hcard is-caps" style="--accent: #d81b60">
+        <a class="hcard__link" href="https://caps.onsiteseq.io/en/?cat=microbiome">
+          <span class="hcard__art"><img src="/assets/images/caps/oral.svg" alt="" loading="lazy"></span>
+          <span class="hcard__body"><span class="header">Microbiome</span></span>
+        </a>
+      </li>
+      <li class="hcard is-caps" style="--accent: #ef6c00">
+        <a class="hcard__link" href="https://caps.onsiteseq.io/en/?cat=omics">
+          <span class="hcard__art"><img src="/assets/images/caps/rnaseq-quant.svg" alt="" loading="lazy"></span>
+          <span class="hcard__body"><span class="header">Genomes and transcriptomes</span></span>
+        </a>
+      </li>
+      <li class="hcard is-caps" style="--accent: #00838f">
+        <a class="hcard__link" href="https://caps.onsiteseq.io/en/?cat=plasmids">
+          <span class="hcard__art"><img src="/assets/images/caps/plasmid-assemble.svg" alt="" loading="lazy"></span>
+          <span class="hcard__body"><span class="header">Plasmids and cloning</span></span>
+        </a>
+      </li>
+      <li class="hcard is-caps" style="--accent: #1e88e5">
+        <a class="hcard__link" href="https://caps.onsiteseq.io/en/?cat=service">
+          <span class="hcard__art"><img src="/assets/images/caps/input-check.svg" alt="" loading="lazy"></span>
+          <span class="hcard__body"><span class="header">Utilities</span></span>
+        </a>
+      </li>
+    </ul>
+    <p class="plat-more"><a href="https://caps.onsiteseq.io/en/">The whole capsule registry →</a></p>
+  </section>
+
+  <section class="plat-section plat-wide">
+    <h2 class="plat-h2">Other components</h2>
+    <div class="plat-others">
+      <a class="plat-other" href="/edge/" style="--accent: #2f80c4">
+        <span class="plat-other__icon"><img src="/assets/images/logo/icon_edge.svg" alt=""></span>
+        <span class="plat-other__text"><strong>OnSiteSeq Edge</strong><small>Autonomous hardware-software complex</small></span>
+        <span class="hbadge hbadge--live">Live</span>
+      </a>
+      <a class="plat-other" href="/desktop/" style="--accent: #6b5ce7">
+        <span class="plat-other__icon"><img src="/assets/images/logo/icon_desktop.svg" alt=""></span>
+        <span class="plat-other__text"><strong>OnSiteSeq Desktop</strong><small>Cockpit for the workstation</small></span>
+        <span class="hbadge hbadge--work">In progress</span>
+      </a>
+    </div>
+  </section>
+
+</div>
+</div>
+<div data-lang-block="zh" lang="zh" hidden><div class="plat" style="--accent: #26a69a">
+
+  <section class="plat-hero plat-wide">
+    <div class="plat-hero__art" aria-hidden="true"><img src="/assets/images/logo/icon_cloud.svg" alt=""></div>
+    <div class="plat-hero__text">
+      <p class="plat-eyebrow">OnSiteSeq 平台组件</p>
+      <h1 class="plat-hero__title">OnSiteSeq Cloud</h1>
+      <p class="plat-hero__tagline">云端 Cockpit</p>
+      <p class="plat-hero__lead">云端生物信息学分析流程管理 — 在浏览器中运行分析，无需安装软件。</p>
+      <div class="plat-hero__row">
+        <span class="hbadge hbadge--live">运行中</span>
+        <a class="plat-btn plat-btn--primary" href="https://cloud.onsiteseq.io">打开 cloud.onsiteseq.io ↗</a>
+        <a class="plat-btn" href="https://caps.onsiteseq.io">胶囊注册表 ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="plat-section plat-wide">
+    <p class="plat-about">OnSiteSeq Cloud 是 OnSiteSeq Cockpit 分析流程管理系统面向云服务商的版本。可与 OnSiteSeq Edge 配合使用，也可使用其他设备产生的数据。</p>
+  </section>
+
+  <section class="plat-section plat-wide">
+    <h2 class="plat-h2">技术参数</h2>
+    <dl class="plat-specs">
+      <div><dt>架构</dt><dd>x86</dd></div>
+      <div><dt>地址</dt><dd>cloud.onsiteseq.io</dd></div>
+      <div><dt>胶囊注册表</dt><dd>caps.onsiteseq.io</dd></div>
+      <div><dt>容器注册表</dt><dd>harbor.onsiteseq.io · x86</dd></div>
+    </dl>
+  </section>
+
+  <section class="plat-section plat-wide">
+    <h2 class="plat-h2">功能</h2>
+    <ul class="plat-features">
+      <li>在浏览器中运行分析，无需安装软件</li>
+      <li>可在各云服务商之间扩展</li>
+      <li>分析流程以带永久 Caps ID 的胶囊形式提供</li>
+      <li>支持任何设备产生的 FASTQ 数据</li>
+    </ul>
+  </section>
+
+  <section class="plat-section plat-wide">
+    <h2 class="plat-h2">云端胶囊</h2>
+    <p class="plat-note plat-note--lead">在 Cloud 中，分析流程以胶囊形式运行 — 带永久 Caps ID 的不可变镜像。注册表按类别划分，点击链接即可打开相应类别。</p>
+    <ul class="hgrid plat-pipes">
+      <li class="hcard is-caps" style="--accent: #7e57c2">
+        <a class="hcard__link" href="https://caps.onsiteseq.io/zh/?cat=clinical">
+          <span class="hcard__art"><img src="/assets/images/caps/bact-amr.svg" alt="" loading="lazy"></span>
+          <span class="hcard__body"><span class="header">临床病原体</span></span>
+        </a>
+      </li>
+      <li class="hcard is-caps" style="--accent: #2e7d32">
+        <a class="hcard__link" href="https://caps.onsiteseq.io/zh/?cat=agro">
+          <span class="hcard__art"><img src="/assets/images/caps/rice.svg" alt="" loading="lazy"></span>
+          <span class="hcard__body"><span class="header">农业</span></span>
+        </a>
+      </li>
+      <li class="hcard is-caps" style="--accent: #d81b60">
+        <a class="hcard__link" href="https://caps.onsiteseq.io/zh/?cat=microbiome">
+          <span class="hcard__art"><img src="/assets/images/caps/oral.svg" alt="" loading="lazy"></span>
+          <span class="hcard__body"><span class="header">微生物组</span></span>
+        </a>
+      </li>
+      <li class="hcard is-caps" style="--accent: #ef6c00">
+        <a class="hcard__link" href="https://caps.onsiteseq.io/zh/?cat=omics">
+          <span class="hcard__art"><img src="/assets/images/caps/rnaseq-quant.svg" alt="" loading="lazy"></span>
+          <span class="hcard__body"><span class="header">基因组与转录组</span></span>
+        </a>
+      </li>
+      <li class="hcard is-caps" style="--accent: #00838f">
+        <a class="hcard__link" href="https://caps.onsiteseq.io/zh/?cat=plasmids">
+          <span class="hcard__art"><img src="/assets/images/caps/plasmid-assemble.svg" alt="" loading="lazy"></span>
+          <span class="hcard__body"><span class="header">质粒与克隆</span></span>
+        </a>
+      </li>
+      <li class="hcard is-caps" style="--accent: #1e88e5">
+        <a class="hcard__link" href="https://caps.onsiteseq.io/zh/?cat=service">
+          <span class="hcard__art"><img src="/assets/images/caps/input-check.svg" alt="" loading="lazy"></span>
+          <span class="hcard__body"><span class="header">工具类</span></span>
+        </a>
+      </li>
+    </ul>
+    <p class="plat-more"><a href="https://caps.onsiteseq.io/zh/">全部胶囊注册表 →</a></p>
+  </section>
+
+  <section class="plat-section plat-wide">
+    <h2 class="plat-h2">其他组件</h2>
+    <div class="plat-others">
+      <a class="plat-other" href="/edge/" style="--accent: #2f80c4">
+        <span class="plat-other__icon"><img src="/assets/images/logo/icon_edge.svg" alt=""></span>
+        <span class="plat-other__text"><strong>OnSiteSeq Edge</strong><small>自主式软硬件一体机</small></span>
+        <span class="hbadge hbadge--live">运行中</span>
+      </a>
+      <a class="plat-other" href="/desktop/" style="--accent: #6b5ce7">
+        <span class="plat-other__icon"><img src="/assets/images/logo/icon_desktop.svg" alt=""></span>
+        <span class="plat-other__text"><strong>OnSiteSeq Desktop</strong><small>工作站版 Cockpit</small></span>
+        <span class="hbadge hbadge--work">进行中</span>
+      </a>
+    </div>
+  </section>
+
+</div>
 </div>
 
-<hr />
-
-<h2 id="-описание">📋 Описание</h2>
-
-<p>OnSiteSeq Cloud — вариант системы управления биоинформатическими пайплайнами OnSiteSeq Cockpit, адаптированный для запуска в облачных провайдерах. Доступен по адресу <a href="https://cloud.onsiteseq.io">cloud.onsiteseq.io</a>. Может работать в паре с OnSiteSeq Edge или использовать данные, полученные на другом оборудовании.</p>
-
-<hr />
-
-<h2 id="-ключевые-характеристики">🔧 Ключевые характеристики</h2>
-
-<table>
-  <thead>
-    <tr>
-      <th style="text-align: left">Параметр</th>
-      <th style="text-align: left">Значение</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="text-align: left"><strong>Архитектура</strong></td>
-      <td style="text-align: left">x86</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>Адрес</strong></td>
-      <td style="text-align: left">cloud.onsiteseq.io</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>Реестр контейнеров</strong></td>
-      <td style="text-align: left">harbor.onsiteseq.io (x86 Docker-образы)</td>
-    </tr>
-  </tbody>
-</table>
-
-<hr />
-
-<h2 id="️-возможности">⚙️ Возможности</h2>
-
-<ul>
-  <li>Запуск анализа через браузер без установки ПО</li>
-  <li>Масштабируемость под облачные провайдеры</li>
-  <li>Постоянно обновляющийся маркетплейс x86-контейнеров</li>
-  <li>Поддержка данных с любого оборудования в формате FASTQ</li>
-</ul>
-
-<hr />
-
-<h2 id="-перейти-в-облако">🔗 Перейти в облако</h2>
-
-<p><a href="https://cloud.onsiteseq.io">→ cloud.onsiteseq.io</a></p>
-
-<hr />
-
-<h2 id="-пайплайны">📦 Пайплайны</h2>
-
-<p>Биоинформатические инструменты распространяются через <a href="https://harbor.onsiteseq.io">OnSiteSeq Harbor</a> в виде x86 Docker-контейнеров.</p>
-
-<ul>
-  <li><a href="/tuberculosis/">OnSiteSeq TUB — Туберкулёз</a></li>
-  <li><a href="/hiv/">OnSiteSeq HIV — ВИЧ-1 (ONT)</a></li>
-  <li><a href="/hiv/">OnSiteSeq HIV Sanger — ВИЧ-1, капиллярное секвенирование</a></li>
-</ul>
-
-<p>Список будет пополняться новыми решениями.</p>
-
 </div>
-<script src="/assets/js/i18n.js?v=1796134060"></script>
+<script src="/assets/js/i18n.js?v=1796136906"></script>
 
         
           <button title="Toggle Theme" class="theme-toggle">
