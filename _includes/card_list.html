@@ -1,33 +1,39 @@
-<ul class="horizontal-list">
-  {% for item in include.collection %}
-
-    <li class="card">
-      <a href="{{ item.url }}">
-        <!-- Добавляем изображения для разных карточек -->
-        {% if item.image %}
-          <div class="card-image">
-            <img class="{{ item.url }}-logo" src="{{ item.image }}" alt="{{ item.title }} логотип">
-          </div>
-        {% endif %}
-        
-        <span class="header">
-          {{ item.title }}
-
-          {% if item.highlight %}
-            <mark>{{ item.highlight }}</mark>
-          {% endif %}
-
-        </span>
-
-        <hr />
-
-        {% if item.desc != false %}
-        <p class="body">
-          {{ item.desc }}
-        </p>
-        {% endif %}
-      </a>
-    </li>
-
-  {% endfor %}
+{%- comment -%}
+  Карточки главной (_data/home.yml). Поля: title, url, desc, image, accent,
+  caps: [CAPS-…] — бейджи капсул в углу; без caps — status: live («Работает»)
+  или по умолчанию «В работе». Стили — _sass/cards.scss.
+  i18n.js переводит li.hcard по slug из первой ссылки (.hcard__link),
+  поэтому основная ссылка идёт первой, бейджи — после неё.
+{%- endcomment -%}
+<ul class="hgrid">
+  {%- for item in include.collection %}
+  {%- if item.caps %}{% assign kind = 'caps' %}{% elsif item.status == 'live' %}{% assign kind = 'live' %}{% else %}{% assign kind = 'work' %}{% endif %}
+  {%- assign is_png = item.image | slice: -4, 4 %}
+  <li class="hcard is-{{ kind }}{% if item.caps.size > 1 %} is-multi{% endif %}" style="--accent: {{ item.accent | default: '#6366f1' }}">
+    <a class="hcard__link" href="{{ item.url }}">
+      <span class="hcard__art">
+        {%- if item.image %}
+        <img class="{% if is_png == '.png' %}is-tile{% endif %}" src="{{ item.image }}" alt="" loading="lazy">
+        {%- endif %}
+      </span>
+      <span class="hcard__body">
+        <span class="header">{{ item.title }}{% if item.highlight %} <mark>{{ item.highlight }}</mark>{% endif %}</span>
+        {%- if item.desc != false %}
+        <p class="body">{{ item.desc }}</p>
+        {%- endif %}
+      </span>
+    </a>
+    <span class="hcard__badges">
+      {%- if kind == 'caps' %}
+      {%- for c in item.caps %}
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/{{ c }}" title="OnSiteSeq Caps · {{ c }}">{{ c }}</a>
+      {%- endfor %}
+      {%- elsif kind == 'live' %}
+      <span class="hbadge hbadge--live" data-i18n-badge="live">Работает</span>
+      {%- else %}
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+      {%- endif %}
+    </span>
+  </li>
+  {%- endfor %}
 </ul>
