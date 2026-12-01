@@ -284,50 +284,6 @@
     '<li><a href="/agro/">OnSiteSeq Agro</a>: agricultural configuration in development</li></ul>' +
     '<p>More solutions will be added after validation.</p>';
 
-  /* ── AGRO ── */
-  EN['/agro/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_phytophthora.svg" alt="OnSiteSeq Agro" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>OnSiteSeq Agro</h1>' +
-    '<p style="font-size:1.2em;color:#555">Agricultural configuration of the autonomous OnSiteSeq Edge complex — from a plant or vector sample to an on-site research report</p></div><hr>' +
-    '<h2>Description</h2>' +
-    '<p><strong>OnSiteSeq Agro</strong> is a specialised configuration of OnSiteSeq Edge for agricultural research. The hardware remains the same: Nanoporus sequencer, Nvidia Jetson AGX, touchscreen Cockpit Edge, local storage and thermal printer. Each pathogen requires its own versioned knowledge pack with references, targets, ploidy, thresholds, evidence-backed markers and controls.</p>' +
-    '<p>This is not one universal test. A shared execution engine does not replace organism-specific validation. <strong>RUO: research use only; not for diagnosis or automatic treatment recommendations.</strong></p><hr>' +
-    '<h2>Availability</h2>' +
-    tbl(['Component', 'Current status'], [
-      ['<strong>Agro catalogue 0.2.3</strong>', 'Schema, validator and offline catalogue report'],
-      ['<strong>Rice blast on Edge</strong>', 'Research pipeline implemented; demonstration run completed on the device'],
-      ['<strong>Late blight</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00043">CAPS-2026-00043</a>, active, cloud-amd64: verified; ARM64/Jetson not built'],
-      ['<strong>Grey mould</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00045">CAPS-2026-00045</a>, active, cloud-amd64: verified; ARM64/Jetson not built'],
-      ['<strong>Other pathogens</strong>', 'Under scientific review or planned; no ready-made capsules are claimed'],
-      ['<strong>Cockpit Desktop</strong>', 'In development'],
-      ['<strong>OnSiteSeq Caps (AMD64)</strong>', 'Rice <a href="https://caps.onsiteseq.io/CAPS-2026-00016">CAPS-2026-00016</a>, late blight <a href="https://caps.onsiteseq.io/CAPS-2026-00043">CAPS-2026-00043</a> and grey mould <a href="https://caps.onsiteseq.io/CAPS-2026-00045">CAPS-2026-00045</a>; other directions are unpublished']
-    ]) + '<hr>' +
-    '<h2>Catalogue</h2>' +
-    tbl(['Direction', 'Organism / scope', 'Status'], [
-      ['<a href="/magnaporthe/">Rice blast</a>', '<em>Magnaporthe oryzae</em>', 'Implemented for RUO; validation continues', ',,,,'],
-      ['<a href="/phytophthora-infestans/">Late blight</a>', '<em>Phytophthora infestans</em>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00043">CAPS-2026-00043</a>, active, cloud-amd64: verified; Jetson ARM64 not built'],
-      ['<a href="/phytophthora-sojae/">Soybean root rot</a>', '<em>Phytophthora sojae</em>', 'Planned'],
-      ['<a href="/fusarium-oxysporum/">Fusarium wilt</a>', '<em>Fusarium oxysporum</em> complex', 'Planned'],
-      ['<a href="/fusarium-graminearum/">Fusarium head blight</a>', '<em>Fusarium graminearum</em> complex', 'Planned'],
-      ['<a href="/alternaria-solani/">Early blight</a>', '<em>Alternaria solani</em>', 'Planned'],
-      ['<a href="/botrytis-cinerea/">Grey mould</a>', '<em>Botrytis cinerea</em>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00045">CAPS-2026-00045</a>, active, cloud-amd64: verified; Jetson ARM64 not built', ','],
-      ['<a href="/pythium/">Pythium rots</a>', 'Target <em>Pythium</em> species defined separately', 'Planned'],
-      ['<a href="/plasmopara-viticola/">Grape downy mildew</a>', '<em>Plasmopara viticola</em>', 'Planned'],
-      ['<a href="/peronospora/">Sunflower and onion downy mildew</a>', '<em>Plasmopara halstedii</em> and <em>Peronospora destructor</em>', 'Two separate packs planned'],
-      ['<a href="/asfv/">African swine fever</a>', 'ASFV; open and synthetic data at the first stage', 'Research capsule planned'],
-      ['<a href="/hlb/">Citrus huanglongbing</a>', 'CLas / CLaf / CLam', 'Planned']
-    ]) + '<hr>' +
-    '<h2>Architecture and scientific gates</h2>' +
-    '<ol><li><strong>Input:</strong> <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>, integrity and quality control before interpretation.</li>' +
-    '<li><strong>Knowledge pack:</strong> crop, material and target organism are fixed before the run; the pack defines the permitted answer.</li>' +
-    '<li><strong>Analysis:</strong> targeted variant calling, metagenomic identification or viral consensus as appropriate; ploidy and models are not transferred automatically.</li>' +
-    '<li><strong>Interpretation:</strong> only evidence-backed species-specific markers. Insufficient coverage gives <code>NO-CALL</code>, never a susceptible result.</li>' +
-    '<li><strong>Output:</strong> JSON and HTML in <code>results/archive/</code>, with versions, limitations and QC; optional report printing on Edge.</li>' +
-    '<li><strong>Offline operation:</strong> no network during analysis and at most four threads on the current Edge profile.</li></ol>' +
-    '<p>Every new capsule requires reference-coordinate checks, positive and related-species negative controls, reproducible offline smoke tests on x86 and ARM64, and independent validation before any field claim. A genetic chemotype is not a measured mycotoxin concentration.</p>' +
-    '<p>Late blight (CAPS-2026-00043) and grey mould (CAPS-2026-00045) are published as active AMD64 capsules with verified cloud-amd64 builds. ARM64/Jetson and independent field validation are not claimed. Other pathogen-specific packs follow. Source and machine-readable catalogue: <a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">gitverse.ru/onsiteseq/onsiteseq_agro</a>.</p>';
-
   /* ── DESKTOP ── */
   EN['/desktop/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
@@ -9120,6 +9076,14 @@
     if (credits) credits.innerHTML = lang === 'zh' ? CREDITS_ZH : CREDITS_EN;
     var ruo = document.getElementById('i18n-ruo');
     if (ruo) ruo.innerHTML = lang === 'zh' ? RUO_ZH : RUO_EN;
+
+    /* Pages rendered in all three languages at build time (e.g. /agro/ from
+       _data/agro.yml): show the matching [data-lang-block], hide the others. */
+    var blocks = document.querySelectorAll('[data-lang-block]');
+    if (blocks.length) {
+      blocks.forEach(function (b) { b.hidden = b.getAttribute('data-lang-block') !== lang; });
+      return;
+    }
 
     /* Content page — zh falls back to EN when no ZH entry */
     var wrap = document.getElementById('i18n-content');

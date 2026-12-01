@@ -1,0 +1,506 @@
+/* ═══════════════════════════════════════════════════════════
+   OnSiteSeq Agro — страница /agro/ (карточки направлений)
+   Цвета — от переменных темы moonwalk (--bg, --text, --links …),
+   поэтому светлая и тёмная темы работают без отдельных правил.
+   Статусные цвета смешиваются с --text: в светлой теме темнеют,
+   в тёмной — светлеют, контраст сохраняется в обеих.
+   ═══════════════════════════════════════════════════════════ */
+
+[data-lang-block][hidden] { display: none !important; }
+
+.agro {
+  --agro-line: color-mix(in srgb, var(--text-secondary) 24%, transparent);
+  --agro-ok: color-mix(in srgb, #16a34a 72%, var(--text));
+  --agro-warn: color-mix(in srgb, #d97706 75%, var(--text));
+  --agro-mute: var(--text-secondary);
+  --agro-mono: "Roboto Mono", "Courier New", monospace;
+
+  *, *::before, *::after { box-sizing: border-box; }
+  ul, ol { margin: 0; padding: 0; list-style: none; }
+  li { margin: 0; }
+  h2 { margin: 0; letter-spacing: -0.01em; }
+  a { text-decoration: none; }
+}
+
+/* Блоки шире колонки текста (720px) — галерея дышит, проза остаётся узкой */
+/* libsass (sassc) не понимает CSS min() со смешанными единицами — отдаём строкой */
+$agro-wide: unquote("min(1040px, calc(100vw - 32px))");
+
+.agro .agro-wide {
+  width: $agro-wide;
+  margin-left: calc(50% - #{$agro-wide} / 2);
+}
+
+.agro-eyebrow {
+  margin: 0 0 0.45em;
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--links);
+}
+
+/* ── Hero ─────────────────────────────────────────────── */
+.agro-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 2.4rem;
+  align-items: center;
+  margin-top: 0.5rem;
+  margin-bottom: 3rem;
+  padding: 2.4rem 2.4rem 2.6rem;
+  border: 1px solid var(--agro-line);
+  border-radius: 22px;
+  background:
+    radial-gradient(110% 130% at 100% 0%, color-mix(in srgb, #7cb342 22%, transparent), transparent 58%),
+    radial-gradient(90% 120% at 0% 100%, color-mix(in srgb, #b8912a 16%, transparent), transparent 60%),
+    var(--bg-secondary);
+}
+
+.agro-hero__title {
+  margin: 0.1em 0 0.35em;
+  font-size: clamp(2rem, 4.6vw, 2.9rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.agro-hero__lead {
+  margin: 0;
+  max-width: 32em;
+  font-size: 1.05em;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.agro-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 2rem;
+  margin: 1.6rem 0 0;
+
+  dt {
+    font-size: 1.9em;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--headings);
+    font-variant-numeric: tabular-nums;
+  }
+  dd {
+    margin: 0.3em 0 0;
+    font-size: 0.78em;
+    color: var(--text-secondary);
+  }
+}
+
+.agro-hero__mosaic {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding-bottom: 14px;
+
+  span {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border-radius: 14px;
+    border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+    background: color-mix(in srgb, var(--accent) 15%, var(--bg));
+    transition: transform 0.3s ease;
+  }
+  span:nth-child(even) { transform: translateY(14px); }
+  span:hover { transform: translateY(-3px) rotate(-3deg); }
+  span:nth-child(even):hover { transform: translateY(11px) rotate(3deg); }
+
+  img { width: 70%; height: 70%; object-fit: contain; }
+}
+
+/* ── Секции ──────────────────────────────────────────── */
+.agro-section { margin: 0 0 3.2rem; }
+.agro-section > p { line-height: 1.65; }
+
+.agro-head { margin-bottom: 1.3rem; }
+
+.agro-sub {
+  margin: 0.55em 0 0;
+  max-width: 44em;
+  color: var(--text-secondary);
+  font-size: 0.95em;
+  line-height: 1.55;
+}
+
+.agro-subhead { margin: 1.8rem 0 0.8rem; font-size: 1.05em; }
+
+/* ── Карточки направлений ────────────────────────────── */
+.agro .agro-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(236px, 1fr));
+  gap: 18px;
+}
+
+.agro-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--agro-line);
+  border-radius: 16px;
+  background: var(--bg);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+    box-shadow: 0 16px 34px -14px color-mix(in srgb, var(--accent) 60%, transparent);
+  }
+  &:focus-within {
+    outline: 2px solid var(--links);
+    outline-offset: 3px;
+  }
+}
+
+.agro-card__art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 152px;
+  background:
+    radial-gradient(circle at 50% 58%, color-mix(in srgb, var(--accent) 32%, transparent) 0, transparent 60%),
+    radial-gradient(color-mix(in srgb, var(--accent) 24%, transparent) 1px, transparent 1.5px) 0 0 / 14px 14px,
+    color-mix(in srgb, var(--accent) 9%, var(--bg-secondary));
+
+  img {
+    width: 96px;
+    height: 96px;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.16));
+    transition: transform 0.35s ease;
+  }
+}
+
+.agro-card:hover .agro-card__art img { transform: scale(1.08) rotate(-3deg); }
+.agro-card.is-work .agro-card__art img { filter: saturate(0.7) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.12)); }
+
+/* Бейдж в углу: номер капсулы или «В работе» */
+.agro-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.5em 0.75em;
+  border-radius: 999px;
+  font-size: 0.7em;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+
+  &::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+}
+
+.agro .agro-badge--caps {
+  font-family: var(--agro-mono);
+  letter-spacing: 0.01em;
+  color: #fff;
+  background: #0f6b5f;
+  box-shadow: 0 3px 10px -2px rgba(0, 0, 0, 0.3);
+  transition: background 0.2s ease, transform 0.2s ease;
+
+  &::before { background: #5eead4; box-shadow: 0 0 0 3px rgba(94, 234, 212, 0.25); }
+  &:hover { background: #12806f; transform: translateY(-1px); color: #fff; }
+}
+
+.agro-badge--work {
+  color: var(--text-secondary);
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  border: 1px dashed color-mix(in srgb, var(--text-secondary) 55%, transparent);
+  backdrop-filter: blur(4px);
+
+  &::before {
+    background: #e0a100;
+    animation: agro-pulse 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes agro-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(224, 161, 0, 0.45); }
+  50%      { box-shadow: 0 0 0 4px rgba(224, 161, 0, 0); }
+}
+
+.agro-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1rem 1.1rem 1.15rem;
+}
+
+.agro .agro-card__title {
+  margin: 0;
+  font-size: 1.02em;
+  line-height: 1.3;
+}
+
+.agro .agro-card__link {
+  color: var(--headings);
+  border: 0;
+
+  /* вся карточка кликабельна; бейдж капсулы лежит выше (z-index 2) */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  &:focus-visible { outline: none; }
+}
+
+.agro-card__latin {
+  margin: 0;
+  font-size: 0.82em;
+  color: color-mix(in srgb, var(--accent) 55%, var(--text));
+}
+
+.agro-card__desc {
+  margin: 0.3rem 0 0;
+  font-size: 0.84em;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.agro-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+
+.agro-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.32em 0.6em;
+  border-radius: 6px;
+  border: 1px solid var(--agro-line);
+  font-size: 0.72em;
+  font-weight: 600;
+  color: var(--agro-mute);
+
+  &::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+}
+
+.agro-chip--ok {
+  color: var(--agro-ok);
+  border-color: color-mix(in srgb, #16a34a 35%, transparent);
+  background: color-mix(in srgb, #16a34a 9%, transparent);
+}
+.agro-chip--demo {
+  color: var(--agro-warn);
+  border-color: color-mix(in srgb, #d97706 35%, transparent);
+  background: color-mix(in srgb, #d97706 9%, transparent);
+}
+.agro-chip--none { border-style: dashed; }
+.agro-chip--none::before { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; }
+
+/* ── Платформы ──────────────────────────────────────── */
+.agro-platforms {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.agro-platform {
+  padding: 0.95rem 1rem 1rem;
+  border: 1px solid var(--agro-line);
+  border-radius: 14px;
+  background: var(--bg-secondary);
+
+  p { margin: 0.5rem 0 0; font-size: 0.85em; line-height: 1.5; color: var(--text-secondary); }
+}
+
+.agro-platform__top {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  color: var(--headings);
+}
+
+.agro-platform__arch {
+  margin-top: 0.2rem;
+  font-family: var(--agro-mono);
+  font-size: 0.72em;
+  color: var(--text-secondary);
+}
+
+.agro-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--agro-mute);
+}
+.agro-platform--ok .agro-dot      { background: #16a34a; box-shadow: 0 0 0 3px color-mix(in srgb, #16a34a 22%, transparent); }
+.agro-platform--partial .agro-dot { background: #e0a100; box-shadow: 0 0 0 3px color-mix(in srgb, #e0a100 22%, transparent); }
+.agro-platform--dev .agro-dot     { background: transparent; box-shadow: inset 0 0 0 2px var(--agro-mute); }
+
+/* ── Конвейер анализа ───────────────────────────────── */
+.agro .agro-flow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+
+  li {
+    padding: 1rem 1rem 1.1rem;
+    border: 1px solid var(--agro-line);
+    border-radius: 14px;
+    background: var(--bg-secondary);
+  }
+  strong { display: block; color: var(--headings); }
+  p { margin: 0.4rem 0 0; font-size: 0.8em; line-height: 1.5; color: var(--text-secondary); }
+  code { font-size: 0.92em; word-break: break-all; }
+}
+
+.agro-flow__n {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-family: var(--agro-mono);
+  font-size: 1.5em;
+  font-weight: 700;
+  line-height: 1;
+  color: color-mix(in srgb, var(--links) 75%, transparent);
+}
+
+/* ── Научные ворота ─────────────────────────────────── */
+.agro .agro-gates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem 1.6rem;
+
+  li {
+    position: relative;
+    padding-left: 2.1rem;
+    font-size: 0.92em;
+    line-height: 1.5;
+  }
+  li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: grid;
+    place-items: center;
+    width: 1.45rem;
+    height: 1.45rem;
+    border-radius: 50%;
+    font-size: 0.8em;
+    font-weight: 700;
+    color: var(--agro-ok);
+    background: color-mix(in srgb, #16a34a 14%, transparent);
+  }
+}
+
+/* ── Дорожная карта ─────────────────────────────────── */
+.agro .agro-road {
+  position: relative;
+  margin-left: 0.55rem;
+  padding-left: 1.6rem;
+  border-left: 2px solid var(--agro-line);
+
+  li { position: relative; padding: 0 0 1.4rem; }
+  li:last-child { padding-bottom: 0; }
+  strong { display: block; color: var(--headings); }
+  p { margin: 0.25rem 0 0; font-size: 0.88em; line-height: 1.5; color: var(--text-secondary); }
+
+  li::before {
+    content: "";
+    position: absolute;
+    top: 0.15em;
+    left: calc(-1.6rem - 1px - 9px);
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    box-sizing: border-box;
+  }
+}
+
+.agro-road__item--done::before {
+  background: #16a34a
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 12px no-repeat;
+}
+
+.agro-road__item--next::before {
+  background: var(--bg);
+  border: 2px solid var(--links);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--links) 18%, transparent);
+}
+
+/* ── Подвал ─────────────────────────────────────────── */
+.agro-foot { margin: 0 0 1rem; }
+
+.agro .agro-source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--agro-line);
+  border-radius: 14px;
+  background: var(--bg-secondary);
+  color: var(--headings);
+  font-weight: 600;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+
+  code { font-weight: 400; font-size: 0.85em; color: var(--links); background: none; padding: 0; }
+  &:hover { border-color: var(--links); transform: translateY(-1px); }
+}
+
+.agro-ruo {
+  margin: 0.9rem 0 0;
+  text-align: center;
+  font-size: 0.8em;
+  color: var(--text-secondary);
+}
+
+/* ── Адаптив ────────────────────────────────────────── */
+@media screen and (max-width: 780px) {
+  .agro-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.6rem;
+    padding: 1.6rem 1.3rem 1.8rem;
+  }
+  .agro-hero__mosaic {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+    padding-bottom: 0;
+    span { border-radius: 10px; }
+    span:nth-child(even), span:nth-child(even):hover, span:hover { transform: none; }
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .agro .agro-gates { grid-template-columns: 1fr; }
+  .agro .agro-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agro *, .agro *::before, .agro *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

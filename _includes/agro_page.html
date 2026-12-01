@@ -1,0 +1,142 @@
+{%- comment -%}
+  Страница /agro/ на одном языке. Данные и тексты — _data/agro.yml.
+  Вызов: {% include agro_page.html lang="ru" %}
+{%- endcomment -%}
+{%- assign A = site.data.agro -%}
+{%- assign L = include.lang -%}
+{%- assign T = A.ui[L] -%}
+{%- assign n_caps = 0 -%}
+{%- assign n_work = 0 -%}
+{%- for d in A.directions -%}
+  {%- if d.caps -%}{%- assign n_caps = n_caps | plus: 1 -%}{%- else -%}{%- assign n_work = n_work | plus: 1 -%}{%- endif -%}
+{%- endfor -%}
+<div class="agro">
+
+  <section class="agro-hero agro-wide">
+    <div class="agro-hero__text">
+      <p class="agro-eyebrow">OnSiteSeq Edge · Agro</p>
+      <h1 class="agro-hero__title">{{ T.title }}</h1>
+      <p class="agro-hero__lead">{{ T.lead }}</p>
+      <dl class="agro-stats">
+        <div><dt>{{ n_caps }}</dt><dd>{{ T.stat_caps }}</dd></div>
+        <div><dt>{{ n_work }}</dt><dd>{{ T.stat_work }}</dd></div>
+        <div><dt>{{ A.catalogue_version }}</dt><dd>{{ T.stat_catalogue }}</dd></div>
+      </dl>
+    </div>
+    <div class="agro-hero__mosaic" aria-hidden="true">
+      {%- for d in A.directions -%}
+      <span style="--accent: {{ d.accent }}"><img src="{{ d.image }}" alt=""></span>
+      {%- endfor -%}
+    </div>
+  </section>
+
+  <section class="agro-section agro-wide">
+    <header class="agro-head">
+      <p class="agro-eyebrow">{{ T.dirs_eyebrow }}</p>
+      <h2>{{ T.dirs_title }}</h2>
+      <p class="agro-sub">{{ T.dirs_sub }}</p>
+    </header>
+    <ul class="agro-grid">
+      {%- for d in A.directions -%}
+      {%- assign t = d[L] %}
+      <li class="agro-card{% if d.caps %} is-caps{% else %} is-work{% endif %}" style="--accent: {{ d.accent }}">
+        <div class="agro-card__art">
+          <img src="{{ d.image }}" alt="" loading="lazy">
+          {%- if d.caps %}
+          <a class="agro-badge agro-badge--caps" href="{{ A.caps_base }}{{ d.caps }}" title="{{ T.open_caps }}">{{ d.caps }}</a>
+          {%- else %}
+          <span class="agro-badge agro-badge--work">{{ T.in_work }}</span>
+          {%- endif %}
+        </div>
+        <div class="agro-card__body">
+          <h3 class="agro-card__title"><a class="agro-card__link" href="/{{ d.slug }}/">{{ t.title }}</a></h3>
+          <p class="agro-card__latin">{{ t.latin }}</p>
+          <p class="agro-card__desc">{{ t.desc }}</p>
+          {%- if d.platforms %}
+          <div class="agro-chips">
+            {%- assign sc = d.platforms.cloud -%}
+            {%- assign se = d.platforms.edge -%}
+            {%- assign kc = 'st_' | append: sc -%}
+            {%- assign ke = 'st_' | append: se %}
+            <span class="agro-chip agro-chip--{{ sc }}">{{ T.cloud }} · {{ T[kc] }}</span>
+            <span class="agro-chip agro-chip--{{ se }}">{{ T.edge }} · {{ T[ke] }}</span>
+          </div>
+          {%- endif %}
+        </div>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  <section class="agro-section">
+    <header class="agro-head">
+      <p class="agro-eyebrow">{{ T.about_eyebrow }}</p>
+      <h2>{{ T.about_title }}</h2>
+    </header>
+    {%- for p in T.about %}
+    <p>{{ p }}</p>
+    {%- endfor %}
+    <h3 class="agro-subhead">{{ T.platforms_title }}</h3>
+    <div class="agro-platforms">
+      {%- for p in T.platforms %}
+      <div class="agro-platform agro-platform--{{ p.state }}">
+        <div class="agro-platform__top"><span class="agro-dot"></span><strong>{{ p.name }}</strong></div>
+        <div class="agro-platform__arch">{{ p.arch }}</div>
+        <p>{{ p.text }}</p>
+      </div>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <section class="agro-section agro-wide">
+    <header class="agro-head">
+      <p class="agro-eyebrow">{{ T.flow_eyebrow }}</p>
+      <h2>{{ T.flow_title }}</h2>
+    </header>
+    <ol class="agro-flow">
+      {%- for s in T.flow %}
+      <li>
+        <span class="agro-flow__n">{{ forloop.index | prepend: '0' }}</span>
+        <strong>{{ s.title }}</strong>
+        <p>{{ s.text }}</p>
+      </li>
+      {%- endfor %}
+    </ol>
+  </section>
+
+  <section class="agro-section">
+    <header class="agro-head">
+      <p class="agro-eyebrow">{{ T.gates_eyebrow }}</p>
+      <h2>{{ T.gates_title }}</h2>
+    </header>
+    <ul class="agro-gates">
+      {%- for g in T.gates %}
+      <li>{{ g }}</li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  <section class="agro-section">
+    <header class="agro-head">
+      <p class="agro-eyebrow">{{ T.road_eyebrow }}</p>
+      <h2>{{ T.road_title }}</h2>
+    </header>
+    <ol class="agro-road">
+      {%- for r in T.road %}
+      <li class="agro-road__item agro-road__item--{{ r.state }}">
+        <strong>{{ r.title }}</strong>
+        <p>{{ r.text }}</p>
+      </li>
+      {%- endfor %}
+    </ol>
+  </section>
+
+  <footer class="agro-foot">
+    <a class="agro-source" href="{{ A.source_url }}">
+      <span>{{ T.source_label }}</span>
+      <code>gitverse.ru/onsiteseq/onsiteseq_agro</code>
+    </a>
+    <p class="agro-ruo">{{ T.ruo }}</p>
+  </footer>
+
+</div>

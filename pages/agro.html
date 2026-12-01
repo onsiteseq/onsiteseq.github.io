@@ -1,0 +1,12 @@
+---
+layout: page
+title: OnSiteSeq Agro — агро-версия ПАК
+permalink: /agro/
+---
+{%- comment -%}
+  Тексты и карточки — _data/agro.yml, вёрстка — _includes/agro_page.html, стили — _sass/agro.scss.
+  EN/中文 переключаются блоками data-lang-block (см. assets/js/i18n.js), отдельной строки EN['/agro/'] нет.
+{%- endcomment -%}
+<div data-lang-block="ru" lang="ru">{% include agro_page.html lang="ru" %}</div>
+<div data-lang-block="en" lang="en" hidden>{% include agro_page.html lang="en" %}</div>
+<div data-lang-block="zh" lang="zh" hidden>{% include agro_page.html lang="zh" %}</div>

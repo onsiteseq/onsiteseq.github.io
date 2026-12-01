@@ -1,0 +1,442 @@
+# OnSiteSeq Agro — единый источник для страницы /agro/ (RU / EN / 中文).
+# Карточка с полем caps показывается как опубликованная капсула (бейдж CAPS-…),
+# без caps — как «В работе». Платформы: ok | demo | none.
+# После публикации капсулы: добавить caps и platforms, поправить desc на трёх языках.
+
+catalogue_version: "0.2.3"
+source_url: https://gitverse.ru/onsiteseq/onsiteseq_agro
+caps_base: https://caps.onsiteseq.io/
+
+directions:
+  - slug: magnaporthe
+    image: /assets/images/logo/icon_magnaporthe.svg
+    accent: "#b8912a"
+    caps: CAPS-2026-00016
+    platforms: { cloud: ok, edge: demo }
+    ru:
+      title: Пирикуляриоз риса
+      latin: <em>Magnaporthe oryzae</em>
+      desc: Мультиплексная панель 5 локусов, дообученная под возбудителя модель Clair3 и AVR-профиль расы. Исследовательский пайплайн прогнан на ПАК Edge; валидация продолжается.
+    en:
+      title: Rice blast
+      latin: <em>Magnaporthe oryzae</em>
+      desc: A five-locus multiplex panel, a Clair3 model fine-tuned for the pathogen and an AVR race profile. The research pipeline has run on the Edge device; validation continues.
+    zh:
+      title: 稻瘟病
+      latin: <em>Magnaporthe oryzae</em>
+      desc: 5 个位点的多重面板、针对该病原体微调的 Clair3 模型以及 AVR 生理小种谱。研究流程已在 Edge 设备上运行;验证仍在进行。
+
+  - slug: phytophthora-infestans
+    image: /assets/images/logo/icon_phytophthora_infestans.svg
+    accent: "#2e7d32"
+    caps: CAPS-2026-00043
+    platforms: { cloud: ok, edge: none }
+    ru:
+      title: Фитофтороз
+      latin: <em>Phytophthora infestans</em>
+      desc: Панель CesA3 G1105S/V/A и RPA190 Y382F — маркеры устойчивости к CAA-фунгицидам и фениламидам. Облачная капсула проверена; сборка для Jetson впереди.
+    en:
+      title: Late blight
+      latin: <em>Phytophthora infestans</em>
+      desc: The CesA3 G1105S/V/A and RPA190 Y382F panel — resistance markers for CAA fungicides and phenylamides. The cloud capsule is verified; the Jetson build is ahead.
+    zh:
+      title: 晚疫病
+      latin: <em>Phytophthora infestans</em>
+      desc: CesA3 G1105S/V/A 与 RPA190 Y382F 面板 — CAA 类杀菌剂与苯基酰胺类的抗性标志物。云端胶囊已验证;Jetson 版本待构建。
+
+  - slug: botrytis-cinerea
+    image: /assets/images/logo/icon_botrytis_cinerea.svg
+    accent: "#607d8b"
+    caps: CAPS-2026-00045
+    platforms: { cloud: ok, edge: none }
+    ru:
+      title: Серая гниль
+      latin: <em>Botrytis cinerea</em>
+      desc: 17 ядерных маркеров и cytb G143A с учётом интрона и гетероплазмии. Облачная капсула проверена; сборка для Jetson и полевая валидация впереди.
+    en:
+      title: Grey mould
+      latin: <em>Botrytis cinerea</em>
+      desc: 17 nuclear markers plus cytb G143A, accounting for the intron and heteroplasmy. The cloud capsule is verified; the Jetson build and field validation are ahead.
+    zh:
+      title: 灰霉病
+      latin: <em>Botrytis cinerea</em>
+      desc: 17 个核基因标志物及 cytb G143A,考虑内含子与异质性。云端胶囊已验证;Jetson 版本与田间验证待进行。
+
+  - slug: phytophthora-sojae
+    image: /assets/images/logo/icon_phytophthora_sojae.svg
+    accent: "#7cb342"
+    ru:
+      title: Корневая гниль сои
+      latin: <em>Phytophthora sojae</em>
+      desc: Корневая и стеблевая гниль сои — детекция вида, маркеры рас и устойчивости.
+    en:
+      title: Soybean root rot
+      latin: <em>Phytophthora sojae</em>
+      desc: Soybean root and stem rot — species detection, race and resistance markers.
+    zh:
+      title: 大豆根腐病
+      latin: <em>Phytophthora sojae</em>
+      desc: 大豆根腐与茎腐病 — 菌种检测、生理小种与抗性标志物。
+
+  - slug: fusarium-oxysporum
+    image: /assets/images/logo/icon_fusarium_oxysporum.svg
+    accent: "#c2185b"
+    ru:
+      title: Фузариозное увядание
+      latin: Комплекс <em>Fusarium oxysporum</em>
+      desc: Увядание томата, огурца и других культур — специализированные формы и маркеры резистентности.
+    en:
+      title: Fusarium wilt
+      latin: <em>Fusarium oxysporum</em> complex
+      desc: Wilt of tomato, cucumber and other crops — specialised forms and resistance markers.
+    zh:
+      title: 镰刀菌枯萎病
+      latin: <em>Fusarium oxysporum</em> 复合种
+      desc: 番茄、黄瓜等作物枯萎病 — 专化型与抗性标志物。
+
+  - slug: fusarium-graminearum
+    image: /assets/images/logo/icon_fusarium_graminearum.svg
+    accent: "#e0607e"
+    ru:
+      title: Фузариоз колоса
+      latin: Комплекс <em>Fusarium graminearum</em>
+      desc: Пшеница и ячмень — генетический хемотип TRI. Хемотип не равен измеренной концентрации микотоксина.
+    en:
+      title: Fusarium head blight
+      latin: <em>Fusarium graminearum</em> complex
+      desc: Wheat and barley — the TRI genetic chemotype. A chemotype is not a measured mycotoxin concentration.
+    zh:
+      title: 小麦赤霉病
+      latin: <em>Fusarium graminearum</em> 复合种
+      desc: 小麦和大麦 — TRI 遗传化学型。化学型不等于实测的霉菌毒素浓度。
+
+  - slug: alternaria-solani
+    image: /assets/images/logo/icon_alternaria_solani.svg
+    accent: "#8d6e63"
+    ru:
+      title: Ранний ожог
+      latin: <em>Alternaria solani</em>
+      desc: Альтернариоз картофеля и томата — дифференциация вида и маркеры QoI/SDHI-резистентности.
+    en:
+      title: Early blight
+      latin: <em>Alternaria solani</em>
+      desc: Early blight of potato and tomato — species differentiation and QoI/SDHI resistance markers.
+    zh:
+      title: 早疫病
+      latin: <em>Alternaria solani</em>
+      desc: 马铃薯与番茄早疫病 — 菌种鉴别及 QoI/SDHI 抗性标志物。
+
+  - slug: pythium
+    image: /assets/images/logo/icon_pythium.svg
+    accent: "#00897b"
+    ru:
+      title: Питиозные гнили
+      latin: <em>Pythium</em> spp.
+      desc: Корневые гнили и выпревание рассады — целевые виды задаются отдельно, отличие от Fusarium и Rhizoctonia.
+    en:
+      title: Pythium rots
+      latin: <em>Pythium</em> spp.
+      desc: Root rots and damping-off — target species are defined separately, distinguished from Fusarium and Rhizoctonia.
+    zh:
+      title: 腐霉根腐病
+      latin: <em>Pythium</em> spp.
+      desc: 根腐病与幼苗猝倒病 — 目标菌种单独设定,并与镰刀菌、丝核菌相区分。
+
+  - slug: plasmopara-viticola
+    image: /assets/images/logo/icon_plasmopara_viticola.svg
+    accent: "#7b3fa0"
+    ru:
+      title: Милдью винограда
+      latin: <em>Plasmopara viticola</em>
+      desc: Ложная мучнистая роса винограда — детекция и маркеры устойчивости к QoI, CAA и фениламидам.
+    en:
+      title: Grape downy mildew
+      latin: <em>Plasmopara viticola</em>
+      desc: Downy mildew of grapevine — detection and QoI, CAA and phenylamide resistance markers.
+    zh:
+      title: 葡萄霜霉病
+      latin: <em>Plasmopara viticola</em>
+      desc: 葡萄霜霉病 — 病原检测及 QoI、CAA 与苯基酰胺类抗性标志物。
+
+  - slug: peronospora
+    image: /assets/images/logo/icon_peronospora.svg
+    accent: "#e0a100"
+    ru:
+      title: Ложная мучнистая роса подсолнечника и лука
+      latin: <em>Plasmopara halstedii</em> · <em>Peronospora destructor</em>
+      desc: Два раздельных пакета знаний — детекция и мониторинг популяций.
+    en:
+      title: Sunflower and onion downy mildew
+      latin: <em>Plasmopara halstedii</em> · <em>Peronospora destructor</em>
+      desc: Two separate knowledge packs — detection and population monitoring.
+    zh:
+      title: 向日葵与洋葱霜霉病
+      latin: <em>Plasmopara halstedii</em> · <em>Peronospora destructor</em>
+      desc: 两个独立的知识包 — 病原检测与群体监测。
+
+  - slug: asfv
+    image: /assets/images/logo/icon_asfv.svg
+    accent: "#e64a19"
+    ru:
+      title: Африканская чума свиней
+      latin: ASFV
+      desc: Отдельный ветеринарный RUO-контур — генотип по p72, делеции CD2v/MGF; на первом этапе открытые и синтетические данные.
+    en:
+      title: African swine fever
+      latin: ASFV
+      desc: A separate veterinary RUO track — p72 genotype, CD2v/MGF deletions; open and synthetic data at the first stage.
+    zh:
+      title: 非洲猪瘟
+      latin: ASFV
+      desc: 独立的兽医 RUO 路线 — p72 基因型、CD2v/MGF 缺失;第一阶段使用公开数据与合成数据。
+
+  - slug: hlb
+    image: /assets/images/logo/icon_hlb.svg
+    accent: "#f57c00"
+    ru:
+      title: Хуанлунбин цитрусовых
+      latin: CLas · CLaf · CLam
+      desc: «Зеленение» цитрусовых — детекция и дифференциация видов Liberibacter; SNP-кластеры и профаги при достаточном покрытии.
+    en:
+      title: Citrus huanglongbing
+      latin: CLas · CLaf · CLam
+      desc: Citrus greening — detection and differentiation of Liberibacter species; SNP clusters and prophages at sufficient coverage.
+    zh:
+      title: 柑橘黄龙病
+      latin: CLas · CLaf · CLam
+      desc: 柑橘"青果病" — 韧皮部杆菌种的检测与鉴别;覆盖度足够时分析 SNP 簇与前噬菌体。
+
+ui:
+  ru:
+    title: OnSiteSeq Agro
+    lead: Агро-конфигурация автономного ПАК OnSiteSeq Edge — от образца растения или материала переносчика до исследовательского отчёта на месте отбора.
+    stat_caps: опубликованные капсулы
+    stat_work: направлений в работе
+    stat_catalogue: версия каталога
+    dirs_eyebrow: Каталог
+    dirs_title: Направления
+    dirs_sub: Один возбудитель — один пакет знаний. Бейдж с номером капсулы появляется только после RefCheck, контролей и офлайн-проверки.
+    in_work: В работе
+    open_caps: Открыть капсулу в реестре
+    cloud: Cloud
+    edge: Edge
+    st_ok: готово
+    st_demo: демо на ПАК
+    st_none: впереди
+    about_eyebrow: О конфигурации
+    about_title: Одно железо — много пакетов знаний
+    about:
+      - <strong>OnSiteSeq Agro</strong> — специализированная конфигурация OnSiteSeq Edge для сельскохозяйственных исследований. Аппаратная часть общая&nbsp;— секвенатор «Нанопорус», Nvidia Jetson AGX, сенсорный Cockpit Edge, локальное хранилище и термопринтер. Меняются набор анализов, протоколы пробоподготовки и содержимое отчёта агронома.
+      - Это не один универсальный тест «на всё». Для каждого возбудителя создаётся отдельный <strong>пакет знаний</strong>&nbsp;— таксономическая область, референсы с контрольными суммами, целевые локусы, плоидность, пороги покрытия и доли аллеля, маркеры с первоисточниками, положительные и отрицательные контроли. Общий движок не подменяет валидацию конкретного патогена.
+    platforms_title: Где это работает
+    platforms:
+      - name: OnSiteSeq Edge
+        arch: ARM64 · Jetson
+        state: partial
+        text: Пирикуляриоз риса — исследовательский пайплайн с демонстрационным прогоном на ПАК. Для остальных капсул ARM64-сборка впереди.
+      - name: OnSiteSeq Cloud
+        arch: AMD64 · OnSiteSeq Caps
+        state: ok
+        text: Рис, фитофтороз и серая гниль опубликованы как капсулы, сборка cloud-amd64 проверена.
+      - name: OnSiteSeq Desktop
+        arch: x86 · рабочая станция
+        state: dev
+        text: В разработке.
+    flow_eyebrow: Архитектура
+    flow_title: Как идёт анализ
+    flow:
+      - title: Вход
+        text: <code>data/raw/SRA/&lt;образец&gt;.fastq.gz</code>; целостность и качество проверяются до интерпретации.
+      - title: Пакет знаний
+        text: Культура, материал и возбудитель фиксируются до запуска. Пакет определяет, возможен ли ответ о виде, расе, хемотипе или маркере.
+      - title: Анализ
+        text: Таргетный вызов вариантов, метагеномная идентификация или вирусный консенсус — по задаче. Модель и плоидность не переносятся между организмами.
+      - title: Интерпретация
+        text: Только проверенные для вида маркеры. При недостаточном покрытии&nbsp;— <code>NO-CALL</code>, а не «чувствителен».
+      - title: Результат
+        text: JSON и HTML в <code>results/archive/</code> с версиями пакета, референсов, ограничениями и QC; на Edge — печать отчёта.
+      - title: Автономность
+        text: Сеть во время анализа не нужна; профиль Edge ограничен четырьмя вычислительными потоками.
+    gates_eyebrow: Требования
+    gates_title: Научные ворота для каждой капсулы
+    gates:
+      - Референс и каждая позиция маркера проверены против последовательности через RefCheck.
+      - Есть первоисточник именно для целевого организма, без переноса с другого рода или вида.
+      - Родственные виды, нецелевые патогены и растительная матрица — в отрицательных контролях.
+      - Генетический хемотип не выдаётся за измеренную концентрацию микотоксина.
+      - Синтетические данные не выдаются за независимую полевую валидацию.
+      - Офлайн-smoke пройден на x86; для заявления доступности на Edge обязателен ARM64-прогон на целевом Jetson.
+      - До валидации отчёт не рекомендует конкретное фунгицидное или ветеринарное вмешательство.
+    road_eyebrow: Дорожная карта
+    road_title: Порядок развития
+    road:
+      - state: done
+        title: Общий каталог и контракт
+        text: Схема, валидатор и офлайн-отчёт о составе каталога.
+      - state: done
+        title: Фитофтороз
+        text: AMD64-капсула CAPS-2026-00043 опубликована; ARM64/Jetson — отдельный платформенный шаг.
+      - state: done
+        title: Серая гниль
+        text: AMD64-капсула CAPS-2026-00045 опубликована. RefCheck, офлайн-проверка и проверка по опубликованному digest пройдены.
+      - state: next
+        title: Следующие пакеты
+        text: Fusarium и Alternaria, затем оомицеты и Liberibacter; ASFV — отдельным ветеринарным RUO-контуром. Допуск в Agro — только после проверки пакета, контролей и офлайн-запуска.
+    source_label: Исходный код и машиночитаемый каталог
+    ruo: RUO — только для научных исследований. Не для диагностики и не для автоматического назначения обработок.
+
+  en:
+    title: OnSiteSeq Agro
+    lead: Agricultural configuration of the autonomous OnSiteSeq Edge complex — from a plant or vector sample to an on-site research report.
+    stat_caps: published capsules
+    stat_work: directions in progress
+    stat_catalogue: catalogue version
+    dirs_eyebrow: Catalogue
+    dirs_title: Directions
+    dirs_sub: One pathogen — one knowledge pack. A capsule badge appears only after RefCheck, controls and an offline check.
+    in_work: In progress
+    open_caps: Open the capsule in the registry
+    cloud: Cloud
+    edge: Edge
+    st_ok: ready
+    st_demo: device demo
+    st_none: ahead
+    about_eyebrow: About
+    about_title: One device — many knowledge packs
+    about:
+      - <strong>OnSiteSeq Agro</strong> is a specialised configuration of OnSiteSeq Edge for agricultural research. The hardware is shared&nbsp;— the Nanoporus sequencer, Nvidia Jetson AGX, touchscreen Cockpit Edge, local storage and a thermal printer. What changes is the set of analyses, the sample-preparation protocols and the agronomist's report.
+      - This is not one universal test. Each pathogen gets its own <strong>knowledge pack</strong>&nbsp;— taxonomic scope, references with checksums, target loci, ploidy, coverage and allele-fraction thresholds, evidence-backed markers, positive and negative controls. A shared engine does not replace organism-specific validation.
+    platforms_title: Where it runs
+    platforms:
+      - name: OnSiteSeq Edge
+        arch: ARM64 · Jetson
+        state: partial
+        text: Rice blast — research pipeline with a demonstration run on the device. ARM64 builds of the other capsules are ahead.
+      - name: OnSiteSeq Cloud
+        arch: AMD64 · OnSiteSeq Caps
+        state: ok
+        text: Rice, late blight and grey mould are published as capsules with verified cloud-amd64 builds.
+      - name: OnSiteSeq Desktop
+        arch: x86 · workstation
+        state: dev
+        text: In development.
+    flow_eyebrow: Architecture
+    flow_title: How the analysis runs
+    flow:
+      - title: Input
+        text: <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>; integrity and quality are checked before interpretation.
+      - title: Knowledge pack
+        text: Crop, material and target organism are fixed before the run. The pack defines whether a species, race, chemotype or marker answer is possible.
+      - title: Analysis
+        text: Targeted variant calling, metagenomic identification or viral consensus, as the task requires. Models and ploidy are never transferred between organisms.
+      - title: Interpretation
+        text: Only markers validated for the species. Insufficient coverage gives <code>NO-CALL</code>, never “susceptible”.
+      - title: Output
+        text: JSON and HTML in <code>results/archive/</code> with pack and reference versions, limitations and QC; report printing on Edge.
+      - title: Offline
+        text: No network during analysis; the Edge profile is limited to four compute threads.
+    gates_eyebrow: Requirements
+    gates_title: Scientific gates for every capsule
+    gates:
+      - The reference and every marker position are checked against the sequence with RefCheck.
+      - There is a primary source for the target organism itself, not carried over from another genus or species.
+      - Related species, off-target pathogens and the plant matrix are among the negative controls.
+      - A genetic chemotype is never presented as a measured mycotoxin concentration.
+      - Synthetic data are never presented as independent field validation.
+      - An offline smoke test passes on x86; claiming Edge availability also requires an ARM64 run on the target Jetson.
+      - Before validation, the report recommends no specific fungicide or veterinary intervention.
+    road_eyebrow: Roadmap
+    road_title: Development order
+    road:
+      - state: done
+        title: Shared catalogue and contract
+        text: Schema, validator and an offline catalogue report.
+      - state: done
+        title: Late blight
+        text: AMD64 capsule CAPS-2026-00043 published; ARM64/Jetson is a separate platform step.
+      - state: done
+        title: Grey mould
+        text: AMD64 capsule CAPS-2026-00045 published. RefCheck, the offline check and the check against the published digest passed.
+      - state: next
+        title: Next packs
+        text: Fusarium and Alternaria, then oomycetes and Liberibacter; ASFV as a separate veterinary RUO track. Admission to Agro only after the pack, controls and offline run are checked.
+    source_label: Source code and machine-readable catalogue
+    ruo: RUO — research use only. Not for diagnosis or automatic treatment recommendations.
+
+  zh:
+    title: OnSiteSeq Agro
+    lead: 自主式 OnSiteSeq Edge 软硬件一体机的农业配置 — 从植物样本或传播媒介材料,到采样现场生成的研究报告。
+    stat_caps: 已发布胶囊
+    stat_work: 进行中的方向
+    stat_catalogue: 目录版本
+    dirs_eyebrow: 目录
+    dirs_title: 研究方向
+    dirs_sub: 一种病原体 — 一个知识包。只有通过 RefCheck、对照与离线检查后,卡片才会显示胶囊编号。
+    in_work: 进行中
+    open_caps: 在注册表中打开胶囊
+    cloud: Cloud
+    edge: Edge
+    st_ok: 就绪
+    st_demo: 设备演示
+    st_none: 待构建
+    about_eyebrow: 关于
+    about_title: 一套硬件 — 多个知识包
+    about:
+      - <strong>OnSiteSeq Agro</strong> 是面向农业研究的 OnSiteSeq Edge 专用配置。硬件通用:Nanoporus 测序仪、Nvidia Jetson AGX、触控 Cockpit Edge、本地存储和热敏打印机。变化的是分析组合、样本制备方案和农艺报告内容。
+      - 这不是一个"包罗万象"的通用检测。每种病原体都有独立的<strong>知识包</strong>:分类范围、带校验和的参考序列、目标位点、倍性、覆盖度与等位基因频率阈值、有文献依据的标志物、阳性与阴性对照。通用引擎不能替代针对具体病原体的验证。
+    platforms_title: 运行平台
+    platforms:
+      - name: OnSiteSeq Edge
+        arch: ARM64 · Jetson
+        state: partial
+        text: 稻瘟病 — 研究流程已在设备上完成演示运行。其他胶囊的 ARM64 版本待构建。
+      - name: OnSiteSeq Cloud
+        arch: AMD64 · OnSiteSeq Caps
+        state: ok
+        text: 水稻、晚疫病与灰霉病已作为胶囊发布,cloud-amd64 构建已验证。
+      - name: OnSiteSeq Desktop
+        arch: x86 · 工作站
+        state: dev
+        text: 开发中。
+    flow_eyebrow: 架构
+    flow_title: 分析流程
+    flow:
+      - title: 输入
+        text: <code>data/raw/SRA/&lt;样本&gt;.fastq.gz</code>;解读前先检查完整性与质量。
+      - title: 知识包
+        text: 运行前确定作物、材料与目标病原体。知识包决定能否给出物种、生理小种、化学型或标志物结论。
+      - title: 分析
+        text: 按任务选择靶向变异检测、宏基因组鉴定或病毒共识序列。模型与倍性不会在物种间自动迁移。
+      - title: 解读
+        text: 仅使用针对该物种验证过的标志物。覆盖度不足时输出 <code>NO-CALL</code>,而不是"敏感"。
+      - title: 结果
+        text: JSON 与 HTML 存放于 <code>results/archive/</code>,注明知识包与参考序列版本、局限性和 QC;Edge 上可打印报告。
+      - title: 离线运行
+        text: 分析过程无需网络;Edge 配置限制为四个计算线程。
+    gates_eyebrow: 要求
+    gates_title: 每个胶囊的科学关卡
+    gates:
+      - 参考序列与每个标志物位置均经 RefCheck 与序列核对。
+      - 有针对目标物种本身的原始文献,而非从其他属或种迁移而来。
+      - 近缘种、非目标病原体与植物基质均列入阴性对照。
+      - 遗传化学型不冒充实测的霉菌毒素浓度。
+      - 合成数据不冒充独立的田间验证。
+      - 在 x86 上通过离线冒烟测试;声明 Edge 可用还须在目标 Jetson 上完成 ARM64 运行。
+      - 验证完成前,报告不推荐具体的杀菌剂或兽医干预措施。
+    road_eyebrow: 路线图
+    road_title: 开发顺序
+    road:
+      - state: done
+        title: 通用目录与契约
+        text: 架构模式、校验器和离线目录报告。
+      - state: done
+        title: 晚疫病
+        text: AMD64 胶囊 CAPS-2026-00043 已发布;ARM64/Jetson 为单独的平台步骤。
+      - state: done
+        title: 灰霉病
+        text: AMD64 胶囊 CAPS-2026-00045 已发布。RefCheck、离线检查及按已发布 digest 的检查均已通过。
+      - state: next
+        title: 后续知识包
+        text: 先镰刀菌与链格孢,再到卵菌与韧皮部杆菌;ASFV 作为独立的兽医 RUO 路线。只有在知识包、对照与离线运行检查通过后才纳入 Agro。
+    source_label: 源代码与机器可读目录
+    ruo: RUO — 仅供科研使用。不用于诊断,也不用于自动推荐处理方案。
