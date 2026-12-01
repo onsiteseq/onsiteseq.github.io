@@ -3129,7 +3129,7 @@
     '<p>The pipeline assembles the genome de novo, identifies the species against a pinned ANI panel, performs MLST and searches for acquired resistance genes. For <em>C. perfringens</em>, seven toxin genes are also measured directly from reads: the report includes depth and completeness of every CDS, not only a hit in the assembly.</p>' +
     '<ul><li><strong>📥 Input:</strong> Nanopore <code>FASTQ</code> from <strong>one isolate</strong> or a positive blood culture with a single organism. High Accuracy basecalling is recommended. Direct wound, stool and other mixed clinical specimens are not supported.</li>' +
     '<li><strong>📤 Output:</strong> <code>summary.json</code>, a research-use-only (RUO) HTML report and a technical QC report. S/I/R categories and treatment regimens are not assigned.</li></ul><hr>' +
-    av('none', 'none', 'none') + '<hr>' +
+    av('none', 'none', '🟢 <strong>Available per isolate</strong> — <a href="https://caps.onsiteseq.io/CAPS-2026-00048">CAPS-2026-00048</a>, Engine A 0.5.0') + '<hr>' +
     '<h2>🎯 Toxin genes and toxinotype</h2>' +
     tbl(['Gene', 'Toxin', 'Significance'], [
       ['<strong>cpa / plc</strong>', 'α-toxin (phospholipase C)', 'Required for types A–G'],
@@ -3161,7 +3161,7 @@
     '<p>The pinned AMRFinderPlus database has no <code>Clostridium_perfringens</code> organism option, so species-specific resistance mutations are not claimed. The report lists mechanisms and partial-gene warnings; it does not replace phenotypic susceptibility testing or recommend empirical therapy.</p><hr>' +
     '<h2>⚙️ Versions and verification</h2>' +
     tbl(['Component', 'Pinned version'], [
-      ['<strong>Capsule in the registry</strong>', '🔴 Not published'],
+      ['<strong>Capsule in the registry</strong>', '🟢 <a href="https://caps.onsiteseq.io/CAPS-2026-00048">CAPS-2026-00048</a>, Engine A 0.5.0, cloud-amd64 verified'],
       ['<strong>Species reference</strong>', 'ATCC 13124 <code>GCF_000013285.1</code>'],
       ['<strong>Toxin catalogue</strong>', '1.0.0; seven CDS with GenBank versions and SHA-256'],
       ['<strong>AMRFinderPlus</strong>', '4.2.7; database <code>2026-08-07.1</code>'],
@@ -4989,7 +4989,7 @@
     tbl(['平台', '可用状态'], [
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '🔴 不可用'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🔴 不可用'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🔴 不可用']
+      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用于分离株</strong> — <a href="https://caps.onsiteseq.io/CAPS-2026-00048">CAPS-2026-00048</a>,引擎 A 0.5.0']
     ]) + '<hr>' +
     '<h2>🎯 毒素基因与毒素分型</h2>' +
     tbl(['基因', '毒素', '意义'], [
@@ -5022,7 +5022,7 @@
     '<p>锁定的 AMRFinderPlus 数据库没有 <code>Clostridium_perfringens</code> 物种选项,因此不声明该物种特异性耐药点突变。报告列出机制和基因不完整警告,不替代表型药敏试验,也不推荐经验性治疗。</p><hr>' +
     '<h2>⚙️ 版本与验证</h2>' +
     tbl(['组件', '锁定版本'], [
-      ['<strong>注册表中的胶囊</strong>', '🔴 尚未发布'],
+      ['<strong>注册表中的胶囊</strong>', '🟢 <a href="https://caps.onsiteseq.io/CAPS-2026-00048">CAPS-2026-00048</a>,引擎 A 0.5.0,cloud-amd64 已验证'],
       ['<strong>物种参考基因组</strong>', 'ATCC 13124 <code>GCF_000013285.1</code>'],
       ['<strong>毒素目录</strong>', '1.0.0;七个 CDS,含 GenBank 版本与 SHA-256'],
       ['<strong>AMRFinderPlus</strong>', '4.2.7;数据库 <code>2026-08-07.1</code>'],
@@ -8759,7 +8759,7 @@
       'itc':          ['Meta-Analysis and Indirect Comparisons (ITC)', 'Evidence synthesis from published data for HTA: pairwise meta-analysis, Bucher, network meta-analysis. A source for every row, stop flags for the AI agent, pooling only after a human approves the data. Capsule CAPS-2026-00047.'],
       'hpv':          ['Human Papillomavirus (HPV)', 'High-risk HPV genotyping, host-genome integration status and methylation triage for cervical cancer prevention — from the root cause to the key element of prevention'],
       'cdifficile':   ['C. difficile (Clostridia)', 'Drug resistance and toxigenicity determination of Clostridioides difficile — causative agent of antibiotic-associated colitis. In the cloud, per isolate — capsule CAPS-2026-00026, toxinotype not covered.'],
-      'perfringens':  ['Gas Gangrene (C. perfringens)', 'Toxinotyping (cpa/cpb/etx/cpe/netB) and AMR profiling of Clostridium perfringens in hours — in myonecrosis every hour counts: ~15 cm/hour spread, up to 100% untreated lethality'],
+      'perfringens':  ['Gas Gangrene (C. perfringens)', 'Toxinotype A–G from seven pinned CDS with depth and NO-CALL, species by ANI, MLST and AMR determinants. Cloud capsule CAPS-2026-00048 per isolate; open CP201 technical check.'],
       'botulinum':    ['Botulism (C. botulinum)', 'bont A–G detection and serotyping in hours — the most potent toxin known; antitoxin works only when given early'],
       'sordellii':    ['Toxic Shock (P. sordellii & C. septicum)', 'Shock without fever after childbirth and spontaneous gangrene as a marker of occult cancer — tcsL/tcsH and csa detection from blood and tissue in hours'],
       'novyi':        ['C. novyi-NT Oncolytic', 'Oncolytic clostridia — genomic QC of the therapeutic strain and monitoring of spore germination in the hypoxic tumour core'],
@@ -8863,7 +8863,7 @@
     },
     cards: {
       'asfv': ['非洲猪瘟 (ASFV)', '研究性 ASFV 检测 — p72 基因分型、CD2v/MGF 缺失分析及经典猪瘟鉴别标志物'],
-      'perfringens': ['气性坏疽(产气荚膜梭菌)', '产气荚膜梭菌毒素分型 (cpa/cpb/etx/cpe/netB) 与 AMR 谱分析数小时出结果 — 肌坏死分秒必争:蔓延约 15 厘米/小时,未经治疗致死率可达 100%'],
+      'perfringens': ['气性坏疽(产气荚膜梭菌)', '基于七个锁定 CDS 的 A–G 毒素分型,含深度与 NO-CALL;ANI 菌种鉴定、MLST 和 AMR 决定因子。云端分离株胶囊 CAPS-2026-00048;开放 CP201 技术验证。'],
       'cdifficile': ['艰难梭菌 (C. difficile)', '艰难梭菌(Clostridioides difficile)——抗生素相关性结肠炎病原体——的耐药性与产毒能力检测。云端按菌株分析:胶囊 CAPS-2026-00026,不含毒素型。'],
       'botulinum': ['肉毒中毒 (C. botulinum)', '数小时完成 bont A–G 检测与血清分型 — 已知最剧烈的毒素;抗毒素仅在早期给药时有效'],
       'sordellii': ['中毒性休克 (P. sordellii 与 C. septicum)', '产后无发热休克与作为隐匿癌症标志的自发性坏疽 — 数小时内从血液和组织检测 tcsL/tcsH 与 csa'],
