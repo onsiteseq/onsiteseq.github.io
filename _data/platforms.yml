@@ -1,0 +1,372 @@
+# Страницы компонентов платформы /edge/, /desktop/, /cloud/ (RU / EN / 中文).
+# Вёрстка — _includes/platform_page.html, стили — _sass/platform.scss.
+# status: live («Работает») | work («В работе»). Бейдж пайплайна: kind = caps | arch | demo | work.
+# Утверждения про GPU на Edge не менять до включения GPU на Jetson (см. память агента).
+
+ui:
+  ru:
+    eyebrow: Компонент платформы OnSiteSeq
+    live: Работает
+    work: В работе
+    specs: Характеристики
+    features: Возможности
+    hardware: Аппаратная часть
+    hardware_note: Буквы на фото соответствуют компонентам комплекса.
+    workflow: Алгоритм работы
+    pipelines: Пайплайны
+    other_platforms: Другие компоненты
+  en:
+    eyebrow: OnSiteSeq platform component
+    live: Live
+    work: In progress
+    specs: Specifications
+    features: Capabilities
+    hardware: Hardware
+    hardware_note: Letters on the photo match the components of the complex.
+    workflow: Workflow
+    pipelines: Pipelines
+    other_platforms: Other components
+  zh:
+    eyebrow: OnSiteSeq 平台组件
+    live: 运行中
+    work: 进行中
+    specs: 技术参数
+    features: 功能
+    hardware: 硬件组成
+    hardware_note: 照片上的字母对应设备的各个组件。
+    workflow: 工作流程
+    pipelines: 分析流程
+    other_platforms: 其他组件
+
+order: [edge, desktop, cloud]
+
+edge:
+  url: /edge/
+  icon: /assets/images/logo/icon_edge.svg
+  accent: "#2f80c4"
+  status: live
+  photo: /assets/images/photo/nvidia_xavier_agx/view.png
+  legend: [A, B, C, D, E, F, G, H]
+  pipelines:
+    - url: /tuberculosis/
+      image: /assets/images/logo/tub.png
+      accent: "#b08d57"
+      badge: arch
+    - url: /hiv/
+      image: /assets/images/logo/icon_hiv.svg
+      accent: "#7e57c2"
+      badge: arch
+    - url: /magnaporthe/
+      image: /assets/images/logo/icon_magnaporthe.svg
+      accent: "#b8912a"
+      badge: demo
+    - url: /agro/
+      image: /assets/images/logo/icon_phytophthora.svg
+      accent: "#558b2f"
+      badge: work
+  ru:
+    title: OnSiteSeq Edge
+    tagline: Автономный программно-аппаратный комплекс
+    lead: Секвенирование на месте отбора образцов — от FASTQ до исследовательского отчёта без отправки данных в центральную лабораторию. Только для исследовательских целей (RUO).
+    about: OnSiteSeq Edge — автономный программно-аппаратный комплекс (ПАК) для секвенирования на месте отбора образцов. Может использоваться на выезде, в регионах крайнего севера и в других условиях без постоянного доступа к лабораторному оборудованию и серверным мощностям.
+    specs:
+      - [Архитектура, arm64]
+      - [GPU-модуль, Nvidia Jetson AGX]
+      - [Секвенатор, "«Нанопорус», Россия"]
+      - [Интерфейс, Сенсорный экран]
+      - [Печать, Встроенный термопринтер]
+      - [Связь, Wi-Fi / 4G]
+      - [Хранилище, NVMe-диск большого объёма]
+      - [Реестр контейнеров, harbor.onsiteseq.io · arm64]
+    features:
+      - Встроенные инструменты пробоподготовки
+      - Получение данных со встроенного секвенатора «Нанопорус»
+      - Обработка данных GPU-модулем Nvidia Jetson AGX
+      - Печать исследовательского (RUO) и биоинформатического отчёта на встроенном термопринтере
+      - OnSiteSeq Cockpit в версии Edge, адаптированной под сенсорный экран
+      - Открытая архитектура — постоянно обновляющийся маркетплейс arm64-контейнеров
+    legend:
+      A: Кассета Flongle
+      B: Нанопоровый секвенатор «Нанопорус»
+      C: Сенсорный экран
+      D: Шприц-дозатор
+      E: Коммуникационный блок Wi-Fi/4G
+      F: CPU/GPU на платформе Nvidia Jetson AGX
+      G: Амплификатор
+      H: Термопринтер
+    steps:
+      - [Пробоподготовка, "", ""]
+      - [Амплификация, на амплификаторе МФТИ YourPCR, G]
+      - [Загрузка пробы, дозатором в проточную ячейку Flongle Flow Cell на секвенаторе «Нанопорус», "D · A · B"]
+      - [Запуск исследования, в MinKNOW, ""]
+      - [Basecalling, "в Dorado — файл сырых прочтений fastq.gz", ""]
+      - [Запуск пайплайна, в OnSiteSeq Cockpit с GPGPU-вычислениями на Nvidia Jetson AGX, F]
+      - [Просмотр отчёта, исследовательского (RUO) и биоинформатического — на встроенном экране, C]
+      - [Печать, на встроенном термопринтере, H]
+    pipelines_text: Биоинформатические инструменты распространяются через OnSiteSeq Harbor в виде arm64 Docker-контейнеров. Список пополняется после проверки на целевой платформе.
+    pipes:
+      - [Туберкулёз, Лекарственная устойчивость и линия M. tuberculosis, arm64]
+      - [ВИЧ-1, Лекарственная устойчивость и субтип ВИЧ-1, arm64]
+      - [Пирикуляриоз риса, Исследовательский пайплайн, Демо на ПАК]
+      - [OnSiteSeq Agro, Агро-конфигурация Edge, В работе]
+
+desktop:
+  url: /desktop/
+  icon: /assets/images/logo/icon_desktop.svg
+  accent: "#6b5ce7"
+  status: work
+  pipelines:
+    - url: /tuberculosis/
+      image: /assets/images/logo/tub.png
+      accent: "#b08d57"
+      badge: arch
+    - url: /hiv/
+      image: /assets/images/logo/icon_hiv.svg
+      accent: "#7e57c2"
+      badge: arch
+  ru:
+    title: OnSiteSeq Desktop
+    tagline: Cockpit для рабочего компьютера
+    lead: Система управления биоинформатическими пайплайнами для рабочего компьютера исследователя или лаборатории.
+    about: OnSiteSeq Desktop — вариант системы управления биоинформатическими пайплайнами OnSiteSeq Cockpit, адаптированный для работы на рабочем компьютере исследователя или лаборатории. Может работать в паре с OnSiteSeq Edge или использовать данные, полученные на другом оборудовании.
+    specs:
+      - [Архитектура, x86]
+      - [Целевое устройство, Рабочий компьютер]
+      - [Реестр контейнеров, harbor.onsiteseq.io · x86]
+    features:
+      - Управление пайплайнами через веб-интерфейс Cockpit
+      - Работа в паре с OnSiteSeq Edge или автономно
+      - Постоянно обновляющийся маркетплейс x86-контейнеров
+      - Данные с любого оборудования в формате FASTQ
+    pipelines_text: Биоинформатические инструменты распространяются через OnSiteSeq Harbor в виде x86 Docker-контейнеров. Список будет пополняться.
+    pipes:
+      - [Туберкулёз, Лекарственная устойчивость и линия M. tuberculosis, x86]
+      - [ВИЧ-1, Лекарственная устойчивость и субтип ВИЧ-1, x86]
+
+cloud:
+  url: /cloud/
+  icon: /assets/images/logo/icon_cloud.svg
+  accent: "#26a69a"
+  status: live
+  links:
+    - { url: "https://cloud.onsiteseq.io", primary: true, key: open }
+    - { url: "https://caps.onsiteseq.io", key: registry }
+  categories:
+    - { cat: clinical, image: /assets/images/caps/bact-amr.svg, accent: "#7e57c2" }
+    - { cat: agro, image: /assets/images/caps/rice.svg, accent: "#2e7d32" }
+    - { cat: microbiome, image: /assets/images/caps/oral.svg, accent: "#d81b60" }
+    - { cat: omics, image: /assets/images/caps/rnaseq-quant.svg, accent: "#ef6c00" }
+    - { cat: plasmids, image: /assets/images/caps/plasmid-assemble.svg, accent: "#00838f" }
+    - { cat: service, image: /assets/images/caps/input-check.svg, accent: "#1e88e5" }
+  ru:
+    title: OnSiteSeq Cloud
+    tagline: Cockpit в облаке
+    lead: Система управления биоинформатическими пайплайнами в облаке — запуск анализа из браузера, без установки программ.
+    about: OnSiteSeq Cloud — вариант системы управления биоинформатическими пайплайнами OnSiteSeq Cockpit для облачных провайдеров. Может работать в паре с OnSiteSeq Edge или использовать данные, полученные на другом оборудовании.
+    open: Открыть cloud.onsiteseq.io
+    registry: Реестр капсул
+    specs:
+      - [Архитектура, x86]
+      - [Адрес, cloud.onsiteseq.io]
+      - [Реестр капсул, caps.onsiteseq.io]
+      - [Реестр контейнеров, harbor.onsiteseq.io · x86]
+    features:
+      - Запуск анализа через браузер без установки ПО
+      - Масштабирование под облачных провайдеров
+      - Пайплайны — капсулы с постоянным идентификатором Caps ID
+      - Данные с любого оборудования в формате FASTQ
+    pipelines_title: Капсулы в облаке
+    pipelines_text: В Cloud пайплайны запускаются как капсулы — неизменяемые образы с постоянным Caps ID. Реестр разбит на категории; ссылка открывает его с нужной категорией.
+    cats:
+      clinical: Клинические патогены
+      agro: Агро
+      microbiome: Микробиом
+      omics: Геномы и транскриптомы
+      plasmids: Плазмиды и клонирование
+      service: Служебные
+    all_caps: Весь реестр капсул
+
+# ── EN / 中文 ────────────────────────────────────────────
+i18n:
+  en:
+    edge:
+      title: OnSiteSeq Edge
+      tagline: Autonomous hardware-software complex
+      lead: On-site sequencing where samples are collected — from FASTQ to a research report without sending data to a central laboratory. Research use only (RUO).
+      about: OnSiteSeq Edge is an autonomous hardware-software complex for on-site sequencing. It can be used in the field, in the Far North and anywhere else without permanent access to laboratory equipment or server capacity.
+      specs:
+        - [Architecture, arm64]
+        - [GPU module, Nvidia Jetson AGX]
+        - [Sequencer, "Nanoporus, Russia"]
+        - [Interface, Touchscreen]
+        - [Printing, Built-in thermal printer]
+        - [Connectivity, Wi-Fi / 4G]
+        - [Storage, High-capacity NVMe SSD]
+        - [Container registry, harbor.onsiteseq.io · arm64]
+      features:
+        - Built-in sample preparation tools
+        - Data acquisition from the built-in Nanoporus sequencer
+        - Data processing on the Nvidia Jetson AGX GPU module
+        - Printing of research (RUO) and bioinformatics reports on the built-in thermal printer
+        - OnSiteSeq Cockpit in its Edge version, adapted for the touchscreen
+        - Open architecture — a continuously updated marketplace of arm64 containers
+      legend:
+        A: Flongle cassette
+        B: Nanoporus nanopore sequencer
+        C: Touchscreen
+        D: Syringe dispenser
+        E: Wi-Fi/4G communication module
+        F: CPU/GPU on Nvidia Jetson AGX
+        G: Amplifier
+        H: Thermal printer
+      steps:
+        - [Sample preparation, "", ""]
+        - [Amplification, on the MIPT YourPCR amplifier, G]
+        - [Sample loading, with the dispenser into the Flongle Flow Cell on the Nanoporus sequencer, "D · A · B"]
+        - [Run launch, in MinKNOW, ""]
+        - [Basecalling, "in Dorado — raw reads file fastq.gz", ""]
+        - [Pipeline launch, in OnSiteSeq Cockpit with GPGPU computing on Nvidia Jetson AGX, F]
+        - [Report review, research (RUO) and bioinformatics — on the built-in screen, C]
+        - [Printing, on the built-in thermal printer, H]
+      pipelines_text: Bioinformatics tools are distributed via OnSiteSeq Harbor as arm64 Docker containers. The list grows after validation on the target platform.
+      pipes:
+        - [Tuberculosis, Drug resistance and lineage of M. tuberculosis, arm64]
+        - [HIV-1, HIV-1 drug resistance and subtype, arm64]
+        - [Rice blast, Research pipeline, Device demo]
+        - [OnSiteSeq Agro, Agricultural Edge configuration, In progress]
+    desktop:
+      title: OnSiteSeq Desktop
+      tagline: Cockpit for the workstation
+      lead: Bioinformatics pipeline management for the researcher’s or laboratory workstation.
+      about: OnSiteSeq Desktop is the workstation variant of the OnSiteSeq Cockpit pipeline management system, adapted for the researcher’s or laboratory computer. It can work paired with OnSiteSeq Edge or use data from other equipment.
+      specs:
+        - [Architecture, x86]
+        - [Target device, Workstation]
+        - [Container registry, harbor.onsiteseq.io · x86]
+      features:
+        - Pipeline management via the Cockpit web interface
+        - Paired with OnSiteSeq Edge or standalone
+        - A continuously updated marketplace of x86 containers
+        - FASTQ data from any sequencing equipment
+      pipelines_text: Bioinformatics tools are distributed via OnSiteSeq Harbor as x86 Docker containers. More will be added.
+      pipes:
+        - [Tuberculosis, Drug resistance and lineage of M. tuberculosis, x86]
+        - [HIV-1, HIV-1 drug resistance and subtype, x86]
+    cloud:
+      title: OnSiteSeq Cloud
+      tagline: Cockpit in the cloud
+      lead: Cloud bioinformatics pipeline management — run analyses from the browser, with nothing to install.
+      about: OnSiteSeq Cloud is the cloud-provider variant of the OnSiteSeq Cockpit pipeline management system. It can work paired with OnSiteSeq Edge or use data from other equipment.
+      open: Open cloud.onsiteseq.io
+      registry: Capsule registry
+      specs:
+        - [Architecture, x86]
+        - [Address, cloud.onsiteseq.io]
+        - [Capsule registry, caps.onsiteseq.io]
+        - [Container registry, harbor.onsiteseq.io · x86]
+      features:
+        - Run analyses in the browser without installing software
+        - Scales across cloud providers
+        - Pipelines are capsules with a persistent Caps ID
+        - FASTQ data from any equipment
+      pipelines_title: Capsules in the cloud
+      pipelines_text: In Cloud, pipelines run as capsules — immutable images with a persistent Caps ID. The registry is split into categories; each link opens it filtered to that category.
+      cats:
+        clinical: Clinical pathogens
+        agro: Agro
+        microbiome: Microbiome
+        omics: Genomes and transcriptomes
+        plasmids: Plasmids and cloning
+        service: Utilities
+      all_caps: The whole capsule registry
+  zh:
+    edge:
+      title: OnSiteSeq Edge
+      tagline: 自主式软硬件一体机
+      lead: 在采样现场测序 — 从 FASTQ 到研究报告，无需把数据送往中心实验室。仅供科研使用 (RUO)。
+      about: OnSiteSeq Edge 是用于采样现场测序的自主式软硬件一体机，可在野外、极北地区以及其他无法稳定使用实验室设备和服务器算力的场景中使用。
+      specs:
+        - [架构, arm64]
+        - [GPU 模块, Nvidia Jetson AGX]
+        - [测序仪, Nanoporus（俄罗斯）]
+        - [界面, 触摸屏]
+        - [打印, 内置热敏打印机]
+        - [通信, Wi-Fi / 4G]
+        - [存储, 大容量 NVMe 固态硬盘]
+        - [容器注册表, harbor.onsiteseq.io · arm64]
+      features:
+        - 内置样本制备工具
+        - 从内置 Nanoporus 测序仪获取数据
+        - 由 Nvidia Jetson AGX GPU 模块处理数据
+        - 在内置热敏打印机上打印研究 (RUO) 报告和生物信息学报告
+        - 适配触摸屏的 OnSiteSeq Cockpit Edge 版
+        - 开放架构 — 持续更新的 arm64 容器市场
+      legend:
+        A: Flongle 芯片盒
+        B: Nanoporus 纳米孔测序仪
+        C: 触摸屏
+        D: 注射式移液器
+        E: Wi-Fi/4G 通信模块
+        F: 基于 Nvidia Jetson AGX 的 CPU/GPU
+        G: 扩增仪
+        H: 热敏打印机
+      steps:
+        - [样本制备, "", ""]
+        - [扩增, 使用 MIPT YourPCR 扩增仪, G]
+        - [上样, 用移液器将样本加入 Nanoporus 测序仪上的 Flongle Flow Cell, "D · A · B"]
+        - [启动测序, 在 MinKNOW 中, ""]
+        - [碱基识别, "在 Dorado 中 — 生成原始读段文件 fastq.gz", ""]
+        - [启动分析流程, 在 OnSiteSeq Cockpit 中，Nvidia Jetson AGX 上进行 GPGPU 计算, F]
+        - [查看报告, 在内置屏幕上查看研究 (RUO) 和生物信息学报告, C]
+        - [打印, 在内置热敏打印机上, H]
+      pipelines_text: 生物信息学工具通过 OnSiteSeq Harbor 以 arm64 Docker 容器形式分发。在目标平台验证后陆续增加。
+      pipes:
+        - [结核病, 结核分枝杆菌耐药性与谱系, arm64]
+        - [HIV-1, HIV-1 耐药性与亚型, arm64]
+        - [稻瘟病, 研究流程, 设备演示]
+        - [OnSiteSeq Agro, Edge 农业配置, 进行中]
+    desktop:
+      title: OnSiteSeq Desktop
+      tagline: 工作站版 Cockpit
+      lead: 面向研究人员或实验室工作站的生物信息学分析流程管理系统。
+      about: OnSiteSeq Desktop 是 OnSiteSeq Cockpit 分析流程管理系统的工作站版本，适配研究人员或实验室的电脑。可与 OnSiteSeq Edge 配合使用，也可使用其他设备产生的数据。
+      specs:
+        - [架构, x86]
+        - [目标设备, 工作站]
+        - [容器注册表, harbor.onsiteseq.io · x86]
+      features:
+        - 通过 Cockpit 网页界面管理分析流程
+        - 可与 OnSiteSeq Edge 配合或独立运行
+        - 持续更新的 x86 容器市场
+        - 支持任何测序设备产生的 FASTQ 数据
+      pipelines_text: 生物信息学工具通过 OnSiteSeq Harbor 以 x86 Docker 容器形式分发，将陆续增加。
+      pipes:
+        - [结核病, 结核分枝杆菌耐药性与谱系, x86]
+        - [HIV-1, HIV-1 耐药性与亚型, x86]
+    cloud:
+      title: OnSiteSeq Cloud
+      tagline: 云端 Cockpit
+      lead: 云端生物信息学分析流程管理 — 在浏览器中运行分析，无需安装软件。
+      about: OnSiteSeq Cloud 是 OnSiteSeq Cockpit 分析流程管理系统面向云服务商的版本。可与 OnSiteSeq Edge 配合使用，也可使用其他设备产生的数据。
+      open: 打开 cloud.onsiteseq.io
+      registry: 胶囊注册表
+      specs:
+        - [架构, x86]
+        - [地址, cloud.onsiteseq.io]
+        - [胶囊注册表, caps.onsiteseq.io]
+        - [容器注册表, harbor.onsiteseq.io · x86]
+      features:
+        - 在浏览器中运行分析，无需安装软件
+        - 可在各云服务商之间扩展
+        - 分析流程以带永久 Caps ID 的胶囊形式提供
+        - 支持任何设备产生的 FASTQ 数据
+      pipelines_title: 云端胶囊
+      pipelines_text: 在 Cloud 中，分析流程以胶囊形式运行 — 带永久 Caps ID 的不可变镜像。注册表按类别划分，点击链接即可打开相应类别。
+      cats:
+        clinical: 临床病原体
+        agro: 农业
+        microbiome: 微生物组
+        omics: 基因组与转录组
+        plasmids: 质粒与克隆
+        service: 工具类
+      all_caps: 全部胶囊注册表

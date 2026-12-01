@@ -1,0 +1,131 @@
+{%- comment -%}
+  Страница компонента платформы (/edge/, /desktop/, /cloud/) на одном языке.
+  Вызов: {% include platform_page.html key="edge" lang="ru" %}
+  Данные — _data/platforms.yml, стили — _sass/platform.scss; карточки пайплайнов — .hcard из _sass/cards.scss.
+{%- endcomment -%}
+{%- assign D = site.data.platforms -%}
+{%- assign K = include.key -%}
+{%- assign L = include.lang -%}
+{%- assign P = D[K] -%}
+{%- assign U = D.ui[L] -%}
+{%- if L == 'ru' -%}{%- assign T = P.ru -%}{%- else -%}{%- assign T = D.i18n[L][K] -%}{%- endif -%}
+<div class="plat" style="--accent: {{ P.accent }}">
+
+  <section class="plat-hero plat-wide">
+    <div class="plat-hero__art" aria-hidden="true"><img src="{{ P.icon }}" alt=""></div>
+    <div class="plat-hero__text">
+      <p class="plat-eyebrow">{{ U.eyebrow }}</p>
+      <h1 class="plat-hero__title">{{ T.title }}</h1>
+      <p class="plat-hero__tagline">{{ T.tagline }}</p>
+      <p class="plat-hero__lead">{{ T.lead }}</p>
+      <div class="plat-hero__row">
+        <span class="hbadge hbadge--{{ P.status }}">{{ U[P.status] }}</span>
+        {%- for link in P.links %}
+        <a class="plat-btn{% if link.primary %} plat-btn--primary{% endif %}" href="{{ link.url }}">{{ T[link.key] }} ↗</a>
+        {%- endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="plat-section plat-wide">
+    <p class="plat-about">{{ T.about }}</p>
+  </section>
+
+  <section class="plat-section plat-wide">
+    <h2 class="plat-h2">{{ U.specs }}</h2>
+    <dl class="plat-specs">
+      {%- for s in T.specs %}
+      <div><dt>{{ s[0] }}</dt><dd>{{ s[1] }}</dd></div>
+      {%- endfor %}
+    </dl>
+  </section>
+
+  <section class="plat-section plat-wide">
+    <h2 class="plat-h2">{{ U.features }}</h2>
+    <ul class="plat-features">
+      {%- for f in T.features %}
+      <li>{{ f }}</li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  {%- if P.photo %}
+  <section class="plat-section plat-wide">
+    <h2 class="plat-h2">{{ U.hardware }}</h2>
+    <div class="plat-hw">
+      <figure class="plat-hw__photo"><img src="{{ P.photo }}" alt="{{ T.title }} — {{ U.hardware }}" loading="lazy"></figure>
+      <div class="plat-hw__legend">
+        <p class="plat-note">{{ U.hardware_note }}</p>
+        <ol>
+          {%- for k in P.legend %}
+          <li><span class="plat-letter">{{ k }}</span>{{ T.legend[k] }}</li>
+          {%- endfor %}
+        </ol>
+      </div>
+    </div>
+  </section>
+  {%- endif %}
+
+  {%- if T.steps %}
+  <section class="plat-section plat-wide">
+    <h2 class="plat-h2">{{ U.workflow }}</h2>
+    <ol class="plat-steps">
+      {%- for s in T.steps %}
+      <li>
+        <span class="plat-steps__n">{{ forloop.index }}</span>
+        <div><strong>{{ s[0] }}</strong>{% if s[1] != "" %} <span>{{ s[1] }}</span>{% endif %}</div>
+        {%- if s[2] != "" %}<span class="plat-steps__hw">{% assign letters = s[2] | split: ' · ' %}{% for l in letters %}<span class="plat-letter">{{ l }}</span>{% endfor %}</span>{% endif %}
+      </li>
+      {%- endfor %}
+    </ol>
+  </section>
+  {%- endif %}
+
+  <section class="plat-section plat-wide">
+    <h2 class="plat-h2">{% if T.pipelines_title %}{{ T.pipelines_title }}{% else %}{{ U.pipelines }}{% endif %}</h2>
+    <p class="plat-note plat-note--lead">{{ T.pipelines_text }}</p>
+    <ul class="hgrid plat-pipes">
+      {%- if P.categories %}
+      {%- for c in P.categories %}
+      <li class="hcard is-caps" style="--accent: {{ c.accent }}">
+        <a class="hcard__link" href="https://caps.onsiteseq.io/{% if L != 'ru' %}{{ L }}/{% endif %}?cat={{ c.cat }}">
+          <span class="hcard__art"><img src="{{ c.image }}" alt="" loading="lazy"></span>
+          <span class="hcard__body"><span class="header">{{ T.cats[c.cat] }}</span></span>
+        </a>
+      </li>
+      {%- endfor %}
+      {%- else %}
+      {%- for p in P.pipelines %}
+      {%- assign t = T.pipes[forloop.index0] -%}
+      {%- assign is_png = p.image | slice: -4, 4 %}
+      <li class="hcard is-{% if p.badge == 'arch' %}live{% else %}work{% endif %}" style="--accent: {{ p.accent }}">
+        <a class="hcard__link" href="{{ p.url }}">
+          <span class="hcard__art"><img class="{% if is_png == '.png' %}is-tile{% endif %}" src="{{ p.image }}" alt="" loading="lazy"></span>
+          <span class="hcard__body"><span class="header">{{ t[0] }}</span><p class="body">{{ t[1] }}</p></span>
+        </a>
+        <span class="hcard__badges"><span class="hbadge hbadge--{% if p.badge == 'arch' %}live{% else %}work{% endif %}">{{ t[2] }}</span></span>
+      </li>
+      {%- endfor %}
+      {%- endif %}
+    </ul>
+    {%- if P.categories %}
+    <p class="plat-more"><a href="https://caps.onsiteseq.io/{% if L != 'ru' %}{{ L }}/{% endif %}">{{ T.all_caps }} →</a></p>
+    {%- endif %}
+  </section>
+
+  <section class="plat-section plat-wide">
+    <h2 class="plat-h2">{{ U.other_platforms }}</h2>
+    <div class="plat-others">
+      {%- for k in D.order %}{% if k != K %}
+      {%- assign O = D[k] -%}
+      {%- if L == 'ru' -%}{%- assign OT = O.ru -%}{%- else -%}{%- assign OT = D.i18n[L][k] -%}{%- endif %}
+      <a class="plat-other" href="{{ O.url }}" style="--accent: {{ O.accent }}">
+        <span class="plat-other__icon"><img src="{{ O.icon }}" alt=""></span>
+        <span class="plat-other__text"><strong>{{ OT.title }}</strong><small>{{ OT.tagline }}</small></span>
+        <span class="hbadge hbadge--{{ O.status }}">{{ U[O.status] }}</span>
+      </a>
+      {%- endif %}{% endfor %}
+    </div>
+  </section>
+
+</div>
