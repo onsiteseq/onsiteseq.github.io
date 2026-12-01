@@ -297,7 +297,7 @@ farmer_entries:
 
   - title: Серая гниль (Botrytis cinerea)
     url: botrytis-cinerea
-    desc: RUO-прототип — 17 ядерных маркеров и cytb G143A с учётом интрона, гетероплазмии и NO-CALL; в Caps не опубликован
+    desc: 17 ядерных маркеров и cytb G143A с интроном и гетероплазмией — AMD64-капсула CAPS-2026-00045, active и cloud-amd64 verified; Jetson ARM64 впереди
     image: /assets/images/logo/icon_botrytis_cinerea.svg
 
   - title: Питиум (Pythium spp.)

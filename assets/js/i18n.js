@@ -295,12 +295,13 @@
     '<p>This is not one universal test. A shared execution engine does not replace organism-specific validation. <strong>RUO: research use only; not for diagnosis or automatic treatment recommendations.</strong></p><hr>' +
     '<h2>Availability</h2>' +
     tbl(['Component', 'Current status'], [
-      ['<strong>Agro catalogue 0.2.2</strong>', 'Schema, validator and offline catalogue report'],
+      ['<strong>Agro catalogue 0.2.3</strong>', 'Schema, validator and offline catalogue report'],
       ['<strong>Rice blast on Edge</strong>', 'Research pipeline implemented; demonstration run completed on the device'],
       ['<strong>Late blight</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00043">CAPS-2026-00043</a>, active, cloud-amd64: verified; ARM64/Jetson not built'],
+      ['<strong>Grey mould</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00045">CAPS-2026-00045</a>, active, cloud-amd64: verified; ARM64/Jetson not built'],
       ['<strong>Other pathogens</strong>', 'Under scientific review or planned; no ready-made capsules are claimed'],
       ['<strong>Cockpit Desktop</strong>', 'In development'],
-      ['<strong>OnSiteSeq Caps (AMD64)</strong>', 'Rice <a href="https://caps.onsiteseq.io/CAPS-2026-00016">CAPS-2026-00016</a> and late blight <a href="https://caps.onsiteseq.io/CAPS-2026-00043">CAPS-2026-00043</a>; other directions are unpublished']
+      ['<strong>OnSiteSeq Caps (AMD64)</strong>', 'Rice <a href="https://caps.onsiteseq.io/CAPS-2026-00016">CAPS-2026-00016</a>, late blight <a href="https://caps.onsiteseq.io/CAPS-2026-00043">CAPS-2026-00043</a> and grey mould <a href="https://caps.onsiteseq.io/CAPS-2026-00045">CAPS-2026-00045</a>; other directions are unpublished']
     ]) + '<hr>' +
     '<h2>Catalogue</h2>' +
     tbl(['Direction', 'Organism / scope', 'Status'], [
@@ -310,7 +311,7 @@
       ['<a href="/fusarium-oxysporum/">Fusarium wilt</a>', '<em>Fusarium oxysporum</em> complex', 'Planned'],
       ['<a href="/fusarium-graminearum/">Fusarium head blight</a>', '<em>Fusarium graminearum</em> complex', 'Planned'],
       ['<a href="/alternaria-solani/">Early blight</a>', '<em>Alternaria solani</em>', 'Planned'],
-      ['<a href="/botrytis-cinerea/">Grey mould</a>', '<em>Botrytis cinerea</em>', 'RUO prototype; AMD64 Docker verified offline on A4H; Edge and Cloud are not claimed', ','],
+      ['<a href="/botrytis-cinerea/">Grey mould</a>', '<em>Botrytis cinerea</em>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00045">CAPS-2026-00045</a>, active, cloud-amd64: verified; Jetson ARM64 not built', ','],
       ['<a href="/pythium/">Pythium rots</a>', 'Target <em>Pythium</em> species defined separately', 'Planned'],
       ['<a href="/plasmopara-viticola/">Grape downy mildew</a>', '<em>Plasmopara viticola</em>', 'Planned'],
       ['<a href="/peronospora/">Sunflower and onion downy mildew</a>', '<em>Plasmopara halstedii</em> and <em>Peronospora destructor</em>', 'Two separate packs planned'],
@@ -325,7 +326,7 @@
     '<li><strong>Output:</strong> JSON and HTML in <code>results/archive/</code>, with versions, limitations and QC; optional report printing on Edge.</li>' +
     '<li><strong>Offline operation:</strong> no network during analysis and at most four threads on the current Edge profile.</li></ol>' +
     '<p>Every new capsule requires reference-coordinate checks, positive and related-species negative controls, reproducible offline smoke tests on x86 and ARM64, and independent validation before any field claim. A genetic chemotype is not a measured mycotoxin concentration.</p>' +
-    '<p>Late blight is published for AMD64. Grey mould (CAPS-66) is an RUO prototype with AMD64 Docker verified offline on A4H; Harbor/Caps publication and Edge/Cloud availability are not claimed. Other pathogen-specific packs follow. Source and machine-readable catalogue: <a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">gitverse.ru/onsiteseq/onsiteseq_agro</a>.</p>';
+    '<p>Late blight (CAPS-2026-00043) and grey mould (CAPS-2026-00045) are published as active AMD64 capsules with verified cloud-amd64 builds. ARM64/Jetson and independent field validation are not claimed. Other pathogen-specific packs follow. Source and machine-readable catalogue: <a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">gitverse.ru/onsiteseq/onsiteseq_agro</a>.</p>';
 
   /* ── DESKTOP ── */
   EN['/desktop/'] =
@@ -972,10 +973,10 @@
     '<h2>Availability</h2>' +
     tbl(['Platform', 'Status'], [
       ['<strong>Source Snakemake</strong>', 'RUO prototype implemented; synthetic tests and two real controls passed locally'],
-      ['<strong>AMD64 Docker</strong>', 'Verified on A4H: two offline runs, 22 samples, 17/17 markers and 111 byte-identical files'],
+      ['<strong>AMD64 Docker</strong>', 'Verified on A4H and again using the published repository@digest: two offline runs, 22 samples, 17/17 markers and 111 byte-identical files'],
       ['<strong>OnSiteSeq Cockpit Edge</strong>', 'In development: no ARM64 image has been built on Jetson'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', 'In development'],
-      ['<strong>OnSiteSeq Cloud / Caps (AMD64)</strong>', 'Unavailable: the local A4H image has not been pushed to Harbor and no capsule has been registered']
+      ['<strong>OnSiteSeq Cloud / Caps (AMD64)</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00045">CAPS-2026-00045</a>, active, cloud-amd64: verified']
     ]) +
     '<h2>Panel 0.1.0</h2>' +
     tbl(['Target', 'Markers', 'Interpretation'], [
@@ -6358,10 +6359,10 @@
     '<h2>产品可用性</h2>' +
     tbl(['平台', '状态'], [
       ['<strong>源代码 Snakemake</strong>', 'RUO 原型已实现;合成测试和两个真实对照已在本地通过'],
-      ['<strong>AMD64 Docker</strong>', '已在 A4H 验证:两次离线运行、22 个样本、17/17 个标志物、111 个逐字节一致的文件'],
+      ['<strong>AMD64 Docker</strong>', '已在 A4H 验证,并在发布后按 repository@digest 再次验证:两次离线运行、22 个样本、17/17 个标志物、111 个逐字节一致的文件'],
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '开发中:尚未在 Jetson 构建 ARM64 镜像'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '开发中'],
-      ['<strong>OnSiteSeq Cloud / Caps (AMD64)</strong>', '不可用:A4H 本地镜像尚未推送至 Harbor,胶囊尚未注册']
+      ['<strong>OnSiteSeq Cloud / Caps (AMD64)</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00045">CAPS-2026-00045</a>,active,cloud-amd64: verified']
     ]) +
     '<h2>面板 0.1.0</h2>' +
     tbl(['靶标', '标志物', '解释'], [
@@ -8904,7 +8905,7 @@
       'fusarium-oxysporum': ['Fusarium Wilt (Fusarium oxysporum)', 'Wilt of tomato, cucumber and other crops — validated markers for specialised forms and resistance'],
       'fusarium-graminearum': ['Fusarium Head Blight (Fusarium graminearum)', 'Head blight of wheat and barley — TRI genetic chemotype and resistance markers under verification'],
       'alternaria-solani': ['Early Blight (Alternaria solani)', 'Early blight of potato and tomato — species differentiation and QoI/SDHI markers under verification'],
-      'botrytis-cinerea': ['Grey Mould (Botrytis cinerea)', 'RUO prototype — 17 nuclear markers plus cytb G143A with intron, heteroplasmy and NO-CALL controls; not published in Caps'],
+      'botrytis-cinerea': ['Grey Mould (Botrytis cinerea)', '17 nuclear markers plus cytb G143A with intron and heteroplasmy — AMD64 RUO capsule CAPS-2026-00045, active and cloud-amd64 verified; Jetson ARM64 ahead'],
       'pythium': ['Pythium spp.', 'Root rots and damping-off — target species, differentiation from Fusarium/Rhizoctonia and resistance-marker verification'],
       'plasmopara-viticola': ['Grape Downy Mildew (Plasmopara viticola)', 'Downy mildew of grapevine — detection and research on QoI, CAA and phenylamide resistance markers'],
       'peronospora': ['Sunflower and Onion Downy Mildew', 'Plasmopara halstedii and Peronospora destructor — two separate packs for detection and population monitoring'],
@@ -9011,7 +9012,7 @@
       'fusarium-oxysporum': ['镰刀菌枯萎病(尖孢镰刀菌)', '番茄、黄瓜及其他作物枯萎病 — 经验证的专化型与抗性标志物'],
       'fusarium-graminearum': ['小麦赤霉病(禾谷镰刀菌)', '小麦和大麦赤霉病 — TRI 遗传化学型与待验证的抗性标志物'],
       'alternaria-solani': ['早疫病(茄链格孢)', '马铃薯和番茄早疫病 — 菌种鉴别与待验证的 QoI/SDHI 抗性标志物'],
-      'botrytis-cinerea': ['灰霉病(灰葡萄孢)', 'RUO 原型 — 17 个核基因标志物及 cytb G143A,含内含子、异质性和 NO-CALL 控制;尚未在 Caps 发布'],
+      'botrytis-cinerea': ['灰霉病(灰葡萄孢)', '17 个核基因标志物及 cytb G143A,含内含子和异质性分析 — AMD64 RUO 胶囊 CAPS-2026-00045,active 且 cloud-amd64 已验证;Jetson ARM64 待构建'],
       'pythium': ['腐霉属 (Pythium spp.)', '根腐病与幼苗猝倒病 — 目标菌种、与镰刀菌/丝核菌鉴别及抗性标志物验证'],
       'plasmopara-viticola': ['葡萄霜霉病(葡萄生单轴霉)', '葡萄霜霉病 — 病原检测及 QoI、CAA 和苯基酰胺类抗性标志物研究'],
       'peronospora': ['向日葵和洋葱霜霉病', 'Plasmopara halstedii 与 Peronospora destructor — 两个独立的病原检测与群体监测包'],
