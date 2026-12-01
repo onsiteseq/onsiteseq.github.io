@@ -3967,6 +3967,42 @@
     '<li>📄 <a href="https://www.internationalgenome.org/">1000 Genomes Project</a></li>' +
     '<li>📄 <a href="https://www.hagsc.org/hgdp/">HGDP — Human Genome Diversity Project</a></li></ul>';
 
+  /* ── RWE-ATT: external control arm (CAPS-2026-00046) ── */
+  EN['/rwe-iptw/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
+    '<img src="/assets/images/logo/icon_rwe.svg" alt="External control arm, IPTW-ATT" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>Comparison with an External Control Arm (RWE-ATT)</h1>' +
+    '<p style="font-size:1.2em;color:#555">A single-arm trial versus real-world therapy on individual patient data — with the design checked before anyone sees the outcomes</p></div><hr>' +
+    '<h2>🧭 Why it matters</h2>' +
+    '<p>New drugs are increasingly approved on single-arm trials and compared with an external control arm: real-world patients treated with physician\'s choice of therapy. Moreau et al. (Adv Ther, 2024) did exactly this, comparing teclistamab from MajesTEC-1 with the LocoMMotion and MoMMent cohorts in triple-class exposed multiple myeloma.</p>' +
+    '<p>The method is inverse probability of treatment weighting (IPTW) with the ATT estimand: the external control is reweighted so that its measured baseline characteristics resemble the treated patients. Its weak point is researcher freedom: covariates, eligibility criteria and weight trimming are easy to tune once outcomes are visible. The capsule closes that freedom.</p><hr>' +
+    '<h2>🧬 How the capsule works</h2>' +
+    '<ul><li><strong>📥 Input:</strong> <code>ipd.csv</code> — one row per patient (baseline characteristics, eligibility criteria, dates, response, PFS, OS, DOR), a data dictionary and, optionally, a custom analysis plan.</li>' +
+    '<li><strong>Stage 1 — design.</strong> Eligibility per the protocol, propensity score, ATT weights, effective sample size of the control, overlap and covariate balance (SMD before and after weighting). <strong>Outcomes are physically not read at this stage.</strong> The design is approved by a human, not by the agent.</li>' +
+    '<li><strong>Stage 2 — outcomes</strong>, only with the key of the approved design: response rates (RR, OR), weighted Kaplan–Meier curves, medians, HR, proportional-hazards check. If data or plan changed after approval, the key does not match and outcomes are not computed.</li>' +
+    '<li><strong>📤 Output:</strong> <code>summary.json</code> for the AI agent (flags, questions for the human, estimates) and a research-use-only (RUO) HTML report: propensity score histograms, balance plot, survival curves.</li></ul><hr>' +
+    '<h2>🛑 When the capsule stops</h2>' +
+    tbl(['Situation', 'Flag'], [
+      ['Only published aggregates, no individual patient data', '<code>IPD_REQUIRED</code>'],
+      ['Some treated patients have no similar patients in the external control', '<code>NO_OVERLAP</code>'],
+      ['One control patient carries more than 10% of the total weight', '<code>EXTREME_WEIGHTS</code>'],
+      ['Effective size of the control is too small', '<code>ESS_TOO_LOW</code>'],
+      ['|SMD| &gt; 0.2 remains after weighting', '<code>BALANCE_NOT_ACHIEVED</code>'],
+      ['Missing data, ambiguous eligibility, broken date order', '<code>MISSINGNESS_HIGH</code>, <code>COHORT_DEFINITION_AMBIGUOUS</code>, <code>INDEX_DATE_INVALID</code>']
+    ]) +
+    '<p>Warnings do not stop the analysis but mark the estimate. For example, an RR above 100 for complete response with single events in the control is reported as an unstable estimate, not as a measured effect.</p><hr>' +
+    '<h2>🔁 Reproducibility</h2>' +
+    '<ul><li>The method is validated on synthetic data with known truth: on a dataset 8 times larger than the paper, the bias of the ATT estimate does not exceed 0.066 on the log scale, versus 0.08–0.21 for the unweighted comparison. Each of seven planted problems raises its own flag.</li>' +
+    '<li>The Moreau et al. 2024 protocol profile is pinned in the capsule together with the published values. Comparison with them is enabled when the original individual trial data are supplied; without them the capsule states plainly that the paper is not reproduced.</li>' +
+    '<li>The image is pinned by digest. A repeated offline run gives a byte-identical result, including on another machine.</li></ul><hr>' +
+    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00046">CAPS-2026-00046</a>') + '<hr>' +
+    '<h2>⚖️ What the capsule does not prove</h2>' +
+    '<p>Weighting balances only measured characteristics. Unmeasured confounding, differences in response assessment (independent trial committee versus real-world committee) and different observation periods remain. Successful reproduction does not make the comparison randomised. The capsule is a research-use-only (RUO) tool and gives no treatment recommendations.</p><hr>' +
+    '<h2>🔬 Key sources</h2>' +
+    '<ul><li>📄 <a href="https://doi.org/10.1007/s12325-023-02738-0">Moreau P et al. Comparative Effectiveness of Teclistamab Versus Real-World Physician\'s Choice of Therapy in LocoMMotion and MoMMent. Adv Ther. 2024;41(2):696–715</a></li>' +
+    '<li>📄 <a href="https://doi.org/10.1080/00273171.2011.568786">Austin PC. An Introduction to Propensity Score Methods for Reducing the Effects of Confounding in Observational Studies. Multivariate Behav Res. 2011</a></li>' +
+    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00046">Capsule card in the OnSiteSeq Caps registry</a></li></ul>';
+
   /* ── POST PAGES (layout: post — title handled by i18n-post-title) ── */
 
   /* ── ABOUT ── */
@@ -4200,6 +4236,47 @@
      Fallback: pages without ZH entry show EN, then RU.
   ════════════════════════════════════════════════════ */
   var ZH = {};
+
+  /* ── RWE-ATT 外部对照组 (CAPS-2026-00046) ── */
+  ZH['/rwe-iptw/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
+    '<img src="/assets/images/logo/icon_rwe.svg" alt="外部对照组,IPTW-ATT" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>与外部对照组的比较 (RWE-ATT)</h1>' +
+    '<p style="font-size:1.2em;color:#555">基于个体患者数据,比较单臂试验与真实世界治疗 — 在任何人看到结局之前先检查研究设计</p></div><hr>' +
+    '<h2>🧭 为什么需要</h2>' +
+    '<p>新药越来越多地依据单臂试验获批,并与外部对照组比较:即接受医生选择治疗的真实世界患者。Moreau 等人 (Adv Ther, 2024) 正是这样做的:在三类药物暴露的多发性骨髓瘤中,将 MajesTEC-1 的特立妥单抗与 LocoMMotion 和 MoMMent 队列进行比较。</p>' +
+    '<p>方法为逆概率处理加权 (IPTW),估计目标为 ATT:对外部对照重新加权,使其已测量的基线特征与治疗组相似。其弱点在于研究者的自由度:一旦看到结局,协变量、入选标准和权重截断都很容易被调整。胶囊封堵了这种自由度。</p><hr>' +
+    '<h2>🧬 胶囊如何工作</h2>' +
+    '<ul><li><strong>📥 输入:</strong><code>ipd.csv</code> — 每位患者一行(基线特征、入选标准、日期、缓解、PFS、OS、DOR),数据字典,以及可选的自定义分析计划。</li>' +
+    '<li><strong>第一阶段 — 设计。</strong>按方案入选、倾向评分、ATT 权重、对照组有效样本量、重叠与协变量平衡(加权前后的 SMD)。<strong>此阶段在物理上不读取结局。</strong>设计由人批准,而非由智能体批准。</li>' +
+    '<li><strong>第二阶段 — 结局</strong>,仅凭已批准设计的密钥:缓解率 (RR、OR)、加权 Kaplan–Meier 曲线、中位数、HR、比例风险检验。若批准后数据或计划发生变化,密钥不匹配,结局不会被计算。</li>' +
+    '<li><strong>📤 输出:</strong>供 AI 智能体使用的 <code>summary.json</code>(标志、需要人决定的问题、估计值)以及仅供研究使用 (RUO) 的 HTML 报告:倾向评分直方图、平衡图、生存曲线。</li></ul><hr>' +
+    '<h2>🛑 胶囊何时停止</h2>' +
+    tbl(['情形', '标志'], [
+      ['只有已发表的汇总数据,没有个体患者数据', '<code>IPD_REQUIRED</code>'],
+      ['部分治疗患者在外部对照中没有相似患者', '<code>NO_OVERLAP</code>'],
+      ['单个对照患者承担超过总权重的 10%', '<code>EXTREME_WEIGHTS</code>'],
+      ['对照组有效样本量过小', '<code>ESS_TOO_LOW</code>'],
+      ['加权后仍有 |SMD| &gt; 0.2', '<code>BALANCE_NOT_ACHIEVED</code>'],
+      ['缺失数据、入选标准不明确、日期顺序错误', '<code>MISSINGNESS_HIGH</code>、<code>COHORT_DEFINITION_AMBIGUOUS</code>、<code>INDEX_DATE_INVALID</code>']
+    ]) +
+    '<p>警告不会停止分析,但会标记估计值。例如,对照组完全缓解仅有个别事件时,RR 超过 100 被报告为不稳定的估计,而不是测得的效应。</p><hr>' +
+    '<h2>🔁 可重复性</h2>' +
+    '<ul><li>方法已在已知真值的合成数据上验证:在比论文大 8 倍的数据集上,ATT 估计在对数尺度上的偏倚不超过 0.066,而未加权比较为 0.08–0.21。七个预埋问题各自触发相应标志。</li>' +
+    '<li>Moreau 等人 2024 年的方案配置连同已发表数值固定在胶囊中。提交原始个体试验数据时启用与已发表数值的比对;没有这些数据,胶囊会明确说明论文未被复现。</li>' +
+    '<li>镜像按摘要 (digest) 固定。离线重复运行得到逐字节相同的结果,包括在另一台机器上。</li></ul><hr>' +
+    '<h2>📊 产品可用性</h2>' +
+    tbl(['平台', '可用状态'], [
+      ['<strong>OnSiteSeq Cockpit Edge</strong>', '🔴 不提供'],
+      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🔴 不提供'],
+      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00046">CAPS-2026-00046</a>']
+    ]) + '<hr>' +
+    '<h2>⚖️ 胶囊不能证明什么</h2>' +
+    '<p>加权只平衡已测量的特征。未测量的混杂、缓解评估的差异(试验独立委员会与真实世界委员会)以及观察期的差异依然存在。成功复现并不能使比较成为随机化比较。胶囊是仅供研究使用 (RUO) 的工具,不提供治疗建议。</p><hr>' +
+    '<h2>🔬 主要来源</h2>' +
+    '<ul><li>📄 <a href="https://doi.org/10.1007/s12325-023-02738-0">Moreau P et al. Comparative Effectiveness of Teclistamab Versus Real-World Physician\'s Choice of Therapy in LocoMMotion and MoMMent. Adv Ther. 2024;41(2):696–715</a></li>' +
+    '<li>📄 <a href="https://doi.org/10.1080/00273171.2011.568786">Austin PC. An Introduction to Propensity Score Methods for Reducing the Effects of Confounding in Observational Studies. Multivariate Behav Res. 2011</a></li>' +
+    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00046">OnSiteSeq Caps 注册表中的胶囊卡片</a></li></ul>';
 
   /* ── ASFV 非洲猪瘟 ── */
   ZH['/asfv/'] =
@@ -8621,6 +8698,7 @@
     sections: {
       'Описание компонентов': 'Platform Components',
       'Реализованные пайплайны': 'Implemented Pipelines',
+      'Воспроизводимые клинико-статистические исследования': 'Reproducible Clinical-Statistical Studies',
       'Онкология. Пайплайны в работе.': 'Oncology. Pipelines in Development.',
       'Пайплайны в работе. Медицинские исследования (RUO).': 'Pipelines in Development. Medical Research (RUO).',
       'Пайплайны в работе. Медицинские исследования (RUO). Вселенная клостридий.': 'Pipelines in Development. Medical Research (RUO). Clostridia Universe.',
@@ -8644,6 +8722,7 @@
       'cloud':        ['OnSiteSeq Cloud', 'Cockpit version for cloud providers. Available at cloud.onsiteseq.io. x86 architecture.'],
       'hiv':          ['HIV', 'HIV-1 drug resistance and subtype determination. Cloud capsules CAPS-2026-00033 (ONT) and CAPS-2026-00034 (Sanger).'],
       'tuberculosis': ['Tuberculosis', 'Drug resistance and lineage determination of Mycobacterium tuberculosis. Cloud capsule CAPS-2026-00005.'],
+      'rwe-iptw':     ['Comparison with an External Control Arm (RWE-ATT)', 'A single-arm trial versus real-world therapy on individual patient data: IPTW-ATT, stop flags for the AI agent, outcomes only after a human approves the design. Moreau et al. 2024 profile (teclistamab). Capsule CAPS-2026-00046.'],
       'hpv':          ['Human Papillomavirus (HPV)', 'High-risk HPV genotyping, host-genome integration status and methylation triage for cervical cancer prevention — from the root cause to the key element of prevention'],
       'cdifficile':   ['C. difficile (Clostridia)', 'Drug resistance and toxigenicity determination of Clostridioides difficile — causative agent of antibiotic-associated colitis. In the cloud, per isolate — capsule CAPS-2026-00026, toxinotype not covered.'],
       'perfringens':  ['Gas Gangrene (C. perfringens)', 'Toxinotyping (cpa/cpb/etx/cpe/netB) and AMR profiling of Clostridium perfringens in hours — in myonecrosis every hour counts: ~15 cm/hour spread, up to 100% untreated lethality'],
@@ -8731,6 +8810,7 @@
     sections: {
       'Описание компонентов': '平台组件',
       'Реализованные пайплайны': '已实现的分析流程',
+      'Воспроизводимые клинико-статистические исследования': '可重复的临床统计研究',
       'Онкология. Пайплайны в работе.': '肿瘤学 · 开发中的流程',
       'Пайплайны в работе. Медицинские исследования (RUO).': '开发中的流程 · 医学研究 (RUO)',
       'Пайплайны в работе. Медицинские исследования (RUO). Вселенная клостридий.': '开发中的流程 · 医学研究 (RUO) · 梭菌宇宙',
@@ -8764,6 +8844,7 @@
       'tuberculosis': ['结核病', '结核分枝杆菌耐药性与谱系(基因型)鉴定。云端胶囊 CAPS-2026-00005。'],
       'helicobacter': ['幽门螺杆菌 (H. pylori)', '基于基因组的耐药与毒力谱分析,用于个体化根除治疗'],
       'sarscov2': ['新型冠状病毒 SARS-CoV-2', '变异株(亚型)鉴定与抗病毒药物耐药性检测'],
+      'rwe-iptw': ['与外部对照组的比较 (RWE-ATT)', '基于个体患者数据比较单臂试验与真实世界治疗:IPTW-ATT、供 AI 智能体使用的停止标志,结局仅在人批准设计后计算。Moreau 等人 2024 年方案配置(特立妥单抗)。胶囊 CAPS-2026-00046。'],
       'hpv': ['人乳头瘤病毒 (HPV)', '高危型 HPV 基因分型、宿主基因组整合状态与甲基化分流,用于宫颈癌预防 — 从病因到预防的关键环节'],
       'gonorrhoeae': ['淋病 (淋病奈瑟菌)', '淋病奈瑟菌耐药性检测 — WHO 重点 AMR 病原体。云端按菌株分析:胶囊 CAPS-2026-00026。'],
       'meningitidis': ['脑膜炎奈瑟菌 (N. meningitidis)', '脑膜炎奈瑟菌现场血清分群与耐药标志物分析 — 暴发性脑膜炎,分秒必争。云端按菌株分析:胶囊 CAPS-2026-00026,不含血清群。'],
@@ -8858,7 +8939,7 @@
     if (dz) dz.textContent = H.dzenText;
 
     /* Section titles */
-    ['components', 'projects', 'oncology', 'old', 'clostridia', 'candida', 'cocci', 'herpes', 'farmer', 'criminal'].forEach(function (k) {
+    ['components', 'projects', 'clinstat', 'oncology', 'old', 'clostridia', 'candida', 'cocci', 'herpes', 'farmer', 'criminal'].forEach(function (k) {
       var el = document.getElementById('i18n-sec-' + k);
       if (el) {
         var ru = el.textContent.trim();
