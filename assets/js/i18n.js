@@ -3122,79 +3122,66 @@
   EN['/perfringens/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
     '<img src="/assets/images/logo/icon_perfringens.svg" alt="Clostridium perfringens — spore-forming rod" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>Toxinotyping and Antimicrobial Resistance of Clostridium perfringens</h1>' +
-    '<p style="font-size:1.2em;color:#555">Toxinotype (A–G), AMR profile and clostridia differentiation — in hours, when every hour counts</p></div><hr>' +
+    '<h1>Toxinotyping and resistance determinants of Clostridium perfringens</h1>' +
+    '<p style="font-size:1.2em;color:#555">Toxinotype A–G, species by ANI, MLST and AMR determinants from nanopore sequencing of an isolate</p></div><hr>' +
     '<h2>🧬 Pipeline Description</h2>' +
-    '<p><em>Clostridium perfringens</em> is a Gram-positive anaerobic spore-forming rod (the name <em>perfringens</em> — "bursting through" tissues) and the causative agent of <strong>~95% of gas gangrene cases</strong> (clostridial myonecrosis). It is a fulminant infection: symptoms develop <strong>1–6 hours</strong> after trauma, necrosis spreads through muscle at up to <strong>~15 cm/hour</strong>, untreated lethality is <strong>67–100%</strong>, and most deaths occur within the <strong>first 24 hours</strong>. With such a course there is no time for culture-based diagnostics (days) or for "trial" antibiotic therapy — the result is needed the same day, in the emergency department of a trauma centre.</p>' +
-    '<p>From nanopore sequencing data our pipeline determines the <strong>toxinotype (A–G)</strong> from the toxin gene profile, <strong>species identification</strong> with differentiation from <em>C. septicum</em> (the agent of spontaneous gangrene with even higher lethality) and other clostridia, and the <strong>AMR profile</strong> — a genomic answer for the surgeon and intensivist in hours, not days.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: wound discharge, aspirate from the lesion, stool. Optimal: rapid library preparation and a <strong>Flongle</strong> run for the on-site scenario (Edge).</li>' +
-    '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — species identification, toxinotype, susceptibility profile; technical QC report for the bioinformatician.</li></ul><hr>' +
-    av('dev', 'dev', 'none') + '<hr>' +
-    '<h2>🎯 Markers: Toxins, Identification, Resistance</h2>' +
-    '<h3>Toxin genes and toxinotypes</h3>' +
-    '<p>The toxinotype is defined by the toxin gene profile — the key clinical question in suspected clostridial infection:</p>' +
+    '<p><em>Clostridium perfringens</em> is an anaerobic spore-forming bacterium associated with gas gangrene, food poisoning and necrotic enteritis. Research genome analysis describes the toxin gene repertoire and resistance mechanisms of an isolate.</p>' +
+    '<p>The pipeline assembles the genome de novo, identifies the species against a pinned ANI panel, performs MLST and searches for acquired resistance genes. For <em>C. perfringens</em>, seven toxin genes are also measured directly from reads: the report includes depth and completeness of every CDS, not only a hit in the assembly.</p>' +
+    '<ul><li><strong>📥 Input:</strong> Nanopore <code>FASTQ</code> from <strong>one isolate</strong> or a positive blood culture with a single organism. High Accuracy basecalling is recommended. Direct wound, stool and other mixed clinical specimens are not supported.</li>' +
+    '<li><strong>📤 Output:</strong> <code>summary.json</code>, a research-use-only (RUO) HTML report and a technical QC report. S/I/R categories and treatment regimens are not assigned.</li></ul><hr>' +
+    av('none', 'none', '🟢 <strong>Available per isolate</strong> — <a href="https://caps.onsiteseq.io/CAPS-2026-00048">CAPS-2026-00048</a>, Engine A 0.5.0') + '<hr>' +
+    '<h2>🎯 Toxin genes and toxinotype</h2>' +
     tbl(['Gene', 'Toxin', 'Significance'], [
-      ['<strong>cpa</strong>', 'α-toxin (phospholipase C)', 'Main factor of myonecrosis in gas gangrene; present in all types'],
-      ['<strong>cpb</strong>', 'β-toxin', 'Necrotising enteritis (types B, C)'],
-      ['<strong>etx</strong>', 'ε-toxin', 'One of the most toxic bacterial proteins (types B, D)'],
-      ['<strong>iap / ibp</strong>', 'ι-toxin (binary)', 'Components of ι-toxin (type E)'],
-      ['<strong>cpe</strong>', 'CPE enterotoxin', 'Food poisoning and antibiotic-associated diarrhoea (types A, F)'],
-      ['<strong>netB</strong>', 'NetB toxin', 'Necrotic enteritis of poultry (type G)']
+      ['<strong>cpa / plc</strong>', 'α-toxin (phospholipase C)', 'Required for types A–G'],
+      ['<strong>cpb</strong>', 'β-toxin', 'Types B and C'],
+      ['<strong>etx</strong>', 'ε-toxin', 'Types B and D'],
+      ['<strong>iap / ibp</strong>', 'Binary ι-toxin', 'Type E; both genes are required'],
+      ['<strong>cpe</strong>', 'CPE enterotoxin', 'Defines type F without cpb/etx/iap/ibp; optional in C, D and E'],
+      ['<strong>netB</strong>', 'NetB toxin', 'Defines type G without cpb/etx/iap/ibp/cpe']
     ]) +
-    '<h3>Toxinotypes and clinical forms</h3>' +
-    tbl(['Type', 'Toxins', 'Clinical Significance'], [
-      ['<strong>A</strong>', 'cpa', '<strong>Gas gangrene</strong> and food poisoning — the most common type in humans'],
-      ['<strong>C</strong>', 'cpa, cpb', 'Necrotising enteritis ("pigbel")'],
-      ['<strong>F</strong>', 'cpa, cpe', 'CPE-associated food poisoning and antibiotic-associated diarrhoea'],
-      ['<strong>G</strong>', 'cpa, netB', 'Necrotic enteritis of poultry — veterinary significance']
+    '<p>The rules implement Table 1 of <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6195859/#tbl1">Rood et al., 2018</a>:</p>' +
+    tbl(['Type', 'Core marker profile'], [
+      ['<strong>A</strong>', 'cpa; all six other markers absent'],
+      ['<strong>B</strong>', 'cpa + cpb + etx'],
+      ['<strong>C</strong>', 'cpa + cpb; cpe optional'],
+      ['<strong>D</strong>', 'cpa + etx; cpe optional'],
+      ['<strong>E</strong>', 'cpa + iap + ibp; cpe optional'],
+      ['<strong>F</strong>', 'cpa + cpe without cpb/etx/iap/ibp/netB'],
+      ['<strong>G</strong>', 'cpa + netB without cpb/etx/iap/ibp/cpe']
     ]) +
-    '<h3>Species identification and differential diagnosis</h3>' +
-    tbl(['Marker', 'Significance'], [
-      ['<strong>tpi</strong> (triose phosphate isomerase)', 'Species-specific identification of <em>C. perfringens</em>'],
-      ['<strong>16S rRNA</strong>', 'Differentiation from <em>C. septicum</em> (spontaneous gangrene, often against a background of neutropenia and GI tumours), <em>C. novyi</em>, <em>C. sordellii</em> and other clostridia']
+    '<h3>Measurements and no-call</h3>' +
+    '<p>A positive gene call requires at least <strong>90% of CDS at ≥10×</strong>, primary-alignment identity <strong>≥80%</strong> and median major-allele fraction <strong>≥60%</strong>. Thresholds and sources are pinned in catalogue 1.0.0.</p>' +
+    '<ul><li><strong>NO-CALL:</strong> evidence is insufficient; no type is assigned when admissible types cannot be distinguished.</li>' +
+    '<li><strong>UNTYPABLE:</strong> the measured profile is outside A–G, for example <code>cpe + netB</code>.</li>' +
+    '<li>Low whole-sample depth or accuracy turns negative calls into NO-CALL. Gene presence does not prove toxin expression.</li></ul><hr>' +
+    '<h2>🧫 Species, MLST and resistance</h2>' +
+    '<ul><li><strong>Species:</strong> ANI to the complete ATCC 13124 genome, RefSeq <code>GCF_000013285.1</code>; ANI ≥95% and reference coverage ≥50%. Otherwise the species remains unidentified.</li>' +
+    '<li><strong>MLST:</strong> PubMLST <code>cperfringens</code>, eight loci.</li>' +
+    '<li><strong>AMR:</strong> AMRFinderPlus 4.2.7 / database <code>2026-08-07.1</code>, acquired determinants; VFDB through abricate.</li></ul>' +
+    '<p>The pinned AMRFinderPlus database has no <code>Clostridium_perfringens</code> organism option, so species-specific resistance mutations are not claimed. The report lists mechanisms and partial-gene warnings; it does not replace phenotypic susceptibility testing or recommend empirical therapy.</p><hr>' +
+    '<h2>⚙️ Versions and verification</h2>' +
+    tbl(['Component', 'Pinned version'], [
+      ['<strong>Capsule in the registry</strong>', '🔴 Not published'],
+      ['<strong>Species reference</strong>', 'ATCC 13124 <code>GCF_000013285.1</code>'],
+      ['<strong>Toxin catalogue</strong>', '1.0.0; seven CDS with GenBank versions and SHA-256'],
+      ['<strong>AMRFinderPlus</strong>', '4.2.7; database <code>2026-08-07.1</code>'],
+      ['<strong>Open technical check</strong>', 'MinION <code>SRR27976716</code>, CP201: ANI 98.30%, toxinotype A']
     ]) +
-    '<h3>Resistance genes</h3>' +
-    '<p>Traditionally <em>C. perfringens</em> is susceptible to penicillin and clindamycin, but <strong>multidrug-resistant (MDR) strains</strong> have been described; in a fulminant course, urgent susceptibility determination directly affects the outcome, and an MDR profile requires switching to carbapenems.</p>' +
-    tbl(['Gene', 'Antibiotic Class', 'Clinical Significance'], [
-      ['<strong>tet(A) / tet(W) / tet(M)</strong>', 'Tetracyclines', 'Frequent resistance, especially in isolates of animal origin'],
-      ['<strong>ermB</strong>', 'Macrolides, <strong>clindamycin</strong> (MLSB)', 'Critical: clindamycin is a first-line component (suppresses toxin synthesis)'],
-      ['<strong>bla</strong>', 'β-lactams', 'Risk of penicillin G failure'],
-      ['<strong>cat</strong>', 'Chloramphenicol', 'Epidemiological marker'],
-      ['<strong>floR</strong>', 'Florfenicols', 'Marker of veterinary-origin isolates']
-    ]) +
-    '<h3>Empirical therapy in the report</h3>' +
-    tbl(['Clinical Form', 'Approach', 'Role of Genomics'], [
-      ['<strong>Gas gangrene</strong>', 'Surgical debridement + penicillin G + <strong>clindamycin</strong> (suppresses toxin synthesis)', 'ermB/bla profile → regimen correction without losing time'],
-      ['<strong>Food poisoning</strong>', 'Self-limiting (CPE; meat and meat products, the "danger zone" 5–60 °C)', 'cpe confirmation, outbreak epidemiological typing'],
-      ['<strong>Necrotising enteritis</strong>', 'Antibiotics ± surgery', 'Confirmation of cpb-positive type C']
+    '<p>Independent BLAST against the published CP201 hybrid assembly <code>GCA_020819895.2</code> confirmed only <code>cpa</code> (100% CDS, 98.33% identity). This is one open-isolate technical check, not clinical validation or a limit-of-detection study on direct specimens.</p><hr>' +
+    '<h2>🛠 Pipeline Stack</h2>' +
+    tbl(['Stage', 'Tools'], [
+      ['<strong>1. Reads</strong>', '<code>seqkit</code>, <code>rasusa</code>'],
+      ['<strong>2. Assembly</strong>', '<code>Flye --nano-hq</code>'],
+      ['<strong>3. Species and typing</strong>', '<code>skani</code>, <code>mlst</code> / PubMLST'],
+      ['<strong>4. Toxinotype</strong>', '<code>minimap2</code>, <code>samtools</code>, pinned CDS catalogue and Rood A–G rules'],
+      ['<strong>5. AMR and virulence</strong>', '<code>AMRFinderPlus --plus</code>, <code>abricate</code> / VFDB'],
+      ['<strong>6. Reports</strong>', 'Snakemake, deterministic JSON and HTML in <code>results/archive/</code>']
     ]) + '<hr>' +
-    '<h2>⚙️ Versions and Models</h2>' +
-    '<h3>Main tool</h3>' +
-    tbl(['Component', 'Status'], [
-      ['<strong>Capsule in the registry</strong>', '🔴 Not published']
-    ]) +
-    '<h3>What is a rule here, not a model</h3>' +
-    '<p>These calls are deterministic — lookups against a pinned database and rules with stated thresholds. They can be checked by eye and replayed byte for byte, and a trained model on the same input would add no accuracy:</p>' +
-    '<ul><li><strong>toxin genes</strong> — a search against a pinned catalogue with coverage control and an explicit NO-CALL</li><li><strong>resistance markers</strong> — a version-pinned mutation catalogue with a source for every entry</li><li><strong>differentiation from close relatives</strong> — the same references included as explicit negatives: "not this species" must be a call, not a default</li></ul>' +
-    '<hr>' +
-    '<h2>🛠 Under the Hood: Pipeline Stack</h2>' +
-    '<p>The pipeline is managed by the Snakemake framework in isolated Conda environments.</p>' +
-    tbl(['Pipeline Stage', 'Libraries and Tools'], [
-      ['<strong>1. Quality Control (QC)</strong>', '<code>porechop_abi</code>, <code>NanoFilt</code>, <code>pigz</code>'],
-      ['<strong>2. Alignment (Mapping)</strong>', '<code>minimap2</code> — clostridia reference panel (<em>C. perfringens</em>, <em>C. septicum</em>, <em>C. novyi</em> and others)'],
-      ['<strong>3. Variant Calling</strong>', '<code>clair3</code>, <code>medaka</code>'],
-      ['<strong>4. Toxin and AMR gene detection</strong>', 'Custom toxin and resistance gene database, compatible with CARD/ResFinder'],
-      ['<strong>5. Verdict</strong>', 'Rules over a pinned catalogue; replays byte for byte, with no trained models']
-    ]) + '<hr>' +
-    '<h2>🌍 Global Context</h2>' +
-    '<ul><li><strong>Every hour counts</strong> — gas gangrene in trauma and wounds remains a fulminant infection: spread ~15 cm/hour, untreated lethality 67–100%, most deaths within the first 24 hours. On-site sequencing (Edge) could potentially cut the time to a genomic answer from days to hours — a research direction (RUO).</li>' +
-    '<li><strong>Food poisoning</strong> — <em>C. perfringens</em> is one of the most common causes of bacterial foodborne infection: CDC estimates about one million cases per year in the USA alone. Rapid typing of cpe-positive strains is essential for outbreak investigation in catering.</li>' +
-    '<li><strong>MDR trend</strong> — multidrug resistance is increasingly described in isolates of animal origin (tet, ermB, floR) and is spilling into the clinic; the empirical "penicillin + clindamycin" regimen is no longer guaranteed.</li>' +
-    '<li><strong>Veterinary context</strong> — NetB-associated necrotic enteritis of poultry (type G) and ruminant enterotoxaemias (types B and D) cause significant economic damage to poultry and livestock farming; the same toxinotyping pipeline is applicable in veterinary diagnostics.</li></ul><hr>' +
-    '<h2>🔬 Sources</h2>' +
-    '<ul><li>📄 <a href="https://www.ncbi.nlm.nih.gov/books/">StatPearls — Clostridium perfringens (NCBI Bookshelf)</a></li>' +
-    '<li>📄 <a href="https://www.merckmanuals.com/">Merck Manual — Gas Gangrene / Clostridial Myonecrosis</a></li>' +
-    '<li>📄 <a href="https://www.cdc.gov/">CDC — Clostridium perfringens (Food Safety)</a></li></ul>';
+    '<h2>🔬 Limitations and sources</h2>' +
+    '<p><strong>Research use only (RUO). Not for diagnosis.</strong> Mixed cultures and direct clinical specimens are not supported. Genotype does not replace culture, phenotypic susceptibility testing or clinical judgement.</p>' +
+    '<ul><li>📄 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6195859/">Rood et al. — toxin-based typing scheme</a></li>' +
+    '<li>📄 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11478021/">Kim et al. — CP201 complete genome</a></li>' +
+    '<li>📄 <a href="https://www.cdc.gov/">CDC — Clostridium perfringens</a></li></ul>';
 
   /* ── BOTULINUM (C. botulinum) ── */
   EN['/botulinum/'] =
@@ -4003,6 +3990,33 @@
     '<li>📄 <a href="https://doi.org/10.1080/00273171.2011.568786">Austin PC. An Introduction to Propensity Score Methods for Reducing the Effects of Confounding in Observational Studies. Multivariate Behav Res. 2011</a></li>' +
     '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00046">Capsule card in the OnSiteSeq Caps registry</a></li></ul>';
 
+  /* ── ITC: meta-analysis and indirect comparisons (CAPS-2026-00047) ── */
+  EN['/itc/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
+    '<img src="/assets/images/logo/icon_itc.svg" alt="Evidence network: indirect comparison through a common comparator" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>Meta-Analysis and Indirect Comparisons (ITC)</h1>' +
+    '<p style="font-size:1.2em;color:#555">Evidence synthesis from published data for health technology assessment — the data set is approved before the pooled estimate is visible</p></div><hr>' +
+    '<h2>🧭 Why it matters</h2>' +
+    '<p>A new drug rarely has a head-to-head comparison with its competitor. Dossiers for reimbursement lists and clinical guidelines build the comparison differently: trials are pooled by meta-analysis, and the missing comparison is obtained through a common comparator (the Bucher method) or through a network of trials (network meta-analysis). The weak point is the data set: which trials, which time point, which population. It is easy to tune once the result is visible. The capsule fixes the data set before pooling.</p><hr>' +
+    '<h2>🧬 How the capsule works</h2>' +
+    '<ul><li><strong>📥 Input:</strong> a table of trials from publications — by arm (events, sample size, means) or by comparison (HR, OR with CI). <strong>Every row carries a reference to its place in the paper.</strong> Plus trial characteristics and an analysis plan.</li>' +
+    '<li><strong>Stage 1 — data check.</strong> A source for every row, arithmetic, one trial in two publications, a flipped HR, medians instead of means, network connectivity, transitivity across declared effect modifiers. No pooling. The data set is approved by a human.</li>' +
+    '<li><strong>Stage 2 — pooling</strong>, only with the key of the approved data: pairwise meta-analysis (REML, Hartung–Knapp–Sidik–Jonkman, prediction interval), Bucher and network meta-analysis (t-distribution CIs, inconsistency checks, P-scores).</li>' +
+    '<li><strong>📤 Output:</strong> <code>summary.json</code> for the AI agent and a research-use-only (RUO) HTML report: network graph, transitivity, estimates, rankings.</li></ul>' +
+    '<p>If direct and indirect estimates contradict each other, the capsule does not present the network estimate as the answer: it shows both separately and asks the human.</p><hr>' +
+    '<h2>🔁 How it is validated</h2>' +
+    '<ul><li><strong>Primary source:</strong> published estimates and P-scores of the Senn2013 (diabetes) and Linde2015 (depression) networks from Rücker and Schwarzer 2015 — 38 matches out of 38.</li>' +
+    '<li><strong>Independent implementation:</strong> the pairwise meta-analysis matches the metafor package to 1e-4.</li>' +
+    '<li><strong>Synthetic data with known truth:</strong> 12 planted data errors each raise their own flag. Across 600 networks the network meta-analysis CIs cover the truth in 94–98% of cases at a nominal 95%: for this the capsule builds them on the t-distribution — classical intervals covered only 90%.</li></ul><hr>' +
+    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00047">CAPS-2026-00047</a>') + '<hr>' +
+    '<h2>⚖️ What the capsule does not do</h2>' +
+    '<p>It does not search for or select trials, does not assess risk of bias or certainty of evidence, and does not run Bayesian network meta-analysis. The capsule shows transitivity but does not prove it. A ranking does not mean superiority. Research use only (RUO), not a treatment recommendation.</p><hr>' +
+    '<h2>🔬 Key sources</h2>' +
+    '<ul><li>📄 <a href="https://doi.org/10.1186/s12874-015-0060-8">Rücker G, Schwarzer G. Ranking treatments in frequentist network meta-analysis works without resampling methods. BMC Med Res Methodol. 2015;15:58</a></li>' +
+    '<li>📄 <a href="https://doi.org/10.1016/s0895-4356(97)00049-8">Bucher HC et al. The results of direct and indirect treatment comparisons in meta-analysis of randomized controlled trials. J Clin Epidemiol. 1997;50(6):683–691</a></li>' +
+    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00047">Capsule card in the OnSiteSeq Caps registry</a></li>' +
+    '<li>📄 <a href="/rwe-iptw/">Comparison with an external control arm (RWE-ATT) — sibling capsule in this section</a></li></ul>';
+
   /* ── POST PAGES (layout: post — title handled by i18n-post-title) ── */
 
   /* ── ABOUT ── */
@@ -4236,6 +4250,38 @@
      Fallback: pages without ZH entry show EN, then RU.
   ════════════════════════════════════════════════════ */
   var ZH = {};
+
+  /* ── ITC 荟萃分析与间接比较 (CAPS-2026-00047) ── */
+  ZH['/itc/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
+    '<img src="/assets/images/logo/icon_itc.svg" alt="证据网络:经共同对照的间接比较" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>荟萃分析与间接比较 (ITC)</h1>' +
+    '<p style="font-size:1.2em;color:#555">基于已发表数据的证据综合,用于卫生技术评估 — 在看到合并估计之前先批准数据集</p></div><hr>' +
+    '<h2>🧭 为什么需要</h2>' +
+    '<p>新药很少与竞品进行头对头比较。医保目录和临床指南的申报材料以另一种方式构建比较:用荟萃分析合并试验,并通过共同对照(Bucher 法)或试验网络(网络荟萃分析)获得缺失的比较。弱点在于数据集:选哪些试验、哪个时间点、哪类人群。一旦结果可见,很容易对其进行调整。胶囊在合并之前固定数据集。</p><hr>' +
+    '<h2>🧬 胶囊如何工作</h2>' +
+    '<ul><li><strong>📥 输入:</strong>来自文献的试验表 — 按组(事件数、样本量、均值)或按比较(HR、OR 及置信区间)。<strong>每一行都附有其在论文中位置的引用。</strong>另有试验特征与分析计划。</li>' +
+    '<li><strong>第一阶段 — 数据检查。</strong>每行的来源、算术、同一试验出现在两篇文献中、方向颠倒的 HR、用中位数代替均值、网络连通性、按已声明效应修饰因子的传递性。不进行合并。数据集由人批准。</li>' +
+    '<li><strong>第二阶段 — 合并</strong>,仅凭已批准数据的密钥:成对荟萃分析(REML、Hartung–Knapp–Sidik–Jonkman、预测区间)、Bucher 法与网络荟萃分析(基于 t 分布的置信区间、不一致性检验、P-score)。</li>' +
+    '<li><strong>📤 输出:</strong>供 AI 智能体使用的 <code>summary.json</code> 以及仅供研究使用 (RUO) 的 HTML 报告:网络图、传递性、估计值、排序。</li></ul>' +
+    '<p>若直接与间接估计相互矛盾,胶囊不会将网络估计作为答案:而是分别展示两者并询问人。</p><hr>' +
+    '<h2>🔁 如何验证</h2>' +
+    '<ul><li><strong>原始文献:</strong>Rücker 与 Schwarzer 2015 中 Senn2013(糖尿病)和 Linde2015(抑郁症)网络的已发表估计值与 P-score — 38 项中 38 项一致。</li>' +
+    '<li><strong>独立实现:</strong>成对荟萃分析与 metafor 软件包一致,误差小于 1e-4。</li>' +
+    '<li><strong>已知真值的合成数据:</strong>12 种预埋的数据错误各自触发相应标志。在 600 个网络上,网络荟萃分析置信区间在名义 95% 下覆盖真值的比例为 94–98%:为此胶囊基于 t 分布构建区间 — 经典区间仅覆盖 90%。</li></ul><hr>' +
+    '<h2>📊 产品可用性</h2>' +
+    tbl(['平台', '可用状态'], [
+      ['<strong>OnSiteSeq Cockpit Edge</strong>', '🔴 不提供'],
+      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🔴 不提供'],
+      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00047">CAPS-2026-00047</a>']
+    ]) + '<hr>' +
+    '<h2>⚖️ 胶囊不做什么</h2>' +
+    '<p>不检索或筛选试验,不评估偏倚风险与证据确定性,不进行贝叶斯网络荟萃分析。胶囊展示传递性,但不证明传递性。排序不代表优越性。仅供研究使用 (RUO),不提供治疗建议。</p><hr>' +
+    '<h2>🔬 主要来源</h2>' +
+    '<ul><li>📄 <a href="https://doi.org/10.1186/s12874-015-0060-8">Rücker G, Schwarzer G. Ranking treatments in frequentist network meta-analysis works without resampling methods. BMC Med Res Methodol. 2015;15:58</a></li>' +
+    '<li>📄 <a href="https://doi.org/10.1016/s0895-4356(97)00049-8">Bucher HC et al. The results of direct and indirect treatment comparisons in meta-analysis of randomized controlled trials. J Clin Epidemiol. 1997;50(6):683–691</a></li>' +
+    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00047">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
+    '<li>📄 <a href="/rwe-iptw/">与外部对照组的比较 (RWE-ATT) — 本栏目中的相邻胶囊</a></li></ul>';
 
   /* ── RWE-ATT 外部对照组 (CAPS-2026-00046) ── */
   ZH['/rwe-iptw/'] =
@@ -4932,84 +4978,71 @@
   ZH['/perfringens/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
     '<img src="/assets/images/logo/icon_perfringens.svg" alt="产气荚膜梭菌 — 产孢杆菌" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>产气荚膜梭菌毒素分型与耐药性检测</h1>' +
-    '<p style="font-size:1.2em;color:#555">毒素分型 (A–G)、耐药谱与梭菌鉴别 — 分秒必争时数小时出结果</p></div><hr>' +
+    '<h1>产气荚膜梭菌毒素分型与耐药决定因子</h1>' +
+    '<p style="font-size:1.2em;color:#555">基于分离株纳米孔测序的毒素分型 A–G、ANI 菌种鉴定、MLST 与 AMR 决定因子</p></div><hr>' +
     '<h2>🧬 流程说明</h2>' +
-    '<p><strong>产气荚膜梭菌</strong>是一种革兰氏阳性厌氧产孢杆菌(<em>perfringens</em> 意为"穿透"组织),是<strong>约 95% 气性坏疽病例</strong>(梭菌性肌坏死)的病原体。这是一种暴发性感染:创伤后 <strong>1–6 小时</strong>内出现症状,坏死沿肌肉以每小时<strong>约 15 厘米</strong>的速度蔓延,未经治疗的致死率达 <strong>67–100%</strong>,多数死亡发生在<strong>最初 24 小时</strong>内。如此病程下,既没有时间做培养诊断(需数天),也无法"试药"使用抗生素——当天就需要结果,就在创伤中心的急诊室。</p>' +
-    '<p>我们的流程基于纳米孔测序数据,根据毒素基因谱确定<strong>毒素分型 (A–G)</strong>,进行<strong>菌种鉴定</strong>并与 <em>C. septicum</em>(致死率更高的自发性坏疽病原体)及其他梭菌鉴别,同时给出 <strong>AMR 耐药谱</strong>——为外科医生和重症医生提供以小时而非天计的基因组学答案。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:伤口分泌物、病灶穿刺液、粪便。最佳方案:快速建库并在 <strong>Flongle</strong> 上运行,适用于现场分析场景 (Edge)。</li>' +
-    '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — 菌种鉴定、毒素分型、药敏谱;面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
+    '<p><strong>产气荚膜梭菌</strong>是一种厌氧产孢细菌,与气性坏疽、食物中毒及坏死性肠炎相关。研究级基因组分析用于描述分离株的毒素基因组成和耐药机制。</p>' +
+    '<p>流程进行 de novo 基因组组装,通过锁定面板的 ANI 鉴定菌种,执行 MLST 并搜索获得性耐药基因。对于产气荚膜梭菌,还直接从测序读段测量七个毒素基因:报告给出每个 CDS 的深度和完整度,而不只是组装中的命中。</p>' +
+    '<ul><li><strong>📥 输入:</strong> <strong>单一分离株</strong>或单一病原阳性血培养的纳米孔 <code>FASTQ</code>;建议高精度碱基识别。不支持直接伤口、粪便及其他混合临床样本。</li>' +
+    '<li><strong>📤 输出:</strong> <code>summary.json</code>、仅供研究使用 (RUO) 的 HTML 报告和技术 QC 报告。不给出 S/I/R 类别或治疗方案。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
-      ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🟡 <strong>开发中</strong>'],
+      ['<strong>OnSiteSeq Cockpit Edge</strong>', '🔴 不可用'],
+      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🔴 不可用'],
       ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🔴 不可用']
     ]) + '<hr>' +
-    '<h2>🎯 标志物:毒素、鉴定、耐药</h2>' +
-    '<h3>毒素基因与毒素分型</h3>' +
-    '<p>毒素分型由毒素基因谱决定——疑似梭菌感染时的首要临床问题:</p>' +
+    '<h2>🎯 毒素基因与毒素分型</h2>' +
     tbl(['基因', '毒素', '意义'], [
-      ['<strong>cpa</strong>', 'α-毒素(磷脂酶 C)', '气性坏疽肌坏死的主要因子;各型均有'],
-      ['<strong>cpb</strong>', 'β-毒素', '坏死性肠炎(B、C 型)'],
-      ['<strong>etx</strong>', 'ε-毒素', '毒性最强的细菌蛋白之一(B、D 型)'],
-      ['<strong>iap / ibp</strong>', 'ι-毒素(二元毒素)', 'ι-毒素组分(E 型)'],
-      ['<strong>cpe</strong>', 'CPE 肠毒素', '食物中毒与抗生素相关性腹泻(A、F 型)'],
-      ['<strong>netB</strong>', 'NetB 毒素', '禽坏死性肠炎(G 型)']
+      ['<strong>cpa / plc</strong>', 'α-毒素(磷脂酶 C)', 'A–G 型均需'],
+      ['<strong>cpb</strong>', 'β-毒素', 'B、C 型'],
+      ['<strong>etx</strong>', 'ε-毒素', 'B、D 型'],
+      ['<strong>iap / ibp</strong>', '二元 ι-毒素', 'E 型;两个基因均需'],
+      ['<strong>cpe</strong>', 'CPE 肠毒素', '无 cpb/etx/iap/ibp 时定义 F 型;在 C、D、E 型中可选'],
+      ['<strong>netB</strong>', 'NetB 毒素', '无 cpb/etx/iap/ibp/cpe 时定义 G 型']
     ]) +
-    '<h3>毒素分型与临床类型</h3>' +
-    tbl(['型别', '毒素', '临床意义'], [
-      ['<strong>A</strong>', 'cpa', '<strong>气性坏疽</strong>与食物中毒 — 人类最常见型别'],
-      ['<strong>C</strong>', 'cpa, cpb', '坏死性肠炎("pigbel")'],
-      ['<strong>F</strong>', 'cpa, cpe', 'CPE 相关食物中毒与抗生素相关性腹泻'],
-      ['<strong>G</strong>', 'cpa, netB', '禽坏死性肠炎 — 兽医意义']
+    '<p>规则采用 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6195859/#tbl1">Rood 等,2018</a> 的表 1:</p>' +
+    tbl(['型别', '核心标志物谱'], [
+      ['<strong>A</strong>', 'cpa;其余六个标志物均缺失'],
+      ['<strong>B</strong>', 'cpa + cpb + etx'],
+      ['<strong>C</strong>', 'cpa + cpb;cpe 可选'],
+      ['<strong>D</strong>', 'cpa + etx;cpe 可选'],
+      ['<strong>E</strong>', 'cpa + iap + ibp;cpe 可选'],
+      ['<strong>F</strong>', 'cpa + cpe,且无 cpb/etx/iap/ibp/netB'],
+      ['<strong>G</strong>', 'cpa + netB,且无 cpb/etx/iap/ibp/cpe']
     ]) +
-    '<h3>菌种鉴定与鉴别诊断</h3>' +
-    tbl(['标志物', '意义'], [
-      ['<strong>tpi</strong>(磷酸丙糖异构酶)', '<em>C. perfringens</em> 种特异性鉴定'],
-      ['<strong>16S rRNA</strong>', '与 <em>C. septicum</em>(自发性坏疽,常见于中性粒细胞减少和消化道肿瘤背景)、<em>C. novyi</em>、<em>C. sordellii</em> 及其他梭菌鉴别']
+    '<h3>测量与无法判定</h3>' +
+    '<p>基因阳性判定要求至少 <strong>90% CDS 的深度 ≥10×</strong>、主要比对一致性 <strong>≥80%</strong>,以及主要等位基因比例中位数 <strong>≥60%</strong>。所有阈值和来源锁定于目录 1.0.0。</p>' +
+    '<ul><li><strong>NO-CALL:</strong>证据不足;若无法区分允许型别,则不指定型别。</li>' +
+    '<li><strong>UNTYPABLE:</strong>实测谱不属于 A–G,例如 <code>cpe + netB</code>。</li>' +
+    '<li>全样本深度或准确度不足时,阴性判定转为 NO-CALL。基因存在不证明毒素表达。</li></ul><hr>' +
+    '<h2>🧫 菌种、MLST 与耐药性</h2>' +
+    '<ul><li><strong>菌种:</strong>与 ATCC 13124 完整基因组(RefSeq <code>GCF_000013285.1</code>)比较 ANI;要求 ANI ≥95%、参考覆盖度 ≥50%,否则菌种保持未鉴定。</li>' +
+    '<li><strong>MLST:</strong> PubMLST <code>cperfringens</code>,八个位点。</li>' +
+    '<li><strong>AMR:</strong> AMRFinderPlus 4.2.7 / 数据库 <code>2026-08-07.1</code>,检测获得性决定因子;通过 abricate 检测 VFDB。</li></ul>' +
+    '<p>锁定的 AMRFinderPlus 数据库没有 <code>Clostridium_perfringens</code> 物种选项,因此不声明该物种特异性耐药点突变。报告列出机制和基因不完整警告,不替代表型药敏试验,也不推荐经验性治疗。</p><hr>' +
+    '<h2>⚙️ 版本与验证</h2>' +
+    tbl(['组件', '锁定版本'], [
+      ['<strong>注册表中的胶囊</strong>', '🔴 尚未发布'],
+      ['<strong>物种参考基因组</strong>', 'ATCC 13124 <code>GCF_000013285.1</code>'],
+      ['<strong>毒素目录</strong>', '1.0.0;七个 CDS,含 GenBank 版本与 SHA-256'],
+      ['<strong>AMRFinderPlus</strong>', '4.2.7;数据库 <code>2026-08-07.1</code>'],
+      ['<strong>开放技术验证</strong>', 'MinION <code>SRR27976716</code>,CP201:ANI 98.30%,毒素 A 型']
     ]) +
-    '<h3>耐药基因</h3>' +
-    '<p>传统上 <em>C. perfringens</em> 对青霉素和克林霉素敏感,但已有<strong>多重耐药 (MDR) 菌株</strong>的报道;暴发性病程下,紧急药敏测定直接影响预后,MDR 谱则需改用碳青霉烯类。</p>' +
-    tbl(['基因', '抗生素类别', '临床意义'], [
-      ['<strong>tet(A) / tet(W) / tet(M)</strong>', '四环素类', '常见耐药,动物源分离株尤甚'],
-      ['<strong>ermB</strong>', '大环内酯类、<strong>克林霉素</strong> (MLSB)', '关键:克林霉素是一线用药组分(抑制毒素合成)'],
-      ['<strong>bla</strong>', 'β-内酰胺类', '青霉素 G 失效风险'],
-      ['<strong>cat</strong>', '氯霉素', '流行病学标志物'],
-      ['<strong>floR</strong>', '氟苯尼考类', '兽医源分离株标志物']
-    ]) +
-    '<h3>报告中的经验性治疗</h3>' +
-    tbl(['临床类型', '方案', '基因组学的作用'], [
-      ['<strong>气性坏疽</strong>', '外科清创 + 青霉素 G + <strong>克林霉素</strong>(抑制毒素合成)', 'ermB/bla 谱 → 不耽误时间地调整方案'],
-      ['<strong>食物中毒</strong>', '自限性(CPE;肉类及肉制品,"危险温度区" 5–60 °C)', 'cpe 确认,暴发流行病学分型'],
-      ['<strong>坏死性肠炎</strong>', '抗生素 ± 手术', '确认 cpb 阳性 C 型']
+    '<p>对已发表的 CP201 杂交组装 <code>GCA_020819895.2</code> 进行独立 BLAST,仅确认 <code>cpa</code>(100% CDS,一致性 98.33%)。这是一个开放分离株的技术验证,不是临床验证,也不是直接样本检测限研究。</p><hr>' +
+    '<h2>🛠 技术架构</h2>' +
+    tbl(['阶段', '工具'], [
+      ['<strong>1. 读段</strong>', '<code>seqkit</code>、<code>rasusa</code>'],
+      ['<strong>2. 组装</strong>', '<code>Flye --nano-hq</code>'],
+      ['<strong>3. 菌种与分型</strong>', '<code>skani</code>、<code>mlst</code> / PubMLST'],
+      ['<strong>4. 毒素分型</strong>', '<code>minimap2</code>、<code>samtools</code>、锁定 CDS 目录及 Rood A–G 规则'],
+      ['<strong>5. AMR 与毒力</strong>', '<code>AMRFinderPlus --plus</code>、<code>abricate</code> / VFDB'],
+      ['<strong>6. 报告</strong>', 'Snakemake、确定性 JSON 及 <code>results/archive/</code> 中的 HTML']
     ]) + '<hr>' +
-    '<h2>⚙️ 版本与模型</h2>' +
-    '<h3>主要工具</h3>' +
-    tbl(['组件', '状态'], [
-      ['<strong>注册表中的胶囊</strong>', '🔴 尚未发布']
-    ]) +
-    '<h3>此处哪些属于规则而非模型</h3>' +
-    '<p>这些结论都是确定性的 —— 基于锁定数据库的查找与带明示阈值的规则。它们可以逐项核对、逐字节复现,而在相同输入上训练模型并不会提高准确性:</p>' +
-    '<ul><li><strong>毒素基因</strong> — 依据锁定目录检索,附覆盖度控制与明确的 NO-CALL</li><li><strong>耐药标志物</strong> — 锁定版本的突变目录,每一条均附来源</li><li><strong>与近缘种的鉴别</strong> — 将这些参考序列作为显式阴性对照:「不是该菌种」必须是一个明确结论,而非默认值</li></ul>' +
-    '<hr>' +
-    '<h2>🛠 技术架构:流程依赖与环境</h2>' +
-    '<p>流程由 Snakemake 框架管理,运行于相互隔离的 Conda 环境中。</p>' +
-    tbl(['流程阶段', '库与工具'], [
-      ['<strong>1. 质量控制 (QC)</strong>', '<code>porechop_abi</code>、<code>NanoFilt</code>、<code>pigz</code>'],
-      ['<strong>2. 比对 (Mapping)</strong>', '<code>minimap2</code> — 梭菌参考序列面板(<em>C. perfringens</em>、<em>C. septicum</em>、<em>C. novyi</em> 等)'],
-      ['<strong>3. 变异检测 (Variant Calling)</strong>', '<code>clair3</code>、<code>medaka</code>'],
-      ['<strong>4. 毒素与 AMR 基因检出</strong>', '自建毒素与耐药基因数据库,兼容 CARD/ResFinder'],
-      ['<strong>5. 判定</strong>', '基于锁定目录的规则;逐字节可复现,不使用训练模型']
-    ]) + '<hr>' +
-    '<h2>🌍 全球背景:为何重要</h2>' +
-    '<ul><li><strong>分秒必争</strong> — 创伤与战伤中的气性坏疽仍是暴发性感染:蔓延速度约 15 厘米/小时,未经治疗致死率 67–100%,多数死亡发生在最初 24 小时内。现场测序 (Edge) 有望把获得基因组学答案的时间从数天缩短到数小时——这是研究方向 (RUO)。</li>' +
-    '<li><strong>食物中毒</strong> — <em>C. perfringens</em> 是最常见的细菌性食物中毒病原之一:据美国 CDC 估计,仅美国每年约有一百万病例。对 cpe 阳性菌株的快速分型对餐饮业暴发调查至关重要。</li>' +
-    '<li><strong>MDR 趋势</strong> — 动物源分离株(tet、ermB、floR)中多重耐药的报道越来越多,并正向临床传播;"青霉素 + 克林霉素"的经验性方案不再有保障。</li>' +
-    '<li><strong>兽医背景</strong> — NetB 相关禽坏死性肠炎(G 型)和反刍动物肠毒血症(B、D 型)给家禽与畜牧业造成重大经济损失;同一套毒素分型流程同样适用于兽医诊断。</li></ul><hr>' +
-    '<h2>🔬 参考来源</h2>' +
-    '<ul><li>📄 <a href="https://www.ncbi.nlm.nih.gov/books/">StatPearls — 产气荚膜梭菌 (NCBI Bookshelf)</a></li>' +
-    '<li>📄 <a href="https://www.merckmanuals.com/">Merck Manual — 气性坏疽 / 梭菌性肌坏死</a></li>' +
-    '<li>📄 <a href="https://www.cdc.gov/">CDC — 产气荚膜梭菌(食品安全)</a></li></ul>';
+    '<h2>🔬 限制与来源</h2>' +
+    '<p><strong>仅供研究使用 (RUO),不用于诊断。</strong>不支持混合培养和直接临床样本。基因型不能替代培养、表型药敏试验或临床判断。</p>' +
+    '<ul><li>📄 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6195859/">Rood 等 — 毒素分型体系</a></li>' +
+    '<li>📄 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11478021/">Kim 等 — CP201 完整基因组</a></li>' +
+    '<li>📄 <a href="https://www.cdc.gov/">CDC — 产气荚膜梭菌</a></li></ul>';
 
   /* ── BOTULINUM (肉毒梭菌) ── */
   ZH['/botulinum/'] =
@@ -8723,6 +8756,7 @@
       'hiv':          ['HIV', 'HIV-1 drug resistance and subtype determination. Cloud capsules CAPS-2026-00033 (ONT) and CAPS-2026-00034 (Sanger).'],
       'tuberculosis': ['Tuberculosis', 'Drug resistance and lineage determination of Mycobacterium tuberculosis. Cloud capsule CAPS-2026-00005.'],
       'rwe-iptw':     ['Comparison with an External Control Arm (RWE-ATT)', 'A single-arm trial versus real-world therapy on individual patient data: IPTW-ATT, stop flags for the AI agent, outcomes only after a human approves the design. Moreau et al. 2024 profile (teclistamab). Capsule CAPS-2026-00046.'],
+      'itc':          ['Meta-Analysis and Indirect Comparisons (ITC)', 'Evidence synthesis from published data for HTA: pairwise meta-analysis, Bucher, network meta-analysis. A source for every row, stop flags for the AI agent, pooling only after a human approves the data. Capsule CAPS-2026-00047.'],
       'hpv':          ['Human Papillomavirus (HPV)', 'High-risk HPV genotyping, host-genome integration status and methylation triage for cervical cancer prevention — from the root cause to the key element of prevention'],
       'cdifficile':   ['C. difficile (Clostridia)', 'Drug resistance and toxigenicity determination of Clostridioides difficile — causative agent of antibiotic-associated colitis. In the cloud, per isolate — capsule CAPS-2026-00026, toxinotype not covered.'],
       'perfringens':  ['Gas Gangrene (C. perfringens)', 'Toxinotyping (cpa/cpb/etx/cpe/netB) and AMR profiling of Clostridium perfringens in hours — in myonecrosis every hour counts: ~15 cm/hour spread, up to 100% untreated lethality'],
@@ -8845,6 +8879,7 @@
       'helicobacter': ['幽门螺杆菌 (H. pylori)', '基于基因组的耐药与毒力谱分析,用于个体化根除治疗'],
       'sarscov2': ['新型冠状病毒 SARS-CoV-2', '变异株(亚型)鉴定与抗病毒药物耐药性检测'],
       'rwe-iptw': ['与外部对照组的比较 (RWE-ATT)', '基于个体患者数据比较单臂试验与真实世界治疗:IPTW-ATT、供 AI 智能体使用的停止标志,结局仅在人批准设计后计算。Moreau 等人 2024 年方案配置(特立妥单抗)。胶囊 CAPS-2026-00046。'],
+      'itc': ['荟萃分析与间接比较 (ITC)', '基于已发表数据的证据综合,用于卫生技术评估:成对荟萃分析、Bucher 法、网络荟萃分析。每行附来源,供 AI 智能体使用的停止标志,仅在人批准数据后合并。胶囊 CAPS-2026-00047。'],
       'hpv': ['人乳头瘤病毒 (HPV)', '高危型 HPV 基因分型、宿主基因组整合状态与甲基化分流,用于宫颈癌预防 — 从病因到预防的关键环节'],
       'gonorrhoeae': ['淋病 (淋病奈瑟菌)', '淋病奈瑟菌耐药性检测 — WHO 重点 AMR 病原体。云端按菌株分析:胶囊 CAPS-2026-00026。'],
       'meningitidis': ['脑膜炎奈瑟菌 (N. meningitidis)', '脑膜炎奈瑟菌现场血清分群与耐药标志物分析 — 暴发性脑膜炎,分秒必争。云端按菌株分析:胶囊 CAPS-2026-00026,不含血清群。'],
