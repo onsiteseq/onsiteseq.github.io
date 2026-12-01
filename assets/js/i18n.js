@@ -295,7 +295,7 @@
     '<p>This is not one universal test. A shared execution engine does not replace organism-specific validation. <strong>RUO: research use only; not for diagnosis or automatic treatment recommendations.</strong></p><hr>' +
     '<h2>Availability</h2>' +
     tbl(['Component', 'Current status'], [
-      ['<strong>Agro catalogue 0.2.1</strong>', 'Schema, validator and offline catalogue report'],
+      ['<strong>Agro catalogue 0.2.2</strong>', 'Schema, validator and offline catalogue report'],
       ['<strong>Rice blast on Edge</strong>', 'Research pipeline implemented; demonstration run completed on the device'],
       ['<strong>Late blight</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00043">CAPS-2026-00043</a>, active, cloud-amd64: verified; ARM64/Jetson not built'],
       ['<strong>Other pathogens</strong>', 'Under scientific review or planned; no ready-made capsules are claimed'],
@@ -310,7 +310,7 @@
       ['<a href="/fusarium-oxysporum/">Fusarium wilt</a>', '<em>Fusarium oxysporum</em> complex', 'Planned'],
       ['<a href="/fusarium-graminearum/">Fusarium head blight</a>', '<em>Fusarium graminearum</em> complex', 'Planned'],
       ['<a href="/alternaria-solani/">Early blight</a>', '<em>Alternaria solani</em>', 'Planned'],
-      ['<a href="/botrytis-cinerea/">Grey mould</a>', '<em>Botrytis cinerea</em>', 'RUO prototype implemented; local checks passed; offline Docker, Edge and Cloud are not claimed', ','],
+      ['<a href="/botrytis-cinerea/">Grey mould</a>', '<em>Botrytis cinerea</em>', 'RUO prototype; AMD64 Docker verified offline on A4H; Edge and Cloud are not claimed', ','],
       ['<a href="/pythium/">Pythium rots</a>', 'Target <em>Pythium</em> species defined separately', 'Planned'],
       ['<a href="/plasmopara-viticola/">Grape downy mildew</a>', '<em>Plasmopara viticola</em>', 'Planned'],
       ['<a href="/peronospora/">Sunflower and onion downy mildew</a>', '<em>Plasmopara halstedii</em> and <em>Peronospora destructor</em>', 'Two separate packs planned'],
@@ -325,7 +325,7 @@
     '<li><strong>Output:</strong> JSON and HTML in <code>results/archive/</code>, with versions, limitations and QC; optional report printing on Edge.</li>' +
     '<li><strong>Offline operation:</strong> no network during analysis and at most four threads on the current Edge profile.</li></ol>' +
     '<p>Every new capsule requires reference-coordinate checks, positive and related-species negative controls, reproducible offline smoke tests on x86 and ARM64, and independent validation before any field claim. A genetic chemotype is not a measured mycotoxin concentration.</p>' +
-    '<p>Late blight is published for AMD64. Grey mould is a locally verified RUO prototype whose offline Docker verification is pending. Other pathogen-specific packs follow. Source and machine-readable catalogue: <a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">gitverse.ru/onsiteseq/onsiteseq_agro</a>.</p>';
+    '<p>Late blight is published for AMD64. Grey mould (CAPS-66) is an RUO prototype with AMD64 Docker verified offline on A4H; Harbor/Caps publication and Edge/Cloud availability are not claimed. Other pathogen-specific packs follow. Source and machine-readable catalogue: <a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">gitverse.ru/onsiteseq/onsiteseq_agro</a>.</p>';
 
   /* ── DESKTOP ── */
   EN['/desktop/'] =
@@ -972,9 +972,10 @@
     '<h2>Availability</h2>' +
     tbl(['Platform', 'Status'], [
       ['<strong>Source Snakemake</strong>', 'RUO prototype implemented; synthetic tests and two real controls passed locally'],
+      ['<strong>AMD64 Docker</strong>', 'Verified on A4H: two offline runs, 22 samples, 17/17 markers and 111 byte-identical files'],
       ['<strong>OnSiteSeq Cockpit Edge</strong>', 'In development: no ARM64 image has been built on Jetson'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', 'In development'],
-      ['<strong>OnSiteSeq Cloud / Caps (AMD64)</strong>', 'Unavailable: offline Docker verification is incomplete; no image or capsule has been published']
+      ['<strong>OnSiteSeq Cloud / Caps (AMD64)</strong>', 'Unavailable: the local A4H image has not been pushed to Harbor and no capsule has been registered']
     ]) +
     '<h2>Panel 0.1.0</h2>' +
     tbl(['Target', 'Markers', 'Interpretation'], [
@@ -6357,9 +6358,10 @@
     '<h2>产品可用性</h2>' +
     tbl(['平台', '状态'], [
       ['<strong>源代码 Snakemake</strong>', 'RUO 原型已实现;合成测试和两个真实对照已在本地通过'],
+      ['<strong>AMD64 Docker</strong>', '已在 A4H 验证:两次离线运行、22 个样本、17/17 个标志物、111 个逐字节一致的文件'],
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '开发中:尚未在 Jetson 构建 ARM64 镜像'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '开发中'],
-      ['<strong>OnSiteSeq Cloud / Caps (AMD64)</strong>', '不可用:离线 Docker 验证尚未完成,镜像和胶囊均未发布']
+      ['<strong>OnSiteSeq Cloud / Caps (AMD64)</strong>', '不可用:A4H 本地镜像尚未推送至 Harbor,胶囊尚未注册']
     ]) +
     '<h2>面板 0.1.0</h2>' +
     tbl(['靶标', '标志物', '解释'], [
