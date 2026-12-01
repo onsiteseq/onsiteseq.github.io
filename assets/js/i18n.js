@@ -3,8 +3,27 @@
 (function () {
 
   var KEY = 'onsiteseq_lang';
-  function getLang() { return localStorage.getItem(KEY) || 'ru'; }
-  function setLang(l) { localStorage.setItem(KEY, l); }
+  var LANGS = ['ru', 'en', 'zh'];
+  /* Язык: параметр ?lang= в адресе важнее сохранённого. localStorage может
+     быть недоступен (запрет данных сайта, приватный режим) и бросает
+     исключение — тогда язык живёт только в адресе, а переключатель работает. */
+  function urlLang() {
+    try {
+      var v = new URLSearchParams(window.location.search).get('lang');
+      return LANGS.indexOf(v) >= 0 ? v : null;
+    } catch (e) { return null; }
+  }
+  function getLang() {
+    var u = urlLang();
+    if (u) { setLang(u); return u; }
+    try {
+      var v = localStorage.getItem(KEY);
+      return LANGS.indexOf(v) >= 0 ? v : 'ru';
+    } catch (e) { return 'ru'; }
+  }
+  function setLang(l) {
+    try { localStorage.setItem(KEY, l); return true; } catch (e) { return false; }
+  }
 
   /* ── HTML TABLE BUILDER ── */
   function tbl(hdrs, rows) {
@@ -8926,16 +8945,23 @@
      LANGUAGE TOGGLE  (ru → en → zh → ru)
   ════════════════════════════════════════════════════ */
   function toggle() {
-    var order = ['ru', 'en', 'zh'];
-    var next = order[(order.indexOf(getLang()) + 1) % order.length];
-    setLang(next);
-    location.reload();
+    var next = LANGS[(LANGS.indexOf(getLang()) + 1) % LANGS.length];
+    var stored = setLang(next);
+    if (stored && !urlLang()) { location.reload(); return; }
+    /* хранилище недоступно или язык уже задан в адресе — переносим его в ?lang= */
+    try {
+      var u = new URL(window.location.href);
+      u.searchParams.set('lang', next);
+      window.location.href = u.toString();
+    } catch (e) { location.reload(); }
   }
 
   /* ════════════════════════════════════════════════════
      INIT
   ════════════════════════════════════════════════════ */
-  window.addEventListener('load', function () {
+  /* Привязка сразу по готовности DOM: событие load ждёт все картинки и
+     внешние скрипты, и пока оно не пришло, кнопка не реагировала. */
+  function init() {
     var btn = document.getElementById('lang-toggle');
     var l = getLang();
     if (btn) {
@@ -8946,6 +8972,8 @@
       btn.onclick = toggle;
     }
     if (l === 'en' || l === 'zh') applyLang(l);
-  });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 
 })();

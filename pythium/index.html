@@ -47,39 +47,39 @@
   <meta name="theme-color" content="#ffffff">
   <!-- Favicon -->
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=1796136906" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=1796157230" />
   
     <script type="text/javascript">
-  window.addEventListener('load', themeChange);
-  const currentTheme = localStorage.getItem('theme') ? localStorage.getItem('theme') : null;
-  if (currentTheme)
-    document.documentElement.setAttribute('data-theme', currentTheme);
+  /* Тема: localStorage может быть недоступен (запрет данных сайта) и бросает
+     исключение — переключение тогда работает без запоминания. Кнопка
+     привязывается по готовности DOM, а не по load (тот ждёт все картинки). */
+  (function () {
+    function readTheme() { try { return localStorage.getItem('theme'); } catch (e) { return null; } }
+    function saveTheme(t) { try { localStorage.setItem('theme', t); } catch (e) { /* без запоминания */ } }
 
-  function themeChange() {
-    let button = document.querySelector('.theme-toggle');
+    var saved = readTheme();
+    if (saved) document.documentElement.setAttribute('data-theme', saved);
 
-    button.addEventListener('click', function (e) {
-      let currentTheme = document.documentElement.getAttribute('data-theme');
-      if (currentTheme === 'dark') {
-        transition();
-        document.documentElement.setAttribute('data-theme', 'light');
-        localStorage.setItem('theme', 'light');
-      } else {
-        transition();
-        document.documentElement.setAttribute('data-theme', 'dark');
-        localStorage.setItem('theme', 'dark');
-      }
-    });
-
-    let transition = () => {
+    function transition() {
       document.documentElement.classList.add('transition');
-      window.setTimeout(() => {
-        document.documentElement.classList.remove('transition');
-      }, 1000);
+      window.setTimeout(function () { document.documentElement.classList.remove('transition'); }, 1000);
     }
-  }
-</script>
 
+    function bind() {
+      var button = document.querySelector('.theme-toggle');
+      if (!button) return;
+      button.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        transition();
+        document.documentElement.setAttribute('data-theme', next);
+        saveTheme(next);
+      });
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+    else bind();
+  })();
+</script>
 
   
 
@@ -242,7 +242,7 @@ window.addEventListener('load', function() {
 </ul>
 
 </div>
-<script src="/assets/js/i18n.js?v=1796136906"></script>
+<script src="/assets/js/i18n.js?v=1796157230"></script>
 
         
           <button title="Toggle Theme" class="theme-toggle">
