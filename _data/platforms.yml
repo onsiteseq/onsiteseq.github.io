@@ -103,7 +103,7 @@ edge:
       - [Запуск пайплайна, в OnSiteSeq Cockpit с GPGPU-вычислениями на Nvidia Jetson AGX, F]
       - [Просмотр отчёта, исследовательского (RUO) и биоинформатического — на встроенном экране, C]
       - [Печать, на встроенном термопринтере, H]
-    pipelines_text: Биоинформатические инструменты распространяются через OnSiteSeq Harbor в виде arm64 Docker-контейнеров. Список пополняется после проверки на целевой платформе.
+    pipelines_text: Биоинформатические инструменты распространяются через OnSiteSeq Harbor в виде arm64 Docker-контейнеров. Облачную x86-капсулу переносит на arm64 мост x86 → ARM64 — капсула-конвертер CAPS-2026-00049 готовит план и набор сборки, а в список контейнер попадает только после тестов на самом Jetson — сертификата эквивалентности с облачной сборкой.
     pipes:
       - [Туберкулёз, Лекарственная устойчивость и линия M. tuberculosis, arm64]
       - [ВИЧ-1, Лекарственная устойчивость и субтип ВИЧ-1, arm64]
@@ -175,6 +175,7 @@ cloud:
       - Масштабирование под облачных провайдеров
       - Пайплайны — капсулы с постоянным идентификатором Caps ID
       - Данные с любого оборудования в формате FASTQ
+      - Инструменты BioMLOps, генератор образцов и мост x86 → ARM64 (капсула-конвертер CAPS-2026-00049 готовит перенос облачной капсулы на чемоданчик Edge)
     pipelines_title: Капсулы в облаке
     pipelines_text: В Cloud пайплайны запускаются как капсулы — неизменяемые образы с постоянным Caps ID. Реестр разбит на категории; ссылка открывает его с нужной категорией.
     cats:
@@ -228,7 +229,7 @@ i18n:
         - [Pipeline launch, in OnSiteSeq Cockpit with GPGPU computing on Nvidia Jetson AGX, F]
         - [Report review, research (RUO) and bioinformatics — on the built-in screen, C]
         - [Printing, on the built-in thermal printer, H]
-      pipelines_text: Bioinformatics tools are distributed via OnSiteSeq Harbor as arm64 Docker containers. The list grows after validation on the target platform.
+      pipelines_text: Bioinformatics tools are distributed via OnSiteSeq Harbor as arm64 Docker containers. An x86 cloud capsule is ported to arm64 by the x86 → ARM64 bridge — the converter capsule CAPS-2026-00049 prepares the plan and the build kit, and a container joins the list only after tests on the Jetson itself — a certificate of equivalence with the cloud build.
       pipes:
         - [Tuberculosis, Drug resistance and lineage of M. tuberculosis, arm64]
         - [HIV-1, HIV-1 drug resistance and subtype, arm64]
@@ -269,6 +270,7 @@ i18n:
         - Scales across cloud providers
         - Pipelines are capsules with a persistent Caps ID
         - FASTQ data from any equipment
+        - Tools BioMLOps, sample generator and the x86 → ARM64 bridge (the converter capsule CAPS-2026-00049 prepares a cloud capsule for the Edge appliance)
       pipelines_title: Capsules in the cloud
       pipelines_text: In Cloud, pipelines run as capsules — immutable images with a persistent Caps ID. The registry is split into categories; each link opens it filtered to that category.
       cats:
@@ -319,7 +321,7 @@ i18n:
         - [启动分析流程, 在 OnSiteSeq Cockpit 中，Nvidia Jetson AGX 上进行 GPGPU 计算, F]
         - [查看报告, 在内置屏幕上查看研究 (RUO) 和生物信息学报告, C]
         - [打印, 在内置热敏打印机上, H]
-      pipelines_text: 生物信息学工具通过 OnSiteSeq Harbor 以 arm64 Docker 容器形式分发。在目标平台验证后陆续增加。
+      pipelines_text: 生物信息学工具通过 OnSiteSeq Harbor 以 arm64 Docker 容器形式分发。x86 云端胶囊通过 x86 → ARM64 桥迁移到 arm64 — 转换器胶囊 CAPS-2026-00049 生成迁移计划和构建包,容器只有在 Jetson 上通过测试、获得与云端构建的等效性证书后才会加入列表。
       pipes:
         - [结核病, 结核分枝杆菌耐药性与谱系, arm64]
         - [HIV-1, HIV-1 耐药性与亚型, arm64]
@@ -360,6 +362,7 @@ i18n:
         - 可在各云服务商之间扩展
         - 分析流程以带永久 Caps ID 的胶囊形式提供
         - 支持任何设备产生的 FASTQ 数据
+        - 工具 BioMLOps、样本生成器和 x86 → ARM64 桥（转换器胶囊 CAPS-2026-00049 为云端胶囊迁移到 Edge 设备做准备）
       pipelines_title: 云端胶囊
       pipelines_text: 在 Cloud 中，分析流程以胶囊形式运行 — 带永久 Caps ID 的不可变镜像。注册表按类别划分，点击链接即可打开相应类别。
       cats:
