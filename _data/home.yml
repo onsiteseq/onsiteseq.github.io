@@ -78,6 +78,13 @@ clinstat_entries:
     image: /assets/images/logo/icon_itc.svg
 
 service_entries:
+  - title: Картирование и оценка прочитанности
+    url: mapping-coverage
+    accent: "#1e88e5"
+    caps: [CAPS-2026-00052]
+    desc: "FASTQ или BAM/CRAM и выбранный референс: глубина, ширина покрытия каждой цели, провалы и неопределённость картирования. Нет покрытия не означает отсутствие гена. RUO. Капсула CAPS-2026-00052."
+    image: /assets/images/logo/icon_cloud.svg
+
   - title: Дизайнер праймеров
     url: primers
     accent: "#0e7490"

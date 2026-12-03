@@ -8838,6 +8838,19 @@
   /* ════════════════════════════════════════════════════
      HOME PAGE TRANSLATIONS
   ════════════════════════════════════════════════════ */
+  EN['/mapping-coverage/'] =
+    '<h1>Mapping and Coverage Assessment</h1><p>mapping.coverage 0.1.0 maps FASTQ reads to an explicitly supplied FASTA or assesses a compatible BAM/CRAM. Optional BED/GFF3 targets define the intervals of interest. Illumina PE/SE and ONT, PacBio HiFi and CLR mapping profiles are supported; chemistry is not inferred.</p>' +
+    '<h2>Results</h2><p>Sorted BAM and BAI/CSI, mapped-read fraction, depth and breadth for every contig and target, uncovered intervals, MAPQ-related uncertainty, JSON, TSV and an HTML report. BWA-MEM2 or minimap2, samtools, and an independent mosdepth check at baseQ=0.</p>' +
+    '<h2>Explicit policy</h2><p>A coverage assessment requires min_depth, min_breadth and next_analysis. Every target must satisfy the declared policy independently; a good genome-wide mean cannot hide a failed target. Without these fields only descriptive metrics are provided.</p>' +
+    '<h2>Availability</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00052">CAPS-2026-00052</a>, version 0.1.0, cloud-amd64 verified. <a href="https://cloud.onsiteseq.io/pipelines">Run in Cloud</a>. No separate Edge/Desktop build is published. Full input instructions are on the capsule page.</p>' +
+    '<h2>Checks and limits</h2><p>26 unit/integration tests and smoke passed in an A4H container with networking disabled. Synthetic per-base truth, zero-coverage contigs, MAPQ, overlapping mates, BAM/CRAM and reference mismatch were checked. This is computational implementation testing, not clinical validation. No coverage does not establish gene absence; MAPQ does not prove unique mappability or distinguishability of gene copies. No variant, contamination or copy-number calling. Research use only.</p>';
+  ZH['/mapping-coverage/'] =
+    '<h1>序列比对与覆盖度评估</h1><p>mapping.coverage 0.1.0 将 FASTQ 比对到明确提供的 FASTA，或评估与参考兼容的 BAM/CRAM。可选 BED/GFF3 定义目标区间。支持 Illumina 双端/单端和 ONT、PacBio HiFi、CLR 比对模式，不自动推断测序化学体系。</p>' +
+    '<h2>结果</h2><p>排序 BAM 与 BAI/CSI、比对比例、每个 contig 和目标的深度与覆盖广度、覆盖缺口、MAPQ 相关不确定性，以及 JSON、TSV 和 HTML 报告。使用 BWA-MEM2 或 minimap2、samtools；baseQ=0 时通过 mosdepth 独立核对。</p>' +
+    '<h2>明确阈值</h2><p>仅同时明确提供 min_depth、min_breadth 和 next_analysis 才评估覆盖条件。逐目标判断，全基因组平均深度不能掩盖目标缺口；未提供时只输出描述性指标。</p>' +
+    '<h2>可用性</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00052">CAPS-2026-00052</a>，版本 0.1.0，cloud-amd64 已验证。<a href="https://cloud.onsiteseq.io/pipelines">在 Cloud 中运行</a>。尚未发布独立 Edge/Desktop 构建，完整输入说明见胶囊页面。</p>' +
+    '<h2>检查与限制</h2><p>在 A4H 断网容器内通过 26 项单元/集成测试及 smoke 检查，涵盖逐碱基合成真值、零覆盖 contig、MAPQ、双端重叠、BAM/CRAM 和参考不匹配。这是计算实现检查，不是临床验证。无覆盖不等于基因缺失，MAPQ 不能证明唯一可比对性或区分基因拷贝。不进行变异、污染或拷贝数判定。仅供研究使用。</p>';
+
   EN['/primers/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_primers.svg" alt="Two primers flanking a DNA interval" style="max-height:120px"><h1>Primer Designer</h1><p>Candidate design and panel auditing against uploaded genomes</p></div>' +
     '<h2>Purpose</h2><p>OnSiteSeq Primers 0.1.1 designs Primer3 candidates or audits an existing panel. A pangenome is supplied as isolate FASTA files with locus annotations, not a single consensus. Candidates are ranked by coverage and off-target products; selection is per target, not a globally optimized multiplex pool.</p>' +
@@ -8878,6 +8891,7 @@
       'Главная': 'Home'
     },
     cards: {
+      'mapping-coverage': ['Mapping and Coverage Assessment', 'FASTQ or BAM/CRAM against a chosen reference: per-target depth and breadth, gaps and mapping uncertainty. No coverage does not establish gene absence. RUO. Capsule CAPS-2026-00052.'],
       'primers': ['Primer Designer', 'Primer3 candidates and panel auditing against uploaded genomes: isolate coverage, 3′ ends, off-target and cross-pair products. Research use only, not wet-lab validation. Capsule CAPS-2026-00051.'],
       'edge':         ['OnSiteSeq Edge', 'Autonomous hardware-software complex. On-site sequencing where samples are collected, in remote regions. Research use only (RUO). arm64 architecture, Nvidia Jetson AGX GPU.'],
       'agro':         ['OnSiteSeq Agro', 'Agricultural Edge configuration for research on plant and agricultural pathogens. Rice is implemented; other directions use separately validated knowledge packs. RUO.'],
@@ -9012,6 +9026,7 @@
       'sarscov2': ['新型冠状病毒 SARS-CoV-2', '变异株(亚型)鉴定与抗病毒药物耐药性检测'],
       'rwe-iptw': ['与外部对照组的比较 (RWE-ATT)', '基于个体患者数据比较单臂试验与真实世界治疗:IPTW-ATT、供 AI 智能体使用的停止标志,结局仅在人批准设计后计算。Moreau 等人 2024 年方案配置(特立妥单抗)。胶囊 CAPS-2026-00046。'],
       'itc': ['荟萃分析与间接比较 (ITC)', '基于已发表数据的证据综合,用于卫生技术评估:成对荟萃分析、Bucher 法、网络荟萃分析。每行附来源,供 AI 智能体使用的停止标志,仅在人批准数据后合并。胶囊 CAPS-2026-00050。'],
+      'mapping-coverage': ['序列比对与覆盖度评估', '使用 FASTQ 或 BAM/CRAM 与选定参考，输出逐目标深度、覆盖广度、缺口及比对不确定性。无覆盖不等于基因缺失。仅供研究。胶囊 CAPS-2026-00052。'],
       'primers': ['引物设计器', 'Primer3 候选引物及上传基因组的面板审核：菌株覆盖、3′ 末端、脱靶和交叉引物产物。仅供研究，不替代湿实验验证。胶囊 CAPS-2026-00051。'],
       'hpv': ['人乳头瘤病毒 (HPV)', '高危型 HPV 基因分型、宿主基因组整合状态与甲基化分流,用于宫颈癌预防 — 从病因到预防的关键环节'],
       'gonorrhoeae': ['淋病 (淋病奈瑟菌)', '淋病奈瑟菌耐药性检测 — WHO 重点 AMR 病原体。云端按菌株分析:胶囊 CAPS-2026-00026。'],
