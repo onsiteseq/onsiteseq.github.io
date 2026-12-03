@@ -3990,7 +3990,7 @@
     '<li>📄 <a href="https://doi.org/10.1080/00273171.2011.568786">Austin PC. An Introduction to Propensity Score Methods for Reducing the Effects of Confounding in Observational Studies. Multivariate Behav Res. 2011</a></li>' +
     '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00046">Capsule card in the OnSiteSeq Caps registry</a></li></ul>';
 
-  /* ── ITC: meta-analysis and indirect comparisons (CAPS-2026-00047) ── */
+  /* ── ITC: meta-analysis and indirect comparisons (CAPS-2026-00050) ── */
   EN['/itc/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
     '<img src="/assets/images/logo/icon_itc.svg" alt="Evidence network: indirect comparison through a common comparator" style="max-height:120px;margin-bottom:1rem">' +
@@ -4008,13 +4008,16 @@
     '<ul><li><strong>Primary source:</strong> published estimates and P-scores of the Senn2013 (diabetes) and Linde2015 (depression) networks from Rücker and Schwarzer 2015 — 38 matches out of 38.</li>' +
     '<li><strong>Independent implementation:</strong> the pairwise meta-analysis matches the metafor package to 1e-4.</li>' +
     '<li><strong>Synthetic data with known truth:</strong> 12 planted data errors each raise their own flag. Across 600 networks the network meta-analysis CIs cover the truth in 94–98% of cases at a nominal 95%: for this the capsule builds them on the t-distribution — classical intervals covered only 90%.</li></ul><hr>' +
-    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00047">CAPS-2026-00047</a>') + '<hr>' +
+    '<h2>Published-study profiles — 0.2.0</h2>' +
+    '<p>Profiles <code>souto-filho-2025-pfs</code> and <code>souto-filho-2025-os</code> reproduce the aggregate network analysis in Souto Filho et al., Blood Cancer Journal 2025;15:212. League-table and P-score checks: <strong>PFS 15/15 within tolerance; OS 12/15 plus three explicitly explained discrepancies between the paper’s tables.</strong> The profiles use classical CIs to match the publication; t-distribution CIs remain the default for custom analyses.</p>' +
+    '<p>Numerical reproduction does not prove transitivity or reproduce the paper’s reconstructed patient-level analysis. Seven CapsBench episodes are prepared; actual agent runs have not yet been performed. Different controls, including mixed DPd/PVd, are not automatically merged: disconnected comparisons are not estimated.</p><hr>' +
+    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00050">CAPS-2026-00050</a>') + '<hr>' +
     '<h2>⚖️ What the capsule does not do</h2>' +
     '<p>It does not search for or select trials, does not assess risk of bias or certainty of evidence, and does not run Bayesian network meta-analysis. The capsule shows transitivity but does not prove it. A ranking does not mean superiority. Research use only (RUO), not a treatment recommendation.</p><hr>' +
     '<h2>🔬 Key sources</h2>' +
     '<ul><li>📄 <a href="https://doi.org/10.1186/s12874-015-0060-8">Rücker G, Schwarzer G. Ranking treatments in frequentist network meta-analysis works without resampling methods. BMC Med Res Methodol. 2015;15:58</a></li>' +
     '<li>📄 <a href="https://doi.org/10.1016/s0895-4356(97)00049-8">Bucher HC et al. The results of direct and indirect treatment comparisons in meta-analysis of randomized controlled trials. J Clin Epidemiol. 1997;50(6):683–691</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00047">Capsule card in the OnSiteSeq Caps registry</a></li>' +
+    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00050">Capsule card in the OnSiteSeq Caps registry</a></li>' +
     '<li>📄 <a href="/rwe-iptw/">Comparison with an external control arm (RWE-ATT) — sibling capsule in this section</a></li></ul>';
 
   /* ── POST PAGES (layout: post — title handled by i18n-post-title) ── */
@@ -4251,7 +4254,7 @@
   ════════════════════════════════════════════════════ */
   var ZH = {};
 
-  /* ── ITC 荟萃分析与间接比较 (CAPS-2026-00047) ── */
+  /* ── ITC 荟萃分析与间接比较 (CAPS-2026-00050) ── */
   ZH['/itc/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
     '<img src="/assets/images/logo/icon_itc.svg" alt="证据网络:经共同对照的间接比较" style="max-height:120px;margin-bottom:1rem">' +
@@ -4269,18 +4272,21 @@
     '<ul><li><strong>原始文献:</strong>Rücker 与 Schwarzer 2015 中 Senn2013(糖尿病)和 Linde2015(抑郁症)网络的已发表估计值与 P-score — 38 项中 38 项一致。</li>' +
     '<li><strong>独立实现:</strong>成对荟萃分析与 metafor 软件包一致,误差小于 1e-4。</li>' +
     '<li><strong>已知真值的合成数据:</strong>12 种预埋的数据错误各自触发相应标志。在 600 个网络上,网络荟萃分析置信区间在名义 95% 下覆盖真值的比例为 94–98%:为此胶囊基于 t 分布构建区间 — 经典区间仅覆盖 90%。</li></ul><hr>' +
+    '<h2>已发表研究配置 — 0.2.0</h2>' +
+    '<p><code>souto-filho-2025-pfs</code> 和 <code>souto-filho-2025-os</code> 配置复现 Souto Filho 等人在 Blood Cancer Journal 2025;15:212 中的汇总数据网络分析。联赛表与 P-score 核对结果：<strong>PFS 15/15 在容差内；OS 12/15 在容差内，另有三项论文表格之间的差异并明确说明原因。</strong>配置使用经典置信区间以匹配论文；自定义分析仍默认使用 t 分布区间。</p>' +
+    '<p>数值复现不证明传递性，也不复现论文中的个体患者数据重建分析。已准备七个 CapsBench 场景，但尚未开展实际智能体运行。不同对照，包括混合 DPd/PVd，不会自动合并：网络不连通时不估计相应比较。</p><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '🔴 不提供'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🔴 不提供'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00047">CAPS-2026-00047</a>']
+      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00050">CAPS-2026-00050</a>']
     ]) + '<hr>' +
     '<h2>⚖️ 胶囊不做什么</h2>' +
     '<p>不检索或筛选试验,不评估偏倚风险与证据确定性,不进行贝叶斯网络荟萃分析。胶囊展示传递性,但不证明传递性。排序不代表优越性。仅供研究使用 (RUO),不提供治疗建议。</p><hr>' +
     '<h2>🔬 主要来源</h2>' +
     '<ul><li>📄 <a href="https://doi.org/10.1186/s12874-015-0060-8">Rücker G, Schwarzer G. Ranking treatments in frequentist network meta-analysis works without resampling methods. BMC Med Res Methodol. 2015;15:58</a></li>' +
     '<li>📄 <a href="https://doi.org/10.1016/s0895-4356(97)00049-8">Bucher HC et al. The results of direct and indirect treatment comparisons in meta-analysis of randomized controlled trials. J Clin Epidemiol. 1997;50(6):683–691</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00047">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
+    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00050">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
     '<li>📄 <a href="/rwe-iptw/">与外部对照组的比较 (RWE-ATT) — 本栏目中的相邻胶囊</a></li></ul>';
 
   /* ── RWE-ATT 外部对照组 (CAPS-2026-00046) ── */
@@ -8756,7 +8762,7 @@
       'hiv':          ['HIV', 'HIV-1 drug resistance and subtype determination. Cloud capsules CAPS-2026-00033 (ONT) and CAPS-2026-00034 (Sanger).'],
       'tuberculosis': ['Tuberculosis', 'Drug resistance and lineage determination of Mycobacterium tuberculosis. Cloud capsule CAPS-2026-00005.'],
       'rwe-iptw':     ['Comparison with an External Control Arm (RWE-ATT)', 'A single-arm trial versus real-world therapy on individual patient data: IPTW-ATT, stop flags for the AI agent, outcomes only after a human approves the design. Moreau et al. 2024 profile (teclistamab). Capsule CAPS-2026-00046.'],
-      'itc':          ['Meta-Analysis and Indirect Comparisons (ITC)', 'Evidence synthesis from published data for HTA: pairwise meta-analysis, Bucher, network meta-analysis. A source for every row, stop flags for the AI agent, pooling only after a human approves the data. Capsule CAPS-2026-00047.'],
+      'itc':          ['Meta-Analysis and Indirect Comparisons (ITC)', 'Evidence synthesis from published data for HTA: pairwise meta-analysis, Bucher, network meta-analysis. A source for every row, stop flags for the AI agent, pooling only after a human approves the data. Capsule CAPS-2026-00050.'],
       'hpv':          ['Human Papillomavirus (HPV)', 'High-risk HPV genotyping, host-genome integration status and methylation triage for cervical cancer prevention — from the root cause to the key element of prevention'],
       'cdifficile':   ['C. difficile (Clostridia)', 'Drug resistance and toxigenicity determination of Clostridioides difficile — causative agent of antibiotic-associated colitis. In the cloud, per isolate — capsule CAPS-2026-00026, toxinotype not covered.'],
       'perfringens':  ['Gas Gangrene (C. perfringens)', 'Toxinotype A–G from seven pinned CDS with depth and NO-CALL, species by ANI, MLST and AMR determinants. Cloud capsule CAPS-2026-00048 per isolate; open CP201 technical check.'],
@@ -8879,7 +8885,7 @@
       'helicobacter': ['幽门螺杆菌 (H. pylori)', '基于基因组的耐药与毒力谱分析,用于个体化根除治疗'],
       'sarscov2': ['新型冠状病毒 SARS-CoV-2', '变异株(亚型)鉴定与抗病毒药物耐药性检测'],
       'rwe-iptw': ['与外部对照组的比较 (RWE-ATT)', '基于个体患者数据比较单臂试验与真实世界治疗:IPTW-ATT、供 AI 智能体使用的停止标志,结局仅在人批准设计后计算。Moreau 等人 2024 年方案配置(特立妥单抗)。胶囊 CAPS-2026-00046。'],
-      'itc': ['荟萃分析与间接比较 (ITC)', '基于已发表数据的证据综合,用于卫生技术评估:成对荟萃分析、Bucher 法、网络荟萃分析。每行附来源,供 AI 智能体使用的停止标志,仅在人批准数据后合并。胶囊 CAPS-2026-00047。'],
+      'itc': ['荟萃分析与间接比较 (ITC)', '基于已发表数据的证据综合,用于卫生技术评估:成对荟萃分析、Bucher 法、网络荟萃分析。每行附来源,供 AI 智能体使用的停止标志,仅在人批准数据后合并。胶囊 CAPS-2026-00050。'],
       'hpv': ['人乳头瘤病毒 (HPV)', '高危型 HPV 基因分型、宿主基因组整合状态与甲基化分流,用于宫颈癌预防 — 从病因到预防的关键环节'],
       'gonorrhoeae': ['淋病 (淋病奈瑟菌)', '淋病奈瑟菌耐药性检测 — WHO 重点 AMR 病原体。云端按菌株分析:胶囊 CAPS-2026-00026。'],
       'meningitidis': ['脑膜炎奈瑟菌 (N. meningitidis)', '脑膜炎奈瑟菌现场血清分群与耐药标志物分析 — 暴发性脑膜炎,分秒必争。云端按菌株分析:胶囊 CAPS-2026-00026,不含血清群。'],
