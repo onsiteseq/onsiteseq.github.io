@@ -8872,6 +8872,21 @@
   /* ════════════════════════════════════════════════════
      HOME PAGE TRANSLATIONS
   ════════════════════════════════════════════════════ */
+  EN['/taxa-screen/'] =
+    '<h1>Taxonomic Screening and Mixture Signals</h1><p>taxa_screen 0.1.0 provides a preliminary Kraken2 profile from FASTQ SE/PE, including long reads, or DNA FASTA assemblies. The pinned PlusPFP-8 snapshot of 2026-10-22 represents bacteria, archaea, viruses, fungi, plants and human sequence; not every species is covered. Research use only, not diagnosis.</p>' +
+    '<h2>Inputs and results</h2><p>manifest.json declares files, optional expected and host taxids, control roles and explicit thresholds. Outputs include raw assignments, taxon tables, classified/unclassified counts, summary.json, flags, questions and HTML. The denominator is all input units: one pair for PE, one read for SE/long reads, one sequence for FASTA. Read fractions are not cell fractions; genus/LCA evidence is not a species call.</p>' +
+    '<h2>Interpretation and controls</h2><p>Both min_units and min_fraction must be explicit before interpretation; otherwise the profile is descriptive. An unrepresented expected taxid is not assessable, not proof of organism absence. Human signal is not automatically contamination when human is the declared host; zero signal does not establish de-identification. Failed or missing required controls block sample conclusions while preserving observed profiles.</p>' +
+    '<h2>Availability</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00053">CAPS-2026-00053</a>, version 0.1.0, cloud-amd64 verified. <a href="https://cloud.onsiteseq.io/pipelines">Run in Cloud</a>. Separate Edge/Desktop builds are not published. Full input instructions are on the capsule page.</p>' +
+    '<h2>Checks and limits</h2><p>36 unit/integration tests, full index checksums and a 10-input reference-derived scenario passed in an offline A4H container. Normal controls passed; the original confidence=0.1 setting correctly reproduced control failure and blocked samples. The S. aureus fragment resolved only to Staphylococcus and remains insufficient species evidence. These checks followed diagnosis of the first failed full verification; references may be in the database, so this is not held-out accuracy or clinical validation.</p>' +
+    '<p>This size-capped index retains approximately 2.76% of hashes. The standard confidence is Kraken2 default 0.0, not a correctness probability or specificity guarantee. Nonzero values need separate justification; values above the retained fraction trigger a warning, not automatic relaxation. No cell-abundance, within-species mixture, viability or contamination-source inference, no human-read removal. Instrument errors and laboratory protocols require separate validation.</p>';
+  ZH['/taxa-screen/'] =
+    '<h1>物种筛查与混合信号</h1><p>taxa_screen 0.1.0 使用 Kraken2 对单端/双端 FASTQ（含长读长）或 DNA FASTA 组装进行初步分类。固定的 PlusPFP-8 数据库快照为 2026-10-22，包含细菌、古菌、病毒、真菌、植物和人类序列信号，但并非覆盖所有物种。仅供研究，不用于诊断。</p>' +
+    '<h2>输入与结果</h2><p>manifest.json 指定文件、可选的预期物种与宿主 taxid、对照角色和明确阈值。输出原始分类、分类群表、已分类/未分类计数、summary.json、标志、问题及 HTML。分母为全部输入单位：双端为一对，单端/长读长为一条 read，FASTA 为一条序列。read 比例不等于细胞比例；属或 LCA 信号不等于物种鉴定。</p>' +
+    '<h2>解释与对照</h2><p>必须同时明确 min_units 和 min_fraction 才进行判断，否则仅提供描述性谱。数据库未代表的预期 taxid 返回不可评估，而非证明该生物不存在。声明人类为宿主时，人类信号不自动视为污染；零信号不证明去标识化。对照失败或缺少必需对照时，阻止样本结论，但保留观测谱。</p>' +
+    '<h2>可用性</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00053">CAPS-2026-00053</a>，版本 0.1.0，cloud-amd64 已验证。<a href="https://cloud.onsiteseq.io/pipelines">在 Cloud 中运行</a>。尚未发布独立 Edge/Desktop 构建，完整输入说明见胶囊页面。</p>' +
+    '<h2>检查与限制</h2><p>在 A4H 断网容器中通过 36 项单元/集成测试、完整索引校验和及 10 个参考衍生输入场景。正常对照通过；原始 confidence=0.1 设置按预期重现对照失败并阻止样本结论。S. aureus 片段仅解析到 Staphylococcus 属，仍视为物种证据不足。检查是在分析首次完整验证失败后修订的，参考序列可能已在库中，不是独立准确度或临床验证。</p>' +
+    '<p>该缩减索引保留约 2.76% 的哈希。标准 confidence 为 Kraken2 默认值 0.0，不是正确率或特异性保证。非零值需单独论证；超过保留比例时发出警告，不自动降低用户阈值。不推断细胞丰度、种内混合、活性或污染来源，不删除人类 reads。仪器误差和实验室流程需单独验证。</p>';
+
   EN['/mapping-coverage/'] =
     '<h1>Mapping and Coverage Assessment</h1><p>mapping.coverage 0.1.0 maps FASTQ reads to an explicitly supplied FASTA or assesses a compatible BAM/CRAM. Optional BED/GFF3 targets define the intervals of interest. Illumina PE/SE and ONT, PacBio HiFi and CLR mapping profiles are supported; chemistry is not inferred.</p>' +
     '<h2>Results</h2><p>Sorted BAM and BAI/CSI, mapped-read fraction, depth and breadth for every contig and target, uncovered intervals, MAPQ-related uncertainty, JSON, TSV and an HTML report. BWA-MEM2 or minimap2, samtools, and an independent mosdepth check at baseQ=0.</p>' +
@@ -8925,6 +8940,7 @@
       'Главная': 'Home'
     },
     cards: {
+      'taxa-screen': ['Taxonomic Screening and Mixture Signals', 'FASTQ SE/PE or FASTA: preliminary taxonomic profile, expected organism, human material, unclassified fraction and controls. Genus evidence is not a species call; read fractions are not cell fractions. RUO. Capsule CAPS-2026-00053.'],
       'mapping-coverage': ['Mapping and Coverage Assessment', 'FASTQ or BAM/CRAM against a chosen reference: per-target depth and breadth, gaps and mapping uncertainty. No coverage does not establish gene absence. RUO. Capsule CAPS-2026-00052.'],
       'primers': ['Primer Designer', 'Primer3 candidates and panel auditing against uploaded genomes: isolate coverage, 3′ ends, off-target and cross-pair products. Research use only, not wet-lab validation. Capsule CAPS-2026-00051.'],
       'edge':         ['OnSiteSeq Edge', 'Autonomous hardware-software complex. On-site sequencing where samples are collected, in remote regions. Research use only (RUO). arm64 architecture, Nvidia Jetson AGX GPU.'],
@@ -9060,6 +9076,7 @@
       'sarscov2': ['新型冠状病毒 SARS-CoV-2', '变异株(亚型)鉴定与抗病毒药物耐药性检测'],
       'rwe-iptw': ['与外部对照组的比较 (RWE-ATT)', '基于个体患者数据比较单臂试验与真实世界治疗:IPTW-ATT、供 AI 智能体使用的停止标志,结局仅在人批准设计后计算。Moreau 等人 2024 年方案配置(特立妥单抗)。胶囊 CAPS-2026-00046。'],
       'itc': ['荟萃分析与间接比较 (ITC)', '基于已发表数据的证据综合,用于卫生技术评估:成对荟萃分析、Bucher 法、网络荟萃分析。每行附来源,供 AI 智能体使用的停止标志,仅在人批准数据后合并。胶囊 CAPS-2026-00050。'],
+      'taxa-screen': ['物种筛查与混合信号', '单端/双端 FASTQ 或 FASTA：初步分类谱、预期生物、人类序列、未分类比例及对照。属信号不等于物种鉴定，read 比例不等于细胞比例。仅供研究。胶囊 CAPS-2026-00053。'],
       'mapping-coverage': ['序列比对与覆盖度评估', '使用 FASTQ 或 BAM/CRAM 与选定参考，输出逐目标深度、覆盖广度、缺口及比对不确定性。无覆盖不等于基因缺失。仅供研究。胶囊 CAPS-2026-00052。'],
       'primers': ['引物设计器', 'Primer3 候选引物及上传基因组的面板审核：菌株覆盖、3′ 末端、脱靶和交叉引物产物。仅供研究，不替代湿实验验证。胶囊 CAPS-2026-00051。'],
       'hpv': ['人乳头瘤病毒 (HPV)', '高危型 HPV 基因分型、宿主基因组整合状态与甲基化分流,用于宫颈癌预防 — 从病因到预防的关键环节'],

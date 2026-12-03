@@ -78,6 +78,13 @@ clinstat_entries:
     image: /assets/images/logo/icon_itc.svg
 
 service_entries:
+  - title: Видовой скрининг и признаки примеси
+    url: taxa-screen
+    accent: "#0f766e"
+    caps: [CAPS-2026-00053]
+    desc: "FASTQ SE/PE или FASTA: предварительный таксономический профиль, ожидаемый организм, материал человека, неклассифицированная доля и контроли. Родовой сигнал не заменяет вид, доли прочтений не равны долям клеток. RUO. Капсула CAPS-2026-00053."
+    image: /assets/images/logo/icon_cloud.svg
+
   - title: Картирование и оценка прочитанности
     url: mapping-coverage
     accent: "#1e88e5"
