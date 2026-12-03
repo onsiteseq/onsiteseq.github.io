@@ -8731,12 +8731,28 @@
   /* ════════════════════════════════════════════════════
      HOME PAGE TRANSLATIONS
   ════════════════════════════════════════════════════ */
+  EN['/primers/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_primers.svg" alt="Two primers flanking a DNA interval" style="max-height:120px"><h1>Primer Designer</h1><p>Candidate design and panel auditing against uploaded genomes</p></div>' +
+    '<h2>Purpose</h2><p>OnSiteSeq Primers 0.1.1 designs Primer3 candidates or audits an existing panel. A pangenome is supplied as isolate FASTA files with locus annotations, not a single consensus. Candidates are ranked by coverage and off-target products; selection is per target, not a globally optimized multiplex pool.</p>' +
+    '<h2>Inputs and results</h2><p>Upload unpacked panel.json, reference and target/background FASTA files; audit mode also requires panel.tsv. Locus coordinates are specified per isolate, zero-based and half-open. Both primer sequences are written 5′ to 3′. Results include TSV, summary.json, candidate audits and an HTML report: coverage, product coordinates, Primer3 thermodynamics and input SHA-256.</p>' +
+    '<h2>Checks</h2><p>22 unit tests passed. The cloud image passed offline design, synthetic traps, invalid-input rejection and two byte-identical audit runs on A4H. These are computational implementation checks, not wet-lab PCR validation.</p>' +
+    '<h2>Availability</h2><p><strong>OnSiteSeq Cloud:</strong> <a href="https://caps.onsiteseq.io/CAPS-2026-00051">CAPS-2026-00051</a>, version 0.1.1. Separate Edge/Desktop builds are not published. <a href="https://cloud.onsiteseq.io/tools/primers">Open Primer Designer</a>. Full input instructions are on the capsule page.</p>' +
+    '<h2>Limits</h2><p><strong>No amplicon does not establish gene absence.</strong> Missing locus annotations or lack of a product in an assembly with N yield an unknown result. Specificity is examined only within uploaded genomes. Linear FASTA only; no binding-site indels, degenerate primers or circular wrap-around. Up to 32 targets/pairs, 1,000 genomes and 200 million genome bases. Candidates require experimental review; no diagnostic sensitivity or specificity is claimed. The tool does not shorten physical sample preparation. Research use only.</p>';
+  ZH['/primers/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_primers.svg" alt="目标 DNA 区间两侧的引物" style="max-height:120px"><h1>引物设计器</h1><p>候选引物设计与上传基因组的面板审核</p></div>' +
+    '<h2>用途</h2><p>OnSiteSeq Primers 0.1.1 通过 Primer3 设计候选引物，或审核已有面板。泛基因组以带有位点注释的菌株 FASTA 集合输入，而非单条共识序列。按覆盖和脱靶产物排序；逐目标选择，不是全局优化的多重 PCR 面板。</p>' +
+    '<h2>输入与输出</h2><p>上传解压后的 panel.json、参考及目标/背景基因组 FASTA；审核模式还需 panel.tsv。每个菌株单独给定位点坐标，采用零起点、左闭右开区间。两条引物均按 5′ → 3′ 方向书写。输出 TSV、summary.json、候选审核及 HTML 报告，包含覆盖、产物坐标、Primer3 热力学和输入 SHA-256。</p>' +
+    '<h2>检查</h2><p>22 项单元测试通过。云端镜像在 A4H 上通过离线设计、合成陷阱、无效输入拒绝和两次字节一致的审核运行。这是计算实现检查，不是 PCR 湿实验验证。</p>' +
+    '<h2>可用性</h2><p><strong>OnSiteSeq Cloud：</strong><a href="https://caps.onsiteseq.io/CAPS-2026-00051">CAPS-2026-00051</a>，版本 0.1.1。尚未发布独立 Edge/Desktop 构建。<a href="https://cloud.onsiteseq.io/tools/primers">打开引物设计器</a>。胶囊页面提供完整输入说明。</p>' +
+    '<h2>限制</h2><p><strong>没有扩增产物不代表基因缺失。</strong>缺少位点注释，或在含 N 的组装中找不到产物时，结果为未知。特异性仅在上传基因组范围内检查。仅支持线性 FASTA，不支持结合位点插入缺失、简并引物或环状跨起点搜索。最多 32 个目标/引物对、1000 个基因组、2 亿个基因组碱基。候选需实验审核，不声称诊断灵敏度或特异性，也不会缩短物理样本制备。仅供研究使用。</p>';
+
   var HOME = {
     tagline: 'AI medtech platform for managing containerised bioinformatics pipelines. Research use only (RUO): drug-resistance markers, pathogen subtyping and more. Data integrity follows the <a href="/gxp">ALCOA+</a> principles.',
     dzenText: 'News, videos, project blog on Dzen',
     sections: {
       'Описание компонентов': 'Platform Components',
       'Реализованные пайплайны': 'Implemented Pipelines',
+      'Служебные инструменты': 'Service Tools',
       'Воспроизводимые клинико-статистические исследования': 'Reproducible Clinical-Statistical Studies',
       'Онкология. Пайплайны в работе.': 'Oncology. Pipelines in Development.',
       'Пайплайны в работе. Медицинские исследования (RUO).': 'Pipelines in Development. Medical Research (RUO).',
@@ -8755,6 +8771,7 @@
       'Главная': 'Home'
     },
     cards: {
+      'primers': ['Primer Designer', 'Primer3 candidates and panel auditing against uploaded genomes: isolate coverage, 3′ ends, off-target and cross-pair products. Research use only, not wet-lab validation. Capsule CAPS-2026-00051.'],
       'edge':         ['OnSiteSeq Edge', 'Autonomous hardware-software complex. On-site sequencing where samples are collected, in remote regions. Research use only (RUO). arm64 architecture, Nvidia Jetson AGX GPU.'],
       'agro':         ['OnSiteSeq Agro', 'Agricultural Edge configuration for research on plant and agricultural pathogens. Rice is implemented; other directions use separately validated knowledge packs. RUO.'],
       'desktop':      ['OnSiteSeq Desktop', 'Cockpit pipeline management system for the researcher\'s or laboratory workstation. Runs standalone or paired with Edge. x86 architecture.'],
@@ -8850,6 +8867,7 @@
     sections: {
       'Описание компонентов': '平台组件',
       'Реализованные пайплайны': '已实现的分析流程',
+      'Служебные инструменты': '服务工具',
       'Воспроизводимые клинико-статистические исследования': '可重复的临床统计研究',
       'Онкология. Пайплайны в работе.': '肿瘤学 · 开发中的流程',
       'Пайплайны в работе. Медицинские исследования (RUO).': '开发中的流程 · 医学研究 (RUO)',
@@ -8886,6 +8904,7 @@
       'sarscov2': ['新型冠状病毒 SARS-CoV-2', '变异株(亚型)鉴定与抗病毒药物耐药性检测'],
       'rwe-iptw': ['与外部对照组的比较 (RWE-ATT)', '基于个体患者数据比较单臂试验与真实世界治疗:IPTW-ATT、供 AI 智能体使用的停止标志,结局仅在人批准设计后计算。Moreau 等人 2024 年方案配置(特立妥单抗)。胶囊 CAPS-2026-00046。'],
       'itc': ['荟萃分析与间接比较 (ITC)', '基于已发表数据的证据综合,用于卫生技术评估:成对荟萃分析、Bucher 法、网络荟萃分析。每行附来源,供 AI 智能体使用的停止标志,仅在人批准数据后合并。胶囊 CAPS-2026-00050。'],
+      'primers': ['引物设计器', 'Primer3 候选引物及上传基因组的面板审核：菌株覆盖、3′ 末端、脱靶和交叉引物产物。仅供研究，不替代湿实验验证。胶囊 CAPS-2026-00051。'],
       'hpv': ['人乳头瘤病毒 (HPV)', '高危型 HPV 基因分型、宿主基因组整合状态与甲基化分流,用于宫颈癌预防 — 从病因到预防的关键环节'],
       'gonorrhoeae': ['淋病 (淋病奈瑟菌)', '淋病奈瑟菌耐药性检测 — WHO 重点 AMR 病原体。云端按菌株分析:胶囊 CAPS-2026-00026。'],
       'meningitidis': ['脑膜炎奈瑟菌 (N. meningitidis)', '脑膜炎奈瑟菌现场血清分群与耐药标志物分析 — 暴发性脑膜炎,分秒必争。云端按菌株分析:胶囊 CAPS-2026-00026,不含血清群。'],
