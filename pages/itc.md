@@ -37,13 +37,21 @@ permalink: /itc/
 
 ---
 
+## 🧪 Профили опубликованной работы — 0.2.0
+
+Профили `souto-filho-2025-pfs` и `souto-filho-2025-os` воспроизводят агрегатный сетевой анализ Souto Filho et al., Blood Cancer Journal 2025;15:212. В отчёте сверяются лига-таблица и P-scores: **PFS — 15/15 в допуске; OS — 12/15 и три явно объяснённых расхождения между таблицами самой статьи**. Профили используют классические ДИ, как публикация; настройка по умолчанию для произвольного анализа остаётся t-распределением.
+
+Воспроизведение чисел не доказывает транзитивность и не воспроизводит реконструкцию индивидуальных данных из статьи. Подготовлены семь эпизодов CapsBench, но реальные прогоны агентов ещё не выполнены. Разные контроли, включая смешанный DPd/PVd, не объединяются автоматически: если сеть несвязна, сравнение не рассчитывается.
+
+---
+
 ## 📊 Доступность продукта
 
 | Платформа | Статус доступности |
 | :--- | :--- |
 | **OnSiteSeq Cockpit Edge** | 🔴 Не предусмотрено |
 | **OnSiteSeq Cockpit Desktop** | 🔴 Не предусмотрено |
-| **OnSiteSeq Cockpit Cloud** | 🟢 **Доступно** — капсула [CAPS-2026-00047](https://caps.onsiteseq.io/CAPS-2026-00047) |
+| **OnSiteSeq Cockpit Cloud** | 🟢 **Доступно** — капсула [CAPS-2026-00050](https://caps.onsiteseq.io/CAPS-2026-00050) |
 
 ---
 
@@ -57,5 +65,5 @@ permalink: /itc/
 
 * 📄 [Rücker G, Schwarzer G. Ranking treatments in frequentist network meta-analysis works without resampling methods. BMC Med Res Methodol. 2015;15:58](https://doi.org/10.1186/s12874-015-0060-8)
 * 📄 [Bucher HC et al. The results of direct and indirect treatment comparisons in meta-analysis of randomized controlled trials. J Clin Epidemiol. 1997;50(6):683–691](https://doi.org/10.1016/s0895-4356(97)00049-8)
-* 📄 [Карточка капсулы в реестре OnSiteSeq Caps](https://caps.onsiteseq.io/CAPS-2026-00047)
+* 📄 [Карточка капсулы в реестре OnSiteSeq Caps](https://caps.onsiteseq.io/CAPS-2026-00050)
 * 📄 [Сравнение с внешней контрольной группой (RWE-ATT) — соседняя капсула раздела](/rwe-iptw/)
