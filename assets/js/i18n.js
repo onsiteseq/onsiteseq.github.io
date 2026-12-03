@@ -921,31 +921,50 @@
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
     '<img src="/assets/images/logo/icon_alternaria_solani.svg" alt="Alternaria solani" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>Early Blight — Alternaria solani</h1>' +
-    '<p style="font-size:1.2em;color:#555">Metagenomic detection of early blight in potato and tomato with monitoring of rapidly evolving fungicide resistance</p></div><hr>' +
-    '<h2>🧬 Pipeline Description</h2>' +
-    '<p><em>Alternaria solani</em> is the causal agent of early blight (alternariosis) of potato and tomato. The pathogen infects leaves, stems and tubers, forming characteristic concentric lesions, and reduces yields of solanaceous crops every year. <em>A. solani</em> is a <strong>classic example of rapid evolution of fungicide resistance</strong>: resistance to strobilurins (QoI) spread through populations within just a few years after this class of products was introduced in the 2000s.</p>' +
-    '<p>Our pipeline performs <strong>nanopore metagenomic sequencing</strong> (mNGS) of affected leaf tissue and tubers. Within a few hours the agronomist receives confirmation of the pathogen species and a <strong>fungicide resistance profile</strong> — which is especially important for early blight, where applying strobilurins against a resistant population is useless and only accelerates the selection of resistant genotypes.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw data in <code>FASTQ</code> format after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: potato leaf/tuber homogenate, tomato leaves and fruits.</li>' +
-    '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — identified pathogen, quantitative abundance, fungicide resistance profile.</li></ul><hr>' +
-    av('dev', 'dev', 'none') + '<hr>' +
-    '<h2>🎯 Fungicide Resistance Markers</h2>' +
-    tbl(['Gene', 'Mutations', 'Fungicide (class)'], [
-      ['<strong>Cytb</strong> (cytochrome b)', 'F129L', 'Strobilurins / QoI (azoxystrobin, pyraclostrobin)'],
-      ['<strong>SdhB</strong>', 'H278R, H278Y', 'SDHI (boscalid, fluxapyroxad)'],
-      ['<strong>SdhC</strong>', 'H134R', 'SDHI (boscalid, fluxapyroxad)'],
-      ['<strong>SdhD</strong>', 'D123E', 'SDHI (boscalid, fluxapyroxad)']
-    ]) + '<hr>' +
-    '<h2>🌍 Global Context</h2>' +
-    '<ul><li><strong>Speed of evolution</strong> — the F129L mutation in cytochrome b spread through <em>A. solani</em> populations within a few years after the introduction of QoI fungicides in the 2000s.</li>' +
-    '<li><strong>Dual threat</strong> — following strobilurins, resistance to SDHI fungicides (boscalid, fluxapyroxad) is emerging under selection pressure.</li>' +
-    '<li><strong>Hosts</strong> — potato and tomato, key food crops; early blight is recorded annually in all growing regions.</li>' +
-    '<li><strong>Anti-resistance strategy</strong> — monitoring resistance markers makes it possible to rotate fungicide classes and preserve the effectiveness of the products.</li></ul><hr>' +
-    '<h2>🔬 Sources</h2>' +
-    '<ul><li>📄 <a href="https://www.frac.info/">FRAC — Fungicide Resistance Action Committee</a></li>' +
-    '<li>📄 <a href="http://www.phi-base.org/">PHI-base — pathogen-host interactions database</a></li>' +
-    '<li>📄 <a href="https://unite.ut.ee/">UNITE — ITS barcoding database for fungi and oomycetes</a></li>' +
-    '<li>📄 <a href="https://www.ncbi.nlm.nih.gov/taxonomy">NCBI Taxonomy — Alternaria solani</a></li></ul>';
-
+    '<p style="font-size:1.2em;color:#555">Research panel of SdhB/SdhC/SdhD/cytb and three species barcodes</p></div><hr>' +
+    '<h2>Prototype description</h2>' +
+    '<p><em>Alternaria solani</em> causes early blight of potato and tomato. Resistance monitoring requires alleles established for this species: cytb G143A from <em>A. alternata</em> literature must not be transferred by analogy, and an association alone is not a phenotype.</p>' +
+    '<p>A separate RUO prototype CAPS-147 is implemented in <a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">onsiteseq_agro</a>: <code>FASTQ → minimap2 → bcftools → amino-acid calls → JSON + HTML</code>. Exons and both strands are handled, codon changes are combined before translation, and mitochondrial cytb uses translation table 4.</p>' +
+    '<ul><li><strong>Input:</strong> <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>. ONT is the default; real controls for this version are Illumina WGS from isolates. Plant matrices, sample preparation and leaf/tuber mNGS are not validated.</li>' +
+    '<li><strong>Output:</strong> root and per-sample JSON, amino-acid TSV, species evidence and HTML in <code>results/archive/</code>, including depth, allele fraction and reasons for <code>NO-CALL</code>.</li>' +
+    '<li><strong>Not included:</strong> pathogen abundance, definitive species identification, phenotype confirmation or automatic fungicide recommendations.</li></ul>' +
+    '<p><strong>RUO. Research use only. Not for diagnosis or automatic treatment recommendations.</strong></p><hr>' +
+    '<h2>Availability</h2>' +
+    tbl(['Platform', 'Status'], [
+      ['<strong>Source Snakemake</strong>', 'RUO prototype implemented; 16 synthetic scenarios and four real samples completed the shared DAG'],
+      ['<strong>AMD64 Docker</strong>', 'Verified on A4H: two offline runs, 16 samples, 7/7 markers, 65 byte-identical files; no Harbor/Caps publication'],
+      ['<strong>OnSiteSeq Cockpit Edge</strong>', 'In development: no ARM64 image has been built on Jetson'],
+      ['<strong>OnSiteSeq Cockpit Desktop</strong>', 'In development'],
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', 'Not published']
+    ]) +
+    '<h2>Panel 0.1.0</h2>' +
+    tbl(['Target', 'Markers', 'Interpretation'], [
+      ['<strong>AsSdhB</strong>', 'H277Y/R in NL03003 = literature H278Y/R', 'SDHI-resistance alleles; no automatic phenotype prediction'],
+      ['<strong>AsSdhC</strong>', 'H134R', 'SDHI-resistance allele'],
+      ['<strong>AsSdhC</strong>', 'H134Q', 'Association only, not an established phenotype'],
+      ['<strong>AsSdhD</strong>', 'D123E, H133R', 'SDHI-resistance alleles'],
+      ['<strong>cytb</strong>', 'F129L: TTA or CTC', 'QoI; other leucine codons produce OTHER, not a positive call']
+    ]) +
+    '<p>NL03003 SdhB has 306 aa and residue <strong>H277</strong>; the same residue is called <strong>H278</strong> in the 307-aa Mallik reference. Both naming systems are preserved. I280V and N75S are excluded because evidence is insufficient.</p><hr>' +
+    '<h2>Cytb structure control</h2>' +
+    '<p>GI/GII mitochondrial genotypes with different intron-exon structures occur in <em>A. solani</em>. A SNP call against one continuous CDS is insufficient. F129L requires codon depth ≥30 and ≥90% coverage of the ±100 bp window at MAPQ ≥10 and BaseQ ≥13. A structural discontinuity produces <code>NO-CALL</code> and <code>STRUCTURE_REVIEW_REQUIRED</code>, even with high codon depth.</p>' +
+    '<p>This is a safeguard against false REF calls, not validated support for every GI/GII structure. Full structural support is tracked as <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-212/">CAPS-212</a>.</p><hr>' +
+    '<h2>Species control</h2>' +
+    '<p>GAPDH, RBP2 and TEF1 are compared across <em>A. solani</em>, <em>A. alternata</em>, <em>A. dauci</em> and <em>A. porri</em>. Each locus requires identity ≥0.97, coverage ≥0.90 and at least 10 reads. A research pass requires all three <em>A. solani</em> loci. Another best reference produces <code>SPECIES_REVIEW_REQUIRED</code>; if no locus passes, the result is <code>NO-CALL</code>, not a species call from noise.</p><hr>' +
+    '<h2>Verification</h2>' +
+    '<ul><li><strong>RefCheck: PASS, 57 checks, 0 mismatches, 0 not found</strong>. A deliberately wrong H278Y in NL03003 coordinates is rejected: the observed residue is 277.</li>' +
+    '<li>The synthetic set covers all seven positive markers, another leucine codon, low depth, random input, three related species and a cytb structural discontinuity. Two runs check 112 states per run and 65 byte-identical files.</li>' +
+    '<li>Real DE_NM011 confirms SdhB H277Y at depth 96 and AF 0.980. DE_NM006/DE_NM007 have insufficient depth at some codons and therefore NO-CALL.</li>' +
+    '<li>Real <em>A. alternata</em> passes all three of its barcodes; the best reference is A_alternata, the status is SPECIES_REVIEW_REQUIRED, and no <em>A. solani</em> marker is called.</li>' +
+    '<li>DE_NM006 has F129L codon depth 169 but only 55.2% structural-window coverage: the result is NO-CALL, not REF or a promised QoI call.</li></ul>' +
+    '<p>Synthetic reads do not replace real ONT validation. Public isolates have incomplete matched phenotypes; panel PPV is not measured. Species flags and genotypes do not replace culture, phenotypic assays or independent field validation.</p><hr>' +
+    '<h2>Primary sources</h2>' +
+    '<ul><li><a href="https://pubmed.ncbi.nlm.nih.gov/23901829/">SdhB and SDHI in A. solani</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/30673534/">Field QoI/SDHI alleles and SdhC H134Q</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/31545700/">SdhB/SdhC/SdhD and SDHI sensitivity</a></li>' +
+    '<li><a href="https://hereditasjournal.biomedcentral.com/articles/10.1186/s41065-016-0014-0">cytb F129L and mitochondrial genotypes</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/16688790/">cytb structure and QoI resistance</a></li>' +
+    '<li><a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">OnSiteSeq Agro implementation</a> · <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-147/">CAPS-147</a></li></ul>';
   /* ── botrytis-cinerea ── */
   EN['/botrytis-cinerea/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
@@ -6418,35 +6437,50 @@
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
     '<img src="/assets/images/logo/icon_alternaria_solani.svg" alt="茄链格孢 (Alternaria solani)" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>早疫病 — 茄链格孢 Alternaria solani</h1>' +
-    '<p style="font-size:1.2em;color:#555">马铃薯和番茄早疫病的宏基因组检测,监测快速进化的杀菌剂抗性</p></div><hr>' +
-    '<h2>🧬 流程说明</h2>' +
-    '<p>茄链格孢(<em>Alternaria solani</em>)是马铃薯和番茄早疫病(链格孢病)的病原。病原侵染叶片、茎和块茎,形成特征性的同心轮纹病斑,每年都降低茄科作物产量。茄链格孢是<strong>杀菌剂抗性快速进化的经典案例</strong>:2000 年代甲氧基丙烯酸酯类 (QoI) 杀菌剂引入后仅数年,抗性就在群体中扩散开来。</p>' +
-    '<p>我们的流程对感病叶片组织与块茎进行<strong>纳米孔宏基因组测序</strong> (mNGS)。数小时内农艺师即可获得病原种的确认与<strong>杀菌剂抗性谱</strong> — 这对早疫病尤为重要:对抗性群体喷施甲氧基丙烯酸酯类毫无作用,只会加速抗性基因型的选择。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:马铃薯叶片/块茎匀浆、番茄叶片与果实。</li>' +
-    '<li><strong>📤 输出:</strong> 面向农艺师的仅供研究使用 (RUO) HTML 报告 — 鉴定出的病原、定量丰度、杀菌剂抗性谱。</li></ul><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    tbl(['平台', '可用状态'], [
-      ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🔴 不可用']
-    ]) + '<hr>' +
-    '<h2>🎯 杀菌剂抗性标志物</h2>' +
-    tbl(['基因', '突变', '杀菌剂(类别)'], [
-      ['<strong>Cytb</strong>(细胞色素 b)', 'F129L', '甲氧基丙烯酸酯类 / QoI(嘧菌酯、吡唑醚菌酯)'],
-      ['<strong>SdhB</strong>', 'H278R、H278Y', 'SDHI(啶酰菌胺、氟唑菌酰胺)'],
-      ['<strong>SdhC</strong>', 'H134R', 'SDHI(啶酰菌胺、氟唑菌酰胺)'],
-      ['<strong>SdhD</strong>', 'D123E', 'SDHI(啶酰菌胺、氟唑菌酰胺)']
-    ]) + '<hr>' +
-    '<h2>🌍 全球背景</h2>' +
-    '<ul><li><strong>进化速度</strong> — 2000 年代 QoI 杀菌剂引入后,细胞色素 b 的 F129L 突变在数年内就在茄链格孢群体中扩散。</li>' +
-    '<li><strong>双重威胁</strong> — 继甲氧基丙烯酸酯类之后,在选择压力下正在出现对 SDHI 杀菌剂(啶酰菌胺、氟唑菌酰胺)的抗性。</li>' +
-    '<li><strong>寄主</strong> — 马铃薯和番茄等关键粮食作物;早疫病每年在所有种植区均有记录。</li>' +
-    '<li><strong>抗性治理策略</strong> — 监测抗性标志物可轮换杀菌剂类别,保持药剂的有效性。</li></ul><hr>' +
-    '<h2>🔬 参考来源</h2>' +
-    '<ul><li>📄 <a href="https://www.frac.info/">FRAC — 杀菌剂抗性行动委员会</a></li>' +
-    '<li>📄 <a href="http://www.phi-base.org/">PHI-base — 病原-宿主互作数据库</a></li>' +
-    '<li>📄 <a href="https://unite.ut.ee/">UNITE — 真菌与卵菌 ITS 条形码数据库</a></li>' +
-    '<li>📄 <a href="https://www.ncbi.nlm.nih.gov/taxonomy">NCBI Taxonomy — Alternaria solani</a></li></ul>';
+    '<p style="font-size:1.2em;color:#555">SdhB/SdhC/SdhD/cytb 与三个菌种条形码的科研面板</p></div><hr>' +
+    '<h2>原型说明</h2>' +
+    '<p>茄链格孢(<em>Alternaria solani</em>)是马铃薯和番茄早疫病的病原。抗性监测必须使用在本物种中得到证实的等位基因:不能照搬互链格孢文献中的 cytb G143A,也不能把单纯的相关性当作表型。</p>' +
+    '<p>独立的 RUO 原型 CAPS-147 已在 <a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">onsiteseq_agro</a> 中实现:<code>FASTQ → minimap2 → bcftools → 氨基酸变异 → JSON + HTML</code>。翻译时考虑外显子和两条链,合并同一密码子内的变化;线粒体 cytb 使用第 4 套遗传密码。</p>' +
+    '<ul><li><strong>输入:</strong><code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>。默认使用 ONT 比对模式;本版本真实对照为分离株的 Illumina WGS。植物基质、样本前处理以及叶片/块茎 mNGS 尚未验证。</li>' +
+    '<li><strong>输出:</strong>总体与单样本 JSON、氨基酸变异 TSV、菌种证据以及 <code>results/archive/</code> 中的 HTML,保留深度、等位基因比例和 <code>NO-CALL</code> 的原因。</li>' +
+    '<li><strong>不包括:</strong>病原定量丰度、最终物种鉴定、表型确认或自动杀菌剂建议。</li></ul>' +
+    '<p><strong>仅供科研使用 (RUO)。不用于诊断或自动生成处理建议。</strong></p><hr>' +
+    '<h2>产品可用性</h2>' +
+    tbl(['平台', '状态'], [
+      ['<strong>源代码 Snakemake</strong>', 'RUO 原型已实现;16 个合成场景和四个真实样本已完成同一 DAG'],
+      ['<strong>AMD64 Docker</strong>', '已在 A4H 验证:两次离线运行、16 个样本、7/7 个标志物、65 个逐字节一致的文件;不发布到 Harbor/Caps'],
+      ['<strong>OnSiteSeq Cockpit Edge</strong>', '开发中:尚未在 Jetson 构建 ARM64 镜像'],
+      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '开发中'],
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '尚未发布']
+    ]) +
+    '<h2>面板 0.1.0</h2>' +
+    tbl(['靶标', '标志物', '解释'], [
+      ['<strong>AsSdhB</strong>', 'NL03003 的 H277Y/R = 文献 H278Y/R', 'SDHI 抗性等位基因;不自动预测表型'],
+      ['<strong>AsSdhC</strong>', 'H134R', 'SDHI 抗性等位基因'],
+      ['<strong>AsSdhC</strong>', 'H134Q', '仅为相关性,不是已证实的表型'],
+      ['<strong>AsSdhD</strong>', 'D123E、H133R', 'SDHI 抗性等位基因'],
+      ['<strong>cytb</strong>', 'F129L:TTA 或 CTC', 'QoI;其他亮氨酸密码子给出 OTHER,而不是阳性结果']
+    ]) +
+    '<p>NL03003 的 SdhB 含 306 个氨基酸,目标残基为 <strong>H277</strong>;在含 307 个氨基酸的 Mallik 参考蛋白中,同一残基称为 <strong>H278</strong>。面板保留两种编号。I280V 和 N75S 因证据不足而未纳入。</p><hr>' +
+    '<h2>cytb 结构控制</h2>' +
+    '<p>茄链格孢存在内含子-外显子结构不同的 GI/GII 线粒体基因型,因此只按一条连续 CDS 调用 SNP 并不充分。F129L 要求密码子深度 ≥30,且在 MAPQ ≥10、BaseQ ≥13 时,±100 bp 窗口的覆盖率 ≥90%。结构不连续时,即使密码子深度很高,也给出 <code>NO-CALL</code> 和 <code>STRUCTURE_REVIEW_REQUIRED</code>。</p>' +
+    '<p>这是防止错误 REF 的安全措施,并不表示所有 GI/GII 结构都已验证。完整结构支持见 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-212/">CAPS-212</a>。</p><hr>' +
+    '<h2>菌种控制</h2>' +
+    '<p>比较茄链格孢、互链格孢、胡萝卜链格孢和葱链格孢的 GAPDH、RBP2、TEF1。每个位点要求 identity ≥0.97、coverage ≥0.90 且至少 10 条读段。科研通过需要全部三个茄链格孢位点达标。其他最近参考给出 <code>SPECIES_REVIEW_REQUIRED</code>;没有合格位点时给出 <code>NO-CALL</code>,而不是根据噪声判断菌种。</p><hr>' +
+    '<h2>验证</h2>' +
+    '<ul><li><strong>RefCheck:PASS,57 项检查,0 个不匹配,0 个未找到</strong>。故意写错的 NL03003 H278Y 会被拒绝:实际残基为 277。</li>' +
+    '<li>合成集覆盖全部七个阳性标志物、另一种亮氨酸密码子、低深度、随机输入、三个近缘种和 cytb 结构不连续。两次运行各检查 112 个标志物状态,并比较 65 个逐字节一致的文件。</li>' +
+    '<li>真实 DE_NM011 确认 SdhB H277Y,深度为 96,AF 为 0.980。DE_NM006/DE_NM007 的部分密码子深度不足,因此为 NO-CALL。</li>' +
+    '<li>真实互链格孢的三个自身条形码均达标;最近参考为 A_alternata,状态为 SPECIES_REVIEW_REQUIRED,不调用茄链格孢标志物。</li>' +
+    '<li>DE_NM006 的 F129L 密码子深度为 169,但结构窗口覆盖率仅为 55.2%:结果为 NO-CALL,而不是 REF 或承诺的 QoI 结论。</li></ul>' +
+    '<p>合成读段不能替代真实 ONT 验证。公开分离株的配套表型不完整,尚未测定面板阳性预测值。菌种标志和基因型不能替代培养、表型试验和独立田间验证。</p><hr>' +
+    '<h2>主要来源</h2>' +
+    '<ul><li><a href="https://pubmed.ncbi.nlm.nih.gov/23901829/">茄链格孢 SdhB 与 SDHI</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/30673534/">田间 QoI/SDHI 等位基因与 SdhC H134Q</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/31545700/">SdhB/SdhC/SdhD 与 SDHI 敏感性</a></li>' +
+    '<li><a href="https://hereditasjournal.biomedcentral.com/articles/10.1186/s41065-016-0014-0">cytb F129L 与线粒体基因型</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/16688790/">cytb 结构与 QoI 抗性</a></li>' +
+    '<li><a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">OnSiteSeq Agro 实现</a> · <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-147/">CAPS-147</a></li></ul>';
 
   /* ── 灰霉病 (botrytis-cinerea) ── */
   ZH['/botrytis-cinerea/'] =
@@ -8951,7 +8985,7 @@
       'phytophthora-sojae': ['Soybean Root Rot (Phytophthora sojae)', 'Soybean root and stem rot — species detection and research on race and resistance markers'],
       'fusarium-oxysporum': ['Fusarium Wilt (Fusarium oxysporum)', 'Wilt of tomato, cucumber and other crops — validated markers for specialised forms and resistance'],
       'fusarium-graminearum': ['Fusarium Head Blight (Fusarium graminearum)', 'Head blight of wheat and barley — TRI genetic chemotype and resistance markers under verification'],
-      'alternaria-solani': ['Early Blight (Alternaria solani)', 'Early blight of potato and tomato — species differentiation and QoI/SDHI markers under verification'],
+      'alternaria-solani': ['Early Blight (Alternaria solani)', 'Six SDHI alleles, cytb F129L and structural NO-CALL — AMD64 RUO prototype, offline verified; Jetson ARM64 ahead'],
       'botrytis-cinerea': ['Grey Mould (Botrytis cinerea)', '17 nuclear markers plus cytb G143A with intron and heteroplasmy — AMD64 RUO capsule CAPS-2026-00045, active and cloud-amd64 verified; Jetson ARM64 ahead'],
       'pythium': ['Pythium spp.', 'Root rots and damping-off — target species, differentiation from Fusarium/Rhizoctonia and resistance-marker verification'],
       'plasmopara-viticola': ['Grape Downy Mildew (Plasmopara viticola)', 'Downy mildew of grapevine — detection and research on QoI, CAA and phenylamide resistance markers'],
@@ -9065,7 +9099,7 @@
       'phytophthora-sojae': ['大豆根腐病(大豆疫霉)', '大豆根腐与茎腐病 — 菌种鉴定及生理小种和抗性标志物研究'],
       'fusarium-oxysporum': ['镰刀菌枯萎病(尖孢镰刀菌)', '番茄、黄瓜及其他作物枯萎病 — 经验证的专化型与抗性标志物'],
       'fusarium-graminearum': ['小麦赤霉病(禾谷镰刀菌)', '小麦和大麦赤霉病 — TRI 遗传化学型与待验证的抗性标志物'],
-      'alternaria-solani': ['早疫病(茄链格孢)', '马铃薯和番茄早疫病 — 菌种鉴别与待验证的 QoI/SDHI 抗性标志物'],
+      'alternaria-solani': ['早疫病(茄链格孢)', '六个 SDHI 等位基因、cytb F129L 与结构性 NO-CALL — AMD64 RUO 原型,离线验证通过;Jetson ARM64 待构建'],
       'botrytis-cinerea': ['灰霉病(灰葡萄孢)', '17 个核基因标志物及 cytb G143A,含内含子和异质性分析 — AMD64 RUO 胶囊 CAPS-2026-00045,active 且 cloud-amd64 已验证;Jetson ARM64 待构建'],
       'pythium': ['腐霉属 (Pythium spp.)', '根腐病与幼苗猝倒病 — 目标菌种、与镰刀菌/丝核菌鉴别及抗性标志物验证'],
       'plasmopara-viticola': ['葡萄霜霉病(葡萄生单轴霉)', '葡萄霜霉病 — 病原检测及 QoI、CAA 和苯基酰胺类抗性标志物研究'],
