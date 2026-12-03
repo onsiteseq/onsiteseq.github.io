@@ -438,8 +438,7 @@
     '<h2>Data and Independent Validation</h2>' +
     '<p>The metadata audit produced exact per-isolate links for <strong>1,016 development candidates</strong> from the open Hong Kong 2025 Nanopore dataset and <strong>192 reserve candidates</strong> from the ESC 2024 dataset. The latter contains 188 Unicycler hybrid assemblies and four Flye long-read-only assemblies.</p>' +
     '<p>This is a <strong>metadata-only freeze</strong>, not an admitted independent reserve. Before graph construction, sequences and assemblies must be checked, truth independently adjudicated, shared and near clonal isolates excluded, and the reserve expanded. The target is at least 250 independent isolates after filtering for the preregistered error criterion; the current 188 hybrid assemblies are insufficient.</p>' +
-    '<p>A, B and the reconciled result will be evaluated separately. Errors will be reported together with no-call rates and target coverage, including unknown haplotypes, homologues, two-copy loci, low depth and plasmid loss during assembly. <strong>No real data from the Russian Nanoporus sequencer are available yet</strong>; ONT results and synthetic controls do not establish applicability to that instrument.</p>' +
-    '<p>Work packages: <a href="https://tasks.onsiteseq.io/onsiteseq/browse/PG-22/">PG-22, scope and audit</a>; <a href="https://tasks.onsiteseq.io/onsiteseq/browse/PG-24/">PG-24, independent reserve admission</a>; <a href="https://tasks.onsiteseq.io/onsiteseq/browse/PG-23/">PG-23, pack and computational contract</a>; <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-207/">CAPS-207, validation and release</a>.</p><hr>' +
+    '<hr>' +
     '<h2>Sources</h2><ul>' +
     '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12334759/">Hong Kong, 2025 — 1,016 E. coli isolates with Nanopore reads and research phenotype records</a></li>' +
     '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11024496/">ESC plasmids, 2024 — chromosomal and plasmid resistance context, long reads and hybrid assemblies</a></li>' +
@@ -492,8 +491,7 @@
     '<h2>数据与独立验证</h2>' +
     '<p>元数据审计已建立精确的逐分离株关联：香港 2025 开放 Nanopore 数据集中的 <strong>1,016 个开发候选</strong>，以及 ESC 2024 数据集中的 <strong>192 个储备候选</strong>。后者包括 188 个 Unicycler 混合组装和四个仅使用长读长的 Flye 组装。</p>' +
     '<p>目前仅<strong>冻结元数据</strong>，独立储备尚未获准使用。构建图之前必须检查序列和组装、独立裁定真值、排除共同及近缘克隆，并扩充储备。按预注册误差标准，过滤后目标为至少 250 个独立分离株；现有 188 个混合组装不足。</p>' +
-    '<p>A、B 和协调结果将分别评估；错误将与无法判定比例和靶标完整度一起报告，并覆盖未知单倍型、同源基因、双拷贝、低深度及组装丢失质粒等情形。<strong>目前尚无国产 Nanoporus 测序仪的真实数据</strong>；ONT 结果和合成对照不能证明对该仪器的适用性。</p>' +
-    '<p>工作包：<a href="https://tasks.onsiteseq.io/onsiteseq/browse/PG-22/">PG-22 范围与审计</a>；<a href="https://tasks.onsiteseq.io/onsiteseq/browse/PG-24/">PG-24 独立储备准入</a>；<a href="https://tasks.onsiteseq.io/onsiteseq/browse/PG-23/">PG-23 包与计算契约</a>；<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-207/">CAPS-207 验证与发布</a>。</p><hr>' +
+    '<hr>' +
     '<h2>来源</h2><ul>' +
     '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12334759/">香港，2025 — 1,016 个大肠杆菌分离株的 Nanopore 读段和研究性表型记录</a></li>' +
     '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11024496/">ESC 质粒，2024 — 染色体与质粒耐药背景、长读长和混合组装</a></li>' +
