@@ -393,6 +393,115 @@
     '<li>📄 <a href="https://www.who.int/initiatives/cervical-cancer-elimination-initiative">WHO: Cervical cancer elimination initiative</a></li>' +
     '<li>📄 <a href="https://portal.gdc.cancer.gov/projects/TCGA-CESC">TCGA-CESC — Cervical Squamous Cell Carcinoma (GDC)</a></li></ul>';
 
+  /* ── E. COLI ── */
+  EN['/ecoli/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
+    '<img src="/assets/images/logo/icon_ecoli.svg" alt="Escherichia coli" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>Pangenomic Resistance-Mechanism Profile of <em>Escherichia coli</em></h1>' +
+    '<p style="font-size:1.2em;color:#555">Chromosomal variants, acquired genes and plasmid context of a single isolate, with every call checked against the reads</p></div><hr>' +
+    '<h2>About the Project</h2>' +
+    '<p><em>Escherichia coli</em> includes commensal and pathogenic lineages. Antibiotic resistance can arise from chromosomal and regulatory changes as well as acquired determinants carried by plasmids. Research interpretation therefore needs the exact variant, copy number, genomic context and strength of evidence, not just a list of gene names.</p>' +
+    '<p><strong>OnSiteSeq EC</strong> is a capsule in development for long-read analysis of a single <em>E. coli</em> isolate. Its main workflow uses graphs of observed variants at individual loci rather than one linear reference or a single whole-species genome graph. A supplementary assembly workflow searches beyond the predefined panel.</p>' +
+    '<ul><li><strong>Input:</strong> long-read <code>FASTQ</code> from one <em>E. coli</em> isolate. Mixed cultures, metagenomic samples and unconfirmed species are outside the first release.</li>' +
+    '<li><strong>Output:</strong> a research-use-only profile of genetic resistance mechanisms: family, allele or catalogued variant, evidence-based drug association, read support, investigated scope and reasons for no-call.</li>' +
+    '<li><strong>Not included:</strong> measured MIC, clinical S/I/R categories or treatment recommendations. Absence of a known mechanism does not prove susceptibility.</li></ul><hr>' +
+    '<h2>Development Status</h2>' +
+    '<p>The project is <strong>in development</strong>. Architecture and open-data metadata audits are complete, with eight core and five exploratory profile modules defined. The dedicated <em>E. coli</em> pangenome pack, new Arbiter schema, container image and independent validation are not ready.</p>' +
+    tbl(['Platform', 'Status'], [
+      ['<strong>OnSiteSeq Cockpit Edge</strong>', 'Dedicated capsule not published'],
+      ['<strong>OnSiteSeq Cockpit Desktop</strong>', 'Dedicated capsule not published'],
+      ['<strong>OnSiteSeq Cockpit Cloud</strong>', 'Dedicated capsule not published; broad per-isolate search is available as reusable Engine A, <a href="https://caps.onsiteseq.io/CAPS-2026-00048">CAPS-2026-00048</a>']
+    ]) +
+    '<p><em>E. coli</em> support in general Engine A means an MG1655 reference, Achtman MLST scheme and the AMRFinderPlus <code>Escherichia</code> organism setting. It is neither independent validation of a species-specific profile nor an antibiogram prediction.</p><hr>' +
+    '<h2>One Capsule, Three Internal Workflows</h2>' +
+    '<ol><li><strong>Input control:</strong> read integrity, data fitness and species checks. Differentiation between <em>E. coli</em> and closely related <em>Shigella</em> requires explicit assessment.</li>' +
+    '<li><strong>B-Ecoli, the main pangenomic workflow:</strong> graphs for chromosomal loci, regulatory regions and acquired families; selection of an observed haplotype and verification against reads.</li>' +
+    '<li><strong>A, supplementary broad search:</strong> assembly, species identification, MLST and AMRFinderPlus. Findings outside panel B are retained and explicitly labelled as assembly-based rather than graph-confirmed.</li>' +
+    '<li><strong>Arbiter with an E. coli profile:</strong> reconciliation, no conclusion on conflict, links to source calls and a reproducible log. Agreement between engines using the same knowledge base is not independent truth.</li></ol>' +
+    '<p>Reused components are Engine A 0.5.0 (<a href="https://caps.onsiteseq.io/CAPS-2026-00048">CAPS-2026-00048</a>), graph Engine B 0.4.1 (<a href="https://caps.onsiteseq.io/CAPS-2026-00027">CAPS-2026-00027</a>) and Arbiter 0.2.1 (<a href="https://caps.onsiteseq.io/CAPS-2026-00028">CAPS-2026-00028</a>). The published B panel targets <em>Klebsiella pneumoniae</em>; changing its reference alone does not make it an <em>E. coli</em> panel.</p><hr>' +
+    '<h2>Planned Profile</h2>' +
+    '<p>Eight core modules define the intended first-release scope. This is a design, not an approved interpretation catalogue: every determinant-to-drug association requires a separately checked source.</p>' +
+    tbl(['Module', 'Targets', 'Interpretation boundary'], [
+      ['<strong>Acquired beta-lactamases</strong>', 'Families and alleles including CTX-M/TEM/SHV, carbapenemases and acquired AmpC', 'Confirmed gene, family or allele; no automatic S/I/R'],
+      ['<strong>ampC regulation</strong>', 'Chromosomal <em>ampC</em> and catalogued regulatory variants', 'Natural <em>ampC</em> presence is not resistance; a variant does not prove expression'],
+      ['<strong>Chromosomal quinolone mechanisms</strong>', '<em>gyrA</em>, <em>gyrB</em>, <em>parC</em>, <em>parE</em>', 'Catalogued variant or no catalogued variant on a callable target'],
+      ['<strong>Acquired quinolone mechanisms</strong>', 'Catalogue-supported determinants', 'Mechanism evidence, not an MIC level'],
+      ['<strong>Aminoglycosides</strong>', 'Modifying enzymes and rRNA methylases', 'Drug-specific associations only, not class-wide conclusions'],
+      ['<strong>Trimethoprim/sulfamethoxazole</strong>', '<em>dfr</em> and <em>sul</em> families', 'Separate evidence for each component'],
+      ['<strong>Tetracyclines</strong>', 'Acquired determinants and supported variants', 'Mechanism profile without a susceptibility claim'],
+      ['<strong>Phenicols</strong>', 'Acquired chloramphenicol determinants', 'Verified determinant-to-drug association']
+    ]) +
+    '<p>Five exploratory modules cover <em>ompC/ompF</em> porins, the <em>blaTEM</em> regulatory context, nitrofurantoin, fosfomycin and colistin. They do not promise a complete phenotype without dedicated evidence and controls.</p><hr>' +
+    '<h2>Evidence Without False Certainty</h2>' +
+    '<p>The report must distinguish a confirmed determinant, family-level signal without a reliable allele, difference from known haplotypes, a callable target without a catalogued variant, insufficient data, a target outside the panel and conflicting workflows.</p>' +
+    '<ul><li>Low coverage of an acquired locus does not automatically become <code>absent</code>.</li><li>An empty findings list is not proof of absence.</li><li>An unresolved target is not labelled wild type.</li><li>Each result retains pack version and hash, sequence provenance, depth, allele support, copy status, no-call reason and the source of the drug association.</li></ul><hr>' +
+    '<h2>Data and Independent Validation</h2>' +
+    '<p>The metadata audit produced exact per-isolate links for <strong>1,016 development candidates</strong> from the open Hong Kong 2025 Nanopore dataset and <strong>192 reserve candidates</strong> from the ESC 2024 dataset. The latter contains 188 Unicycler hybrid assemblies and four Flye long-read-only assemblies.</p>' +
+    '<p>This is a <strong>metadata-only freeze</strong>, not an admitted independent reserve. Before graph construction, sequences and assemblies must be checked, truth independently adjudicated, shared and near clonal isolates excluded, and the reserve expanded. The target is at least 250 independent isolates after filtering for the preregistered error criterion; the current 188 hybrid assemblies are insufficient.</p>' +
+    '<p>A, B and the reconciled result will be evaluated separately. Errors will be reported together with no-call rates and target coverage, including unknown haplotypes, homologues, two-copy loci, low depth and plasmid loss during assembly. <strong>No real data from the Russian Nanoporus sequencer are available yet</strong>; ONT results and synthetic controls do not establish applicability to that instrument.</p>' +
+    '<p>Work packages: <a href="https://tasks.onsiteseq.io/onsiteseq/browse/PG-22/">PG-22, scope and audit</a>; <a href="https://tasks.onsiteseq.io/onsiteseq/browse/PG-24/">PG-24, independent reserve admission</a>; <a href="https://tasks.onsiteseq.io/onsiteseq/browse/PG-23/">PG-23, pack and computational contract</a>; <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-207/">CAPS-207, validation and release</a>.</p><hr>' +
+    '<h2>Sources</h2><ul>' +
+    '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12334759/">Hong Kong, 2025 — 1,016 E. coli isolates with Nanopore reads and research phenotype records</a></li>' +
+    '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11024496/">ESC plasmids, 2024 — chromosomal and plasmid resistance context, long reads and hybrid assemblies</a></li>' +
+    '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6310291/">Moradigaravand et al., 2018 — pangenomic study of E. coli resistance</a></li>' +
+    '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7662176/">ResFinder 4.0 — genetic determinants, ECOFFs and clinical breakpoints</a></li>' +
+    '<li><a href="https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/AMRFinder/">NCBI AMRFinderPlus</a></li></ul>' +
+    '<p><strong>Research use only (RUO). Not for diagnosis.</strong> A genetic profile does not replace phenotypic susceptibility testing, MIC measurement or clinical interpretation.</p>';
+
+  ZH['/ecoli/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
+    '<img src="/assets/images/logo/icon_ecoli.svg" alt="Escherichia coli" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>大肠杆菌泛基因组耐药机制谱</h1>' +
+    '<p style="font-size:1.2em;color:#555">分析单个分离株的染色体变异、获得性基因和质粒背景，并以读段核验每次判定</p></div><hr>' +
+    '<h2>项目简介</h2>' +
+    '<p><em>Escherichia coli</em> 包括共生和致病谱系。抗生素耐药性既可来自染色体及调控区域的变化，也可来自质粒携带的获得性决定因子。因此，研究性解读不仅需要基因名称，还需要具体变异、拷贝数、基因组背景和证据强度。</p>' +
+    '<p><strong>OnSiteSeq EC</strong> 是正在开发的长读长单个大肠杆菌分离株分析胶囊。主流程采用各个位点已观察变异的图，而非单一线性参考或全物种的单一全基因组图；辅助组装流程负责搜索预定面板之外的机制。</p>' +
+    '<ul><li><strong>输入：</strong>单个大肠杆菌分离株的长读长 <code>FASTQ</code>。首个版本不支持混合培养、宏基因组样本或菌种未确认的数据。</li>' +
+    '<li><strong>输出：</strong>仅供研究使用的遗传耐药机制谱，包括基因家族、等位基因或目录变异、有来源的药物关联、读段支持、已研究范围和无法判定的原因。</li>' +
+    '<li><strong>不包括：</strong>实测 MIC、临床 S/I/R 分类或治疗建议。未发现已知机制并不等于敏感。</li></ul><hr>' +
+    '<h2>开发状态</h2>' +
+    '<p>项目<strong>正在开发</strong>。架构调研和开放数据元数据审计已完成，确定了八个核心模块和五个探索模块。专用大肠杆菌泛基因组包、新仲裁器模式、容器镜像及独立验证尚未完成。</p>' +
+    tbl(['平台', '状态'], [
+      ['<strong>OnSiteSeq Cockpit Edge</strong>', '专用胶囊尚未发布'],
+      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '专用胶囊尚未发布'],
+      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '专用胶囊尚未发布；可复用引擎 A <a href="https://caps.onsiteseq.io/CAPS-2026-00048">CAPS-2026-00048</a> 提供分离株广泛搜索']
+    ]) +
+    '<p>通用引擎 A 对大肠杆菌的支持包括 MG1655 参考、Achtman MLST 方案和 AMRFinderPlus 的 <code>Escherichia</code> 设置。这不等同于物种专用 profile 的独立验证，也不是抗生素敏感性预测。</p><hr>' +
+    '<h2>一个胶囊，三条内部流程</h2>' +
+    '<ol><li><strong>输入检查：</strong>读段完整性、数据适用性和菌种核验；大肠杆菌与近缘志贺菌的区分需要单独评估。</li>' +
+    '<li><strong>B-Ecoli 主泛基因组流程：</strong>为染色体位点、调控区和获得性家族建立图，选择已观察单倍型并以读段验证。</li>' +
+    '<li><strong>A 辅助广泛搜索：</strong>组装、菌种鉴定、MLST 和 AMRFinderPlus。面板 B 之外的发现会保留，并明确标为组装结果而非图确认结果。</li>' +
+    '<li><strong>大肠杆菌专用仲裁器：</strong>协调证据、冲突时不作结论、链接原始判定并保存可复现日志。共用知识库的两个引擎一致，不构成独立真值。</li></ol>' +
+    '<p>复用组件为引擎 A 0.5.0（<a href="https://caps.onsiteseq.io/CAPS-2026-00048">CAPS-2026-00048</a>）、图引擎 B 0.4.1（<a href="https://caps.onsiteseq.io/CAPS-2026-00027">CAPS-2026-00027</a>）和仲裁器 0.2.1（<a href="https://caps.onsiteseq.io/CAPS-2026-00028">CAPS-2026-00028</a>）。已发布的 B 面板针对肺炎克雷伯菌，仅更换参考不能将其变为大肠杆菌面板。</p><hr>' +
+    '<h2>计划的 profile</h2>' +
+    '<p>八个核心模块界定首个版本的范围。这是设计方案，并非已批准的解释目录；每项“决定因子—药物”关联都必须有独立核查的来源。</p>' +
+    tbl(['模块', '目标', '解释边界'], [
+      ['<strong>获得性 β-内酰胺酶</strong>', '包括 CTX-M/TEM/SHV、碳青霉烯酶和获得性 AmpC 的家族与等位基因', '确认基因、家族或等位基因；不自动给出 S/I/R'],
+      ['<strong>ampC 调控</strong>', '染色体 <em>ampC</em> 及目录中的调控变异', '天然存在 ampC 不等于耐药；变异不证明表达'],
+      ['<strong>染色体喹诺酮机制</strong>', '<em>gyrA</em>、<em>gyrB</em>、<em>parC</em>、<em>parE</em>', '目录变异，或可判定靶标上无目录变异'],
+      ['<strong>获得性喹诺酮机制</strong>', '目录支持的决定因子', '机制证据，而非 MIC 水平'],
+      ['<strong>氨基糖苷类</strong>', '修饰酶和 rRNA 甲基化酶', '仅限具体药物关联，不外推至整个类别'],
+      ['<strong>甲氧苄啶/磺胺甲噁唑</strong>', '<em>dfr</em> 和 <em>sul</em> 家族', '分别提供两种成分的证据'],
+      ['<strong>四环素类</strong>', '获得性决定因子及支持的变异', '机制谱，不作敏感性结论'],
+      ['<strong>酰胺醇类</strong>', '获得性氯霉素决定因子', '经核验的决定因子—药物关联']
+    ]) +
+    '<p>五个探索模块涉及 <em>ompC/ompF</em> 孔蛋白、<em>blaTEM</em> 调控背景、呋喃妥因、磷霉素和黏菌素。没有专门证据和对照时，不承诺完整表型答案。</p><hr>' +
+    '<h2>避免虚假确定性</h2>' +
+    '<p>报告必须区分已确认决定因子、无法可靠确定等位基因的家族信号、不同于已知单倍型、可判定靶标无目录变异、数据不足、靶标在面板之外以及流程冲突。</p>' +
+    '<ul><li>获得性位点覆盖度低不会自动变为 <code>absent</code>。</li><li>空发现列表不是不存在的证据。</li><li>未解决的靶标不会标为野生型。</li><li>每项结果保留包版本和哈希、序列来源、深度、等位基因支持、拷贝状态、无法判定原因及药物关联来源。</li></ul><hr>' +
+    '<h2>数据与独立验证</h2>' +
+    '<p>元数据审计已建立精确的逐分离株关联：香港 2025 开放 Nanopore 数据集中的 <strong>1,016 个开发候选</strong>，以及 ESC 2024 数据集中的 <strong>192 个储备候选</strong>。后者包括 188 个 Unicycler 混合组装和四个仅使用长读长的 Flye 组装。</p>' +
+    '<p>目前仅<strong>冻结元数据</strong>，独立储备尚未获准使用。构建图之前必须检查序列和组装、独立裁定真值、排除共同及近缘克隆，并扩充储备。按预注册误差标准，过滤后目标为至少 250 个独立分离株；现有 188 个混合组装不足。</p>' +
+    '<p>A、B 和协调结果将分别评估；错误将与无法判定比例和靶标完整度一起报告，并覆盖未知单倍型、同源基因、双拷贝、低深度及组装丢失质粒等情形。<strong>目前尚无国产 Nanoporus 测序仪的真实数据</strong>；ONT 结果和合成对照不能证明对该仪器的适用性。</p>' +
+    '<p>工作包：<a href="https://tasks.onsiteseq.io/onsiteseq/browse/PG-22/">PG-22 范围与审计</a>；<a href="https://tasks.onsiteseq.io/onsiteseq/browse/PG-24/">PG-24 独立储备准入</a>；<a href="https://tasks.onsiteseq.io/onsiteseq/browse/PG-23/">PG-23 包与计算契约</a>；<a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-207/">CAPS-207 验证与发布</a>。</p><hr>' +
+    '<h2>来源</h2><ul>' +
+    '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12334759/">香港，2025 — 1,016 个大肠杆菌分离株的 Nanopore 读段和研究性表型记录</a></li>' +
+    '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11024496/">ESC 质粒，2024 — 染色体与质粒耐药背景、长读长和混合组装</a></li>' +
+    '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6310291/">Moradigaravand 等，2018 — 大肠杆菌耐药性泛基因组研究</a></li>' +
+    '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7662176/">ResFinder 4.0 — 遗传决定因子、ECOFF 与临床折点</a></li>' +
+    '<li><a href="https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/AMRFinder/">NCBI AMRFinderPlus</a></li></ul>' +
+    '<p><strong>仅供研究使用（RUO），不可用于诊断。</strong>遗传谱不能替代表型药敏试验、MIC 测量或临床解释。</p>';
+
   /* ── GONORRHOEAE ── */
   EN['/gonorrhoeae/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
@@ -8792,6 +8901,7 @@
       'syphilis':     ['Syphilis (T. pallidum)', 'Macrolide resistance determination and genotyping of Treponema pallidum'],
       'acinetobacter': ['Acinetobacter baumannii (CRAB)', 'Complete AMR profile and carbapenemase detection (OXA-23, NDM, VIM) — WHO priority "critical" pathogen, the main ICU threat. In the cloud, per isolate — capsule CAPS-2026-00026, ISAba1 promoter insertions not covered.'],
       'pseudomonas':  ['Pseudomonas aeruginosa (CRPA)', 'Complete AMR profile, MBL (VIM, NDM) and efflux pump (MexAB) detection — a master of adaptation, key pathogen of ICUs and cystic fibrosis. In the cloud: per isolate — capsule CAPS-2026-00026, per assembly — CAPS-2026-00044 (oprD, efflux, AmpC: loss of function and IS insertions).'],
+      'ecoli':        ['Escherichia coli', 'Pangenomic resistance-mechanism profile of a single isolate: chromosomal variants, acquired genes and plasmid context verified against reads. Capsule in development (RUO); no automatic S/I/R calls.'],
       'chlamydia':    ['Chlamydia (C. trachomatis)', 'Serovar (A–L) genotyping and macrolide/fluoroquinolone resistance determination — the most common bacterial STI in the world'],
       'albicans':     ['Candida albicans', 'Azole (ERG11, TAC1, efflux) and echinocandin (FKS1) resistance + aneuploidies (isochromosome 5L) — SNV, CNV and structural variants in a single long-read run'],
       'auris':        ['Candida auris Superbug', 'Molecular identification (phenotyping gets it wrong), clade I–VI determination, MDR profile and SNP tracking of nosocomial outbreaks'],
@@ -8912,6 +9022,7 @@
       'syphilis': ['梅毒 (梅毒螺旋体)', '梅毒螺旋体大环内酯类耐药性检测与基因分型'],
       'acinetobacter': ['鲍曼不动杆菌 (CRAB)', '完整 AMR 谱与碳青霉烯酶检测 (OXA-23、NDM、VIM) — WHO"危急"级别重点病原体,ICU 的首要威胁。云端按菌株分析:胶囊 CAPS-2026-00026,不含 ISAba1 启动子插入。'],
       'pseudomonas': ['铜绿假单胞菌 (CRPA)', '完整 AMR 谱、金属 β-内酰胺酶 (VIM、NDM) 与外排泵 (MexAB) 检测 — 适应性大师,ICU 与囊性纤维化的关键病原体。云端:按菌株 — 胶囊 CAPS-2026-00026,按组装序列 — CAPS-2026-00044(oprD、外排泵、AmpC:功能丧失与 IS 插入)。'],
+      'ecoli': ['大肠杆菌 (E. coli)', '单个分离株的泛基因组耐药机制谱：染色体变异、获得性耐药基因及质粒背景，并以读段核验。胶囊开发中（RUO），不自动给出 S/I/R。'],
       'chlamydia': ['衣原体感染 (沙眼衣原体)', '血清型 (A–L) 基因分型与大环内酯类/氟喹诺酮类耐药性检测 — 全球最常见的细菌性传播感染'],
       'albicans': ['白色念珠菌', '唑类(ERG11、TAC1、外排泵)与棘白菌素类(FKS1)耐药 + 非整倍体(5L 等臂染色体)— 长读长单次运行完成 SNV、CNV 与结构变异分析'],
       'auris': ['超级真菌耳念珠菌', '分子鉴定(表型易误判)、进化分支 I–VI 判定、MDR 谱与院内暴发的 SNP 追踪'],
