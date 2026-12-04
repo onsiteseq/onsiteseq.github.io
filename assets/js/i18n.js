@@ -8874,6 +8874,23 @@
   /* ════════════════════════════════════════════════════
      HOME PAGE TRANSLATIONS
   ════════════════════════════════════════════════════ */
+  EN['/sequence-search/'] =
+    '<h1>Sequence Search and Locus Extraction</h1><p>sequence.search 0.1.0 searches DNA assemblies with BLASTN nucleotide or TBLASTN protein queries. Alternatively, extract explicit coordinates or exact GFF3 IDs. Research use only: sequence similarity alone does not establish function, orthology or antimicrobial resistance.</p>' +
+    '<h2>Inputs and outputs</h2><p>Uncompressed assembly/query FASTA and manifest.json, or explicit regions/GFF3. Search requires declared identity and query-coverage thresholds. Outputs: local hits with identity, coverage, coordinates and strand; oriented DNA locus/context FASTA; raw HSPs, JSON/TSV, flags, questions and HTML. Output coordinates are zero-based, half-open; negative-strand locus and context are reverse-complemented.</p>' +
+    '<h2>Evidence, not a functional gene claim</h2><p>A candidate is one HSP or a conservative overlap group, not a proven biological copy. Coverage is not stitched across HSPs. Meeting query coverage does not prove an intact functional gene. A partial hit reaching a contig edge is possible truncation, not a proven deletion. Identical observed locus DNA does not prove identical whole genes, context or true copy number. No hit under the stated search conditions does not prove gene absence.</p>' +
+    '<p>TBLASTN coverage is in amino acids; subject coordinates and extracted FASTA are DNA. Subject genetic code is 1, 4 or 11, default 11. No splice-aware gene modelling or full-protein reconstruction. Exact GFF3 ID mode emits both the genomic span and concatenated selected segments; CDS phase is retained as metadata but not applied or translated.</p>' +
+    '<h2>Availability</h2>' + tbl(["Platform", "Status"], [["OnSiteSeq Cloud", "<a href=\"https://caps.onsiteseq.io/CAPS-2026-00058\">CAPS-2026-00058</a>, version 0.1.0, cloud-amd64 verified"], ["Edge / separate Desktop build", "Not published"]]) +
+    '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00058">Full input instructions</a> · <a href="https://cloud.onsiteseq.io/pipelines">Run in Cloud</a>.</p>' +
+    '<h2>Checks and limits</h2><p>51 mandatory real-BLAST unit/integration tests and a three-mode CLI smoke passed in the final network-disabled container. Known synthetic truth covers both strands, repeated/partial/edge loci, no-hit, GFF phase, codes 4/11 and malformed-input rejection. Computational testing only, not functional or clinical validation. Linear contigs; DNA queries at least 30 nt, protein at least 15 aa. No circular wrap, read-based copy number or AMR annotation. BLAST heuristics limit short/divergent searches.</p>';
+  ZH['/sequence-search/'] =
+    '<h1>序列搜索与位点提取</h1><p>sequence.search 0.1.0 使用 BLASTN 核酸查询或 TBLASTN 蛋白查询搜索 DNA 组装，也可按明确坐标或精确 GFF3 ID 提取。仅供研究：序列相似本身不证明功能、直系同源或抗菌药耐药性。</p>' +
+    '<h2>输入与输出</h2><p>未压缩的组装/查询 FASTA 与 manifest.json，或指定区间/GFF3。搜索必须明确 identity 与查询覆盖阈值。输出局部命中的一致性、覆盖度、坐标和链，定向 DNA 位点/侧翼 FASTA、原始 HSP、JSON/TSV、标志、问题及 HTML。结果坐标为零起点、左闭右开；负链位点和上下文整体反向互补。</p>' +
+    '<h2>证据不等于功能基因</h2><p>候选是一个 HSP 或保守的重叠组，不是已证实的生物学拷贝。不跨 HSP 拼接覆盖度。满足查询覆盖阈值不证明完整功能基因。到达 contig 边缘的部分命中仅表示可能截断，不证明缺失。相同的已观察位点 DNA 不证明整个基因、背景或真实拷贝数相同。指定条件下没有命中不证明基因不存在。</p>' +
+    '<p>TBLASTN 查询覆盖以氨基酸计，subject 坐标和提取 FASTA 为 DNA。subject 遗传密码选择 1、4 或 11，默认 11。不进行剪接感知基因建模或完整蛋白重建。精确 GFF3 ID 模式分别输出基因组跨度与所选片段拼接，CDS phase 仅保留为元数据，不应用或翻译。</p>' +
+    '<h2>可用性</h2>' + tbl(["平台", "状态"], [["OnSiteSeq Cloud", "<a href=\"https://caps.onsiteseq.io/CAPS-2026-00058\">CAPS-2026-00058</a>，版本 0.1.0，cloud-amd64 已验证"], ["Edge / 独立 Desktop 构建", "未发布"]]) +
+    '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00058">完整输入说明</a> · <a href="https://cloud.onsiteseq.io/pipelines">在 Cloud 中运行</a>。</p>' +
+    '<h2>检查与限制</h2><p>最终断网容器中通过 51 项真实 BLAST 单元/集成测试及三模式 CLI smoke。已知合成真值涵盖两条链、重复/部分/边缘位点、无命中、GFF phase、密码表 4/11 及畸形输入拒绝。这是计算检查，不是功能或临床验证。仅支持线性 contig；DNA 查询至少 30 nt，蛋白至少 15 aa。不支持环状跨起点、基于 reads 的拷贝数或 AMR 注释。BLAST 启发式限制短序列和高分化搜索。</p>';
+
   EN['/refcheck/'] =
     '<h1>RefCheck: Catalogue–Reference Consistency</h1><p>RefCheck 0.3.0 compares explicit catalogue assertions with exact reference sequences and annotations. Selected comparison functions are proved in Lean 4; this is not phenotype prediction or proof of catalogue truth.</p>' +
     '<h2>Why check separately?</h2><p>Alternaria H277 and literature H278 use different numbering; Botrytis B05.10 itself carries Ala198, so reference match does not imply wild type; Phytophthora genomic and coding-strand descriptions require explicit orientation.</p>' +
@@ -8958,6 +8975,7 @@
     },
     cards: {
       'taxa-screen': ['Taxonomic Screening and Mixture Signals', 'FASTQ SE/PE or FASTA: preliminary taxonomic profile, expected organism, human material, unclassified fraction and controls. Genus evidence is not a species call; read fractions are not cell fractions. RUO. Capsule CAPS-2026-00053.'],
+      'sequence-search': ['Sequence Search and Locus Extraction', 'BLASTN/TBLASTN against assemblies or extraction by coordinates/GFF3: identity, query coverage, strand, locus and flanks. Partial, edge and identical observed loci are explicit. Similarity is not proof of function or resistance. RUO. Capsule CAPS-2026-00058.'],
       'refcheck': ['RefCheck: Catalogue–Reference Consistency', 'Explicit assertions, exact sequences and annotation: numbering, bases, codons, residues and snapshot integrity. Strict scoped verdict; missing checks cannot PASS. Selected core proved in Lean 4. No phenotype prediction. Capsule CAPS-2026-00055.'],
       'mapping-coverage': ['Mapping and Coverage Assessment', 'FASTQ or BAM/CRAM against a chosen reference: per-target depth and breadth, gaps and mapping uncertainty. No coverage does not establish gene absence. RUO. Capsule CAPS-2026-00052.'],
       'primers': ['Primer Designer', 'Primer3 candidates and panel auditing against uploaded genomes: isolate coverage, 3′ ends, off-target and cross-pair products. Research use only, not wet-lab validation. Capsule CAPS-2026-00051.'],
@@ -9095,6 +9113,7 @@
       'rwe-iptw': ['与外部对照组的比较 (RWE-ATT)', '基于个体患者数据比较单臂试验与真实世界治疗:IPTW-ATT、供 AI 智能体使用的停止标志,结局仅在人批准设计后计算。Moreau 等人 2024 年方案配置(特立妥单抗)。胶囊 CAPS-2026-00046。'],
       'itc': ['荟萃分析与间接比较 (ITC)', '基于已发表数据的证据综合,用于卫生技术评估:成对荟萃分析、Bucher 法、网络荟萃分析。每行附来源,供 AI 智能体使用的停止标志,仅在人批准数据后合并。胶囊 CAPS-2026-00050。'],
       'taxa-screen': ['物种筛查与混合信号', '单端/双端 FASTQ 或 FASTA：初步分类谱、预期生物、人类序列、未分类比例及对照。属信号不等于物种鉴定，read 比例不等于细胞比例。仅供研究。胶囊 CAPS-2026-00053。'],
+      'sequence-search': ['序列搜索与位点提取', 'BLASTN/TBLASTN 搜索组装或按坐标/GFF3 提取：一致性、查询覆盖、方向、位点及侧翼。明确标记部分、边缘及相同已观察位点。相似不证明功能或耐药性。仅供研究。胶囊 CAPS-2026-00058。'],
       'refcheck': ['RefCheck：目录与参考一致性', '明确断言、准确序列及注释：编号、碱基、密码子、残基和快照完整性。严格限定范围，缺失检查不能 PASS；部分核心已用 Lean 4 证明。不预测表型。胶囊 CAPS-2026-00055。'],
       'mapping-coverage': ['序列比对与覆盖度评估', '使用 FASTQ 或 BAM/CRAM 与选定参考，输出逐目标深度、覆盖广度、缺口及比对不确定性。无覆盖不等于基因缺失。仅供研究。胶囊 CAPS-2026-00052。'],
       'primers': ['引物设计器', 'Primer3 候选引物及上传基因组的面板审核：菌株覆盖、3′ 末端、脱靶和交叉引物产物。仅供研究，不替代湿实验验证。胶囊 CAPS-2026-00051。'],

@@ -78,6 +78,13 @@ clinstat_entries:
     image: /assets/images/logo/icon_itc.svg
 
 service_entries:
+  - title: Поиск последовательности и извлечение локуса
+    url: sequence-search
+    accent: "#0e7490"
+    caps: [CAPS-2026-00058]
+    desc: "BLASTN/TBLASTN по сборкам или извлечение по координатам/GFF3: identity, покрытие запроса, ориентация, локус и фланки. Частичные, краевые и одинаковые наблюдаемые локусы — отдельно. Сходство не доказывает функцию или устойчивость. RUO. Капсула CAPS-2026-00058."
+    image: /assets/images/logo/icon_cloud.svg
+
   - title: RefCheck — сверка каталога с референсом
     url: refcheck
     accent: "#1e40af"
