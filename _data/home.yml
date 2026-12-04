@@ -78,6 +78,13 @@ clinstat_entries:
     image: /assets/images/logo/icon_itc.svg
 
 service_entries:
+  - title: Множественное выравнивание и сравнение аллелей
+    url: sequence-align
+    accent: "#0f766e"
+    caps: [CAPS-2026-00059]
+    desc: "MAFFT DNA/protein и отдельное кодонное CDS-выравнивание: замены/инделы, карта координат выбранного эталона, неоднозначность и попарные расстояния с явными знаменателями. Эталон не равен дикому типу. RUO. Капсула CAPS-2026-00059."
+    image: /assets/images/logo/icon_cloud.svg
+
   - title: Поиск последовательности и извлечение локуса
     url: sequence-search
     accent: "#0e7490"

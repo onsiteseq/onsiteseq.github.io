@@ -8906,6 +8906,27 @@
   /* ════════════════════════════════════════════════════
      HOME PAGE TRANSLATIONS
   ════════════════════════════════════════════════════ */
+  EN['/sequence-align/'] =
+    '<h1>Multiple Alignment and Allele Comparison</h1><p>sequence.align 0.1.0 aligns homologous DNA/protein sequences with MAFFT and provides a separate strict CDS protein-backtranslation mode. The explicitly chosen reference is not automatically wild type. Differences do not establish function or resistance. Research use only.</p>' +
+    '<h2>Input and results</h2><p>Uncompressed ungapped FASTA, manifest.json and exact reference_id. Inputs must be homologous and consistently oriented; paralogy, orientation and reference choice are not inferred. Outputs include alignment FASTA, substitution/indel events, per-sequence alignment-to-reference coordinates, flags, pairwise distances, JSON and HTML.</p>' +
+    '<h2>Coordinates and uncertainty</h2><p>Alignment columns and residue positions are one-based. Reference-gap columns have null reference positions and adjacent anchors, so insertions do not shift reference numbering. Event reference intervals are inclusive. Indels describe this MSA, not left-normalized VCF/HGVS; repeats can admit equivalent placements. Ambiguous symbols are not confirmed substitutions. Terminal gaps/extensions are not automatically proven deletions or incomplete genes.</p>' +
+    '<h2>Strict CDS mode</h2><p>Explicit genetic code 1, 4 or 11 and alignment_method=protein_backtranslation are required. First base is codon position1 in the 5-prime to 3-prime orientation. Non-triplet length, internal stop or no sense codon blocks the whole CDS alignment with flags and a question, without trimming or frame repair. Divisibility by3 does not exclude compensating frameshifts.</p>' +
+    '<p>Sense proteins are aligned, then every residue returns to its original codon and gaps become three dashes. Code4 treats TGA as Trp. Ambiguous codons become X. Terminal stops are restored in a separate final codon slot not optimized by MAFFT; missing stop is not proof of incompleteness. No splice modelling or frame selection.</p>' +
+    '<h2>Distances</h2><p>Uncorrected p-distance is mismatches/comparable concrete nongap positions. Counts of matches, mismatches, excluded ambiguity, gaps and terminal gaps are explicit. Zero comparable positions yield null, not zero. CDS reports nt and aa pairs separately. No tree or evolutionary correction.</p>' +
+    '<h2>Availability</h2>' + tbl(["Platform", "Status"], [["OnSiteSeq Cloud", "<a href=\"https://caps.onsiteseq.io/CAPS-2026-00059\">CAPS-2026-00059</a>, version 0.1.0, cloud-amd64 verified"], ["Edge / separate Desktop build", "Not published"]]) +
+    '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00059">Full instructions</a> · <a href="https://cloud.onsiteseq.io/pipelines">Run in Cloud</a>.</p>' +
+    '<h2>Checks and limits</h2><p>48 mandatory tests and four repeated CLI scenarios passed in the final network-disabled container; stable JSON/TSV/FASTA/HTML were byte-identical in paired runs. Independent hand-written alignment truth checks numbering and distance denominators; all64 codons are tested for codes1/4/11. Computational synthetic testing, not clinical or functional validation. MAFFT is heuristic. Limits:2-100 sequences, each at most20000 symbols, total200000; one-hour timeout. No automatic AMR, orthology, orientation inference or phylogenetic tree.</p>';
+  ZH['/sequence-align/'] =
+    '<h1>多序列比对与等位基因比较</h1><p>sequence.align 0.1.0 使用 MAFFT 比对同源 DNA/蛋白，并提供独立的严格 CDS 蛋白反向翻译模式。明确选择的参考不自动等于野生型；差异不证明功能或耐药性。仅供研究。</p>' +
+    '<h2>输入与结果</h2><p>未压缩且无 gap 的 FASTA、manifest.json 与精确 reference_id。输入须同源且方向一致；不自动判断旁系同源、方向或选择参考。输出比对 FASTA、替换/插缺事件、逐序列的比对至参考坐标映射、标志、成对距离、JSON 与 HTML。</p>' +
+    '<h2>坐标与不确定性</h2><p>比对列和残基位置为1起点。参考 gap 列的位置为 null，提供相邻锚点；插入不改变参考编号。事件参考区间为闭区间。插缺按本次 MSA 描述，不是左归一化 VCF/HGVS；重复区可能有等价位置。模糊字符不作为已确认替换。末端 gap/延伸不自动证明缺失或基因不完整。</p>' +
+    '<h2>严格 CDS 模式</h2><p>必须明确遗传密码1、4或11和 alignment_method=protein_backtranslation。首碱基为5-prime至3-prime方向的密码子第1位。长度非3倍数、内部终止或无有义密码子时，阻止整个 CDS 比对并输出标志/问题，不裁剪或修复阅读框。长度为3倍数不能排除补偿性移码。</p>' +
+    '<p>先比对有义蛋白，再把每个残基还原为原始密码子，gap 对应三条横线。密码表4把 TGA 译为 Trp；模糊密码子变为 X。末端终止密码子在独立的最后密码子槽恢复，不由 MAFFT 优化；缺少 stop 不证明不完整。不进行剪接建模或阅读框选择。</p>' +
+    '<h2>距离</h2><p>未校正 p-distance 为不匹配数/双方明确且无 gap 的可比位置数。明确输出匹配、不匹配、排除模糊字符、gap 和末端 gap 的计数。无可比位置时为 null，不是0。CDS 分别给出 nt/aa 距离。不构树或进行进化校正。</p>' +
+    '<h2>可用性</h2>' + tbl(["平台", "状态"], [["OnSiteSeq Cloud", "<a href=\"https://caps.onsiteseq.io/CAPS-2026-00059\">CAPS-2026-00059</a>，版本0.1.0，cloud-amd64已验证"], ["Edge / 独立 Desktop 构建", "未发布"]]) +
+    '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00059">完整说明</a> · <a href="https://cloud.onsiteseq.io/pipelines">在 Cloud 运行</a>。</p>' +
+    '<h2>检查与限制</h2><p>最终断网容器中通过48项必需测试及四种重复 CLI 场景；成对运行的稳定 JSON/TSV/FASTA/HTML 逐字节相同。独立手写比对真值检查编号和距离分母，密码表1/4/11的全部64个密码子已测试。这是计算合成测试，不是临床或功能验证。MAFFT 为启发式。限制：2至100条序列，每条最多20000字符，合计200000，超时1小时。不自动推断 AMR、直系同源、方向或系统发育树。</p>';
+
   EN['/sequence-search/'] =
     '<h1>Sequence Search and Locus Extraction</h1><p>sequence.search 0.1.0 searches DNA assemblies with BLASTN nucleotide or TBLASTN protein queries. Alternatively, extract explicit coordinates or exact GFF3 IDs. Research use only: sequence similarity alone does not establish function, orthology or antimicrobial resistance.</p>' +
     '<h2>Inputs and outputs</h2><p>Uncompressed assembly/query FASTA and manifest.json, or explicit regions/GFF3. Search requires declared identity and query-coverage thresholds. Outputs: local hits with identity, coverage, coordinates and strand; oriented DNA locus/context FASTA; raw HSPs, JSON/TSV, flags, questions and HTML. Output coordinates are zero-based, half-open; negative-strand locus and context are reverse-complemented.</p>' +
@@ -9007,6 +9028,7 @@
     },
     cards: {
       'taxa-screen': ['Taxonomic Screening and Mixture Signals', 'FASTQ SE/PE or FASTA: preliminary taxonomic profile, expected organism, human material, unclassified fraction and controls. Genus evidence is not a species call; read fractions are not cell fractions. RUO. Capsule CAPS-2026-00053.'],
+      'sequence-align': ['Multiple Alignment and Allele Comparison', 'MAFFT DNA/protein and strict codon CDS alignment: substitutions/indels, chosen-reference coordinates, uncertainty and pairwise distances with explicit denominators. Reference is not wild type. RUO. Capsule CAPS-2026-00059.'],
       'sequence-search': ['Sequence Search and Locus Extraction', 'BLASTN/TBLASTN against assemblies or extraction by coordinates/GFF3: identity, query coverage, strand, locus and flanks. Partial, edge and identical observed loci are explicit. Similarity is not proof of function or resistance. RUO. Capsule CAPS-2026-00058.'],
       'refcheck': ['RefCheck: Catalogue–Reference Consistency', 'Explicit assertions, exact sequences and annotation: numbering, bases, codons, residues and snapshot integrity. Strict scoped verdict; missing checks cannot PASS. Selected core proved in Lean 4. No phenotype prediction. Capsule CAPS-2026-00055.'],
       'mapping-coverage': ['Mapping and Coverage Assessment', 'FASTQ or BAM/CRAM against a chosen reference: per-target depth and breadth, gaps and mapping uncertainty. No coverage does not establish gene absence. RUO. Capsule CAPS-2026-00052.'],
@@ -9145,6 +9167,7 @@
       'rwe-iptw': ['与外部对照组的比较 (RWE-ATT)', '基于个体患者数据比较单臂试验与真实世界治疗:IPTW-ATT、供 AI 智能体使用的停止标志,结局仅在人批准设计后计算。Moreau 等人 2024 年方案配置(特立妥单抗)。胶囊 CAPS-2026-00046。'],
       'itc': ['荟萃分析与间接比较 (ITC)', '基于已发表数据的证据综合,用于卫生技术评估:成对荟萃分析、Bucher 法、网络荟萃分析。每行附来源,供 AI 智能体使用的停止标志,仅在人批准数据后合并。胶囊 CAPS-2026-00050。'],
       'taxa-screen': ['物种筛查与混合信号', '单端/双端 FASTQ 或 FASTA：初步分类谱、预期生物、人类序列、未分类比例及对照。属信号不等于物种鉴定，read 比例不等于细胞比例。仅供研究。胶囊 CAPS-2026-00053。'],
+      'sequence-align': ['多序列比对与等位基因比较', 'MAFFT DNA/蛋白及严格密码子 CDS 比对：替换/插缺、选定参考坐标、不确定性及明确分母的成对距离。参考不等于野生型。仅供研究。胶囊 CAPS-2026-00059。'],
       'sequence-search': ['序列搜索与位点提取', 'BLASTN/TBLASTN 搜索组装或按坐标/GFF3 提取：一致性、查询覆盖、方向、位点及侧翼。明确标记部分、边缘及相同已观察位点。相似不证明功能或耐药性。仅供研究。胶囊 CAPS-2026-00058。'],
       'refcheck': ['RefCheck：目录与参考一致性', '明确断言、准确序列及注释：编号、碱基、密码子、残基和快照完整性。严格限定范围，缺失检查不能 PASS；部分核心已用 Lean 4 证明。不预测表型。胶囊 CAPS-2026-00055。'],
       'mapping-coverage': ['序列比对与覆盖度评估', '使用 FASTQ 或 BAM/CRAM 与选定参考，输出逐目标深度、覆盖广度、缺口及比对不确定性。无覆盖不等于基因缺失。仅供研究。胶囊 CAPS-2026-00052。'],
