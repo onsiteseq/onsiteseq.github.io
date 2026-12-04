@@ -47,7 +47,7 @@
   <meta name="theme-color" content="#ffffff">
   <!-- Favicon -->
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=1796285470" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=1796410337" />
   
     <script type="text/javascript">
   /* Тема: localStorage может быть недоступен (запрет данных сайта) и бросает
@@ -338,6 +338,71 @@ window.addEventListener('load', function() {
 
 
   <section class="home-section">
+    <h2 class="section-title" id="i18n-sec-service">Служебные инструменты</h2>
+    <ul class="hgrid">
+  <li class="hcard is-caps" style="--accent: #1e40af">
+    <a class="hcard__link" href="refcheck">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_cloud.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">RefCheck — сверка каталога с референсом</span>
+        <p class="body">Явные утверждения, точные последовательности и аннотация: нумерация, основания, кодоны, остатки и целостность снимка. Строгий охват, пропуски не дают PASS; выбранное ядро доказано в Lean 4. Не определяет фенотип. Капсула CAPS-2026-00055.</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00055" title="OnSiteSeq Caps · CAPS-2026-00055">CAPS-2026-00055</a>
+    </span>
+  </li>
+  <li class="hcard is-caps" style="--accent: #0f766e">
+    <a class="hcard__link" href="taxa-screen">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_cloud.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Видовой скрининг и признаки примеси</span>
+        <p class="body">FASTQ SE/PE или FASTA: предварительный таксономический профиль, ожидаемый организм, материал человека, неклассифицированная доля и контроли. Родовой сигнал не заменяет вид, доли прочтений не равны долям клеток. RUO. Капсула CAPS-2026-00053.</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00053" title="OnSiteSeq Caps · CAPS-2026-00053">CAPS-2026-00053</a>
+    </span>
+  </li>
+  <li class="hcard is-caps" style="--accent: #1e88e5">
+    <a class="hcard__link" href="mapping-coverage">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_cloud.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Картирование и оценка прочитанности</span>
+        <p class="body">FASTQ или BAM/CRAM и выбранный референс: глубина, ширина покрытия каждой цели, провалы и неопределённость картирования. Нет покрытия не означает отсутствие гена. RUO. Капсула CAPS-2026-00052.</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00052" title="OnSiteSeq Caps · CAPS-2026-00052">CAPS-2026-00052</a>
+    </span>
+  </li>
+  <li class="hcard is-caps" style="--accent: #0e7490">
+    <a class="hcard__link" href="primers">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_primers.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Дизайнер праймеров</span>
+        <p class="body">Кандидаты Primer3 и аудит панели на наборе геномов: охват изолятов, 3′-конец, побочные и межпарные продукты. Исследовательский инструмент, не мокрая валидация. Капсула CAPS-2026-00051.</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00051" title="OnSiteSeq Caps · CAPS-2026-00051">CAPS-2026-00051</a>
+    </span>
+  </li>
+</ul>
+
+  </section>
+
+
+
+  <section class="home-section">
     <h2 class="section-title" id="i18n-sec-oncology">Онкология. Пайплайны в работе.</h2>
     <ul class="hgrid">
   <li class="hcard is-work" style="--accent: #6b5ce7">
@@ -404,6 +469,20 @@ window.addEventListener('load', function() {
     <span class="hcard__badges">
       <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00044" title="OnSiteSeq Caps · CAPS-2026-00044">CAPS-2026-00044</a>
       <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00026" title="OnSiteSeq Caps · CAPS-2026-00026">CAPS-2026-00026</a>
+    </span>
+  </li>
+  <li class="hcard is-work" style="--accent: #2a9d8f">
+    <a class="hcard__link" href="ecoli">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_ecoli.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Кишечная палочка (E. coli)</span>
+        <p class="body">Пангеномный профиль механизмов устойчивости одного изолята: хромосомные варианты, приобретённые гены и контекст плазмид с проверкой по прочтениям. Капсула в разработке (RUO), без автоматических S/I/R.</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
     </span>
   </li>
   <li class="hcard is-work" style="--accent: #9575cd">
@@ -1054,18 +1133,18 @@ window.addEventListener('load', function() {
       <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
     </span>
   </li>
-  <li class="hcard is-work" style="--accent: #8d6e63">
+  <li class="hcard is-caps" style="--accent: #8d6e63">
     <a class="hcard__link" href="alternaria-solani">
       <span class="hcard__art">
         <img class="" src="/assets/images/logo/icon_alternaria_solani.svg" alt="" loading="lazy">
       </span>
       <span class="hcard__body">
         <span class="header">Ранний ожог (Alternaria solani)</span>
-        <p class="body">Альтернариоз картофеля и томата — дифференциация вида и проверяемые маркеры QoI/SDHI-резистентности</p>
+        <p class="body">Шесть SDH-аллелей и cytb F129L со структурным NO-CALL — AMD64-капсула CAPS-2026-00054, active и cloud-amd64 verified; Jetson ARM64 впереди</p>
       </span>
     </a>
     <span class="hcard__badges">
-      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00054" title="OnSiteSeq Caps · CAPS-2026-00054">CAPS-2026-00054</a>
     </span>
   </li>
   <li class="hcard is-caps" style="--accent: #607d8b">
@@ -1287,7 +1366,7 @@ window.addEventListener('load', function() {
   </footer>
 
 
-<script src="/assets/js/i18n.js?v=1796285470"></script>
+<script src="/assets/js/i18n.js?v=1796410337"></script>
 
         
           <button title="Toggle Theme" class="theme-toggle">

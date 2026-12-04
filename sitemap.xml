@@ -21,6 +21,7 @@
   <url><loc>https://onsiteseq.io/cryptococcus/</loc></url>
   <url><loc>https://onsiteseq.io/desktop/</loc></url>
   <url><loc>https://onsiteseq.io/ebv/</loc></url>
+  <url><loc>https://onsiteseq.io/ecoli/</loc></url>
   <url><loc>https://onsiteseq.io/edge/</loc></url>
   <url><loc>https://onsiteseq.io/faecium/</loc></url>
   <url><loc>https://onsiteseq.io/fusarium-graminearum/</loc></url>
@@ -41,6 +42,7 @@
   <url><loc>https://onsiteseq.io/itc/</loc></url>
   <url><loc>https://onsiteseq.io/magnaporthe/</loc></url>
   <url><loc>https://onsiteseq.io/malassezia/</loc></url>
+  <url><loc>https://onsiteseq.io/mapping-coverage/</loc></url>
   <url><loc>https://onsiteseq.io/meningitidis/</loc></url>
   <url><loc>https://onsiteseq.io/conferences/mfti-2026/</loc></url>
   <url><loc>https://onsiteseq.io/microbiome/</loc></url>
@@ -59,9 +61,11 @@
   <url><loc>https://onsiteseq.io/plasmodium/</loc></url>
   <url><loc>https://onsiteseq.io/plasmopara-viticola/</loc></url>
   <url><loc>https://onsiteseq.io/pneumoniae/</loc></url>
+  <url><loc>https://onsiteseq.io/primers/</loc></url>
   <url><loc>https://onsiteseq.io/pseudomonas/</loc></url>
   <url><loc>https://onsiteseq.io/pyogenes/</loc></url>
   <url><loc>https://onsiteseq.io/pythium/</loc></url>
+  <url><loc>https://onsiteseq.io/refcheck/</loc></url>
   <url><loc>https://onsiteseq.io/reports/hiv/</loc></url>
   <url><loc>https://onsiteseq.io/reports/tub/</loc></url>
   <url><loc>https://onsiteseq.io/rice/</loc></url>
@@ -69,6 +73,7 @@
   <url><loc>https://onsiteseq.io/sfts/</loc></url>
   <url><loc>https://onsiteseq.io/sordellii/</loc></url>
   <url><loc>https://onsiteseq.io/syphilis/</loc></url>
+  <url><loc>https://onsiteseq.io/taxa-screen/</loc></url>
   <url><loc>https://onsiteseq.io/thalassemia/</loc></url>
   <url><loc>https://onsiteseq.io/tropicalis/</loc></url>
   <url><loc>https://onsiteseq.io/tuberculosis/</loc></url>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en" class="html" data-theme="dark"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>
+    
+      OnSiteSeq EC — Пангеномный профиль устойчивости Escherichia coli
+    
+  </title>
+
+  <!-- Begin Jekyll SEO tag v2.7.3 -->
+<meta name="generator" content="Jekyll v4.2.2" />
+<meta property="og:title" content="OnSiteSeq EC — Пангеномный профиль устойчивости Escherichia coli" />
+<meta name="author" content="Roman Gorbenko" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Мы верим, что в скором времени методы секвенирования на месте взятия образца станут такими же рутинными инструментальными методами, какими сейчас являются измерение температуры (термометр), измерение давления (тонометр), измерение сатурации крови (пульсоксиметр) или измерение уровня сахара (глюкометр). Чтобы этот момент наступил как можно скорее, мы разрабатываем программно-аппаратный комплекс OnSiteSeq, объединяющий в себе инновации нанопорового секвенирования, искусственного интеллекта и GPU-вычислений. Сегодня OnSiteSeq — исследовательская платформа (RUO): продукт не является медицинским изделием и не предназначен для диагностики. Также мы верим, что в дальнейшем секвенирование и анализ данных на месте окажут незаменимую помощь фермерам, криминалистам и будут применяться ещё во множестве других сфер. Есть идеи, в каких? OnSiteSeq — это открытая платформа, работающая по принципу биоинформатического маркетплейса. Добавить своё решение помогут руководство пользователя и руководство разработчика." />
+<meta property="og:description" content="Мы верим, что в скором времени методы секвенирования на месте взятия образца станут такими же рутинными инструментальными методами, какими сейчас являются измерение температуры (термометр), измерение давления (тонометр), измерение сатурации крови (пульсоксиметр) или измерение уровня сахара (глюкометр). Чтобы этот момент наступил как можно скорее, мы разрабатываем программно-аппаратный комплекс OnSiteSeq, объединяющий в себе инновации нанопорового секвенирования, искусственного интеллекта и GPU-вычислений. Сегодня OnSiteSeq — исследовательская платформа (RUO): продукт не является медицинским изделием и не предназначен для диагностики. Также мы верим, что в дальнейшем секвенирование и анализ данных на месте окажут незаменимую помощь фермерам, криминалистам и будут применяться ещё во множестве других сфер. Есть идеи, в каких? OnSiteSeq — это открытая платформа, работающая по принципу биоинформатического маркетплейса. Добавить своё решение помогут руководство пользователя и руководство разработчика." />
+<link rel="canonical" href="https://onsiteseq.io/ecoli/" />
+<meta property="og:url" content="https://onsiteseq.io/ecoli/" />
+<meta property="og:site_name" content="OnSiteSeq" />
+<meta property="og:image" content="https://soopr.xyz/images/card?url=https://onsiteseq.io/ecoli/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="og:image" content="https://soopr.xyz/images/card?url=https://onsiteseq.io/ecoli/" />
+<meta property="twitter:title" content="OnSiteSeq EC — Пангеномный профиль устойчивости Escherichia coli" />
+<meta name="twitter:site" content="@gorbenkoteh" />
+<meta name="twitter:creator" content="@Roman Gorbenko" />
+<script type="application/ld+json">
+{"url":"https://onsiteseq.io/ecoli/","author":{"@type":"Person","name":"Roman Gorbenko"},"description":"Мы верим, что в скором времени методы секвенирования на месте взятия образца станут такими же рутинными инструментальными методами, какими сейчас являются измерение температуры (термометр), измерение давления (тонометр), измерение сатурации крови (пульсоксиметр) или измерение уровня сахара (глюкометр). Чтобы этот момент наступил как можно скорее, мы разрабатываем программно-аппаратный комплекс OnSiteSeq, объединяющий в себе инновации нанопорового секвенирования, искусственного интеллекта и GPU-вычислений. Сегодня OnSiteSeq — исследовательская платформа (RUO): продукт не является медицинским изделием и не предназначен для диагностики. Также мы верим, что в дальнейшем секвенирование и анализ данных на месте окажут незаменимую помощь фермерам, криминалистам и будут применяться ещё во множестве других сфер. Есть идеи, в каких? OnSiteSeq — это открытая платформа, работающая по принципу биоинформатического маркетплейса. Добавить своё решение помогут руководство пользователя и руководство разработчика.","@type":"WebPage","headline":"OnSiteSeq EC — Пангеномный профиль устойчивости Escherichia coli","@context":"https://schema.org"}</script>
+<script async defer data-soopr-token="" src="https://sdk.soopr.co/soopr.js"  ></script>
+<!-- End Jekyll SEO tag -->
+
+  <link type="application/atom+xml" rel="alternate" href="https://onsiteseq.io/feed.xml" title="OnSiteSeq" />
+
+  <!-- Favicon -->
+  <!-- Маяк OnSiteSeq: SVG и 16–32 px — упрощённый силуэт, 48+ px — детальный -->
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon/favicon-16x16.png">
+  <link rel="manifest" href="/assets/images/favicon/site.webmanifest">
+  <link rel="mask-icon" href="/assets/images/favicon/safari-pinned-tab.svg" color="#14445c">
+  <link rel="shortcut icon" href="/assets/images/favicon/favicon.ico">
+  <meta name="msapplication-TileColor" content="#14445c">
+  <meta name="msapplication-config" content="/assets/images/favicon/browserconfig.xml">
+  <meta name="theme-color" content="#ffffff">
+  <!-- Favicon -->
+
+  <link rel="stylesheet" href="/assets/css/main.css?v=1796410337" />
+  
+    <script type="text/javascript">
+  /* Тема: localStorage может быть недоступен (запрет данных сайта) и бросает
+     исключение — переключение тогда работает без запоминания. Кнопка
+     привязывается по готовности DOM, а не по load (тот ждёт все картинки). */
+  (function () {
+    function readTheme() { try { return localStorage.getItem('theme'); } catch (e) { return null; } }
+    function saveTheme(t) { try { localStorage.setItem('theme', t); } catch (e) { /* без запоминания */ } }
+
+    var saved = readTheme();
+    if (saved) document.documentElement.setAttribute('data-theme', saved);
+
+    function transition() {
+      document.documentElement.classList.add('transition');
+      window.setTimeout(function () { document.documentElement.classList.remove('transition'); }, 1000);
+    }
+
+    function bind() {
+      var button = document.querySelector('.theme-toggle');
+      if (!button) return;
+      button.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        transition();
+        document.documentElement.setAttribute('data-theme', next);
+        saveTheme(next);
+      });
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+    else bind();
+  })();
+</script>
+
+  
+
+<script type="text/javascript">
+function updateLogo() {
+  const logo = document.getElementById('theme-logo');
+  const currentTheme = document.documentElement.getAttribute('data-theme');
+  
+  if (currentTheme === 'dark') {
+    logo.src = '/assets/images/logo/logo_main_dark.gif';
+  } else {
+    logo.src = '/assets/images/logo/logo_main_white.gif';
+  }
+}
+
+// Обновляем логотип при загрузке страницы
+window.addEventListener('load', function() {
+  updateLogo();
+  
+  // Слушаем изменения темы
+  const observer = new MutationObserver(function(mutations) {
+    mutations.forEach(function(mutation) {
+      if (mutation.type === 'attributes' && mutation.attributeName === 'data-theme') {
+        updateLogo();
+      }
+    });
+  });
+  
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme']
+  });
+});
+</script>
+</head>
+<body>
+    <main class="page-content" aria-label="Content">
+      <div class="w">
+        <header class="site-header">
+  <nav class="site-nav" style="display:flex; align-items:center; gap:1.2em;">
+    <a href="/" style="display:flex; align-items:center; flex-shrink:0; text-decoration:none;">
+      <img id="theme-logo" src="/assets/images/logo/logo_main_white.gif" alt="OnSiteSeq Logo" height="60" style="height:60px; width:auto; display:block;">
+    </a>
+    <ul class="horizontal-list">
+      <li><a href="/">Главная</a>&nbsp;&nbsp;</li>
+      <li><a href="/aboutonsiteseq">О платформе</a>&nbsp;&nbsp;</li>
+      <li><a href="/contact/">Контакты</a>&nbsp;&nbsp;</li>
+      <li><a href="https://cloud.onsiteseq.io" target="_blank" rel="noopener">Вход в Облако</a>&nbsp;&nbsp;</li>
+    </ul>
+    <button id="lang-toggle" title="Switch language / Переключить язык"
+      style="background:none;border:1px solid currentColor;border-radius:5px;cursor:pointer;font-size:0.78em;font-weight:700;letter-spacing:0.04em;padding:3px 9px;color:inherit;opacity:0.75;margin-left:0.3em;vertical-align:middle;white-space:nowrap;">
+      🌐 EN
+    </button>
+  </nav>
+  <div class="dashed"></div>
+</header>
+
+<div class="ruo-notice" id="i18n-ruo" role="note" style="margin:0 0 1.5rem;padding:0.6em 1em;border-left:4px solid #e0a100;background:rgba(224,161,0,0.12);border-radius:6px;font-size:0.9em;line-height:1.45;">
+  ⚠️ <strong>RUO — только для научных исследований.</strong> Не является медицинским изделием; не предназначено для диагностики, профилактики или выбора лечения.
+</div>
+
+<div id="i18n-content">
+<div class="product-header" style="text-align: center; margin-bottom: 2rem;">
+  <img src="/assets/images/logo/icon_ecoli.svg" alt="Escherichia coli — палочковидная бактерия с плазмидами" style="max-height: 120px; margin-bottom: 1rem;" />
+  <h1>Пангеномный профиль механизмов устойчивости <em>Escherichia coli</em></h1>
+  <p style="font-size: 1.2em; color: #555;">Хромосомные варианты, приобретённые гены и плазмидный контекст одного изолята — с проверкой каждого вызова по прочтениям</p>
+</div>
+
+<hr />
+
+<h2 id="о-проекте">О проекте</h2>
+
+<p><em>Escherichia coli</em> включает комменсальные и патогенные линии. Устойчивость к антибиотикам может определяться как изменениями хромосомных генов и регуляторных участков, так и приобретёнными детерминантами на плазмидах. Поэтому для исследовательского анализа важны не только названия генов, но и конкретный вариант, число копий, геномный контекст и качество доказательств.</p>
+
+<p><strong>OnSiteSeq EC</strong> — проектируемая капсула для анализа длинных прочтений одного изолята <em>E. coli</em>. Основной контур использует графы наблюдавшихся вариантов отдельных локусов, а не один линейный референс и не единый полногеномный граф всего вида. Дополнительный сборочный контур ищет детерминанты вне заранее выбранной панели.</p>
+
+<ul>
+  <li><strong>На входе:</strong> <code class="language-plaintext highlighter-rouge">FASTQ</code> длинных прочтений одного бактериального изолята <em>E. coli</em>. Смешанные культуры, метагеномные образцы и неподтверждённая видовая принадлежность не входят в область первого выпуска.</li>
+  <li><strong>На выходе:</strong> исследовательский профиль генетических механизмов устойчивости (RUO): семейство, аллель или каталогный вариант, связь с препаратом по источнику, покрытие и поддержка прочтениями, полнота исследования и причины отказов.</li>
+  <li><strong>Чего нет в результате:</strong> измеренной МПК, клинических категорий S/I/R и рекомендаций по терапии. Отсутствие известного механизма не доказывает чувствительность.</li>
+</ul>
+
+<h2 id="статус-разработки">Статус разработки</h2>
+
+<p>Проект находится <strong>в разработке</strong>. Выполнены архитектурная разведка и аудит открытых данных; определены восемь основных и пять исследовательских модулей профиля. Собственный пангеномный пакет <em>E. coli</em>, новая схема Арбитра, контейнерный образ и независимая валидация ещё не готовы.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Платформа</th>
+      <th style="text-align: left">Статус</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><strong>OnSiteSeq Cockpit Edge</strong></td>
+      <td style="text-align: left">Специализированная капсула не опубликована</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>OnSiteSeq Cockpit Desktop</strong></td>
+      <td style="text-align: left">Специализированная капсула не опубликована</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>OnSiteSeq Cockpit Cloud</strong></td>
+      <td style="text-align: left">Специализированная капсула не опубликована; широкий поиск по изоляту доступен как переиспользуемый движок А <a href="https://caps.onsiteseq.io/CAPS-2026-00048">CAPS-2026-00048</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Поддержка <em>E. coli</em> в общем движке А означает наличие референса MG1655, схемы Achtman MLST и организма <code class="language-plaintext highlighter-rouge">Escherichia</code> для AMRFinderPlus. Это не самостоятельная валидация видового профиля и не предсказание антибиотикограммы.</p>
+
+<h2 id="архитектура-одной-капсулы">Архитектура одной капсулы</h2>
+
+<ol>
+  <li><strong>Проверка входа.</strong> Контроль целостности прочтений, пригодности данных и видовой принадлежности; разграничение <em>E. coli</em> и близких <em>Shigella</em> требует отдельной проверки.</li>
+  <li><strong>Б-Ecoli — основной пангеномный контур.</strong> Графы хромосомных локусов, регуляторных областей и приобретённых семейств; выбор наблюдавшегося гаплотипа и подтверждение вызова прочтениями.</li>
+  <li><strong>А — дополнительный широкий поиск.</strong> Сборка, определение вида, MLST и AMRFinderPlus. Находки вне панели Б сохраняются, но явно обозначаются как результат сборочного, а не графового контура.</li>
+  <li><strong>Арбитр с профилем <em>E. coli</em>.</strong> Согласование доказательств, отказ при конфликте, ссылки на исходные вызовы и воспроизводимый журнал. Согласие движков на общей базе знаний не считается независимой истиной.</li>
+</ol>
+
+<p>Переиспользуются проверенные компоненты: движок А 0.5.0 (<a href="https://caps.onsiteseq.io/CAPS-2026-00048">CAPS-2026-00048</a>), графовое ядро Б 0.4.1 (<a href="https://caps.onsiteseq.io/CAPS-2026-00027">CAPS-2026-00027</a>) и Арбитр 0.2.1 (<a href="https://caps.onsiteseq.io/CAPS-2026-00028">CAPS-2026-00028</a>). Опубликованная панель Б предназначена для <em>Klebsiella pneumoniae</em>: её нельзя выдать за панель <em>E. coli</em> простой заменой референса.</p>
+
+<h2 id="проектируемый-профиль">Проектируемый профиль</h2>
+
+<p>Восемь основных модулей описывают область первого выпуска. Это дизайн профиля, а не уже утверждённый каталог интерпретаций: каждая связь «детерминанта → препарат» должна быть подтверждена отдельным источником.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Модуль</th>
+      <th style="text-align: left">Исследуемые механизмы</th>
+      <th style="text-align: left">Граница результата</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><strong>Приобретённые β-лактамазы</strong></td>
+      <td style="text-align: left">Семейства и аллели, включая CTX-M/TEM/SHV, карбапенемазы и приобретённые AmpC</td>
+      <td style="text-align: left">Подтверждённый ген, семейство или аллель; без автоматического S/I/R</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Регуляция ampC</strong></td>
+      <td style="text-align: left">Хромосомный <code class="language-plaintext highlighter-rouge">ampC</code> и каталогные варианты регуляторного участка</td>
+      <td style="text-align: left">Наличие естественного <code class="language-plaintext highlighter-rouge">ampC</code> не равно устойчивости; вариант не доказывает экспрессию</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Хромосомные механизмы хинолонов</strong></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">gyrA</code>, <code class="language-plaintext highlighter-rouge">gyrB</code>, <code class="language-plaintext highlighter-rouge">parC</code>, <code class="language-plaintext highlighter-rouge">parE</code></td>
+      <td style="text-align: left">Каталогный вариант либо отсутствие каталогного варианта на пригодной мишени</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Приобретённые механизмы хинолонов</strong></td>
+      <td style="text-align: left">Поддерживаемые каталогом детерминанты</td>
+      <td style="text-align: left">Доказательство механизма, а не уровень МПК</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Аминогликозиды</strong></td>
+      <td style="text-align: left">Модифицирующие ферменты и метилазы рРНК</td>
+      <td style="text-align: left">Связь только с конкретными подтверждёнными препаратами, не со всем классом</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Триметоприм/сульфаметоксазол</strong></td>
+      <td style="text-align: left">Семейства <code class="language-plaintext highlighter-rouge">dfr</code> и <code class="language-plaintext highlighter-rouge">sul</code></td>
+      <td style="text-align: left">Доказательства по компонентам раздельно</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Тетрациклины</strong></td>
+      <td style="text-align: left">Приобретённые детерминанты и поддерживаемые варианты</td>
+      <td style="text-align: left">Профиль механизма без заключения о чувствительности</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Фениколы</strong></td>
+      <td style="text-align: left">Приобретённые детерминанты хлорамфеникола</td>
+      <td style="text-align: left">Проверенная связь детерминанты и препарата</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Отдельно исследуются порины <code class="language-plaintext highlighter-rouge">ompC/ompF</code>, регуляторный контекст <code class="language-plaintext highlighter-rouge">blaTEM</code>, нитрофурантоин, фосфомицин и колистин. Эти пять модулей не обещают полноценного фенотипического ответа без собственной доказательной базы и контролей.</p>
+
+<h2 id="доказательства-вместо-ложной-уверенности">Доказательства вместо ложной уверенности</h2>
+
+<p>Отчёт должен различать подтверждённую детерминанту, сигнал семейства без надёжного аллеля, отличие от известного гаплотипа, пригодную мишень без каталогного варианта, недостаток данных, мишень вне панели и конфликт контуров.</p>
+
+<ul>
+  <li>Низкое покрытие приобретённого локуса не превращается автоматически в <code class="language-plaintext highlighter-rouge">absent</code>.</li>
+  <li>Пустой список находок не превращается в доказанное отсутствие механизма.</li>
+  <li>Неопределённая мишень не обозначается как «дикий тип».</li>
+  <li>Для каждого результата сохраняются версия и хеш пакета, происхождение последовательности, глубина, поддержка аллеля, состояние копий, причина отказа и источник связи с препаратом.</li>
+</ul>
+
+<h2 id="данные-и-независимая-проверка">Данные и независимая проверка</h2>
+
+<p>На этапе аудита метаданных получены точные поизолятные связки для <strong>1 016 кандидатов разработки</strong> из открытого Nanopore-набора Hong Kong 2025 и <strong>192 кандидатов резерва</strong> из набора ESC 2024. Во втором наборе 188 изолятов имеют гибридные сборки Unicycler, четыре — сборки Flye только по длинным прочтениям.</p>
+
+<p>Это пока <strong>заморозка только метаданных</strong>, а не допущенный независимый резерв. Перед построением графов необходимы проверка самих последовательностей и сборок, независимая разметка истины, исключение общих и близких клонов между разработкой и резервом, а также расширение резерва. Целевой объём — не менее 250 независимых изолятов после фильтров для предрегистрированного критерия ошибки; нынешние 188 гибридных сборок недостаточны.</p>
+
+<h2 id="источники">Источники</h2>
+
+<ul>
+  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12334759/">Hong Kong, 2025 — 1 016 изолятов E. coli с Nanopore-прочтениями и исследовательскими фенотипическими записями</a></li>
+  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11024496/">ESC plasmids, 2024 — хромосомный и плазмидный контекст устойчивости, длинные прочтения и гибридные сборки</a></li>
+  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6310291/">Moradigaravand et al., 2018 — пангеномное исследование устойчивости E. coli</a></li>
+  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7662176/">ResFinder 4.0 — различие генетических детерминант, ECOFF и клинических порогов</a></li>
+  <li><a href="https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/AMRFinder/">NCBI AMRFinderPlus</a></li>
+</ul>
+
+<p><strong>Только для научных исследований (RUO). Не для диагностики.</strong> Генетический профиль не заменяет фенотипическую антибиотикограмму, МПК и клиническое заключение.</p>
+
+</div>
+<script src="/assets/js/i18n.js?v=1796410337"></script>
+
+        
+          <button title="Toggle Theme" class="theme-toggle">
+  <svg viewBox="0 0 32 32" width="24" height="24" fill="currentcolor">
+    <circle cx="16" cy="16" r="14" fill="none" stroke="currentcolor" stroke-width="4"></circle>
+    <path d="
+             M 16 0
+             A 16 16 0 0 0 16 32
+             z">
+    </path>
+  </svg>
+</button>
+
+        
+        <div class="credits" id="i18n-credits">
+          &copy;&nbsp;2026&nbsp;Роман Горбенко, OnSiteSeq<br>
+          AI medtech платформа для управления контейнеризованными биоинформатическими пайплайнами.<br>
+          Edge-платформа. Рабочее место. Облачные вычисления.<br>
+          Свидетельство о государственной регистрации программы для ЭВМ №&nbsp;2026680748.<br>
+          Проект начат в <a href="/mfti">МФТИ</a>, продолжен в аспирантуре <a href="/rnimu/">РНИМУ им. Н.И. Пирогова</a>.<br>
+          Получение разрешений и валидация в процессе. Текущий статус — RUO. Только для научных исследований. Не для диагностики.<br>
+          Проект — участник <a href="https://sociocenter.info/1000stratups" target="_blank" rel="noopener">топ-1000 университетских стартапов</a> и <a href="https://rsmu.ru/research/mcnt/proekty/budushchee-mediciny/akseleracionnaja-programma-budushchee-mediciny" target="_blank" rel="noopener">Акселерационной программы «Будущее медицины»</a>.
+        </div>
+      </div>
+    </main><script async defer src="https://sdk.soopr.co/soopr.js"></script></body>
+</html>

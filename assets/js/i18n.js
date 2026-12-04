@@ -393,6 +393,113 @@
     '<li>📄 <a href="https://www.who.int/initiatives/cervical-cancer-elimination-initiative">WHO: Cervical cancer elimination initiative</a></li>' +
     '<li>📄 <a href="https://portal.gdc.cancer.gov/projects/TCGA-CESC">TCGA-CESC — Cervical Squamous Cell Carcinoma (GDC)</a></li></ul>';
 
+  /* ── E. COLI ── */
+  EN['/ecoli/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
+    '<img src="/assets/images/logo/icon_ecoli.svg" alt="Escherichia coli" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>Pangenomic Resistance-Mechanism Profile of <em>Escherichia coli</em></h1>' +
+    '<p style="font-size:1.2em;color:#555">Chromosomal variants, acquired genes and plasmid context of a single isolate, with every call checked against the reads</p></div><hr>' +
+    '<h2>About the Project</h2>' +
+    '<p><em>Escherichia coli</em> includes commensal and pathogenic lineages. Antibiotic resistance can arise from chromosomal and regulatory changes as well as acquired determinants carried by plasmids. Research interpretation therefore needs the exact variant, copy number, genomic context and strength of evidence, not just a list of gene names.</p>' +
+    '<p><strong>OnSiteSeq EC</strong> is a capsule in development for long-read analysis of a single <em>E. coli</em> isolate. Its main workflow uses graphs of observed variants at individual loci rather than one linear reference or a single whole-species genome graph. A supplementary assembly workflow searches beyond the predefined panel.</p>' +
+    '<ul><li><strong>Input:</strong> long-read <code>FASTQ</code> from one <em>E. coli</em> isolate. Mixed cultures, metagenomic samples and unconfirmed species are outside the first release.</li>' +
+    '<li><strong>Output:</strong> a research-use-only profile of genetic resistance mechanisms: family, allele or catalogued variant, evidence-based drug association, read support, investigated scope and reasons for no-call.</li>' +
+    '<li><strong>Not included:</strong> measured MIC, clinical S/I/R categories or treatment recommendations. Absence of a known mechanism does not prove susceptibility.</li></ul><hr>' +
+    '<h2>Development Status</h2>' +
+    '<p>The project is <strong>in development</strong>. Architecture and open-data metadata audits are complete, with eight core and five exploratory profile modules defined. The dedicated <em>E. coli</em> pangenome pack, new Arbiter schema, container image and independent validation are not ready.</p>' +
+    tbl(['Platform', 'Status'], [
+      ['<strong>OnSiteSeq Cockpit Edge</strong>', 'Dedicated capsule not published'],
+      ['<strong>OnSiteSeq Cockpit Desktop</strong>', 'Dedicated capsule not published'],
+      ['<strong>OnSiteSeq Cockpit Cloud</strong>', 'Dedicated capsule not published; broad per-isolate search is available as reusable Engine A, <a href="https://caps.onsiteseq.io/CAPS-2026-00048">CAPS-2026-00048</a>']
+    ]) +
+    '<p><em>E. coli</em> support in general Engine A means an MG1655 reference, Achtman MLST scheme and the AMRFinderPlus <code>Escherichia</code> organism setting. It is neither independent validation of a species-specific profile nor an antibiogram prediction.</p><hr>' +
+    '<h2>One Capsule, Three Internal Workflows</h2>' +
+    '<ol><li><strong>Input control:</strong> read integrity, data fitness and species checks. Differentiation between <em>E. coli</em> and closely related <em>Shigella</em> requires explicit assessment.</li>' +
+    '<li><strong>B-Ecoli, the main pangenomic workflow:</strong> graphs for chromosomal loci, regulatory regions and acquired families; selection of an observed haplotype and verification against reads.</li>' +
+    '<li><strong>A, supplementary broad search:</strong> assembly, species identification, MLST and AMRFinderPlus. Findings outside panel B are retained and explicitly labelled as assembly-based rather than graph-confirmed.</li>' +
+    '<li><strong>Arbiter with an E. coli profile:</strong> reconciliation, no conclusion on conflict, links to source calls and a reproducible log. Agreement between engines using the same knowledge base is not independent truth.</li></ol>' +
+    '<p>Reused components are Engine A 0.5.0 (<a href="https://caps.onsiteseq.io/CAPS-2026-00048">CAPS-2026-00048</a>), graph Engine B 0.4.1 (<a href="https://caps.onsiteseq.io/CAPS-2026-00027">CAPS-2026-00027</a>) and Arbiter 0.2.1 (<a href="https://caps.onsiteseq.io/CAPS-2026-00028">CAPS-2026-00028</a>). The published B panel targets <em>Klebsiella pneumoniae</em>; changing its reference alone does not make it an <em>E. coli</em> panel.</p><hr>' +
+    '<h2>Planned Profile</h2>' +
+    '<p>Eight core modules define the intended first-release scope. This is a design, not an approved interpretation catalogue: every determinant-to-drug association requires a separately checked source.</p>' +
+    tbl(['Module', 'Targets', 'Interpretation boundary'], [
+      ['<strong>Acquired beta-lactamases</strong>', 'Families and alleles including CTX-M/TEM/SHV, carbapenemases and acquired AmpC', 'Confirmed gene, family or allele; no automatic S/I/R'],
+      ['<strong>ampC regulation</strong>', 'Chromosomal <em>ampC</em> and catalogued regulatory variants', 'Natural <em>ampC</em> presence is not resistance; a variant does not prove expression'],
+      ['<strong>Chromosomal quinolone mechanisms</strong>', '<em>gyrA</em>, <em>gyrB</em>, <em>parC</em>, <em>parE</em>', 'Catalogued variant or no catalogued variant on a callable target'],
+      ['<strong>Acquired quinolone mechanisms</strong>', 'Catalogue-supported determinants', 'Mechanism evidence, not an MIC level'],
+      ['<strong>Aminoglycosides</strong>', 'Modifying enzymes and rRNA methylases', 'Drug-specific associations only, not class-wide conclusions'],
+      ['<strong>Trimethoprim/sulfamethoxazole</strong>', '<em>dfr</em> and <em>sul</em> families', 'Separate evidence for each component'],
+      ['<strong>Tetracyclines</strong>', 'Acquired determinants and supported variants', 'Mechanism profile without a susceptibility claim'],
+      ['<strong>Phenicols</strong>', 'Acquired chloramphenicol determinants', 'Verified determinant-to-drug association']
+    ]) +
+    '<p>Five exploratory modules cover <em>ompC/ompF</em> porins, the <em>blaTEM</em> regulatory context, nitrofurantoin, fosfomycin and colistin. They do not promise a complete phenotype without dedicated evidence and controls.</p><hr>' +
+    '<h2>Evidence Without False Certainty</h2>' +
+    '<p>The report must distinguish a confirmed determinant, family-level signal without a reliable allele, difference from known haplotypes, a callable target without a catalogued variant, insufficient data, a target outside the panel and conflicting workflows.</p>' +
+    '<ul><li>Low coverage of an acquired locus does not automatically become <code>absent</code>.</li><li>An empty findings list is not proof of absence.</li><li>An unresolved target is not labelled wild type.</li><li>Each result retains pack version and hash, sequence provenance, depth, allele support, copy status, no-call reason and the source of the drug association.</li></ul><hr>' +
+    '<h2>Data and Independent Validation</h2>' +
+    '<p>The metadata audit produced exact per-isolate links for <strong>1,016 development candidates</strong> from the open Hong Kong 2025 Nanopore dataset and <strong>192 reserve candidates</strong> from the ESC 2024 dataset. The latter contains 188 Unicycler hybrid assemblies and four Flye long-read-only assemblies.</p>' +
+    '<p>This is a <strong>metadata-only freeze</strong>, not an admitted independent reserve. Before graph construction, sequences and assemblies must be checked, truth independently adjudicated, shared and near clonal isolates excluded, and the reserve expanded. The target is at least 250 independent isolates after filtering for the preregistered error criterion; the current 188 hybrid assemblies are insufficient.</p>' +
+    '<hr>' +
+    '<h2>Sources</h2><ul>' +
+    '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12334759/">Hong Kong, 2025 — 1,016 E. coli isolates with Nanopore reads and research phenotype records</a></li>' +
+    '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11024496/">ESC plasmids, 2024 — chromosomal and plasmid resistance context, long reads and hybrid assemblies</a></li>' +
+    '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6310291/">Moradigaravand et al., 2018 — pangenomic study of E. coli resistance</a></li>' +
+    '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7662176/">ResFinder 4.0 — genetic determinants, ECOFFs and clinical breakpoints</a></li>' +
+    '<li><a href="https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/AMRFinder/">NCBI AMRFinderPlus</a></li></ul>' +
+    '<p><strong>Research use only (RUO). Not for diagnosis.</strong> A genetic profile does not replace phenotypic susceptibility testing, MIC measurement or clinical interpretation.</p>';
+
+  ZH['/ecoli/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
+    '<img src="/assets/images/logo/icon_ecoli.svg" alt="Escherichia coli" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>大肠杆菌泛基因组耐药机制谱</h1>' +
+    '<p style="font-size:1.2em;color:#555">分析单个分离株的染色体变异、获得性基因和质粒背景，并以读段核验每次判定</p></div><hr>' +
+    '<h2>项目简介</h2>' +
+    '<p><em>Escherichia coli</em> 包括共生和致病谱系。抗生素耐药性既可来自染色体及调控区域的变化，也可来自质粒携带的获得性决定因子。因此，研究性解读不仅需要基因名称，还需要具体变异、拷贝数、基因组背景和证据强度。</p>' +
+    '<p><strong>OnSiteSeq EC</strong> 是正在开发的长读长单个大肠杆菌分离株分析胶囊。主流程采用各个位点已观察变异的图，而非单一线性参考或全物种的单一全基因组图；辅助组装流程负责搜索预定面板之外的机制。</p>' +
+    '<ul><li><strong>输入：</strong>单个大肠杆菌分离株的长读长 <code>FASTQ</code>。首个版本不支持混合培养、宏基因组样本或菌种未确认的数据。</li>' +
+    '<li><strong>输出：</strong>仅供研究使用的遗传耐药机制谱，包括基因家族、等位基因或目录变异、有来源的药物关联、读段支持、已研究范围和无法判定的原因。</li>' +
+    '<li><strong>不包括：</strong>实测 MIC、临床 S/I/R 分类或治疗建议。未发现已知机制并不等于敏感。</li></ul><hr>' +
+    '<h2>开发状态</h2>' +
+    '<p>项目<strong>正在开发</strong>。架构调研和开放数据元数据审计已完成，确定了八个核心模块和五个探索模块。专用大肠杆菌泛基因组包、新仲裁器模式、容器镜像及独立验证尚未完成。</p>' +
+    tbl(['平台', '状态'], [
+      ['<strong>OnSiteSeq Cockpit Edge</strong>', '专用胶囊尚未发布'],
+      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '专用胶囊尚未发布'],
+      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '专用胶囊尚未发布；可复用引擎 A <a href="https://caps.onsiteseq.io/CAPS-2026-00048">CAPS-2026-00048</a> 提供分离株广泛搜索']
+    ]) +
+    '<p>通用引擎 A 对大肠杆菌的支持包括 MG1655 参考、Achtman MLST 方案和 AMRFinderPlus 的 <code>Escherichia</code> 设置。这不等同于物种专用 profile 的独立验证，也不是抗生素敏感性预测。</p><hr>' +
+    '<h2>一个胶囊，三条内部流程</h2>' +
+    '<ol><li><strong>输入检查：</strong>读段完整性、数据适用性和菌种核验；大肠杆菌与近缘志贺菌的区分需要单独评估。</li>' +
+    '<li><strong>B-Ecoli 主泛基因组流程：</strong>为染色体位点、调控区和获得性家族建立图，选择已观察单倍型并以读段验证。</li>' +
+    '<li><strong>A 辅助广泛搜索：</strong>组装、菌种鉴定、MLST 和 AMRFinderPlus。面板 B 之外的发现会保留，并明确标为组装结果而非图确认结果。</li>' +
+    '<li><strong>大肠杆菌专用仲裁器：</strong>协调证据、冲突时不作结论、链接原始判定并保存可复现日志。共用知识库的两个引擎一致，不构成独立真值。</li></ol>' +
+    '<p>复用组件为引擎 A 0.5.0（<a href="https://caps.onsiteseq.io/CAPS-2026-00048">CAPS-2026-00048</a>）、图引擎 B 0.4.1（<a href="https://caps.onsiteseq.io/CAPS-2026-00027">CAPS-2026-00027</a>）和仲裁器 0.2.1（<a href="https://caps.onsiteseq.io/CAPS-2026-00028">CAPS-2026-00028</a>）。已发布的 B 面板针对肺炎克雷伯菌，仅更换参考不能将其变为大肠杆菌面板。</p><hr>' +
+    '<h2>计划的 profile</h2>' +
+    '<p>八个核心模块界定首个版本的范围。这是设计方案，并非已批准的解释目录；每项“决定因子—药物”关联都必须有独立核查的来源。</p>' +
+    tbl(['模块', '目标', '解释边界'], [
+      ['<strong>获得性 β-内酰胺酶</strong>', '包括 CTX-M/TEM/SHV、碳青霉烯酶和获得性 AmpC 的家族与等位基因', '确认基因、家族或等位基因；不自动给出 S/I/R'],
+      ['<strong>ampC 调控</strong>', '染色体 <em>ampC</em> 及目录中的调控变异', '天然存在 ampC 不等于耐药；变异不证明表达'],
+      ['<strong>染色体喹诺酮机制</strong>', '<em>gyrA</em>、<em>gyrB</em>、<em>parC</em>、<em>parE</em>', '目录变异，或可判定靶标上无目录变异'],
+      ['<strong>获得性喹诺酮机制</strong>', '目录支持的决定因子', '机制证据，而非 MIC 水平'],
+      ['<strong>氨基糖苷类</strong>', '修饰酶和 rRNA 甲基化酶', '仅限具体药物关联，不外推至整个类别'],
+      ['<strong>甲氧苄啶/磺胺甲噁唑</strong>', '<em>dfr</em> 和 <em>sul</em> 家族', '分别提供两种成分的证据'],
+      ['<strong>四环素类</strong>', '获得性决定因子及支持的变异', '机制谱，不作敏感性结论'],
+      ['<strong>酰胺醇类</strong>', '获得性氯霉素决定因子', '经核验的决定因子—药物关联']
+    ]) +
+    '<p>五个探索模块涉及 <em>ompC/ompF</em> 孔蛋白、<em>blaTEM</em> 调控背景、呋喃妥因、磷霉素和黏菌素。没有专门证据和对照时，不承诺完整表型答案。</p><hr>' +
+    '<h2>避免虚假确定性</h2>' +
+    '<p>报告必须区分已确认决定因子、无法可靠确定等位基因的家族信号、不同于已知单倍型、可判定靶标无目录变异、数据不足、靶标在面板之外以及流程冲突。</p>' +
+    '<ul><li>获得性位点覆盖度低不会自动变为 <code>absent</code>。</li><li>空发现列表不是不存在的证据。</li><li>未解决的靶标不会标为野生型。</li><li>每项结果保留包版本和哈希、序列来源、深度、等位基因支持、拷贝状态、无法判定原因及药物关联来源。</li></ul><hr>' +
+    '<h2>数据与独立验证</h2>' +
+    '<p>元数据审计已建立精确的逐分离株关联：香港 2025 开放 Nanopore 数据集中的 <strong>1,016 个开发候选</strong>，以及 ESC 2024 数据集中的 <strong>192 个储备候选</strong>。后者包括 188 个 Unicycler 混合组装和四个仅使用长读长的 Flye 组装。</p>' +
+    '<p>目前仅<strong>冻结元数据</strong>，独立储备尚未获准使用。构建图之前必须检查序列和组装、独立裁定真值、排除共同及近缘克隆，并扩充储备。按预注册误差标准，过滤后目标为至少 250 个独立分离株；现有 188 个混合组装不足。</p>' +
+    '<hr>' +
+    '<h2>来源</h2><ul>' +
+    '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12334759/">香港，2025 — 1,016 个大肠杆菌分离株的 Nanopore 读段和研究性表型记录</a></li>' +
+    '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11024496/">ESC 质粒，2024 — 染色体与质粒耐药背景、长读长和混合组装</a></li>' +
+    '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6310291/">Moradigaravand 等，2018 — 大肠杆菌耐药性泛基因组研究</a></li>' +
+    '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7662176/">ResFinder 4.0 — 遗传决定因子、ECOFF 与临床折点</a></li>' +
+    '<li><a href="https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/AMRFinder/">NCBI AMRFinderPlus</a></li></ul>' +
+    '<p><strong>仅供研究使用（RUO），不可用于诊断。</strong>遗传谱不能替代表型药敏试验、MIC 测量或临床解释。</p>';
+
   /* ── GONORRHOEAE ── */
   EN['/gonorrhoeae/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
@@ -703,7 +810,7 @@
       ['<strong>Clonal lineage</strong>', 'Not called', 'Lineage does not replace phenotype; EU_43_A1 includes both resistant and sensitive isolates']
     ]) +
     '<p>CAA resistance is recessive. <code>ALT</code> and <code>MIX</code> report the allele and its fraction, not an automatic resistant phenotype. <code>REF</code> means only that the target allele was not detected, not susceptible. Depth below 30x gives <code>NO-CALL</code>; another variant gives <code>OTHER</code>, and a reference discrepancy gives <code>REFERENCE_MISMATCH</code>.</p><hr>' +
-    '<h2>Coordinate and software verification</h2>' +
+    '<h2>Coordinate verification</h2>' +
     '<ul><li>CesA3: <code>EF563995.1</code>, isolate 88069, CDS 213..3641.</li>' +
     '<li>RPA190: <code>PITG_03855</code>, protein <code>EEY66296.1</code>, minus-strand CDS <code>DS028121.1:3688707..3694142</code>.</li>' +
     '<li>Both plus-genome <code>T&gt;A</code> (literature T1145A) and coding <code>c.1145A&gt;T</code>, <code>TAT→TTT</code>, are recorded.</li>' +
@@ -712,9 +819,7 @@
       ['<code>GCA_012552325.1</code>', 'KR_2_A2', 'GGC / G', 'TTT / F'],
       ['<code>GCA_012295175.1</code>', 'KR_1_A1', 'GGC / G', 'TTT / F']
     ]) +
-    '<p>These are consensus alleles, not depth, AF or phenotype; no phenotypes are present in the assembly metadata.</p>' +
-    '<p>Eleven synthetic samples produced <strong>44/44 expected calls</strong>. Two A4H Docker runs with no network and read-only input produced <strong>45 byte-identical summary/calls/HTML files</strong>, including the root summary.json. Published image: <code>harbor.onsiteseq.io/onsiteseq_pipelines/onsiteseq_agro_phytophthora@sha256:41d3c84dd913b913ba749642ec656c06f20a8f80cd80c6d1cf1fb1e19312052f</code>, source commit <code>a0c442dc03eab0986b1f4365e0386cc15d7b3470</code>.</p>' +
-    '<p>The earlier <strong>RPA70 V799A</strong> entry remains removed because it was not confirmed for the claimed purpose.</p><hr>' +
+    '<p>These are consensus alleles, not depth, AF or phenotype; no phenotypes are present in the assembly metadata.</p><hr>' +
     '<h2>Primary sources</h2>' +
     '<ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12441776/">Kaur et al., 2025 — PiCesA3 G1105S and CAA resistance</a></li>' +
     '<li><a href="https://pubmed.ncbi.nlm.nih.gov/24521429/">Randall et al., 2014 — RPA190 and mefenoxam</a></li>' +
@@ -785,60 +890,91 @@
   EN['/fusarium-graminearum/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
     '<img src="/assets/images/logo/icon_fusarium_graminearum.svg" alt="Fusarium graminearum" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>Fusarium Head Blight (FHB) — <em>Fusarium graminearum</em></h1>' +
-    '<p style="font-size:1.2em;color:#555">Metagenomic detection of Fusarium head blight in wheat and barley with mycotoxin risk assessment and a fungicide resistance profile</p></div><hr>' +
-    '<h2>🧬 Pipeline Description</h2>' +
-    '<p><em>Fusarium graminearum</em> is the causal agent of Fusarium head blight (FHB) in wheat and barley. The threat is twofold: beyond direct yield losses, the fungus <strong>produces mycotoxins</strong> — deoxynivalenol (DON, vomitoxin) and zearalenone, synthesized by the <em>TRI</em> gene cluster. Contaminated grain becomes unfit for food and feed purposes, so diagnostics matters not only for plant protection but also for toxicological control of grain lots.</p>' +
-    '<p>Our pipeline performs <strong>metagenomic nanopore sequencing</strong> (mNGS) of kernels and spike tissue. Within a few hours, the agronomist receives confirmation of the pathogen species, an assessment of lot contamination, and a <strong>fungicide resistance profile</strong> — triazoles remain the backbone of head protection, and monitoring their efficacy is critical for planning treatments during flowering.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw data in <code>FASTQ</code> format after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: homogenate of wheat/barley kernels and spikes.</li>' +
-    '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — identified pathogen, quantitative abundance, fungicide resistance profile.</li></ul><hr>' +
-    av('dev', 'dev', 'none') + '<hr>' +
-    '<h2>🎯 Fungicide Resistance Markers</h2>' +
-    tbl(['Gene', 'Mutations', 'Fungicide (class)'], [
-      ['<code>CYP51</code> (paralogs <code>FgCYP51A/B/C</code>)', 'Point substitutions, deletions', 'Azoles / DMI (tebuconazole, prothioconazole)'],
-      ['<code>β-tubulin</code>', 'F167Y, E198L, E198Q', 'Benzimidazoles (carbendazim)']
+    '<h1>Fusarium Head Blight — <em>Fusarium graminearum</em></h1>' +
+    '<p style="font-size:1.2em;color:#555">Research TUB2/CYP51B markers, species barcodes and TRI haplotypes</p></div><hr>' +
+    '<h2>Prototype</h2>' +
+    '<p>The separate CAPS-146 RUO workflow in <a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">onsiteseq_agro</a> uses PH-1 <code>GCF_000240135.3</code> and multiple FGSC/TRI references. Input is <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>; output includes separate species, genetic chemotype and resistance-allele statuses in JSON and HTML in <code>results/archive/</code>.</p>' +
+    '<p><strong>RUO. Not for diagnosis, fungicide selection or grain-lot clearance.</strong> It does not measure DON/NIV/zearalenone, contamination prevalence or phenotypic resistance. Real ONT reads, plant mNGS and sample preparation are not validated.</p>' +
+    tbl(['Platform', 'Status'], [
+      ['<strong>Source Snakemake</strong>', 'RUO prototype: 23 synthetic scenarios and three public WGS controls'],
+      ['<strong>AMD64 Docker</strong>', 'Verified on A4H and published with a pinned digest'],
+      ['<strong>Edge / ARM64</strong>', 'Not built'], ['<strong>Desktop</strong>', 'In development'],
+      ['<strong>Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00056">CAPS-2026-00056</a>: active, cloud-amd64 verified']
     ]) + '<hr>' +
-    '<h2>🌍 Global Context</h2>' +
-    '<ul><li><strong>FHB epidemics</strong> — regularly recorded in North America, Europe, and Asia; wet weather during flowering sharply increases infection risk.</li>' +
-    '<li><strong>Mycotoxins</strong> — DON and zearalenone levels in grain are regulated; contaminated lots are rejected regardless of the magnitude of yield losses.</li>' +
-    '<li><strong>Carbendazim resistance</strong> — mass resistance to benzimidazoles has been documented in <em>F. graminearum</em> populations in China.</li>' +
-    '<li><strong>Narrow protection window</strong> — fungicide treatments are effective only during flowering, so rapid diagnostics directly determines the success of head protection.</li></ul><hr>' +
-    '<h2>🔬 Sources</h2>' +
-    '<ul><li>📄 <a href="https://www.frac.info/">FRAC — Fungicide Resistance Action Committee</a></li>' +
-    '<li>📄 <a href="http://www.phi-base.org/">PHI-base — Pathogen-Host Interactions database</a></li>' +
-    '<li>📄 <a href="https://unite.ut.ee/">UNITE — ITS barcoding database for fungi and oomycetes</a></li>' +
-    '<li>📄 <a href="https://www.ncbi.nlm.nih.gov/taxonomy">NCBI Taxonomy — Fusarium graminearum</a></li></ul>';
+    '<h2>Marker panel 0.1.0</h2>' +
+    tbl(['Target', 'Markers', 'Interpretation'], [
+      ['<code>FgTub2 / FGSG_06611</code>', 'F167Y, E198Q, E198L, E198K, F200Y', 'Research carbendazim resistance alleles'],
+      ['<code>FgCyp51B / FGSG_01000</code>', 'Y123H', 'Laboratory reduced sensitivity to prochloraz'],
+      ['<code>FgCyp51B / FGSG_01000</code>', 'Y137H', 'Laboratory reduced sensitivity to tebuconazole']
+    ]) +
+    '<p>CYP51B results are not extrapolated to all azoles. All three codon bases must occur in the same read: at least 30 full codons, at least 10 exact alternative codons and a fraction of at least 0.80. Mixtures receive <code>OTHER</code>; insufficient data gives <code>NO-CALL</code>, not <code>REF</code>. A dedicated control prevents joining CAG and GTG from different reads into a false E198L CTG.</p><hr>' +
+    '<h2>Species and genetic chemotype</h2>' +
+    '<p>TEF1/RPB2 compare six FGSC groups; secondary alignments contribute to research votes. Ambiguity requires review, and missing data is a NO-CALL. TRI8 uses 31 references with TRI5 backbone coverage; NIV additionally requires concordant TRI7/TRI13 from AF336365.2. A genetic candidate is not a chemical chemotype or toxin measurement. NX-2 is excluded.</p>' +
+    '<h2>Verification</h2>' +
+    '<ul><li><strong>RefCheck: PASS, 46 checks, 0 mismatch, 0 not_found</strong>; two-base E198L and linked-read negative control are checked separately.</li>' +
+    '<li>Two full read-only-input DAG runs check 322 marker states, 7/7 positive alleles and 162 byte-identical files.</li>' +
+    '<li>SRR21529711: TRI8 3ADON and TRI5 coverage 0.9965, hence <code>3ADON_CANDIDATE_RUO</code>. SRR21620602 and SRR21620600 match 3ADON/15ADON TRI8 but have TRI5 coverage 0.4965/0.7970, so both remain <code>CHEMOTYPE_REVIEW_REQUIRED</code>.</li>' +
+    '<li>All three public WGS have only 1–10 full marker codons versus 30 required: all resistance markers are <code>NO-CALL</code>, not REF.</li></ul>' +
+    '<p><a href="https://gitverse.ru/onsiteseq/onsiteseq_agro/src/branch/master/fusarium/README.md">Implementation and limitations</a> · <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-146/">CAPS-146</a></p>' +
+    '<h2>Primary sources</h2><ul>' +
+    '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5088611/">TUB2 and carbendazim</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/33399013/">CYP51B Y123H</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/29274114/">Y137H</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/21216300/">TRI8 haplotypes</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/11976083/">NIV TRI7/TRI13</a></li></ul>';
 
   /* ── alternaria-solani ── */
   EN['/alternaria-solani/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
     '<img src="/assets/images/logo/icon_alternaria_solani.svg" alt="Alternaria solani" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>Early Blight — Alternaria solani</h1>' +
-    '<p style="font-size:1.2em;color:#555">Metagenomic detection of early blight in potato and tomato with monitoring of rapidly evolving fungicide resistance</p></div><hr>' +
-    '<h2>🧬 Pipeline Description</h2>' +
-    '<p><em>Alternaria solani</em> is the causal agent of early blight (alternariosis) of potato and tomato. The pathogen infects leaves, stems and tubers, forming characteristic concentric lesions, and reduces yields of solanaceous crops every year. <em>A. solani</em> is a <strong>classic example of rapid evolution of fungicide resistance</strong>: resistance to strobilurins (QoI) spread through populations within just a few years after this class of products was introduced in the 2000s.</p>' +
-    '<p>Our pipeline performs <strong>nanopore metagenomic sequencing</strong> (mNGS) of affected leaf tissue and tubers. Within a few hours the agronomist receives confirmation of the pathogen species and a <strong>fungicide resistance profile</strong> — which is especially important for early blight, where applying strobilurins against a resistant population is useless and only accelerates the selection of resistant genotypes.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw data in <code>FASTQ</code> format after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: potato leaf/tuber homogenate, tomato leaves and fruits.</li>' +
-    '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — identified pathogen, quantitative abundance, fungicide resistance profile.</li></ul><hr>' +
-    av('dev', 'dev', 'none') + '<hr>' +
-    '<h2>🎯 Fungicide Resistance Markers</h2>' +
-    tbl(['Gene', 'Mutations', 'Fungicide (class)'], [
-      ['<strong>Cytb</strong> (cytochrome b)', 'F129L', 'Strobilurins / QoI (azoxystrobin, pyraclostrobin)'],
-      ['<strong>SdhB</strong>', 'H278R, H278Y', 'SDHI (boscalid, fluxapyroxad)'],
-      ['<strong>SdhC</strong>', 'H134R', 'SDHI (boscalid, fluxapyroxad)'],
-      ['<strong>SdhD</strong>', 'D123E', 'SDHI (boscalid, fluxapyroxad)']
-    ]) + '<hr>' +
-    '<h2>🌍 Global Context</h2>' +
-    '<ul><li><strong>Speed of evolution</strong> — the F129L mutation in cytochrome b spread through <em>A. solani</em> populations within a few years after the introduction of QoI fungicides in the 2000s.</li>' +
-    '<li><strong>Dual threat</strong> — following strobilurins, resistance to SDHI fungicides (boscalid, fluxapyroxad) is emerging under selection pressure.</li>' +
-    '<li><strong>Hosts</strong> — potato and tomato, key food crops; early blight is recorded annually in all growing regions.</li>' +
-    '<li><strong>Anti-resistance strategy</strong> — monitoring resistance markers makes it possible to rotate fungicide classes and preserve the effectiveness of the products.</li></ul><hr>' +
-    '<h2>🔬 Sources</h2>' +
-    '<ul><li>📄 <a href="https://www.frac.info/">FRAC — Fungicide Resistance Action Committee</a></li>' +
-    '<li>📄 <a href="http://www.phi-base.org/">PHI-base — pathogen-host interactions database</a></li>' +
-    '<li>📄 <a href="https://unite.ut.ee/">UNITE — ITS barcoding database for fungi and oomycetes</a></li>' +
-    '<li>📄 <a href="https://www.ncbi.nlm.nih.gov/taxonomy">NCBI Taxonomy — Alternaria solani</a></li></ul>';
-
+    '<p style="font-size:1.2em;color:#555">Research panel of SdhB/SdhC/SdhD/cytb and three species barcodes</p></div><hr>' +
+    '<h2>Prototype description</h2>' +
+    '<p><em>Alternaria solani</em> causes early blight of potato and tomato. Resistance monitoring requires alleles established for this species: cytb G143A from <em>A. alternata</em> literature must not be transferred by analogy, and an association alone is not a phenotype.</p>' +
+    '<p>A separate RUO prototype CAPS-147 is implemented in <a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">onsiteseq_agro</a>: <code>FASTQ → minimap2 → bcftools → amino-acid calls → JSON + HTML</code>. Exons and both strands are handled, codon changes are combined before translation, and mitochondrial cytb uses translation table 4.</p>' +
+    '<ul><li><strong>Input:</strong> <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>. ONT is the default; real controls for this version are Illumina WGS from isolates. Plant matrices, sample preparation and leaf/tuber mNGS are not validated.</li>' +
+    '<li><strong>Output:</strong> root and per-sample JSON, amino-acid TSV, species evidence and HTML in <code>results/archive/</code>, including depth, allele fraction and reasons for <code>NO-CALL</code>.</li>' +
+    '<li><strong>Not included:</strong> pathogen abundance, definitive species identification, phenotype confirmation or automatic fungicide recommendations.</li></ul>' +
+    '<p><strong>RUO. Research use only. Not for diagnosis or automatic treatment recommendations.</strong></p><hr>' +
+    '<h2>Availability</h2>' +
+    tbl(['Platform', 'Status'], [
+      ['<strong>Source Snakemake 0.2.0 / CAPS-212</strong>', '22 synthetic scenarios and five real GI/GII controls completed the shared DAG'],
+      ['<strong>AMD64 Docker 0.2.0 / CAPS-212</strong>', 'A4H offline verify: 22 samples, 308 states, 111 byte-identical files; not published in Harbor/Caps'],
+      ['<strong>Published AMD64 0.1.0</strong>', 'CAPS-2026-00054: repository@digest verify, 16 samples, 7/7 markers, 65 byte-identical files'],
+      ['<strong>OnSiteSeq Cockpit Edge</strong>', 'In development: no ARM64 image has been built on Jetson'],
+      ['<strong>OnSiteSeq Cockpit Desktop</strong>', 'In development'],
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00054">CAPS-2026-00054</a> 0.1.0, active, cloud-amd64: verified']
+    ]) +
+    '<h2>Panel 0.1.0</h2>' +
+    tbl(['Target', 'Markers', 'Interpretation'], [
+      ['<strong>AsSdhB</strong>', 'H277Y/R in NL03003 = literature H278Y/R', 'SDHI-resistance alleles; no automatic phenotype prediction'],
+      ['<strong>AsSdhC</strong>', 'H134R', 'SDHI-resistance allele'],
+      ['<strong>AsSdhC</strong>', 'H134Q', 'Association only, not an established phenotype'],
+      ['<strong>AsSdhD</strong>', 'D123E, H133R', 'SDHI-resistance alleles'],
+      ['<strong>cytb</strong>', 'F129L: TTA or CTC', 'QoI; other leucine codons produce OTHER, not a positive call']
+    ]) +
+    '<p>NL03003 SdhB has 306 aa and residue <strong>H277</strong>; the same residue is called <strong>H278</strong> in the 307-aa Mallik reference. Both naming systems are preserved. I280V and N75S are excluded because evidence is insufficient.</p><hr>' +
+    '<h2>Cytb structure control</h2>' +
+    '<p>GI/GII mitochondrial genotypes with different intron-exon structures occur in <em>A. solani</em>. A SNP call against one continuous CDS is insufficient. F129L requires codon depth ≥30 and ≥90% coverage of the ±100 bp window at MAPQ ≥10 and BaseQ ≥13. A structural discontinuity produces <code>NO-CALL</code> and <code>STRUCTURE_REVIEW_REQUIRED</code>, even with high codon depth.</p>' +
+    '<p>This is a safeguard against false REF calls, not validated support for every GI/GII structure. Full structural support is tracked as <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-212/">CAPS-212</a>.</p>' +
+    '<h3>CAPS-212: source version 0.2.0</h3>' +
+    '<p>The source now includes separate GI <code>DQ209284.1</code> and GII <code>SRR15182838</code> genomic references, independent mapping and diagnostic-junction evidence. F129L requires at least 30 complete codons within one read; mixed or unknown structures produce <code>NO-CALL</code>, not <code>REF</code>.</p>' +
+    '<p>Two full verify runs checked <strong>22 scenarios, 308 states and 111 byte-identical files</strong>. Real GI ONT SRR37517893 produced 131 complete TTC codons; real GII controls confirmed WT, TTA and CTC without lowering thresholds. Small prefixes remain NO-CALL.</p>' +
+    '<p><strong>These features are not part of published CAPS-2026-00054 version 0.1.0.</strong> Version 0.2.0 is published only by a separate release decision.</p><hr>' +
+    '<h2>Species control</h2>' +
+    '<p>GAPDH, RBP2 and TEF1 are compared across <em>A. solani</em>, <em>A. alternata</em>, <em>A. dauci</em> and <em>A. porri</em>. Each locus requires identity ≥0.97, coverage ≥0.90 and at least 10 reads. A research pass requires all three <em>A. solani</em> loci. Another best reference produces <code>SPECIES_REVIEW_REQUIRED</code>; if no locus passes, the result is <code>NO-CALL</code>, not a species call from noise.</p><hr>' +
+    '<h2>Verification</h2>' +
+    '<ul><li><strong>RefCheck: PASS, 57 checks, 0 mismatches, 0 not found</strong>. A deliberately wrong H278Y in NL03003 coordinates is rejected: the observed residue is 277.</li>' +
+    '<li>The synthetic set covers all seven positive markers, another leucine codon, low depth, random input, three related species and a cytb structural discontinuity. Two runs check 112 states per run and 65 byte-identical files.</li>' +
+    '<li>Real DE_NM011 confirms SdhB H277Y at depth 96 and AF 0.980. DE_NM006/DE_NM007 have insufficient depth at some codons and therefore NO-CALL.</li>' +
+    '<li>Real <em>A. alternata</em> passes all three of its barcodes; the best reference is A_alternata, the status is SPECIES_REVIEW_REQUIRED, and no <em>A. solani</em> marker is called.</li>' +
+    '<li>DE_NM006 has F129L codon depth 169 but only 55.2% structural-window coverage: the result is NO-CALL, not REF or a promised QoI call.</li></ul>' +
+    '<p>Synthetic reads do not replace real ONT validation. Public isolates have incomplete matched phenotypes; panel PPV is not measured. Species flags and genotypes do not replace culture, phenotypic assays or independent field validation.</p><hr>' +
+    '<h2>Primary sources</h2>' +
+    '<ul><li><a href="https://pubmed.ncbi.nlm.nih.gov/23901829/">SdhB and SDHI in A. solani</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/30673534/">Field QoI/SDHI alleles and SdhC H134Q</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/31545700/">SdhB/SdhC/SdhD and SDHI sensitivity</a></li>' +
+    '<li><a href="https://hereditasjournal.biomedcentral.com/articles/10.1186/s41065-016-0014-0">cytb F129L and mitochondrial genotypes</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/16688790/">cytb structure and QoI resistance</a></li>' +
+    '<li><a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">OnSiteSeq Agro implementation</a> · <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-147/">CAPS-147</a></li></ul>';
   /* ── botrytis-cinerea ── */
   EN['/botrytis-cinerea/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
@@ -6185,7 +6321,7 @@
       ['<strong>克隆谱系</strong>', '不判定', '谱系不能替代表型;EU_43_A1 中同时存在抗性与敏感分离株']
     ]) +
     '<p>CAA 抗性为隐性。<code>ALT</code> 和 <code>MIX</code> 仅报告等位基因及其比例,不自动判定抗性表型。<code>REF</code> 只表示未检出目标等位基因,而不是敏感。位点深度低于 30× 时给出 <code>NO-CALL</code>;其他变异为 <code>OTHER</code>;参考序列不符时为 <code>REFERENCE_MISMATCH</code>。</p><hr>' +
-    '<h2>坐标与软件验证</h2>' +
+    '<h2>坐标验证</h2>' +
     '<ul><li>CesA3:<code>EF563995.1</code>,分离株 88069,CDS 213..3641。</li>' +
     '<li>RPA190:<code>PITG_03855</code>,蛋白 <code>EEY66296.1</code>,负链 CDS <code>DS028121.1:3688707..3694142</code>。</li>' +
     '<li>同时记录正链 <code>T&gt;A</code>(文献 T1145A)与编码链 <code>c.1145A&gt;T</code>(<code>TAT→TTT</code>)。</li>' +
@@ -6194,9 +6330,7 @@
       ['<code>GCA_012552325.1</code>', 'KR_2_A2', 'GGC / G', 'TTT / F'],
       ['<code>GCA_012295175.1</code>', 'KR_1_A1', 'GGC / G', 'TTT / F']
     ]) +
-    '<p>这些是组装的一致性等位基因,不是深度、AF 或表型;组装元数据中没有表型。</p>' +
-    '<p>11 个合成样本的 <strong>44/44 个判读均符合预期</strong>。A4H 上两次无网络、只读输入的 Docker 运行产生了 <strong>45 个逐字节一致的 summary/calls/HTML 文件</strong>,包括根目录 summary.json。发布镜像:<code>harbor.onsiteseq.io/onsiteseq_pipelines/onsiteseq_agro_phytophthora@sha256:41d3c84dd913b913ba749642ec656c06f20a8f80cd80c6d1cf1fb1e19312052f</code>,源提交 <code>a0c442dc03eab0986b1f4365e0386cc15d7b3470</code>。</p>' +
-    '<p>旧版 <strong>RPA70 V799A</strong> 条目保持删除状态,因为其所述用途未获确认。</p><hr>' +
+    '<p>这些是组装的一致性等位基因,不是深度、AF 或表型;组装元数据中没有表型。</p><hr>' +
     '<h2>原始文献</h2>' +
     '<ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12441776/">Kaur 等,2025 — PiCesA3 G1105S 与 CAA 抗性</a></li>' +
     '<li><a href="https://pubmed.ncbi.nlm.nih.gov/24521429/">Randall 等,2014 — RPA190 与精甲霜灵</a></li>' +
@@ -6277,69 +6411,91 @@
   ZH['/fusarium-graminearum/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
     '<img src="/assets/images/logo/icon_fusarium_graminearum.svg" alt="禾谷镰刀菌 (Fusarium graminearum)" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>小麦赤霉病 (FHB) — <em>Fusarium graminearum</em></h1>' +
-    '<p style="font-size:1.2em;color:#555">小麦和大麦赤霉病的宏基因组检测,含霉菌毒素风险评估与杀菌剂抗性谱</p></div><hr>' +
-    '<h2>🧬 流程说明</h2>' +
-    '<p>禾谷镰刀菌(<em>Fusarium graminearum</em>)是小麦和大麦赤霉病 (FHB) 的病原。威胁是双重的:除直接产量损失外,该真菌还<strong>产生霉菌毒素</strong> — 脱氧雪腐镰刀菌烯醇 (DON,呕吐毒素) 和玉米赤霉烯酮,由 <em>TRI</em> 基因簇合成。受污染的谷物不再适合食用和饲用,因此诊断不仅关乎植物保护,也关乎粮批的毒理学控制。</p>' +
-    '<p>我们的流程对籽粒和穗部组织进行<strong>宏基因组纳米孔测序</strong> (mNGS)。数小时内,农艺师即可获得病原种的确认、粮批污染评估以及<strong>杀菌剂抗性谱</strong> — 三唑类仍是穗部保护的骨干药剂,监测其有效性对规划花期施药至关重要。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:小麦/大麦籽粒与穗部匀浆。</li>' +
-    '<li><strong>📤 输出:</strong> 面向农艺师的仅供研究使用 (RUO) HTML 报告 — 鉴定出的病原、定量丰度、杀菌剂抗性谱。</li></ul><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    tbl(['平台', '可用状态'], [
-      ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🔴 不可用']
+    '<h1>小麦赤霉病 — <em>Fusarium graminearum</em></h1>' +
+    '<p style="font-size:1.2em;color:#555">研究用 TUB2/CYP51B 标志物、菌种条形码和 TRI 单倍型</p></div><hr>' +
+    '<h2>原型说明</h2>' +
+    '<p><a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">onsiteseq_agro</a> 中独立的 CAPS-146 RUO 流程采用 PH-1 <code>GCF_000240135.3</code> 及多个 FGSC/TRI 参考序列。输入为 <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>;输出在 JSON 中分别给出菌种、遗传化学型和抗性等位基因状态,并在 <code>results/archive/</code> 生成 HTML。</p>' +
+    '<p><strong>仅供研究使用 (RUO)。不用于诊断、杀菌剂选择或粮批放行。</strong>本流程不测量 DON/NIV/玉米赤霉烯酮、粮批污染率或表型抗性;真实 ONT、植物 mNGS 和样本前处理均未验证。</p>' +
+    tbl(['平台', '状态'], [
+      ['<strong>Snakemake 源码</strong>', 'RUO 原型:23 个合成场景和三个公开 WGS 对照'],
+      ['<strong>AMD64 Docker</strong>', '已在 A4H 验证并以固定 digest 发布'],
+      ['<strong>Edge / ARM64</strong>', '尚未构建'], ['<strong>Desktop</strong>', '开发中'],
+      ['<strong>Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00056">CAPS-2026-00056</a>:active,cloud-amd64 verified']
     ]) + '<hr>' +
-    '<h2>🎯 杀菌剂抗性标志物</h2>' +
-    tbl(['基因', '突变', '杀菌剂(类别)'], [
-      ['<code>CYP51</code>(旁系同源基因 <code>FgCYP51A/B/C</code>)', '点突变、缺失', '唑类 / DMI(戊唑醇、丙硫菌唑)'],
-      ['<code>β-微管蛋白</code>', 'F167Y、E198L、E198Q', '苯并咪唑类(多菌灵)']
-    ]) + '<hr>' +
-    '<h2>🌍 全球背景</h2>' +
-    '<ul><li><strong>FHB 大流行</strong> — 在北美、欧洲和亚洲定期记录;花期多雨天气会急剧增加侵染风险。</li>' +
-    '<li><strong>霉菌毒素</strong> — 谷物中 DON 和玉米赤霉烯酮含量受到监管;无论产量损失大小,受污染粮批都会被拒收。</li>' +
-    '<li><strong>多菌灵抗性</strong> — 在中国禾谷镰刀菌群体中已记录到对苯并咪唑类的大规模抗性。</li>' +
-    '<li><strong>狭窄的保护窗口</strong> — 杀菌剂处理仅在花期有效,因此快速诊断直接决定穗部保护的成败。</li></ul><hr>' +
-    '<h2>🔬 参考来源</h2>' +
-    '<ul><li>📄 <a href="https://www.frac.info/">FRAC — 杀菌剂抗性行动委员会</a></li>' +
-    '<li>📄 <a href="http://www.phi-base.org/">PHI-base — 病原-宿主互作数据库</a></li>' +
-    '<li>📄 <a href="https://unite.ut.ee/">UNITE — 真菌与卵菌 ITS 条形码数据库</a></li>' +
-    '<li>📄 <a href="https://www.ncbi.nlm.nih.gov/taxonomy">NCBI Taxonomy — Fusarium graminearum</a></li></ul>';
+    '<h2>标志物面板 0.1.0</h2>' +
+    tbl(['靶标', '标志物', '解释'], [
+      ['<code>FgTub2 / FGSG_06611</code>', 'F167Y、E198Q、E198L、E198K、F200Y', '多菌灵抗性研究等位基因'],
+      ['<code>FgCyp51B / FGSG_01000</code>', 'Y123H', '实验室条件下对咪鲜胺敏感性降低'],
+      ['<code>FgCyp51B / FGSG_01000</code>', 'Y137H', '实验室条件下对戊唑醇敏感性降低']
+    ]) +
+    '<p>CYP51B 结果不能外推至所有唑类。密码子的三个碱基必须来自同一条读长:至少 30 个完整密码子、至少 10 个精确替代密码子且比例不低于 0.80。混合物标记为 <code>OTHER</code>;数据不足为 <code>NO-CALL</code>,而非 <code>REF</code>。专门对照防止把不同读长上的 CAG 和 GTG 拼成假阳性 E198L CTG。</p><hr>' +
+    '<h2>菌种与遗传化学型</h2>' +
+    '<p>TEF1/RPB2 比较六个 FGSC 类群,secondary alignments 参与研究性投票。歧义需要复核,数据不足则为 NO-CALL。TRI8 使用 31 个参考序列并要求 TRI5 骨架覆盖;NIV 还需 AF336365.2 的一致 TRI7/TRI13。遗传候选不等于化学化学型或毒素测量。NX-2 未纳入。</p>' +
+    '<h2>验证</h2>' +
+    '<ul><li><strong>RefCheck:PASS,46 项检查,0 mismatch,0 not_found</strong>;双碱基 E198L 和同读长阴性对照另行检查。</li>' +
+    '<li>两次完整只读输入 DAG 检查 322 个标志物状态、7/7 阳性等位基因和 162 个字节一致文件。</li>' +
+    '<li>SRR21529711:TRI8 为 3ADON、TRI5 覆盖率 0.9965,结果为 <code>3ADON_CANDIDATE_RUO</code>。SRR21620602 和 SRR21620600 的 TRI8 分别匹配 3ADON/15ADON,但 TRI5 覆盖率为 0.4965/0.7970,均保持 <code>CHEMOTYPE_REVIEW_REQUIRED</code>。</li>' +
+    '<li>三个公开 WGS 的标志物完整密码子深度仅为 1–10,低于所需的 30:所有抗性标志物均为 <code>NO-CALL</code>,不是 REF。</li></ul>' +
+    '<p><a href="https://gitverse.ru/onsiteseq/onsiteseq_agro/src/branch/master/fusarium/README.md">实现与限制</a> · <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-146/">CAPS-146</a></p>' +
+    '<h2>原始文献</h2><ul>' +
+    '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5088611/">TUB2 与多菌灵</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/33399013/">CYP51B Y123H</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/29274114/">Y137H</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/21216300/">TRI8 单倍型</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/11976083/">NIV TRI7/TRI13</a></li></ul>';
 
   /* ── 早疫病 (alternaria-solani) ── */
   ZH['/alternaria-solani/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
     '<img src="/assets/images/logo/icon_alternaria_solani.svg" alt="茄链格孢 (Alternaria solani)" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>早疫病 — 茄链格孢 Alternaria solani</h1>' +
-    '<p style="font-size:1.2em;color:#555">马铃薯和番茄早疫病的宏基因组检测,监测快速进化的杀菌剂抗性</p></div><hr>' +
-    '<h2>🧬 流程说明</h2>' +
-    '<p>茄链格孢(<em>Alternaria solani</em>)是马铃薯和番茄早疫病(链格孢病)的病原。病原侵染叶片、茎和块茎,形成特征性的同心轮纹病斑,每年都降低茄科作物产量。茄链格孢是<strong>杀菌剂抗性快速进化的经典案例</strong>:2000 年代甲氧基丙烯酸酯类 (QoI) 杀菌剂引入后仅数年,抗性就在群体中扩散开来。</p>' +
-    '<p>我们的流程对感病叶片组织与块茎进行<strong>纳米孔宏基因组测序</strong> (mNGS)。数小时内农艺师即可获得病原种的确认与<strong>杀菌剂抗性谱</strong> — 这对早疫病尤为重要:对抗性群体喷施甲氧基丙烯酸酯类毫无作用,只会加速抗性基因型的选择。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:马铃薯叶片/块茎匀浆、番茄叶片与果实。</li>' +
-    '<li><strong>📤 输出:</strong> 面向农艺师的仅供研究使用 (RUO) HTML 报告 — 鉴定出的病原、定量丰度、杀菌剂抗性谱。</li></ul><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    tbl(['平台', '可用状态'], [
-      ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🔴 不可用']
-    ]) + '<hr>' +
-    '<h2>🎯 杀菌剂抗性标志物</h2>' +
-    tbl(['基因', '突变', '杀菌剂(类别)'], [
-      ['<strong>Cytb</strong>(细胞色素 b)', 'F129L', '甲氧基丙烯酸酯类 / QoI(嘧菌酯、吡唑醚菌酯)'],
-      ['<strong>SdhB</strong>', 'H278R、H278Y', 'SDHI(啶酰菌胺、氟唑菌酰胺)'],
-      ['<strong>SdhC</strong>', 'H134R', 'SDHI(啶酰菌胺、氟唑菌酰胺)'],
-      ['<strong>SdhD</strong>', 'D123E', 'SDHI(啶酰菌胺、氟唑菌酰胺)']
-    ]) + '<hr>' +
-    '<h2>🌍 全球背景</h2>' +
-    '<ul><li><strong>进化速度</strong> — 2000 年代 QoI 杀菌剂引入后,细胞色素 b 的 F129L 突变在数年内就在茄链格孢群体中扩散。</li>' +
-    '<li><strong>双重威胁</strong> — 继甲氧基丙烯酸酯类之后,在选择压力下正在出现对 SDHI 杀菌剂(啶酰菌胺、氟唑菌酰胺)的抗性。</li>' +
-    '<li><strong>寄主</strong> — 马铃薯和番茄等关键粮食作物;早疫病每年在所有种植区均有记录。</li>' +
-    '<li><strong>抗性治理策略</strong> — 监测抗性标志物可轮换杀菌剂类别,保持药剂的有效性。</li></ul><hr>' +
-    '<h2>🔬 参考来源</h2>' +
-    '<ul><li>📄 <a href="https://www.frac.info/">FRAC — 杀菌剂抗性行动委员会</a></li>' +
-    '<li>📄 <a href="http://www.phi-base.org/">PHI-base — 病原-宿主互作数据库</a></li>' +
-    '<li>📄 <a href="https://unite.ut.ee/">UNITE — 真菌与卵菌 ITS 条形码数据库</a></li>' +
-    '<li>📄 <a href="https://www.ncbi.nlm.nih.gov/taxonomy">NCBI Taxonomy — Alternaria solani</a></li></ul>';
+    '<p style="font-size:1.2em;color:#555">SdhB/SdhC/SdhD/cytb 与三个菌种条形码的科研面板</p></div><hr>' +
+    '<h2>原型说明</h2>' +
+    '<p>茄链格孢(<em>Alternaria solani</em>)是马铃薯和番茄早疫病的病原。抗性监测必须使用在本物种中得到证实的等位基因:不能照搬互链格孢文献中的 cytb G143A,也不能把单纯的相关性当作表型。</p>' +
+    '<p>独立的 RUO 原型 CAPS-147 已在 <a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">onsiteseq_agro</a> 中实现:<code>FASTQ → minimap2 → bcftools → 氨基酸变异 → JSON + HTML</code>。翻译时考虑外显子和两条链,合并同一密码子内的变化;线粒体 cytb 使用第 4 套遗传密码。</p>' +
+    '<ul><li><strong>输入:</strong><code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>。默认使用 ONT 比对模式;本版本真实对照为分离株的 Illumina WGS。植物基质、样本前处理以及叶片/块茎 mNGS 尚未验证。</li>' +
+    '<li><strong>输出:</strong>总体与单样本 JSON、氨基酸变异 TSV、菌种证据以及 <code>results/archive/</code> 中的 HTML,保留深度、等位基因比例和 <code>NO-CALL</code> 的原因。</li>' +
+    '<li><strong>不包括:</strong>病原定量丰度、最终物种鉴定、表型确认或自动杀菌剂建议。</li></ul>' +
+    '<p><strong>仅供科研使用 (RUO)。不用于诊断或自动生成处理建议。</strong></p><hr>' +
+    '<h2>产品可用性</h2>' +
+    tbl(['平台', '状态'], [
+      ['<strong>源码 Snakemake 0.2.0 / CAPS-212</strong>', '22 个合成场景和五个真实 GI/GII 对照已完成同一 DAG'],
+      ['<strong>AMD64 Docker 0.2.0 / CAPS-212</strong>', 'A4H 离线验证:22 个样本、308 个状态、111 个字节一致文件;未发布到 Harbor/Caps'],
+      ['<strong>已发布 AMD64 0.1.0</strong>', 'CAPS-2026-00054:按 repository@digest 验证,16 个样本、7/7 个标志物、65 个字节一致文件'],
+      ['<strong>OnSiteSeq Cockpit Edge</strong>', '开发中:尚未在 Jetson 构建 ARM64 镜像'],
+      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '开发中'],
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00054">CAPS-2026-00054</a> 0.1.0,active,cloud-amd64: verified']
+    ]) +
+    '<h2>面板 0.1.0</h2>' +
+    tbl(['靶标', '标志物', '解释'], [
+      ['<strong>AsSdhB</strong>', 'NL03003 的 H277Y/R = 文献 H278Y/R', 'SDHI 抗性等位基因;不自动预测表型'],
+      ['<strong>AsSdhC</strong>', 'H134R', 'SDHI 抗性等位基因'],
+      ['<strong>AsSdhC</strong>', 'H134Q', '仅为相关性,不是已证实的表型'],
+      ['<strong>AsSdhD</strong>', 'D123E、H133R', 'SDHI 抗性等位基因'],
+      ['<strong>cytb</strong>', 'F129L:TTA 或 CTC', 'QoI;其他亮氨酸密码子给出 OTHER,而不是阳性结果']
+    ]) +
+    '<p>NL03003 的 SdhB 含 306 个氨基酸,目标残基为 <strong>H277</strong>;在含 307 个氨基酸的 Mallik 参考蛋白中,同一残基称为 <strong>H278</strong>。面板保留两种编号。I280V 和 N75S 因证据不足而未纳入。</p><hr>' +
+    '<h2>cytb 结构控制</h2>' +
+    '<p>茄链格孢存在内含子-外显子结构不同的 GI/GII 线粒体基因型,因此只按一条连续 CDS 调用 SNP 并不充分。F129L 要求密码子深度 ≥30,且在 MAPQ ≥10、BaseQ ≥13 时,±100 bp 窗口的覆盖率 ≥90%。结构不连续时,即使密码子深度很高,也给出 <code>NO-CALL</code> 和 <code>STRUCTURE_REVIEW_REQUIRED</code>。</p>' +
+    '<p>这是防止错误 REF 的安全措施,并不表示所有 GI/GII 结构都已验证。完整结构支持见 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-212/">CAPS-212</a>。</p>' +
+    '<h3>CAPS-212:源码版本 0.2.0</h3>' +
+    '<p>源码现已包含独立的 GI <code>DQ209284.1</code> 和 GII <code>SRR15182838</code> 基因组参考、独立比对和诊断连接位点证据。F129L 需要同一条读长内至少 30 个完整密码子;混合或未知结构给出 <code>NO-CALL</code>,而不是 <code>REF</code>。</p>' +
+    '<p>两次完整 verify 检查了 <strong>22 个场景、308 个状态和 111 个字节一致文件</strong>。真实 GI ONT SRR37517893 得到 131 个完整 TTC 密码子;真实 GII 对照在不降低阈值的情况下确认 WT、TTA 和 CTC。小型前缀保持 NO-CALL。</p>' +
+    '<p><strong>这些功能不属于已发布的 CAPS-2026-00054 版本 0.1.0。</strong>版本 0.2.0 仅通过单独发布决定公开。</p><hr>' +
+    '<h2>菌种控制</h2>' +
+    '<p>比较茄链格孢、互链格孢、胡萝卜链格孢和葱链格孢的 GAPDH、RBP2、TEF1。每个位点要求 identity ≥0.97、coverage ≥0.90 且至少 10 条读段。科研通过需要全部三个茄链格孢位点达标。其他最近参考给出 <code>SPECIES_REVIEW_REQUIRED</code>;没有合格位点时给出 <code>NO-CALL</code>,而不是根据噪声判断菌种。</p><hr>' +
+    '<h2>验证</h2>' +
+    '<ul><li><strong>RefCheck:PASS,57 项检查,0 个不匹配,0 个未找到</strong>。故意写错的 NL03003 H278Y 会被拒绝:实际残基为 277。</li>' +
+    '<li>合成集覆盖全部七个阳性标志物、另一种亮氨酸密码子、低深度、随机输入、三个近缘种和 cytb 结构不连续。两次运行各检查 112 个标志物状态,并比较 65 个逐字节一致的文件。</li>' +
+    '<li>真实 DE_NM011 确认 SdhB H277Y,深度为 96,AF 为 0.980。DE_NM006/DE_NM007 的部分密码子深度不足,因此为 NO-CALL。</li>' +
+    '<li>真实互链格孢的三个自身条形码均达标;最近参考为 A_alternata,状态为 SPECIES_REVIEW_REQUIRED,不调用茄链格孢标志物。</li>' +
+    '<li>DE_NM006 的 F129L 密码子深度为 169,但结构窗口覆盖率仅为 55.2%:结果为 NO-CALL,而不是 REF 或承诺的 QoI 结论。</li></ul>' +
+    '<p>合成读段不能替代真实 ONT 验证。公开分离株的配套表型不完整,尚未测定面板阳性预测值。菌种标志和基因型不能替代培养、表型试验和独立田间验证。</p><hr>' +
+    '<h2>主要来源</h2>' +
+    '<ul><li><a href="https://pubmed.ncbi.nlm.nih.gov/23901829/">茄链格孢 SdhB 与 SDHI</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/30673534/">田间 QoI/SDHI 等位基因与 SdhC H134Q</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/31545700/">SdhB/SdhC/SdhD 与 SDHI 敏感性</a></li>' +
+    '<li><a href="https://hereditasjournal.biomedcentral.com/articles/10.1186/s41065-016-0014-0">cytb F129L 与线粒体基因型</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/16688790/">cytb 结构与 QoI 抗性</a></li>' +
+    '<li><a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">OnSiteSeq Agro 实现</a> · <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-147/">CAPS-147</a></li></ul>';
 
   /* ── 灰霉病 (botrytis-cinerea) ── */
   ZH['/botrytis-cinerea/'] =
@@ -8731,12 +8887,71 @@
   /* ════════════════════════════════════════════════════
      HOME PAGE TRANSLATIONS
   ════════════════════════════════════════════════════ */
+  EN['/refcheck/'] =
+    '<h1>RefCheck: Catalogue–Reference Consistency</h1><p>RefCheck 0.3.0 compares explicit catalogue assertions with exact reference sequences and annotations. Selected comparison functions are proved in Lean 4; this is not phenotype prediction or proof of catalogue truth.</p>' +
+    '<h2>Why check separately?</h2><p>Alternaria H277 and literature H278 use different numbering; Botrytis B05.10 itself carries Ala198, so reference match does not imply wild type; Phytophthora genomic and coding-strand descriptions require explicit orientation.</p>' +
+    '<h2>Six modes</h2><p>markers: FASTA/GFF3/TSV, CDS, phases, numbering and single-base codon edits. genome: explicit bases on one contig, optionally GenBank for residues. who: supported WHO HGVS/VCF assertions, not arbitrary VCF. protein: versioned, hashed protein residue claims. integrity: snapshot bytes, not biological assertions. demo: three Alternaria cases with expected PASS/MISMATCH/INCOMPLETE.</p>' +
+    '<h2>Inputs and results</h2><p>refcheck.json declares mode, provenance, conventions, relative files and SHA-256. Symlinks, extra files, escaping paths and changed hashes are rejected. Empty normal input is not a demo. Outputs include archive/refcheck.html, summary.json, raw reports, commands, assertion inventory and evidence hashes. Strict scoped PASS requires a nonempty supported supplied scope; missing or unsupported checks yield INCOMPLETE, contradictions MISMATCH. Input/execution errors are separate. Raw CLI PASS may coexist with unsupported findings and is preserved, not substituted for the wrapper result.</p>' +
+    '<h2>Availability</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00055">CAPS-2026-00055</a>, version 0.3.0, cloud-amd64, offline image acceptance passed. <a href="https://cloud.onsiteseq.io/pipelines">Run in Cloud</a>. No separate Edge/Desktop build. Full instructions are on the capsule page. Curator profile: 2 vCPU, 4 GB RAM, 10 GB disk, reflecting provider constraints rather than measured workload requirements. Legacy CAPS-2026-00039 is a different CIViC/BRCA/MAVISp replay.</p>' +
+    '<h2>Checks and limits</h2><p>58 local Python tests; two full network-disabled A4H image checks, each with 25 wrapper scenarios and nine pairs of repeated mode/control runs with byte-identical stable outputs. Technical acceptance, not independent phenotypic or clinical validation. End-to-end Cloud markers (PASS/9) and demo runs passed; all 10/31 output artifacts were SHA-256 verified through the API. Parsers, wrapper, aggregation, skill, annotations and alignments are not proved as a whole. Missing CDS annotation is not gene absence; reference match is not wild type. No treatment, catalogue-completeness or literature-truth inference. Hashes bind bytes, not authenticity. Research use only.</p>';
+  ZH['/refcheck/'] =
+    '<h1>RefCheck：目录与参考序列一致性检查</h1><p>RefCheck 0.3.0 将明确的目录断言与准确的参考序列和注释进行比较。部分比较函数已在 Lean 4 中证明；不预测表型，也不证明目录的生物学真实性。</p>' +
+    '<h2>为何单独检查？</h2><p>Alternaria 的 H277 与文献 H278 使用不同编号；Botrytis B05.10 本身含 Ala198，与参考一致不等于野生型；Phytophthora 的基因组链和编码链描述需要明确方向约定。</p>' +
+    '<h2>六种模式</h2><p>markers：FASTA/GFF3/TSV、CDS、相位、编号和单碱基密码子变化。genome：单个 contig 的明确碱基断言，可选 GenBank 检查残基。who：支持的 WHO HGVS/VCF 断言，不是任意 VCF。protein：指定版本与哈希的蛋白残基。integrity：快照字节，不是生物断言。demo：三个 Alternaria 对照，预期 PASS/MISMATCH/INCOMPLETE。</p>' +
+    '<h2>输入与结果</h2><p>refcheck.json 声明模式、来源、约定、相对路径和 SHA-256。拒绝符号链接、额外文件、越界路径和哈希不符。普通空输入不会自动演示。输出包括 archive/refcheck.html、summary.json、原始报告、命令、断言清单和证据哈希。严格的范围内 PASS 要求输入范围非空且受支持；缺失或不支持返回 INCOMPLETE，矛盾返回 MISMATCH，输入和执行错误单独处理。原始 CLI 可能在含 unsupported 时返回 PASS；原始报告保留，不代替包装层结论。</p>' +
+    '<h2>可用性</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00055">CAPS-2026-00055</a>，版本 0.3.0，cloud-amd64，已通过离线镜像验收。<a href="https://cloud.onsiteseq.io/pipelines">在 Cloud 运行</a>。无独立 Edge/Desktop 构建，完整输入说明见胶囊页面。管理员配置为 2 vCPU、4 GB 内存、10 GB 磁盘，是提供商限制下的配置，不是工作负载测量。旧 CAPS-2026-00039 是不同的 CIViC/BRCA/MAVISp 重放。</p>' +
+    '<h2>检查与限制</h2><p>58 项本地 Python 测试；A4H 镜像两次断网完整检查，每次包含 25 个包装层场景及九对重复模式/对照，稳定输出逐字节一致。这是技术验收，不是独立表型或临床验证。Cloud 端到端 markers（PASS/9）和 demo 运行通过，全部 10/31 个输出经 API 下载并核对 SHA-256。解析器、包装层、汇总、skill、注释和比对未被整体证明。注释缺 CDS 不等于基因缺失，与参考一致不等于野生型。不推断治疗、目录完整性或文献真实性。哈希固定字节，不证明来源真实性。仅供研究。</p>';
+
+  EN['/taxa-screen/'] =
+    '<h1>Taxonomic Screening and Mixture Signals</h1><p>taxa_screen 0.1.0 provides a preliminary Kraken2 profile from FASTQ SE/PE, including long reads, or DNA FASTA assemblies. The pinned PlusPFP-8 snapshot of 2026-10-22 represents bacteria, archaea, viruses, fungi, plants and human sequence; not every species is covered. Research use only, not diagnosis.</p>' +
+    '<h2>Inputs and results</h2><p>manifest.json declares files, optional expected and host taxids, control roles and explicit thresholds. Outputs include raw assignments, taxon tables, classified/unclassified counts, summary.json, flags, questions and HTML. The denominator is all input units: one pair for PE, one read for SE/long reads, one sequence for FASTA. Read fractions are not cell fractions; genus/LCA evidence is not a species call.</p>' +
+    '<h2>Interpretation and controls</h2><p>Both min_units and min_fraction must be explicit before interpretation; otherwise the profile is descriptive. An unrepresented expected taxid is not assessable, not proof of organism absence. Human signal is not automatically contamination when human is the declared host; zero signal does not establish de-identification. Failed or missing required controls block sample conclusions while preserving observed profiles.</p>' +
+    '<h2>Availability</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00053">CAPS-2026-00053</a>, version 0.1.0, cloud-amd64 verified. <a href="https://cloud.onsiteseq.io/pipelines">Run in Cloud</a>. Separate Edge/Desktop builds are not published. Full input instructions are on the capsule page.</p>' +
+    '<h2>Checks and limits</h2><p>36 unit/integration tests, full index checksums and a 10-input reference-derived scenario passed in an offline A4H container. Normal controls passed; the original confidence=0.1 setting correctly reproduced control failure and blocked samples. The S. aureus fragment resolved only to Staphylococcus and remains insufficient species evidence. These checks followed diagnosis of the first failed full verification; references may be in the database, so this is not held-out accuracy or clinical validation.</p>' +
+    '<p>This size-capped index retains approximately 2.76% of hashes. The standard confidence is Kraken2 default 0.0, not a correctness probability or specificity guarantee. Nonzero values need separate justification; values above the retained fraction trigger a warning, not automatic relaxation. No cell-abundance, within-species mixture, viability or contamination-source inference, no human-read removal. Instrument errors and laboratory protocols require separate validation.</p>';
+  ZH['/taxa-screen/'] =
+    '<h1>物种筛查与混合信号</h1><p>taxa_screen 0.1.0 使用 Kraken2 对单端/双端 FASTQ（含长读长）或 DNA FASTA 组装进行初步分类。固定的 PlusPFP-8 数据库快照为 2026-10-22，包含细菌、古菌、病毒、真菌、植物和人类序列信号，但并非覆盖所有物种。仅供研究，不用于诊断。</p>' +
+    '<h2>输入与结果</h2><p>manifest.json 指定文件、可选的预期物种与宿主 taxid、对照角色和明确阈值。输出原始分类、分类群表、已分类/未分类计数、summary.json、标志、问题及 HTML。分母为全部输入单位：双端为一对，单端/长读长为一条 read，FASTA 为一条序列。read 比例不等于细胞比例；属或 LCA 信号不等于物种鉴定。</p>' +
+    '<h2>解释与对照</h2><p>必须同时明确 min_units 和 min_fraction 才进行判断，否则仅提供描述性谱。数据库未代表的预期 taxid 返回不可评估，而非证明该生物不存在。声明人类为宿主时，人类信号不自动视为污染；零信号不证明去标识化。对照失败或缺少必需对照时，阻止样本结论，但保留观测谱。</p>' +
+    '<h2>可用性</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00053">CAPS-2026-00053</a>，版本 0.1.0，cloud-amd64 已验证。<a href="https://cloud.onsiteseq.io/pipelines">在 Cloud 中运行</a>。尚未发布独立 Edge/Desktop 构建，完整输入说明见胶囊页面。</p>' +
+    '<h2>检查与限制</h2><p>在 A4H 断网容器中通过 36 项单元/集成测试、完整索引校验和及 10 个参考衍生输入场景。正常对照通过；原始 confidence=0.1 设置按预期重现对照失败并阻止样本结论。S. aureus 片段仅解析到 Staphylococcus 属，仍视为物种证据不足。检查是在分析首次完整验证失败后修订的，参考序列可能已在库中，不是独立准确度或临床验证。</p>' +
+    '<p>该缩减索引保留约 2.76% 的哈希。标准 confidence 为 Kraken2 默认值 0.0，不是正确率或特异性保证。非零值需单独论证；超过保留比例时发出警告，不自动降低用户阈值。不推断细胞丰度、种内混合、活性或污染来源，不删除人类 reads。仪器误差和实验室流程需单独验证。</p>';
+
+  EN['/mapping-coverage/'] =
+    '<h1>Mapping and Coverage Assessment</h1><p>mapping.coverage 0.1.0 maps FASTQ reads to an explicitly supplied FASTA or assesses a compatible BAM/CRAM. Optional BED/GFF3 targets define the intervals of interest. Illumina PE/SE and ONT, PacBio HiFi and CLR mapping profiles are supported; chemistry is not inferred.</p>' +
+    '<h2>Results</h2><p>Sorted BAM and BAI/CSI, mapped-read fraction, depth and breadth for every contig and target, uncovered intervals, MAPQ-related uncertainty, JSON, TSV and an HTML report. BWA-MEM2 or minimap2, samtools, and an independent mosdepth check at baseQ=0.</p>' +
+    '<h2>Explicit policy</h2><p>A coverage assessment requires min_depth, min_breadth and next_analysis. Every target must satisfy the declared policy independently; a good genome-wide mean cannot hide a failed target. Without these fields only descriptive metrics are provided.</p>' +
+    '<h2>Availability</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00052">CAPS-2026-00052</a>, version 0.1.0, cloud-amd64 verified. <a href="https://cloud.onsiteseq.io/pipelines">Run in Cloud</a>. No separate Edge/Desktop build is published. Full input instructions are on the capsule page.</p>' +
+    '<h2>Checks and limits</h2><p>26 unit/integration tests and smoke passed in an A4H container with networking disabled. Synthetic per-base truth, zero-coverage contigs, MAPQ, overlapping mates, BAM/CRAM and reference mismatch were checked. This is computational implementation testing, not clinical validation. No coverage does not establish gene absence; MAPQ does not prove unique mappability or distinguishability of gene copies. No variant, contamination or copy-number calling. Research use only.</p>';
+  ZH['/mapping-coverage/'] =
+    '<h1>序列比对与覆盖度评估</h1><p>mapping.coverage 0.1.0 将 FASTQ 比对到明确提供的 FASTA，或评估与参考兼容的 BAM/CRAM。可选 BED/GFF3 定义目标区间。支持 Illumina 双端/单端和 ONT、PacBio HiFi、CLR 比对模式，不自动推断测序化学体系。</p>' +
+    '<h2>结果</h2><p>排序 BAM 与 BAI/CSI、比对比例、每个 contig 和目标的深度与覆盖广度、覆盖缺口、MAPQ 相关不确定性，以及 JSON、TSV 和 HTML 报告。使用 BWA-MEM2 或 minimap2、samtools；baseQ=0 时通过 mosdepth 独立核对。</p>' +
+    '<h2>明确阈值</h2><p>仅同时明确提供 min_depth、min_breadth 和 next_analysis 才评估覆盖条件。逐目标判断，全基因组平均深度不能掩盖目标缺口；未提供时只输出描述性指标。</p>' +
+    '<h2>可用性</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00052">CAPS-2026-00052</a>，版本 0.1.0，cloud-amd64 已验证。<a href="https://cloud.onsiteseq.io/pipelines">在 Cloud 中运行</a>。尚未发布独立 Edge/Desktop 构建，完整输入说明见胶囊页面。</p>' +
+    '<h2>检查与限制</h2><p>在 A4H 断网容器内通过 26 项单元/集成测试及 smoke 检查，涵盖逐碱基合成真值、零覆盖 contig、MAPQ、双端重叠、BAM/CRAM 和参考不匹配。这是计算实现检查，不是临床验证。无覆盖不等于基因缺失，MAPQ 不能证明唯一可比对性或区分基因拷贝。不进行变异、污染或拷贝数判定。仅供研究使用。</p>';
+
+  EN['/primers/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_primers.svg" alt="Two primers flanking a DNA interval" style="max-height:120px"><h1>Primer Designer</h1><p>Candidate design and panel auditing against uploaded genomes</p></div>' +
+    '<h2>Purpose</h2><p>OnSiteSeq Primers 0.1.1 designs Primer3 candidates or audits an existing panel. A pangenome is supplied as isolate FASTA files with locus annotations, not a single consensus. Candidates are ranked by coverage and off-target products; selection is per target, not a globally optimized multiplex pool.</p>' +
+    '<h2>Inputs and results</h2><p>Upload unpacked panel.json, reference and target/background FASTA files; audit mode also requires panel.tsv. Locus coordinates are specified per isolate, zero-based and half-open. Both primer sequences are written 5′ to 3′. Results include TSV, summary.json, candidate audits and an HTML report: coverage, product coordinates, Primer3 thermodynamics and input SHA-256.</p>' +
+    '<h2>Checks</h2><p>22 unit tests passed. The cloud image passed offline design, synthetic traps, invalid-input rejection and two byte-identical audit runs on A4H. These are computational implementation checks, not wet-lab PCR validation.</p>' +
+    '<h2>Availability</h2><p><strong>OnSiteSeq Cloud:</strong> <a href="https://caps.onsiteseq.io/CAPS-2026-00051">CAPS-2026-00051</a>, version 0.1.1. Separate Edge/Desktop builds are not published. <a href="https://cloud.onsiteseq.io/tools/primers">Open Primer Designer</a>. Full input instructions are on the capsule page.</p>' +
+    '<h2>Limits</h2><p><strong>No amplicon does not establish gene absence.</strong> Missing locus annotations or lack of a product in an assembly with N yield an unknown result. Specificity is examined only within uploaded genomes. Linear FASTA only; no binding-site indels, degenerate primers or circular wrap-around. Up to 32 targets/pairs, 1,000 genomes and 200 million genome bases. Candidates require experimental review; no diagnostic sensitivity or specificity is claimed. The tool does not shorten physical sample preparation. Research use only.</p>';
+  ZH['/primers/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_primers.svg" alt="目标 DNA 区间两侧的引物" style="max-height:120px"><h1>引物设计器</h1><p>候选引物设计与上传基因组的面板审核</p></div>' +
+    '<h2>用途</h2><p>OnSiteSeq Primers 0.1.1 通过 Primer3 设计候选引物，或审核已有面板。泛基因组以带有位点注释的菌株 FASTA 集合输入，而非单条共识序列。按覆盖和脱靶产物排序；逐目标选择，不是全局优化的多重 PCR 面板。</p>' +
+    '<h2>输入与输出</h2><p>上传解压后的 panel.json、参考及目标/背景基因组 FASTA；审核模式还需 panel.tsv。每个菌株单独给定位点坐标，采用零起点、左闭右开区间。两条引物均按 5′ → 3′ 方向书写。输出 TSV、summary.json、候选审核及 HTML 报告，包含覆盖、产物坐标、Primer3 热力学和输入 SHA-256。</p>' +
+    '<h2>检查</h2><p>22 项单元测试通过。云端镜像在 A4H 上通过离线设计、合成陷阱、无效输入拒绝和两次字节一致的审核运行。这是计算实现检查，不是 PCR 湿实验验证。</p>' +
+    '<h2>可用性</h2><p><strong>OnSiteSeq Cloud：</strong><a href="https://caps.onsiteseq.io/CAPS-2026-00051">CAPS-2026-00051</a>，版本 0.1.1。尚未发布独立 Edge/Desktop 构建。<a href="https://cloud.onsiteseq.io/tools/primers">打开引物设计器</a>。胶囊页面提供完整输入说明。</p>' +
+    '<h2>限制</h2><p><strong>没有扩增产物不代表基因缺失。</strong>缺少位点注释，或在含 N 的组装中找不到产物时，结果为未知。特异性仅在上传基因组范围内检查。仅支持线性 FASTA，不支持结合位点插入缺失、简并引物或环状跨起点搜索。最多 32 个目标/引物对、1000 个基因组、2 亿个基因组碱基。候选需实验审核，不声称诊断灵敏度或特异性，也不会缩短物理样本制备。仅供研究使用。</p>';
+
   var HOME = {
     tagline: 'AI medtech platform for managing containerised bioinformatics pipelines. Research use only (RUO): drug-resistance markers, pathogen subtyping and more. Data integrity follows the <a href="/gxp">ALCOA+</a> principles.',
     dzenText: 'News, videos, project blog on Dzen',
     sections: {
       'Описание компонентов': 'Platform Components',
       'Реализованные пайплайны': 'Implemented Pipelines',
+      'Служебные инструменты': 'Service Tools',
       'Воспроизводимые клинико-статистические исследования': 'Reproducible Clinical-Statistical Studies',
       'Онкология. Пайплайны в работе.': 'Oncology. Pipelines in Development.',
       'Пайплайны в работе. Медицинские исследования (RUO).': 'Pipelines in Development. Medical Research (RUO).',
@@ -8755,6 +8970,10 @@
       'Главная': 'Home'
     },
     cards: {
+      'taxa-screen': ['Taxonomic Screening and Mixture Signals', 'FASTQ SE/PE or FASTA: preliminary taxonomic profile, expected organism, human material, unclassified fraction and controls. Genus evidence is not a species call; read fractions are not cell fractions. RUO. Capsule CAPS-2026-00053.'],
+      'refcheck': ['RefCheck: Catalogue–Reference Consistency', 'Explicit assertions, exact sequences and annotation: numbering, bases, codons, residues and snapshot integrity. Strict scoped verdict; missing checks cannot PASS. Selected core proved in Lean 4. No phenotype prediction. Capsule CAPS-2026-00055.'],
+      'mapping-coverage': ['Mapping and Coverage Assessment', 'FASTQ or BAM/CRAM against a chosen reference: per-target depth and breadth, gaps and mapping uncertainty. No coverage does not establish gene absence. RUO. Capsule CAPS-2026-00052.'],
+      'primers': ['Primer Designer', 'Primer3 candidates and panel auditing against uploaded genomes: isolate coverage, 3′ ends, off-target and cross-pair products. Research use only, not wet-lab validation. Capsule CAPS-2026-00051.'],
       'edge':         ['OnSiteSeq Edge', 'Autonomous hardware-software complex. On-site sequencing where samples are collected, in remote regions. Research use only (RUO). arm64 architecture, Nvidia Jetson AGX GPU.'],
       'agro':         ['OnSiteSeq Agro', 'Agricultural Edge configuration for research on plant and agricultural pathogens. Rice is implemented; other directions use separately validated knowledge packs. RUO.'],
       'desktop':      ['OnSiteSeq Desktop', 'Cockpit pipeline management system for the researcher\'s or laboratory workstation. Runs standalone or paired with Edge. x86 architecture.'],
@@ -8775,6 +8994,7 @@
       'syphilis':     ['Syphilis (T. pallidum)', 'Macrolide resistance determination and genotyping of Treponema pallidum'],
       'acinetobacter': ['Acinetobacter baumannii (CRAB)', 'Complete AMR profile and carbapenemase detection (OXA-23, NDM, VIM) — WHO priority "critical" pathogen, the main ICU threat. In the cloud, per isolate — capsule CAPS-2026-00026, ISAba1 promoter insertions not covered.'],
       'pseudomonas':  ['Pseudomonas aeruginosa (CRPA)', 'Complete AMR profile, MBL (VIM, NDM) and efflux pump (MexAB) detection — a master of adaptation, key pathogen of ICUs and cystic fibrosis. In the cloud: per isolate — capsule CAPS-2026-00026, per assembly — CAPS-2026-00044 (oprD, efflux, AmpC: loss of function and IS insertions).'],
+      'ecoli':        ['Escherichia coli', 'Pangenomic resistance-mechanism profile of a single isolate: chromosomal variants, acquired genes and plasmid context verified against reads. Capsule in development (RUO); no automatic S/I/R calls.'],
       'chlamydia':    ['Chlamydia (C. trachomatis)', 'Serovar (A–L) genotyping and macrolide/fluoroquinolone resistance determination — the most common bacterial STI in the world'],
       'albicans':     ['Candida albicans', 'Azole (ERG11, TAC1, efflux) and echinocandin (FKS1) resistance + aneuploidies (isochromosome 5L) — SNV, CNV and structural variants in a single long-read run'],
       'auris':        ['Candida auris Superbug', 'Molecular identification (phenotyping gets it wrong), clade I–VI determination, MDR profile and SNP tracking of nosocomial outbreaks'],
@@ -8812,7 +9032,7 @@
       'phytophthora-sojae': ['Soybean Root Rot (Phytophthora sojae)', 'Soybean root and stem rot — species detection and research on race and resistance markers'],
       'fusarium-oxysporum': ['Fusarium Wilt (Fusarium oxysporum)', 'Wilt of tomato, cucumber and other crops — validated markers for specialised forms and resistance'],
       'fusarium-graminearum': ['Fusarium Head Blight (Fusarium graminearum)', 'Head blight of wheat and barley — TRI genetic chemotype and resistance markers under verification'],
-      'alternaria-solani': ['Early Blight (Alternaria solani)', 'Early blight of potato and tomato — species differentiation and QoI/SDHI markers under verification'],
+      'alternaria-solani': ['Early Blight (Alternaria solani)', 'Six SDHI alleles and cytb F129L with structural NO-CALL — AMD64 capsule CAPS-2026-00054, active and cloud-amd64 verified; Jetson ARM64 ahead'],
       'botrytis-cinerea': ['Grey Mould (Botrytis cinerea)', '17 nuclear markers plus cytb G143A with intron and heteroplasmy — AMD64 RUO capsule CAPS-2026-00045, active and cloud-amd64 verified; Jetson ARM64 ahead'],
       'pythium': ['Pythium spp.', 'Root rots and damping-off — target species, differentiation from Fusarium/Rhizoctonia and resistance-marker verification'],
       'plasmopara-viticola': ['Grape Downy Mildew (Plasmopara viticola)', 'Downy mildew of grapevine — detection and research on QoI, CAA and phenylamide resistance markers'],
@@ -8850,6 +9070,7 @@
     sections: {
       'Описание компонентов': '平台组件',
       'Реализованные пайплайны': '已实现的分析流程',
+      'Служебные инструменты': '服务工具',
       'Воспроизводимые клинико-статистические исследования': '可重复的临床统计研究',
       'Онкология. Пайплайны в работе.': '肿瘤学 · 开发中的流程',
       'Пайплайны в работе. Медицинские исследования (RUO).': '开发中的流程 · 医学研究 (RUO)',
@@ -8886,6 +9107,10 @@
       'sarscov2': ['新型冠状病毒 SARS-CoV-2', '变异株(亚型)鉴定与抗病毒药物耐药性检测'],
       'rwe-iptw': ['与外部对照组的比较 (RWE-ATT)', '基于个体患者数据比较单臂试验与真实世界治疗:IPTW-ATT、供 AI 智能体使用的停止标志,结局仅在人批准设计后计算。Moreau 等人 2024 年方案配置(特立妥单抗)。胶囊 CAPS-2026-00046。'],
       'itc': ['荟萃分析与间接比较 (ITC)', '基于已发表数据的证据综合,用于卫生技术评估:成对荟萃分析、Bucher 法、网络荟萃分析。每行附来源,供 AI 智能体使用的停止标志,仅在人批准数据后合并。胶囊 CAPS-2026-00050。'],
+      'taxa-screen': ['物种筛查与混合信号', '单端/双端 FASTQ 或 FASTA：初步分类谱、预期生物、人类序列、未分类比例及对照。属信号不等于物种鉴定，read 比例不等于细胞比例。仅供研究。胶囊 CAPS-2026-00053。'],
+      'refcheck': ['RefCheck：目录与参考一致性', '明确断言、准确序列及注释：编号、碱基、密码子、残基和快照完整性。严格限定范围，缺失检查不能 PASS；部分核心已用 Lean 4 证明。不预测表型。胶囊 CAPS-2026-00055。'],
+      'mapping-coverage': ['序列比对与覆盖度评估', '使用 FASTQ 或 BAM/CRAM 与选定参考，输出逐目标深度、覆盖广度、缺口及比对不确定性。无覆盖不等于基因缺失。仅供研究。胶囊 CAPS-2026-00052。'],
+      'primers': ['引物设计器', 'Primer3 候选引物及上传基因组的面板审核：菌株覆盖、3′ 末端、脱靶和交叉引物产物。仅供研究，不替代湿实验验证。胶囊 CAPS-2026-00051。'],
       'hpv': ['人乳头瘤病毒 (HPV)', '高危型 HPV 基因分型、宿主基因组整合状态与甲基化分流,用于宫颈癌预防 — 从病因到预防的关键环节'],
       'gonorrhoeae': ['淋病 (淋病奈瑟菌)', '淋病奈瑟菌耐药性检测 — WHO 重点 AMR 病原体。云端按菌株分析:胶囊 CAPS-2026-00026。'],
       'meningitidis': ['脑膜炎奈瑟菌 (N. meningitidis)', '脑膜炎奈瑟菌现场血清分群与耐药标志物分析 — 暴发性脑膜炎,分秒必争。云端按菌株分析:胶囊 CAPS-2026-00026,不含血清群。'],
@@ -8893,6 +9118,7 @@
       'syphilis': ['梅毒 (梅毒螺旋体)', '梅毒螺旋体大环内酯类耐药性检测与基因分型'],
       'acinetobacter': ['鲍曼不动杆菌 (CRAB)', '完整 AMR 谱与碳青霉烯酶检测 (OXA-23、NDM、VIM) — WHO"危急"级别重点病原体,ICU 的首要威胁。云端按菌株分析:胶囊 CAPS-2026-00026,不含 ISAba1 启动子插入。'],
       'pseudomonas': ['铜绿假单胞菌 (CRPA)', '完整 AMR 谱、金属 β-内酰胺酶 (VIM、NDM) 与外排泵 (MexAB) 检测 — 适应性大师,ICU 与囊性纤维化的关键病原体。云端:按菌株 — 胶囊 CAPS-2026-00026,按组装序列 — CAPS-2026-00044(oprD、外排泵、AmpC:功能丧失与 IS 插入)。'],
+      'ecoli': ['大肠杆菌 (E. coli)', '单个分离株的泛基因组耐药机制谱：染色体变异、获得性耐药基因及质粒背景，并以读段核验。胶囊开发中（RUO），不自动给出 S/I/R。'],
       'chlamydia': ['衣原体感染 (沙眼衣原体)', '血清型 (A–L) 基因分型与大环内酯类/氟喹诺酮类耐药性检测 — 全球最常见的细菌性传播感染'],
       'albicans': ['白色念珠菌', '唑类(ERG11、TAC1、外排泵)与棘白菌素类(FKS1)耐药 + 非整倍体(5L 等臂染色体)— 长读长单次运行完成 SNV、CNV 与结构变异分析'],
       'auris': ['超级真菌耳念珠菌', '分子鉴定(表型易误判)、进化分支 I–VI 判定、MDR 谱与院内暴发的 SNP 追踪'],
@@ -8922,7 +9148,7 @@
       'phytophthora-sojae': ['大豆根腐病(大豆疫霉)', '大豆根腐与茎腐病 — 菌种鉴定及生理小种和抗性标志物研究'],
       'fusarium-oxysporum': ['镰刀菌枯萎病(尖孢镰刀菌)', '番茄、黄瓜及其他作物枯萎病 — 经验证的专化型与抗性标志物'],
       'fusarium-graminearum': ['小麦赤霉病(禾谷镰刀菌)', '小麦和大麦赤霉病 — TRI 遗传化学型与待验证的抗性标志物'],
-      'alternaria-solani': ['早疫病(茄链格孢)', '马铃薯和番茄早疫病 — 菌种鉴别与待验证的 QoI/SDHI 抗性标志物'],
+      'alternaria-solani': ['早疫病(茄链格孢)', '六个 SDHI 等位基因与 cytb F129L,含结构性 NO-CALL — AMD64 胶囊 CAPS-2026-00054,active 且 cloud-amd64 verified;Jetson ARM64 待构建'],
       'botrytis-cinerea': ['灰霉病(灰葡萄孢)', '17 个核基因标志物及 cytb G143A,含内含子和异质性分析 — AMD64 RUO 胶囊 CAPS-2026-00045,active 且 cloud-amd64 已验证;Jetson ARM64 待构建'],
       'pythium': ['腐霉属 (Pythium spp.)', '根腐病与幼苗猝倒病 — 目标菌种、与镰刀菌/丝核菌鉴别及抗性标志物验证'],
       'plasmopara-viticola': ['葡萄霜霉病(葡萄生单轴霉)', '葡萄霜霉病 — 病原检测及 QoI、CAA 和苯基酰胺类抗性标志物研究'],
