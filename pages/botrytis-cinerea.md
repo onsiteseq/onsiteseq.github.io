@@ -29,7 +29,7 @@ permalink: /botrytis-cinerea/
 | Платформа | Статус |
 | :--- | :--- |
 | **Исходный Snakemake** | RUO-прототип реализован; синтетические и два реальных контроля пройдены локально |
-| **AMD64 Docker** | Проверен на A4H и повторно после публикации по `repository@digest`: два offline-прогона, 22 образца, 17/17 маркеров, 111 побайтно совпадающих файлов |
+| **AMD64 Docker** | Образ опубликован; вычислительная проверка пройдена |
 | **OnSiteSeq Cockpit Edge** | В разработке: ARM64-образ на Jetson не собран |
 | **OnSiteSeq Cockpit Desktop** | В разработке |
 | **OnSiteSeq Cloud / Caps (AMD64)** | **[CAPS-2026-00045](https://caps.onsiteseq.io/CAPS-2026-00045), active, cloud-amd64: verified** |

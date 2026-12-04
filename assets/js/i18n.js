@@ -897,7 +897,7 @@
     '<p><strong>RUO. Not for diagnosis, fungicide selection or grain-lot clearance.</strong> It does not measure DON/NIV/zearalenone, contamination prevalence or phenotypic resistance. Real ONT reads, plant mNGS and sample preparation are not validated.</p>' +
     tbl(['Platform', 'Status'], [
       ['<strong>Source Snakemake</strong>', 'RUO prototype: 23 synthetic scenarios and three public WGS controls'],
-      ['<strong>AMD64 Docker</strong>', 'Verified on A4H and published with a pinned digest'],
+      ['<strong>AMD64 Docker</strong>', 'Image published; computational checks passed'],
       ['<strong>Edge / ARM64</strong>', 'Not built'], ['<strong>Desktop</strong>', 'In development'],
       ['<strong>Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00056">CAPS-2026-00056</a>: active, cloud-amd64 verified']
     ]) + '<hr>' +
@@ -984,7 +984,7 @@
     '<h2>Availability</h2>' +
     tbl(['Platform', 'Status'], [
       ['<strong>Source Snakemake</strong>', 'RUO prototype implemented; synthetic tests and two real controls passed locally'],
-      ['<strong>AMD64 Docker</strong>', 'Verified on A4H and again using the published repository@digest: two offline runs, 22 samples, 17/17 markers and 111 byte-identical files'],
+      ['<strong>AMD64 Docker</strong>', 'Image published; computational checks passed'],
       ['<strong>OnSiteSeq Cockpit Edge</strong>', 'In development: no ARM64 image has been built on Jetson'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', 'In development'],
       ['<strong>OnSiteSeq Cloud / Caps (AMD64)</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00045">CAPS-2026-00045</a>, active, cloud-amd64: verified']
@@ -6411,7 +6411,7 @@
     '<p><strong>仅供研究使用 (RUO)。不用于诊断、杀菌剂选择或粮批放行。</strong>本流程不测量 DON/NIV/玉米赤霉烯酮、粮批污染率或表型抗性;真实 ONT、植物 mNGS 和样本前处理均未验证。</p>' +
     tbl(['平台', '状态'], [
       ['<strong>Snakemake 源码</strong>', 'RUO 原型:23 个合成场景和三个公开 WGS 对照'],
-      ['<strong>AMD64 Docker</strong>', '已在 A4H 验证并以固定 digest 发布'],
+      ['<strong>AMD64 Docker</strong>', '镜像已发布；已通过计算检查'],
       ['<strong>Edge / ARM64</strong>', '尚未构建'], ['<strong>Desktop</strong>', '开发中'],
       ['<strong>Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00056">CAPS-2026-00056</a>:active,cloud-amd64 verified']
     ]) + '<hr>' +
@@ -6499,7 +6499,7 @@
     '<h2>产品可用性</h2>' +
     tbl(['平台', '状态'], [
       ['<strong>源代码 Snakemake</strong>', 'RUO 原型已实现;合成测试和两个真实对照已在本地通过'],
-      ['<strong>AMD64 Docker</strong>', '已在 A4H 验证,并在发布后按 repository@digest 再次验证:两次离线运行、22 个样本、17/17 个标志物、111 个逐字节一致的文件'],
+      ['<strong>AMD64 Docker</strong>', '镜像已发布；已通过计算检查'],
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '开发中:尚未在 Jetson 构建 ARM64 镜像'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '开发中'],
       ['<strong>OnSiteSeq Cloud / Caps (AMD64)</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00045">CAPS-2026-00045</a>,active,cloud-amd64: verified']
@@ -8879,28 +8879,28 @@
     '<h2>Six modes</h2><p>markers: FASTA/GFF3/TSV, CDS, phases, numbering and single-base codon edits. genome: explicit bases on one contig, optionally GenBank for residues. who: supported WHO HGVS/VCF assertions, not arbitrary VCF. protein: versioned, hashed protein residue claims. integrity: snapshot bytes, not biological assertions. demo: three Alternaria cases with expected PASS/MISMATCH/INCOMPLETE.</p>' +
     '<h2>Inputs and results</h2><p>refcheck.json declares mode, provenance, conventions, relative files and SHA-256. Symlinks, extra files, escaping paths and changed hashes are rejected. Empty normal input is not a demo. Outputs include archive/refcheck.html, summary.json, raw reports, commands, assertion inventory and evidence hashes. Strict scoped PASS requires a nonempty supported supplied scope; missing or unsupported checks yield INCOMPLETE, contradictions MISMATCH. Input/execution errors are separate. Raw CLI PASS may coexist with unsupported findings and is preserved, not substituted for the wrapper result.</p>' +
     '<h2>Availability</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00055">CAPS-2026-00055</a>, version 0.3.0, cloud-amd64, offline image acceptance passed. <a href="https://cloud.onsiteseq.io/pipelines">Run in Cloud</a>. No separate Edge/Desktop build. Full instructions are on the capsule page. Curator profile: 2 vCPU, 4 GB RAM, 10 GB disk, reflecting provider constraints rather than measured workload requirements. Legacy CAPS-2026-00039 is a different CIViC/BRCA/MAVISp replay.</p>' +
-    '<h2>Checks and limits</h2><p>58 local Python tests; two full network-disabled A4H image checks, each with 25 wrapper scenarios and nine pairs of repeated mode/control runs with byte-identical stable outputs. Technical acceptance, not independent phenotypic or clinical validation. End-to-end Cloud markers (PASS/9) and demo runs passed; all 10/31 output artifacts were SHA-256 verified through the API. Parsers, wrapper, aggregation, skill, annotations and alignments are not proved as a whole. Missing CDS annotation is not gene absence; reference match is not wild type. No treatment, catalogue-completeness or literature-truth inference. Hashes bind bytes, not authenticity. Research use only.</p>';
+    '<h2>Checks and limits</h2><p>58 local Python tests; two full network-disabled image checks, each with 25 wrapper scenarios and nine pairs of repeated mode/control runs with byte-identical stable outputs. Technical acceptance, not independent phenotypic or clinical validation. End-to-end Cloud markers (PASS/9) and demo runs passed; all 10/31 output artifacts were SHA-256 verified through the API. Parsers, wrapper, aggregation, skill, annotations and alignments are not proved as a whole. Missing CDS annotation is not gene absence; reference match is not wild type. No treatment, catalogue-completeness or literature-truth inference. Hashes bind bytes, not authenticity. Research use only.</p>';
   ZH['/refcheck/'] =
     '<h1>RefCheck：目录与参考序列一致性检查</h1><p>RefCheck 0.3.0 将明确的目录断言与准确的参考序列和注释进行比较。部分比较函数已在 Lean 4 中证明；不预测表型，也不证明目录的生物学真实性。</p>' +
     '<h2>为何单独检查？</h2><p>Alternaria 的 H277 与文献 H278 使用不同编号；Botrytis B05.10 本身含 Ala198，与参考一致不等于野生型；Phytophthora 的基因组链和编码链描述需要明确方向约定。</p>' +
     '<h2>六种模式</h2><p>markers：FASTA/GFF3/TSV、CDS、相位、编号和单碱基密码子变化。genome：单个 contig 的明确碱基断言，可选 GenBank 检查残基。who：支持的 WHO HGVS/VCF 断言，不是任意 VCF。protein：指定版本与哈希的蛋白残基。integrity：快照字节，不是生物断言。demo：三个 Alternaria 对照，预期 PASS/MISMATCH/INCOMPLETE。</p>' +
     '<h2>输入与结果</h2><p>refcheck.json 声明模式、来源、约定、相对路径和 SHA-256。拒绝符号链接、额外文件、越界路径和哈希不符。普通空输入不会自动演示。输出包括 archive/refcheck.html、summary.json、原始报告、命令、断言清单和证据哈希。严格的范围内 PASS 要求输入范围非空且受支持；缺失或不支持返回 INCOMPLETE，矛盾返回 MISMATCH，输入和执行错误单独处理。原始 CLI 可能在含 unsupported 时返回 PASS；原始报告保留，不代替包装层结论。</p>' +
     '<h2>可用性</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00055">CAPS-2026-00055</a>，版本 0.3.0，cloud-amd64，已通过离线镜像验收。<a href="https://cloud.onsiteseq.io/pipelines">在 Cloud 运行</a>。无独立 Edge/Desktop 构建，完整输入说明见胶囊页面。管理员配置为 2 vCPU、4 GB 内存、10 GB 磁盘，是提供商限制下的配置，不是工作负载测量。旧 CAPS-2026-00039 是不同的 CIViC/BRCA/MAVISp 重放。</p>' +
-    '<h2>检查与限制</h2><p>58 项本地 Python 测试；A4H 镜像两次断网完整检查，每次包含 25 个包装层场景及九对重复模式/对照，稳定输出逐字节一致。这是技术验收，不是独立表型或临床验证。Cloud 端到端 markers（PASS/9）和 demo 运行通过，全部 10/31 个输出经 API 下载并核对 SHA-256。解析器、包装层、汇总、skill、注释和比对未被整体证明。注释缺 CDS 不等于基因缺失，与参考一致不等于野生型。不推断治疗、目录完整性或文献真实性。哈希固定字节，不证明来源真实性。仅供研究。</p>';
+    '<h2>检查与限制</h2><p>58 项本地 Python 测试；镜像两次断网完整检查，每次包含 25 个包装层场景及九对重复模式/对照，稳定输出逐字节一致。这是技术验收，不是独立表型或临床验证。Cloud 端到端 markers（PASS/9）和 demo 运行通过，全部 10/31 个输出经 API 下载并核对 SHA-256。解析器、包装层、汇总、skill、注释和比对未被整体证明。注释缺 CDS 不等于基因缺失，与参考一致不等于野生型。不推断治疗、目录完整性或文献真实性。哈希固定字节，不证明来源真实性。仅供研究。</p>';
 
   EN['/taxa-screen/'] =
     '<h1>Taxonomic Screening and Mixture Signals</h1><p>taxa_screen 0.1.0 provides a preliminary Kraken2 profile from FASTQ SE/PE, including long reads, or DNA FASTA assemblies. The pinned PlusPFP-8 snapshot of 2026-10-22 represents bacteria, archaea, viruses, fungi, plants and human sequence; not every species is covered. Research use only, not diagnosis.</p>' +
     '<h2>Inputs and results</h2><p>manifest.json declares files, optional expected and host taxids, control roles and explicit thresholds. Outputs include raw assignments, taxon tables, classified/unclassified counts, summary.json, flags, questions and HTML. The denominator is all input units: one pair for PE, one read for SE/long reads, one sequence for FASTA. Read fractions are not cell fractions; genus/LCA evidence is not a species call.</p>' +
     '<h2>Interpretation and controls</h2><p>Both min_units and min_fraction must be explicit before interpretation; otherwise the profile is descriptive. An unrepresented expected taxid is not assessable, not proof of organism absence. Human signal is not automatically contamination when human is the declared host; zero signal does not establish de-identification. Failed or missing required controls block sample conclusions while preserving observed profiles.</p>' +
     '<h2>Availability</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00053">CAPS-2026-00053</a>, version 0.1.0, cloud-amd64 verified. <a href="https://cloud.onsiteseq.io/pipelines">Run in Cloud</a>. Separate Edge/Desktop builds are not published. Full input instructions are on the capsule page.</p>' +
-    '<h2>Checks and limits</h2><p>36 unit/integration tests, full index checksums and a 10-input reference-derived scenario passed in an offline A4H container. Normal controls passed; the original confidence=0.1 setting correctly reproduced control failure and blocked samples. The S. aureus fragment resolved only to Staphylococcus and remains insufficient species evidence. These checks followed diagnosis of the first failed full verification; references may be in the database, so this is not held-out accuracy or clinical validation.</p>' +
+    '<h2>Checks and limits</h2><p>36 unit/integration tests, full index checksums and a 10-input reference-derived scenario passed in an offline container. Normal controls passed; the original confidence=0.1 setting correctly reproduced control failure and blocked samples. The S. aureus fragment resolved only to Staphylococcus and remains insufficient species evidence. These checks followed diagnosis of the first failed full verification; references may be in the database, so this is not held-out accuracy or clinical validation.</p>' +
     '<p>This size-capped index retains approximately 2.76% of hashes. The standard confidence is Kraken2 default 0.0, not a correctness probability or specificity guarantee. Nonzero values need separate justification; values above the retained fraction trigger a warning, not automatic relaxation. No cell-abundance, within-species mixture, viability or contamination-source inference, no human-read removal. Instrument errors and laboratory protocols require separate validation.</p>';
   ZH['/taxa-screen/'] =
     '<h1>物种筛查与混合信号</h1><p>taxa_screen 0.1.0 使用 Kraken2 对单端/双端 FASTQ（含长读长）或 DNA FASTA 组装进行初步分类。固定的 PlusPFP-8 数据库快照为 2026-10-22，包含细菌、古菌、病毒、真菌、植物和人类序列信号，但并非覆盖所有物种。仅供研究，不用于诊断。</p>' +
     '<h2>输入与结果</h2><p>manifest.json 指定文件、可选的预期物种与宿主 taxid、对照角色和明确阈值。输出原始分类、分类群表、已分类/未分类计数、summary.json、标志、问题及 HTML。分母为全部输入单位：双端为一对，单端/长读长为一条 read，FASTA 为一条序列。read 比例不等于细胞比例；属或 LCA 信号不等于物种鉴定。</p>' +
     '<h2>解释与对照</h2><p>必须同时明确 min_units 和 min_fraction 才进行判断，否则仅提供描述性谱。数据库未代表的预期 taxid 返回不可评估，而非证明该生物不存在。声明人类为宿主时，人类信号不自动视为污染；零信号不证明去标识化。对照失败或缺少必需对照时，阻止样本结论，但保留观测谱。</p>' +
     '<h2>可用性</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00053">CAPS-2026-00053</a>，版本 0.1.0，cloud-amd64 已验证。<a href="https://cloud.onsiteseq.io/pipelines">在 Cloud 中运行</a>。尚未发布独立 Edge/Desktop 构建，完整输入说明见胶囊页面。</p>' +
-    '<h2>检查与限制</h2><p>在 A4H 断网容器中通过 36 项单元/集成测试、完整索引校验和及 10 个参考衍生输入场景。正常对照通过；原始 confidence=0.1 设置按预期重现对照失败并阻止样本结论。S. aureus 片段仅解析到 Staphylococcus 属，仍视为物种证据不足。检查是在分析首次完整验证失败后修订的，参考序列可能已在库中，不是独立准确度或临床验证。</p>' +
+    '<h2>检查与限制</h2><p>在断网容器中通过 36 项单元/集成测试、完整索引校验和及 10 个参考衍生输入场景。正常对照通过；原始 confidence=0.1 设置按预期重现对照失败并阻止样本结论。S. aureus 片段仅解析到 Staphylococcus 属，仍视为物种证据不足。检查是在分析首次完整验证失败后修订的，参考序列可能已在库中，不是独立准确度或临床验证。</p>' +
     '<p>该缩减索引保留约 2.76% 的哈希。标准 confidence 为 Kraken2 默认值 0.0，不是正确率或特异性保证。非零值需单独论证；超过保留比例时发出警告，不自动降低用户阈值。不推断细胞丰度、种内混合、活性或污染来源，不删除人类 reads。仪器误差和实验室流程需单独验证。</p>';
 
   EN['/mapping-coverage/'] =
@@ -8908,26 +8908,26 @@
     '<h2>Results</h2><p>Sorted BAM and BAI/CSI, mapped-read fraction, depth and breadth for every contig and target, uncovered intervals, MAPQ-related uncertainty, JSON, TSV and an HTML report. BWA-MEM2 or minimap2, samtools, and an independent mosdepth check at baseQ=0.</p>' +
     '<h2>Explicit policy</h2><p>A coverage assessment requires min_depth, min_breadth and next_analysis. Every target must satisfy the declared policy independently; a good genome-wide mean cannot hide a failed target. Without these fields only descriptive metrics are provided.</p>' +
     '<h2>Availability</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00052">CAPS-2026-00052</a>, version 0.1.0, cloud-amd64 verified. <a href="https://cloud.onsiteseq.io/pipelines">Run in Cloud</a>. No separate Edge/Desktop build is published. Full input instructions are on the capsule page.</p>' +
-    '<h2>Checks and limits</h2><p>26 unit/integration tests and smoke passed in an A4H container with networking disabled. Synthetic per-base truth, zero-coverage contigs, MAPQ, overlapping mates, BAM/CRAM and reference mismatch were checked. This is computational implementation testing, not clinical validation. No coverage does not establish gene absence; MAPQ does not prove unique mappability or distinguishability of gene copies. No variant, contamination or copy-number calling. Research use only.</p>';
+    '<h2>Checks and limits</h2><p>26 unit/integration tests and smoke passed in a container with networking disabled. Synthetic per-base truth, zero-coverage contigs, MAPQ, overlapping mates, BAM/CRAM and reference mismatch were checked. This is computational implementation testing, not clinical validation. No coverage does not establish gene absence; MAPQ does not prove unique mappability or distinguishability of gene copies. No variant, contamination or copy-number calling. Research use only.</p>';
   ZH['/mapping-coverage/'] =
     '<h1>序列比对与覆盖度评估</h1><p>mapping.coverage 0.1.0 将 FASTQ 比对到明确提供的 FASTA，或评估与参考兼容的 BAM/CRAM。可选 BED/GFF3 定义目标区间。支持 Illumina 双端/单端和 ONT、PacBio HiFi、CLR 比对模式，不自动推断测序化学体系。</p>' +
     '<h2>结果</h2><p>排序 BAM 与 BAI/CSI、比对比例、每个 contig 和目标的深度与覆盖广度、覆盖缺口、MAPQ 相关不确定性，以及 JSON、TSV 和 HTML 报告。使用 BWA-MEM2 或 minimap2、samtools；baseQ=0 时通过 mosdepth 独立核对。</p>' +
     '<h2>明确阈值</h2><p>仅同时明确提供 min_depth、min_breadth 和 next_analysis 才评估覆盖条件。逐目标判断，全基因组平均深度不能掩盖目标缺口；未提供时只输出描述性指标。</p>' +
     '<h2>可用性</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00052">CAPS-2026-00052</a>，版本 0.1.0，cloud-amd64 已验证。<a href="https://cloud.onsiteseq.io/pipelines">在 Cloud 中运行</a>。尚未发布独立 Edge/Desktop 构建，完整输入说明见胶囊页面。</p>' +
-    '<h2>检查与限制</h2><p>在 A4H 断网容器内通过 26 项单元/集成测试及 smoke 检查，涵盖逐碱基合成真值、零覆盖 contig、MAPQ、双端重叠、BAM/CRAM 和参考不匹配。这是计算实现检查，不是临床验证。无覆盖不等于基因缺失，MAPQ 不能证明唯一可比对性或区分基因拷贝。不进行变异、污染或拷贝数判定。仅供研究使用。</p>';
+    '<h2>检查与限制</h2><p>在断网容器内通过 26 项单元/集成测试及 smoke 检查，涵盖逐碱基合成真值、零覆盖 contig、MAPQ、双端重叠、BAM/CRAM 和参考不匹配。这是计算实现检查，不是临床验证。无覆盖不等于基因缺失，MAPQ 不能证明唯一可比对性或区分基因拷贝。不进行变异、污染或拷贝数判定。仅供研究使用。</p>';
 
   EN['/primers/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_primers.svg" alt="Two primers flanking a DNA interval" style="max-height:120px"><h1>Primer Designer</h1><p>Candidate design and panel auditing against uploaded genomes</p></div>' +
     '<h2>Purpose</h2><p>OnSiteSeq Primers 0.1.1 designs Primer3 candidates or audits an existing panel. A pangenome is supplied as isolate FASTA files with locus annotations, not a single consensus. Candidates are ranked by coverage and off-target products; selection is per target, not a globally optimized multiplex pool.</p>' +
     '<h2>Inputs and results</h2><p>Upload unpacked panel.json, reference and target/background FASTA files; audit mode also requires panel.tsv. Locus coordinates are specified per isolate, zero-based and half-open. Both primer sequences are written 5′ to 3′. Results include TSV, summary.json, candidate audits and an HTML report: coverage, product coordinates, Primer3 thermodynamics and input SHA-256.</p>' +
-    '<h2>Checks</h2><p>22 unit tests passed. The cloud image passed offline design, synthetic traps, invalid-input rejection and two byte-identical audit runs on A4H. These are computational implementation checks, not wet-lab PCR validation.</p>' +
+    '<h2>Checks</h2><p>22 unit tests passed. The cloud image passed offline design, synthetic traps, invalid-input rejection and two byte-identical audit runs. These are computational implementation checks, not wet-lab PCR validation.</p>' +
     '<h2>Availability</h2><p><strong>OnSiteSeq Cloud:</strong> <a href="https://caps.onsiteseq.io/CAPS-2026-00051">CAPS-2026-00051</a>, version 0.1.1. Separate Edge/Desktop builds are not published. <a href="https://cloud.onsiteseq.io/tools/primers">Open Primer Designer</a>. Full input instructions are on the capsule page.</p>' +
     '<h2>Limits</h2><p><strong>No amplicon does not establish gene absence.</strong> Missing locus annotations or lack of a product in an assembly with N yield an unknown result. Specificity is examined only within uploaded genomes. Linear FASTA only; no binding-site indels, degenerate primers or circular wrap-around. Up to 32 targets/pairs, 1,000 genomes and 200 million genome bases. Candidates require experimental review; no diagnostic sensitivity or specificity is claimed. The tool does not shorten physical sample preparation. Research use only.</p>';
   ZH['/primers/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_primers.svg" alt="目标 DNA 区间两侧的引物" style="max-height:120px"><h1>引物设计器</h1><p>候选引物设计与上传基因组的面板审核</p></div>' +
     '<h2>用途</h2><p>OnSiteSeq Primers 0.1.1 通过 Primer3 设计候选引物，或审核已有面板。泛基因组以带有位点注释的菌株 FASTA 集合输入，而非单条共识序列。按覆盖和脱靶产物排序；逐目标选择，不是全局优化的多重 PCR 面板。</p>' +
     '<h2>输入与输出</h2><p>上传解压后的 panel.json、参考及目标/背景基因组 FASTA；审核模式还需 panel.tsv。每个菌株单独给定位点坐标，采用零起点、左闭右开区间。两条引物均按 5′ → 3′ 方向书写。输出 TSV、summary.json、候选审核及 HTML 报告，包含覆盖、产物坐标、Primer3 热力学和输入 SHA-256。</p>' +
-    '<h2>检查</h2><p>22 项单元测试通过。云端镜像在 A4H 上通过离线设计、合成陷阱、无效输入拒绝和两次字节一致的审核运行。这是计算实现检查，不是 PCR 湿实验验证。</p>' +
+    '<h2>检查</h2><p>22 项单元测试通过。云端镜像通过离线设计、合成陷阱、无效输入拒绝和两次字节一致的审核运行。这是计算实现检查，不是 PCR 湿实验验证。</p>' +
     '<h2>可用性</h2><p><strong>OnSiteSeq Cloud：</strong><a href="https://caps.onsiteseq.io/CAPS-2026-00051">CAPS-2026-00051</a>，版本 0.1.1。尚未发布独立 Edge/Desktop 构建。<a href="https://cloud.onsiteseq.io/tools/primers">打开引物设计器</a>。胶囊页面提供完整输入说明。</p>' +
     '<h2>限制</h2><p><strong>没有扩增产物不代表基因缺失。</strong>缺少位点注释，或在含 N 的组装中找不到产物时，结果为未知。特异性仅在上传基因组范围内检查。仅支持线性 FASTA，不支持结合位点插入缺失、简并引物或环状跨起点搜索。最多 32 个目标/引物对、1000 个基因组、2 亿个基因组碱基。候选需实验审核，不声称诊断灵敏度或特异性，也不会缩短物理样本制备。仅供研究使用。</p>';
 
