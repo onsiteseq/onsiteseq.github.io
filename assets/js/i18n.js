@@ -938,11 +938,12 @@
     '<p><strong>RUO. Research use only. Not for diagnosis or automatic treatment recommendations.</strong></p><hr>' +
     '<h2>Availability</h2>' +
     tbl(['Platform', 'Status'], [
-      ['<strong>Source Snakemake</strong>', 'RUO prototype implemented; 16 synthetic scenarios and four real samples completed the shared DAG'],
-      ['<strong>AMD64 Docker</strong>', 'Verified on A4H and again after publication using repository@digest: two offline runs, 16 samples, 7/7 markers, 65 byte-identical files'],
+      ['<strong>Source Snakemake 0.2.0 / CAPS-212</strong>', '22 synthetic scenarios and five real GI/GII controls completed the shared DAG'],
+      ['<strong>AMD64 Docker 0.2.0 / CAPS-212</strong>', 'A4H offline verify: 22 samples, 308 states, 111 byte-identical files; not published in Harbor/Caps'],
+      ['<strong>Published AMD64 0.1.0</strong>', 'CAPS-2026-00054: repository@digest verify, 16 samples, 7/7 markers, 65 byte-identical files'],
       ['<strong>OnSiteSeq Cockpit Edge</strong>', 'In development: no ARM64 image has been built on Jetson'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', 'In development'],
-      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00054">CAPS-2026-00054</a>, active, cloud-amd64: verified']
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00054">CAPS-2026-00054</a> 0.1.0, active, cloud-amd64: verified']
     ]) +
     '<h2>Panel 0.1.0</h2>' +
     tbl(['Target', 'Markers', 'Interpretation'], [
@@ -955,7 +956,11 @@
     '<p>NL03003 SdhB has 306 aa and residue <strong>H277</strong>; the same residue is called <strong>H278</strong> in the 307-aa Mallik reference. Both naming systems are preserved. I280V and N75S are excluded because evidence is insufficient.</p><hr>' +
     '<h2>Cytb structure control</h2>' +
     '<p>GI/GII mitochondrial genotypes with different intron-exon structures occur in <em>A. solani</em>. A SNP call against one continuous CDS is insufficient. F129L requires codon depth ≥30 and ≥90% coverage of the ±100 bp window at MAPQ ≥10 and BaseQ ≥13. A structural discontinuity produces <code>NO-CALL</code> and <code>STRUCTURE_REVIEW_REQUIRED</code>, even with high codon depth.</p>' +
-    '<p>This is a safeguard against false REF calls, not validated support for every GI/GII structure. Full structural support is tracked as <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-212/">CAPS-212</a>.</p><hr>' +
+    '<p>This is a safeguard against false REF calls, not validated support for every GI/GII structure. Full structural support is tracked as <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-212/">CAPS-212</a>.</p>' +
+    '<h3>CAPS-212: source version 0.2.0</h3>' +
+    '<p>The source now includes separate GI <code>DQ209284.1</code> and GII <code>SRR15182838</code> genomic references, independent mapping and diagnostic-junction evidence. F129L requires at least 30 complete codons within one read; mixed or unknown structures produce <code>NO-CALL</code>, not <code>REF</code>.</p>' +
+    '<p>Two full verify runs checked <strong>22 scenarios, 308 states and 111 byte-identical files</strong>. Real GI ONT SRR37517893 produced 131 complete TTC codons; real GII controls confirmed WT, TTA and CTC without lowering thresholds. Small prefixes remain NO-CALL.</p>' +
+    '<p><strong>These features are not part of published CAPS-2026-00054 version 0.1.0.</strong> Version 0.2.0 is published only by a separate release decision.</p><hr>' +
     '<h2>Species control</h2>' +
     '<p>GAPDH, RBP2 and TEF1 are compared across <em>A. solani</em>, <em>A. alternata</em>, <em>A. dauci</em> and <em>A. porri</em>. Each locus requires identity ≥0.97, coverage ≥0.90 and at least 10 reads. A research pass requires all three <em>A. solani</em> loci. Another best reference produces <code>SPECIES_REVIEW_REQUIRED</code>; if no locus passes, the result is <code>NO-CALL</code>, not a species call from noise.</p><hr>' +
     '<h2>Verification</h2>' +
@@ -6456,11 +6461,12 @@
     '<p><strong>仅供科研使用 (RUO)。不用于诊断或自动生成处理建议。</strong></p><hr>' +
     '<h2>产品可用性</h2>' +
     tbl(['平台', '状态'], [
-      ['<strong>源代码 Snakemake</strong>', 'RUO 原型已实现;16 个合成场景和四个真实样本已完成同一 DAG'],
-      ['<strong>AMD64 Docker</strong>', '已在 A4H 验证,发布后按 repository@digest 再次验证:两次离线运行、16 个样本、7/7 个标志物、65 个逐字节一致的文件'],
+      ['<strong>源码 Snakemake 0.2.0 / CAPS-212</strong>', '22 个合成场景和五个真实 GI/GII 对照已完成同一 DAG'],
+      ['<strong>AMD64 Docker 0.2.0 / CAPS-212</strong>', 'A4H 离线验证:22 个样本、308 个状态、111 个字节一致文件;未发布到 Harbor/Caps'],
+      ['<strong>已发布 AMD64 0.1.0</strong>', 'CAPS-2026-00054:按 repository@digest 验证,16 个样本、7/7 个标志物、65 个字节一致文件'],
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '开发中:尚未在 Jetson 构建 ARM64 镜像'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '开发中'],
-      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00054">CAPS-2026-00054</a>,active,cloud-amd64: verified']
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00054">CAPS-2026-00054</a> 0.1.0,active,cloud-amd64: verified']
     ]) +
     '<h2>面板 0.1.0</h2>' +
     tbl(['靶标', '标志物', '解释'], [
@@ -6473,7 +6479,11 @@
     '<p>NL03003 的 SdhB 含 306 个氨基酸,目标残基为 <strong>H277</strong>;在含 307 个氨基酸的 Mallik 参考蛋白中,同一残基称为 <strong>H278</strong>。面板保留两种编号。I280V 和 N75S 因证据不足而未纳入。</p><hr>' +
     '<h2>cytb 结构控制</h2>' +
     '<p>茄链格孢存在内含子-外显子结构不同的 GI/GII 线粒体基因型,因此只按一条连续 CDS 调用 SNP 并不充分。F129L 要求密码子深度 ≥30,且在 MAPQ ≥10、BaseQ ≥13 时,±100 bp 窗口的覆盖率 ≥90%。结构不连续时,即使密码子深度很高,也给出 <code>NO-CALL</code> 和 <code>STRUCTURE_REVIEW_REQUIRED</code>。</p>' +
-    '<p>这是防止错误 REF 的安全措施,并不表示所有 GI/GII 结构都已验证。完整结构支持见 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-212/">CAPS-212</a>。</p><hr>' +
+    '<p>这是防止错误 REF 的安全措施,并不表示所有 GI/GII 结构都已验证。完整结构支持见 <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-212/">CAPS-212</a>。</p>' +
+    '<h3>CAPS-212:源码版本 0.2.0</h3>' +
+    '<p>源码现已包含独立的 GI <code>DQ209284.1</code> 和 GII <code>SRR15182838</code> 基因组参考、独立比对和诊断连接位点证据。F129L 需要同一条读长内至少 30 个完整密码子;混合或未知结构给出 <code>NO-CALL</code>,而不是 <code>REF</code>。</p>' +
+    '<p>两次完整 verify 检查了 <strong>22 个场景、308 个状态和 111 个字节一致文件</strong>。真实 GI ONT SRR37517893 得到 131 个完整 TTC 密码子;真实 GII 对照在不降低阈值的情况下确认 WT、TTA 和 CTC。小型前缀保持 NO-CALL。</p>' +
+    '<p><strong>这些功能不属于已发布的 CAPS-2026-00054 版本 0.1.0。</strong>版本 0.2.0 仅通过单独发布决定公开。</p><hr>' +
     '<h2>菌种控制</h2>' +
     '<p>比较茄链格孢、互链格孢、胡萝卜链格孢和葱链格孢的 GAPDH、RBP2、TEF1。每个位点要求 identity ≥0.97、coverage ≥0.90 且至少 10 条读段。科研通过需要全部三个茄链格孢位点达标。其他最近参考给出 <code>SPECIES_REVIEW_REQUIRED</code>;没有合格位点时给出 <code>NO-CALL</code>,而不是根据噪声判断菌种。</p><hr>' +
     '<h2>验证</h2>' +
