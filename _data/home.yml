@@ -411,7 +411,8 @@ farmer_entries:
   - title: Ранний ожог (Alternaria solani)
     url: alternaria-solani
     accent: "#8d6e63"
-    desc: Шесть SDH-аллелей, cytb F129L и структурный NO-CALL — AMD64 RUO-прототип, offline-проверен; Jetson ARM64 впереди
+    caps: [CAPS-2026-00054]
+    desc: Шесть SDH-аллелей и cytb F129L со структурным NO-CALL — AMD64-капсула CAPS-2026-00054, active и cloud-amd64 verified; Jetson ARM64 впереди
     image: /assets/images/logo/icon_alternaria_solani.svg
 
   - title: Серая гниль (Botrytis cinerea)

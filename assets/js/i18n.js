@@ -932,10 +932,10 @@
     '<h2>Availability</h2>' +
     tbl(['Platform', 'Status'], [
       ['<strong>Source Snakemake</strong>', 'RUO prototype implemented; 16 synthetic scenarios and four real samples completed the shared DAG'],
-      ['<strong>AMD64 Docker</strong>', 'Verified on A4H: two offline runs, 16 samples, 7/7 markers, 65 byte-identical files; no Harbor/Caps publication'],
+      ['<strong>AMD64 Docker</strong>', 'Verified on A4H and again after publication using repository@digest: two offline runs, 16 samples, 7/7 markers, 65 byte-identical files'],
       ['<strong>OnSiteSeq Cockpit Edge</strong>', 'In development: no ARM64 image has been built on Jetson'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', 'In development'],
-      ['<strong>OnSiteSeq Cloud / Caps</strong>', 'Not published']
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00054">CAPS-2026-00054</a>, active, cloud-amd64: verified']
     ]) +
     '<h2>Panel 0.1.0</h2>' +
     tbl(['Target', 'Markers', 'Interpretation'], [
@@ -6448,10 +6448,10 @@
     '<h2>产品可用性</h2>' +
     tbl(['平台', '状态'], [
       ['<strong>源代码 Snakemake</strong>', 'RUO 原型已实现;16 个合成场景和四个真实样本已完成同一 DAG'],
-      ['<strong>AMD64 Docker</strong>', '已在 A4H 验证:两次离线运行、16 个样本、7/7 个标志物、65 个逐字节一致的文件;不发布到 Harbor/Caps'],
+      ['<strong>AMD64 Docker</strong>', '已在 A4H 验证,发布后按 repository@digest 再次验证:两次离线运行、16 个样本、7/7 个标志物、65 个逐字节一致的文件'],
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '开发中:尚未在 Jetson 构建 ARM64 镜像'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '开发中'],
-      ['<strong>OnSiteSeq Cloud / Caps</strong>', '尚未发布']
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00054">CAPS-2026-00054</a>,active,cloud-amd64: verified']
     ]) +
     '<h2>面板 0.1.0</h2>' +
     tbl(['靶标', '标志物', '解释'], [
@@ -9001,7 +9001,7 @@
       'phytophthora-sojae': ['Soybean Root Rot (Phytophthora sojae)', 'Soybean root and stem rot — species detection and research on race and resistance markers'],
       'fusarium-oxysporum': ['Fusarium Wilt (Fusarium oxysporum)', 'Wilt of tomato, cucumber and other crops — validated markers for specialised forms and resistance'],
       'fusarium-graminearum': ['Fusarium Head Blight (Fusarium graminearum)', 'Head blight of wheat and barley — TRI genetic chemotype and resistance markers under verification'],
-      'alternaria-solani': ['Early Blight (Alternaria solani)', 'Six SDHI alleles, cytb F129L and structural NO-CALL — AMD64 RUO prototype, offline verified; Jetson ARM64 ahead'],
+      'alternaria-solani': ['Early Blight (Alternaria solani)', 'Six SDHI alleles and cytb F129L with structural NO-CALL — AMD64 capsule CAPS-2026-00054, active and cloud-amd64 verified; Jetson ARM64 ahead'],
       'botrytis-cinerea': ['Grey Mould (Botrytis cinerea)', '17 nuclear markers plus cytb G143A with intron and heteroplasmy — AMD64 RUO capsule CAPS-2026-00045, active and cloud-amd64 verified; Jetson ARM64 ahead'],
       'pythium': ['Pythium spp.', 'Root rots and damping-off — target species, differentiation from Fusarium/Rhizoctonia and resistance-marker verification'],
       'plasmopara-viticola': ['Grape Downy Mildew (Plasmopara viticola)', 'Downy mildew of grapevine — detection and research on QoI, CAA and phenylamide resistance markers'],
@@ -9116,7 +9116,7 @@
       'phytophthora-sojae': ['大豆根腐病(大豆疫霉)', '大豆根腐与茎腐病 — 菌种鉴定及生理小种和抗性标志物研究'],
       'fusarium-oxysporum': ['镰刀菌枯萎病(尖孢镰刀菌)', '番茄、黄瓜及其他作物枯萎病 — 经验证的专化型与抗性标志物'],
       'fusarium-graminearum': ['小麦赤霉病(禾谷镰刀菌)', '小麦和大麦赤霉病 — TRI 遗传化学型与待验证的抗性标志物'],
-      'alternaria-solani': ['早疫病(茄链格孢)', '六个 SDHI 等位基因、cytb F129L 与结构性 NO-CALL — AMD64 RUO 原型,离线验证通过;Jetson ARM64 待构建'],
+      'alternaria-solani': ['早疫病(茄链格孢)', '六个 SDHI 等位基因与 cytb F129L,含结构性 NO-CALL — AMD64 胶囊 CAPS-2026-00054,active 且 cloud-amd64 verified;Jetson ARM64 待构建'],
       'botrytis-cinerea': ['灰霉病(灰葡萄孢)', '17 个核基因标志物及 cytb G143A,含内含子和异质性分析 — AMD64 RUO 胶囊 CAPS-2026-00045,active 且 cloud-amd64 已验证;Jetson ARM64 待构建'],
       'pythium': ['腐霉属 (Pythium spp.)', '根腐病与幼苗猝倒病 — 目标菌种、与镰刀菌/丝核菌鉴别及抗性标志物验证'],
       'plasmopara-viticola': ['葡萄霜霉病(葡萄生单轴霉)', '葡萄霜霉病 — 病原检测及 QoI、CAA 和苯基酰胺类抗性标志物研究'],

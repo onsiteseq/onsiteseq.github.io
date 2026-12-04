@@ -29,10 +29,10 @@ permalink: /alternaria-solani/
 | Платформа | Статус |
 | :--- | :--- |
 | **Исходный Snakemake** | RUO-прототип реализован; 16 синтетических сценариев и четыре реальных образца проходят общий DAG |
-| **AMD64 Docker** | Проверен на A4H: два offline-прогона, 16 образцов, 7/7 маркеров, 65 идентичных файлов; Harbor/Caps не публикуются |
+| **AMD64 Docker** | Проверен на A4H и повторно после публикации по `repository@digest`: два offline-прогона, 16 образцов, 7/7 маркеров, 65 идентичных файлов |
 | **OnSiteSeq Cockpit Edge** | В разработке: ARM64-образ на Jetson не собран |
 | **OnSiteSeq Cockpit Desktop** | В разработке |
-| **OnSiteSeq Cloud / Caps** | Не опубликовано |
+| **OnSiteSeq Cloud / Caps** | **[CAPS-2026-00054](https://caps.onsiteseq.io/CAPS-2026-00054), active, cloud-amd64: verified** |
 
 ## Маркеры панели 0.1.0
 
