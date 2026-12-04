@@ -8881,6 +8881,21 @@
   /* ════════════════════════════════════════════════════
      HOME PAGE TRANSLATIONS
   ════════════════════════════════════════════════════ */
+  EN['/refcheck/'] =
+    '<h1>RefCheck: Catalogue–Reference Consistency</h1><p>RefCheck 0.3.0 compares explicit catalogue assertions with exact reference sequences and annotations. Selected comparison functions are proved in Lean 4; this is not phenotype prediction or proof of catalogue truth.</p>' +
+    '<h2>Why check separately?</h2><p>Alternaria H277 and literature H278 use different numbering; Botrytis B05.10 itself carries Ala198, so reference match does not imply wild type; Phytophthora genomic and coding-strand descriptions require explicit orientation.</p>' +
+    '<h2>Six modes</h2><p>markers: FASTA/GFF3/TSV, CDS, phases, numbering and single-base codon edits. genome: explicit bases on one contig, optionally GenBank for residues. who: supported WHO HGVS/VCF assertions, not arbitrary VCF. protein: versioned, hashed protein residue claims. integrity: snapshot bytes, not biological assertions. demo: three Alternaria cases with expected PASS/MISMATCH/INCOMPLETE.</p>' +
+    '<h2>Inputs and results</h2><p>refcheck.json declares mode, provenance, conventions, relative files and SHA-256. Symlinks, extra files, escaping paths and changed hashes are rejected. Empty normal input is not a demo. Outputs include archive/refcheck.html, summary.json, raw reports, commands, assertion inventory and evidence hashes. Strict scoped PASS requires a nonempty supported supplied scope; missing or unsupported checks yield INCOMPLETE, contradictions MISMATCH. Input/execution errors are separate. Raw CLI PASS may coexist with unsupported findings and is preserved, not substituted for the wrapper result.</p>' +
+    '<h2>Availability</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00055">CAPS-2026-00055</a>, version 0.3.0, cloud-amd64, offline image acceptance passed. <a href="https://cloud.onsiteseq.io/pipelines">Run in Cloud</a>. No separate Edge/Desktop build. Full instructions are on the capsule page. Curator profile: 2 vCPU, 4 GB RAM, 10 GB disk, reflecting provider constraints rather than measured workload requirements. Legacy CAPS-2026-00039 is a different CIViC/BRCA/MAVISp replay.</p>' +
+    '<h2>Checks and limits</h2><p>58 local Python tests; two full network-disabled A4H image checks, each with 25 wrapper scenarios and nine pairs of repeated mode/control runs with byte-identical stable outputs. Technical acceptance, not independent phenotypic or clinical validation. End-to-end Cloud markers (PASS/9) and demo runs passed; all 10/31 output artifacts were SHA-256 verified through the API. Parsers, wrapper, aggregation, skill, annotations and alignments are not proved as a whole. Missing CDS annotation is not gene absence; reference match is not wild type. No treatment, catalogue-completeness or literature-truth inference. Hashes bind bytes, not authenticity. Research use only.</p>';
+  ZH['/refcheck/'] =
+    '<h1>RefCheck：目录与参考序列一致性检查</h1><p>RefCheck 0.3.0 将明确的目录断言与准确的参考序列和注释进行比较。部分比较函数已在 Lean 4 中证明；不预测表型，也不证明目录的生物学真实性。</p>' +
+    '<h2>为何单独检查？</h2><p>Alternaria 的 H277 与文献 H278 使用不同编号；Botrytis B05.10 本身含 Ala198，与参考一致不等于野生型；Phytophthora 的基因组链和编码链描述需要明确方向约定。</p>' +
+    '<h2>六种模式</h2><p>markers：FASTA/GFF3/TSV、CDS、相位、编号和单碱基密码子变化。genome：单个 contig 的明确碱基断言，可选 GenBank 检查残基。who：支持的 WHO HGVS/VCF 断言，不是任意 VCF。protein：指定版本与哈希的蛋白残基。integrity：快照字节，不是生物断言。demo：三个 Alternaria 对照，预期 PASS/MISMATCH/INCOMPLETE。</p>' +
+    '<h2>输入与结果</h2><p>refcheck.json 声明模式、来源、约定、相对路径和 SHA-256。拒绝符号链接、额外文件、越界路径和哈希不符。普通空输入不会自动演示。输出包括 archive/refcheck.html、summary.json、原始报告、命令、断言清单和证据哈希。严格的范围内 PASS 要求输入范围非空且受支持；缺失或不支持返回 INCOMPLETE，矛盾返回 MISMATCH，输入和执行错误单独处理。原始 CLI 可能在含 unsupported 时返回 PASS；原始报告保留，不代替包装层结论。</p>' +
+    '<h2>可用性</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00055">CAPS-2026-00055</a>，版本 0.3.0，cloud-amd64，已通过离线镜像验收。<a href="https://cloud.onsiteseq.io/pipelines">在 Cloud 运行</a>。无独立 Edge/Desktop 构建，完整输入说明见胶囊页面。管理员配置为 2 vCPU、4 GB 内存、10 GB 磁盘，是提供商限制下的配置，不是工作负载测量。旧 CAPS-2026-00039 是不同的 CIViC/BRCA/MAVISp 重放。</p>' +
+    '<h2>检查与限制</h2><p>58 项本地 Python 测试；A4H 镜像两次断网完整检查，每次包含 25 个包装层场景及九对重复模式/对照，稳定输出逐字节一致。这是技术验收，不是独立表型或临床验证。Cloud 端到端 markers（PASS/9）和 demo 运行通过，全部 10/31 个输出经 API 下载并核对 SHA-256。解析器、包装层、汇总、skill、注释和比对未被整体证明。注释缺 CDS 不等于基因缺失，与参考一致不等于野生型。不推断治疗、目录完整性或文献真实性。哈希固定字节，不证明来源真实性。仅供研究。</p>';
+
   EN['/taxa-screen/'] =
     '<h1>Taxonomic Screening and Mixture Signals</h1><p>taxa_screen 0.1.0 provides a preliminary Kraken2 profile from FASTQ SE/PE, including long reads, or DNA FASTA assemblies. The pinned PlusPFP-8 snapshot of 2026-10-22 represents bacteria, archaea, viruses, fungi, plants and human sequence; not every species is covered. Research use only, not diagnosis.</p>' +
     '<h2>Inputs and results</h2><p>manifest.json declares files, optional expected and host taxids, control roles and explicit thresholds. Outputs include raw assignments, taxon tables, classified/unclassified counts, summary.json, flags, questions and HTML. The denominator is all input units: one pair for PE, one read for SE/long reads, one sequence for FASTA. Read fractions are not cell fractions; genus/LCA evidence is not a species call.</p>' +
@@ -8950,6 +8965,7 @@
     },
     cards: {
       'taxa-screen': ['Taxonomic Screening and Mixture Signals', 'FASTQ SE/PE or FASTA: preliminary taxonomic profile, expected organism, human material, unclassified fraction and controls. Genus evidence is not a species call; read fractions are not cell fractions. RUO. Capsule CAPS-2026-00053.'],
+      'refcheck': ['RefCheck: Catalogue–Reference Consistency', 'Explicit assertions, exact sequences and annotation: numbering, bases, codons, residues and snapshot integrity. Strict scoped verdict; missing checks cannot PASS. Selected core proved in Lean 4. No phenotype prediction. Capsule CAPS-2026-00055.'],
       'mapping-coverage': ['Mapping and Coverage Assessment', 'FASTQ or BAM/CRAM against a chosen reference: per-target depth and breadth, gaps and mapping uncertainty. No coverage does not establish gene absence. RUO. Capsule CAPS-2026-00052.'],
       'primers': ['Primer Designer', 'Primer3 candidates and panel auditing against uploaded genomes: isolate coverage, 3′ ends, off-target and cross-pair products. Research use only, not wet-lab validation. Capsule CAPS-2026-00051.'],
       'edge':         ['OnSiteSeq Edge', 'Autonomous hardware-software complex. On-site sequencing where samples are collected, in remote regions. Research use only (RUO). arm64 architecture, Nvidia Jetson AGX GPU.'],
@@ -9086,6 +9102,7 @@
       'rwe-iptw': ['与外部对照组的比较 (RWE-ATT)', '基于个体患者数据比较单臂试验与真实世界治疗:IPTW-ATT、供 AI 智能体使用的停止标志,结局仅在人批准设计后计算。Moreau 等人 2024 年方案配置(特立妥单抗)。胶囊 CAPS-2026-00046。'],
       'itc': ['荟萃分析与间接比较 (ITC)', '基于已发表数据的证据综合,用于卫生技术评估:成对荟萃分析、Bucher 法、网络荟萃分析。每行附来源,供 AI 智能体使用的停止标志,仅在人批准数据后合并。胶囊 CAPS-2026-00050。'],
       'taxa-screen': ['物种筛查与混合信号', '单端/双端 FASTQ 或 FASTA：初步分类谱、预期生物、人类序列、未分类比例及对照。属信号不等于物种鉴定，read 比例不等于细胞比例。仅供研究。胶囊 CAPS-2026-00053。'],
+      'refcheck': ['RefCheck：目录与参考一致性', '明确断言、准确序列及注释：编号、碱基、密码子、残基和快照完整性。严格限定范围，缺失检查不能 PASS；部分核心已用 Lean 4 证明。不预测表型。胶囊 CAPS-2026-00055。'],
       'mapping-coverage': ['序列比对与覆盖度评估', '使用 FASTQ 或 BAM/CRAM 与选定参考，输出逐目标深度、覆盖广度、缺口及比对不确定性。无覆盖不等于基因缺失。仅供研究。胶囊 CAPS-2026-00052。'],
       'primers': ['引物设计器', 'Primer3 候选引物及上传基因组的面板审核：菌株覆盖、3′ 末端、脱靶和交叉引物产物。仅供研究，不替代湿实验验证。胶囊 CAPS-2026-00051。'],
       'hpv': ['人乳头瘤病毒 (HPV)', '高危型 HPV 基因分型、宿主基因组整合状态与甲基化分流,用于宫颈癌预防 — 从病因到预防的关键环节'],

@@ -78,6 +78,13 @@ clinstat_entries:
     image: /assets/images/logo/icon_itc.svg
 
 service_entries:
+  - title: RefCheck — сверка каталога с референсом
+    url: refcheck
+    accent: "#1e40af"
+    caps: [CAPS-2026-00055]
+    desc: "Явные утверждения, точные последовательности и аннотация: нумерация, основания, кодоны, остатки и целостность снимка. Строгий охват, пропуски не дают PASS; выбранное ядро доказано в Lean 4. Не определяет фенотип. Капсула CAPS-2026-00055."
+    image: /assets/images/logo/icon_cloud.svg
+
   - title: Видовой скрининг и признаки примеси
     url: taxa-screen
     accent: "#0f766e"
