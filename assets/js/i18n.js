@@ -810,7 +810,7 @@
       ['<strong>Clonal lineage</strong>', 'Not called', 'Lineage does not replace phenotype; EU_43_A1 includes both resistant and sensitive isolates']
     ]) +
     '<p>CAA resistance is recessive. <code>ALT</code> and <code>MIX</code> report the allele and its fraction, not an automatic resistant phenotype. <code>REF</code> means only that the target allele was not detected, not susceptible. Depth below 30x gives <code>NO-CALL</code>; another variant gives <code>OTHER</code>, and a reference discrepancy gives <code>REFERENCE_MISMATCH</code>.</p><hr>' +
-    '<h2>Coordinate and software verification</h2>' +
+    '<h2>Coordinate verification</h2>' +
     '<ul><li>CesA3: <code>EF563995.1</code>, isolate 88069, CDS 213..3641.</li>' +
     '<li>RPA190: <code>PITG_03855</code>, protein <code>EEY66296.1</code>, minus-strand CDS <code>DS028121.1:3688707..3694142</code>.</li>' +
     '<li>Both plus-genome <code>T&gt;A</code> (literature T1145A) and coding <code>c.1145A&gt;T</code>, <code>TAT→TTT</code>, are recorded.</li>' +
@@ -819,9 +819,7 @@
       ['<code>GCA_012552325.1</code>', 'KR_2_A2', 'GGC / G', 'TTT / F'],
       ['<code>GCA_012295175.1</code>', 'KR_1_A1', 'GGC / G', 'TTT / F']
     ]) +
-    '<p>These are consensus alleles, not depth, AF or phenotype; no phenotypes are present in the assembly metadata.</p>' +
-    '<p>Eleven synthetic samples produced <strong>44/44 expected calls</strong>. Two A4H Docker runs with no network and read-only input produced <strong>45 byte-identical summary/calls/HTML files</strong>, including the root summary.json. Published image: <code>harbor.onsiteseq.io/onsiteseq_pipelines/onsiteseq_agro_phytophthora@sha256:41d3c84dd913b913ba749642ec656c06f20a8f80cd80c6d1cf1fb1e19312052f</code>, source commit <code>a0c442dc03eab0986b1f4365e0386cc15d7b3470</code>.</p>' +
-    '<p>The earlier <strong>RPA70 V799A</strong> entry remains removed because it was not confirmed for the claimed purpose.</p><hr>' +
+    '<p>These are consensus alleles, not depth, AF or phenotype; no phenotypes are present in the assembly metadata.</p><hr>' +
     '<h2>Primary sources</h2>' +
     '<ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12441776/">Kaur et al., 2025 — PiCesA3 G1105S and CAA resistance</a></li>' +
     '<li><a href="https://pubmed.ncbi.nlm.nih.gov/24521429/">Randall et al., 2014 — RPA190 and mefenoxam</a></li>' +
@@ -6323,7 +6321,7 @@
       ['<strong>克隆谱系</strong>', '不判定', '谱系不能替代表型;EU_43_A1 中同时存在抗性与敏感分离株']
     ]) +
     '<p>CAA 抗性为隐性。<code>ALT</code> 和 <code>MIX</code> 仅报告等位基因及其比例,不自动判定抗性表型。<code>REF</code> 只表示未检出目标等位基因,而不是敏感。位点深度低于 30× 时给出 <code>NO-CALL</code>;其他变异为 <code>OTHER</code>;参考序列不符时为 <code>REFERENCE_MISMATCH</code>。</p><hr>' +
-    '<h2>坐标与软件验证</h2>' +
+    '<h2>坐标验证</h2>' +
     '<ul><li>CesA3:<code>EF563995.1</code>,分离株 88069,CDS 213..3641。</li>' +
     '<li>RPA190:<code>PITG_03855</code>,蛋白 <code>EEY66296.1</code>,负链 CDS <code>DS028121.1:3688707..3694142</code>。</li>' +
     '<li>同时记录正链 <code>T&gt;A</code>(文献 T1145A)与编码链 <code>c.1145A&gt;T</code>(<code>TAT→TTT</code>)。</li>' +
@@ -6332,9 +6330,7 @@
       ['<code>GCA_012552325.1</code>', 'KR_2_A2', 'GGC / G', 'TTT / F'],
       ['<code>GCA_012295175.1</code>', 'KR_1_A1', 'GGC / G', 'TTT / F']
     ]) +
-    '<p>这些是组装的一致性等位基因,不是深度、AF 或表型;组装元数据中没有表型。</p>' +
-    '<p>11 个合成样本的 <strong>44/44 个判读均符合预期</strong>。A4H 上两次无网络、只读输入的 Docker 运行产生了 <strong>45 个逐字节一致的 summary/calls/HTML 文件</strong>,包括根目录 summary.json。发布镜像:<code>harbor.onsiteseq.io/onsiteseq_pipelines/onsiteseq_agro_phytophthora@sha256:41d3c84dd913b913ba749642ec656c06f20a8f80cd80c6d1cf1fb1e19312052f</code>,源提交 <code>a0c442dc03eab0986b1f4365e0386cc15d7b3470</code>。</p>' +
-    '<p>旧版 <strong>RPA70 V799A</strong> 条目保持删除状态,因为其所述用途未获确认。</p><hr>' +
+    '<p>这些是组装的一致性等位基因,不是深度、AF 或表型;组装元数据中没有表型。</p><hr>' +
     '<h2>原始文献</h2>' +
     '<ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12441776/">Kaur 等,2025 — PiCesA3 G1105S 与 CAA 抗性</a></li>' +
     '<li><a href="https://pubmed.ncbi.nlm.nih.gov/24521429/">Randall 等,2014 — RPA190 与精甲霜灵</a></li>' +
