@@ -892,29 +892,35 @@
   EN['/fusarium-graminearum/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
     '<img src="/assets/images/logo/icon_fusarium_graminearum.svg" alt="Fusarium graminearum" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>Fusarium Head Blight (FHB) — <em>Fusarium graminearum</em></h1>' +
-    '<p style="font-size:1.2em;color:#555">Metagenomic detection of Fusarium head blight in wheat and barley with mycotoxin risk assessment and a fungicide resistance profile</p></div><hr>' +
-    '<h2>🧬 Pipeline Description</h2>' +
-    '<p><em>Fusarium graminearum</em> is the causal agent of Fusarium head blight (FHB) in wheat and barley. The threat is twofold: beyond direct yield losses, the fungus <strong>produces mycotoxins</strong> — deoxynivalenol (DON, vomitoxin) and zearalenone, synthesized by the <em>TRI</em> gene cluster. Contaminated grain becomes unfit for food and feed purposes, so diagnostics matters not only for plant protection but also for toxicological control of grain lots.</p>' +
-    '<p>Our pipeline performs <strong>metagenomic nanopore sequencing</strong> (mNGS) of kernels and spike tissue. Within a few hours, the agronomist receives confirmation of the pathogen species, an assessment of lot contamination, and a <strong>fungicide resistance profile</strong> — triazoles remain the backbone of head protection, and monitoring their efficacy is critical for planning treatments during flowering.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw data in <code>FASTQ</code> format after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: homogenate of wheat/barley kernels and spikes.</li>' +
-    '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — identified pathogen, quantitative abundance, fungicide resistance profile.</li></ul><hr>' +
-    av('dev', 'dev', 'none') + '<hr>' +
-    '<h2>🎯 Fungicide Resistance Markers</h2>' +
-    tbl(['Gene', 'Mutations', 'Fungicide (class)'], [
-      ['<code>CYP51</code> (paralogs <code>FgCYP51A/B/C</code>)', 'Point substitutions, deletions', 'Azoles / DMI (tebuconazole, prothioconazole)'],
-      ['<code>β-tubulin</code>', 'F167Y, E198L, E198Q', 'Benzimidazoles (carbendazim)']
+    '<h1>Fusarium Head Blight — <em>Fusarium graminearum</em></h1>' +
+    '<p style="font-size:1.2em;color:#555">Research TUB2/CYP51B markers, species barcodes and TRI haplotypes</p></div><hr>' +
+    '<h2>Prototype</h2>' +
+    '<p>The separate CAPS-146 RUO workflow in <a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">onsiteseq_agro</a> uses PH-1 <code>GCF_000240135.3</code> and multiple FGSC/TRI references. Input is <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>; output includes separate species, genetic chemotype and resistance-allele statuses in JSON and HTML in <code>results/archive/</code>.</p>' +
+    '<p><strong>RUO. Not for diagnosis, fungicide selection or grain-lot clearance.</strong> It does not measure DON/NIV/zearalenone, contamination prevalence or phenotypic resistance. Real ONT reads, plant mNGS and sample preparation are not validated.</p>' +
+    tbl(['Platform', 'Status'], [
+      ['<strong>Source Snakemake</strong>', 'RUO prototype: 23 synthetic scenarios and three public WGS controls'],
+      ['<strong>AMD64 Docker</strong>', 'Separate local offline build; not published in Harbor/Caps'],
+      ['<strong>Edge / ARM64</strong>', 'Not built'], ['<strong>Desktop / Cloud / Caps</strong>', 'Not published']
     ]) + '<hr>' +
-    '<h2>🌍 Global Context</h2>' +
-    '<ul><li><strong>FHB epidemics</strong> — regularly recorded in North America, Europe, and Asia; wet weather during flowering sharply increases infection risk.</li>' +
-    '<li><strong>Mycotoxins</strong> — DON and zearalenone levels in grain are regulated; contaminated lots are rejected regardless of the magnitude of yield losses.</li>' +
-    '<li><strong>Carbendazim resistance</strong> — mass resistance to benzimidazoles has been documented in <em>F. graminearum</em> populations in China.</li>' +
-    '<li><strong>Narrow protection window</strong> — fungicide treatments are effective only during flowering, so rapid diagnostics directly determines the success of head protection.</li></ul><hr>' +
-    '<h2>🔬 Sources</h2>' +
-    '<ul><li>📄 <a href="https://www.frac.info/">FRAC — Fungicide Resistance Action Committee</a></li>' +
-    '<li>📄 <a href="http://www.phi-base.org/">PHI-base — Pathogen-Host Interactions database</a></li>' +
-    '<li>📄 <a href="https://unite.ut.ee/">UNITE — ITS barcoding database for fungi and oomycetes</a></li>' +
-    '<li>📄 <a href="https://www.ncbi.nlm.nih.gov/taxonomy">NCBI Taxonomy — Fusarium graminearum</a></li></ul>';
+    '<h2>Marker panel 0.1.0</h2>' +
+    tbl(['Target', 'Markers', 'Interpretation'], [
+      ['<code>FgTub2 / FGSG_06611</code>', 'F167Y, E198Q, E198L, E198K, F200Y', 'Research carbendazim resistance alleles'],
+      ['<code>FgCyp51B / FGSG_01000</code>', 'Y123H', 'Laboratory reduced sensitivity to prochloraz'],
+      ['<code>FgCyp51B / FGSG_01000</code>', 'Y137H', 'Laboratory reduced sensitivity to tebuconazole']
+    ]) +
+    '<p>CYP51B results are not extrapolated to all azoles. All three codon bases must occur in the same read: at least 30 full codons, at least 10 exact alternative codons and a fraction of at least 0.80. Mixtures receive <code>OTHER</code>; insufficient data gives <code>NO-CALL</code>, not <code>REF</code>. A dedicated control prevents joining CAG and GTG from different reads into a false E198L CTG.</p><hr>' +
+    '<h2>Species and genetic chemotype</h2>' +
+    '<p>TEF1/RPB2 compare six FGSC groups; secondary alignments contribute to research votes. Ambiguity requires review, and missing data is a NO-CALL. TRI8 uses 31 references with TRI5 backbone coverage; NIV additionally requires concordant TRI7/TRI13 from AF336365.2. A genetic candidate is not a chemical chemotype or toxin measurement. NX-2 is excluded.</p>' +
+    '<h2>Verification</h2>' +
+    '<ul><li><strong>RefCheck: PASS, 46 checks, 0 mismatch, 0 not_found</strong>; two-base E198L and linked-read negative control are checked separately.</li>' +
+    '<li>Two full read-only-input DAG runs check 322 marker states, 7/7 positive alleles and 162 byte-identical files.</li>' +
+    '<li>SRR21529711: TRI8 3ADON and TRI5 coverage 0.9965, hence <code>3ADON_CANDIDATE_RUO</code>. SRR21620602 and SRR21620600 match 3ADON/15ADON TRI8 but have TRI5 coverage 0.4965/0.7970, so both remain <code>CHEMOTYPE_REVIEW_REQUIRED</code>.</li>' +
+    '<li>All three public WGS have only 1–10 full marker codons versus 30 required: all resistance markers are <code>NO-CALL</code>, not REF.</li></ul>' +
+    '<p><a href="https://gitverse.ru/onsiteseq/onsiteseq_agro/src/branch/master/fusarium/README.md">Implementation and limitations</a> · <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-146/">CAPS-146</a></p>' +
+    '<h2>Primary sources</h2><ul>' +
+    '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5088611/">TUB2 and carbendazim</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/33399013/">CYP51B Y123H</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/29274114/">Y137H</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/21216300/">TRI8 haplotypes</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/11976083/">NIV TRI7/TRI13</a></li></ul>';
 
   /* ── alternaria-solani ── */
   EN['/alternaria-solani/'] =
@@ -6403,34 +6409,35 @@
   ZH['/fusarium-graminearum/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
     '<img src="/assets/images/logo/icon_fusarium_graminearum.svg" alt="禾谷镰刀菌 (Fusarium graminearum)" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>小麦赤霉病 (FHB) — <em>Fusarium graminearum</em></h1>' +
-    '<p style="font-size:1.2em;color:#555">小麦和大麦赤霉病的宏基因组检测,含霉菌毒素风险评估与杀菌剂抗性谱</p></div><hr>' +
-    '<h2>🧬 流程说明</h2>' +
-    '<p>禾谷镰刀菌(<em>Fusarium graminearum</em>)是小麦和大麦赤霉病 (FHB) 的病原。威胁是双重的:除直接产量损失外,该真菌还<strong>产生霉菌毒素</strong> — 脱氧雪腐镰刀菌烯醇 (DON,呕吐毒素) 和玉米赤霉烯酮,由 <em>TRI</em> 基因簇合成。受污染的谷物不再适合食用和饲用,因此诊断不仅关乎植物保护,也关乎粮批的毒理学控制。</p>' +
-    '<p>我们的流程对籽粒和穗部组织进行<strong>宏基因组纳米孔测序</strong> (mNGS)。数小时内,农艺师即可获得病原种的确认、粮批污染评估以及<strong>杀菌剂抗性谱</strong> — 三唑类仍是穗部保护的骨干药剂,监测其有效性对规划花期施药至关重要。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:小麦/大麦籽粒与穗部匀浆。</li>' +
-    '<li><strong>📤 输出:</strong> 面向农艺师的仅供研究使用 (RUO) HTML 报告 — 鉴定出的病原、定量丰度、杀菌剂抗性谱。</li></ul><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    tbl(['平台', '可用状态'], [
-      ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🔴 不可用']
+    '<h1>小麦赤霉病 — <em>Fusarium graminearum</em></h1>' +
+    '<p style="font-size:1.2em;color:#555">研究用 TUB2/CYP51B 标志物、菌种条形码和 TRI 单倍型</p></div><hr>' +
+    '<h2>原型说明</h2>' +
+    '<p><a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">onsiteseq_agro</a> 中独立的 CAPS-146 RUO 流程采用 PH-1 <code>GCF_000240135.3</code> 及多个 FGSC/TRI 参考序列。输入为 <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>;输出在 JSON 中分别给出菌种、遗传化学型和抗性等位基因状态,并在 <code>results/archive/</code> 生成 HTML。</p>' +
+    '<p><strong>仅供研究使用 (RUO)。不用于诊断、杀菌剂选择或粮批放行。</strong>本流程不测量 DON/NIV/玉米赤霉烯酮、粮批污染率或表型抗性;真实 ONT、植物 mNGS 和样本前处理均未验证。</p>' +
+    tbl(['平台', '状态'], [
+      ['<strong>Snakemake 源码</strong>', 'RUO 原型:23 个合成场景和三个公开 WGS 对照'],
+      ['<strong>AMD64 Docker</strong>', '独立本地离线构建;未发布到 Harbor/Caps'],
+      ['<strong>Edge / ARM64</strong>', '尚未构建'], ['<strong>Desktop / Cloud / Caps</strong>', '尚未发布']
     ]) + '<hr>' +
-    '<h2>🎯 杀菌剂抗性标志物</h2>' +
-    tbl(['基因', '突变', '杀菌剂(类别)'], [
-      ['<code>CYP51</code>(旁系同源基因 <code>FgCYP51A/B/C</code>)', '点突变、缺失', '唑类 / DMI(戊唑醇、丙硫菌唑)'],
-      ['<code>β-微管蛋白</code>', 'F167Y、E198L、E198Q', '苯并咪唑类(多菌灵)']
-    ]) + '<hr>' +
-    '<h2>🌍 全球背景</h2>' +
-    '<ul><li><strong>FHB 大流行</strong> — 在北美、欧洲和亚洲定期记录;花期多雨天气会急剧增加侵染风险。</li>' +
-    '<li><strong>霉菌毒素</strong> — 谷物中 DON 和玉米赤霉烯酮含量受到监管;无论产量损失大小,受污染粮批都会被拒收。</li>' +
-    '<li><strong>多菌灵抗性</strong> — 在中国禾谷镰刀菌群体中已记录到对苯并咪唑类的大规模抗性。</li>' +
-    '<li><strong>狭窄的保护窗口</strong> — 杀菌剂处理仅在花期有效,因此快速诊断直接决定穗部保护的成败。</li></ul><hr>' +
-    '<h2>🔬 参考来源</h2>' +
-    '<ul><li>📄 <a href="https://www.frac.info/">FRAC — 杀菌剂抗性行动委员会</a></li>' +
-    '<li>📄 <a href="http://www.phi-base.org/">PHI-base — 病原-宿主互作数据库</a></li>' +
-    '<li>📄 <a href="https://unite.ut.ee/">UNITE — 真菌与卵菌 ITS 条形码数据库</a></li>' +
-    '<li>📄 <a href="https://www.ncbi.nlm.nih.gov/taxonomy">NCBI Taxonomy — Fusarium graminearum</a></li></ul>';
+    '<h2>标志物面板 0.1.0</h2>' +
+    tbl(['靶标', '标志物', '解释'], [
+      ['<code>FgTub2 / FGSG_06611</code>', 'F167Y、E198Q、E198L、E198K、F200Y', '多菌灵抗性研究等位基因'],
+      ['<code>FgCyp51B / FGSG_01000</code>', 'Y123H', '实验室条件下对咪鲜胺敏感性降低'],
+      ['<code>FgCyp51B / FGSG_01000</code>', 'Y137H', '实验室条件下对戊唑醇敏感性降低']
+    ]) +
+    '<p>CYP51B 结果不能外推至所有唑类。密码子的三个碱基必须来自同一条读长:至少 30 个完整密码子、至少 10 个精确替代密码子且比例不低于 0.80。混合物标记为 <code>OTHER</code>;数据不足为 <code>NO-CALL</code>,而非 <code>REF</code>。专门对照防止把不同读长上的 CAG 和 GTG 拼成假阳性 E198L CTG。</p><hr>' +
+    '<h2>菌种与遗传化学型</h2>' +
+    '<p>TEF1/RPB2 比较六个 FGSC 类群,secondary alignments 参与研究性投票。歧义需要复核,数据不足则为 NO-CALL。TRI8 使用 31 个参考序列并要求 TRI5 骨架覆盖;NIV 还需 AF336365.2 的一致 TRI7/TRI13。遗传候选不等于化学化学型或毒素测量。NX-2 未纳入。</p>' +
+    '<h2>验证</h2>' +
+    '<ul><li><strong>RefCheck:PASS,46 项检查,0 mismatch,0 not_found</strong>;双碱基 E198L 和同读长阴性对照另行检查。</li>' +
+    '<li>两次完整只读输入 DAG 检查 322 个标志物状态、7/7 阳性等位基因和 162 个字节一致文件。</li>' +
+    '<li>SRR21529711:TRI8 为 3ADON、TRI5 覆盖率 0.9965,结果为 <code>3ADON_CANDIDATE_RUO</code>。SRR21620602 和 SRR21620600 的 TRI8 分别匹配 3ADON/15ADON,但 TRI5 覆盖率为 0.4965/0.7970,均保持 <code>CHEMOTYPE_REVIEW_REQUIRED</code>。</li>' +
+    '<li>三个公开 WGS 的标志物完整密码子深度仅为 1–10,低于所需的 30:所有抗性标志物均为 <code>NO-CALL</code>,不是 REF。</li></ul>' +
+    '<p><a href="https://gitverse.ru/onsiteseq/onsiteseq_agro/src/branch/master/fusarium/README.md">实现与限制</a> · <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-146/">CAPS-146</a></p>' +
+    '<h2>原始文献</h2><ul>' +
+    '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5088611/">TUB2 与多菌灵</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/33399013/">CYP51B Y123H</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/29274114/">Y137H</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/21216300/">TRI8 单倍型</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/11976083/">NIV TRI7/TRI13</a></li></ul>';
 
   /* ── 早疫病 (alternaria-solani) ── */
   ZH['/alternaria-solani/'] =
