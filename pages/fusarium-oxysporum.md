@@ -29,10 +29,10 @@ permalink: /fusarium-oxysporum/
 | Платформа | Статус |
 | :--- | :--- |
 | **Исходный Snakemake** | RUO-прототип: 16 сценариев и 128 состояний проверены в двух полных DAG |
-| **AMD64 Docker** | Локальный образ на A4H собран; полный offline-verify пройден при `network=none` и read-only входе |
+| **AMD64 Docker** | Образ опубликован; pull по digest/immutable-тегу и полный offline-verify пройдены |
 | **OnSiteSeq Cockpit Edge** | В разработке: ARM64-образ на Jetson не собран |
 | **OnSiteSeq Cockpit Desktop** | В разработке |
-| **OnSiteSeq Cloud / Caps** | Не опубликовано |
+| **OnSiteSeq Cloud / Caps** | **[CAPS-2026-00060](https://caps.onsiteseq.io/CAPS-2026-00060), active, cloud-amd64: verified** |
 
 ## Панель версии 0.1.0
 
@@ -62,7 +62,7 @@ SIX5 и автоматическая дифференциация race 1/2/3 в 
 * **Настоящий RefCheck 0.3.0 выполняется правилом каждого DAG: PASS, 36 проверок, 0 mismatch, 0 not_found.** Сдвиг SIX1 c.1→c.2 отклоняется как `marker_frame` с кодом 1; технические M1V-якоря не являются биологическими маркерами.
 * Builder побайтово воспроизводит 10 выходов и дополнительно проверяет 4 CDS, 5 CDS-сегментов и трансляции против pinned proteins.
 * Два полных verify-прогона с read-only входом дают 16 сценариев, 128 состояний и 66 побайтово совпадающих файлов, включая `results/qc/refcheck.json`.
-* AMD64-образ `onsiteseq_agro_fusarium_oxysporum:0.1.0-19e3c2d5-cloud` собран из ревизии `19e3c2d594176b27d96d0fbc227d7c4ac63b78cf`; image ID `sha256:84bd4b4b7531e4434cccf81b3cd8096a24fbac46961ccaf51a37434ca69b3ff7`. Тот же verify с RefCheck пройден внутри образа при `network=none`. Образ локальный на A4H: `/home/user1/onsiteseq_capsule_builds/agro145.9gCdlz2q`.
+* AMD64-капсула [CAPS-2026-00060](https://caps.onsiteseq.io/CAPS-2026-00060), `active`, `cloud-amd64: verified`; образ закреплён как `harbor.onsiteseq.io/onsiteseq_pipelines/onsiteseq_agro_fusarium_oxysporum@sha256:84bd4b4b7531e4434cccf81b3cd8096a24fbac46961ccaf51a37434ca69b3ff7`, immutable-тег `caps-2026-00060`. После публикации pull по digest/immutable-тегу и повторный verify с RefCheck прошли при `network=none`.
 * Контроли включают полный профиль, отсутствие SIX4, одиночные маркеры, частичный и расходящийся локус, низкую глубину, случайный вход, родственные виды и смешанный/неоднозначный видовой контроль.
 * Внешняя проверка четырёх открытых геномов подтверждает SHA256 и 8/8 точных TEF1/RPB2-координат. При ней исправлены ориентации двух минус-цепочечных TEF1-баркодов, после чего весь DAG повторно пройден.
 

@@ -875,10 +875,10 @@
     '<h2>Availability</h2>' +
     tbl(['Platform', 'Status'], [
       ['<strong>Source Snakemake</strong>', 'RUO prototype: 16 scenarios and 128 states in two complete DAG runs'],
-      ['<strong>AMD64 Docker</strong>', 'Local A4H image built; full offline verification passed with network=none and read-only input'],
+      ['<strong>AMD64 Docker</strong>', 'Published image; pull by digest/immutable tag and full offline verification passed'],
       ['<strong>OnSiteSeq Cockpit Edge</strong>', 'In development: ARM64 image not built on Jetson'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', 'In development'],
-      ['<strong>OnSiteSeq Cloud / Caps</strong>', 'Not published']
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00060">CAPS-2026-00060</a>: active, cloud-amd64 verified']
     ]) +
     '<h2>Panel 0.1.0</h2>' +
     tbl(['Target', 'Pinned reference', 'Role'], [
@@ -896,7 +896,7 @@
     '<ul><li><strong>Actual RefCheck 0.3.0 runs in every DAG: PASS, 36 checks, 0 mismatch, 0 not_found.</strong> A deliberate SIX1 c.1→c.2 shift is rejected as <code>marker_frame</code> with exit code 1. M1V rows are coordinate anchors, not biological variants.</li>' +
     '<li>The builder reproduces 10 outputs and separately checks 4 CDS, 5 CDS segments and translations against pinned proteins.</li>' +
     '<li>Two read-only-input DAG runs verify 16 scenarios, 128 states and 66 byte-identical files, including <code>results/qc/refcheck.json</code> and single-marker, partial/divergent locus, low-depth, random, related-species and mixed-species controls.</li>' +
-    '<li>The AMD64 image embeds pinned RefCheck 0.3.0 and runs the same verification with <code>network=none</code>. It is local to A4H; Harbor/Caps publication was not performed and ARM64 was not built.</li>' +
+    '<li>AMD64 capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00060">CAPS-2026-00060</a> is active and cloud-amd64 verified. Post-publication pull by digest and immutable tag <code>caps-2026-00060</code> followed by the same RefCheck/offline verification passed. ARM64 was not built.</li>' +
     '<li>Four open assemblies passed SHA256 and 8/8 exact TEF1/RPB2 coordinate checks. Two minus-strand TEF1 barcodes were corrected and the complete DAG rerun.</li></ul>' +
     '<h2>Open assemblies are not real WGS</h2>' +
     '<p>Fol4287 has full exact SIX1/SIX2/SIX3 alignments and no SIX4 alignment. Foc TR4 has only partial SIX1 (coverage 0.1905) and partial/divergent SIX4 (coverage 0.8676, identity 0.9462), so no compatible profile is assigned. Fo47 and <em>F. verticillioides</em> have no supported SIX alignments; this does not prove absence.</p>' +
@@ -6402,10 +6402,10 @@
     '<h2>产品可用性</h2>' +
     tbl(['平台', '状态'], [
       ['<strong>Snakemake 源码</strong>', 'RUO 原型：两次完整 DAG 验证 16 个场景和 128 个状态'],
-      ['<strong>AMD64 Docker</strong>', 'A4H 本地镜像已构建；在 network=none 和只读输入下通过完整离线验证'],
+      ['<strong>AMD64 Docker</strong>', '镜像已发布；按 digest/immutable 标签拉取并通过完整离线验证'],
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '开发中：尚未在 Jetson 构建 ARM64 镜像'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '开发中'],
-      ['<strong>OnSiteSeq Cloud / Caps</strong>', '尚未发布']
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00060">CAPS-2026-00060</a>：active，cloud-amd64 verified']
     ]) +
     '<h2>面板 0.1.0</h2>' +
     tbl(['靶标', '固定参考', '用途'], [
@@ -6422,7 +6422,7 @@
     '<h2>验证</h2>' +
     '<ul><li><strong>每个 DAG 都运行真正的 RefCheck 0.3.0：PASS，36 项检查，0 个不匹配，0 个未找到。</strong>SIX1 c.1→c.2 的故意偏移被判定为 <code>marker_frame</code>，退出码为 1。M1V 仅为起始密码子坐标锚点，不是生物学变异。</li>' +
     '<li>构建器可复现 10 个输出，并另行检查 4 个 CDS、5 个 CDS 区段和固定蛋白翻译。两次只读输入 DAG 验证 16 个场景、128 个状态和 66 个字节一致的 JSON/HTML 文件，包括 <code>results/qc/refcheck.json</code>。</li>' +
-    '<li>AMD64 镜像在 <code>network=none</code> 下通过相同验证；仅保存在 A4H，未发布至 Harbor/Caps，ARM64 未构建。</li>' +
+    '<li>AMD64 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00060">CAPS-2026-00060</a> 为 active，cloud-amd64 已验证。发布后按 digest 和 immutable 标签 <code>caps-2026-00060</code> 拉取，并再次通过相同的 RefCheck/离线验证。未构建 ARM64。</li>' +
     '<li>四个开放基因组通过 SHA256 和 8/8 精确 TEF1/RPB2 坐标检查；修正两个负链 TEF1 条形码后重新运行完整 DAG。</li></ul>' +
     '<h2>开放组装不是实际 WGS</h2>' +
     '<p>Fol4287 的 SIX1/SIX2/SIX3 全部精确比对，SIX4 无比对。Foc TR4 仅有部分 SIX1（coverage 0.1905）和部分/发散 SIX4（coverage 0.8676、identity 0.9462），因此不赋予兼容谱。Fo47 和 <em>F. verticillioides</em> 无受支持的 SIX 比对，但这不证明基因缺失。</p>' +

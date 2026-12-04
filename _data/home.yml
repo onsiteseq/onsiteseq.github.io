@@ -420,6 +420,7 @@ farmer_entries:
   - title: Фузариозное увядание (Fusarium oxysporum)
     url: fusarium-oxysporum
     accent: "#c2185b"
+    caps: [CAPS-2026-00060]
     desc: ДНК изолятов FOSC — исследовательский профиль SIX1/SIX2/SIX3 и вспомогательный SIX4, без автоматического вызова формы или расы
     image: /assets/images/logo/icon_fusarium_oxysporum.svg
 
