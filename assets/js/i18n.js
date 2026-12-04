@@ -8906,6 +8906,27 @@
   /* ════════════════════════════════════════════════════
      HOME PAGE TRANSLATIONS
   ════════════════════════════════════════════════════ */
+  EN['/rnaseq-de/'] =
+    '<h1>Differential Expression with DESeq2</h1><p>rnaseq.de 0.1.0 provides one limited DESeq2 Wald analysis: two conditions, one contrast and additive categorical covariates. Research use only: model-based association, not a clinical or causal conclusion.</p>' +
+    '<h2>Review before analysis</h2><p>Inputs: appropriate gene counts, metadata, an explicit formula and numerator/denominator contrast, filtering/alpha/normalization policy and QC summary bound to exact counts/metadata SHA-256. At least three independent biological units per condition; paired designs are explicit. Technical replicates do not become biological replicates.</p>' +
+    '<p>Review produces model checks and an approval candidate with approved=false, without fitting differential expression. A human must approve the exact lock and resolve every QC question. Changing data, formula, contrast or policy invalidates approval. This is a declared decision, not a digital signature or proof of scientific validity.</p>' +
+    '<h2>Confounding is not fixed by deleting batch</h2><p>Every declared metadata covariate is required in the model. Full batch-condition confounding, rank deficiency and pseudoreplication block inference regardless of approval. Dropping batch from the formula cannot bypass the gate. Changing metadata needs new QC and approval; a new research question must not be presented as the original estimand. No interactions, continuous predictors, automatic sample exclusion or model selection.</p>' +
+    '<h2>Counts and import semantics</h2><p>Raw input means genuine integer gene/fragment counts, not TPM/FPKM or normalized counts. Typed tximport exports include aligned counts/abundance/effective-length matrices and a declared import passport. The official DESeq2 constructor supplies length offsets when needed and avoids double correction of scaled counts. Raw quant.sf import is outside this release. Do not simply round a legacy sum of Salmon NumReads or assume compatibility from the filename gene_counts.tsv; an appropriate export and hash-bound QC are required.</p>' +
+    '<h2>Results and uncertainty</h2><p>Unshrunken log2FC, SE, pointwise95% Wald intervals, p-values and single-contrast BH FDR. All input genes retain a filter/testing status; NA is not zero or absence of effect. Outputs include model matrix/rank/df, size or normalization factors, normalized counts, dispersion/convergence/Cook diagnostics, actual dispersion fit and warnings, locked contrast, JSON/TSV and HTML. Automatic outlier-count replacement is disabled; nonconvergence blocks the DE table. Intervals are not simultaneous or post-selection; no shrinkage/posterior mixing.</p>' +
+    '<h2>Availability</h2>' + tbl(["Platform", "Status"], [["OnSiteSeq Cloud", "<a href=\"https://caps.onsiteseq.io/CAPS-2026-00061\">CAPS-2026-00061</a>, version0.1.0, cloud-amd64 verified"], ["Edge / separate Desktop build", "Not published"]]) +
+    '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00061">Full instructions</a> · <a href="https://cloud.onsiteseq.io/pipelines">Run in Cloud</a>.</p>' +
+    '<h2>Checks and limits</h2><p>32 mandatory tests with real DESeq2 plus repeated review-approval-analysis and refusal scenarios. Direct API comparison, Wald interval arithmetic, reverse contrast, length-offset trap and stale/QC/confounding gates are tested. Synthetic positives:30 raised and30 reduced genes recovered; stable repeated outputs byte-identical. Computational synthetic acceptance, not clinical validation or universal FDR calibration.</p>';
+  ZH['/rnaseq-de/'] =
+    '<h1>DESeq2 差异表达分析</h1><p>rnaseq.de 0.1.0 提供范围明确的 DESeq2 Wald 分析：两个条件、一个对比及加性分类协变量。仅供研究：统计模型中的关联，不是临床或因果结论。</p>' +
+    '<h2>先审核，后分析</h2><p>输入为适用的基因 counts、元数据、明确公式与分子/分母对比、过滤/alpha/归一化策略，以及绑定 counts/元数据 SHA-256 的 QC 摘要。每条件至少三个独立生物学单位，配对设计必须明确；技术重复不变成生物学重复。</p>' +
+    '<p>Review 输出模型检查和 approved=false 的候选批准文件，不拟合差异表达。人必须批准准确的 lock 并说明每个 QC 决策。数据、公式、对比或策略变化使批准失效。这是声明的决策，不是数字签名或科学正确性证明。</p>' +
+    '<h2>删除 batch 不能解决混杂</h2><p>元数据中所有已声明协变量必须进入模型。批次与条件完全混杂、秩不足或伪重复会阻止推断，批准也不能覆盖。从公式删除 batch 无法绕过检查。修改元数据需要新的 QC 和批准；新的问题不能冒充原始目标。此版本不支持交互、连续预测变量、自动排除样本或选择模型。</p>' +
+    '<h2>Counts 与导入语义</h2><p>Raw counts 必须是真实整数基因/片段计数，不是 TPM/FPKM 或已归一化值。类型化 tximport 导出包括一致的 counts/abundance/有效长度矩阵及导入声明；使用官方 DESeq2 构造器设置所需长度 offsets，已缩放 counts 不重复校正。本版不直接导入 raw quant.sf。不能仅把旧 Salmon NumReads 求和后四舍五入，也不能因文件名 gene_counts.tsv 相同就假定兼容；需要正确导出和哈希绑定 QC。</p>' +
+    '<h2>结果与不确定性</h2><p>未收缩 log2FC、SE、逐点95% Wald 区间、p 值和单对比 BH FDR。全部输入基因保留过滤/测试状态；NA 不等于0或无效应。输出模型矩阵/秩/自由度、size 或 normalization factors、归一化 counts、离散度/收敛/Cook 诊断、实际离散度拟合与警告、固定对比、JSON/TSV 和 HTML。禁用自动替换离群 counts；不收敛阻止 DE 表。区间不是同时或选择后区间，不混用收缩/后验结果。</p>' +
+    '<h2>可用性</h2>' + tbl(["平台", "状态"], [["OnSiteSeq Cloud", "<a href=\"https://caps.onsiteseq.io/CAPS-2026-00061\">CAPS-2026-00061</a>，版本0.1.0，cloud-amd64已验证"], ["Edge / 独立 Desktop 构建", "未发布"]]) +
+    '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00061">完整说明</a> · <a href="https://cloud.onsiteseq.io/pipelines">在 Cloud 运行</a>。</p>' +
+    '<h2>检查与限制</h2><p>32项真实 DESeq2 必需测试及重复的审核-批准-分析与拒绝场景，涵盖直接 API 对照、Wald 区间算术、反向对比、长度 offset 陷阱、过期批准/QC/混杂门禁。合成数据中恢复30个上调和30个下调基因，重复稳定输出逐字节一致。这是计算合成验收，不是临床验证或通用 FDR 校准。</p>';
+
   EN['/sequence-align/'] =
     '<h1>Multiple Alignment and Allele Comparison</h1><p>sequence.align 0.1.0 aligns homologous DNA/protein sequences with MAFFT and provides a separate strict CDS protein-backtranslation mode. The explicitly chosen reference is not automatically wild type. Differences do not establish function or resistance. Research use only.</p>' +
     '<h2>Input and results</h2><p>Uncompressed ungapped FASTA, manifest.json and exact reference_id. Inputs must be homologous and consistently oriented; paralogy, orientation and reference choice are not inferred. Outputs include alignment FASTA, substitution/indel events, per-sequence alignment-to-reference coordinates, flags, pairwise distances, JSON and HTML.</p>' +
@@ -9028,6 +9049,7 @@
     },
     cards: {
       'taxa-screen': ['Taxonomic Screening and Mixture Signals', 'FASTQ SE/PE or FASTA: preliminary taxonomic profile, expected organism, human material, unclassified fraction and controls. Genus evidence is not a species call; read fractions are not cell fractions. RUO. Capsule CAPS-2026-00053.'],
+      'rnaseq-de': ['Differential Expression with DESeq2', 'Two conditions: design/QC review, human approval and one locked contrast with log2FC, 95% Wald intervals and BH FDR. Full batch-condition confounding cannot be fixed by dropping batch. Research use only. Capsule CAPS-2026-00061.'],
       'sequence-align': ['Multiple Alignment and Allele Comparison', 'MAFFT DNA/protein and strict codon CDS alignment: substitutions/indels, chosen-reference coordinates, uncertainty and pairwise distances with explicit denominators. Reference is not wild type. RUO. Capsule CAPS-2026-00059.'],
       'sequence-search': ['Sequence Search and Locus Extraction', 'BLASTN/TBLASTN against assemblies or extraction by coordinates/GFF3: identity, query coverage, strand, locus and flanks. Partial, edge and identical observed loci are explicit. Similarity is not proof of function or resistance. RUO. Capsule CAPS-2026-00058.'],
       'refcheck': ['RefCheck: Catalogue–Reference Consistency', 'Explicit assertions, exact sequences and annotation: numbering, bases, codons, residues and snapshot integrity. Strict scoped verdict; missing checks cannot PASS. Selected core proved in Lean 4. No phenotype prediction. Capsule CAPS-2026-00055.'],
@@ -9167,6 +9189,7 @@
       'rwe-iptw': ['与外部对照组的比较 (RWE-ATT)', '基于个体患者数据比较单臂试验与真实世界治疗:IPTW-ATT、供 AI 智能体使用的停止标志,结局仅在人批准设计后计算。Moreau 等人 2024 年方案配置(特立妥单抗)。胶囊 CAPS-2026-00046。'],
       'itc': ['荟萃分析与间接比较 (ITC)', '基于已发表数据的证据综合,用于卫生技术评估:成对荟萃分析、Bucher 法、网络荟萃分析。每行附来源,供 AI 智能体使用的停止标志,仅在人批准数据后合并。胶囊 CAPS-2026-00050。'],
       'taxa-screen': ['物种筛查与混合信号', '单端/双端 FASTQ 或 FASTA：初步分类谱、预期生物、人类序列、未分类比例及对照。属信号不等于物种鉴定，read 比例不等于细胞比例。仅供研究。胶囊 CAPS-2026-00053。'],
+      'rnaseq-de': ['DESeq2 差异表达分析', '两个条件：设计/QC 审核、人工批准及固定单一对比，输出 log2FC、95% Wald 区间和 BH FDR。删除 batch 不能解决批次与条件完全混杂。仅供研究。胶囊 CAPS-2026-00061。'],
       'sequence-align': ['多序列比对与等位基因比较', 'MAFFT DNA/蛋白及严格密码子 CDS 比对：替换/插缺、选定参考坐标、不确定性及明确分母的成对距离。参考不等于野生型。仅供研究。胶囊 CAPS-2026-00059。'],
       'sequence-search': ['序列搜索与位点提取', 'BLASTN/TBLASTN 搜索组装或按坐标/GFF3 提取：一致性、查询覆盖、方向、位点及侧翼。明确标记部分、边缘及相同已观察位点。相似不证明功能或耐药性。仅供研究。胶囊 CAPS-2026-00058。'],
       'refcheck': ['RefCheck：目录与参考一致性', '明确断言、准确序列及注释：编号、碱基、密码子、残基和快照完整性。严格限定范围，缺失检查不能 PASS；部分核心已用 Lean 4 证明。不预测表型。胶囊 CAPS-2026-00055。'],

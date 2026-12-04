@@ -78,6 +78,13 @@ clinstat_entries:
     image: /assets/images/logo/icon_itc.svg
 
 service_entries:
+  - title: Дифференциальная экспрессия — DESeq2
+    url: rnaseq-de
+    accent: "#0e7490"
+    caps: [CAPS-2026-00061]
+    desc: "DESeq2 для двух условий: проверка дизайна и QC → подтверждение человеком → один фиксированный контраст, log2FC, 95% Wald-интервалы и BH FDR. Полное смешение партии с условием нельзя исправить удалением batch. RUO. Капсула CAPS-2026-00061."
+    image: /assets/images/logo/icon_cloud.svg
+
   - title: Множественное выравнивание и сравнение аллелей
     url: sequence-align
     accent: "#0f766e"
