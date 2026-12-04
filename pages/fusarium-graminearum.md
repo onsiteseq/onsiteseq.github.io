@@ -27,9 +27,10 @@ permalink: /fusarium-graminearum/
 | Платформа | Статус |
 | :--- | :--- |
 | **Исходный Snakemake** | RUO-прототип: 23 синтетических сценария и три открытых WGS проходят общий DAG |
-| **AMD64 Docker** | Отдельная локальная сборка с offline-verify; Harbor/Caps не опубликованы |
+| **AMD64 Docker** | Образ проверен на A4H и опубликован с закреплённым digest |
 | **OnSiteSeq Cockpit Edge** | В разработке: ARM64-образ на Jetson не собран |
-| **OnSiteSeq Cockpit Desktop / Cloud / Caps** | Не опубликовано |
+| **OnSiteSeq Cockpit Desktop** | В разработке |
+| **OnSiteSeq Cloud / Caps** | **[CAPS-2026-00056](https://caps.onsiteseq.io/CAPS-2026-00056), active, cloud-amd64: verified** |
 
 ## Маркеры панели 0.1.0
 

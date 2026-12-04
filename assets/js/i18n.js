@@ -899,8 +899,9 @@
     '<p><strong>RUO. Not for diagnosis, fungicide selection or grain-lot clearance.</strong> It does not measure DON/NIV/zearalenone, contamination prevalence or phenotypic resistance. Real ONT reads, plant mNGS and sample preparation are not validated.</p>' +
     tbl(['Platform', 'Status'], [
       ['<strong>Source Snakemake</strong>', 'RUO prototype: 23 synthetic scenarios and three public WGS controls'],
-      ['<strong>AMD64 Docker</strong>', 'Separate local offline build; not published in Harbor/Caps'],
-      ['<strong>Edge / ARM64</strong>', 'Not built'], ['<strong>Desktop / Cloud / Caps</strong>', 'Not published']
+      ['<strong>AMD64 Docker</strong>', 'Verified on A4H and published with a pinned digest'],
+      ['<strong>Edge / ARM64</strong>', 'Not built'], ['<strong>Desktop</strong>', 'In development'],
+      ['<strong>Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00056">CAPS-2026-00056</a>: active, cloud-amd64 verified']
     ]) + '<hr>' +
     '<h2>Marker panel 0.1.0</h2>' +
     tbl(['Target', 'Markers', 'Interpretation'], [
@@ -6416,8 +6417,9 @@
     '<p><strong>仅供研究使用 (RUO)。不用于诊断、杀菌剂选择或粮批放行。</strong>本流程不测量 DON/NIV/玉米赤霉烯酮、粮批污染率或表型抗性;真实 ONT、植物 mNGS 和样本前处理均未验证。</p>' +
     tbl(['平台', '状态'], [
       ['<strong>Snakemake 源码</strong>', 'RUO 原型:23 个合成场景和三个公开 WGS 对照'],
-      ['<strong>AMD64 Docker</strong>', '独立本地离线构建;未发布到 Harbor/Caps'],
-      ['<strong>Edge / ARM64</strong>', '尚未构建'], ['<strong>Desktop / Cloud / Caps</strong>', '尚未发布']
+      ['<strong>AMD64 Docker</strong>', '已在 A4H 验证并以固定 digest 发布'],
+      ['<strong>Edge / ARM64</strong>', '尚未构建'], ['<strong>Desktop</strong>', '开发中'],
+      ['<strong>Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00056">CAPS-2026-00056</a>:active,cloud-amd64 verified']
     ]) + '<hr>' +
     '<h2>标志物面板 0.1.0</h2>' +
     tbl(['靶标', '标志物', '解释'], [
