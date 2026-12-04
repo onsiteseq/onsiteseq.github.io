@@ -864,29 +864,48 @@
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
     '<img src="/assets/images/logo/icon_fusarium_oxysporum.svg" alt="Fusarium oxysporum" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>Fusarium Wilt — <em>Fusarium oxysporum</em></h1>' +
-    '<p style="font-size:1.2em;color:#555">Metagenomic detection of the soil-borne <em>Fusarium oxysporum</em> complex with forma specialis determination and a fungicide resistance profile</p></div><hr>' +
-    '<h2>🧬 Pipeline Description</h2>' +
-    '<p><em>Fusarium oxysporum</em> is a soil-borne fungus existing as numerous specialized forms (<strong>formae speciales</strong>), each attacking its own crop: <em>f. sp. lycopersici</em> — tomato, <em>f. sp. cucumerinum</em> — cucumber, <em>f. sp. cubense</em> (tropical race TR4) — banana. Thick-walled <strong>chlamydospores</strong> persist in soil for years, and chemical protection is largely ineffective against vascular wilt — which is why early diagnosis of soil and planting material contamination is decisive.</p>' +
-    '<p>Our pipeline performs <strong>metagenomic nanopore sequencing</strong> (mNGS) of stem vascular tissue, roots, and soil wash. The metagenomic approach not only confirms the presence of <em>F. oxysporum</em> but also distinguishes it from closely related species in the complex, and yields a <strong>fungicide resistance profile</strong> for seed treatment and spraying.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw data in <code>FASTQ</code> format after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: homogenate of stem and root vascular tissue (tomato, cucumber, cereals), soil wash.</li>' +
-    '<li><strong>📤 Output:</strong> A research-use-only (RUO) HTML report for the agronomist — detected pathogen, quantitative abundance, fungicide resistance profile.</li></ul><hr>' +
-    av('dev', 'dev', 'none') + '<hr>' +
-    '<h2>🎯 Fungicide Resistance Markers</h2>' +
-    tbl(['Gene', 'Mutations', 'Fungicide (class)'], [
-      ['<strong>β-tubulin</strong>', 'E198A, E198K', 'Benzimidazoles (carbendazim, benomyl)'],
-      ['<strong>CYP51</strong> (lanosterol 14α-demethylase)', 'Point substitutions', 'Azoles / DMI (tebuconazole)'],
-      ['<strong>Cytb</strong> (cytochrome b)', 'Native binding-site structure', 'Strobilurins / QoI — intrinsically low sensitivity']
-    ]) + '<hr>' +
-    '<h2>🌍 Global Context</h2>' +
-    '<ul><li><strong>Banana "Panama disease"</strong> — tropical race <em>f. sp. cubense</em> TR4 is devastating banana plantations across Asia, Africa, and Latin America and is considered a global threat to the banana industry.</li>' +
-    '<li><strong>Soil-persistent pathogen</strong> — chlamydospores remain viable in soil for decades; crop rotation does not solve the problem.</li>' +
-    '<li><strong>Chemical protection is largely ineffective</strong> — with vascular wilt, fungicides barely reach the pathogen; early diagnosis and healthy planting material are key.</li>' +
-    '<li><strong>Complex of closely related species</strong> — visual and culture-based diagnostics cannot discriminate pathogen forms; metagenomics provides the answer in a single assay.</li></ul><hr>' +
-    '<h2>🔬 Sources</h2>' +
-    '<ul><li>📄 <a href="https://www.frac.info/">FRAC — Fungicide Resistance Action Committee</a></li>' +
-    '<li>📄 <a href="http://www.phi-base.org/">PHI-base — Pathogen-Host Interactions database</a></li>' +
-    '<li>📄 <a href="https://unite.ut.ee/">UNITE — ITS barcoding database for fungi and oomycetes</a></li>' +
-    '<li>📄 <a href="https://www.ncbi.nlm.nih.gov/taxonomy">NCBI Taxonomy — Fusarium oxysporum</a></li></ul>';
+    '<p style="font-size:1.2em;color:#555">Research SIX profile for FOSC isolate DNA with auxiliary SIX4</p></div><hr>' +
+    '<h2>Prototype description</h2>' +
+    '<p><em>Fusarium oxysporum</em> species complex (FOSC) includes many formae speciales. Secreted in Xylem (SIX) effectors are informative for research on FOL, but their combination alone does not prove a forma specialis, race or ability to cause tomato wilt.</p>' +
+    '<p>The separate CAPS-145 RUO prototype 0.1.0 in <code>onsiteseq_agro</code> uses Fol4287 <code>GCF_000149955.1</code> and independent SIX4 <code>AM234064.2</code>.</p>' +
+    '<ul><li><strong>Input:</strong> <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>, isolated fungal DNA; <code>map-ont</code> is the default.</li>' +
+    '<li><strong>Output:</strong> separate species, four SIX-locus and FOL-compatible-profile states in JSON, with HTML in <code>results/archive/</code>.</li>' +
+    '<li><strong>Not included:</strong> plant or soil mNGS, automatic forma specialis/race calls, pathogenicity proof, resistance markers or treatment recommendations.</li></ul>' +
+    '<p><strong>RUO. Research use only. Not for diagnosis or automatic fungicide selection.</strong></p>' +
+    '<h2>Availability</h2>' +
+    tbl(['Platform', 'Status'], [
+      ['<strong>Source Snakemake</strong>', 'RUO prototype: 16 scenarios and 128 states in two complete DAG runs'],
+      ['<strong>AMD64 Docker</strong>', 'Local A4H image built; full offline verification passed with network=none and read-only input'],
+      ['<strong>OnSiteSeq Cockpit Edge</strong>', 'In development: ARM64 image not built on Jetson'],
+      ['<strong>OnSiteSeq Cockpit Desktop</strong>', 'In development'],
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', 'Not published']
+    ]) +
+    '<h2>Panel 0.1.0</h2>' +
+    tbl(['Target', 'Pinned reference', 'Role'], [
+      ['<strong>SIX1</strong>', '<code>FOXG_16418 / XP_018257318.1</code>', 'One of three required loci; insufficient alone for FOL'],
+      ['<strong>SIX2</strong>', '<code>FOXG_16416 / XP_018257316.1</code>', 'Required locus; reference-like allele only'],
+      ['<strong>SIX3</strong>', '<code>FOXG_16398 / XP_018257288.1</code>', 'Required locus; no automatic race call'],
+      ['<strong>SIX4</strong>', '<code>AM234064.2 / CAJ84000.1</code>', 'Auxiliary state; never an automatic race call'],
+      ['<strong>TEF1 / RPB2</strong>', '10 FOSC and related-species references', 'Research species control, not definitive taxonomy']
+    ]) +
+    '<p>SIX5, automatic race 1/2/3 differentiation and other formae speciales are excluded from this limited first release.</p>' +
+    '<h2>Interpretation</h2>' +
+    '<p><code>PRESENT</code> requires identity ≥0.95, coverage ≥0.90, at least 10 supported reads, MAPQ ≥10 and BaseQ ≥13. <code>SIX1+SIX2+SIX3 PRESENT</code> gives <code>FOL_PROFILE_COMPATIBLE_RUO</code>, not definitive FOL identification. Partial, divergent or low-depth evidence gives <code>NO-CALL</code>; zero coverage with control support gives <code>NOT_DETECTED</code>, which does not prove gene absence or non-pathogenicity.</p>' +
+    '<p>TEF1/RPB2 voting uses at least 80 aligned bases, identity ≥0.75, at least 10 votes per locus, winner fraction ≥0.30 and margin ≥0.15. Ambiguous or insufficient control gates effector states to <code>NO-CALL</code>.</p>' +
+    '<h2>Verification</h2>' +
+    '<ul><li><strong>Actual RefCheck 0.3.0 runs in every DAG: PASS, 36 checks, 0 mismatch, 0 not_found.</strong> A deliberate SIX1 c.1→c.2 shift is rejected as <code>marker_frame</code> with exit code 1. M1V rows are coordinate anchors, not biological variants.</li>' +
+    '<li>The builder reproduces 10 outputs and separately checks 4 CDS, 5 CDS segments and translations against pinned proteins.</li>' +
+    '<li>Two read-only-input DAG runs verify 16 scenarios, 128 states and 66 byte-identical files, including <code>results/qc/refcheck.json</code> and single-marker, partial/divergent locus, low-depth, random, related-species and mixed-species controls.</li>' +
+    '<li>The AMD64 image embeds pinned RefCheck 0.3.0 and runs the same verification with <code>network=none</code>. It is local to A4H; Harbor/Caps publication was not performed and ARM64 was not built.</li>' +
+    '<li>Four open assemblies passed SHA256 and 8/8 exact TEF1/RPB2 coordinate checks. Two minus-strand TEF1 barcodes were corrected and the complete DAG rerun.</li></ul>' +
+    '<h2>Open assemblies are not real WGS</h2>' +
+    '<p>Fol4287 has full exact SIX1/SIX2/SIX3 alignments and no SIX4 alignment. Foc TR4 has only partial SIX1 (coverage 0.1905) and partial/divergent SIX4 (coverage 0.8676, identity 0.9462), so no compatible profile is assigned. Fo47 and <em>F. verticillioides</em> have no supported SIX alignments; this does not prove absence.</p>' +
+    '<p>These are sequence-level assembly controls, not FASTQ, real ONT/WGS or sensitivity validation. Independent isolates, sequencing, pathogenicity assays and field validation remain necessary.</p>' +
+    '<h2>Code and primary sources</h2><ul>' +
+    '<li><a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">OnSiteSeq Agro repository</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/19799634/">Lievens et al., 2009 — SIX effectors and FOL</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/28323535/">Jelinski et al., 2017 — effector suites do not suffice to predict tomato wilt</a></li>' +
+    '<li><a href="https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000149955.1/">Fol4287 GCF_000149955.1</a> · <a href="https://www.ncbi.nlm.nih.gov/nuccore/AM234064.2">SIX4 AM234064.2</a></li></ul>';
 
   /* ── fusarium-graminearum ── */
   EN['/fusarium-graminearum/'] =
@@ -6372,34 +6391,47 @@
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
     '<img src="/assets/images/logo/icon_fusarium_oxysporum.svg" alt="尖孢镰刀菌 (Fusarium oxysporum)" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>镰刀菌枯萎病 — <em>Fusarium oxysporum</em></h1>' +
-    '<p style="font-size:1.2em;color:#555">土传尖孢镰刀菌复合体的宏基因组检测,含专化型鉴定与杀菌剂抗性谱</p></div><hr>' +
-    '<h2>🧬 流程说明</h2>' +
-    '<p>尖孢镰刀菌(<em>Fusarium oxysporum</em>)是一种土传真菌,以众多专化型(<strong>formae speciales</strong>)形式存在,各自侵染特定作物:<em>f. sp. lycopersici</em> — 番茄、<em>f. sp. cucumerinum</em> — 黄瓜、<em>f. sp. cubense</em>(热带小种 TR4)— 香蕉。厚壁<strong>厚垣孢子</strong>可在土壤中存活多年,化学防治对维管束枯萎病基本无效 — 因此土壤和种植材料带菌情况的早期诊断具有决定性意义。</p>' +
-    '<p>我们的流程对茎部维管束组织、根系与土壤洗液进行<strong>宏基因组纳米孔测序</strong> (mNGS)。宏基因组方法不仅能确认尖孢镰刀菌的存在,还能将其与复合体中的近缘种区分开,并提供用于种子处理与喷施的<strong>杀菌剂抗性谱</strong>。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:茎部与根部维管束组织匀浆(番茄、黄瓜、谷类)、土壤洗液。</li>' +
-    '<li><strong>📤 输出:</strong> 面向农艺师的仅供研究使用 (RUO) HTML 报告 — 检出的病原、定量丰度、杀菌剂抗性谱。</li></ul><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    tbl(['平台', '可用状态'], [
-      ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🔴 不可用']
-    ]) + '<hr>' +
-    '<h2>🎯 杀菌剂抗性标志物</h2>' +
-    tbl(['基因', '突变', '杀菌剂(类别)'], [
-      ['<strong>β-微管蛋白</strong>', 'E198A、E198K', '苯并咪唑类(多菌灵、苯菌灵)'],
-      ['<strong>CYP51</strong>(羊毛甾醇 14α-脱甲基化酶)', '点突变', '唑类 / DMI(戊唑醇)'],
-      ['<strong>Cytb</strong>(细胞色素 b)', '天然结合位点结构', '甲氧基丙烯酸酯类 / QoI — 固有敏感性低']
-    ]) + '<hr>' +
-    '<h2>🌍 全球背景</h2>' +
-    '<ul><li><strong>香蕉"巴拿马病"</strong> — 热带小种 <em>f. sp. cubense</em> TR4 正在摧毁亚洲、非洲和拉丁美洲的香蕉种植园,被视为全球香蕉产业的威胁。</li>' +
-    '<li><strong>土壤持久性病原</strong> — 厚垣孢子在土壤中可存活数十年;轮作无法解决问题。</li>' +
-    '<li><strong>化学防治基本无效</strong> — 对于维管束枯萎病,杀菌剂几乎无法到达病原;早期诊断与健康种植材料是关键。</li>' +
-    '<li><strong>近缘种复合体</strong> — 形态学和培养诊断无法区分病原专化型;宏基因组学一次检测即可给出答案。</li></ul><hr>' +
-    '<h2>🔬 参考来源</h2>' +
-    '<ul><li>📄 <a href="https://www.frac.info/">FRAC — 杀菌剂抗性行动委员会</a></li>' +
-    '<li>📄 <a href="http://www.phi-base.org/">PHI-base — 病原-宿主互作数据库</a></li>' +
-    '<li>📄 <a href="https://unite.ut.ee/">UNITE — 真菌与卵菌 ITS 条形码数据库</a></li>' +
-    '<li>📄 <a href="https://www.ncbi.nlm.nih.gov/taxonomy">NCBI Taxonomy — Fusarium oxysporum</a></li></ul>';
+    '<p style="font-size:1.2em;color:#555">用于 FOSC 分离株 DNA 的研究性 SIX 谱及辅助 SIX4</p></div><hr>' +
+    '<h2>原型说明</h2>' +
+    '<p>尖孢镰刀菌复合种（FOSC）包含多个专化型。木质部分泌（SIX）效应子对番茄枯萎病病原 FOL 的研究有参考价值，但其组合本身不能证明专化型、生理小种或引起番茄枯萎的能力。</p>' +
+    '<p><code>onsiteseq_agro</code> 中独立的 CAPS-145 RUO 原型 0.1.0 使用 Fol4287 <code>GCF_000149955.1</code> 和独立的 SIX4 <code>AM234064.2</code>。</p>' +
+    '<ul><li><strong>输入：</strong><code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>，真菌分离株 DNA；默认使用 <code>map-ont</code>。</li>' +
+    '<li><strong>输出：</strong>JSON 分别报告物种对照、四个 SIX 位点和 FOL 兼容谱状态，HTML 位于 <code>results/archive/</code>。</li>' +
+    '<li><strong>不包括：</strong>植物或土壤 mNGS、自动判定专化型/生理小种、致病性证明、抗性标志物或处理建议。</li></ul>' +
+    '<p><strong>仅供科研使用（RUO）。不用于诊断或自动选择杀菌剂。</strong></p>' +
+    '<h2>产品可用性</h2>' +
+    tbl(['平台', '状态'], [
+      ['<strong>Snakemake 源码</strong>', 'RUO 原型：两次完整 DAG 验证 16 个场景和 128 个状态'],
+      ['<strong>AMD64 Docker</strong>', 'A4H 本地镜像已构建；在 network=none 和只读输入下通过完整离线验证'],
+      ['<strong>OnSiteSeq Cockpit Edge</strong>', '开发中：尚未在 Jetson 构建 ARM64 镜像'],
+      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '开发中'],
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '尚未发布']
+    ]) +
+    '<h2>面板 0.1.0</h2>' +
+    tbl(['靶标', '固定参考', '用途'], [
+      ['<strong>SIX1</strong>', '<code>FOXG_16418 / XP_018257318.1</code>', '三个主要位点之一；单独不能鉴定 FOL'],
+      ['<strong>SIX2</strong>', '<code>FOXG_16416 / XP_018257316.1</code>', '主要位点；仅判定参考样等位基因'],
+      ['<strong>SIX3</strong>', '<code>FOXG_16398 / XP_018257288.1</code>', '主要位点；不自动判定生理小种'],
+      ['<strong>SIX4</strong>', '<code>AM234064.2 / CAJ84000.1</code>', '辅助状态；不用于自动判定生理小种'],
+      ['<strong>TEF1 / RPB2</strong>', '10 个 FOSC 和近缘种参考', '研究性物种对照，不是最终分类']
+    ]) +
+    '<p>SIX5、自动区分 race 1/2/3 和其他专化型不包括在首个有限版本中。</p>' +
+    '<h2>结果解释</h2>' +
+    '<p><code>PRESENT</code> 要求 identity ≥0.95、coverage ≥0.90、至少 10 条支持 reads、MAPQ ≥10、BaseQ ≥13。<code>SIX1+SIX2+SIX3 PRESENT</code> 给出 <code>FOL_PROFILE_COMPATIBLE_RUO</code>，不是最终 FOL 鉴定。部分覆盖、发散或低深度证据给出 <code>NO-CALL</code>；对照充分但零覆盖为 <code>NOT_DETECTED</code>，不证明基因缺失或非致病性。</p>' +
+    '<p>TEF1/RPB2 投票要求至少 80 个比对碱基、identity ≥0.75、每个位点至少 10 票、获胜比例 ≥0.30、票差 ≥0.15。对照有歧义或不足时，效应子状态为 <code>NO-CALL</code>。</p>' +
+    '<h2>验证</h2>' +
+    '<ul><li><strong>每个 DAG 都运行真正的 RefCheck 0.3.0：PASS，36 项检查，0 个不匹配，0 个未找到。</strong>SIX1 c.1→c.2 的故意偏移被判定为 <code>marker_frame</code>，退出码为 1。M1V 仅为起始密码子坐标锚点，不是生物学变异。</li>' +
+    '<li>构建器可复现 10 个输出，并另行检查 4 个 CDS、5 个 CDS 区段和固定蛋白翻译。两次只读输入 DAG 验证 16 个场景、128 个状态和 66 个字节一致的 JSON/HTML 文件，包括 <code>results/qc/refcheck.json</code>。</li>' +
+    '<li>AMD64 镜像在 <code>network=none</code> 下通过相同验证；仅保存在 A4H，未发布至 Harbor/Caps，ARM64 未构建。</li>' +
+    '<li>四个开放基因组通过 SHA256 和 8/8 精确 TEF1/RPB2 坐标检查；修正两个负链 TEF1 条形码后重新运行完整 DAG。</li></ul>' +
+    '<h2>开放组装不是实际 WGS</h2>' +
+    '<p>Fol4287 的 SIX1/SIX2/SIX3 全部精确比对，SIX4 无比对。Foc TR4 仅有部分 SIX1（coverage 0.1905）和部分/发散 SIX4（coverage 0.8676、identity 0.9462），因此不赋予兼容谱。Fo47 和 <em>F. verticillioides</em> 无受支持的 SIX 比对，但这不证明基因缺失。</p>' +
+    '<p>这些是序列层面的组装对照，不是 FASTQ、真实 ONT/WGS 或灵敏度验证。仍需独立分离株、测序、致病性试验和田间验证。</p>' +
+    '<h2>代码与原始文献</h2><ul>' +
+    '<li><a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">OnSiteSeq Agro 仓库</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/19799634/">Lievens 等，2009 — SIX 效应子与 FOL</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/28323535/">Jelinski 等，2017 — 效应子组合不足以预测番茄枯萎</a></li>' +
+    '<li><a href="https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000149955.1/">Fol4287 GCF_000149955.1</a> · <a href="https://www.ncbi.nlm.nih.gov/nuccore/AM234064.2">SIX4 AM234064.2</a></li></ul>';
 
   /* ── 小麦赤霉病 (fusarium-graminearum) ── */
   ZH['/fusarium-graminearum/'] =
@@ -9035,7 +9067,7 @@
       'phytophthora': ['Phytophthora & Plant Pathogens', 'Metagenomic identification of plant pathogens and fungicide resistance — P. infestans, Fusarium, Botrytis, etc. Right in the field.'],
       'phytophthora-infestans': ['Late Blight (Phytophthora infestans)', 'CesA3 G1105S/V/A and RPA190 Y382F panel — AMD64 capsule CAPS-2026-00043, active and cloud-amd64 verified; Jetson ARM64 pending'],
       'phytophthora-sojae': ['Soybean Root Rot (Phytophthora sojae)', 'Soybean root and stem rot — species detection and research on race and resistance markers'],
-      'fusarium-oxysporum': ['Fusarium Wilt (Fusarium oxysporum)', 'Wilt of tomato, cucumber and other crops — validated markers for specialised forms and resistance'],
+      'fusarium-oxysporum': ['Fusarium Wilt (Fusarium oxysporum)', 'FOSC isolate DNA — research SIX1/SIX2/SIX3 profile and auxiliary SIX4, without automatic forma specialis or race calls'],
       'fusarium-graminearum': ['Fusarium Head Blight (Fusarium graminearum)', 'Head blight of wheat and barley — TRI genetic chemotype and resistance markers under verification'],
       'alternaria-solani': ['Early Blight (Alternaria solani)', 'SDHI alleles and structural GI/GII cytb F129L — AMD64 capsule CAPS-2026-00057, active and cloud-amd64 verified; real GI ONT and GII WT/TTA/CTC controls; Jetson ARM64 ahead'],
       'botrytis-cinerea': ['Grey Mould (Botrytis cinerea)', '17 nuclear markers plus cytb G143A with intron and heteroplasmy — AMD64 RUO capsule CAPS-2026-00045, active and cloud-amd64 verified; Jetson ARM64 ahead'],
@@ -9152,7 +9184,7 @@
       'phytophthora': ['疫霉与植物病原体', '植物病原体及杀菌剂抗性的宏基因组鉴定 — 致病疫霉、镰刀菌、灰葡萄孢等。就在田间。'],
       'phytophthora-infestans': ['晚疫病(致病疫霉)', 'CesA3 G1105S/V/A 与 RPA190 Y382F 面板 — AMD64 胶囊 CAPS-2026-00043,active 且 cloud-amd64 verified,Jetson ARM64 待构建'],
       'phytophthora-sojae': ['大豆根腐病(大豆疫霉)', '大豆根腐与茎腐病 — 菌种鉴定及生理小种和抗性标志物研究'],
-      'fusarium-oxysporum': ['镰刀菌枯萎病(尖孢镰刀菌)', '番茄、黄瓜及其他作物枯萎病 — 经验证的专化型与抗性标志物'],
+      'fusarium-oxysporum': ['镰刀菌枯萎病(尖孢镰刀菌)', 'FOSC 分离株 DNA — 研究性 SIX1/SIX2/SIX3 谱和辅助 SIX4，不自动判定专化型或生理小种'],
       'fusarium-graminearum': ['小麦赤霉病(禾谷镰刀菌)', '小麦和大麦赤霉病 — TRI 遗传化学型与待验证的抗性标志物'],
       'alternaria-solani': ['早疫病(茄链格孢)', 'SDHI 等位基因与 GI/GII 结构性 cytb F129L — AMD64 胶囊 CAPS-2026-00057,active 且 cloud-amd64 verified;真实 GI ONT 和 GII WT/TTA/CTC 对照;Jetson ARM64 待构建'],
       'botrytis-cinerea': ['灰霉病(灰葡萄孢)', '17 个核基因标志物及 cytb G143A,含内含子和异质性分析 — AMD64 RUO 胶囊 CAPS-2026-00045,active 且 cloud-amd64 已验证;Jetson ARM64 待构建'],
