@@ -53,6 +53,8 @@
      ENGLISH CONTENT MAP  (keyed by window.location.pathname)
   ════════════════════════════════════════════════════ */
   var EN = {};
+  // Both maps must exist before any page assigns RU/EN/ZH content.
+  var ZH = {};
 
   /* ── HIV ── */
   EN['/hiv/'] =
@@ -4381,7 +4383,6 @@
      CHINESE CONTENT MAP  (keyed by window.location.pathname)
      Fallback: pages without ZH entry show EN, then RU.
   ════════════════════════════════════════════════════ */
-  var ZH = {};
 
   /* ── ITC 荟萃分析与间接比较 (CAPS-2026-00050) ── */
   ZH['/itc/'] =
@@ -5660,7 +5661,7 @@
       ['VII', '双链DNA-逆转录', '经RNA中间体逆转录', '乙型肝炎']
     ]) + '<hr>' +
     '<h2>📊 产品可用性</h2>' +
-    tbl(['平台', '可用状态'], [
+    tbl(['平台', 'HIV-1 (ONT)', 'HIV-1 Sanger'], [
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟢 <strong>可用</strong>', '🔴 不可用'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🟢 <strong>可用</strong>', '🔴 不可用'],
       ['<strong>OnSiteSeq Cockpit Cloud</strong>(<a href="https://cloud.onsiteseq.io">cloud.onsiteseq.io</a>)', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00033">CAPS-2026-00033</a>', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00034">CAPS-2026-00034</a>']
