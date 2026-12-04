@@ -937,10 +937,11 @@
     '<p><strong>RUO. Research use only. Not for diagnosis or automatic treatment recommendations.</strong></p><hr>' +
     '<h2>Availability</h2>' +
     tbl(['Platform', 'Status'], [
-      ['<strong>Published AMD64 0.1.0</strong>', 'CAPS-2026-00054: repository@digest verify, 16 samples, 7/7 markers, 65 byte-identical files'],
-      ['<strong>OnSiteSeq Cockpit Edge</strong>', 'In development: no ARM64 image has been built on Jetson'],
-      ['<strong>OnSiteSeq Cockpit Desktop</strong>', 'In development'],
-      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00054">CAPS-2026-00054</a> 0.1.0, active, cloud-amd64: verified']
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00057">CAPS-2026-00057</a> 0.2.0, active, cloud-amd64: verified'],
+      ['<strong>AMD64 Docker</strong>', 'Post-publication pull by digest and immutable tag; 22 samples, 308 states, 111 byte-identical files'],
+      ['<strong>Previous version</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00054">CAPS-2026-00054</a> 0.1.0 — superseded'],
+      ['<strong>OnSiteSeq Cockpit Edge</strong>', 'No ARM64 image has been built on Jetson'],
+      ['<strong>OnSiteSeq Cockpit Desktop</strong>', 'In development']
     ]) +
     '<h2>Panel 0.1.0</h2>' +
     tbl(['Target', 'Markers', 'Interpretation'], [
@@ -951,19 +952,18 @@
       ['<strong>cytb</strong>', 'F129L: TTA or CTC', 'QoI; other leucine codons produce OTHER, not a positive call']
     ]) +
     '<p>NL03003 SdhB has 306 aa and residue <strong>H277</strong>; the same residue is called <strong>H278</strong> in the 307-aa Mallik reference. Both naming systems are preserved. I280V and N75S are excluded because evidence is insufficient.</p><hr>' +
-    '<h2>Cytb structure control</h2>' +
-    '<p>GI/GII mitochondrial genotypes with different intron-exon structures occur in <em>A. solani</em>. A SNP call against one continuous CDS is insufficient. F129L requires codon depth ≥30 and ≥90% coverage of the ±100 bp window at MAPQ ≥10 and BaseQ ≥13. A structural discontinuity produces <code>NO-CALL</code> and <code>STRUCTURE_REVIEW_REQUIRED</code>, even with high codon depth.</p>' +
-    '<p>This is a safeguard against false REF calls, not validated support for every GI/GII structure.</p>' +
-    '<hr>' +
+    '<h2>Current GI/GII structure calling 0.2.0</h2>' +
+    '<p>FASTQ is aligned independently to GI <code>DQ209284.1</code> and GII <code>SRR15182838</code>. GI requires intron-1 coverage ≥90%, at least 10 intron reads and both junctions; GII requires at least 10 reads through the continuous exon1+2 junction. Only one structure may pass. Unknown or mixed structures produce <code>NO-CALL</code>, never <code>REF</code>.</p>' +
+    '<p>F129L uses at least 30 complete codons within one read at MAPQ ≥10 and BaseQ ≥13. ALT requires at least 10 exact TTA/CTC codons and AF ≥0.80; other codons or mixtures produce OTHER.</p>' +
+    '<p>Two pinned-image verify runs checked <strong>22 scenarios, 7/7 markers, 308 states and 111 byte-identical files</strong>. Real GI ONT SRR37517893 produced 131 TTC codons; real GII controls confirmed WT, TTA and CTC without lowering thresholds.</p><hr>' +
     '<h2>Species control</h2>' +
     '<p>GAPDH, RBP2 and TEF1 are compared across <em>A. solani</em>, <em>A. alternata</em>, <em>A. dauci</em> and <em>A. porri</em>. Each locus requires identity ≥0.97, coverage ≥0.90 and at least 10 reads. A research pass requires all three <em>A. solani</em> loci. Another best reference produces <code>SPECIES_REVIEW_REQUIRED</code>; if no locus passes, the result is <code>NO-CALL</code>, not a species call from noise.</p><hr>' +
     '<h2>Verification</h2>' +
     '<ul><li><strong><a href="https://caps.onsiteseq.io/CAPS-2026-00055">RefCheck</a>: PASS, 57 checks, 0 mismatches, 0 not found</strong>. A deliberately wrong H278Y in NL03003 coordinates is rejected: the observed residue is 277.</li>' +
-    '<li>The synthetic set covers all seven positive markers, another leucine codon, low depth, random input, three related species and a cytb structural discontinuity. Two runs check 112 states per run and 65 byte-identical files.</li>' +
-    '<li>Real DE_NM011 confirms SdhB H277Y at depth 96 and AF 0.980. DE_NM006/DE_NM007 have insufficient depth at some codons and therefore NO-CALL.</li>' +
-    '<li>Real <em>A. alternata</em> passes all three of its barcodes; the best reference is A_alternata, the status is SPECIES_REVIEW_REQUIRED, and no <em>A. solani</em> marker is called.</li>' +
-    '<li>DE_NM006 has F129L codon depth 169 but only 55.2% structural-window coverage: the result is NO-CALL, not REF or a promised QoI call.</li></ul>' +
-    '<p>Synthetic reads do not replace real ONT validation. Public isolates have incomplete matched phenotypes; panel PPV is not measured. Species flags and genotypes do not replace culture, phenotypic assays or independent field validation.</p><hr>' +
+    '<li>The 22-scenario set covers GI/GII REF, TTA, CTC, OTHER, mixtures, low depth and unknown structures. Two runs check 308 states and 111 byte-identical files.</li>' +
+    '<li>Real GII controls: DE_NM006 REF 228 TTC; DE_NM007 TTA 247, AF 0.988; DE_NM011 TTA 1446, AF 0.984; DE_NM015 CTC 39, AF 1.000.</li>' +
+    '<li>Real GI ONT SRR37517893 gives REF with 131 complete TTC codons. Small prefixes remain NO-CALL; no thresholds are lowered.</li></ul>' +
+    '<p>One GI ONT control is not complete ONT/field validation. Public isolates have incomplete phenotypes; panel PPV is not measured. Local references do not cover every mitochondrial structure.</p><hr>' +
     '<h2>Primary sources</h2>' +
     '<ul><li><a href="https://pubmed.ncbi.nlm.nih.gov/23901829/">SdhB and SDHI in A. solani</a></li>' +
     '<li><a href="https://pubmed.ncbi.nlm.nih.gov/30673534/">Field QoI/SDHI alleles and SdhC H134Q</a></li>' +
@@ -6450,10 +6450,11 @@
     '<p><strong>仅供科研使用 (RUO)。不用于诊断或自动生成处理建议。</strong></p><hr>' +
     '<h2>产品可用性</h2>' +
     tbl(['平台', '状态'], [
-      ['<strong>已发布 AMD64 0.1.0</strong>', 'CAPS-2026-00054:按 repository@digest 验证,16 个样本、7/7 个标志物、65 个字节一致文件'],
-      ['<strong>OnSiteSeq Cockpit Edge</strong>', '开发中:尚未在 Jetson 构建 ARM64 镜像'],
-      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '开发中'],
-      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00054">CAPS-2026-00054</a> 0.1.0,active,cloud-amd64: verified']
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00057">CAPS-2026-00057</a> 0.2.0,active,cloud-amd64: verified'],
+      ['<strong>AMD64 Docker</strong>', '发布后按 digest 和 immutable 标签拉取;22 个样本、308 个状态、111 个字节一致文件'],
+      ['<strong>上一版本</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00054">CAPS-2026-00054</a> 0.1.0 — superseded'],
+      ['<strong>OnSiteSeq Cockpit Edge</strong>', '尚未在 Jetson 构建 ARM64 镜像'],
+      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '开发中']
     ]) +
     '<h2>面板 0.1.0</h2>' +
     tbl(['靶标', '标志物', '解释'], [
@@ -6464,19 +6465,18 @@
       ['<strong>cytb</strong>', 'F129L:TTA 或 CTC', 'QoI;其他亮氨酸密码子给出 OTHER,而不是阳性结果']
     ]) +
     '<p>NL03003 的 SdhB 含 306 个氨基酸,目标残基为 <strong>H277</strong>;在含 307 个氨基酸的 Mallik 参考蛋白中,同一残基称为 <strong>H278</strong>。面板保留两种编号。I280V 和 N75S 因证据不足而未纳入。</p><hr>' +
-    '<h2>cytb 结构控制</h2>' +
-    '<p>茄链格孢存在内含子-外显子结构不同的 GI/GII 线粒体基因型,因此只按一条连续 CDS 调用 SNP 并不充分。F129L 要求密码子深度 ≥30,且在 MAPQ ≥10、BaseQ ≥13 时,±100 bp 窗口的覆盖率 ≥90%。结构不连续时,即使密码子深度很高,也给出 <code>NO-CALL</code> 和 <code>STRUCTURE_REVIEW_REQUIRED</code>。</p>' +
-    '<p>这是防止错误 REF 的安全措施,并不表示所有 GI/GII 结构都已验证。</p>' +
-    '<hr>' +
+    '<h2>当前 GI/GII 结构调用 0.2.0</h2>' +
+    '<p>FASTQ 独立比对至 GI <code>DQ209284.1</code> 和 GII <code>SRR15182838</code>。GI 要求内含子 1 覆盖率 ≥90%、至少 10 条内含子读长和两个连接位点;GII 要求至少 10 条读长穿过外显子 1+2 连续连接位点。仅允许一种结构通过;未知或混合结构为 <code>NO-CALL</code>,绝不作为 <code>REF</code>。</p>' +
+    '<p>F129L 使用同一读长内至少 30 个完整密码子,MAPQ ≥10、BaseQ ≥13。ALT 需要至少 10 个精确 TTA/CTC 且 AF ≥0.80;其他密码子或混合物为 OTHER。</p>' +
+    '<p>固定镜像两次 verify 检查 <strong>22 个场景、7/7 标志物、308 个状态和 111 个字节一致文件</strong>。真实 GI ONT SRR37517893 得到 131 个 TTC;真实 GII 对照在不降低阈值的情况下确认 WT、TTA 和 CTC。</p><hr>' +
     '<h2>菌种控制</h2>' +
     '<p>比较茄链格孢、互链格孢、胡萝卜链格孢和葱链格孢的 GAPDH、RBP2、TEF1。每个位点要求 identity ≥0.97、coverage ≥0.90 且至少 10 条读段。科研通过需要全部三个茄链格孢位点达标。其他最近参考给出 <code>SPECIES_REVIEW_REQUIRED</code>;没有合格位点时给出 <code>NO-CALL</code>,而不是根据噪声判断菌种。</p><hr>' +
     '<h2>验证</h2>' +
     '<ul><li><strong><a href="https://caps.onsiteseq.io/CAPS-2026-00055">RefCheck</a>:PASS,57 项检查,0 个不匹配,0 个未找到</strong>。故意写错的 NL03003 H278Y 会被拒绝:实际残基为 277。</li>' +
-    '<li>合成集覆盖全部七个阳性标志物、另一种亮氨酸密码子、低深度、随机输入、三个近缘种和 cytb 结构不连续。两次运行各检查 112 个标志物状态,并比较 65 个逐字节一致的文件。</li>' +
-    '<li>真实 DE_NM011 确认 SdhB H277Y,深度为 96,AF 为 0.980。DE_NM006/DE_NM007 的部分密码子深度不足,因此为 NO-CALL。</li>' +
-    '<li>真实互链格孢的三个自身条形码均达标;最近参考为 A_alternata,状态为 SPECIES_REVIEW_REQUIRED,不调用茄链格孢标志物。</li>' +
-    '<li>DE_NM006 的 F129L 密码子深度为 169,但结构窗口覆盖率仅为 55.2%:结果为 NO-CALL,而不是 REF 或承诺的 QoI 结论。</li></ul>' +
-    '<p>合成读段不能替代真实 ONT 验证。公开分离株的配套表型不完整,尚未测定面板阳性预测值。菌种标志和基因型不能替代培养、表型试验和独立田间验证。</p><hr>' +
+    '<li>22 个场景覆盖 GI/GII REF、TTA、CTC、OTHER、混合物、低深度和未知结构。两次运行检查 308 个状态和 111 个字节一致文件。</li>' +
+    '<li>真实 GII:DE_NM006 REF 228 TTC;DE_NM007 TTA 247,AF 0.988;DE_NM011 TTA 1446,AF 0.984;DE_NM015 CTC 39,AF 1.000。</li>' +
+    '<li>真实 GI ONT SRR37517893 为 REF,含 131 个完整 TTC。小型前缀保持 NO-CALL,不降低阈值。</li></ul>' +
+    '<p>一个 GI ONT 对照不等于完整 ONT/田间验证。公开分离株表型不完整,尚未测定 PPV。局部参考不覆盖所有线粒体结构。</p><hr>' +
     '<h2>主要来源</h2>' +
     '<ul><li><a href="https://pubmed.ncbi.nlm.nih.gov/23901829/">茄链格孢 SdhB 与 SDHI</a></li>' +
     '<li><a href="https://pubmed.ncbi.nlm.nih.gov/30673534/">田间 QoI/SDHI 等位基因与 SdhC H134Q</a></li>' +
@@ -9019,7 +9019,7 @@
       'phytophthora-sojae': ['Soybean Root Rot (Phytophthora sojae)', 'Soybean root and stem rot — species detection and research on race and resistance markers'],
       'fusarium-oxysporum': ['Fusarium Wilt (Fusarium oxysporum)', 'Wilt of tomato, cucumber and other crops — validated markers for specialised forms and resistance'],
       'fusarium-graminearum': ['Fusarium Head Blight (Fusarium graminearum)', 'Head blight of wheat and barley — TRI genetic chemotype and resistance markers under verification'],
-      'alternaria-solani': ['Early Blight (Alternaria solani)', 'Six SDHI alleles and cytb F129L with structural NO-CALL — AMD64 capsule CAPS-2026-00054, active and cloud-amd64 verified; Jetson ARM64 ahead'],
+      'alternaria-solani': ['Early Blight (Alternaria solani)', 'SDHI alleles and structural GI/GII cytb F129L — AMD64 capsule CAPS-2026-00057, active and cloud-amd64 verified; real GI ONT and GII WT/TTA/CTC controls; Jetson ARM64 ahead'],
       'botrytis-cinerea': ['Grey Mould (Botrytis cinerea)', '17 nuclear markers plus cytb G143A with intron and heteroplasmy — AMD64 RUO capsule CAPS-2026-00045, active and cloud-amd64 verified; Jetson ARM64 ahead'],
       'pythium': ['Pythium spp.', 'Root rots and damping-off — target species, differentiation from Fusarium/Rhizoctonia and resistance-marker verification'],
       'plasmopara-viticola': ['Grape Downy Mildew (Plasmopara viticola)', 'Downy mildew of grapevine — detection and research on QoI, CAA and phenylamide resistance markers'],
@@ -9135,7 +9135,7 @@
       'phytophthora-sojae': ['大豆根腐病(大豆疫霉)', '大豆根腐与茎腐病 — 菌种鉴定及生理小种和抗性标志物研究'],
       'fusarium-oxysporum': ['镰刀菌枯萎病(尖孢镰刀菌)', '番茄、黄瓜及其他作物枯萎病 — 经验证的专化型与抗性标志物'],
       'fusarium-graminearum': ['小麦赤霉病(禾谷镰刀菌)', '小麦和大麦赤霉病 — TRI 遗传化学型与待验证的抗性标志物'],
-      'alternaria-solani': ['早疫病(茄链格孢)', '六个 SDHI 等位基因与 cytb F129L,含结构性 NO-CALL — AMD64 胶囊 CAPS-2026-00054,active 且 cloud-amd64 verified;Jetson ARM64 待构建'],
+      'alternaria-solani': ['早疫病(茄链格孢)', 'SDHI 等位基因与 GI/GII 结构性 cytb F129L — AMD64 胶囊 CAPS-2026-00057,active 且 cloud-amd64 verified;真实 GI ONT 和 GII WT/TTA/CTC 对照;Jetson ARM64 待构建'],
       'botrytis-cinerea': ['灰霉病(灰葡萄孢)', '17 个核基因标志物及 cytb G143A,含内含子和异质性分析 — AMD64 RUO 胶囊 CAPS-2026-00045,active 且 cloud-amd64 已验证;Jetson ARM64 待构建'],
       'pythium': ['腐霉属 (Pythium spp.)', '根腐病与幼苗猝倒病 — 目标菌种、与镰刀菌/丝核菌鉴别及抗性标志物验证'],
       'plasmopara-viticola': ['葡萄霜霉病(葡萄生单轴霉)', '葡萄霜霉病 — 病原检测及 QoI、CAA 和苯基酰胺类抗性标志物研究'],
