@@ -412,6 +412,7 @@ farmer_entries:
   - title: Фузариоз колоса (Fusarium graminearum)
     url: fusarium-graminearum
     accent: "#e0607e"
+    caps: [CAPS-2026-00056]
     desc: Фузариоз колоса пшеницы и ячменя — генетический хемотип TRI и проверяемые маркеры устойчивости
     image: /assets/images/logo/icon_fusarium_graminearum.svg
 

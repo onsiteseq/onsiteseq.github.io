@@ -97,6 +97,8 @@ directions:
   - slug: fusarium-graminearum
     image: /assets/images/logo/icon_fusarium_graminearum.svg
     accent: "#e0607e"
+    caps: CAPS-2026-00056
+    platforms: { cloud: ok, edge: none }
     ru:
       title: Фузариоз колоса
       latin: Комплекс <em>Fusarium graminearum</em>

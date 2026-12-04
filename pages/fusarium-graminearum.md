@@ -14,7 +14,7 @@ permalink: /fusarium-graminearum/
 
 ## Описание прототипа
 
-*Fusarium graminearum* species complex (FGSC) включает близкие виды, поэтому один консервативный локус или отличие от единственного референса не доказывает вид и хемотип. В [onsiteseq_agro](https://gitverse.ru/onsiteseq/onsiteseq_agro) реализован отдельный RUO-прототип [CAPS-146](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-146/) с основным референсом PH-1 `GCF_000240135.3`.
+*Fusarium graminearum* species complex (FGSC) включает близкие виды, поэтому один консервативный локус или отличие от единственного референса не доказывает вид и хемотип. В `onsiteseq_agro` реализован отдельный RUO-прототип [CAPS-146](https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-146/) с основным референсом PH-1 `GCF_000240135.3`.
 
 * **На входе:** `data/raw/SRA/<образец>.fastq.gz`. По умолчанию используется `map-ont`; открытые контроли этой версии выполнены на Illumina WGS изолятов с `minimap_preset=sr`.
 * **На выходе:** раздельные статусы вида, генетического хемотипа и аллелей устойчивости в JSON; HTML — в `results/archive/`.
@@ -69,7 +69,7 @@ CYP51B не обобщается на все азолы. Промоторные 
 * `SRR21620600` (FG15ADON): TRI8 = 15ADON, TRI5 coverage 0.7970; итог `CHEMOTYPE_REVIEW_REQUIRED`, без снижения порога.
 * Во всех трёх реальных WGS глубина маркерных кодонов 1–10 при требуемых 30: все маркеры устойчивости `NO-CALL`, а не `REF`.
 
-Синтетические риды и Illumina-контроли не валидируют ONT, mNGS зерна/колоса, растительную матрицу, предел обнаружения или фенотипическую точность. Подробности — в [описании пайплайна](https://gitverse.ru/onsiteseq/onsiteseq_agro/src/branch/master/fusarium/README.md).
+Синтетические риды и Illumina-контроли не валидируют ONT, mNGS зерна/колоса, растительную матрицу, предел обнаружения или фенотипическую точность.
 
 ## Первоисточники
 

@@ -893,7 +893,7 @@
     '<h1>Fusarium Head Blight — <em>Fusarium graminearum</em></h1>' +
     '<p style="font-size:1.2em;color:#555">Research TUB2/CYP51B markers, species barcodes and TRI haplotypes</p></div><hr>' +
     '<h2>Prototype</h2>' +
-    '<p>The separate CAPS-146 RUO workflow in <a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">onsiteseq_agro</a> uses PH-1 <code>GCF_000240135.3</code> and multiple FGSC/TRI references. Input is <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>; output includes separate species, genetic chemotype and resistance-allele statuses in JSON and HTML in <code>results/archive/</code>.</p>' +
+    '<p>The separate CAPS-146 RUO workflow in <code>onsiteseq_agro</code> uses PH-1 <code>GCF_000240135.3</code> and multiple FGSC/TRI references. Input is <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>; output includes separate species, genetic chemotype and resistance-allele statuses in JSON and HTML in <code>results/archive/</code>.</p>' +
     '<p><strong>RUO. Not for diagnosis, fungicide selection or grain-lot clearance.</strong> It does not measure DON/NIV/zearalenone, contamination prevalence or phenotypic resistance. Real ONT reads, plant mNGS and sample preparation are not validated.</p>' +
     tbl(['Platform', 'Status'], [
       ['<strong>Source Snakemake</strong>', 'RUO prototype: 23 synthetic scenarios and three public WGS controls'],
@@ -915,7 +915,7 @@
     '<li>Two full read-only-input DAG runs check 322 marker states, 7/7 positive alleles and 162 byte-identical files.</li>' +
     '<li>SRR21529711: TRI8 3ADON and TRI5 coverage 0.9965, hence <code>3ADON_CANDIDATE_RUO</code>. SRR21620602 and SRR21620600 match 3ADON/15ADON TRI8 but have TRI5 coverage 0.4965/0.7970, so both remain <code>CHEMOTYPE_REVIEW_REQUIRED</code>.</li>' +
     '<li>All three public WGS have only 1–10 full marker codons versus 30 required: all resistance markers are <code>NO-CALL</code>, not REF.</li></ul>' +
-    '<p><a href="https://gitverse.ru/onsiteseq/onsiteseq_agro/src/branch/master/fusarium/README.md">Implementation and limitations</a> · <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-146/">CAPS-146</a></p>' +
+    '<p><a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-146/">CAPS-146</a></p>' +
     '<h2>Primary sources</h2><ul>' +
     '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5088611/">TUB2 and carbendazim</a></li>' +
     '<li><a href="https://pubmed.ncbi.nlm.nih.gov/33399013/">CYP51B Y123H</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/29274114/">Y137H</a></li>' +
@@ -6414,7 +6414,7 @@
     '<h1>小麦赤霉病 — <em>Fusarium graminearum</em></h1>' +
     '<p style="font-size:1.2em;color:#555">研究用 TUB2/CYP51B 标志物、菌种条形码和 TRI 单倍型</p></div><hr>' +
     '<h2>原型说明</h2>' +
-    '<p><a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">onsiteseq_agro</a> 中独立的 CAPS-146 RUO 流程采用 PH-1 <code>GCF_000240135.3</code> 及多个 FGSC/TRI 参考序列。输入为 <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>;输出在 JSON 中分别给出菌种、遗传化学型和抗性等位基因状态,并在 <code>results/archive/</code> 生成 HTML。</p>' +
+    '<p><code>onsiteseq_agro</code> 中独立的 CAPS-146 RUO 流程采用 PH-1 <code>GCF_000240135.3</code> 及多个 FGSC/TRI 参考序列。输入为 <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>;输出在 JSON 中分别给出菌种、遗传化学型和抗性等位基因状态,并在 <code>results/archive/</code> 生成 HTML。</p>' +
     '<p><strong>仅供研究使用 (RUO)。不用于诊断、杀菌剂选择或粮批放行。</strong>本流程不测量 DON/NIV/玉米赤霉烯酮、粮批污染率或表型抗性;真实 ONT、植物 mNGS 和样本前处理均未验证。</p>' +
     tbl(['平台', '状态'], [
       ['<strong>Snakemake 源码</strong>', 'RUO 原型:23 个合成场景和三个公开 WGS 对照'],
@@ -6436,7 +6436,7 @@
     '<li>两次完整只读输入 DAG 检查 322 个标志物状态、7/7 阳性等位基因和 162 个字节一致文件。</li>' +
     '<li>SRR21529711:TRI8 为 3ADON、TRI5 覆盖率 0.9965,结果为 <code>3ADON_CANDIDATE_RUO</code>。SRR21620602 和 SRR21620600 的 TRI8 分别匹配 3ADON/15ADON,但 TRI5 覆盖率为 0.4965/0.7970,均保持 <code>CHEMOTYPE_REVIEW_REQUIRED</code>。</li>' +
     '<li>三个公开 WGS 的标志物完整密码子深度仅为 1–10,低于所需的 30:所有抗性标志物均为 <code>NO-CALL</code>,不是 REF。</li></ul>' +
-    '<p><a href="https://gitverse.ru/onsiteseq/onsiteseq_agro/src/branch/master/fusarium/README.md">实现与限制</a> · <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-146/">CAPS-146</a></p>' +
+    '<p><a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-146/">CAPS-146</a></p>' +
     '<h2>原始文献</h2><ul>' +
     '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5088611/">TUB2 与多菌灵</a></li>' +
     '<li><a href="https://pubmed.ncbi.nlm.nih.gov/33399013/">CYP51B Y123H</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/29274114/">Y137H</a></li>' +
