@@ -47,7 +47,7 @@
   <meta name="theme-color" content="#ffffff">
   <!-- Favicon -->
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=1796410337" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=1796411984" />
   
     <script type="text/javascript">
   /* Тема: localStorage может быть недоступен (запрет данных сайта) и бросает
@@ -152,7 +152,7 @@ window.addEventListener('load', function() {
 
 <h2 id="описание-прототипа">Описание прототипа</h2>
 
-<p><em>Fusarium graminearum</em> species complex (FGSC) включает близкие виды, поэтому один консервативный локус или отличие от единственного референса не доказывает вид и хемотип. В <a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">onsiteseq_agro</a> реализован отдельный RUO-прототип <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-146/">CAPS-146</a> с основным референсом PH-1 <code class="language-plaintext highlighter-rouge">GCF_000240135.3</code>.</p>
+<p><em>Fusarium graminearum</em> species complex (FGSC) включает близкие виды, поэтому один консервативный локус или отличие от единственного референса не доказывает вид и хемотип. В <code class="language-plaintext highlighter-rouge">onsiteseq_agro</code> реализован отдельный RUO-прототип с основным референсом PH-1 <code class="language-plaintext highlighter-rouge">GCF_000240135.3</code>.</p>
 
 <ul>
   <li><strong>На входе:</strong> <code class="language-plaintext highlighter-rouge">data/raw/SRA/&lt;образец&gt;.fastq.gz</code>. По умолчанию используется <code class="language-plaintext highlighter-rouge">map-ont</code>; открытые контроли этой версии выполнены на Illumina WGS изолятов с <code class="language-plaintext highlighter-rouge">minimap_preset=sr</code>.</li>
@@ -178,7 +178,7 @@ window.addEventListener('load', function() {
     </tr>
     <tr>
       <td style="text-align: left"><strong>AMD64 Docker</strong></td>
-      <td style="text-align: left">Образ проверен на A4H и опубликован с закреплённым digest</td>
+      <td style="text-align: left">Образ опубликован; вычислительная проверка пройдена</td>
     </tr>
     <tr>
       <td style="text-align: left"><strong>OnSiteSeq Cockpit Edge</strong></td>
@@ -249,7 +249,7 @@ window.addEventListener('load', function() {
 <h2 id="проверка">Проверка</h2>
 
 <ul>
-  <li><strong>RefCheck: PASS, 46 проверок, 0 mismatch, 0 not_found</strong> для шести однобазовых маркеров и двух CDS; двухзаменный E198L проверяется отдельно. Намеренно неверный F168Y отклонён.</li>
+  <li><strong><a href="https://caps.onsiteseq.io/CAPS-2026-00055">RefCheck</a>: PASS, 46 проверок, 0 mismatch, 0 not_found</strong> для шести однобазовых маркеров и двух CDS; двухзаменный E198L проверяется отдельно. Намеренно неверный F168Y отклонён.</li>
   <li>Два полных verify-прогона проверяют 322 состояния маркеров, 7/7 положительных аллелей и 162 побайтно совпадающих файла при входе только для чтения.</li>
   <li><code class="language-plaintext highlighter-rouge">SRR21529711</code> (FG3ADON_NA): TRI8 = 3ADON, TRI5 coverage 0.9965, итог <code class="language-plaintext highlighter-rouge">3ADON_CANDIDATE_RUO</code>.</li>
   <li><code class="language-plaintext highlighter-rouge">SRR21620602</code> (FG3ADON): TRI8 = 3ADON, но TRI5 coverage 0.4965 и видовой NO-CALL; итог <code class="language-plaintext highlighter-rouge">CHEMOTYPE_REVIEW_REQUIRED</code>.</li>
@@ -257,7 +257,7 @@ window.addEventListener('load', function() {
   <li>Во всех трёх реальных WGS глубина маркерных кодонов 1–10 при требуемых 30: все маркеры устойчивости <code class="language-plaintext highlighter-rouge">NO-CALL</code>, а не <code class="language-plaintext highlighter-rouge">REF</code>.</li>
 </ul>
 
-<p>Синтетические риды и Illumina-контроли не валидируют ONT, mNGS зерна/колоса, растительную матрицу, предел обнаружения или фенотипическую точность. Подробности — в <a href="https://gitverse.ru/onsiteseq/onsiteseq_agro/src/branch/master/fusarium/README.md">описании пайплайна</a>.</p>
+<p>Синтетические риды и Illumina-контроли не валидируют ONT, mNGS зерна/колоса, растительную матрицу, предел обнаружения или фенотипическую точность.</p>
 
 <h2 id="первоисточники">Первоисточники</h2>
 
@@ -271,7 +271,7 @@ window.addEventListener('load', function() {
 </ul>
 
 </div>
-<script src="/assets/js/i18n.js?v=1796410337"></script>
+<script src="/assets/js/i18n.js?v=1796411984"></script>
 
         
           <button title="Toggle Theme" class="theme-toggle">
