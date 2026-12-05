@@ -483,7 +483,7 @@ farmer_entries:
   - title: Ложная мучнистая роса подсолнечника и лука
     url: peronospora
     accent: "#e0a100"
-    desc: Plasmopara halstedii и Peronospora destructor — два раздельных пакета для детекции и мониторинга популяций
+    desc: CAPS-150 — два независимых RUO-пакета для подсолнечника и лука, RefCheck и реальные контроли; оба AMD64-образа проверены offline, Caps/ARM64 впереди
     image: /assets/images/logo/icon_peronospora.svg
 
   - title: Африканская чума свиней (АЧС, ASFV)

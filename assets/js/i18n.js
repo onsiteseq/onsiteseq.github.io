@@ -1135,27 +1135,43 @@
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
     '<img src="/assets/images/logo/icon_peronospora.svg" alt="Sunflower and onion downy mildew" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>Sunflower and Onion Downy Mildew</h1>' +
-    '<p style="font-size:1.2em;color:#555">Two separate research packs for Plasmopara halstedii and Peronospora destructor</p></div><hr>' +
-    '<h2>Direction</h2>' +
-    '<p>These diseases share symptoms and belong to Peronosporaceae, but their causal agents belong to different genera. Sunflower downy mildew is caused by <em>Plasmopara halstedii</em> (also named <em>P. helianthi</em> in the literature), whereas onion downy mildew is caused by <em>Peronospora destructor</em>. A shared Peronospora spp. label for both crops was therefore taxonomically imprecise.</p>' +
-    '<p>OnSiteSeq Agro separates this direction into two knowledge packs. Each has its own references, discriminatory loci, related-oomycete controls and interpretation rules; only the Edge execution environment is shared.</p>' +
-    '<ul><li><strong>Input:</strong> <code>FASTQ</code> after basecalling; crop, material, sequencing chemistry and basecalling model are recorded in the study metadata.</li>' +
-    '<li><strong>Output after implementation:</strong> a research-use-only HTML report with target-species detection, QC and only independently verified population characteristics.</li></ul><hr>' +
-    av('dev', 'dev', 'none') +
-    '<p>Tracked as.</p><hr>' +
-    '<h2>Interpretation boundaries</h2>' +
-    tbl(['Question', 'Capsule rule'], [
-      ['<strong>Pathogen species</strong>', 'Separate packs for <em>P. halstedii</em> and <em>P. destructor</em>; related-oomycete controls are mandatory'],
-      ['<strong>Race / pathotype</strong>', 'Called only with a validated barcode and sufficient coverage; otherwise unresolved'],
-      ['<strong>Phenylamide resistance</strong>', 'Markers require primary evidence for the corresponding species; population polymorphism alone is not a resistance marker'],
-      ['<strong>Low coverage</strong>', '<code>NO-CALL</code>, never a susceptible result or an absent race']
+    '<p style="font-size:1.2em;color:#555">Two independent RUO packs: Plasmopara halstedii and Peronospora destructor</p></div><hr>' +
+    '<h2>Prototype description</h2>' +
+    '<p>CAPS-150 is implemented as two separate packs, not a generic Peronospora spp. test. Sunflower downy mildew uses Plasmopara halstedii; onion downy mildew uses Peronospora destructor. Each has its own target references, required loci, host control and final status.</p>' +
+    '<img src="/assets/images/diagrams/peronospora_flow.svg" alt="Two separate packs with RefCheck, four required loci, NO-CALL and JSON/HTML" style="display:block;max-width:100%;height:auto;margin:1.5rem auto">' +
+    '<ul><li><strong>Input:</strong> <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>; <code>map-ont</code> by default, <code>sr</code> for Illumina/Ion Torrent and <code>map-pb</code> for PacBio.</li>' +
+    '<li><strong>Output:</strong> research species support, per-locus votes and QC in JSON; HTML in <code>results/archive/</code>.</li>' +
+    '<li><strong>Not included:</strong> race/clade calls, phenylamide resistance, field phenotype, quantitative mNGS or treatment recommendations.</li></ul>' +
+    '<p><strong>RUO. Research use only. Not for diagnosis or automatic fungicide selection.</strong></p>' +
+    '<h2>Availability</h2>' +
+    tbl(['Platform', 'Status'], [
+      ['<strong>Source Snakemake</strong>', 'Two RUO prototypes; each verifies 14 scenarios, 336 states and 44 identical files'],
+      ['<strong>AMD64 Docker</strong>', 'Two separate images passed full A4H verification with network=none and read-only input; Harbor/Caps not published'],
+      ['<strong>OnSiteSeq Cockpit Edge</strong>', 'In development: ARM64 images not built on Jetson'],
+      ['<strong>OnSiteSeq Cockpit Desktop</strong>', 'In development'],
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', 'Not published']
     ]) +
-    '<p>The obligate lifestyle complicates culture but does not make metagenomics sufficient by itself: a low pathogen fraction against the plant background must be included in sensitivity evaluation.</p><hr>' +
-    '<h2>Sources</h2>' +
-    '<ul><li><a href="https://www.frac.info/">FRAC — Fungicide Resistance Action Committee</a></li>' +
-    '<li><a href="http://www.phi-base.org/">PHI-base — pathogen-host interactions</a></li>' +
-    '<li><a href="https://www.ncbi.nlm.nih.gov/datasets/taxonomy/?term=Plasmopara%20halstedii">NCBI Taxonomy — Plasmopara halstedii</a></li>' +
-    '<li><a href="https://www.ncbi.nlm.nih.gov/datasets/taxonomy/?term=Peronospora%20destructor">NCBI Taxonomy — Peronospora destructor</a></li>' +
+    '<h2>Two independent reference sets</h2>' +
+    tbl(['Pack', 'Required versioned loci'], [
+      ['<strong>P. halstedii / sunflower</strong>', 'cox1 QB299683.1; cox2 QB299684.1; ITS PX648573.1; ypt1 XM_024719101.1'],
+      ['<strong>P. destructor / onion</strong>', 'cox1 KJ654046.1; cox2 KJ654195.1; ITS JQ966211.1; nad9/cob MZ226685.1']
+    ]) +
+    '<p>Missing loci are never filled with another organism. In particular, P. destructor does not borrow ypt1 or β-tub from other species.</p>' +
+    '<h2>Rules and controls</h2>' +
+    '<p>Each pack contains 36 versioned FASTA/GenBank records for both targets, related oomycetes, Botrytis and host controls. Each read first selects one best locus by alignment score and is discarded if the locus margin is below 4. This prevents double voting by homologous cox1/cox2. Groups then require at least 10 votes, winner fraction ≥0.60 and margin ≥0.20. All four required loci must support the target for SPECIES_SUPPORTED_RUO; missing data gives INSUFFICIENT_DATA, while mixtures or conflicts give SPECIES_REVIEW_REQUIRED.</p>' +
+    '<h2>RefCheck and reproducibility</h2>' +
+    '<ul><li><strong>Actual RefCheck 0.3.0 runs in every DAG: PASS across 36 records, 51 checks, 0 mismatch, 0 not_found.</strong> A deliberately wrong coordinate is rejected with exit code 1.</li>' +
+    '<li>For codon_start=1 the first annotated protein residue is also checked. Partial CDS records with codon_start=2/3 receive base-level checks only.</li>' +
+    '<li>Two complete read-only DAG runs per pack verify 14 scenarios, 336 states and 44 byte-identical files.</li></ul>' +
+    '<h2>Public data</h2>' +
+    '<p>Six real executions are recorded in <code>peronospora_common/public_controls.json</code> with input SHA256. P. halstedii SRR12618193 and PacBio SRR24893994 require review in both packs; the PacBio input supports cox2/ITS, but cox1 is AMBIGUOUS and ypt1 is NO-CALL. P. destructor WGA SRR14921214 has strong target ITS, but cox1 selects P. humuli and cox2/nad9-cob are NO-CALL.</p>' +
+    '<p><strong>No public input received SPECIES_SUPPORTED_RUO.</strong> These are controls of incomplete or conflicting data, not proof of pathogen absence or a sensitivity estimate. Thresholds were not lowered.</p>' +
+    '<h2>Code and primary sources</h2><ul>' +
+    '<li><a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">OnSiteSeq Agro repository</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/25728598/">Choi et al. 2015 — cox1/cox2 oomycete barcodes</a></li>' +
+    '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4594904/">Sharma et al. 2015 — P. halstedii genome</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/32237963/">Natesan et al. 2020 — P. destructor genome</a></li>' +
+    '<li><a href="https://www.ncbi.nlm.nih.gov/datasets/taxonomy/?term=Plasmopara%20halstedii">NCBI Taxonomy — P. halstedii</a> · <a href="https://www.ncbi.nlm.nih.gov/datasets/taxonomy/?term=Peronospora%20destructor">P. destructor</a></li>' +
     '<li><a href="/agro/">OnSiteSeq Agro — shared catalogue</a></li></ul>';
 
   /* ── HBV (гепатит B) ── */
@@ -6696,31 +6712,43 @@
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
     '<img src="/assets/images/logo/icon_peronospora.svg" alt="向日葵和洋葱霜霉病" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>向日葵和洋葱霜霉病</h1>' +
-    '<p style="font-size:1.2em;color:#555">针对 Plasmopara halstedii 与 Peronospora destructor 的两个独立研究知识包</p></div><hr>' +
-    '<h2>研究方向</h2>' +
-    '<p>这些病害具有相似症状并同属霜霉科 (Peronosporaceae),但病原属于不同属。向日葵霜霉病由 <em>Plasmopara halstedii</em>(文献中也称 <em>P. helianthi</em>)引起,洋葱霜霉病则由 <em>Peronospora destructor</em> 引起。因此,将两种作物共同标为 Peronospora spp. 在分类学上不够准确。</p>' +
-    '<p>OnSiteSeq Agro 将该方向拆分为两个知识包,分别固定参考序列、鉴别位点、近缘卵菌对照与判读规则;共用的仅为 Edge 执行环境。</p>' +
-    '<ul><li><strong>输入:</strong> 碱基识别后的 <code>FASTQ</code>;作物、材料、测序化学体系和碱基识别模型记录在研究元数据中。</li>' +
-    '<li><strong>实现后的输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告,包含目标菌种检测、QC 以及仅经独立验证的群体特征。</li></ul><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    tbl(['平台', '可用状态'], [
-      ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🔴 不可用']
-    ]) + '<hr>' +
-    '<h2>判读边界</h2>' +
-    tbl(['问题', '知识包规则'], [
-      ['<strong>病原菌种</strong>', '分别建立 P. halstedii 与 P. destructor 知识包;必须有近缘卵菌对照'],
-      ['<strong>生理小种/致病型</strong>', '只有具备经验证的条形码和足够覆盖度时才判定,否则为未确定'],
-      ['<strong>苯基酰胺类抗性</strong>', '标志物必须具有对应菌种的原始文献证据;群体多态性本身不是抗性标志物'],
-      ['<strong>低覆盖度</strong>', '给出 <code>NO-CALL</code>,而不是敏感或小种不存在']
+    '<p style="font-size:1.2em;color:#555">两个独立的 RUO 包：Plasmopara halstedii 和 Peronospora destructor</p></div><hr>' +
+    '<h2>原型说明</h2>' +
+    '<p>CAPS-150 实现为两个独立包，而不是笼统的 Peronospora spp. 检测。向日葵霜霉病使用 Plasmopara halstedii，洋葱霜霉病使用 Peronospora destructor。每个包都有独立的目标参考序列、必需位点、宿主对照和最终状态。</p>' +
+    '<img src="/assets/images/diagrams/peronospora_flow.svg" alt="两个独立包，含 RefCheck、四个必需位点、NO-CALL 和 JSON/HTML" style="display:block;max-width:100%;height:auto;margin:1.5rem auto">' +
+    '<ul><li><strong>输入：</strong><code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>；默认 <code>map-ont</code>，Illumina/Ion Torrent 使用 <code>sr</code>，PacBio 使用 <code>map-pb</code>。</li>' +
+    '<li><strong>输出：</strong>研究性物种支持、各位点投票和 JSON QC；HTML 位于 <code>results/archive/</code>。</li>' +
+    '<li><strong>不包括：</strong>生理小种/进化枝、苯基酰胺抗性、田间表型、定量 mNGS 或用药建议。</li></ul>' +
+    '<p><strong>RUO。仅供科研使用，不用于诊断或自动选择杀菌剂。</strong></p>' +
+    '<h2>产品可用性</h2>' +
+    tbl(['平台', '状态'], [
+      ['<strong>源代码 Snakemake</strong>', '两个 RUO 原型；各验证 14 个场景、336 个状态和 44 个一致文件'],
+      ['<strong>AMD64 Docker</strong>', '两个独立镜像已在 A4H 通过完整离线验证；尚未发布 Harbor/Caps'],
+      ['<strong>OnSiteSeq Cockpit Edge</strong>', '开发中：尚未在 Jetson 构建 ARM64 镜像'],
+      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '开发中'],
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '尚未发布']
     ]) +
-    '<p>专性寄生生活使培养困难,但并不表示宏基因组学天然充分:评估方法灵敏度时必须考虑植物背景中病原读段比例较低的问题。</p><hr>' +
-    '<h2>参考来源</h2>' +
-    '<ul><li><a href="https://www.frac.info/">FRAC — 杀菌剂抗性行动委员会</a></li>' +
-    '<li><a href="http://www.phi-base.org/">PHI-base — 病原-宿主互作数据库</a></li>' +
-    '<li><a href="https://www.ncbi.nlm.nih.gov/datasets/taxonomy/?term=Plasmopara%20halstedii">NCBI Taxonomy — Plasmopara halstedii</a></li>' +
-    '<li><a href="https://www.ncbi.nlm.nih.gov/datasets/taxonomy/?term=Peronospora%20destructor">NCBI Taxonomy — Peronospora destructor</a></li>' +
+    '<h2>两套独立参考序列</h2>' +
+    tbl(['包', '必需的固定位点'], [
+      ['<strong>P. halstedii / 向日葵</strong>', 'cox1 QB299683.1；cox2 QB299684.1；ITS PX648573.1；ypt1 XM_024719101.1'],
+      ['<strong>P. destructor / 洋葱</strong>', 'cox1 KJ654046.1；cox2 KJ654195.1；ITS JQ966211.1；nad9/cob MZ226685.1']
+    ]) +
+    '<p>缺失位点绝不用其他物种替代。特别是 P. destructor 不借用其他物种的 ypt1 或 β-tub。</p>' +
+    '<h2>规则与对照</h2>' +
+    '<p>每个包包含 36 个固定 FASTA/GenBank 记录，涵盖两个目标、近缘卵菌、Botrytis 和宿主对照。每条 read 先按 alignment score 选择一个最佳位点；位点间分差低于 4 时丢弃，以避免同源 cox1/cox2 重复投票。随后比较物种组：至少 10 票、获胜比例 ≥0.60、票差 ≥0.20。只有四个必需位点均支持目标时才返回 SPECIES_SUPPORTED_RUO；数据不足为 INSUFFICIENT_DATA，混合或冲突为 SPECIES_REVIEW_REQUIRED。</p>' +
+    '<h2>RefCheck 与重复性</h2>' +
+    '<ul><li><strong>每个 DAG 都运行真正的 RefCheck 0.3.0：36 条记录、51 项检查 PASS，0 个不匹配，0 个未找到。</strong>故意错写的坐标以退出码 1 被拒绝。</li>' +
+    '<li>codon_start=1 时还检查第一个注释蛋白残基；codon_start=2/3 的部分 CDS 仅进行碱基坐标检查。</li>' +
+    '<li>每个包两次完整只读输入 DAG 验证 14 个场景、336 个状态和 44 个字节一致的文件。</li></ul>' +
+    '<h2>公开数据</h2>' +
+    '<p>六次真实运行及输入 SHA256 保存于 <code>peronospora_common/public_controls.json</code>。P. halstedii SRR12618193 和 PacBio SRR24893994 在两个包中均需复核；PacBio 的 cox2/ITS 有支持，但 cox1 为 AMBIGUOUS、ypt1 为 NO-CALL。P. destructor WGA SRR14921214 的目标 ITS 很强，但 cox1 选择 P. humuli，cox2/nad9-cob 为 NO-CALL。</p>' +
+    '<p><strong>没有公开输入获得 SPECIES_SUPPORTED_RUO。</strong>这些是不完整或冲突数据的对照，不证明病原缺失，也不构成灵敏度评估。未降低任何阈值。</p>' +
+    '<h2>代码与原始文献</h2><ul>' +
+    '<li><a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">OnSiteSeq Agro 仓库</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/25728598/">Choi 等 2015 — cox1/cox2 卵菌条形码</a></li>' +
+    '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4594904/">Sharma 等 2015 — P. halstedii 基因组</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/32237963/">Natesan 等 2020 — P. destructor 基因组</a></li>' +
+    '<li><a href="https://www.ncbi.nlm.nih.gov/datasets/taxonomy/?term=Plasmopara%20halstedii">NCBI Taxonomy — P. halstedii</a> · <a href="https://www.ncbi.nlm.nih.gov/datasets/taxonomy/?term=Peronospora%20destructor">P. destructor</a></li>' +
     '<li><a href="/agro/">OnSiteSeq Agro — 共同目录</a></li></ul>';
 
   /* ── DNA 法医画像 (identikit) ── */
@@ -9219,7 +9247,7 @@
       'botrytis-cinerea': ['Grey Mould (Botrytis cinerea)', '17 nuclear markers plus cytb G143A with intron and heteroplasmy — AMD64 RUO capsule CAPS-2026-00045, active and cloud-amd64 verified; Jetson ARM64 ahead'],
       'pythium': ['Pythium spp.', 'Root rots and damping-off — target species, differentiation from Fusarium/Rhizoctonia and resistance-marker verification'],
       'plasmopara-viticola': ['Grape Downy Mildew (Plasmopara viticola)', 'Species panel, cytb QoI/QiI/QoSI and CesA3 CAA with RefCheck — AMD64 capsule CAPS-2026-00065, active and cloud-amd64 verified; Jetson ARM64 ahead'],
-      'peronospora': ['Sunflower and Onion Downy Mildew', 'Plasmopara halstedii and Peronospora destructor — two separate packs for detection and population monitoring'],
+      'peronospora': ['Sunflower and Onion Downy Mildew', 'Two independent CAPS-150 RUO packs with RefCheck and real controls; both AMD64 images verified offline; Caps and ARM64 remain ahead'],
       'asfv': ['African Swine Fever (ASFV)', 'Research ASFV detection — p72 genotyping, CD2v/MGF deletion analysis and markers differentiating classical swine fever']
     },
     footer: {
@@ -9340,7 +9368,7 @@
       'botrytis-cinerea': ['灰霉病(灰葡萄孢)', '17 个核基因标志物及 cytb G143A,含内含子和异质性分析 — AMD64 RUO 胶囊 CAPS-2026-00045,active 且 cloud-amd64 已验证;Jetson ARM64 待构建'],
       'pythium': ['腐霉属 (Pythium spp.)', '根腐病与幼苗猝倒病 — 目标菌种、与镰刀菌/丝核菌鉴别及抗性标志物验证'],
       'plasmopara-viticola': ['葡萄霜霉病(葡萄生单轴霉)', '物种面板、cytb QoI/QiI/QoSI 和 CesA3 CAA，含 RefCheck — AMD64 胶囊 CAPS-2026-00065，active 且 cloud-amd64 verified；Jetson ARM64 待构建'],
-      'peronospora': ['向日葵和洋葱霜霉病', 'Plasmopara halstedii 与 Peronospora destructor — 两个独立的病原检测与群体监测包'],
+      'peronospora': ['向日葵和洋葱霜霉病', '两个独立的 CAPS-150 RUO 包，含 RefCheck 和真实对照；两个 AMD64 镜像均通过离线验证；Caps 和 ARM64 待完成'],
       'edge': ['OnSiteSeq Edge(现场测序一体机)', '自主软硬件一体化系统。在样本采集现场和偏远地区测序,仅供研究使用 (RUO)。arm64 架构,Nvidia Jetson AGX GPU。'],
       'agro': ['OnSiteSeq Agro(农业版)', '用于植物与农业病原体研究的 Edge 农业配置。稻瘟病流程已实现;其他方向采用独立验证的知识包。仅供研究使用 (RUO)。'],
       'desktop': ['OnSiteSeq Desktop(研究工作站)', '面向研究人员或实验室工作站的 Cockpit 流程管理系统。可独立运行,也可与 Edge 配套使用。x86 架构。'],
