@@ -3,7 +3,7 @@
 # без caps — как «В работе». Платформы: ok | demo | none.
 # После публикации капсулы: добавить caps и platforms, поправить desc на трёх языках.
 
-catalogue_version: "0.2.16"
+catalogue_version: "0.2.17"
 source_url: https://gitverse.ru/onsiteseq/onsiteseq_agro
 caps_base: https://caps.onsiteseq.io/
 
@@ -137,19 +137,20 @@ directions:
   - slug: pythium
     image: /assets/images/logo/icon_pythium.svg
     accent: "#00897b"
-    platforms: { cloud: none, edge: none }
+    caps: CAPS-2026-00069
+    platforms: { cloud: ok, edge: none }
     ru:
       title: Питиозные гнили
       latin: <em>Pythium</em> / <em>Globisporangium</em>
-      desc: CAPS-148 — три целевых вида, RefCheck и реальные положительные контроли; AMD64-образ проверен offline, Caps и ARM64 впереди.
+      desc: Три целевых вида с RefCheck и реальными положительными контролями. Облачная AMD64-капсула CAPS-2026-00069 проверена; Jetson и полевая валидация впереди.
     en:
       title: Pythium rots
       latin: <em>Pythium</em> / <em>Globisporangium</em>
-      desc: CAPS-148 — three target species with RefCheck and real positive controls; AMD64 image verified offline, Caps and ARM64 remain ahead.
+      desc: Three target species with RefCheck and real positive controls. Cloud AMD64 capsule CAPS-2026-00069 is verified; Jetson and field validation remain ahead.
     zh:
       title: 腐霉根腐病
       latin: <em>Pythium</em> / <em>Globisporangium</em>
-      desc: CAPS-148 — 三个目标物种，含 RefCheck 和真实阳性对照；AMD64 镜像已通过离线验证，Caps 和 ARM64 待完成。
+      desc: 三个目标物种，含 RefCheck 和真实阳性对照。云端 AMD64 胶囊 CAPS-2026-00069 已验证；Jetson 与田间验证待进行。
 
   - slug: plasmopara-viticola
     image: /assets/images/logo/icon_plasmopara_viticola.svg

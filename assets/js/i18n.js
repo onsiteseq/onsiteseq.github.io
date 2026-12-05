@@ -1070,10 +1070,10 @@
     '<h2>Availability</h2>' +
     tbl(['Platform', 'Status'], [
       ['<strong>Source Snakemake</strong>', 'RUO prototype: 21 scenarios, 312 states and 65 identical files in two DAG runs'],
-      ['<strong>AMD64 Docker</strong>', 'Image 0.1.0-755b7eae-cloud passed full verification with network=none and read-only input; Harbor/Caps not published'],
+      ['<strong>AMD64 Docker</strong>', 'Published image; pull by digest/immutable tag and repeated full offline verification passed'],
       ['<strong>OnSiteSeq Cockpit Edge</strong>', 'In development: ARM64 image not built on Jetson'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', 'In development'],
-      ['<strong>OnSiteSeq Cloud / Caps</strong>', 'Not published']
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00069">CAPS-2026-00069</a>: active, cloud-amd64 verified']
     ]) +
     '<h2>Target matrix</h2>' +
     tbl(['Target', 'Required versioned loci'], [
@@ -6721,10 +6721,10 @@
     '<h2>产品可用性</h2>' +
     tbl(['平台', '状态'], [
       ['<strong>源代码 Snakemake</strong>', 'RUO 原型：两次 DAG 验证 21 个场景、312 个状态和 65 个一致文件'],
-      ['<strong>AMD64 Docker</strong>', '镜像 0.1.0-755b7eae-cloud 已在 network=none 和只读输入下通过完整验证；尚未发布 Harbor/Caps'],
+      ['<strong>AMD64 Docker</strong>', '镜像已发布；按 digest/immutable 标签拉取及重复完整离线验证均已通过'],
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '开发中：尚未在 Jetson 构建 ARM64 镜像'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '开发中'],
-      ['<strong>OnSiteSeq Cloud / Caps</strong>', '尚未发布']
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00069">CAPS-2026-00069</a>：active，cloud-amd64 verified']
     ]) +
     '<h2>目标矩阵</h2>' +
     tbl(['目标', '必需的固定位点'], [
@@ -9355,7 +9355,7 @@
       'fusarium-graminearum': ['Fusarium Head Blight (Fusarium graminearum)', 'Head blight of wheat and barley — TRI genetic chemotype and resistance markers under verification'],
       'alternaria-solani': ['Early Blight (Alternaria solani)', 'SDHI alleles and structural GI/GII cytb F129L — AMD64 capsule CAPS-2026-00057, active and cloud-amd64 verified; real GI ONT and GII WT/TTA/CTC controls; Jetson ARM64 ahead'],
       'botrytis-cinerea': ['Grey Mould (Botrytis cinerea)', '17 nuclear markers plus cytb G143A with intron and heteroplasmy — AMD64 RUO capsule CAPS-2026-00045, active and cloud-amd64 verified; Jetson ARM64 ahead'],
-      'pythium': ['Pythium/Globisporangium rots', 'CAPS-148 — three target species with RefCheck and real positive controls; AMD64 image verified offline; Caps and ARM64 remain ahead'],
+      'pythium': ['Pythium/Globisporangium rots', 'Three target species with RefCheck and real positive controls — AMD64 capsule CAPS-2026-00069, active and cloud-amd64 verified; Jetson ARM64 ahead'],
       'plasmopara-viticola': ['Grape Downy Mildew (Plasmopara viticola)', 'Species panel, cytb QoI/QiI/QoSI and CesA3 CAA with RefCheck — AMD64 capsule CAPS-2026-00065, active and cloud-amd64 verified; Jetson ARM64 ahead'],
       'peronospora': ['Sunflower and Onion Downy Mildew', 'Two independent CAPS-150 RUO packs with RefCheck and real controls; both AMD64 images verified offline; Caps and ARM64 remain ahead'],
       'asfv': ['African Swine Fever (ASFV)', 'Research ASFV detection — p72 genotyping, CD2v/MGF deletion analysis and markers differentiating classical swine fever']
@@ -9478,7 +9478,7 @@
       'fusarium-graminearum': ['小麦赤霉病(禾谷镰刀菌)', '小麦和大麦赤霉病 — TRI 遗传化学型与待验证的抗性标志物'],
       'alternaria-solani': ['早疫病(茄链格孢)', 'SDHI 等位基因与 GI/GII 结构性 cytb F129L — AMD64 胶囊 CAPS-2026-00057,active 且 cloud-amd64 verified;真实 GI ONT 和 GII WT/TTA/CTC 对照;Jetson ARM64 待构建'],
       'botrytis-cinerea': ['灰霉病(灰葡萄孢)', '17 个核基因标志物及 cytb G143A,含内含子和异质性分析 — AMD64 RUO 胶囊 CAPS-2026-00045,active 且 cloud-amd64 已验证;Jetson ARM64 待构建'],
-      'pythium': ['Pythium/Globisporangium 根腐病', 'CAPS-148 — 三个目标物种，含 RefCheck 和真实阳性对照；AMD64 镜像已通过离线验证；Caps 和 ARM64 待完成'],
+      'pythium': ['Pythium/Globisporangium 根腐病', '三个目标物种，含 RefCheck 和真实阳性对照 — AMD64 胶囊 CAPS-2026-00069，active 且 cloud-amd64 verified；Jetson ARM64 待构建'],
       'plasmopara-viticola': ['葡萄霜霉病(葡萄生单轴霉)', '物种面板、cytb QoI/QiI/QoSI 和 CesA3 CAA，含 RefCheck — AMD64 胶囊 CAPS-2026-00065，active 且 cloud-amd64 verified；Jetson ARM64 待构建'],
       'peronospora': ['向日葵和洋葱霜霉病', '两个独立的 CAPS-150 RUO 包，含 RefCheck 和真实对照；两个 AMD64 镜像均通过离线验证；Caps 和 ARM64 待完成'],
       'edge': ['OnSiteSeq Edge(现场测序一体机)', '自主软硬件一体化系统。在样本采集现场和偏远地区测序,仅供研究使用 (RUO)。arm64 架构,Nvidia Jetson AGX GPU。'],

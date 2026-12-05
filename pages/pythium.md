@@ -34,10 +34,10 @@ CAPS-148 — это **не универсальный тест `Pythium spp.`**,
 | Платформа | Статус |
 | :--- | :--- |
 | **Исходный Snakemake** | RUO-прототип: 21 сценарий, 312 состояний и 65 идентичных файлов в двух DAG |
-| **AMD64 Docker** | Образ `0.1.0-755b7eae-cloud`: полный verify при `network=none` и read-only входе пройден; Harbor/Caps не опубликованы |
+| **AMD64 Docker** | Образ опубликован; pull по digest/immutable-тегу и повторный полный offline-verify пройдены |
 | **OnSiteSeq Cockpit Edge** | В разработке: ARM64-образ на Jetson не собран |
 | **OnSiteSeq Cockpit Desktop** | В разработке |
-| **OnSiteSeq Cloud / Caps** | Не опубликовано |
+| **OnSiteSeq Cloud / Caps** | **[CAPS-2026-00069](https://caps.onsiteseq.io/CAPS-2026-00069), active, cloud-amd64: verified** |
 
 ## Целевая матрица
 

@@ -481,10 +481,11 @@ farmer_entries:
     desc: 17 ядерных маркеров и cytb G143A с интроном и гетероплазмией — AMD64-капсула CAPS-2026-00045, active и cloud-amd64 verified; Jetson ARM64 впереди
     image: /assets/images/logo/icon_botrytis_cinerea.svg
 
-  - title: Питиум (Pythium spp.)
+  - title: Питиум (Pythium/Globisporangium)
     url: pythium
     accent: "#00897b"
-    desc: CAPS-148 — три целевых Pythium/Globisporangium, RefCheck и реальные положительные контроли; AMD64-образ проверен offline, Caps/ARM64 впереди
+    caps: [CAPS-2026-00069]
+    desc: Три целевых вида с RefCheck и реальными положительными контролями — AMD64-капсула CAPS-2026-00069, active и cloud-amd64 verified; Jetson ARM64 впереди
     image: /assets/images/logo/icon_pythium.svg
 
   - title: Милдью винограда (Plasmopara viticola)
