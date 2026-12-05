@@ -27,10 +27,10 @@ permalink: /phytophthora-sojae/
 | Платформа | Статус |
 | :--- | :--- |
 | **Исходный Snakemake** | RUO-прототип: 25 сценариев, 250 состояний и 102 идентичных файла в двух DAG |
-| **AMD64 Docker** | Образ собран на A4H; полный offline-verify пройден при `network=none` и read-only входе |
+| **AMD64 Docker** | Образ опубликован; pull по digest/immutable-тегу и полный offline-verify пройдены |
 | **OnSiteSeq Cockpit Edge** | В разработке: ARM64-образ на Jetson не собран |
 | **OnSiteSeq Cockpit Desktop** | В разработке |
-| **OnSiteSeq Cloud / Caps** | Не опубликовано |
+| **OnSiteSeq Cloud / Caps** | **[CAPS-2026-00063](https://caps.onsiteseq.io/CAPS-2026-00063), active, cloud-amd64: verified** |
 
 ## Видовая панель
 

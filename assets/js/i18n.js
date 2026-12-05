@@ -845,10 +845,10 @@
     '<h2>Availability</h2>' +
     tbl(['Platform', 'Status'], [
       ['<strong>Source Snakemake</strong>', 'RUO prototype: 25 scenarios, 250 states and 102 identical files in two DAG runs'],
-      ['<strong>AMD64 Docker</strong>', 'Built on A4H; full offline verification passed with network=none and read-only input'],
+      ['<strong>AMD64 Docker</strong>', 'Published image; pull by digest/immutable tag and full offline verification passed'],
       ['<strong>OnSiteSeq Cockpit Edge</strong>', 'In development: ARM64 image not built on Jetson'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', 'In development'],
-      ['<strong>OnSiteSeq Cloud / Caps</strong>', 'Not published']
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00063">CAPS-2026-00063</a>: active, cloud-amd64 verified']
     ]) +
     '<h2>Species panel</h2>' +
     '<p>The panel uses cox1, ITS, tigA and β-tub, recommended by Yang and Hong 2018, with 36 versioned GenBank references from nine groups: P. sojae, P. vignae, P. melonis, P. sansomeana, P. pisi, P. infestans, P. capsici, P. ramorum and P. cactorum.</p>' +
@@ -6386,10 +6386,10 @@
     '<h2>产品可用性</h2>' +
     tbl(['平台', '状态'], [
       ['<strong>Snakemake 源码</strong>', 'RUO 原型：两次 DAG 验证 25 个场景、250 个状态和 102 个一致文件'],
-      ['<strong>AMD64 Docker</strong>', '已在 A4H 构建；在 network=none 和只读输入下通过完整离线验证'],
+      ['<strong>AMD64 Docker</strong>', '镜像已发布；按 digest/immutable 标签拉取并通过完整离线验证'],
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '开发中：尚未在 Jetson 构建 ARM64 镜像'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '开发中'],
-      ['<strong>OnSiteSeq Cloud / Caps</strong>', '尚未发布']
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00063">CAPS-2026-00063</a>：active，cloud-amd64 verified']
     ]) +
     '<h2>物种面板</h2>' +
     '<p>面板采用 Yang 与 Hong 2018 推荐的 cox1、ITS、tigA 和 β-tub，包含九个组、36 个固定 GenBank 参考序列：大豆疫霉、P. vignae、P. melonis、P. sansomeana、P. pisi、致病疫霉、辣椒疫霉、P. ramorum 和 P. cactorum。</p>' +

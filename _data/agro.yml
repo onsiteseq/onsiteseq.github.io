@@ -3,7 +3,7 @@
 # без caps — как «В работе». Платформы: ok | demo | none.
 # После публикации капсулы: добавить caps и platforms, поправить desc на трёх языках.
 
-catalogue_version: "0.2.11"
+catalogue_version: "0.2.12"
 source_url: https://gitverse.ru/onsiteseq/onsiteseq_agro
 caps_base: https://caps.onsiteseq.io/
 
@@ -65,6 +65,8 @@ directions:
   - slug: phytophthora-sojae
     image: /assets/images/logo/icon_phytophthora_sojae.svg
     accent: "#7cb342"
+    caps: CAPS-2026-00063
+    platforms: { cloud: ok, edge: none }
     ru:
       title: Корневая гниль сои
       latin: <em>Phytophthora sojae</em>
