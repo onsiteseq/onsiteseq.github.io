@@ -190,18 +190,20 @@ directions:
   - slug: asfv
     image: /assets/images/logo/icon_asfv.svg
     accent: "#e64a19"
+    caps: CAPS-2026-00070
+    platforms: { cloud: ok, edge: none }
     ru:
       title: Африканская чума свиней
       latin: ASFV
-      desc: Отдельный ветеринарный RUO-контур — генотип по p72, делеции CD2v/MGF; на первом этапе открытые и синтетические данные.
+      desc: Исследовательская детекция, p72 I/II и строгие CD2v/MGF-наблюдения с RefCheck. Облачная AMD64-капсула CAPS-2026-00070 проверена; Jetson и полевая валидация впереди.
     en:
       title: African swine fever
       latin: ASFV
-      desc: A separate veterinary RUO track — p72 genotype, CD2v/MGF deletions; open and synthetic data at the first stage.
+      desc: Research detection, p72 I/II and strict CD2v/MGF observations with RefCheck. Cloud AMD64 capsule CAPS-2026-00070 is verified; Jetson and field validation remain ahead.
     zh:
       title: 非洲猪瘟
       latin: ASFV
-      desc: 独立的兽医 RUO 路线 — p72 基因型、CD2v/MGF 缺失;第一阶段使用公开数据与合成数据。
+      desc: 研究性检测、p72 I/II 与严格的 CD2v/MGF 观察，含 RefCheck。云端 AMD64 胶囊 CAPS-2026-00070 已验证；Jetson 与现场验证待进行。
 
   - slug: hlb
     image: /assets/images/logo/icon_hlb.svg

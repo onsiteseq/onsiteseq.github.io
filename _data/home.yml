@@ -504,6 +504,7 @@ farmer_entries:
   - title: Африканская чума свиней (АЧС, ASFV)
     url: asfv
     accent: "#e64a19"
+    caps: [CAPS-2026-00070]
     desc: CAPS-2026-00070 — исследовательская детекция ASFV, p72 I/II, строгие CD2v/MGF-наблюдения и RefCheck; Cloud AMD64 verified, без диагностики или вывода о вирулентности
     image: /assets/images/logo/icon_asfv.svg
 

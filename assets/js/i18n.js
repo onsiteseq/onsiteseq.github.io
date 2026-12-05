@@ -9363,7 +9363,7 @@
       'pythium': ['Pythium/Globisporangium rots', 'Three target species with RefCheck and real positive controls — AMD64 capsule CAPS-2026-00069, active and cloud-amd64 verified; Jetson ARM64 ahead'],
       'plasmopara-viticola': ['Grape Downy Mildew (Plasmopara viticola)', 'Species panel, cytb QoI/QiI/QoSI and CesA3 CAA with RefCheck — AMD64 capsule CAPS-2026-00065, active and cloud-amd64 verified; Jetson ARM64 ahead'],
       'peronospora': ['Sunflower and Onion Downy Mildew', 'Two independent CAPS-150 RUO packs with RefCheck and real controls; both AMD64 images verified offline; Caps and ARM64 remain ahead'],
-      'asfv': ['African Swine Fever (ASFV)', 'Research ASFV detection — p72 genotyping, CD2v/MGF deletion analysis and markers differentiating classical swine fever']
+      'asfv': ['African Swine Fever (ASFV)', 'CAPS-2026-00070 — research ASFV detection, p72 I/II and strict CD2v/MGF observations with RefCheck; Cloud AMD64 verified, no diagnosis or virulence inference']
     },
     footer: {
       'normativ': 'Want to learn about legislation supporting innovation and personalised medicine?',
@@ -9415,7 +9415,7 @@
       'Главная': '首页'
     },
     cards: {
-      'asfv': ['非洲猪瘟 (ASFV)', '研究性 ASFV 检测 — p72 基因分型、CD2v/MGF 缺失分析及经典猪瘟鉴别标志物'],
+      'asfv': ['非洲猪瘟 (ASFV)', 'CAPS-2026-00070 — 研究性 ASFV 检测、p72 I/II 与严格的 CD2v/MGF 观察，含 RefCheck；云端 AMD64 已验证，不作诊断或毒力推断'],
       'perfringens': ['气性坏疽(产气荚膜梭菌)', '引擎 A 0.6.0：纳米孔读段或现成 FASTA 组装，ANI 菌种鉴定、MLST 和 AMR。A–G 毒素分型需要读段，否则 NO-CALL。云端胶囊 CAPS-2026-00066；仅供研究，不证明基因缺失。'],
       'cdifficile': ['艰难梭菌 (C. difficile)', '艰难梭菌(Clostridioides difficile)——抗生素相关性结肠炎病原体——的耐药性与产毒能力检测。云端按菌株分析:胶囊 CAPS-2026-00026,不含毒素型。'],
       'botulinum': ['肉毒中毒 (C. botulinum)', '数小时完成 bont A–G 检测与血清分型 — 已知最剧烈的毒素;抗毒素仅在早期给药时有效'],
