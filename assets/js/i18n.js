@@ -4223,6 +4223,33 @@
     '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00050">Capsule card in the OnSiteSeq Caps registry</a></li>' +
     '<li>📄 <a href="/rwe-iptw/">Comparison with an external control arm (RWE-ATT) — sibling capsule in this section</a></li></ul>';
 
+  /* ── Survival analysis: Kaplan–Meier, Cox, RMST (CAPS-2026-00067) ── */
+  EN['/survival/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
+    '<img src="/assets/images/logo/icon_survival.svg" alt="Kaplan–Meier curves and the area under the curve up to a prespecified horizon" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>Survival Analysis: Kaplan–Meier, Cox and RMST</h1>' +
+    '<p style="font-size:1.2em;color:#555">Time-to-event comparison of two groups on individual data — the plan is approved before any effect estimate is visible</p></div><hr>' +
+    '<h2>🧭 Why it matters</h2>' +
+    '<p>Overall and progression-free survival are the main outcomes of oncology and many other trials. They are usually reduced to a single hazard ratio (HR), but an HR is meaningful only when hazards are proportional. If curves separate late or cross, it is more honest to report the difference in restricted mean survival time (RMST): how many more months free of the event up to a chosen horizon. The weak point is the choice — which method is primary, which horizon. It is easy to tune once the result is visible. The capsule fixes the plan before computing.</p><hr>' +
+    '<h2>🧬 How the capsule works</h2>' +
+    '<ul><li><strong>📥 Input:</strong> a table of participants (time, event or censoring, group, source), a data dictionary with explicit event coding, and an analysis plan: the primary method (RMST or HR) and the horizon.</li>' +
+    '<li><strong>Stage 1 — check.</strong> Format and completeness, plan and dictionary agreement, the number at risk at the horizon. No curves or estimates. A human approves the plan.</li>' +
+    '<li><strong>Stage 2 — computation</strong>, only with the key of the approved data: Kaplan–Meier curves, a Cox model with proportional-hazards diagnostics, RMST up to the horizon with the between-group difference.</li>' +
+    '<li><strong>📤 Output:</strong> <code>summary.json</code> for the AI agent, survival and number-at-risk tables, and a research-use-only (RUO) HTML report.</li></ul>' +
+    '<p>The primary method is never swapped after the results: if the plan says HR and hazards are not proportional, the answer is withheld and not replaced by RMST. A horizon without enough follow-up is neither shortened nor extrapolated.</p><hr>' +
+    '<h2>🔁 How it is validated</h2>' +
+    '<ul><li><strong>Independent implementation:</strong> RMST, its standard error, CI and p-value match the survRM2 package on 70 data sets, including censoring before the horizon.</li>' +
+    '<li><strong>Open teaching data set:</strong> Veterans\' Administration Lung Cancer (Kalbfleisch, Prentice, 1980; 137 participants) — 14 of 14 reference values.</li>' +
+    '<li><strong>Simulation under a protocol fixed in advance:</strong> 72,000 replicates with early censoring, 18 conditions. Coverage of the 95% RMST intervals 94.3–95.7%; every condition passed the preset bar (simultaneous Monte Carlo lower bound of at least 93%). False positives with no true difference are about 5%.</li></ul><hr>' +
+    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00067">CAPS-2026-00067</a>') + '<hr>' +
+    '<h2>⚖️ What the capsule does not do</h2>' +
+    '<p>It does not adjust for confounding or use covariates, and does not support competing risks, interval censoring or recurrent events. It does not verify that censoring is non-informative and never picks a horizon or method from the results. An observational comparison is an association, not a causal effect. Research use only (RUO), not a treatment recommendation.</p><hr>' +
+    '<h2>🔬 Key sources</h2>' +
+    '<ul><li>📄 <a href="https://doi.org/10.1200/JCO.2014.55.2208">Uno H et al. Moving beyond the hazard ratio in quantifying the between-group difference in survival analysis. J Clin Oncol. 2014;32:2380–2385</a></li>' +
+    '<li>📄 <a href="https://doi.org/10.1093/biomet/81.3.515">Grambsch PM, Therneau TM. Proportional hazards tests and diagnostics based on weighted residuals. Biometrika. 1994;81:515–526</a></li>' +
+    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00067">Capsule card in the OnSiteSeq Caps registry</a></li>' +
+    '<li>📄 <a href="/rwe-iptw/">External control arm (RWE-ATT)</a> and <a href="/itc/">meta-analysis and indirect comparisons (ITC)</a> — sibling capsules in this section</li></ul>';
+
   /* ── POST PAGES (layout: post — title handled by i18n-post-title) ── */
 
   /* ── ABOUT ── */
@@ -4490,6 +4517,38 @@
     '<li>📄 <a href="https://doi.org/10.1016/s0895-4356(97)00049-8">Bucher HC et al. The results of direct and indirect treatment comparisons in meta-analysis of randomized controlled trials. J Clin Epidemiol. 1997;50(6):683–691</a></li>' +
     '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00050">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
     '<li>📄 <a href="/rwe-iptw/">与外部对照组的比较 (RWE-ATT) — 本栏目中的相邻胶囊</a></li></ul>';
+
+  /* ── 生存分析 (CAPS-2026-00067) ── */
+  ZH['/survival/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
+    '<img src="/assets/images/logo/icon_survival.svg" alt="Kaplan–Meier 曲线及预设时间界限前的曲线下面积" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>生存分析:Kaplan–Meier、Cox 与 RMST</h1>' +
+    '<p style="font-size:1.2em;color:#555">基于个体数据比较两组的事件发生时间 — 在看到效应估计之前先批准分析计划</p></div><hr>' +
+    '<h2>🧭 为什么需要</h2>' +
+    '<p>总生存期和无进展生存期是肿瘤学及许多其他试验的主要结局。人们通常将其归结为单一风险比 (HR),但只有在风险成比例时 HR 才有意义。若曲线较晚分离或相互交叉,更诚实的做法是报告限制性平均生存时间 (RMST) 的差异:在所选时间界限内多出多少个月无事件时间。薄弱环节在于选择 — 哪种方法为主要方法、哪个时间界限。一旦结果可见,很容易对其进行调整。胶囊在计算之前固定计划。</p><hr>' +
+    '<h2>🧬 胶囊如何工作</h2>' +
+    '<ul><li><strong>📥 输入:</strong>参与者表(时间、事件或删失、分组、来源)、明确事件编码的数据字典,以及分析计划:主要方法(RMST 或 HR)和时间界限。</li>' +
+    '<li><strong>第一阶段 — 检查。</strong>格式与完整性、计划与字典一致性、时间界限处的风险人数。不生成曲线和估计值。计划由人批准。</li>' +
+    '<li><strong>第二阶段 — 计算</strong>,仅凭已批准数据的密钥:Kaplan–Meier 曲线、带比例风险诊断的 Cox 模型、截至时间界限的 RMST 及组间差异。</li>' +
+    '<li><strong>📤 输出:</strong>供 AI 智能体使用的 <code>summary.json</code>、生存曲线与风险人数表,以及仅供研究使用 (RUO) 的 HTML 报告。</li></ul>' +
+    '<p>主要方法绝不会根据结果替换:若计划为 HR 而风险不成比例,则保留该答案并不以 RMST 代替。随访不足的时间界限既不缩短也不外推。</p><hr>' +
+    '<h2>🔁 如何验证</h2>' +
+    '<ul><li><strong>独立实现:</strong>RMST、其标准误、置信区间和 p 值在 70 个数据集(包括时间界限之前的删失)上与 survRM2 软件包一致。</li>' +
+    '<li><strong>公开教学数据集:</strong>退伍军人管理局肺癌数据 (Kalbfleisch, Prentice, 1980;137 名参与者) — 14 个参考值中 14 个一致。</li>' +
+    '<li><strong>按预先固定方案的模拟:</strong>72,000 次含早期删失的重复、18 种条件。95% RMST 区间覆盖率 94.3–95.7%;所有条件均达到预设标准(蒙特卡罗同时下界不低于 93%)。无真实差异时假阳性约 5%。</li></ul><hr>' +
+    '<h2>📊 产品可用性</h2>' +
+    tbl(['平台', '可用状态'], [
+      ['<strong>OnSiteSeq Cockpit Edge</strong>', '🔴 不提供'],
+      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🔴 不提供'],
+      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00067">CAPS-2026-00067</a>']
+    ]) + '<hr>' +
+    '<h2>⚖️ 胶囊不做什么</h2>' +
+    '<p>不校正混杂、不使用协变量,不支持竞争风险、区间删失和复发事件。不验证删失是否非信息性,也绝不根据结果选择时间界限或方法。观察性比较只是关联,而非因果效应。仅供研究使用 (RUO),不提供治疗建议。</p><hr>' +
+    '<h2>🔬 主要来源</h2>' +
+    '<ul><li>📄 <a href="https://doi.org/10.1200/JCO.2014.55.2208">Uno H et al. Moving beyond the hazard ratio in quantifying the between-group difference in survival analysis. J Clin Oncol. 2014;32:2380–2385</a></li>' +
+    '<li>📄 <a href="https://doi.org/10.1093/biomet/81.3.515">Grambsch PM, Therneau TM. Proportional hazards tests and diagnostics based on weighted residuals. Biometrika. 1994;81:515–526</a></li>' +
+    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00067">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
+    '<li>📄 <a href="/rwe-iptw/">外部对照组 (RWE-ATT)</a> 与 <a href="/itc/">荟萃分析与间接比较 (ITC)</a> — 本栏目中的相邻胶囊</li></ul>';
 
   /* ── RWE-ATT 外部对照组 (CAPS-2026-00046) ── */
   ZH['/rwe-iptw/'] =
@@ -9195,6 +9254,7 @@
       'tuberculosis': ['Tuberculosis', 'Drug resistance and lineage determination of Mycobacterium tuberculosis. Cloud capsule CAPS-2026-00005.'],
       'rwe-iptw':     ['Comparison with an External Control Arm (RWE-ATT)', 'A single-arm trial versus real-world therapy on individual patient data: IPTW-ATT, stop flags for the AI agent, outcomes only after a human approves the design. Moreau et al. 2024 profile (teclistamab). Capsule CAPS-2026-00046.'],
       'itc':          ['Meta-Analysis and Indirect Comparisons (ITC)', 'Evidence synthesis from published data for HTA: pairwise meta-analysis, Bucher, network meta-analysis. A source for every row, stop flags for the AI agent, pooling only after a human approves the data. Capsule CAPS-2026-00050.'],
+      'survival':     ['Survival Analysis (Kaplan–Meier, Cox, RMST)', 'Time to event in two groups on individual data: Kaplan–Meier curves, Cox with a proportional-hazards check, RMST up to a prespecified horizon. The plan comes before computation; the primary method is never swapped after the results. Capsule CAPS-2026-00067.'],
       'hpv':          ['Human Papillomavirus (HPV)', 'High-risk HPV genotyping, host-genome integration status and methylation triage for cervical cancer prevention — from the root cause to the key element of prevention'],
       'cdifficile':   ['C. difficile (Clostridia)', 'Drug resistance and toxigenicity determination of Clostridioides difficile — causative agent of antibiotic-associated colitis. In the cloud, per isolate — capsule CAPS-2026-00026, toxinotype not covered.'],
       'perfringens':  ['Gas Gangrene (C. perfringens)', 'Engine A 0.6.0: nanopore reads or a ready FASTA assembly, species by ANI, MLST and AMR. Toxinotype A–G requires reads; otherwise NO-CALL. Cloud capsule CAPS-2026-00066; RUO, gene absence not proven.'],
@@ -9320,6 +9380,7 @@
       'sarscov2': ['新型冠状病毒 SARS-CoV-2', '变异株(亚型)鉴定与抗病毒药物耐药性检测'],
       'rwe-iptw': ['与外部对照组的比较 (RWE-ATT)', '基于个体患者数据比较单臂试验与真实世界治疗:IPTW-ATT、供 AI 智能体使用的停止标志,结局仅在人批准设计后计算。Moreau 等人 2024 年方案配置(特立妥单抗)。胶囊 CAPS-2026-00046。'],
       'itc': ['荟萃分析与间接比较 (ITC)', '基于已发表数据的证据综合,用于卫生技术评估:成对荟萃分析、Bucher 法、网络荟萃分析。每行附来源,供 AI 智能体使用的停止标志,仅在人批准数据后合并。胶囊 CAPS-2026-00050。'],
+      'survival': ['生存分析 (Kaplan–Meier、Cox、RMST)', '基于个体数据的两组事件发生时间:Kaplan–Meier 曲线、带比例风险检验的 Cox 模型、截至预设时间界限的 RMST。先定计划再计算;主要方法绝不根据结果替换。胶囊 CAPS-2026-00067。'],
       'taxa-screen': ['物种筛查与混合信号', '单端/双端 FASTQ 或 FASTA：初步分类谱、预期生物、人类序列、未分类比例及对照。属信号不等于物种鉴定，read 比例不等于细胞比例。仅供研究。胶囊 CAPS-2026-00053。'],
       'assembly-audit': ['已完成细菌组装的审查', '细菌分离株 FASTA：碎片化、QUAST、CheckM2 完整度/模型污染度及可选读段支持。阈值、覆盖缺口、版本和哈希均明确。N50 不等于正确性；完整度高不能证明某个基因不存在。仅供研究。胶囊 CAPS-2026-00064。'],
       'functional-enrichment': ['功能富集：ORA 与 GSEA', '带明确背景的基因列表、排序表或 rnaseq.de 结果：基于固定版本 MSigDB 2026.2 Hallmark/GO:BP/Reactome（人、小鼠）或声明的自定义基因集的 ORA 与预排序 fgsea。输出 FDR、重叠数、领先基因、ID 匹配比例、数据库版本及实际背景。物种不符、ID 大量丢失或背景错误时停止。结果是关联，不是机制。仅供研究。胶囊 CAPS-2026-00062。'],
