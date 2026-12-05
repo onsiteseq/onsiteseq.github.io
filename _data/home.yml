@@ -278,8 +278,8 @@ clostridia_entries:
   - title: Газовая гангрена (C. perfringens)
     url: perfringens
     accent: "#7e57c2"
-    caps: [CAPS-2026-00048]
-    desc: "Токсинотип A–G по семи закреплённым CDS с глубиной и NO-CALL, вид по ANI, MLST и AMR-детерминанты C. perfringens. В облаке по изоляту — капсула CAPS-2026-00048; открытая проверка CP201."
+    caps: [CAPS-2026-00066]
+    desc: "Движок А 0.6.0: нанопоровые прочтения или готовая FASTA-сборка, вид по ANI, MLST и AMR. Токсинотип A–G — только с прочтениями; без них NO-CALL. В облаке — CAPS-2026-00066; RUO, отсутствие гена не доказано."
     image: /assets/images/logo/icon_perfringens.svg
 
   - title: Ботулизм (C. botulinum)

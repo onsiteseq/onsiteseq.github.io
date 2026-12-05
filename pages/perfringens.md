@@ -29,9 +29,13 @@ permalink: /perfringens/
 | :--- | :--- |
 | **OnSiteSeq Cockpit Edge** | 🔴 Недоступно |
 | **OnSiteSeq Cockpit Desktop** | 🔴 Недоступно |
-| **OnSiteSeq Cockpit Cloud** | 🟢 **Доступно по изоляту** — [CAPS-2026-00048](https://caps.onsiteseq.io/CAPS-2026-00048), движок А 0.5.0 |
+| **OnSiteSeq Cockpit Cloud** | 🟢 **Доступно по изоляту** — [CAPS-2026-00066](https://caps.onsiteseq.io/CAPS-2026-00066), движок А 0.6.0 |
 
 ---
+
+### Готовая сборка без прочтений (0.6.0)
+
+В форме Cloud выберите `input_mode=assembly` и передайте FASTA вместе с `assembly_manifest.json` по [инструкции капсулы](https://caps.onsiteseq.io/CAPS-2026-00066). Повторная сборка не выполняется: сохраняются вид, MLST, AMR и VFDB. **Read-based токсинотип — NO-CALL, не тип A**; глубина, копии/смеси и кольцевость не установлены, локализация генов неизвестна. Имена AMR-аллелей и точечные мутации не подтверждаются. Необязательный отчёт assembly.audit привязывается по SHA-256, но даже высокая полнота не доказывает отсутствия отдельного гена.
 
 ## 🎯 Гены токсинов и токсинотип
 
@@ -80,7 +84,7 @@ permalink: /perfringens/
 
 | Компонент | Закреплённая версия |
 | :--- | :--- |
-| **Капсула в реестре** | 🟢 [CAPS-2026-00048](https://caps.onsiteseq.io/CAPS-2026-00048), движок А 0.5.0, cloud-amd64 verified |
+| **Капсула в реестре** | 🟢 [CAPS-2026-00066](https://caps.onsiteseq.io/CAPS-2026-00066), движок А 0.6.0, cloud-amd64 verified |
 | **Референс вида** | ATCC 13124 `GCF_000013285.1` |
 | **Каталог токсинов** | 1.0.0; семь CDS с версиями GenBank и SHA-256 |
 | **AMRFinderPlus** | 4.2.7; база `2026-08-07.1` |

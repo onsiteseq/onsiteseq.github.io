@@ -412,7 +412,7 @@
     tbl(['Platform', 'Status'], [
       ['<strong>OnSiteSeq Cockpit Edge</strong>', 'Dedicated capsule not published'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', 'Dedicated capsule not published'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', 'Dedicated capsule not published; broad per-isolate search is available as reusable Engine A, <a href="https://caps.onsiteseq.io/CAPS-2026-00048">CAPS-2026-00048</a>']
+      ['<strong>OnSiteSeq Cockpit Cloud</strong>', 'Dedicated capsule not published; broad per-isolate search is available as reusable Engine A, <a href="https://caps.onsiteseq.io/CAPS-2026-00066">CAPS-2026-00066</a>']
     ]) +
     '<p><em>E. coli</em> support in general Engine A means an MG1655 reference, Achtman MLST scheme and the AMRFinderPlus <code>Escherichia</code> organism setting. It is neither independent validation of a species-specific profile nor an antibiogram prediction.</p><hr>' +
     '<h2>One Capsule, Three Internal Workflows</h2>' +
@@ -420,7 +420,7 @@
     '<li><strong>B-Ecoli, the main pangenomic workflow:</strong> graphs for chromosomal loci, regulatory regions and acquired families; selection of an observed haplotype and verification against reads.</li>' +
     '<li><strong>A, supplementary broad search:</strong> assembly, species identification, MLST and AMRFinderPlus. Findings outside panel B are retained and explicitly labelled as assembly-based rather than graph-confirmed.</li>' +
     '<li><strong>Arbiter with an E. coli profile:</strong> reconciliation, no conclusion on conflict, links to source calls and a reproducible log. Agreement between engines using the same knowledge base is not independent truth.</li></ol>' +
-    '<p>Reused components are Engine A 0.5.0 (<a href="https://caps.onsiteseq.io/CAPS-2026-00048">CAPS-2026-00048</a>), graph Engine B 0.4.1 (<a href="https://caps.onsiteseq.io/CAPS-2026-00027">CAPS-2026-00027</a>) and Arbiter 0.2.1 (<a href="https://caps.onsiteseq.io/CAPS-2026-00028">CAPS-2026-00028</a>). The published B panel targets <em>Klebsiella pneumoniae</em>; changing its reference alone does not make it an <em>E. coli</em> panel.</p><hr>' +
+    '<p>Reused components are Engine A 0.6.0 (<a href="https://caps.onsiteseq.io/CAPS-2026-00066">CAPS-2026-00066</a>), graph Engine B 0.4.1 (<a href="https://caps.onsiteseq.io/CAPS-2026-00027">CAPS-2026-00027</a>) and Arbiter 0.2.1 (<a href="https://caps.onsiteseq.io/CAPS-2026-00028">CAPS-2026-00028</a>). The published B panel targets <em>Klebsiella pneumoniae</em>; changing its reference alone does not make it an <em>E. coli</em> panel.</p><hr>' +
     '<h2>Planned Profile</h2>' +
     '<p>Eight core modules define the intended first-release scope. This is a design, not an approved interpretation catalogue: every determinant-to-drug association requires a separately checked source.</p>' +
     tbl(['Module', 'Targets', 'Interpretation boundary'], [
@@ -465,7 +465,7 @@
     tbl(['平台', '状态'], [
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '专用胶囊尚未发布'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '专用胶囊尚未发布'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '专用胶囊尚未发布；可复用引擎 A <a href="https://caps.onsiteseq.io/CAPS-2026-00048">CAPS-2026-00048</a> 提供分离株广泛搜索']
+      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '专用胶囊尚未发布；可复用引擎 A <a href="https://caps.onsiteseq.io/CAPS-2026-00066">CAPS-2026-00066</a> 提供分离株广泛搜索']
     ]) +
     '<p>通用引擎 A 对大肠杆菌的支持包括 MG1655 参考、Achtman MLST 方案和 AMRFinderPlus 的 <code>Escherichia</code> 设置。这不等同于物种专用 profile 的独立验证，也不是抗生素敏感性预测。</p><hr>' +
     '<h2>一个胶囊，三条内部流程</h2>' +
@@ -473,7 +473,7 @@
     '<li><strong>B-Ecoli 主泛基因组流程：</strong>为染色体位点、调控区和获得性家族建立图，选择已观察单倍型并以读段验证。</li>' +
     '<li><strong>A 辅助广泛搜索：</strong>组装、菌种鉴定、MLST 和 AMRFinderPlus。面板 B 之外的发现会保留，并明确标为组装结果而非图确认结果。</li>' +
     '<li><strong>大肠杆菌专用仲裁器：</strong>协调证据、冲突时不作结论、链接原始判定并保存可复现日志。共用知识库的两个引擎一致，不构成独立真值。</li></ol>' +
-    '<p>复用组件为引擎 A 0.5.0（<a href="https://caps.onsiteseq.io/CAPS-2026-00048">CAPS-2026-00048</a>）、图引擎 B 0.4.1（<a href="https://caps.onsiteseq.io/CAPS-2026-00027">CAPS-2026-00027</a>）和仲裁器 0.2.1（<a href="https://caps.onsiteseq.io/CAPS-2026-00028">CAPS-2026-00028</a>）。已发布的 B 面板针对肺炎克雷伯菌，仅更换参考不能将其变为大肠杆菌面板。</p><hr>' +
+    '<p>复用组件为引擎 A 0.6.0（<a href="https://caps.onsiteseq.io/CAPS-2026-00066">CAPS-2026-00066</a>）、图引擎 B 0.4.1（<a href="https://caps.onsiteseq.io/CAPS-2026-00027">CAPS-2026-00027</a>）和仲裁器 0.2.1（<a href="https://caps.onsiteseq.io/CAPS-2026-00028">CAPS-2026-00028</a>）。已发布的 B 面板针对肺炎克雷伯菌，仅更换参考不能将其变为大肠杆菌面板。</p><hr>' +
     '<h2>计划的 profile</h2>' +
     '<p>八个核心模块界定首个版本的范围。这是设计方案，并非已批准的解释目录；每项“决定因子—药物”关联都必须有独立核查的来源。</p>' +
     tbl(['模块', '目标', '解释边界'], [
@@ -3331,7 +3331,8 @@
     '<p>The pipeline assembles the genome de novo, identifies the species against a pinned ANI panel, performs MLST and searches for acquired resistance genes. For <em>C. perfringens</em>, seven toxin genes are also measured directly from reads: the report includes depth and completeness of every CDS, not only a hit in the assembly.</p>' +
     '<ul><li><strong>📥 Input:</strong> Nanopore <code>FASTQ</code> from <strong>one isolate</strong> or a positive blood culture with a single organism. High Accuracy basecalling is recommended. Direct wound, stool and other mixed clinical specimens are not supported.</li>' +
     '<li><strong>📤 Output:</strong> <code>summary.json</code>, a research-use-only (RUO) HTML report and a technical QC report. S/I/R categories and treatment regimens are not assigned.</li></ul><hr>' +
-    av('none', 'none', '🟢 <strong>Available per isolate</strong> — <a href="https://caps.onsiteseq.io/CAPS-2026-00048">CAPS-2026-00048</a>, Engine A 0.5.0') + '<hr>' +
+    av('none', 'none', '🟢 <strong>Available per isolate</strong> — <a href="https://caps.onsiteseq.io/CAPS-2026-00066">CAPS-2026-00066</a>, Engine A 0.6.0') + '<hr>' +
+    '<h3>Ready assembly without reads (0.6.0)</h3><p>Select <code>input_mode=assembly</code> in Cloud and provide FASTA with <code>assembly_manifest.json</code>; no reassembly is performed. Species, MLST, AMR and VFDB remain available. Read-based toxinotype is <strong>NO-CALL, not type A</strong>; read depth, copy/mixture evidence, circularity and gene location are unknown. AMR allele names and point mutations are not authorized. Optional assembly.audit evidence is SHA-bound, but completeness never proves absence of a specific gene. See <a href="https://caps.onsiteseq.io/CAPS-2026-00066">capsule instructions</a>.</p>' +
     '<h2>🎯 Toxin genes and toxinotype</h2>' +
     tbl(['Gene', 'Toxin', 'Significance'], [
       ['<strong>cpa / plc</strong>', 'α-toxin (phospholipase C)', 'Required for types A–G'],
@@ -3363,7 +3364,7 @@
     '<p>The pinned AMRFinderPlus database has no <code>Clostridium_perfringens</code> organism option, so species-specific resistance mutations are not claimed. The report lists mechanisms and partial-gene warnings; it does not replace phenotypic susceptibility testing or recommend empirical therapy.</p><hr>' +
     '<h2>⚙️ Versions and verification</h2>' +
     tbl(['Component', 'Pinned version'], [
-      ['<strong>Capsule in the registry</strong>', '🟢 <a href="https://caps.onsiteseq.io/CAPS-2026-00048">CAPS-2026-00048</a>, Engine A 0.5.0, cloud-amd64 verified'],
+      ['<strong>Capsule in the registry</strong>', '🟢 <a href="https://caps.onsiteseq.io/CAPS-2026-00066">CAPS-2026-00066</a>, Engine A 0.6.0, cloud-amd64 verified'],
       ['<strong>Species reference</strong>', 'ATCC 13124 <code>GCF_000013285.1</code>'],
       ['<strong>Toxin catalogue</strong>', '1.0.0; seven CDS with GenBank versions and SHA-256'],
       ['<strong>AMRFinderPlus</strong>', '4.2.7; database <code>2026-08-07.1</code>'],
@@ -5196,8 +5197,9 @@
     tbl(['平台', '可用状态'], [
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '🔴 不可用'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🔴 不可用'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用于分离株</strong> — <a href="https://caps.onsiteseq.io/CAPS-2026-00048">CAPS-2026-00048</a>,引擎 A 0.5.0']
+      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用于分离株</strong> — <a href="https://caps.onsiteseq.io/CAPS-2026-00066">CAPS-2026-00066</a>,引擎 A 0.6.0']
     ]) + '<hr>' +
+    '<h3>无读段的现成组装（0.6.0）</h3><p>在 Cloud 中选择 <code>input_mode=assembly</code>，提交 FASTA 和 <code>assembly_manifest.json</code>，不重复组装。保留菌种、MLST、AMR 和 VFDB 分析；基于读段的毒素分型为 <strong>NO-CALL，而非 A 型</strong>。深度、拷贝/混合证据、环状状态和基因定位未知，不确认 AMR 等位基因名称或点突变。可选 assembly.audit 报告按 SHA 绑定，但完整度不能证明特定基因缺失。见<a href="https://caps.onsiteseq.io/CAPS-2026-00066">胶囊说明</a>。</p>' +
     '<h2>🎯 毒素基因与毒素分型</h2>' +
     tbl(['基因', '毒素', '意义'], [
       ['<strong>cpa / plc</strong>', 'α-毒素(磷脂酶 C)', 'A–G 型均需'],
@@ -5229,7 +5231,7 @@
     '<p>锁定的 AMRFinderPlus 数据库没有 <code>Clostridium_perfringens</code> 物种选项,因此不声明该物种特异性耐药点突变。报告列出机制和基因不完整警告,不替代表型药敏试验,也不推荐经验性治疗。</p><hr>' +
     '<h2>⚙️ 版本与验证</h2>' +
     tbl(['组件', '锁定版本'], [
-      ['<strong>注册表中的胶囊</strong>', '🟢 <a href="https://caps.onsiteseq.io/CAPS-2026-00048">CAPS-2026-00048</a>,引擎 A 0.5.0,cloud-amd64 已验证'],
+      ['<strong>注册表中的胶囊</strong>', '🟢 <a href="https://caps.onsiteseq.io/CAPS-2026-00066">CAPS-2026-00066</a>,引擎 A 0.6.0,cloud-amd64 已验证'],
       ['<strong>物种参考基因组</strong>', 'ATCC 13124 <code>GCF_000013285.1</code>'],
       ['<strong>毒素目录</strong>', '1.0.0;七个 CDS,含 GenBank 版本与 SHA-256'],
       ['<strong>AMRFinderPlus</strong>', '4.2.7;数据库 <code>2026-08-07.1</code>'],
@@ -9195,7 +9197,7 @@
       'itc':          ['Meta-Analysis and Indirect Comparisons (ITC)', 'Evidence synthesis from published data for HTA: pairwise meta-analysis, Bucher, network meta-analysis. A source for every row, stop flags for the AI agent, pooling only after a human approves the data. Capsule CAPS-2026-00050.'],
       'hpv':          ['Human Papillomavirus (HPV)', 'High-risk HPV genotyping, host-genome integration status and methylation triage for cervical cancer prevention — from the root cause to the key element of prevention'],
       'cdifficile':   ['C. difficile (Clostridia)', 'Drug resistance and toxigenicity determination of Clostridioides difficile — causative agent of antibiotic-associated colitis. In the cloud, per isolate — capsule CAPS-2026-00026, toxinotype not covered.'],
-      'perfringens':  ['Gas Gangrene (C. perfringens)', 'Toxinotype A–G from seven pinned CDS with depth and NO-CALL, species by ANI, MLST and AMR determinants. Cloud capsule CAPS-2026-00048 per isolate; open CP201 technical check.'],
+      'perfringens':  ['Gas Gangrene (C. perfringens)', 'Engine A 0.6.0: nanopore reads or a ready FASTA assembly, species by ANI, MLST and AMR. Toxinotype A–G requires reads; otherwise NO-CALL. Cloud capsule CAPS-2026-00066; RUO, gene absence not proven.'],
       'botulinum':    ['Botulism (C. botulinum)', 'bont A–G detection and serotyping in hours — the most potent toxin known; antitoxin works only when given early'],
       'sordellii':    ['Toxic Shock (P. sordellii & C. septicum)', 'Shock without fever after childbirth and spontaneous gangrene as a marker of occult cancer — tcsL/tcsH and csa detection from blood and tissue in hours'],
       'novyi':        ['C. novyi-NT Oncolytic', 'Oncolytic clostridia — genomic QC of the therapeutic strain and monitoring of spore germination in the hypoxic tumour core'],
@@ -9301,7 +9303,7 @@
     },
     cards: {
       'asfv': ['非洲猪瘟 (ASFV)', '研究性 ASFV 检测 — p72 基因分型、CD2v/MGF 缺失分析及经典猪瘟鉴别标志物'],
-      'perfringens': ['气性坏疽(产气荚膜梭菌)', '基于七个锁定 CDS 的 A–G 毒素分型,含深度与 NO-CALL;ANI 菌种鉴定、MLST 和 AMR 决定因子。云端分离株胶囊 CAPS-2026-00048;开放 CP201 技术验证。'],
+      'perfringens': ['气性坏疽(产气荚膜梭菌)', '引擎 A 0.6.0：纳米孔读段或现成 FASTA 组装，ANI 菌种鉴定、MLST 和 AMR。A–G 毒素分型需要读段，否则 NO-CALL。云端胶囊 CAPS-2026-00066；仅供研究，不证明基因缺失。'],
       'cdifficile': ['艰难梭菌 (C. difficile)', '艰难梭菌(Clostridioides difficile)——抗生素相关性结肠炎病原体——的耐药性与产毒能力检测。云端按菌株分析:胶囊 CAPS-2026-00026,不含毒素型。'],
       'botulinum': ['肉毒中毒 (C. botulinum)', '数小时完成 bont A–G 检测与血清分型 — 已知最剧烈的毒素;抗毒素仅在早期给药时有效'],
       'sordellii': ['中毒性休克 (P. sordellii 与 C. septicum)', '产后无发热休克与作为隐匿癌症标志的自发性坏疽 — 数小时内从血液和组织检测 tcsL/tcsH 与 csa'],
