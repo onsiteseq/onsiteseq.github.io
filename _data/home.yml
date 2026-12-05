@@ -85,6 +85,13 @@ clinstat_entries:
     image: /assets/images/logo/icon_survival.svg
 
 service_entries:
+  - title: Контроль длинных прочтений
+    url: longreads-qc
+    accent: "#4d7c0f"
+    caps: [CAPS-2026-00068]
+    desc: "Длинные прочтения → выход, длины, N50 и номинальное Q до и после заданной вами фильтрации chopper, NanoPlot. Прибор объявляется явно и не подставляет порогов; калибровка Q не устанавливается. Условное постоянное Q выявляется. RUO. Капсула CAPS-2026-00068."
+    image: /assets/images/logo/icon_cloud.svg
+
   - title: Аудит готовой бактериальной сборки
     url: assembly-audit
     accent: "#0f766e"
