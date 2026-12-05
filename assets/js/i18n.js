@@ -744,52 +744,6 @@
     '<li>📄 <a href="https://www.wwarn.org/">WWARN — Worldwide Antimalarial Resistance Network</a></li>' +
     '<li>📄 <a href="https://plasmodb.org/">PlasmoDB — Plasmodium genomics resource</a></li></ul>';
 
-  /* ── ASFV (Африканская чума свиней) ── */
-  EN['/asfv/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_asfv.svg" alt="African swine fever virus (ASFV)" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>African Swine Fever — ASFV</h1>' +
-    '<p style="font-size:1.2em;color:#555">Research analysis of open and synthetic sequences: ASFV, p72 I/II and CD2v/MGF genomic observations</p></div><hr>' +
-    '<p><strong>RUO. Research use only. Not veterinary diagnosis. No ASFV signal does not exclude infection. No quarantine, treatment or culling recommendations are produced.</strong></p>' +
-    '<h2>Implemented in CAPS-151</h2>' +
-    '<p>The capsule maps <code>FASTQ</code> reads with minimap2 against a versioned four-genome knowledge pack. It does not confirm animal disease and does not replace official laboratory diagnostics. No live pathogen work was performed.</p>' +
-    '<ul><li><strong>ASFV sequence support:</strong> B646L/p72 or the additional E183L and CP204L markers with explicit depth and breadth thresholds.</li>' +
-    '<li><strong>p72:</strong> historical genotype <strong>I, II or UNRESOLVED</strong> only, using a 478 bp C-terminal B646L window. This is not a universal genotype, biotype or whole-genome recombinant call.</li>' +
-    '<li><strong>CD2v/EP402R and MGF:</strong> sequence observations relative to Georgia 2007/1 <code>NC_044959.2</code>, restricted to well-supported p72 II data.</li>' +
-    '<li><strong>Differential controls:</strong> CSFV Alfort/187 and PCV2; their signals are not standalone diagnoses. <strong>I177L is not called.</strong></li></ul>' +
-    '<p><strong>Input:</strong> <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>; <code>map-ont</code> by default, <code>sr</code> for short reads and <code>map-pb</code> for PacBio. Field matrices are not validated.</p>' +
-    '<p><strong>Output:</strong> JSON with coverage, votes, junction evidence and limitations; HTML in <code>results/archive/</code>.</p><hr>' +
-    '<h2>A deletion is not missing coverage</h2>' +
-    '<p><code>DELETION_CANDIDATE_RUO</code> requires sufficient coverage of both flanks, absent core coverage and at least three independent junction/split-read observations. Dropout without junction evidence remains <strong>NO-CALL</strong>. Residual core coverage together with junctions produces <strong>REVIEW_REQUIRED</strong>.</p>' +
-    '<p>A CD2v/MGF deletion is <strong>not interpreted as attenuation, low virulence or vaccine origin</strong>. Borca et al. showed that CD2v deletion in the Georgia background does not necessarily reduce virulence.</p><hr>' +
-    '<h2>Versioned references and verification</h2>' +
-    tbl(['Record', 'Role'], [
-      ['ASFV Georgia 2007/1 <code>NC_044959.2</code>', 'p72 II, markers and CD2v/MGF coordinates'],
-      ['ASFV BA71V <code>NC_001659.2</code>', 'Historical p72 I and additional markers'],
-      ['CSFV Alfort/187 <code>NC_038912.1</code>', 'Differential control'],
-      ['PCV2 <code>NC_005148.1</code>', 'Non-target viral control']
-    ]) +
-    '<ul><li>FASTA records match GenBank ORIGIN; URLs and SHA256 are fixed in the pack manifest.</li>' +
-    '<li><strong>RefCheck 0.3.0:</strong> 4 genomes, 22 checks, zero mismatch/not_found; a deliberately wrong base is rejected with exit code 1.</li>' +
-    '<li>Two read-only DAGs: <strong>14 scenarios, 345 states and 44 byte-identical files</strong>.</li>' +
-    '<li>Independent open genomes Estonia <code>LS478113.1</code> and Benin <code>AM712239.1</code>, absent from the pack, produced expected p72 II and I calls on deterministic simulated reads.</li></ul>' +
-    '<p>Open controls are <strong>reference-derived synthetic reads</strong>, not real SRA runs or field samples. They do not estimate analytical sensitivity, specificity or diagnostic accuracy. Thresholds were not relaxed.</p><hr>' +
-    '<h2>Product availability</h2>' +
-    tbl(['Platform', 'Status'], [
-      ['<strong>Snakemake source</strong>', 'RUO prototype; full verify and open reference-derived controls'],
-      ['<strong>AMD64 Docker</strong>', 'Published to Harbor; pull by digest and full network=none/read-only verify repeated'],
-      ['<strong>OnSiteSeq Cockpit Edge</strong>', 'In development: ARM64 Jetson image not built'],
-      ['<strong>OnSiteSeq Cockpit Desktop</strong>', 'In development'],
-      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00070">CAPS-2026-00070</a>: active, cloud-amd64 verified']
-    ]) + '<hr>' +
-    '<h2>Sources</h2>' +
-    '<ul><li>📄 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11512349/">O’Donnell et al. 2024 — full-length B646L sequencing</a></li>' +
-    '<li>📄 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10675559/">Spinard et al. 2023 — limitations of p72 genotyping</a></li>' +
-    '<li>📄 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6965178/">Borca et al. 2020 — CD2v deletion and Georgia virulence</a></li>' +
-    '<li>📄 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9521421/">Wang et al. 2022 — B646L/CD2v/MGF360-14L markers</a></li>' +
-    '<li>📄 <a href="https://www.woah.org/en/disease/african-swine-fever/">WOAH — African Swine Fever</a></li>' +
-    '<li>📄 <a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">OnSiteSeq Agro repository</a></li></ul>';
-
   /* ── phytophthora-infestans ── */
   EN['/phytophthora-infestans/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
@@ -4613,52 +4567,6 @@
     '<ul><li>📄 <a href="https://doi.org/10.1007/s12325-023-02738-0">Moreau P et al. Comparative Effectiveness of Teclistamab Versus Real-World Physician\'s Choice of Therapy in LocoMMotion and MoMMent. Adv Ther. 2024;41(2):696–715</a></li>' +
     '<li>📄 <a href="https://doi.org/10.1080/00273171.2011.568786">Austin PC. An Introduction to Propensity Score Methods for Reducing the Effects of Confounding in Observational Studies. Multivariate Behav Res. 2011</a></li>' +
     '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00046">OnSiteSeq Caps 注册表中的胶囊卡片</a></li></ul>';
-
-  /* ── ASFV 非洲猪瘟 ── */
-  ZH['/asfv/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_asfv.svg" alt="非洲猪瘟病毒 (ASFV)" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>非洲猪瘟 — ASFV</h1>' +
-    '<p style="font-size:1.2em;color:#555">开放与合成序列的研究分析:ASFV、p72 I/II 及 CD2v/MGF 基因组观察</p></div><hr>' +
-    '<p><strong>仅供研究使用 (RUO)。不用于兽医诊断。未检出信号不能排除感染。系统不提供隔离、处理或扑杀建议。</strong></p>' +
-    '<h2>CAPS-151 已实现的功能</h2>' +
-    '<p>胶囊使用 minimap2 将 <code>FASTQ</code> 读段映射到四个基因组的版本化知识包。它不能确认动物患病,也不能替代官方实验室诊断;未进行任何活病原体实验。</p>' +
-    '<ul><li><strong>ASFV 序列支持:</strong> 根据 B646L/p72,或附加 E183L 与 CP204L 标志物,并采用明确的深度与覆盖度阈值。</li>' +
-    '<li><strong>p72:</strong> 仅报告历史基因型 <strong>I、II 或 UNRESOLVED</strong>,使用 B646L C 端 478 bp 窗口;不判定全部基因型、生物型或全基因组重组来源。</li>' +
-    '<li><strong>CD2v/EP402R 与 MGF:</strong> 仅在 p72 II 证据充分时,相对于 Georgia 2007/1 <code>NC_044959.2</code> 报告序列观察。</li>' +
-    '<li><strong>鉴别对照:</strong> CSFV Alfort/187 与 PCV2;其信号不构成独立诊断。<strong>不检测 I177L。</strong></li></ul>' +
-    '<p><strong>输入:</strong> <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>;默认 <code>map-ont</code>,短读段使用 <code>sr</code>,PacBio 使用 <code>map-pb</code>。现场样本基质尚未验证。</p>' +
-    '<p><strong>输出:</strong> 包含覆盖度、投票、连接证据与限制的 JSON;HTML 位于 <code>results/archive/</code>。</p><hr>' +
-    '<h2>缺失不等于没有覆盖</h2>' +
-    '<p><code>DELETION_CANDIDATE_RUO</code> 必须同时满足:两侧 flank 覆盖充分、core 覆盖缺失,以及至少三条独立 junction/split-read 证据。没有连接证据的覆盖丢失仍为 <strong>NO-CALL</strong>;连接证据与残余 core 覆盖并存则为 <strong>REVIEW_REQUIRED</strong>。</p>' +
-    '<p>CD2v/MGF 缺失<strong>不会被解释为毒力减弱、低毒力或疫苗来源</strong>。Borca 等人的研究表明,Georgia 遗传背景中的 CD2v 缺失不一定降低毒力。</p><hr>' +
-    '<h2>版本化参考与验证</h2>' +
-    tbl(['记录', '用途'], [
-      ['ASFV Georgia 2007/1 <code>NC_044959.2</code>', 'p72 II、标志物及 CD2v/MGF 坐标'],
-      ['ASFV BA71V <code>NC_001659.2</code>', '历史 p72 I 与附加标志物'],
-      ['CSFV Alfort/187 <code>NC_038912.1</code>', '鉴别对照'],
-      ['PCV2 <code>NC_005148.1</code>', '非目标病毒对照']
-    ]) +
-    '<ul><li>FASTA 已与 GenBank ORIGIN 核对;URL 与 SHA256 固定于包清单。</li>' +
-    '<li><strong>RefCheck 0.3.0:</strong> 4 个基因组、22 项检查,无 mismatch/not_found;故意错误的碱基以退出码 1 被拒绝。</li>' +
-    '<li>两个只读输入 DAG:<strong>14 个场景、345 项状态、44 个逐字节一致文件</strong>。</li>' +
-    '<li>不在包内的独立开放基因组 Estonia <code>LS478113.1</code> 与 Benin <code>AM712239.1</code> 在确定性模拟读段上分别得到预期的 p72 II 与 I。</li></ul>' +
-    '<p>开放对照是<strong>由参考序列生成的模拟读段</strong>,不是真实 SRA 运行或现场样本,不能用于估计分析灵敏度、特异度或诊断准确性。阈值未放宽。</p><hr>' +
-    '<h2>产品可用性</h2>' +
-    tbl(['平台', '状态'], [
-      ['<strong>Snakemake 源码</strong>', 'RUO 原型;完整 verify 与开放参考衍生对照'],
-      ['<strong>AMD64 Docker</strong>', '已发布到 Harbor;已按 digest 拉取并重复完整 network=none/只读输入验证'],
-      ['<strong>OnSiteSeq Cockpit Edge</strong>', '开发中:尚未构建 ARM64 Jetson 镜像'],
-      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '开发中'],
-      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00070">CAPS-2026-00070</a>:active,cloud-amd64 verified']
-    ]) + '<hr>' +
-    '<h2>参考来源</h2>' +
-    '<ul><li>📄 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11512349/">O’Donnell 等,2024 — 全长 B646L 测序</a></li>' +
-    '<li>📄 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10675559/">Spinard 等,2023 — p72 基因分型的限制</a></li>' +
-    '<li>📄 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6965178/">Borca 等,2020 — CD2v 缺失与 Georgia 毒力</a></li>' +
-    '<li>📄 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9521421/">Wang 等,2022 — B646L/CD2v/MGF360-14L 标志物</a></li>' +
-    '<li>📄 <a href="https://www.woah.org/en/disease/african-swine-fever/">WOAH — 非洲猪瘟</a></li>' +
-    '<li>📄 <a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">OnSiteSeq Agro 仓库</a></li></ul>';
 
   /* ── HBV 乙型肝炎 ── */
   ZH['/hbv/'] =
@@ -9363,7 +9271,6 @@
       'pythium': ['Pythium/Globisporangium rots', 'Three target species with RefCheck and real positive controls — AMD64 capsule CAPS-2026-00069, active and cloud-amd64 verified; Jetson ARM64 ahead'],
       'plasmopara-viticola': ['Grape Downy Mildew (Plasmopara viticola)', 'Species panel, cytb QoI/QiI/QoSI and CesA3 CAA with RefCheck — AMD64 capsule CAPS-2026-00065, active and cloud-amd64 verified; Jetson ARM64 ahead'],
       'peronospora': ['Sunflower and Onion Downy Mildew', 'Two independent CAPS-150 RUO packs with RefCheck and real controls; both AMD64 images verified offline; Caps and ARM64 remain ahead'],
-      'asfv': ['African Swine Fever (ASFV)', 'CAPS-2026-00070 — research ASFV detection, p72 I/II and strict CD2v/MGF observations with RefCheck; Cloud AMD64 verified, no diagnosis or virulence inference']
     },
     footer: {
       'normativ': 'Want to learn about legislation supporting innovation and personalised medicine?',
@@ -9415,7 +9322,6 @@
       'Главная': '首页'
     },
     cards: {
-      'asfv': ['非洲猪瘟 (ASFV)', 'CAPS-2026-00070 — 研究性 ASFV 检测、p72 I/II 与严格的 CD2v/MGF 观察，含 RefCheck；云端 AMD64 已验证，不作诊断或毒力推断'],
       'perfringens': ['气性坏疽(产气荚膜梭菌)', '引擎 A 0.6.0：纳米孔读段或现成 FASTA 组装，ANI 菌种鉴定、MLST 和 AMR。A–G 毒素分型需要读段，否则 NO-CALL。云端胶囊 CAPS-2026-00066；仅供研究，不证明基因缺失。'],
       'cdifficile': ['艰难梭菌 (C. difficile)', '艰难梭菌(Clostridioides difficile)——抗生素相关性结肠炎病原体——的耐药性与产毒能力检测。云端按菌株分析:胶囊 CAPS-2026-00026,不含毒素型。'],
       'botulinum': ['肉毒中毒 (C. botulinum)', '数小时完成 bont A–G 检测与血清分型 — 已知最剧烈的毒素;抗毒素仅在早期给药时有效'],

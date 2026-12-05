@@ -187,24 +187,6 @@ directions:
       latin: <em>Plasmopara halstedii</em> · <em>Peronospora destructor</em>
       desc: 两个独立的 CAPS-150 RUO 原型，含 RefCheck 和真实对照；两个 AMD64 镜像均通过离线验证，Caps 和 ARM64 待完成。
 
-  - slug: asfv
-    image: /assets/images/logo/icon_asfv.svg
-    accent: "#e64a19"
-    caps: CAPS-2026-00070
-    platforms: { cloud: ok, edge: none }
-    ru:
-      title: Африканская чума свиней
-      latin: ASFV
-      desc: Исследовательская детекция, p72 I/II и строгие CD2v/MGF-наблюдения с RefCheck. Облачная AMD64-капсула CAPS-2026-00070 проверена; Jetson и полевая валидация впереди.
-    en:
-      title: African swine fever
-      latin: ASFV
-      desc: Research detection, p72 I/II and strict CD2v/MGF observations with RefCheck. Cloud AMD64 capsule CAPS-2026-00070 is verified; Jetson and field validation remain ahead.
-    zh:
-      title: 非洲猪瘟
-      latin: ASFV
-      desc: 研究性检测、p72 I/II 与严格的 CD2v/MGF 观察，含 RefCheck。云端 AMD64 胶囊 CAPS-2026-00070 已验证；Jetson 与现场验证待进行。
-
   - slug: hlb
     image: /assets/images/logo/icon_hlb.svg
     accent: "#f57c00"
@@ -296,7 +278,7 @@ ui:
         text: AMD64-капсула CAPS-2026-00045 опубликована. RefCheck, офлайн-проверка и проверка по опубликованному digest пройдены.
       - state: next
         title: Следующие пакеты
-        text: FOL, фузариоз колоса и ранний ожог опубликованы; далее — оомицеты и Liberibacter. ASFV — отдельным ветеринарным RUO-контуром. Допуск в Agro — только после проверки пакета, контролей и офлайн-запуска.
+        text: FOL, фузариоз колоса и ранний ожог опубликованы; далее — оомицеты и Liberibacter. Допуск в Agro — только после проверки пакета, контролей и офлайн-запуска.
     source_label: Исходный код и машиночитаемый каталог
     ruo: RUO — только для научных исследований. Не для диагностики и не для автоматического назначения обработок.
 
@@ -374,7 +356,7 @@ ui:
         text: AMD64 capsule CAPS-2026-00045 published. RefCheck, the offline check and the check against the published digest passed.
       - state: next
         title: Next packs
-        text: FOL, Fusarium head blight and early blight are published; oomycetes and Liberibacter follow. ASFV remains a separate veterinary RUO track. Admission to Agro only after the pack, controls and offline run are checked.
+        text: FOL, Fusarium head blight and early blight are published; oomycetes and Liberibacter follow. Admission to Agro only after the pack, controls and offline run are checked.
     source_label: Source code and machine-readable catalogue
     ruo: RUO — research use only. Not for diagnosis or automatic treatment recommendations.
 
@@ -452,6 +434,6 @@ ui:
         text: AMD64 胶囊 CAPS-2026-00045 已发布。RefCheck、离线检查及按已发布 digest 的检查均已通过。
       - state: next
         title: 后续知识包
-        text: FOL、禾谷镰刀菌与早疫病已发布；后续为卵菌与韧皮部杆菌。ASFV 仍为独立的兽医 RUO 路线。只有在知识包、对照与离线运行检查通过后才纳入 Agro。
+        text: FOL、禾谷镰刀菌与早疫病已发布；后续为卵菌与韧皮部杆菌。只有在知识包、对照与离线运行检查通过后才纳入 Agro。
     source_label: 源代码与机器可读目录
     ruo: RUO — 仅供科研使用。不用于诊断,也不用于自动推荐处理方案。
