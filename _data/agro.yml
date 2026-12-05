@@ -173,19 +173,20 @@ directions:
   - slug: peronospora
     image: /assets/images/logo/icon_peronospora.svg
     accent: "#e0a100"
-    platforms: { cloud: none, edge: none }
+    caps: CAPS-2026-00071
+    platforms: { cloud: ok, edge: none }
     ru:
       title: Ложная мучнистая роса подсолнечника и лука
       latin: <em>Plasmopara halstedii</em> · <em>Peronospora destructor</em>
-      desc: Два независимых RUO-прототипа CAPS-150 с RefCheck и реальными контролями; оба AMD64-образа проверены offline, Caps и ARM64 впереди.
+      desc: Две независимые капсулы CAPS-2026-00071/00072 с RefCheck и консервативными реальными контролями; Cloud AMD64 verified, независимые таргетированные положительные контроли и ARM64 впереди.
     en:
       title: Sunflower and onion downy mildew
       latin: <em>Plasmopara halstedii</em> · <em>Peronospora destructor</em>
-      desc: Two independent CAPS-150 RUO prototypes with RefCheck and real controls; both AMD64 images verified offline, Caps and ARM64 remain ahead.
+      desc: Two independent CAPS-2026-00071/00072 capsules with RefCheck and conservative real controls; Cloud AMD64 verified, independent targeted positive controls and ARM64 remain ahead.
     zh:
       title: 向日葵与洋葱霜霉病
       latin: <em>Plasmopara halstedii</em> · <em>Peronospora destructor</em>
-      desc: 两个独立的 CAPS-150 RUO 原型，含 RefCheck 和真实对照；两个 AMD64 镜像均通过离线验证，Caps 和 ARM64 待完成。
+      desc: 两个独立胶囊 CAPS-2026-00071/00072，含 RefCheck 和保守真实对照；云端 AMD64 已验证，独立靶向阳性对照与 ARM64 待完成。
 
   - slug: hlb
     image: /assets/images/logo/icon_hlb.svg

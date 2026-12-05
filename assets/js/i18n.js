@@ -1123,10 +1123,10 @@
     '<h2>Availability</h2>' +
     tbl(['Platform', 'Status'], [
       ['<strong>Source Snakemake</strong>', 'Two RUO prototypes; each verifies 14 scenarios, 336 states and 44 identical files'],
-      ['<strong>AMD64 Docker</strong>', 'Two separate images passed full A4H verification with network=none and read-only input; Harbor/Caps not published'],
+      ['<strong>AMD64 Docker</strong>', 'Both images published to Harbor; pull by digest and repeated network=none/read-only verify passed'],
       ['<strong>OnSiteSeq Cockpit Edge</strong>', 'In development: ARM64 images not built on Jetson'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', 'In development'],
-      ['<strong>OnSiteSeq Cloud / Caps</strong>', 'Not published']
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00071">CAPS-2026-00071</a> P. halstedii and <a href="https://caps.onsiteseq.io/CAPS-2026-00072">CAPS-2026-00072</a> P. destructor; both active, cloud-amd64 verified']
     ]) +
     '<h2>Two independent reference sets</h2>' +
     tbl(['Pack', 'Required versioned loci'], [
@@ -1143,6 +1143,10 @@
     '<h2>Public data</h2>' +
     '<p>Six real executions are recorded in <code>peronospora_common/public_controls.json</code> with input SHA256. P. halstedii SRR12618193 and PacBio SRR24893994 require review in both packs; the PacBio input supports cox2/ITS, but cox1 is AMBIGUOUS and ypt1 is NO-CALL. P. destructor WGA SRR14921214 has strong target ITS, but cox1 selects P. humuli and cox2/nad9-cob are NO-CALL.</p>' +
     '<p><strong>No public input received SPECIES_SUPPORTED_RUO.</strong> These are controls of incomplete or conflicting data, not proof of pathogen absence or a sensitivity estimate. Thresholds were not lowered.</p>' +
+    '<h2>Independent CAPS-236 audit</h2>' +
+    '<p>The audit does not import production <code>allele_votes.py</code>. The 36 references were tiled into <strong>454 exact reads</strong> on both strands at 150/300/800 bp, yielding <strong>108 marker/preset records and zero cross-group assignments per pack</strong>. Short P. halstedii cox1/cox2 reads can be cross-locus ambiguous and are discarded rather than assigned to another species. All P. destructor target loci have self-rate 1.0.</p>' +
+    '<p>Six real libraries produced <strong>12 conservative cross-pack results</strong>, all NO-CALL/AMBIGUOUS. Qc52 and Qc9 contain high-identity non-target cox1 reads despite strong target ITS and insufficient mitochondrial loci. DAOM 54452 has <em>Senecio suaveolens</em> as its host and is not a clean positive control for the sunflower pathogen.</p>' +
+    '<p><strong>Analytical code and thresholds remain unchanged.</strong> Independent targeted positive controls with known species, host and coverage of all required loci are still necessary. Methods, SHA256 and JSON are stored in <code>peronospora_common/audit/</code>.</p>' +
     '<h2>Code and primary sources</h2><ul>' +
     '<li><a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">OnSiteSeq Agro repository</a></li>' +
     '<li><a href="https://pubmed.ncbi.nlm.nih.gov/25728598/">Choi et al. 2015 — cox1/cox2 oomycete barcodes</a></li>' +
@@ -6728,10 +6732,10 @@
     '<h2>产品可用性</h2>' +
     tbl(['平台', '状态'], [
       ['<strong>源代码 Snakemake</strong>', '两个 RUO 原型；各验证 14 个场景、336 个状态和 44 个一致文件'],
-      ['<strong>AMD64 Docker</strong>', '两个独立镜像已在 A4H 通过完整离线验证；尚未发布 Harbor/Caps'],
+      ['<strong>AMD64 Docker</strong>', '两个镜像均已发布到 Harbor；已按 digest 拉取并重复 network=none/只读输入验证'],
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '开发中：尚未在 Jetson 构建 ARM64 镜像'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '开发中'],
-      ['<strong>OnSiteSeq Cloud / Caps</strong>', '尚未发布']
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00071">CAPS-2026-00071</a> P. halstedii 与 <a href="https://caps.onsiteseq.io/CAPS-2026-00072">CAPS-2026-00072</a> P. destructor；均为 active，cloud-amd64 verified']
     ]) +
     '<h2>两套独立参考序列</h2>' +
     tbl(['包', '必需的固定位点'], [
@@ -6748,6 +6752,10 @@
     '<h2>公开数据</h2>' +
     '<p>六次真实运行及输入 SHA256 保存于 <code>peronospora_common/public_controls.json</code>。P. halstedii SRR12618193 和 PacBio SRR24893994 在两个包中均需复核；PacBio 的 cox2/ITS 有支持，但 cox1 为 AMBIGUOUS、ypt1 为 NO-CALL。P. destructor WGA SRR14921214 的目标 ITS 很强，但 cox1 选择 P. humuli，cox2/nad9-cob 为 NO-CALL。</p>' +
     '<p><strong>没有公开输入获得 SPECIES_SUPPORTED_RUO。</strong>这些是不完整或冲突数据的对照，不证明病原缺失，也不构成灵敏度评估。未降低任何阈值。</p>' +
+    '<h2>CAPS-236 独立审计</h2>' +
+    '<p>审计不导入生产 <code>allele_votes.py</code>。36 个参考序列被切分为双链 150/300/800 bp 的 <strong>454 条精确读段</strong>，每个包得到 <strong>108 个标志物/预设记录，跨物种组分配为零</strong>。P. halstedii 短 cox1/cox2 读段可能在位点间不明确并被丢弃，而不会分配给其他物种。P. destructor 所有目标位点自分配率为 1.0。</p>' +
+    '<p>六个真实文库产生 <strong>12 个保守交叉包结果</strong>，均为 NO-CALL/AMBIGUOUS。Qc52 和 Qc9 含高一致性非目标 cox1 读段，目标 ITS 强但线粒体位点不足。DAOM 54452 的宿主为 <em>Senecio suaveolens</em>，不是向日葵病原的纯阳性对照。</p>' +
+    '<p><strong>分析代码和阈值保持不变。</strong>仍需已知物种、宿主且覆盖所有必需位点的独立靶向阳性对照。方法、SHA256 和 JSON 保存于 <code>peronospora_common/audit/</code>。</p>' +
     '<h2>代码与原始文献</h2><ul>' +
     '<li><a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">OnSiteSeq Agro 仓库</a></li>' +
     '<li><a href="https://pubmed.ncbi.nlm.nih.gov/25728598/">Choi 等 2015 — cox1/cox2 卵菌条形码</a></li>' +
@@ -9270,7 +9278,7 @@
       'botrytis-cinerea': ['Grey Mould (Botrytis cinerea)', '17 nuclear markers plus cytb G143A with intron and heteroplasmy — AMD64 RUO capsule CAPS-2026-00045, active and cloud-amd64 verified; Jetson ARM64 ahead'],
       'pythium': ['Pythium/Globisporangium rots', 'Three target species with RefCheck and real positive controls — AMD64 capsule CAPS-2026-00069, active and cloud-amd64 verified; Jetson ARM64 ahead'],
       'plasmopara-viticola': ['Grape Downy Mildew (Plasmopara viticola)', 'Species panel, cytb QoI/QiI/QoSI and CesA3 CAA with RefCheck — AMD64 capsule CAPS-2026-00065, active and cloud-amd64 verified; Jetson ARM64 ahead'],
-      'peronospora': ['Sunflower and Onion Downy Mildew', 'Two independent CAPS-150 RUO packs with RefCheck and real controls; both AMD64 images verified offline; Caps and ARM64 remain ahead'],
+      'peronospora': ['Sunflower and Onion Downy Mildew', 'Two independent CAPS-2026-00071/00072 RUO capsules with RefCheck and conservative real controls; Cloud AMD64 verified, independent targeted positive controls and ARM64 remain ahead'],
     },
     footer: {
       'normativ': 'Want to learn about legislation supporting innovation and personalised medicine?',
@@ -9391,7 +9399,7 @@
       'botrytis-cinerea': ['灰霉病(灰葡萄孢)', '17 个核基因标志物及 cytb G143A,含内含子和异质性分析 — AMD64 RUO 胶囊 CAPS-2026-00045,active 且 cloud-amd64 已验证;Jetson ARM64 待构建'],
       'pythium': ['Pythium/Globisporangium 根腐病', '三个目标物种，含 RefCheck 和真实阳性对照 — AMD64 胶囊 CAPS-2026-00069，active 且 cloud-amd64 verified；Jetson ARM64 待构建'],
       'plasmopara-viticola': ['葡萄霜霉病(葡萄生单轴霉)', '物种面板、cytb QoI/QiI/QoSI 和 CesA3 CAA，含 RefCheck — AMD64 胶囊 CAPS-2026-00065，active 且 cloud-amd64 verified；Jetson ARM64 待构建'],
-      'peronospora': ['向日葵和洋葱霜霉病', '两个独立的 CAPS-150 RUO 包，含 RefCheck 和真实对照；两个 AMD64 镜像均通过离线验证；Caps 和 ARM64 待完成'],
+      'peronospora': ['向日葵和洋葱霜霉病', '两个独立 RUO 胶囊 CAPS-2026-00071/00072，含 RefCheck 和保守真实对照；云端 AMD64 已验证，独立靶向阳性对照与 ARM64 待完成'],
       'edge': ['OnSiteSeq Edge(现场测序一体机)', '自主软硬件一体化系统。在样本采集现场和偏远地区测序,仅供研究使用 (RUO)。arm64 架构,Nvidia Jetson AGX GPU。'],
       'agro': ['OnSiteSeq Agro(农业版)', '用于植物与农业病原体研究的 Edge 农业配置。稻瘟病流程已实现;其他方向采用独立验证的知识包。仅供研究使用 (RUO)。'],
       'desktop': ['OnSiteSeq Desktop(研究工作站)', '面向研究人员或实验室工作站的 Cockpit 流程管理系统。可独立运行,也可与 Edge 配套使用。x86 架构。'],

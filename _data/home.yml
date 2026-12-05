@@ -498,7 +498,8 @@ farmer_entries:
   - title: Ложная мучнистая роса подсолнечника и лука
     url: peronospora
     accent: "#e0a100"
-    desc: CAPS-150 — два независимых RUO-пакета для подсолнечника и лука, RefCheck и реальные контроли; оба AMD64-образа проверены offline, Caps/ARM64 впереди
+    caps: [CAPS-2026-00071, CAPS-2026-00072]
+    desc: Две независимые RUO-капсулы CAPS-2026-00071/00072 с RefCheck и консервативными реальными контролями; Cloud AMD64 verified, независимые таргетированные положительные контроли и ARM64 впереди
     image: /assets/images/logo/icon_peronospora.svg
 
   - title: Хуанлунбин цитрусовых (HLB)
