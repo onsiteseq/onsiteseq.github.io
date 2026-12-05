@@ -744,47 +744,6 @@
     '<li>📄 <a href="https://www.wwarn.org/">WWARN — Worldwide Antimalarial Resistance Network</a></li>' +
     '<li>📄 <a href="https://plasmodb.org/">PlasmoDB — Plasmodium genomics resource</a></li></ul>';
 
-  /* ── ASFV (Африканская чума свиней) ── */
-  EN['/asfv/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_asfv.svg" alt="African swine fever virus (ASFV)" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>African Swine Fever — ASFV</h1>' +
-    '<p style="font-size:1.2em;color:#555">On-site detection at the farm gate (RUO): genotyping, low-virulence deletion variants, differentiation from classical swine fever</p></div><hr>' +
-    '<h2>🧬 Pipeline Description</h2>' +
-    '<p><strong>African swine fever virus (ASFV)</strong> is a large enveloped DNA virus of the <em>Asfarviridae</em> family (genome 170–190 kb) causing acute haemorrhagic fever in domestic pigs with lethality up to <strong>100%</strong>. It does not infect humans, but economically it is the most devastating veterinary pathogen of the decade: the 2018–2019 epizootic in China wiped out roughly 40% of the world\'s largest pig herd. With no widely available vaccine, protection rests entirely on early detection and farm biosecurity.</p>' +
-    '<p>Our pipeline performs nanopore sequencing right on the farm or in a veterinary laboratory: confirmation of ASFV DNA, genotyping by the <em>p72</em> gene (<em>B646L</em>) and — critical for the current epizootic situation — <strong>detection of low-virulence deletion variants</strong> (Δ<em>CD2v</em>, Δ<em>MGF360/505</em>) that spread across China in 2020–2021 and mimic chronic infections, defeating routine monitoring approaches.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: EDTA blood, spleen, lymph nodes, tonsils; equipment swabs, feed, drinking water.</li>' +
-    '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — ASFV DNA detection, <em>p72</em> genotype, <em>CD2v</em>/<em>MGF</em>/<em>I177L</em> deletion status, differentiation from classical swine fever (CSF).</li></ul><hr>' +
-    '<h2>🧭 Baltimore Class: I — dsDNA, double-stranded DNA</h2>' +
-    '<p>Class I comprises double-stranded DNA viruses: transcription follows the cellular path familiar to the cell — DNA → mRNA. ASFV is one of the giants of this class: its <strong>170–190 kb</strong> genome encodes 150–200 of its own proteins, including its own DNA polymerase, repair enzymes and RNA polymerase. Unlike most DNA viruses, ASFV replicates <strong>in the cytoplasm</strong> of the infected cell — the virus builds "viral factories" there that barely depend on the host nuclear machinery. A large DNA genome with its own replication apparatus tolerates deletions of entire gene blocks: this is exactly how <strong>low-virulence deletion variants</strong> arise (Δ<em>CD2v</em>, Δ<em>MGF360/505</em>), whose detection is a key task of the pipeline.</p>' +
-    tbl(['Class', 'Genome', 'Replication Strategy', 'Examples'], [
-      ['<strong>I</strong>', '<strong>dsDNA</strong>', '<strong>DNA → mRNA (like the host cell)</strong>', '<strong>Herpesviruses, adenoviruses, smallpox, ASFV</strong>'],
-      ['II', 'ssDNA (+)', 'Via a dsDNA intermediate', 'Parvoviruses'],
-      ['III', 'dsRNA', 'RdRp transcribes from dsRNA', 'Rotaviruses'],
-      ['IV', '(+)ssRNA', 'Genome = mRNA, immediate translation', 'SARS-CoV-2, hepatitis C'],
-      ['V', '(−)ssRNA', 'First the (+)strand is synthesised (RdRp)', 'Influenza, SFTS, rabies'],
-      ['VI', '(+)ssRNA-RT', 'Reverse transcriptase: RNA → DNA', 'HIV, retroviruses'],
-      ['VII', 'dsDNA-RT', 'Reverse transcription via an RNA intermediate', 'Hepatitis B']
-    ]) + '<hr>' +
-    av('dev', 'dev', 'none') + '<hr>' +
-    '<h2>🎯 Key Markers</h2>' +
-    tbl(['Marker', 'Significance'], [
-      ['<strong>B646L (p72)</strong>', 'Major capsid protein — ASFV genotyping (24 known genotypes; <strong>genotype II</strong> circulates in Eurasia)'],
-      ['<strong>E402R (CD2v)</strong>', 'Deletion → loss of hemadsorption; marker of low-virulence "vaccine-like" variants (China, 2020–2021)'],
-      ['<strong>MGF360 / MGF505</strong>', 'Multigene-family deletions → attenuation, chronic course, evasion of monitoring'],
-      ['<strong>I177L</strong>', 'Deletion in the ASFV-G-ΔI177L vaccine strain — marker of vaccine-like origin of an isolate'],
-      ['<strong>CSFV (E2, 5\'UTR)</strong>', 'Differential diagnosis with classical swine fever — clinically indistinguishable at early stages']
-    ]) + '<hr>' +
-    '<h2>🌍 Global Context</h2>' +
-    '<ul><li><strong>China, 2018–2019</strong> — the epizootic destroyed ~40% of the herd (over 100 million pigs) in the country producing about half of the world\'s pork; the largest livestock catastrophe in history. The virus continues to circulate in the region.</li>' +
-    '<li><strong>Low-virulence variants (2020–2021)</strong> — isolates with <em>CD2v</em>/<em>MGF</em> deletions cause chronic, low-symptom disease; some are linked to unlicensed "vaccine" strains. Their detection requires genomic methods, not single-locus PCR alone.</li>' +
-    '<li><strong>Vaccines</strong> — Vietnam licensed live attenuated vaccines (2022–2023) with restricted use; no globally available vaccine exists, so early detection and quarantine remain the basis of control.</li>' +
-    '<li><strong>Russia</strong> — regular outbreaks in backyard farms and industrial complexes; official surveillance by Rosselkhoznadzor and FGBI "ARRIAH".</li></ul><hr>' +
-    '<h2>🔬 Sources</h2>' +
-    '<ul><li>📄 <a href="https://www.woah.org/en/disease/african-swine-fever/">WOAH — African Swine Fever</a></li>' +
-    '<li>📄 <a href="https://www.fao.org/animal-health/situation-updates/ASF/en">FAO — EMPRES: global ASF situation updates</a></li>' +
-    '<li>📄 <a href="https://www.ncbi.nlm.nih.gov/datasets/taxonomy/10497/">NCBI — African swine fever virus genomes</a></li></ul>';
-
   /* ── phytophthora-infestans ── */
   EN['/phytophthora-infestans/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
@@ -1058,31 +1017,49 @@
   /* ── pythium ── */
   EN['/pythium/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_pythium.svg" alt="Pythium spp." style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>Root Rots and Damping-Off — Pythium spp.</h1>' +
-    '<p style="font-size:1.2em;color:#555">Metagenomic differentiation of seedling root rots — <em>Pythium</em> versus <em>Rhizoctonia</em> and <em>Fusarium</em></p></div><hr>' +
-    '<h2>🧬 Pipeline Description</h2>' +
-    '<p><em>Pythium spp.</em> are oomycetes (not true fungi) — the causal agents of root rots and damping-off of seedlings and young plants, the main cause of losses in greenhouse and nursery production. Like all oomycetes, <em>Pythium</em> is <strong>insensitive to azoles and most "antifungal" fungicides</strong>: only oomycete-specific compounds work — mefenoxam/metalaxyl, ethaboxam, propamocarb, cyazofamid. A wrong diagnosis means treating with a product that is guaranteed to be ineffective.</p>' +
-    '<p>Our pipeline performs <strong>metagenomic nanopore sequencing</strong> (mNGS) of seedling roots and substrate. With the similar symptoms of root rots, substrate metagenomics is the only way to reliably distinguish <em>Pythium</em> from <em>Rhizoctonia</em> and <em>Fusarium</em> in a single assay, without multi-day culturing. Along with species identification, the agronomist receives a <strong>fungicide resistance profile</strong>.</p>' +
-    '<ul><li><strong>📥 Input:</strong> raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: seedling and young-plant root homogenate, substrate, soil wash.</li>' +
-    '<li><strong>📤 Output:</strong> A research-use-only (RUO) HTML report for the agronomist — detected pathogens, quantitative abundance, fungicide resistance profile.</li></ul><hr>' +
-    av('dev', 'dev', 'none') + '<hr>' +
-    '<h2>🎯 Fungicide Resistance Markers</h2>' +
-    tbl(['Gene', 'Mutations', 'Fungicide (class)'], [
-      ['<strong>—</strong> (polygenic resistance)', 'Population polymorphisms', 'Mefenoxam / Metalaxyl (phenylamides)'],
-      ['<strong>CesA3</strong> (cellulose synthase)', 'Point substitutions', 'CAA fungicides'],
-      ['<strong>—</strong> (intrinsic insensitivity)', 'Absence of the target (ergosterol)', 'Azoles / DMI — ineffective against oomycetes']
-    ]) + '<hr>' +
-    '<h2>🌍 Global Context</h2>' +
-    '<ul><li><strong>Greenhouses and nurseries</strong> — damping-off can destroy up to 100% of seedlings in an outbreak within a few days.</li>' +
-    '<li><strong>Mefenoxam resistance</strong> — resistant populations of <em>P. irregulare</em> and <em>P. ultimum</em> are widespread in operations with regular phenylamide use.</li>' +
-    '<li><strong>Similar symptoms</strong> — root rots caused by <em>Pythium</em>, <em>Rhizoctonia</em>, and <em>Fusarium</em> are visually indistinguishable yet require different protection.</li>' +
-    '<li><strong>Oomycetes ≠ fungi</strong> — standard "antifungal" products (azoles) do not work against <em>Pythium</em>; correct diagnosis saves treatments.</li></ul><hr>' +
-    '<h2>🔬 Sources</h2>' +
-    '<ul><li>📄 <a href="https://www.frac.info/">FRAC — Fungicide Resistance Action Committee</a></li>' +
-    '<li>📄 <a href="http://www.phi-base.org/">PHI-base — Pathogen-Host Interactions database</a></li>' +
-    '<li>📄 <a href="https://unite.ut.ee/">UNITE — ITS barcoding database for fungi and oomycetes</a></li>' +
-    '<li>📄 <a href="https://www.ncbi.nlm.nih.gov/taxonomy">NCBI Taxonomy — Pythium</a></li></ul>';
+    '<img src="/assets/images/logo/icon_pythium.svg" alt="Pythium/Globisporangium" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>Pythium Root Rots and Damping-Off</h1>' +
+    '<p style="font-size:1.2em;color:#555">Three Pythium/Globisporangium targets with RefCheck and real positive controls</p></div><hr>' +
+    '<h2>Prototype description</h2>' +
+    '<p>CAPS-148 is not a universal Pythium spp. test. It is a research panel for Pythium aphanidermatum, Globisporangium irregulare (Pythium irregulare) and Globisporangium ultimum (Pythium ultimum). Each read selects one best locus before group voting. No race, clade, mefenoxam-resistance, field-phenotype or fungicide call is made.</p>' +
+    '<img src="/assets/images/diagrams/pythium_flow.svg" alt="FASTQ, one best locus per read, RefCheck, votes, one target and final JSON/HTML" style="display:block;max-width:100%;height:auto;margin:1.5rem auto">' +
+    '<ul><li><strong>Input:</strong> <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>; <code>map-ont</code> by default, <code>sr</code> for Illumina/Ion Torrent/454 and <code>map-pb</code> for PacBio.</li>' +
+    '<li><strong>Output:</strong> target status, locus votes, QC and limitations in JSON; HTML in <code>results/archive/</code>.</li></ul>' +
+    '<p><strong>RUO. Research use only. Not for diagnosis or automatic fungicide selection.</strong></p>' +
+    '<h2>Availability</h2>' +
+    tbl(['Platform', 'Status'], [
+      ['<strong>Source Snakemake</strong>', 'RUO prototype: 21 scenarios, 312 states and 65 identical files in two DAG runs'],
+      ['<strong>AMD64 Docker</strong>', 'Published image; pull by digest/immutable tag and repeated full offline verification passed'],
+      ['<strong>OnSiteSeq Cockpit Edge</strong>', 'In development: ARM64 image not built on Jetson'],
+      ['<strong>OnSiteSeq Cockpit Desktop</strong>', 'In development'],
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00069">CAPS-2026-00069</a>: active, cloud-amd64 verified']
+    ]) +
+    '<h2>Target matrix</h2>' +
+    tbl(['Target', 'Required versioned loci'], [
+      ['<strong>P. aphanidermatum</strong>', 'cox1 QB310293.1; cox2 QB310295.1; ITS QB283046.1; ypt1 KJ755135.1'],
+      ['<strong>G. irregulare</strong>', 'cox1 LC944854.1; cox2 OL332026.1; ITS PZ885055.1; no ypt1 substitution'],
+      ['<strong>G. ultimum</strong>', 'cox1 LC944874.1; cox2 PV009301.1; ITS QB033578.1; ypt1 KJ755180.1']
+    ]) +
+    '<p>The 58 records include non-target P. oligandrum, P. periplocum and P. dissotocum, other oomycetes, Fusarium, Rhizoctonia and host ITS controls.</p>' +
+    '<h2>Calling rules</h2>' +
+    '<p>Thresholds are aligned query ≥80, identity ≥0.75, score margin ≥4, at least 10 votes, winner fraction ≥0.60 and margin ≥0.20. A read is discarded if its best two loci have a smaller margin, preventing homologous cox1/cox2 double voting. PYTHIUM_TARGET_SUPPORTED_RUO requires exactly one target with PASS at all required loci. Missing data gives INSUFFICIENT_DATA; mixtures, conflicts or non-target signals give SPECIES_REVIEW_REQUIRED.</p>' +
+    '<h2>RefCheck and reproducibility</h2>' +
+    '<ul><li><strong>Actual RefCheck 0.3.0 runs in every DAG: PASS across 58 records, 80 checks, 0 mismatch, 0 not_found.</strong> A wrong KJ755135.1 base is rejected with exit code 1.</li>' +
+    '<li>For codon_start=1 the first annotated protein residue is checked. Partial CDS records with codon_start=2/3 receive base-level checks only.</li>' +
+    '<li>Two complete read-only DAG runs verify 21 scenarios, 312 states and 65 byte-identical files.</li></ul>' +
+    '<h2>Real positive controls</h2>' +
+    tbl(['Target', 'Public input', 'Result'], [
+      ['<strong>P. aphanidermatum</strong>', 'SRR234645 + SRR234646, 454 WGS, 1,966,810 reads', 'Supported: cox1/cox2/ITS and ypt1=10'],
+      ['<strong>G. irregulare</strong>', 'SRR12618207, MiSeq WGS, 361,118 reads', 'Supported: cox1/cox2/ITS; ypt1 not required'],
+      ['<strong>G. ultimum</strong>', 'SRR042493, 454 WGS, 469,415 reads', 'Supported: cox1/cox2/ITS and ypt1=12']
+    ]) +
+    '<p>Individual P. aphanidermatum libraries have only 3 and 7 ypt1 votes; G. ultimum SRR042494/SRR042495 have 4 and 7. They remain REVIEW, with no threshold reduction. The combined P. aphanidermatum input is not independent isolate validation. SHA256 and all seven real executions are stored in <code>pythium/public_controls.json</code>. This is not a limit-of-detection or field-sensitivity estimate.</p>' +
+    '<h2>Code and primary sources</h2><ul>' +
+    '<li><a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">OnSiteSeq Agro repository</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/25728598/">Choi et al. 2015 — cox1/cox2 oomycete barcodes</a></li>' +
+    '<li><a href="https://www.ncbi.nlm.nih.gov/nuccore/KJ755135.1">KJ755135.1</a> · <a href="https://www.ncbi.nlm.nih.gov/nuccore/KJ755180.1">KJ755180.1</a></li>' +
+    '<li><a href="https://www.ncbi.nlm.nih.gov/sra/SRR12618207">SRR12618207</a> · <a href="https://www.ncbi.nlm.nih.gov/sra/SRR042493">SRR042493</a></li>' +
+    '<li><a href="/agro/">OnSiteSeq Agro — shared catalogue</a></li></ul>';
 
   /* ── plasmopara-viticola ── */
   EN['/plasmopara-viticola/'] =
@@ -4591,52 +4568,6 @@
     '<li>📄 <a href="https://doi.org/10.1080/00273171.2011.568786">Austin PC. An Introduction to Propensity Score Methods for Reducing the Effects of Confounding in Observational Studies. Multivariate Behav Res. 2011</a></li>' +
     '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00046">OnSiteSeq Caps 注册表中的胶囊卡片</a></li></ul>';
 
-  /* ── ASFV 非洲猪瘟 ── */
-  ZH['/asfv/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_asfv.svg" alt="非洲猪瘟病毒 (ASFV)" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>非洲猪瘟 — ASFV</h1>' +
-    '<p style="font-size:1.2em;color:#555">猪场门口现场检测 (RUO):基因分型、低毒力缺失变异株、与经典猪瘟鉴别</p></div><hr>' +
-    '<h2>🧬 流程说明</h2>' +
-    '<p><strong>非洲猪瘟病毒 (ASFV)</strong> 是非洲猪瘟病毒科 (Asfarviridae) 的大型有囊膜 DNA 病毒(基因组 170–190 kb),引起家猪急性出血热,致死率高达 <strong>100%</strong>。该病毒不感染人,但却是近十年来经济破坏力最强的兽医病原体:2018–2019 年中国的疫情摧毁了全球最大养猪业约 40% 的存栏。由于尚无广泛可用的疫苗,防控完全依赖早期检测与猪场生物安全。</p>' +
-    '<p>我们的流程在猪场或兽医实验室现场进行纳米孔测序:确认 ASFV DNA、基于 <em>p72</em> 基因 (<em>B646L</em>) 进行基因分型,并——对当前疫情形势至关重要——<strong>检测低毒力缺失变异株</strong> (Δ<em>CD2v</em>、Δ<em>MGF360/505</em>)。这类变异株 2020–2021 年在中国扩散,表现为慢性感染,令常规监测手段失效。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:EDTA 抗凝血、脾脏、淋巴结、扁桃体;设备拭子、饲料、饮水。</li>' +
-    '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — ASFV DNA 检测结果、<em>p72</em> 基因型、<em>CD2v</em>/<em>MGF</em>/<em>I177L</em> 缺失状态、与经典猪瘟 (CSF) 的鉴别。</li></ul><hr>' +
-    '<h2>🧭 巴尔的摩分类:I — 双链DNA</h2>' +
-    '<p>I 类为双链DNA基因组病毒:转录沿细胞熟悉的路径 DNA → mRNA 进行。ASFV 是该类中的"巨人"之一:170–190 kb 的基因组编码 150–200 种自身蛋白,包括自身的 DNA 聚合酶、修复酶和 RNA 聚合酶。与大多数 DNA 病毒不同,ASFV 在感染细胞的细胞质中复制 —— 病毒在那里构建几乎不依赖宿主细胞核机器的"病毒工厂"。携带自身复制装置的大型 DNA 基因组可以容忍整个基因块的缺失:<strong>低毒力缺失变异株</strong>(Δ<em>CD2v</em>、Δ<em>MGF360/505</em>)正是这样产生的,而检测它们正是流程的关键任务。</p>' +
-    tbl(['类别', '基因组', '复制策略', '示例'], [
-      ['<strong>I</strong>', '<strong>双链DNA</strong>', '<strong>DNA → mRNA(与宿主细胞相同)</strong>', '<strong>疱疹病毒、腺病毒、天花、非洲猪瘟</strong>'],
-      ['II', '单链DNA(+)', '经双链DNA中间体', '细小病毒'],
-      ['III', '双链RNA', 'RdRp 从双链RNA转录', '轮状病毒'],
-      ['IV', '正链ssRNA', '基因组即 mRNA,直接翻译', 'SARS-CoV-2、丙型肝炎'],
-      ['V', '负链ssRNA', '先合成(+)链(RdRp)', '流感、SFTS、狂犬病'],
-      ['VI', '正链ssRNA-逆转录', '逆转录酶:RNA → DNA', 'HIV、逆转录病毒'],
-      ['VII', '双链DNA-逆转录', '经RNA中间体逆转录', '乙型肝炎']
-    ]) + '<hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    tbl(['平台', '可用状态'], [
-      ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🔴 不可用']
-    ]) + '<hr>' +
-    '<h2>🎯 关键分子标志物</h2>' +
-    tbl(['标志物', '意义'], [
-      ['<strong>B646L (p72)</strong>', '主要衣壳蛋白 — ASFV 基因分型(已知 24 个基因型;欧亚地区流行 <strong>II 型</strong>)'],
-      ['<strong>E402R (CD2v)</strong>', '缺失 → 红细胞吸附丧失;低毒力"类疫苗"变异株标志(中国,2020–2021)'],
-      ['<strong>MGF360 / MGF505</strong>', '多基因家族缺失 → 毒力减弱、慢性经过、逃避监测'],
-      ['<strong>I177L</strong>', '疫苗株 ASFV-G-ΔI177L 的缺失 — 分离株类疫苗来源的标志'],
-      ['<strong>CSFV (E2, 5\'UTR)</strong>', '与经典猪瘟的鉴别诊断 — 早期临床症状无法区分']
-    ]) + '<hr>' +
-    '<h2>🌍 全球背景</h2>' +
-    '<ul><li><strong>中国,2018–2019</strong> — 疫情摧毁了约 40% 的存栏(超过 1 亿头),而该国产量约占全球猪肉一半,是历史上最大的畜牧业灾难。病毒至今仍在该地区流行。</li>' +
-    '<li><strong>低毒力变异株 (2020–2021)</strong> — 携带 <em>CD2v</em>/<em>MGF</em> 缺失的分离株引起慢性、低症状病程;部分与非法"疫苗"株有关。检测它们需要基因组方法,而非单一位点 PCR。</li>' +
-    '<li><strong>疫苗</strong> — 越南于 2022–2023 年批准了限制性使用的减毒活疫苗;全球尚无广泛可用的疫苗,因此早期检测与隔离仍是防控基础。</li>' +
-    '<li><strong>俄罗斯</strong> — 散养户与工业化猪场均有定期疫情暴发;由俄罗斯联邦动植物卫生监督局 (Rosselkhoznadzor) 和全俄动物健康中心 (ARRIAH) 负责官方监测。</li></ul><hr>' +
-    '<h2>🔬 参考来源</h2>' +
-    '<ul><li>📄 <a href="https://www.woah.org/en/disease/african-swine-fever/">WOAH — 非洲猪瘟</a></li>' +
-    '<li>📄 <a href="https://www.fao.org/animal-health/situation-updates/ASF/en">FAO — EMPRES:全球非洲猪瘟疫情动态</a></li>' +
-    '<li>📄 <a href="https://www.ncbi.nlm.nih.gov/datasets/taxonomy/10497/">NCBI — 非洲猪瘟病毒基因组</a></li></ul>';
-
   /* ── HBV 乙型肝炎 ── */
   ZH['/hbv/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
@@ -6691,36 +6622,49 @@
   /* ── 腐霉根腐病与猝倒病 (pythium) ── */
   ZH['/pythium/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_pythium.svg" alt="腐霉属 (Pythium spp.)" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>根腐病与猝倒病 — 腐霉属 Pythium spp.</h1>' +
-    '<p style="font-size:1.2em;color:#555">幼苗根腐病的宏基因组鉴别 — 腐霉属与丝核菌属、镰刀菌属的区分</p></div><hr>' +
-    '<h2>🧬 流程说明</h2>' +
-    '<p>腐霉属 (<em>Pythium spp.</em>) 为卵菌(并非真正的真菌)— 是幼苗和幼株根腐病与猝倒病的病原,温室和苗圃生产损失的首要原因。与所有卵菌一样,腐霉<strong>对唑类和大多数"抗真菌"杀菌剂不敏感</strong>:只有卵菌特异性药剂有效 — 精甲霜灵/甲霜灵、ethaboxam、霜霉威、氰霜唑。诊断错误就意味着使用注定无效的药剂。</p>' +
-    '<p>我们的流程对幼苗根系和栽培基质进行<strong>宏基因组纳米孔测序</strong> (mNGS)。在根腐病症状相似的情况下,基质宏基因组学是在一次检测中可靠区分腐霉属与丝核菌属、镰刀菌属的唯一方法,无需多日培养。除物种鉴定外,农艺师还将获得<strong>杀菌剂抗性谱</strong>。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:幼苗与幼株根系匀浆、栽培基质、土壤洗液。</li>' +
-    '<li><strong>📤 输出:</strong> 面向农艺师的仅供研究使用 (RUO) HTML 报告 — 检出的病原、定量丰度、杀菌剂抗性谱。</li></ul><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    tbl(['平台', '可用状态'], [
-      ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🔴 不可用']
-    ]) + '<hr>' +
-    '<h2>🎯 杀菌剂抗性标志物</h2>' +
-    tbl(['基因', '突变', '杀菌剂(类别)'], [
-      ['<strong>—</strong>(多基因抗性)', '群体多态性', '精甲霜灵 / 甲霜灵(苯基酰胺类)'],
-      ['<strong>CesA3</strong>(纤维素合酶)', '点突变', 'CAA 杀菌剂'],
-      ['<strong>—</strong>(固有不敏感)', '缺乏靶标(麦角甾醇)', '唑类 / DMI — 对卵菌无效']
-    ]) + '<hr>' +
-    '<h2>🌍 全球背景</h2>' +
-    '<ul><li><strong>温室与苗圃</strong> — 猝倒病暴发时可在数天内摧毁多达 100% 的幼苗。</li>' +
-    '<li><strong>精甲霜灵抗性</strong> — 在常规使用苯基酰胺类的生产单位中,<em>P. irregulare</em> 和 <em>P. ultimum</em> 的抗性群体广泛存在。</li>' +
-    '<li><strong>症状相似</strong> — 由腐霉属、丝核菌属和镰刀菌属引起的根腐病在视觉上无法区分,却需要不同的防治方案。</li>' +
-    '<li><strong>卵菌 ≠ 真菌</strong> — 标准"抗真菌"药剂(唑类)对腐霉属无效;正确诊断可避免无效施药。</li></ul><hr>' +
-    '<h2>🔬 参考来源</h2>' +
-    '<ul><li>📄 <a href="https://www.frac.info/">FRAC — 杀菌剂抗性行动委员会</a></li>' +
-    '<li>📄 <a href="http://www.phi-base.org/">PHI-base — 病原-宿主互作数据库</a></li>' +
-    '<li>📄 <a href="https://unite.ut.ee/">UNITE — 真菌与卵菌 ITS 条形码数据库</a></li>' +
-    '<li>📄 <a href="https://www.ncbi.nlm.nih.gov/taxonomy">NCBI Taxonomy — Pythium</a></li></ul>';
+    '<img src="/assets/images/logo/icon_pythium.svg" alt="Pythium/Globisporangium" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>腐霉根腐病与猝倒病</h1>' +
+    '<p style="font-size:1.2em;color:#555">三个 Pythium/Globisporangium 目标，含 RefCheck 和真实阳性对照</p></div><hr>' +
+    '<h2>原型说明</h2>' +
+    '<p>CAPS-148 不是通用 Pythium spp. 检测，而是针对 Pythium aphanidermatum、Globisporangium irregulare（Pythium irregulare）和 Globisporangium ultimum（Pythium ultimum）的研究面板。每条 read 先选择一个最佳位点，再进行物种组投票。不判定生理小种、进化枝、苯基酰胺抗性、田间表型或杀菌剂建议。</p>' +
+    '<img src="/assets/images/diagrams/pythium_flow.svg" alt="FASTQ、每条 read 一个最佳位点、RefCheck、投票、一个目标和最终 JSON/HTML" style="display:block;max-width:100%;height:auto;margin:1.5rem auto">' +
+    '<ul><li><strong>输入：</strong><code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>；默认 <code>map-ont</code>，Illumina/Ion Torrent/454 使用 <code>sr</code>，PacBio 使用 <code>map-pb</code>。</li>' +
+    '<li><strong>输出：</strong>目标状态、位点投票、QC 和限制；HTML 位于 <code>results/archive/</code>。</li></ul>' +
+    '<p><strong>RUO。仅供科研使用，不用于诊断或自动选择杀菌剂。</strong></p>' +
+    '<h2>产品可用性</h2>' +
+    tbl(['平台', '状态'], [
+      ['<strong>源代码 Snakemake</strong>', 'RUO 原型：两次 DAG 验证 21 个场景、312 个状态和 65 个一致文件'],
+      ['<strong>AMD64 Docker</strong>', '镜像已发布；按 digest/immutable 标签拉取及重复完整离线验证均已通过'],
+      ['<strong>OnSiteSeq Cockpit Edge</strong>', '开发中：尚未在 Jetson 构建 ARM64 镜像'],
+      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '开发中'],
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00069">CAPS-2026-00069</a>：active，cloud-amd64 verified']
+    ]) +
+    '<h2>目标矩阵</h2>' +
+    tbl(['目标', '必需的固定位点'], [
+      ['<strong>P. aphanidermatum</strong>', 'cox1 QB310293.1；cox2 QB310295.1；ITS QB283046.1；ypt1 KJ755135.1'],
+      ['<strong>G. irregulare</strong>', 'cox1 LC944854.1；cox2 OL332026.1；ITS PZ885055.1；不替代 ypt1'],
+      ['<strong>G. ultimum</strong>', 'cox1 LC944874.1；cox2 PV009301.1；ITS QB033578.1；ypt1 KJ755180.1']
+    ]) +
+    '<p>58 条记录包括非目标 P. oligandrum、P. periplocum、P. dissotocum、其他卵菌、Fusarium、Rhizoctonia 和宿主 ITS 对照。</p>' +
+    '<h2>判定规则</h2>' +
+    '<p>阈值为 aligned query ≥80、identity ≥0.75、score margin ≥4、至少 10 票、获胜比例 ≥0.60、票差 ≥0.20。若两个最佳位点的分差更小，则丢弃该 read，避免同源 cox1/cox2 重复投票。PYTHIUM_TARGET_SUPPORTED_RUO 要求恰好一个目标在所有必需位点均为 PASS。数据不足为 INSUFFICIENT_DATA；混合、冲突或非目标信号为 SPECIES_REVIEW_REQUIRED。</p>' +
+    '<h2>RefCheck 与重复性</h2>' +
+    '<ul><li><strong>每个 DAG 都运行真正的 RefCheck 0.3.0：58 条记录、80 项检查 PASS，0 个不匹配，0 个未找到。</strong>错写 KJ755135.1 的碱基会以退出码 1 被拒绝。</li>' +
+    '<li>codon_start=1 时检查第一个注释蛋白残基；codon_start=2/3 的部分 CDS 仅进行碱基坐标检查。</li>' +
+    '<li>两次完整只读输入 DAG 验证 21 个场景、312 个状态和 65 个字节一致的文件。</li></ul>' +
+    '<h2>真实阳性对照</h2>' +
+    tbl(['目标', '公开输入', '结果'], [
+      ['<strong>P. aphanidermatum</strong>', 'SRR234645 + SRR234646，454 WGS，1,966,810 条 reads', '支持：cox1/cox2/ITS 和 ypt1=10'],
+      ['<strong>G. irregulare</strong>', 'SRR12618207，MiSeq WGS，361,118 条 reads', '支持：cox1/cox2/ITS；不要求 ypt1'],
+      ['<strong>G. ultimum</strong>', 'SRR042493，454 WGS，469,415 条 reads', '支持：cox1/cox2/ITS 和 ypt1=12']
+    ]) +
+    '<p>P. aphanidermatum 单独文库仅有 3 和 7 个 ypt1 票；G. ultimum SRR042494/SRR042495 分别为 4 和 7。它们仍为 REVIEW，未降低阈值。P. aphanidermatum 合并输入不等于独立分离株验证。SHA256 和全部七次真实运行保存于 <code>pythium/public_controls.json</code>。这不是检测限或田间灵敏度评估。</p>' +
+    '<h2>代码与原始文献</h2><ul>' +
+    '<li><a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">OnSiteSeq Agro 仓库</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/25728598/">Choi 等 2015 — cox1/cox2 卵菌条形码</a></li>' +
+    '<li><a href="https://www.ncbi.nlm.nih.gov/nuccore/KJ755135.1">KJ755135.1</a> · <a href="https://www.ncbi.nlm.nih.gov/nuccore/KJ755180.1">KJ755180.1</a></li>' +
+    '<li><a href="https://www.ncbi.nlm.nih.gov/sra/SRR12618207">SRR12618207</a> · <a href="https://www.ncbi.nlm.nih.gov/sra/SRR042493">SRR042493</a></li>' +
+    '<li><a href="/agro/">OnSiteSeq Agro — 共同目录</a></li></ul>';
 
   /* ── 葡萄霜霉病 (plasmopara-viticola) ── */
   ZH['/plasmopara-viticola/'] =
@@ -9057,6 +9001,22 @@
   /* ════════════════════════════════════════════════════
      HOME PAGE TRANSLATIONS
   ════════════════════════════════════════════════════ */
+  EN['/longreads-qc/'] =
+    '<h1>Long-Read QC</h1><p><b>“How many and what kind of long reads were produced, and what remains after the filter you declared?”</b></p>' +
+    '<p>The service capsule <b>longreads.qc 0.1.0</b> reports yield, lengths, N50 and nominal quality <b>before and after</b> an explicitly declared chopper filter; NanoPlot draws plots. <b>RUO. It does not identify the organism, contamination, genome coverage or base-calling accuracy.</b></p>' +
+    '<h2>You declare the instrument — and the thresholds</h2><ul><li>Choose the instrument explicitly: <code>nanoporus</code>, <code>ont</code>, <code>pacbio_hifi</code>, <code>pacbio_clr</code> or <code>other_long_read</code>; <code>not_declared</code> is refused.</li><li>The profile is a provenance label only. It <b>supplies no thresholds</b> and never applies a hidden ONT profile to Nanoporus data.</li><li>Q is the nominal FASTQ value; quality calibration is not established for any instrument, Nanoporus included.</li><li>Without declared filters and criteria the verdict is <code>metrics_only</code>, with no pass/fail.</li></ul>' +
+    '<h2>How quality is computed</h2><p>Read Q = <code>-10·log10(mean 10^(-q/10))</code>, as in chopper. The arithmetic Phred mean overstates quality: a read with equal Q40 and Q2 bases averages 21, yet its Q is about 5. Verified with the real chopper. If every base of a sample carries one quality character, Q is uninformative: flag <code>QUALITY_CONSTANT</code>, and a declared Q filter or criterion yields <code>criteria_not_assessable</code>, never “met”.</p>' +
+    '<h2>Input and output</h2><p>FASTQ/FASTQ.gz: one file per sample, a sample directory with instrument parts (e.g. <code>barcode01/</code>) or <code>samplesheet.csv</code> (<code>sample,fastq</code>). <code>summary.json</code> with the declared instrument and parameters, input SHA-256, before/after metrics, retained fractions, criteria, flags and versions; deterministic <code>filtered/</code> FASTQ plus samplesheet for the next capsules; NanoPlot; HTML report.</p>' +
+    '<h2>Verification</h2><p>The published image was verified offline: exact environment lock (143 packages), 29 tests, real chopper semantics and two public ENA ONT runs checked against an independent NanoPlot computation. SRR34967102 (PromethION): 66,785 → 66,784 reads, median read Q 20.56, <code>declared_criteria_met</code>. SRR27976716 (MinION): 79,937 → 41,054 reads, every base carries the placeholder Q62, <code>criteria_not_assessable</code>. No Nanoporus data were used; this is not instrument calibration or clinical validation. RefCheck is not applicable: FASTQ only, no reference or coordinates.</p>' +
+    '<h2>Availability</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00068">CAPS-2026-00068</a>, version 0.1.0, cloud-amd64 verified. Edge / separate Desktop builds are not published. <a href="https://cloud.onsiteseq.io/pipelines">Run in Cloud</a>. Short Illumina reads: <a href="https://caps.onsiteseq.io/CAPS-2026-00032">CAPS-2026-00032</a>; plasmid clones: <a href="https://caps.onsiteseq.io/CAPS-2026-00018">CAPS-2026-00018</a>.</p>';
+  ZH['/longreads-qc/'] =
+    '<h1>长读段质量控制</h1><p><b>“产生了多少、什么样的长读段？按您声明的过滤之后还剩下什么？”</b></p>' +
+    '<p>服务胶囊 <b>longreads.qc 0.1.0</b> 报告 chopper 显式声明过滤<b>前后</b>的产出、长度、N50 与名义质量；NanoPlot 绘图。<b>仅供研究。不鉴定物种、污染、基因组覆盖或碱基识别准确度。</b></p>' +
+    '<h2>仪器和阈值都由您声明</h2><ul><li>必须明确选择仪器：<code>nanoporus</code>、<code>ont</code>、<code>pacbio_hifi</code>、<code>pacbio_clr</code> 或 <code>other_long_read</code>；<code>not_declared</code> 会被拒绝。</li><li>仪器配置仅是来源标签，<b>不提供任何阈值</b>，也不会把隐藏的 ONT 配置套用到 Nanoporus 数据上。</li><li>Q 是 FASTQ 中的名义值；不为任何仪器（包括 Nanoporus）建立质量校准。</li><li>未声明过滤与标准时，结论为 <code>metrics_only</code>，不给出合格/不合格。</li></ul>' +
+    '<h2>质量的计算方式</h2><p>读段 Q = <code>-10·log10(mean 10^(-q/10))</code>，与 chopper 相同。Phred 算术平均会高估质量：Q40 与 Q2 碱基各半的读段算术平均为 21，实际 Q 约为 5。已用真实 chopper 验证。若样本所有碱基质量字符相同，Q 无信息量：标记 <code>QUALITY_CONSTANT</code>；若同时声明了 Q 过滤或 Q 标准，结论为 <code>criteria_not_assessable</code>，绝不判为“满足”。</p>' +
+    '<h2>输入与输出</h2><p>FASTQ/FASTQ.gz：每样本一个文件、含仪器分块的样本目录（如 <code>barcode01/</code>）或 <code>samplesheet.csv</code>（<code>sample,fastq</code>）。<code>summary.json</code> 含声明的仪器与参数、输入 SHA-256、过滤前后指标、保留比例、标准、标记与版本；确定性的 <code>filtered/</code> FASTQ 与 samplesheet 供后续胶囊使用；NanoPlot；HTML 报告。</p>' +
+    '<h2>验证</h2><p>已发布镜像离线验证：环境与锁文件完全一致（143 个包）、29 项测试、真实 chopper 语义，以及两个 ENA 公共 ONT 数据与独立 NanoPlot 计算的比对。SRR34967102（PromethION）：66785 → 66784 条读段，读段 Q 中位数 20.56，<code>declared_criteria_met</code>。SRR27976716（MinION）：79937 → 41054 条，所有碱基均为占位 Q62，<code>criteria_not_assessable</code>。未使用 Nanoporus 数据；这不是仪器校准，也不是临床验证。RefCheck 不适用：仅 FASTQ，无参考序列与坐标。</p>' +
+    '<h2>可用性</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00068">CAPS-2026-00068</a>，版本 0.1.0，cloud-amd64 已验证。Edge / 独立 Desktop 构建未发布。<a href="https://cloud.onsiteseq.io/pipelines">在 Cloud 运行</a>。Illumina 短读段：<a href="https://caps.onsiteseq.io/CAPS-2026-00032">CAPS-2026-00032</a>；质粒克隆：<a href="https://caps.onsiteseq.io/CAPS-2026-00018">CAPS-2026-00018</a>。</p>';
   EN['/assembly-audit/'] =
     '<h1>Audit a Finished Bacterial Assembly</h1><p>assembly.audit 0.1.0 measures fragmentation, estimates completeness and model contamination with CheckM2, retains QUAST reports and optionally assesses read support. <b>RUO. N50 is not correctness; high global completeness does not prove absence of a particular gene.</b></p>' +
     '<h2>Scope and inputs</h2><p>A declared bacterial isolate, not plasmids, viruses, eukaryotes, MAGs or metagenomes. One FASTA/FASTA.gz (up to 30 Mb and 100,000 contigs), no hidden short-contig removal; optional Illumina PE or long-read FASTQ and an optional reference for QUAST comparison only. Reference differences may be genuine strain differences. Organism identity and taxonomic purity are not established; use <a href="/taxa-screen/">taxa_screen</a> separately. Every threshold is declared explicitly. The map-ont long-read alignment heuristic is not instrument/Q calibration and does not silently impose an ONT quality profile on Nanoporus data.</p>' +
@@ -9238,6 +9198,7 @@
     },
     cards: {
       'taxa-screen': ['Taxonomic Screening and Mixture Signals', 'FASTQ SE/PE or FASTA: preliminary taxonomic profile, expected organism, human material, unclassified fraction and controls. Genus evidence is not a species call; read fractions are not cell fractions. RUO. Capsule CAPS-2026-00053.'],
+      'longreads-qc': ['Long-Read QC', 'Long reads → yield, lengths, N50 and nominal Q before and after the chopper filter you declare, plus NanoPlot. The instrument is declared explicitly and supplies no thresholds; Q calibration is not established. Placeholder constant Q is detected. RUO. Capsule CAPS-2026-00068.'],
       'assembly-audit': ['Finished Bacterial Assembly Audit', 'Bacterial isolate FASTA: fragmentation, QUAST, CheckM2 completeness/model contamination and optional read support. Explicit thresholds, coverage gaps, versions and hashes. N50 is not correctness; high completeness does not prove absence of a particular gene. RUO. Capsule CAPS-2026-00064.'],
       'functional-enrichment': ['Functional Enrichment: ORA and GSEA', 'Gene lists with an explicit background, a ranked table or rnaseq.de output: ORA and preranked fgsea on pinned MSigDB 2026.2 Hallmark/GO:BP/Reactome (human, mouse) or a declared custom pack. FDR, overlap, leading genes, mapped-ID fraction, database versions and the actual background. Stops on unsuitable organism, mass ID loss or invalid background. Association, not mechanism. RUO. Capsule CAPS-2026-00062.'],
       'rnaseq-de': ['Differential Expression with DESeq2', 'Two conditions: design/QC review, human approval and one locked contrast with log2FC, 95% Wald intervals and BH FDR. Full batch-condition confounding cannot be fixed by dropping batch. Research use only. Capsule CAPS-2026-00061.'],
@@ -9307,10 +9268,9 @@
       'fusarium-graminearum': ['Fusarium Head Blight (Fusarium graminearum)', 'Head blight of wheat and barley — TRI genetic chemotype and resistance markers under verification'],
       'alternaria-solani': ['Early Blight (Alternaria solani)', 'SDHI alleles and structural GI/GII cytb F129L — AMD64 capsule CAPS-2026-00057, active and cloud-amd64 verified; real GI ONT and GII WT/TTA/CTC controls; Jetson ARM64 ahead'],
       'botrytis-cinerea': ['Grey Mould (Botrytis cinerea)', '17 nuclear markers plus cytb G143A with intron and heteroplasmy — AMD64 RUO capsule CAPS-2026-00045, active and cloud-amd64 verified; Jetson ARM64 ahead'],
-      'pythium': ['Pythium spp.', 'Root rots and damping-off — target species, differentiation from Fusarium/Rhizoctonia and resistance-marker verification'],
+      'pythium': ['Pythium/Globisporangium rots', 'Three target species with RefCheck and real positive controls — AMD64 capsule CAPS-2026-00069, active and cloud-amd64 verified; Jetson ARM64 ahead'],
       'plasmopara-viticola': ['Grape Downy Mildew (Plasmopara viticola)', 'Species panel, cytb QoI/QiI/QoSI and CesA3 CAA with RefCheck — AMD64 capsule CAPS-2026-00065, active and cloud-amd64 verified; Jetson ARM64 ahead'],
       'peronospora': ['Sunflower and Onion Downy Mildew', 'Two independent CAPS-150 RUO packs with RefCheck and real controls; both AMD64 images verified offline; Caps and ARM64 remain ahead'],
-      'asfv': ['African Swine Fever (ASFV)', 'Research ASFV detection — p72 genotyping, CD2v/MGF deletion analysis and markers differentiating classical swine fever']
     },
     footer: {
       'normativ': 'Want to learn about legislation supporting innovation and personalised medicine?',
@@ -9362,7 +9322,6 @@
       'Главная': '首页'
     },
     cards: {
-      'asfv': ['非洲猪瘟 (ASFV)', '研究性 ASFV 检测 — p72 基因分型、CD2v/MGF 缺失分析及经典猪瘟鉴别标志物'],
       'perfringens': ['气性坏疽(产气荚膜梭菌)', '引擎 A 0.6.0：纳米孔读段或现成 FASTA 组装，ANI 菌种鉴定、MLST 和 AMR。A–G 毒素分型需要读段，否则 NO-CALL。云端胶囊 CAPS-2026-00066；仅供研究，不证明基因缺失。'],
       'cdifficile': ['艰难梭菌 (C. difficile)', '艰难梭菌(Clostridioides difficile)——抗生素相关性结肠炎病原体——的耐药性与产毒能力检测。云端按菌株分析:胶囊 CAPS-2026-00026,不含毒素型。'],
       'botulinum': ['肉毒中毒 (C. botulinum)', '数小时完成 bont A–G 检测与血清分型 — 已知最剧烈的毒素;抗毒素仅在早期给药时有效'],
@@ -9382,6 +9341,7 @@
       'itc': ['荟萃分析与间接比较 (ITC)', '基于已发表数据的证据综合,用于卫生技术评估:成对荟萃分析、Bucher 法、网络荟萃分析。每行附来源,供 AI 智能体使用的停止标志,仅在人批准数据后合并。胶囊 CAPS-2026-00050。'],
       'survival': ['生存分析 (Kaplan–Meier、Cox、RMST)', '基于个体数据的两组事件发生时间:Kaplan–Meier 曲线、带比例风险检验的 Cox 模型、截至预设时间界限的 RMST。先定计划再计算;主要方法绝不根据结果替换。胶囊 CAPS-2026-00067。'],
       'taxa-screen': ['物种筛查与混合信号', '单端/双端 FASTQ 或 FASTA：初步分类谱、预期生物、人类序列、未分类比例及对照。属信号不等于物种鉴定，read 比例不等于细胞比例。仅供研究。胶囊 CAPS-2026-00053。'],
+      'longreads-qc': ['长读段质量控制', '长读段 → 按您声明的 chopper 过滤前后的产出、长度、N50 与名义 Q，并生成 NanoPlot。仪器须明确声明，且不提供任何阈值；不建立 Q 校准。可识别占位的恒定 Q。仅供研究。胶囊 CAPS-2026-00068。'],
       'assembly-audit': ['已完成细菌组装的审查', '细菌分离株 FASTA：碎片化、QUAST、CheckM2 完整度/模型污染度及可选读段支持。阈值、覆盖缺口、版本和哈希均明确。N50 不等于正确性；完整度高不能证明某个基因不存在。仅供研究。胶囊 CAPS-2026-00064。'],
       'functional-enrichment': ['功能富集：ORA 与 GSEA', '带明确背景的基因列表、排序表或 rnaseq.de 结果：基于固定版本 MSigDB 2026.2 Hallmark/GO:BP/Reactome（人、小鼠）或声明的自定义基因集的 ORA 与预排序 fgsea。输出 FDR、重叠数、领先基因、ID 匹配比例、数据库版本及实际背景。物种不符、ID 大量丢失或背景错误时停止。结果是关联，不是机制。仅供研究。胶囊 CAPS-2026-00062。'],
       'rnaseq-de': ['DESeq2 差异表达分析', '两个条件：设计/QC 审核、人工批准及固定单一对比，输出 log2FC、95% Wald 区间和 BH FDR。删除 batch 不能解决批次与条件完全混杂。仅供研究。胶囊 CAPS-2026-00061。'],
@@ -9429,7 +9389,7 @@
       'fusarium-graminearum': ['小麦赤霉病(禾谷镰刀菌)', '小麦和大麦赤霉病 — TRI 遗传化学型与待验证的抗性标志物'],
       'alternaria-solani': ['早疫病(茄链格孢)', 'SDHI 等位基因与 GI/GII 结构性 cytb F129L — AMD64 胶囊 CAPS-2026-00057,active 且 cloud-amd64 verified;真实 GI ONT 和 GII WT/TTA/CTC 对照;Jetson ARM64 待构建'],
       'botrytis-cinerea': ['灰霉病(灰葡萄孢)', '17 个核基因标志物及 cytb G143A,含内含子和异质性分析 — AMD64 RUO 胶囊 CAPS-2026-00045,active 且 cloud-amd64 已验证;Jetson ARM64 待构建'],
-      'pythium': ['腐霉属 (Pythium spp.)', '根腐病与幼苗猝倒病 — 目标菌种、与镰刀菌/丝核菌鉴别及抗性标志物验证'],
+      'pythium': ['Pythium/Globisporangium 根腐病', '三个目标物种，含 RefCheck 和真实阳性对照 — AMD64 胶囊 CAPS-2026-00069，active 且 cloud-amd64 verified；Jetson ARM64 待构建'],
       'plasmopara-viticola': ['葡萄霜霉病(葡萄生单轴霉)', '物种面板、cytb QoI/QiI/QoSI 和 CesA3 CAA，含 RefCheck — AMD64 胶囊 CAPS-2026-00065，active 且 cloud-amd64 verified；Jetson ARM64 待构建'],
       'peronospora': ['向日葵和洋葱霜霉病', '两个独立的 CAPS-150 RUO 包，含 RefCheck 和真实对照；两个 AMD64 镜像均通过离线验证；Caps 和 ARM64 待完成'],
       'edge': ['OnSiteSeq Edge(现场测序一体机)', '自主软硬件一体化系统。在样本采集现场和偏远地区测序,仅供研究使用 (RUO)。arm64 架构,Nvidia Jetson AGX GPU。'],

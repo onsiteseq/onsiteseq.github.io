@@ -47,7 +47,7 @@
   <meta name="theme-color" content="#ffffff">
   <!-- Favicon -->
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=1796499970" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=1796511815" />
   
     <script type="text/javascript">
   /* Тема: localStorage может быть недоступен (запрет данных сайта) и бросает
@@ -150,12 +150,12 @@ window.addEventListener('load', function() {
       <h1 class="agro-hero__title">OnSiteSeq Agro</h1>
       <p class="agro-hero__lead">Агро-конфигурация автономного ПАК OnSiteSeq Edge — от образца растения или материала переносчика до исследовательского отчёта на месте отбора.</p>
       <dl class="agro-stats">
-        <div><dt>8</dt><dd>опубликованные капсулы</dd></div>
-        <div><dt>4</dt><dd>направлений в работе</dd></div>
-        <div><dt>0.2.15</dt><dd>версия каталога</dd></div>
+        <div><dt>9</dt><dd>опубликованные капсулы</dd></div>
+        <div><dt>2</dt><dd>направлений в работе</dd></div>
+        <div><dt>0.2.17</dt><dd>версия каталога</dd></div>
       </dl>
     </div>
-    <div class="agro-hero__mosaic" aria-hidden="true"><span style="--accent: #b8912a"><img src="/assets/images/logo/icon_magnaporthe.svg" alt=""></span><span style="--accent: #2e7d32"><img src="/assets/images/logo/icon_phytophthora_infestans.svg" alt=""></span><span style="--accent: #607d8b"><img src="/assets/images/logo/icon_botrytis_cinerea.svg" alt=""></span><span style="--accent: #7cb342"><img src="/assets/images/logo/icon_phytophthora_sojae.svg" alt=""></span><span style="--accent: #c2185b"><img src="/assets/images/logo/icon_fusarium_oxysporum.svg" alt=""></span><span style="--accent: #e0607e"><img src="/assets/images/logo/icon_fusarium_graminearum.svg" alt=""></span><span style="--accent: #8d6e63"><img src="/assets/images/logo/icon_alternaria_solani.svg" alt=""></span><span style="--accent: #00897b"><img src="/assets/images/logo/icon_pythium.svg" alt=""></span><span style="--accent: #7b3fa0"><img src="/assets/images/logo/icon_plasmopara_viticola.svg" alt=""></span><span style="--accent: #e0a100"><img src="/assets/images/logo/icon_peronospora.svg" alt=""></span><span style="--accent: #e64a19"><img src="/assets/images/logo/icon_asfv.svg" alt=""></span><span style="--accent: #f57c00"><img src="/assets/images/logo/icon_hlb.svg" alt=""></span></div>
+    <div class="agro-hero__mosaic" aria-hidden="true"><span style="--accent: #b8912a"><img src="/assets/images/logo/icon_magnaporthe.svg" alt=""></span><span style="--accent: #2e7d32"><img src="/assets/images/logo/icon_phytophthora_infestans.svg" alt=""></span><span style="--accent: #607d8b"><img src="/assets/images/logo/icon_botrytis_cinerea.svg" alt=""></span><span style="--accent: #7cb342"><img src="/assets/images/logo/icon_phytophthora_sojae.svg" alt=""></span><span style="--accent: #c2185b"><img src="/assets/images/logo/icon_fusarium_oxysporum.svg" alt=""></span><span style="--accent: #e0607e"><img src="/assets/images/logo/icon_fusarium_graminearum.svg" alt=""></span><span style="--accent: #8d6e63"><img src="/assets/images/logo/icon_alternaria_solani.svg" alt=""></span><span style="--accent: #00897b"><img src="/assets/images/logo/icon_pythium.svg" alt=""></span><span style="--accent: #7b3fa0"><img src="/assets/images/logo/icon_plasmopara_viticola.svg" alt=""></span><span style="--accent: #e0a100"><img src="/assets/images/logo/icon_peronospora.svg" alt=""></span><span style="--accent: #f57c00"><img src="/assets/images/logo/icon_hlb.svg" alt=""></span></div>
   </section>
 
   <section class="agro-section agro-wide">
@@ -270,15 +270,19 @@ window.addEventListener('load', function() {
           </div>
         </div>
       </li>
-      <li class="agro-card is-work" style="--accent: #00897b">
+      <li class="agro-card is-caps" style="--accent: #00897b">
         <div class="agro-card__art">
           <img src="/assets/images/logo/icon_pythium.svg" alt="" loading="lazy">
-          <span class="agro-badge agro-badge--work">В работе</span>
+          <a class="agro-badge agro-badge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00069" title="Открыть капсулу в реестре">CAPS-2026-00069</a>
         </div>
         <div class="agro-card__body">
           <h3 class="agro-card__title"><a class="agro-card__link" href="/pythium/">Питиозные гнили</a></h3>
-          <p class="agro-card__latin"><em>Pythium</em> spp.</p>
-          <p class="agro-card__desc">Корневые гнили и выпревание рассады — целевые виды задаются отдельно, отличие от Fusarium и Rhizoctonia.</p>
+          <p class="agro-card__latin"><em>Pythium</em> / <em>Globisporangium</em></p>
+          <p class="agro-card__desc">Три целевых вида с RefCheck и реальными положительными контролями. Облачная AMD64-капсула CAPS-2026-00069 проверена; Jetson и полевая валидация впереди.</p>
+          <div class="agro-chips">
+            <span class="agro-chip agro-chip--ok">Cloud · готово</span>
+            <span class="agro-chip agro-chip--none">Edge · впереди</span>
+          </div>
         </div>
       </li>
       <li class="agro-card is-caps" style="--accent: #7b3fa0">
@@ -309,17 +313,6 @@ window.addEventListener('load', function() {
             <span class="agro-chip agro-chip--none">Cloud · впереди</span>
             <span class="agro-chip agro-chip--none">Edge · впереди</span>
           </div>
-        </div>
-      </li>
-      <li class="agro-card is-work" style="--accent: #e64a19">
-        <div class="agro-card__art">
-          <img src="/assets/images/logo/icon_asfv.svg" alt="" loading="lazy">
-          <span class="agro-badge agro-badge--work">В работе</span>
-        </div>
-        <div class="agro-card__body">
-          <h3 class="agro-card__title"><a class="agro-card__link" href="/asfv/">Африканская чума свиней</a></h3>
-          <p class="agro-card__latin">ASFV</p>
-          <p class="agro-card__desc">Отдельный ветеринарный RUO-контур — генотип по p72, делеции CD2v/MGF; на первом этапе открытые и синтетические данные.</p>
         </div>
       </li>
       <li class="agro-card is-work" style="--accent: #f57c00">
@@ -438,7 +431,7 @@ window.addEventListener('load', function() {
       </li>
       <li class="agro-road__item agro-road__item--next">
         <strong>Следующие пакеты</strong>
-        <p>FOL, фузариоз колоса и ранний ожог опубликованы; далее — оомицеты и Liberibacter. ASFV — отдельным ветеринарным RUO-контуром. Допуск в Agro — только после проверки пакета, контролей и офлайн-запуска.</p>
+        <p>FOL, фузариоз колоса и ранний ожог опубликованы; далее — оомицеты и Liberibacter. Допуск в Agro — только после проверки пакета, контролей и офлайн-запуска.</p>
       </li>
     </ol>
   </section>
@@ -461,12 +454,12 @@ window.addEventListener('load', function() {
       <h1 class="agro-hero__title">OnSiteSeq Agro</h1>
       <p class="agro-hero__lead">Agricultural configuration of the autonomous OnSiteSeq Edge complex — from a plant or vector sample to an on-site research report.</p>
       <dl class="agro-stats">
-        <div><dt>8</dt><dd>published capsules</dd></div>
-        <div><dt>4</dt><dd>directions in progress</dd></div>
-        <div><dt>0.2.15</dt><dd>catalogue version</dd></div>
+        <div><dt>9</dt><dd>published capsules</dd></div>
+        <div><dt>2</dt><dd>directions in progress</dd></div>
+        <div><dt>0.2.17</dt><dd>catalogue version</dd></div>
       </dl>
     </div>
-    <div class="agro-hero__mosaic" aria-hidden="true"><span style="--accent: #b8912a"><img src="/assets/images/logo/icon_magnaporthe.svg" alt=""></span><span style="--accent: #2e7d32"><img src="/assets/images/logo/icon_phytophthora_infestans.svg" alt=""></span><span style="--accent: #607d8b"><img src="/assets/images/logo/icon_botrytis_cinerea.svg" alt=""></span><span style="--accent: #7cb342"><img src="/assets/images/logo/icon_phytophthora_sojae.svg" alt=""></span><span style="--accent: #c2185b"><img src="/assets/images/logo/icon_fusarium_oxysporum.svg" alt=""></span><span style="--accent: #e0607e"><img src="/assets/images/logo/icon_fusarium_graminearum.svg" alt=""></span><span style="--accent: #8d6e63"><img src="/assets/images/logo/icon_alternaria_solani.svg" alt=""></span><span style="--accent: #00897b"><img src="/assets/images/logo/icon_pythium.svg" alt=""></span><span style="--accent: #7b3fa0"><img src="/assets/images/logo/icon_plasmopara_viticola.svg" alt=""></span><span style="--accent: #e0a100"><img src="/assets/images/logo/icon_peronospora.svg" alt=""></span><span style="--accent: #e64a19"><img src="/assets/images/logo/icon_asfv.svg" alt=""></span><span style="--accent: #f57c00"><img src="/assets/images/logo/icon_hlb.svg" alt=""></span></div>
+    <div class="agro-hero__mosaic" aria-hidden="true"><span style="--accent: #b8912a"><img src="/assets/images/logo/icon_magnaporthe.svg" alt=""></span><span style="--accent: #2e7d32"><img src="/assets/images/logo/icon_phytophthora_infestans.svg" alt=""></span><span style="--accent: #607d8b"><img src="/assets/images/logo/icon_botrytis_cinerea.svg" alt=""></span><span style="--accent: #7cb342"><img src="/assets/images/logo/icon_phytophthora_sojae.svg" alt=""></span><span style="--accent: #c2185b"><img src="/assets/images/logo/icon_fusarium_oxysporum.svg" alt=""></span><span style="--accent: #e0607e"><img src="/assets/images/logo/icon_fusarium_graminearum.svg" alt=""></span><span style="--accent: #8d6e63"><img src="/assets/images/logo/icon_alternaria_solani.svg" alt=""></span><span style="--accent: #00897b"><img src="/assets/images/logo/icon_pythium.svg" alt=""></span><span style="--accent: #7b3fa0"><img src="/assets/images/logo/icon_plasmopara_viticola.svg" alt=""></span><span style="--accent: #e0a100"><img src="/assets/images/logo/icon_peronospora.svg" alt=""></span><span style="--accent: #f57c00"><img src="/assets/images/logo/icon_hlb.svg" alt=""></span></div>
   </section>
 
   <section class="agro-section agro-wide">
@@ -581,15 +574,19 @@ window.addEventListener('load', function() {
           </div>
         </div>
       </li>
-      <li class="agro-card is-work" style="--accent: #00897b">
+      <li class="agro-card is-caps" style="--accent: #00897b">
         <div class="agro-card__art">
           <img src="/assets/images/logo/icon_pythium.svg" alt="" loading="lazy">
-          <span class="agro-badge agro-badge--work">In progress</span>
+          <a class="agro-badge agro-badge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00069" title="Open the capsule in the registry">CAPS-2026-00069</a>
         </div>
         <div class="agro-card__body">
           <h3 class="agro-card__title"><a class="agro-card__link" href="/pythium/">Pythium rots</a></h3>
-          <p class="agro-card__latin"><em>Pythium</em> spp.</p>
-          <p class="agro-card__desc">Root rots and damping-off — target species are defined separately, distinguished from Fusarium and Rhizoctonia.</p>
+          <p class="agro-card__latin"><em>Pythium</em> / <em>Globisporangium</em></p>
+          <p class="agro-card__desc">Three target species with RefCheck and real positive controls. Cloud AMD64 capsule CAPS-2026-00069 is verified; Jetson and field validation remain ahead.</p>
+          <div class="agro-chips">
+            <span class="agro-chip agro-chip--ok">Cloud · ready</span>
+            <span class="agro-chip agro-chip--none">Edge · ahead</span>
+          </div>
         </div>
       </li>
       <li class="agro-card is-caps" style="--accent: #7b3fa0">
@@ -620,17 +617,6 @@ window.addEventListener('load', function() {
             <span class="agro-chip agro-chip--none">Cloud · ahead</span>
             <span class="agro-chip agro-chip--none">Edge · ahead</span>
           </div>
-        </div>
-      </li>
-      <li class="agro-card is-work" style="--accent: #e64a19">
-        <div class="agro-card__art">
-          <img src="/assets/images/logo/icon_asfv.svg" alt="" loading="lazy">
-          <span class="agro-badge agro-badge--work">In progress</span>
-        </div>
-        <div class="agro-card__body">
-          <h3 class="agro-card__title"><a class="agro-card__link" href="/asfv/">African swine fever</a></h3>
-          <p class="agro-card__latin">ASFV</p>
-          <p class="agro-card__desc">A separate veterinary RUO track — p72 genotype, CD2v/MGF deletions; open and synthetic data at the first stage.</p>
         </div>
       </li>
       <li class="agro-card is-work" style="--accent: #f57c00">
@@ -749,7 +735,7 @@ window.addEventListener('load', function() {
       </li>
       <li class="agro-road__item agro-road__item--next">
         <strong>Next packs</strong>
-        <p>FOL, Fusarium head blight and early blight are published; oomycetes and Liberibacter follow. ASFV remains a separate veterinary RUO track. Admission to Agro only after the pack, controls and offline run are checked.</p>
+        <p>FOL, Fusarium head blight and early blight are published; oomycetes and Liberibacter follow. Admission to Agro only after the pack, controls and offline run are checked.</p>
       </li>
     </ol>
   </section>
@@ -772,12 +758,12 @@ window.addEventListener('load', function() {
       <h1 class="agro-hero__title">OnSiteSeq Agro</h1>
       <p class="agro-hero__lead">自主式 OnSiteSeq Edge 软硬件一体机的农业配置 — 从植物样本或传播媒介材料,到采样现场生成的研究报告。</p>
       <dl class="agro-stats">
-        <div><dt>8</dt><dd>已发布胶囊</dd></div>
-        <div><dt>4</dt><dd>进行中的方向</dd></div>
-        <div><dt>0.2.15</dt><dd>目录版本</dd></div>
+        <div><dt>9</dt><dd>已发布胶囊</dd></div>
+        <div><dt>2</dt><dd>进行中的方向</dd></div>
+        <div><dt>0.2.17</dt><dd>目录版本</dd></div>
       </dl>
     </div>
-    <div class="agro-hero__mosaic" aria-hidden="true"><span style="--accent: #b8912a"><img src="/assets/images/logo/icon_magnaporthe.svg" alt=""></span><span style="--accent: #2e7d32"><img src="/assets/images/logo/icon_phytophthora_infestans.svg" alt=""></span><span style="--accent: #607d8b"><img src="/assets/images/logo/icon_botrytis_cinerea.svg" alt=""></span><span style="--accent: #7cb342"><img src="/assets/images/logo/icon_phytophthora_sojae.svg" alt=""></span><span style="--accent: #c2185b"><img src="/assets/images/logo/icon_fusarium_oxysporum.svg" alt=""></span><span style="--accent: #e0607e"><img src="/assets/images/logo/icon_fusarium_graminearum.svg" alt=""></span><span style="--accent: #8d6e63"><img src="/assets/images/logo/icon_alternaria_solani.svg" alt=""></span><span style="--accent: #00897b"><img src="/assets/images/logo/icon_pythium.svg" alt=""></span><span style="--accent: #7b3fa0"><img src="/assets/images/logo/icon_plasmopara_viticola.svg" alt=""></span><span style="--accent: #e0a100"><img src="/assets/images/logo/icon_peronospora.svg" alt=""></span><span style="--accent: #e64a19"><img src="/assets/images/logo/icon_asfv.svg" alt=""></span><span style="--accent: #f57c00"><img src="/assets/images/logo/icon_hlb.svg" alt=""></span></div>
+    <div class="agro-hero__mosaic" aria-hidden="true"><span style="--accent: #b8912a"><img src="/assets/images/logo/icon_magnaporthe.svg" alt=""></span><span style="--accent: #2e7d32"><img src="/assets/images/logo/icon_phytophthora_infestans.svg" alt=""></span><span style="--accent: #607d8b"><img src="/assets/images/logo/icon_botrytis_cinerea.svg" alt=""></span><span style="--accent: #7cb342"><img src="/assets/images/logo/icon_phytophthora_sojae.svg" alt=""></span><span style="--accent: #c2185b"><img src="/assets/images/logo/icon_fusarium_oxysporum.svg" alt=""></span><span style="--accent: #e0607e"><img src="/assets/images/logo/icon_fusarium_graminearum.svg" alt=""></span><span style="--accent: #8d6e63"><img src="/assets/images/logo/icon_alternaria_solani.svg" alt=""></span><span style="--accent: #00897b"><img src="/assets/images/logo/icon_pythium.svg" alt=""></span><span style="--accent: #7b3fa0"><img src="/assets/images/logo/icon_plasmopara_viticola.svg" alt=""></span><span style="--accent: #e0a100"><img src="/assets/images/logo/icon_peronospora.svg" alt=""></span><span style="--accent: #f57c00"><img src="/assets/images/logo/icon_hlb.svg" alt=""></span></div>
   </section>
 
   <section class="agro-section agro-wide">
@@ -892,15 +878,19 @@ window.addEventListener('load', function() {
           </div>
         </div>
       </li>
-      <li class="agro-card is-work" style="--accent: #00897b">
+      <li class="agro-card is-caps" style="--accent: #00897b">
         <div class="agro-card__art">
           <img src="/assets/images/logo/icon_pythium.svg" alt="" loading="lazy">
-          <span class="agro-badge agro-badge--work">进行中</span>
+          <a class="agro-badge agro-badge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00069" title="在注册表中打开胶囊">CAPS-2026-00069</a>
         </div>
         <div class="agro-card__body">
           <h3 class="agro-card__title"><a class="agro-card__link" href="/pythium/">腐霉根腐病</a></h3>
-          <p class="agro-card__latin"><em>Pythium</em> spp.</p>
-          <p class="agro-card__desc">根腐病与幼苗猝倒病 — 目标菌种单独设定,并与镰刀菌、丝核菌相区分。</p>
+          <p class="agro-card__latin"><em>Pythium</em> / <em>Globisporangium</em></p>
+          <p class="agro-card__desc">三个目标物种，含 RefCheck 和真实阳性对照。云端 AMD64 胶囊 CAPS-2026-00069 已验证；Jetson 与田间验证待进行。</p>
+          <div class="agro-chips">
+            <span class="agro-chip agro-chip--ok">Cloud · 就绪</span>
+            <span class="agro-chip agro-chip--none">Edge · 待构建</span>
+          </div>
         </div>
       </li>
       <li class="agro-card is-caps" style="--accent: #7b3fa0">
@@ -931,17 +921,6 @@ window.addEventListener('load', function() {
             <span class="agro-chip agro-chip--none">Cloud · 待构建</span>
             <span class="agro-chip agro-chip--none">Edge · 待构建</span>
           </div>
-        </div>
-      </li>
-      <li class="agro-card is-work" style="--accent: #e64a19">
-        <div class="agro-card__art">
-          <img src="/assets/images/logo/icon_asfv.svg" alt="" loading="lazy">
-          <span class="agro-badge agro-badge--work">进行中</span>
-        </div>
-        <div class="agro-card__body">
-          <h3 class="agro-card__title"><a class="agro-card__link" href="/asfv/">非洲猪瘟</a></h3>
-          <p class="agro-card__latin">ASFV</p>
-          <p class="agro-card__desc">独立的兽医 RUO 路线 — p72 基因型、CD2v/MGF 缺失;第一阶段使用公开数据与合成数据。</p>
         </div>
       </li>
       <li class="agro-card is-work" style="--accent: #f57c00">
@@ -1060,7 +1039,7 @@ window.addEventListener('load', function() {
       </li>
       <li class="agro-road__item agro-road__item--next">
         <strong>后续知识包</strong>
-        <p>FOL、禾谷镰刀菌与早疫病已发布；后续为卵菌与韧皮部杆菌。ASFV 仍为独立的兽医 RUO 路线。只有在知识包、对照与离线运行检查通过后才纳入 Agro。</p>
+        <p>FOL、禾谷镰刀菌与早疫病已发布；后续为卵菌与韧皮部杆菌。只有在知识包、对照与离线运行检查通过后才纳入 Agro。</p>
       </li>
     </ol>
   </section>
@@ -1077,8 +1056,8 @@ window.addEventListener('load', function() {
 </div>
 
 </div>
-<script src="/assets/js/i18n.js?v=1796499970"></script>
-<script src="/assets/js/content-tables.js?v=1796499970"></script>
+<script src="/assets/js/i18n.js?v=1796511815"></script>
+<script src="/assets/js/content-tables.js?v=1796511815"></script>
 
         
           <button title="Toggle Theme" class="theme-toggle">
