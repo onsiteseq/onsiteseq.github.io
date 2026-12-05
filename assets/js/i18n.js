@@ -749,41 +749,46 @@
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
     '<img src="/assets/images/logo/icon_asfv.svg" alt="African swine fever virus (ASFV)" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>African Swine Fever — ASFV</h1>' +
-    '<p style="font-size:1.2em;color:#555">On-site detection at the farm gate (RUO): genotyping, low-virulence deletion variants, differentiation from classical swine fever</p></div><hr>' +
-    '<h2>🧬 Pipeline Description</h2>' +
-    '<p><strong>African swine fever virus (ASFV)</strong> is a large enveloped DNA virus of the <em>Asfarviridae</em> family (genome 170–190 kb) causing acute haemorrhagic fever in domestic pigs with lethality up to <strong>100%</strong>. It does not infect humans, but economically it is the most devastating veterinary pathogen of the decade: the 2018–2019 epizootic in China wiped out roughly 40% of the world\'s largest pig herd. With no widely available vaccine, protection rests entirely on early detection and farm biosecurity.</p>' +
-    '<p>Our pipeline performs nanopore sequencing right on the farm or in a veterinary laboratory: confirmation of ASFV DNA, genotyping by the <em>p72</em> gene (<em>B646L</em>) and — critical for the current epizootic situation — <strong>detection of low-virulence deletion variants</strong> (Δ<em>CD2v</em>, Δ<em>MGF360/505</em>) that spread across China in 2020–2021 and mimic chronic infections, defeating routine monitoring approaches.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: EDTA blood, spleen, lymph nodes, tonsils; equipment swabs, feed, drinking water.</li>' +
-    '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — ASFV DNA detection, <em>p72</em> genotype, <em>CD2v</em>/<em>MGF</em>/<em>I177L</em> deletion status, differentiation from classical swine fever (CSF).</li></ul><hr>' +
-    '<h2>🧭 Baltimore Class: I — dsDNA, double-stranded DNA</h2>' +
-    '<p>Class I comprises double-stranded DNA viruses: transcription follows the cellular path familiar to the cell — DNA → mRNA. ASFV is one of the giants of this class: its <strong>170–190 kb</strong> genome encodes 150–200 of its own proteins, including its own DNA polymerase, repair enzymes and RNA polymerase. Unlike most DNA viruses, ASFV replicates <strong>in the cytoplasm</strong> of the infected cell — the virus builds "viral factories" there that barely depend on the host nuclear machinery. A large DNA genome with its own replication apparatus tolerates deletions of entire gene blocks: this is exactly how <strong>low-virulence deletion variants</strong> arise (Δ<em>CD2v</em>, Δ<em>MGF360/505</em>), whose detection is a key task of the pipeline.</p>' +
-    tbl(['Class', 'Genome', 'Replication Strategy', 'Examples'], [
-      ['<strong>I</strong>', '<strong>dsDNA</strong>', '<strong>DNA → mRNA (like the host cell)</strong>', '<strong>Herpesviruses, adenoviruses, smallpox, ASFV</strong>'],
-      ['II', 'ssDNA (+)', 'Via a dsDNA intermediate', 'Parvoviruses'],
-      ['III', 'dsRNA', 'RdRp transcribes from dsRNA', 'Rotaviruses'],
-      ['IV', '(+)ssRNA', 'Genome = mRNA, immediate translation', 'SARS-CoV-2, hepatitis C'],
-      ['V', '(−)ssRNA', 'First the (+)strand is synthesised (RdRp)', 'Influenza, SFTS, rabies'],
-      ['VI', '(+)ssRNA-RT', 'Reverse transcriptase: RNA → DNA', 'HIV, retroviruses'],
-      ['VII', 'dsDNA-RT', 'Reverse transcription via an RNA intermediate', 'Hepatitis B']
+    '<p style="font-size:1.2em;color:#555">Research analysis of open and synthetic sequences: ASFV, p72 I/II and CD2v/MGF genomic observations</p></div><hr>' +
+    '<p><strong>RUO. Research use only. Not veterinary diagnosis. No ASFV signal does not exclude infection. No quarantine, treatment or culling recommendations are produced.</strong></p>' +
+    '<h2>Implemented in CAPS-151</h2>' +
+    '<p>The capsule maps <code>FASTQ</code> reads with minimap2 against a versioned four-genome knowledge pack. It does not confirm animal disease and does not replace official laboratory diagnostics. No live pathogen work was performed.</p>' +
+    '<ul><li><strong>ASFV sequence support:</strong> B646L/p72 or the additional E183L and CP204L markers with explicit depth and breadth thresholds.</li>' +
+    '<li><strong>p72:</strong> historical genotype <strong>I, II or UNRESOLVED</strong> only, using a 478 bp C-terminal B646L window. This is not a universal genotype, biotype or whole-genome recombinant call.</li>' +
+    '<li><strong>CD2v/EP402R and MGF:</strong> sequence observations relative to Georgia 2007/1 <code>NC_044959.2</code>, restricted to well-supported p72 II data.</li>' +
+    '<li><strong>Differential controls:</strong> CSFV Alfort/187 and PCV2; their signals are not standalone diagnoses. <strong>I177L is not called.</strong></li></ul>' +
+    '<p><strong>Input:</strong> <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>; <code>map-ont</code> by default, <code>sr</code> for short reads and <code>map-pb</code> for PacBio. Field matrices are not validated.</p>' +
+    '<p><strong>Output:</strong> JSON with coverage, votes, junction evidence and limitations; HTML in <code>results/archive/</code>.</p><hr>' +
+    '<h2>A deletion is not missing coverage</h2>' +
+    '<p><code>DELETION_CANDIDATE_RUO</code> requires sufficient coverage of both flanks, absent core coverage and at least three independent junction/split-read observations. Dropout without junction evidence remains <strong>NO-CALL</strong>. Residual core coverage together with junctions produces <strong>REVIEW_REQUIRED</strong>.</p>' +
+    '<p>A CD2v/MGF deletion is <strong>not interpreted as attenuation, low virulence or vaccine origin</strong>. Borca et al. showed that CD2v deletion in the Georgia background does not necessarily reduce virulence.</p><hr>' +
+    '<h2>Versioned references and verification</h2>' +
+    tbl(['Record', 'Role'], [
+      ['ASFV Georgia 2007/1 <code>NC_044959.2</code>', 'p72 II, markers and CD2v/MGF coordinates'],
+      ['ASFV BA71V <code>NC_001659.2</code>', 'Historical p72 I and additional markers'],
+      ['CSFV Alfort/187 <code>NC_038912.1</code>', 'Differential control'],
+      ['PCV2 <code>NC_005148.1</code>', 'Non-target viral control']
+    ]) +
+    '<ul><li>FASTA records match GenBank ORIGIN; URLs and SHA256 are fixed in the pack manifest.</li>' +
+    '<li><strong>RefCheck 0.3.0:</strong> 4 genomes, 22 checks, zero mismatch/not_found; a deliberately wrong base is rejected with exit code 1.</li>' +
+    '<li>Two read-only DAGs: <strong>14 scenarios, 345 states and 44 byte-identical files</strong>.</li>' +
+    '<li>Independent open genomes Estonia <code>LS478113.1</code> and Benin <code>AM712239.1</code>, absent from the pack, produced expected p72 II and I calls on deterministic simulated reads.</li></ul>' +
+    '<p>Open controls are <strong>reference-derived synthetic reads</strong>, not real SRA runs or field samples. They do not estimate analytical sensitivity, specificity or diagnostic accuracy. Thresholds were not relaxed.</p><hr>' +
+    '<h2>Product availability</h2>' +
+    tbl(['Platform', 'Status'], [
+      ['<strong>Snakemake source</strong>', 'RUO prototype; full verify and open reference-derived controls'],
+      ['<strong>AMD64 Docker</strong>', 'A4H image passed full network=none/read-only verify; not published to Harbor/Caps'],
+      ['<strong>OnSiteSeq Cockpit Edge</strong>', 'In development: ARM64 Jetson image not built'],
+      ['<strong>OnSiteSeq Cockpit Desktop</strong>', 'In development'],
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', 'Not published']
     ]) + '<hr>' +
-    av('dev', 'dev', 'none') + '<hr>' +
-    '<h2>🎯 Key Markers</h2>' +
-    tbl(['Marker', 'Significance'], [
-      ['<strong>B646L (p72)</strong>', 'Major capsid protein — ASFV genotyping (24 known genotypes; <strong>genotype II</strong> circulates in Eurasia)'],
-      ['<strong>E402R (CD2v)</strong>', 'Deletion → loss of hemadsorption; marker of low-virulence "vaccine-like" variants (China, 2020–2021)'],
-      ['<strong>MGF360 / MGF505</strong>', 'Multigene-family deletions → attenuation, chronic course, evasion of monitoring'],
-      ['<strong>I177L</strong>', 'Deletion in the ASFV-G-ΔI177L vaccine strain — marker of vaccine-like origin of an isolate'],
-      ['<strong>CSFV (E2, 5\'UTR)</strong>', 'Differential diagnosis with classical swine fever — clinically indistinguishable at early stages']
-    ]) + '<hr>' +
-    '<h2>🌍 Global Context</h2>' +
-    '<ul><li><strong>China, 2018–2019</strong> — the epizootic destroyed ~40% of the herd (over 100 million pigs) in the country producing about half of the world\'s pork; the largest livestock catastrophe in history. The virus continues to circulate in the region.</li>' +
-    '<li><strong>Low-virulence variants (2020–2021)</strong> — isolates with <em>CD2v</em>/<em>MGF</em> deletions cause chronic, low-symptom disease; some are linked to unlicensed "vaccine" strains. Their detection requires genomic methods, not single-locus PCR alone.</li>' +
-    '<li><strong>Vaccines</strong> — Vietnam licensed live attenuated vaccines (2022–2023) with restricted use; no globally available vaccine exists, so early detection and quarantine remain the basis of control.</li>' +
-    '<li><strong>Russia</strong> — regular outbreaks in backyard farms and industrial complexes; official surveillance by Rosselkhoznadzor and FGBI "ARRIAH".</li></ul><hr>' +
-    '<h2>🔬 Sources</h2>' +
-    '<ul><li>📄 <a href="https://www.woah.org/en/disease/african-swine-fever/">WOAH — African Swine Fever</a></li>' +
-    '<li>📄 <a href="https://www.fao.org/animal-health/situation-updates/ASF/en">FAO — EMPRES: global ASF situation updates</a></li>' +
-    '<li>📄 <a href="https://www.ncbi.nlm.nih.gov/datasets/taxonomy/10497/">NCBI — African swine fever virus genomes</a></li></ul>';
+    '<h2>Sources</h2>' +
+    '<ul><li>📄 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11512349/">O’Donnell et al. 2024 — full-length B646L sequencing</a></li>' +
+    '<li>📄 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10675559/">Spinard et al. 2023 — limitations of p72 genotyping</a></li>' +
+    '<li>📄 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6965178/">Borca et al. 2020 — CD2v deletion and Georgia virulence</a></li>' +
+    '<li>📄 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9521421/">Wang et al. 2022 — B646L/CD2v/MGF360-14L markers</a></li>' +
+    '<li>📄 <a href="https://www.woah.org/en/disease/african-swine-fever/">WOAH — African Swine Fever</a></li>' +
+    '<li>📄 <a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">OnSiteSeq Agro repository</a></li></ul>';
 
   /* ── phytophthora-infestans ── */
   EN['/phytophthora-infestans/'] =
@@ -4614,46 +4619,46 @@
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
     '<img src="/assets/images/logo/icon_asfv.svg" alt="非洲猪瘟病毒 (ASFV)" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>非洲猪瘟 — ASFV</h1>' +
-    '<p style="font-size:1.2em;color:#555">猪场门口现场检测 (RUO):基因分型、低毒力缺失变异株、与经典猪瘟鉴别</p></div><hr>' +
-    '<h2>🧬 流程说明</h2>' +
-    '<p><strong>非洲猪瘟病毒 (ASFV)</strong> 是非洲猪瘟病毒科 (Asfarviridae) 的大型有囊膜 DNA 病毒(基因组 170–190 kb),引起家猪急性出血热,致死率高达 <strong>100%</strong>。该病毒不感染人,但却是近十年来经济破坏力最强的兽医病原体:2018–2019 年中国的疫情摧毁了全球最大养猪业约 40% 的存栏。由于尚无广泛可用的疫苗,防控完全依赖早期检测与猪场生物安全。</p>' +
-    '<p>我们的流程在猪场或兽医实验室现场进行纳米孔测序:确认 ASFV DNA、基于 <em>p72</em> 基因 (<em>B646L</em>) 进行基因分型,并——对当前疫情形势至关重要——<strong>检测低毒力缺失变异株</strong> (Δ<em>CD2v</em>、Δ<em>MGF360/505</em>)。这类变异株 2020–2021 年在中国扩散,表现为慢性感染,令常规监测手段失效。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:EDTA 抗凝血、脾脏、淋巴结、扁桃体;设备拭子、饲料、饮水。</li>' +
-    '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — ASFV DNA 检测结果、<em>p72</em> 基因型、<em>CD2v</em>/<em>MGF</em>/<em>I177L</em> 缺失状态、与经典猪瘟 (CSF) 的鉴别。</li></ul><hr>' +
-    '<h2>🧭 巴尔的摩分类:I — 双链DNA</h2>' +
-    '<p>I 类为双链DNA基因组病毒:转录沿细胞熟悉的路径 DNA → mRNA 进行。ASFV 是该类中的"巨人"之一:170–190 kb 的基因组编码 150–200 种自身蛋白,包括自身的 DNA 聚合酶、修复酶和 RNA 聚合酶。与大多数 DNA 病毒不同,ASFV 在感染细胞的细胞质中复制 —— 病毒在那里构建几乎不依赖宿主细胞核机器的"病毒工厂"。携带自身复制装置的大型 DNA 基因组可以容忍整个基因块的缺失:<strong>低毒力缺失变异株</strong>(Δ<em>CD2v</em>、Δ<em>MGF360/505</em>)正是这样产生的,而检测它们正是流程的关键任务。</p>' +
-    tbl(['类别', '基因组', '复制策略', '示例'], [
-      ['<strong>I</strong>', '<strong>双链DNA</strong>', '<strong>DNA → mRNA(与宿主细胞相同)</strong>', '<strong>疱疹病毒、腺病毒、天花、非洲猪瘟</strong>'],
-      ['II', '单链DNA(+)', '经双链DNA中间体', '细小病毒'],
-      ['III', '双链RNA', 'RdRp 从双链RNA转录', '轮状病毒'],
-      ['IV', '正链ssRNA', '基因组即 mRNA,直接翻译', 'SARS-CoV-2、丙型肝炎'],
-      ['V', '负链ssRNA', '先合成(+)链(RdRp)', '流感、SFTS、狂犬病'],
-      ['VI', '正链ssRNA-逆转录', '逆转录酶:RNA → DNA', 'HIV、逆转录病毒'],
-      ['VII', '双链DNA-逆转录', '经RNA中间体逆转录', '乙型肝炎']
+    '<p style="font-size:1.2em;color:#555">开放与合成序列的研究分析:ASFV、p72 I/II 及 CD2v/MGF 基因组观察</p></div><hr>' +
+    '<p><strong>仅供研究使用 (RUO)。不用于兽医诊断。未检出信号不能排除感染。系统不提供隔离、处理或扑杀建议。</strong></p>' +
+    '<h2>CAPS-151 已实现的功能</h2>' +
+    '<p>胶囊使用 minimap2 将 <code>FASTQ</code> 读段映射到四个基因组的版本化知识包。它不能确认动物患病,也不能替代官方实验室诊断;未进行任何活病原体实验。</p>' +
+    '<ul><li><strong>ASFV 序列支持:</strong> 根据 B646L/p72,或附加 E183L 与 CP204L 标志物,并采用明确的深度与覆盖度阈值。</li>' +
+    '<li><strong>p72:</strong> 仅报告历史基因型 <strong>I、II 或 UNRESOLVED</strong>,使用 B646L C 端 478 bp 窗口;不判定全部基因型、生物型或全基因组重组来源。</li>' +
+    '<li><strong>CD2v/EP402R 与 MGF:</strong> 仅在 p72 II 证据充分时,相对于 Georgia 2007/1 <code>NC_044959.2</code> 报告序列观察。</li>' +
+    '<li><strong>鉴别对照:</strong> CSFV Alfort/187 与 PCV2;其信号不构成独立诊断。<strong>不检测 I177L。</strong></li></ul>' +
+    '<p><strong>输入:</strong> <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>;默认 <code>map-ont</code>,短读段使用 <code>sr</code>,PacBio 使用 <code>map-pb</code>。现场样本基质尚未验证。</p>' +
+    '<p><strong>输出:</strong> 包含覆盖度、投票、连接证据与限制的 JSON;HTML 位于 <code>results/archive/</code>。</p><hr>' +
+    '<h2>缺失不等于没有覆盖</h2>' +
+    '<p><code>DELETION_CANDIDATE_RUO</code> 必须同时满足:两侧 flank 覆盖充分、core 覆盖缺失,以及至少三条独立 junction/split-read 证据。没有连接证据的覆盖丢失仍为 <strong>NO-CALL</strong>;连接证据与残余 core 覆盖并存则为 <strong>REVIEW_REQUIRED</strong>。</p>' +
+    '<p>CD2v/MGF 缺失<strong>不会被解释为毒力减弱、低毒力或疫苗来源</strong>。Borca 等人的研究表明,Georgia 遗传背景中的 CD2v 缺失不一定降低毒力。</p><hr>' +
+    '<h2>版本化参考与验证</h2>' +
+    tbl(['记录', '用途'], [
+      ['ASFV Georgia 2007/1 <code>NC_044959.2</code>', 'p72 II、标志物及 CD2v/MGF 坐标'],
+      ['ASFV BA71V <code>NC_001659.2</code>', '历史 p72 I 与附加标志物'],
+      ['CSFV Alfort/187 <code>NC_038912.1</code>', '鉴别对照'],
+      ['PCV2 <code>NC_005148.1</code>', '非目标病毒对照']
+    ]) +
+    '<ul><li>FASTA 已与 GenBank ORIGIN 核对;URL 与 SHA256 固定于包清单。</li>' +
+    '<li><strong>RefCheck 0.3.0:</strong> 4 个基因组、22 项检查,无 mismatch/not_found;故意错误的碱基以退出码 1 被拒绝。</li>' +
+    '<li>两个只读输入 DAG:<strong>14 个场景、345 项状态、44 个逐字节一致文件</strong>。</li>' +
+    '<li>不在包内的独立开放基因组 Estonia <code>LS478113.1</code> 与 Benin <code>AM712239.1</code> 在确定性模拟读段上分别得到预期的 p72 II 与 I。</li></ul>' +
+    '<p>开放对照是<strong>由参考序列生成的模拟读段</strong>,不是真实 SRA 运行或现场样本,不能用于估计分析灵敏度、特异度或诊断准确性。阈值未放宽。</p><hr>' +
+    '<h2>产品可用性</h2>' +
+    tbl(['平台', '状态'], [
+      ['<strong>Snakemake 源码</strong>', 'RUO 原型;完整 verify 与开放参考衍生对照'],
+      ['<strong>AMD64 Docker</strong>', 'A4H 镜像已通过完整 network=none/只读输入验证;未发布到 Harbor/Caps'],
+      ['<strong>OnSiteSeq Cockpit Edge</strong>', '开发中:尚未构建 ARM64 Jetson 镜像'],
+      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '开发中'],
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '未发布']
     ]) + '<hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    tbl(['平台', '可用状态'], [
-      ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🔴 不可用']
-    ]) + '<hr>' +
-    '<h2>🎯 关键分子标志物</h2>' +
-    tbl(['标志物', '意义'], [
-      ['<strong>B646L (p72)</strong>', '主要衣壳蛋白 — ASFV 基因分型(已知 24 个基因型;欧亚地区流行 <strong>II 型</strong>)'],
-      ['<strong>E402R (CD2v)</strong>', '缺失 → 红细胞吸附丧失;低毒力"类疫苗"变异株标志(中国,2020–2021)'],
-      ['<strong>MGF360 / MGF505</strong>', '多基因家族缺失 → 毒力减弱、慢性经过、逃避监测'],
-      ['<strong>I177L</strong>', '疫苗株 ASFV-G-ΔI177L 的缺失 — 分离株类疫苗来源的标志'],
-      ['<strong>CSFV (E2, 5\'UTR)</strong>', '与经典猪瘟的鉴别诊断 — 早期临床症状无法区分']
-    ]) + '<hr>' +
-    '<h2>🌍 全球背景</h2>' +
-    '<ul><li><strong>中国,2018–2019</strong> — 疫情摧毁了约 40% 的存栏(超过 1 亿头),而该国产量约占全球猪肉一半,是历史上最大的畜牧业灾难。病毒至今仍在该地区流行。</li>' +
-    '<li><strong>低毒力变异株 (2020–2021)</strong> — 携带 <em>CD2v</em>/<em>MGF</em> 缺失的分离株引起慢性、低症状病程;部分与非法"疫苗"株有关。检测它们需要基因组方法,而非单一位点 PCR。</li>' +
-    '<li><strong>疫苗</strong> — 越南于 2022–2023 年批准了限制性使用的减毒活疫苗;全球尚无广泛可用的疫苗,因此早期检测与隔离仍是防控基础。</li>' +
-    '<li><strong>俄罗斯</strong> — 散养户与工业化猪场均有定期疫情暴发;由俄罗斯联邦动植物卫生监督局 (Rosselkhoznadzor) 和全俄动物健康中心 (ARRIAH) 负责官方监测。</li></ul><hr>' +
-    '<h2>🔬 参考来源</h2>' +
-    '<ul><li>📄 <a href="https://www.woah.org/en/disease/african-swine-fever/">WOAH — 非洲猪瘟</a></li>' +
-    '<li>📄 <a href="https://www.fao.org/animal-health/situation-updates/ASF/en">FAO — EMPRES:全球非洲猪瘟疫情动态</a></li>' +
-    '<li>📄 <a href="https://www.ncbi.nlm.nih.gov/datasets/taxonomy/10497/">NCBI — 非洲猪瘟病毒基因组</a></li></ul>';
+    '<h2>参考来源</h2>' +
+    '<ul><li>📄 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11512349/">O’Donnell 等,2024 — 全长 B646L 测序</a></li>' +
+    '<li>📄 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10675559/">Spinard 等,2023 — p72 基因分型的限制</a></li>' +
+    '<li>📄 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6965178/">Borca 等,2020 — CD2v 缺失与 Georgia 毒力</a></li>' +
+    '<li>📄 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9521421/">Wang 等,2022 — B646L/CD2v/MGF360-14L 标志物</a></li>' +
+    '<li>📄 <a href="https://www.woah.org/en/disease/african-swine-fever/">WOAH — 非洲猪瘟</a></li>' +
+    '<li>📄 <a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">OnSiteSeq Agro 仓库</a></li></ul>';
 
   /* ── HBV 乙型肝炎 ── */
   ZH['/hbv/'] =
