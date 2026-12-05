@@ -47,7 +47,7 @@
   <meta name="theme-color" content="#ffffff">
   <!-- Favicon -->
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=1796413031" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=1796499970" />
   
     <script type="text/javascript">
   /* Тема: localStorage может быть недоступен (запрет данных сайта) и бросает
@@ -331,6 +331,20 @@ window.addEventListener('load', function() {
       <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00050" title="OnSiteSeq Caps · CAPS-2026-00050">CAPS-2026-00050</a>
     </span>
   </li>
+  <li class="hcard is-caps" style="--accent: #9a3412">
+    <a class="hcard__link" href="survival">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_survival.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Анализ выживаемости (Каплан–Мейер, Кокс, RMST)</span>
+        <p class="body">Время до события в двух группах по индивидуальным данным: кривые Каплана–Мейера, Кокс с проверкой пропорциональности рисков, RMST до заранее заданного горизонта. План — до расчёта, основной метод не подменяется по результатам. Капсула CAPS-2026-00067.</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00067" title="OnSiteSeq Caps · CAPS-2026-00067">CAPS-2026-00067</a>
+    </span>
+  </li>
 </ul>
 
   </section>
@@ -340,6 +354,76 @@ window.addEventListener('load', function() {
   <section class="home-section">
     <h2 class="section-title" id="i18n-sec-service">Служебные инструменты</h2>
     <ul class="hgrid">
+  <li class="hcard is-caps" style="--accent: #0f766e">
+    <a class="hcard__link" href="assembly-audit">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_cloud.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Аудит готовой бактериальной сборки</span>
+        <p class="body">FASTA бактериального изолята → фрагментация, QUAST, оценки полноты и модельной примеси CheckM2, поддержка прочтениями при наличии. Явные пороги, провалы покрытия, версии и хеши. N50 не равен правильности; высокая полнота не доказывает отсутствия конкретного гена. RUO. Капсула CAPS-2026-00064.</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00064" title="OnSiteSeq Caps · CAPS-2026-00064">CAPS-2026-00064</a>
+    </span>
+  </li>
+  <li class="hcard is-caps" style="--accent: #0e7490">
+    <a class="hcard__link" href="rnaseq-de">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_cloud.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Дифференциальная экспрессия — DESeq2</span>
+        <p class="body">DESeq2 для двух условий: проверка дизайна и QC → подтверждение человеком → один фиксированный контраст, log2FC, 95% Wald-интервалы и BH FDR. Полное смешение партии с условием нельзя исправить удалением batch. RUO. Капсула CAPS-2026-00061.</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00061" title="OnSiteSeq Caps · CAPS-2026-00061">CAPS-2026-00061</a>
+    </span>
+  </li>
+  <li class="hcard is-caps" style="--accent: #7c3aed">
+    <a class="hcard__link" href="functional-enrichment">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_cloud.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Функциональное обогащение: ORA и GSEA</span>
+        <p class="body">Списки генов с явным фоном, ранжированная таблица или результат rnaseq.de → ORA и ранговый GSEA по закреплённым MSigDB 2026.2 H/GO:BP/Reactome (человек, мышь) или своему пакету: FDR, пересечение, ведущие гены, доля сопоставленных ID и фактический фон. Стопы: неподходящий организм, массовая потеря ID, некорректный фон. Ассоциация с набором — не доказанный механизм. RUO. Капсула CAPS-2026-00062.</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00062" title="OnSiteSeq Caps · CAPS-2026-00062">CAPS-2026-00062</a>
+    </span>
+  </li>
+  <li class="hcard is-caps" style="--accent: #0f766e">
+    <a class="hcard__link" href="sequence-align">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_cloud.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Множественное выравнивание и сравнение аллелей</span>
+        <p class="body">MAFFT DNA/protein и отдельное кодонное CDS-выравнивание: замены/инделы, карта координат выбранного эталона, неоднозначность и попарные расстояния с явными знаменателями. Эталон не равен дикому типу. RUO. Капсула CAPS-2026-00059.</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00059" title="OnSiteSeq Caps · CAPS-2026-00059">CAPS-2026-00059</a>
+    </span>
+  </li>
+  <li class="hcard is-caps" style="--accent: #0e7490">
+    <a class="hcard__link" href="sequence-search">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_cloud.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Поиск последовательности и извлечение локуса</span>
+        <p class="body">BLASTN/TBLASTN по сборкам или извлечение по координатам/GFF3: identity, покрытие запроса, ориентация, локус и фланки. Частичные, краевые и одинаковые наблюдаемые локусы — отдельно. Сходство не доказывает функцию или устойчивость. RUO. Капсула CAPS-2026-00058.</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00058" title="OnSiteSeq Caps · CAPS-2026-00058">CAPS-2026-00058</a>
+    </span>
+  </li>
   <li class="hcard is-caps" style="--accent: #1e40af">
     <a class="hcard__link" href="refcheck">
       <span class="hcard__art">
@@ -726,11 +810,11 @@ window.addEventListener('load', function() {
       </span>
       <span class="hcard__body">
         <span class="header">Газовая гангрена (C. perfringens)</span>
-        <p class="body">Токсинотип A–G по семи закреплённым CDS с глубиной и NO-CALL, вид по ANI, MLST и AMR-детерминанты C. perfringens. В облаке по изоляту — капсула CAPS-2026-00048; открытая проверка CP201.</p>
+        <p class="body">Движок А 0.6.0: нанопоровые прочтения или готовая FASTA-сборка, вид по ANI, MLST и AMR. Токсинотип A–G — только с прочтениями; без них NO-CALL. В облаке — CAPS-2026-00066; RUO, отсутствие гена не доказано.</p>
       </span>
     </a>
     <span class="hcard__badges">
-      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00048" title="OnSiteSeq Caps · CAPS-2026-00048">CAPS-2026-00048</a>
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00066" title="OnSiteSeq Caps · CAPS-2026-00066">CAPS-2026-00066</a>
     </span>
   </li>
   <li class="hcard is-work" style="--accent: #0288d1">
@@ -1091,32 +1175,32 @@ window.addEventListener('load', function() {
       <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00043" title="OnSiteSeq Caps · CAPS-2026-00043">CAPS-2026-00043</a>
     </span>
   </li>
-  <li class="hcard is-work" style="--accent: #7cb342">
+  <li class="hcard is-caps" style="--accent: #7cb342">
     <a class="hcard__link" href="phytophthora-sojae">
       <span class="hcard__art">
         <img class="" src="/assets/images/logo/icon_phytophthora_sojae.svg" alt="" loading="lazy">
       </span>
       <span class="hcard__body">
         <span class="header">Корневая гниль сои (Phytophthora sojae)</span>
-        <p class="body">Корневая и стеблевая гниль сои — детекция вида и исследование маркеров рас и устойчивости</p>
+        <p class="body">Видовая панель cox1/ITS/tigA/β-tub и лабораторные CAA-аллели CesA3 с RefCheck, без автоматического вызова расы или полевой устойчивости</p>
       </span>
     </a>
     <span class="hcard__badges">
-      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00063" title="OnSiteSeq Caps · CAPS-2026-00063">CAPS-2026-00063</a>
     </span>
   </li>
-  <li class="hcard is-work" style="--accent: #c2185b">
+  <li class="hcard is-caps" style="--accent: #c2185b">
     <a class="hcard__link" href="fusarium-oxysporum">
       <span class="hcard__art">
         <img class="" src="/assets/images/logo/icon_fusarium_oxysporum.svg" alt="" loading="lazy">
       </span>
       <span class="hcard__body">
         <span class="header">Фузариозное увядание (Fusarium oxysporum)</span>
-        <p class="body">Увядание томата, огурца и других культур — проверяемые маркеры специализированных форм и резистентности</p>
+        <p class="body">ДНК изолятов FOSC — исследовательский профиль SIX1/SIX2/SIX3 и вспомогательный SIX4, без автоматического вызова формы или расы</p>
       </span>
     </a>
     <span class="hcard__badges">
-      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00060" title="OnSiteSeq Caps · CAPS-2026-00060">CAPS-2026-00060</a>
     </span>
   </li>
   <li class="hcard is-caps" style="--accent: #e0607e">
@@ -1140,11 +1224,11 @@ window.addEventListener('load', function() {
       </span>
       <span class="hcard__body">
         <span class="header">Ранний ожог (Alternaria solani)</span>
-        <p class="body">Шесть SDH-аллелей и cytb F129L со структурным NO-CALL — AMD64-капсула CAPS-2026-00054, active и cloud-amd64 verified; Jetson ARM64 впереди</p>
+        <p class="body">SDHI-аллели и структурный cytb F129L GI/GII — AMD64-капсула CAPS-2026-00057, active и cloud-amd64 verified; реальные GI ONT и GII WT/TTA/CTC; Jetson ARM64 впереди</p>
       </span>
     </a>
     <span class="hcard__badges">
-      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00054" title="OnSiteSeq Caps · CAPS-2026-00054">CAPS-2026-00054</a>
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00057" title="OnSiteSeq Caps · CAPS-2026-00057">CAPS-2026-00057</a>
     </span>
   </li>
   <li class="hcard is-caps" style="--accent: #607d8b">
@@ -1175,18 +1259,18 @@ window.addEventListener('load', function() {
       <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
     </span>
   </li>
-  <li class="hcard is-work" style="--accent: #7b3fa0">
+  <li class="hcard is-caps" style="--accent: #7b3fa0">
     <a class="hcard__link" href="plasmopara-viticola">
       <span class="hcard__art">
         <img class="" src="/assets/images/logo/icon_plasmopara_viticola.svg" alt="" loading="lazy">
       </span>
       <span class="hcard__body">
         <span class="header">Милдью винограда (Plasmopara viticola)</span>
-        <p class="body">Ложная мучнистая роса винограда — детекция и исследование маркеров QoI, CAA и фениламид-резистентности</p>
+        <p class="body">Видовая панель, cytb QoI/QiI/QoSI и CesA3 CAA с RefCheck — AMD64-капсула CAPS-2026-00065, active и cloud-amd64 verified; Jetson ARM64 впереди</p>
       </span>
     </a>
     <span class="hcard__badges">
-      <span class="hbadge hbadge--work" data-i18n-badge="work">В работе</span>
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00065" title="OnSiteSeq Caps · CAPS-2026-00065">CAPS-2026-00065</a>
     </span>
   </li>
   <li class="hcard is-work" style="--accent: #e0a100">
@@ -1196,7 +1280,7 @@ window.addEventListener('load', function() {
       </span>
       <span class="hcard__body">
         <span class="header">Ложная мучнистая роса подсолнечника и лука</span>
-        <p class="body">Plasmopara halstedii и Peronospora destructor — два раздельных пакета для детекции и мониторинга популяций</p>
+        <p class="body">CAPS-150 — два независимых RUO-пакета для подсолнечника и лука, RefCheck и реальные контроли; оба AMD64-образа проверены offline, Caps/ARM64 впереди</p>
       </span>
     </a>
     <span class="hcard__badges">
@@ -1366,7 +1450,7 @@ window.addEventListener('load', function() {
   </footer>
 
 
-<script src="/assets/js/i18n.js?v=1796413031"></script>
+<script src="/assets/js/i18n.js?v=1796499970"></script>
 
         
           <button title="Toggle Theme" class="theme-toggle">

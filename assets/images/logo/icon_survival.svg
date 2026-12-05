@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<!-- Анализ выживаемости (CAPS-2026-00067): две ступенчатые кривые Каплана–Мейера, площадь под кривой до
+     заранее заданного горизонта tau (RMST) и пунктир горизонта. Тот же знак, что в каталоге caps.onsiteseq.io. -->
+<path d="M16 22 H30 V30 H44 V40 H58 V48 H72 V54 H72 V82 H16 Z" fill="#fed7aa" opacity="0.85"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M16 22 H30 V30 H44 V40 H58 V48 H72 V54 H86 V58" stroke="#9a3412" stroke-width="3.6"/>
+<path d="M16 22 H24 V36 H38 V50 H50 V60 H64 V68 H86" stroke="#c2410c" stroke-width="2.6" stroke-dasharray="1 0" opacity="0.75"/>
+</g>
+<line x1="72" y1="14" x2="72" y2="84" stroke="#7c2d12" stroke-width="2" stroke-dasharray="4 3"/>
+<g stroke="#7c2d12" stroke-width="2.2" stroke-linecap="round"><line x1="16" y1="16" x2="16" y2="84"/><line x1="14" y1="82" x2="88" y2="82"/></g>
+<text x="72" y="12" font-family="Arial, sans-serif" font-weight="700" font-size="9" text-anchor="middle" fill="#7c2d12">τ</text>
+</svg>

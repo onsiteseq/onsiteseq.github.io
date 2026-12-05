@@ -6,6 +6,7 @@
   <url><loc>https://onsiteseq.io/albicans/</loc></url>
   <url><loc>https://onsiteseq.io/alternaria-solani/</loc></url>
   <url><loc>https://onsiteseq.io/asfv/</loc></url>
+  <url><loc>https://onsiteseq.io/assembly-audit/</loc></url>
   <url><loc>https://onsiteseq.io/auris/</loc></url>
   <url><loc>https://onsiteseq.io/blog</loc></url>
   <url><loc>https://onsiteseq.io/botrytis-cinerea/</loc></url>
@@ -24,6 +25,7 @@
   <url><loc>https://onsiteseq.io/ecoli/</loc></url>
   <url><loc>https://onsiteseq.io/edge/</loc></url>
   <url><loc>https://onsiteseq.io/faecium/</loc></url>
+  <url><loc>https://onsiteseq.io/functional-enrichment/</loc></url>
   <url><loc>https://onsiteseq.io/fusarium-graminearum/</loc></url>
   <url><loc>https://onsiteseq.io/fusarium-oxysporum/</loc></url>
   <url><loc>https://onsiteseq.io/glabrata/</loc></url>
@@ -69,9 +71,13 @@
   <url><loc>https://onsiteseq.io/reports/hiv/</loc></url>
   <url><loc>https://onsiteseq.io/reports/tub/</loc></url>
   <url><loc>https://onsiteseq.io/rice/</loc></url>
+  <url><loc>https://onsiteseq.io/rnaseq-de/</loc></url>
   <url><loc>https://onsiteseq.io/rwe-iptw/</loc></url>
+  <url><loc>https://onsiteseq.io/sequence-align/</loc></url>
+  <url><loc>https://onsiteseq.io/sequence-search/</loc></url>
   <url><loc>https://onsiteseq.io/sfts/</loc></url>
   <url><loc>https://onsiteseq.io/sordellii/</loc></url>
+  <url><loc>https://onsiteseq.io/survival/</loc></url>
   <url><loc>https://onsiteseq.io/syphilis/</loc></url>
   <url><loc>https://onsiteseq.io/taxa-screen/</loc></url>
   <url><loc>https://onsiteseq.io/thalassemia/</loc></url>

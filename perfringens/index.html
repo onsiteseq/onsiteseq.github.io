@@ -47,7 +47,7 @@
   <meta name="theme-color" content="#ffffff">
   <!-- Favicon -->
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=1796413031" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=1796499970" />
   
     <script type="text/javascript">
   /* Тема: localStorage может быть недоступен (запрет данных сайта) и бросает
@@ -183,12 +183,16 @@ window.addEventListener('load', function() {
     </tr>
     <tr>
       <td style="text-align: left"><strong>OnSiteSeq Cockpit Cloud</strong></td>
-      <td style="text-align: left">🟢 <strong>Доступно по изоляту</strong> — <a href="https://caps.onsiteseq.io/CAPS-2026-00048">CAPS-2026-00048</a>, движок А 0.5.0</td>
+      <td style="text-align: left">🟢 <strong>Доступно по изоляту</strong> — <a href="https://caps.onsiteseq.io/CAPS-2026-00066">CAPS-2026-00066</a>, движок А 0.6.0</td>
     </tr>
   </tbody>
 </table>
 
 <hr />
+
+<h3 id="готовая-сборка-без-прочтений-060">Готовая сборка без прочтений (0.6.0)</h3>
+
+<p>В форме Cloud выберите <code class="language-plaintext highlighter-rouge">input_mode=assembly</code> и передайте FASTA вместе с <code class="language-plaintext highlighter-rouge">assembly_manifest.json</code> по <a href="https://caps.onsiteseq.io/CAPS-2026-00066">инструкции капсулы</a>. Повторная сборка не выполняется: сохраняются вид, MLST, AMR и VFDB. <strong>Read-based токсинотип — NO-CALL, не тип A</strong>; глубина, копии/смеси и кольцевость не установлены, локализация генов неизвестна. Имена AMR-аллелей и точечные мутации не подтверждаются. Необязательный отчёт assembly.audit привязывается по SHA-256, но даже высокая полнота не доказывает отсутствия отдельного гена.</p>
 
 <h2 id="-гены-токсинов-и-токсинотип">🎯 Гены токсинов и токсинотип</h2>
 
@@ -311,7 +315,7 @@ window.addEventListener('load', function() {
   <tbody>
     <tr>
       <td style="text-align: left"><strong>Капсула в реестре</strong></td>
-      <td style="text-align: left">🟢 <a href="https://caps.onsiteseq.io/CAPS-2026-00048">CAPS-2026-00048</a>, движок А 0.5.0, cloud-amd64 verified</td>
+      <td style="text-align: left">🟢 <a href="https://caps.onsiteseq.io/CAPS-2026-00066">CAPS-2026-00066</a>, движок А 0.6.0, cloud-amd64 verified</td>
     </tr>
     <tr>
       <td style="text-align: left"><strong>Референс вида</strong></td>
@@ -386,8 +390,8 @@ window.addEventListener('load', function() {
 </ul>
 
 </div>
-<script src="/assets/js/i18n.js?v=1796413031"></script>
-<script src="/assets/js/content-tables.js?v=1796413031"></script>
+<script src="/assets/js/i18n.js?v=1796499970"></script>
+<script src="/assets/js/content-tables.js?v=1796499970"></script>
 
         
           <button title="Toggle Theme" class="theme-toggle">

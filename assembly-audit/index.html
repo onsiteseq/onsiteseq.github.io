@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en" class="html" data-theme="dark"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>
+    
+      Аудит готовой бактериальной сборки FASTA
+    
+  </title>
+
+  <!-- Begin Jekyll SEO tag v2.7.3 -->
+<meta name="generator" content="Jekyll v4.2.2" />
+<meta property="og:title" content="Аудит готовой бактериальной сборки FASTA" />
+<meta name="author" content="Roman Gorbenko" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Мы верим, что в скором времени методы секвенирования на месте взятия образца станут такими же рутинными инструментальными методами, какими сейчас являются измерение температуры (термометр), измерение давления (тонометр), измерение сатурации крови (пульсоксиметр) или измерение уровня сахара (глюкометр). Чтобы этот момент наступил как можно скорее, мы разрабатываем программно-аппаратный комплекс OnSiteSeq, объединяющий в себе инновации нанопорового секвенирования, искусственного интеллекта и GPU-вычислений. Сегодня OnSiteSeq — исследовательская платформа (RUO): продукт не является медицинским изделием и не предназначен для диагностики. Также мы верим, что в дальнейшем секвенирование и анализ данных на месте окажут незаменимую помощь фермерам, криминалистам и будут применяться ещё во множестве других сфер. Есть идеи, в каких? OnSiteSeq — это открытая платформа, работающая по принципу биоинформатического маркетплейса. Добавить своё решение помогут руководство пользователя и руководство разработчика." />
+<meta property="og:description" content="Мы верим, что в скором времени методы секвенирования на месте взятия образца станут такими же рутинными инструментальными методами, какими сейчас являются измерение температуры (термометр), измерение давления (тонометр), измерение сатурации крови (пульсоксиметр) или измерение уровня сахара (глюкометр). Чтобы этот момент наступил как можно скорее, мы разрабатываем программно-аппаратный комплекс OnSiteSeq, объединяющий в себе инновации нанопорового секвенирования, искусственного интеллекта и GPU-вычислений. Сегодня OnSiteSeq — исследовательская платформа (RUO): продукт не является медицинским изделием и не предназначен для диагностики. Также мы верим, что в дальнейшем секвенирование и анализ данных на месте окажут незаменимую помощь фермерам, криминалистам и будут применяться ещё во множестве других сфер. Есть идеи, в каких? OnSiteSeq — это открытая платформа, работающая по принципу биоинформатического маркетплейса. Добавить своё решение помогут руководство пользователя и руководство разработчика." />
+<link rel="canonical" href="https://onsiteseq.io/assembly-audit/" />
+<meta property="og:url" content="https://onsiteseq.io/assembly-audit/" />
+<meta property="og:site_name" content="OnSiteSeq" />
+<meta property="og:image" content="https://soopr.xyz/images/card?url=https://onsiteseq.io/assembly-audit/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="og:image" content="https://soopr.xyz/images/card?url=https://onsiteseq.io/assembly-audit/" />
+<meta property="twitter:title" content="Аудит готовой бактериальной сборки FASTA" />
+<meta name="twitter:site" content="@gorbenkoteh" />
+<meta name="twitter:creator" content="@Roman Gorbenko" />
+<script type="application/ld+json">
+{"url":"https://onsiteseq.io/assembly-audit/","author":{"@type":"Person","name":"Roman Gorbenko"},"description":"Мы верим, что в скором времени методы секвенирования на месте взятия образца станут такими же рутинными инструментальными методами, какими сейчас являются измерение температуры (термометр), измерение давления (тонометр), измерение сатурации крови (пульсоксиметр) или измерение уровня сахара (глюкометр). Чтобы этот момент наступил как можно скорее, мы разрабатываем программно-аппаратный комплекс OnSiteSeq, объединяющий в себе инновации нанопорового секвенирования, искусственного интеллекта и GPU-вычислений. Сегодня OnSiteSeq — исследовательская платформа (RUO): продукт не является медицинским изделием и не предназначен для диагностики. Также мы верим, что в дальнейшем секвенирование и анализ данных на месте окажут незаменимую помощь фермерам, криминалистам и будут применяться ещё во множестве других сфер. Есть идеи, в каких? OnSiteSeq — это открытая платформа, работающая по принципу биоинформатического маркетплейса. Добавить своё решение помогут руководство пользователя и руководство разработчика.","@type":"WebPage","headline":"Аудит готовой бактериальной сборки FASTA","@context":"https://schema.org"}</script>
+<script async defer data-soopr-token="" src="https://sdk.soopr.co/soopr.js"  ></script>
+<!-- End Jekyll SEO tag -->
+
+  <link type="application/atom+xml" rel="alternate" href="https://onsiteseq.io/feed.xml" title="OnSiteSeq" />
+
+  <!-- Favicon -->
+  <!-- Маяк OnSiteSeq: SVG и 16–32 px — упрощённый силуэт, 48+ px — детальный -->
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon/favicon-16x16.png">
+  <link rel="manifest" href="/assets/images/favicon/site.webmanifest">
+  <link rel="mask-icon" href="/assets/images/favicon/safari-pinned-tab.svg" color="#14445c">
+  <link rel="shortcut icon" href="/assets/images/favicon/favicon.ico">
+  <meta name="msapplication-TileColor" content="#14445c">
+  <meta name="msapplication-config" content="/assets/images/favicon/browserconfig.xml">
+  <meta name="theme-color" content="#ffffff">
+  <!-- Favicon -->
+
+  <link rel="stylesheet" href="/assets/css/main.css?v=1796499970" />
+  
+    <script type="text/javascript">
+  /* Тема: localStorage может быть недоступен (запрет данных сайта) и бросает
+     исключение — переключение тогда работает без запоминания. Кнопка
+     привязывается по готовности DOM, а не по load (тот ждёт все картинки). */
+  (function () {
+    function readTheme() { try { return localStorage.getItem('theme'); } catch (e) { return null; } }
+    function saveTheme(t) { try { localStorage.setItem('theme', t); } catch (e) { /* без запоминания */ } }
+
+    var saved = readTheme();
+    if (saved) document.documentElement.setAttribute('data-theme', saved);
+
+    function transition() {
+      document.documentElement.classList.add('transition');
+      window.setTimeout(function () { document.documentElement.classList.remove('transition'); }, 1000);
+    }
+
+    function bind() {
+      var button = document.querySelector('.theme-toggle');
+      if (!button) return;
+      button.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        transition();
+        document.documentElement.setAttribute('data-theme', next);
+        saveTheme(next);
+      });
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+    else bind();
+  })();
+</script>
+
+  
+
+<script type="text/javascript">
+function updateLogo() {
+  const logo = document.getElementById('theme-logo');
+  const currentTheme = document.documentElement.getAttribute('data-theme');
+  
+  if (currentTheme === 'dark') {
+    logo.src = '/assets/images/logo/logo_main_dark.gif';
+  } else {
+    logo.src = '/assets/images/logo/logo_main_white.gif';
+  }
+}
+
+// Обновляем логотип при загрузке страницы
+window.addEventListener('load', function() {
+  updateLogo();
+  
+  // Слушаем изменения темы
+  const observer = new MutationObserver(function(mutations) {
+    mutations.forEach(function(mutation) {
+      if (mutation.type === 'attributes' && mutation.attributeName === 'data-theme') {
+        updateLogo();
+      }
+    });
+  });
+  
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme']
+  });
+});
+</script>
+</head>
+<body>
+    <main class="page-content" aria-label="Content">
+      <div class="w">
+        <header class="site-header">
+  <nav class="site-nav" style="display:flex; align-items:center; gap:1.2em;">
+    <a href="/" style="display:flex; align-items:center; flex-shrink:0; text-decoration:none;">
+      <img id="theme-logo" src="/assets/images/logo/logo_main_white.gif" alt="OnSiteSeq Logo" height="60" style="height:60px; width:auto; display:block;">
+    </a>
+    <ul class="horizontal-list">
+      <li><a href="/">Главная</a>&nbsp;&nbsp;</li>
+      <li><a href="/aboutonsiteseq">О платформе</a>&nbsp;&nbsp;</li>
+      <li><a href="/contact/">Контакты</a>&nbsp;&nbsp;</li>
+      <li><a href="https://cloud.onsiteseq.io" target="_blank" rel="noopener">Вход в Облако</a>&nbsp;&nbsp;</li>
+    </ul>
+    <button id="lang-toggle" title="Switch language / Переключить язык"
+      style="background:none;border:1px solid currentColor;border-radius:5px;cursor:pointer;font-size:0.78em;font-weight:700;letter-spacing:0.04em;padding:3px 9px;color:inherit;opacity:0.75;margin-left:0.3em;vertical-align:middle;white-space:nowrap;">
+      🌐 EN
+    </button>
+  </nav>
+  <div class="dashed"></div>
+</header>
+
+<div class="ruo-notice" id="i18n-ruo" role="note" style="margin:0 0 1.5rem;padding:0.6em 1em;border-left:4px solid #e0a100;background:rgba(224,161,0,0.12);border-radius:6px;font-size:0.9em;line-height:1.45;">
+  ⚠️ <strong>RUO — только для научных исследований.</strong> Не является медицинским изделием; не предназначено для диагностики, профилактики или выбора лечения.
+</div>
+
+<div id="i18n-content">
+<h1 id="аудит-готовой-бактериальной-сборки-fasta">Аудит готовой бактериальной сборки FASTA</h1>
+
+<p><strong>«Какие ограничения есть у этой уже готовой сборки?»</strong></p>
+
+<p>Служебная капсула <strong>assembly.audit 0.1.0</strong> измеряет фрагментацию, оценивает полноту и модельную примесь CheckM2, сохраняет отчёт QUAST и при наличии прочтений оценивает поддержку сборки картированием. <strong>RUO. N50 не равен правильности, а высокая общая полнота не доказывает отсутствия конкретного гена.</strong></p>
+
+<h2 id="для-чего-подходит">Для чего подходит</h2>
+
+<p>Первая версия — для <strong>заявленного бактериального изолята</strong>: не плазмиды, вирусы, эукариоты, MAG или метагеномы. Вид и чистота не устанавливаются. Для видового скрининга и признаков посторонних таксонов используйте отдельно <a href="/taxa-screen/">taxa_screen</a>.</p>
+
+<ul>
+  <li>Один FASTA/FASTA.gz, без скрытого удаления коротких контигов; до 30 млн оснований и 100 000 контигов.</li>
+  <li>Необязательные прочтения: синхронные Illumina PE или один FASTQ длинных прочтений.</li>
+  <li>Необязательный референс — <strong>только для сравнения QUAST</strong>, не для исправления сборки. Отличия между штаммами не обязательно являются ошибками.</li>
+  <li>Все пороги задаются явно в manifest. Нет универсального автоматического «сертификата правильности».</li>
+</ul>
+
+<p>Для длинных прочтений minimap2 <code class="language-plaintext highlighter-rouge">map-ont</code> — явно выбранная эвристика выравнивания, <strong>не калибровка качества и не профиль ONT, молча навязанный данным «Нанопоруса»</strong>.</p>
+
+<h2 id="что-измеряется">Что измеряется</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Проверка</th>
+      <th>Что означает</th>
+      <th>Чего не доказывает</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Длина, N50/L50, GC, неоднозначные основания</td>
+      <td>Связность и структура представленного FASTA</td>
+      <td>Правильность последовательности или сборочных соединений</td>
+    </tr>
+    <tr>
+      <td>QUAST 5.3.0</td>
+      <td>Метрики сборки; при референсе — относительные расхождения</td>
+      <td>Что каждое отличие от другого штамма — ошибка</td>
+    </tr>
+    <tr>
+      <td>CheckM2 1.1.0, закреплённая база v3</td>
+      <td>Модельные оценки полноты и примеси</td>
+      <td>Таксономическую чистоту, долю посторонних клеток или отсутствие человека</td>
+    </tr>
+    <tr>
+      <td>Картирование прочтений, если есть</td>
+      <td>Возврат primary-прочтений и фильтрованное покрытие</td>
+      <td>Правильность повторов, всех структурных соединений или отсутствие конкретного гена</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Доля картированных прочтений и доля покрытого генома — разные показатели. Глубина учитывает нулевые основания/контиги; пороги MAPQ/BQ явные, перекрытие PE учитывается один раз, secondary/supplementary/duplicate/QCFAIL исключены. Провалы сохраняются в BED с координатами 0-based half-open.</p>
+
+<h2 id="вердикты-а-не-универсальный-pass">Вердикты, а не универсальный PASS</h2>
+
+<ul>
+  <li><strong>criteria_not_met</strong> — нарушен хотя бы один объявленный критерий.</li>
+  <li><strong>limited_evidence</strong> — проверенные критерии выполнены, но прочтений нет: поддержка <strong>не оценивалась</strong>.</li>
+  <li><strong>declared_criteria_met</strong> — критерии выполнены <strong>при данной политике</strong>, не «сборка правильна».</li>
+  <li><strong>invalid</strong> — неверный вход, повреждённая база/модели или сбой инструмента; результат не пригоден для последующего анализа.</li>
+</ul>
+
+<p>Во всех случаях <code class="language-plaintext highlighter-rouge">gene_absence_inference=not_authorized</code>. Даже высокая полнота не позволяет глобально превратить «не найдено в сборке» в «ген биологически утрачен»: требуется свидетельство для конкретного локуса.</p>
+
+<h2 id="пример-на-известных-конструкциях">Пример на известных конструкциях</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Конструкция</th>
+      <th>Полнота CheckM2</th>
+      <th>Модельная примесь</th>
+      <th>Результат</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Целая E. coli MG1655</td>
+      <td>100%</td>
+      <td>0,14%</td>
+      <td>Без прочтений: limited_evidence</td>
+    </tr>
+    <tr>
+      <td>Ровно половина генома</td>
+      <td>48,63%</td>
+      <td>0,01%</td>
+      <td>LOW_COMPLETENESS</td>
+    </tr>
+    <tr>
+      <td>Тот же геном по 4 кб, 1161 контиг</td>
+      <td>100%</td>
+      <td>2,89%</td>
+      <td>FRAGMENTED</td>
+    </tr>
+    <tr>
+      <td>Целая E. coli + целая B. subtilis</td>
+      <td>100%</td>
+      <td>85,46%</td>
+      <td>HIGH_MODEL_CONTAMINATION</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Это проверка реакции на известные преобразования, <strong>не калибровка процентов реальной лабораторной примеси</strong>. В отдельном тесте все 4642 синтетических прочтения картировались, но покрыли ≥1x только 14,73% генома — наглядное различие между возвратом прочтений и шириной покрытия.</p>
+
+<h2 id="доступность">Доступность</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Платформа</th>
+      <th>Статус</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>OnSiteSeq Cloud</td>
+      <td><a href="https://caps.onsiteseq.io/CAPS-2026-00064">CAPS-2026-00064</a>, версия <strong>0.1.0</strong>, cloud-amd64 verified</td>
+    </tr>
+    <tr>
+      <td>Edge / отдельная Desktop-сборка</td>
+      <td>Не опубликованы</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><a href="https://caps.onsiteseq.io/CAPS-2026-00064">Полная инструкция и формат входов</a> · <a href="https://cloud.onsiteseq.io/pipelines">Запустить в Cloud</a>.</p>
+
+<h2 id="проверки-и-выходы">Проверки и выходы</h2>
+
+<p>В конечном образе без сети прошли <strong>39 тестов без пропусков</strong>, все сценарии с реальными QUAST/CheckM2/minimap2/samtools, независимый SAM-оракул порогов MAPQ/BQ, перекрытия PE, нулевых оснований и BED; позитивный PASS/0 и намеренный MISMATCH/1 настоящего RefCheck 0.3.0 на фиксированной координатной фикстуре. RefCheck не объявляется проверкой качества неизвестной сборки. Повреждённая база даёт invalid/код 2. Повторные clean-расчёты побайтово одинаковы для summary, HTML, нормализованного FASTA, TSV контигов и отчёта CheckM2.</p>
+
+<p>Выход: HTML в <code class="language-plaintext highlighter-rouge">archive/</code>, <code class="language-plaintext highlighter-rouge">summary.json</code>, по-контиговые TSV, нормализованный FASTA без удаления контигов, исходные отчёты QUAST/CheckM2, провалы покрытия, версии инструментов и SHA-256 базы/моделей/входов. <strong>Это вычислительная приёмка на известной конструкции, не биологическая или клиническая валидация.</strong></p>
+
+</div>
+<script src="/assets/js/i18n.js?v=1796499970"></script>
+<script src="/assets/js/content-tables.js?v=1796499970"></script>
+
+        
+          <button title="Toggle Theme" class="theme-toggle">
+  <svg viewBox="0 0 32 32" width="24" height="24" fill="currentcolor">
+    <circle cx="16" cy="16" r="14" fill="none" stroke="currentcolor" stroke-width="4"></circle>
+    <path d="
+             M 16 0
+             A 16 16 0 0 0 16 32
+             z">
+    </path>
+  </svg>
+</button>
+
+        
+        <div class="credits" id="i18n-credits">
+          &copy;&nbsp;2026&nbsp;Роман Горбенко, OnSiteSeq<br>
+          AI medtech платформа для управления контейнеризованными биоинформатическими пайплайнами.<br>
+          Edge-платформа. Рабочее место. Облачные вычисления.<br>
+          Свидетельство о государственной регистрации программы для ЭВМ №&nbsp;2026680748.<br>
+          Проект начат в <a href="/mfti">МФТИ</a>, продолжен в аспирантуре <a href="/rnimu/">РНИМУ им. Н.И. Пирогова</a>.<br>
+          Получение разрешений и валидация в процессе. Текущий статус — RUO. Только для научных исследований. Не для диагностики.<br>
+          Проект — участник <a href="https://sociocenter.info/1000stratups" target="_blank" rel="noopener">топ-1000 университетских стартапов</a> и <a href="https://rsmu.ru/research/mcnt/proekty/budushchee-mediciny/akseleracionnaja-programma-budushchee-mediciny" target="_blank" rel="noopener">Акселерационной программы «Будущее медицины»</a>.
+        </div>
+      </div>
+    </main><script async defer src="https://sdk.soopr.co/soopr.js"></script></body>
+</html>

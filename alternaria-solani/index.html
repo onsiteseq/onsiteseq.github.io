@@ -47,7 +47,7 @@
   <meta name="theme-color" content="#ffffff">
   <!-- Favicon -->
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=1796413031" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=1796499970" />
   
     <script type="text/javascript">
   /* Тема: localStorage может быть недоступен (запрет данных сайта) и бросает
@@ -145,26 +145,24 @@ window.addEventListener('load', function() {
 <div class="product-header" style="text-align: center; margin-bottom: 2rem;">
   <img src="/assets/images/logo/icon_alternaria_solani.svg" alt="Alternaria solani" style="max-height: 120px; margin-bottom: 1rem;" />
   <h1>Ранний ожог — Alternaria solani</h1>
-  <p style="font-size: 1.2em; color: #555;">Исследовательская панель SdhB/SdhC/SdhD/cytb и трёх видовых баркодов</p>
+  <p style="font-size: 1.2em; color: #555;">SDHI-маркеры и структурный вызов cytb F129L GI/GII</p>
 </div>
 
 <hr />
 
-<h2 id="описание-прототипа">Описание прототипа</h2>
+<h2 id="описание-капсулы">Описание капсулы</h2>
 
-<p><em>Alternaria solani</em> — возбудитель раннего ожога картофеля и томата. Для мониторинга устойчивости важны именно подтверждённые у этого вида аллели: нельзя переносить <code class="language-plaintext highlighter-rouge">cytb G143A</code> из литературы по <em>A. alternata</em> или считать одну ассоциацию доказанным фенотипом.</p>
-
-<p>В <code class="language-plaintext highlighter-rouge">onsiteseq_agro</code> реализован отдельный RUO-прототип: <code class="language-plaintext highlighter-rouge">FASTQ → minimap2 → bcftools → аминокислотные вызовы → JSON + HTML</code>. Экзоны и обе цепи учитываются при трансляции, изменения внутри кодона объединяются. Ядерные SDH транслируются по таблице 1, митохондриальный <code class="language-plaintext highlighter-rouge">cytb</code> — по таблице 4.</p>
+<p>В <a href="https://caps.onsiteseq.io/CAPS-2026-00057">CAPS-2026-00057</a> реализована исследовательская версия 0.2.0: шесть ядерных SDH-аллелей, видовые <code class="language-plaintext highlighter-rouge">GAPDH/RBP2/TEF1</code> и раздельный структурный вызов <code class="language-plaintext highlighter-rouge">cytb F129L</code> у GI/GII. Это продолжение CAPS-147 в задаче <a href="https://tasks.onsiteseq.io/onsiteseq/browse/CAPS-212/">CAPS-212</a>.</p>
 
 <ul>
-  <li><strong>На входе:</strong> <code class="language-plaintext highlighter-rouge">data/raw/SRA/&lt;образец&gt;.fastq.gz</code>. По умолчанию — ONT; реальные контроли этой версии выполнены на Illumina WGS изолятов. Растительная матрица, пробоподготовка и mNGS листа/клубня не валидированы.</li>
-  <li><strong>На выходе:</strong> корневой <code class="language-plaintext highlighter-rouge">results/summary.json</code>, пообразцовые JSON, TSV с заменами, видовой контроль и HTML в <code class="language-plaintext highlighter-rouge">results/archive/</code>. Сохраняются глубина, доля аллеля и причины <code class="language-plaintext highlighter-rouge">NO-CALL</code>.</li>
-  <li><strong>Чего нет:</strong> количественной представленности патогена, окончательной видовой идентификации, доказательства фенотипа и автоматической рекомендации фунгицида.</li>
+  <li><strong>На входе:</strong> <code class="language-plaintext highlighter-rouge">data/raw/SRA/&lt;образец&gt;.fastq.gz</code>; по умолчанию <code class="language-plaintext highlighter-rouge">map-ont</code>, для Illumina — <code class="language-plaintext highlighter-rouge">sr</code>.</li>
+  <li><strong>На выходе:</strong> корневой и пообразцовые JSON, структурный <code class="language-plaintext highlighter-rouge">cytb.json</code>, ядерные вызовы, видовой контроль и HTML в <code class="language-plaintext highlighter-rouge">results/archive/</code>.</li>
+  <li><strong>Чего нет:</strong> доказательства фенотипа, рекомендации фунгицида, количественной представленности патогена и валидированной растительной mNGS-матрицы.</li>
 </ul>
 
-<p><strong>RUO. Только для научных исследований. Не для диагностики и не для автоматического назначения обработок.</strong></p>
+<p><strong>RUO. Только для научных исследований. Не для диагностики и автоматического назначения обработок.</strong></p>
 
-<h2 id="доступность-продукта">Доступность продукта</h2>
+<h2 id="доступность">Доступность</h2>
 
 <table>
   <thead>
@@ -175,25 +173,29 @@ window.addEventListener('load', function() {
   </thead>
   <tbody>
     <tr>
-      <td style="text-align: left"><strong>Опубликованный AMD64 0.1.0</strong></td>
-      <td style="text-align: left">CAPS-2026-00054: повторный verify по <code class="language-plaintext highlighter-rouge">repository@digest</code>, 16 образцов, 7/7 маркеров, 65 идентичных файлов</td>
+      <td style="text-align: left"><strong>OnSiteSeq Cloud / Caps</strong></td>
+      <td style="text-align: left"><strong><a href="https://caps.onsiteseq.io/CAPS-2026-00057">CAPS-2026-00057</a> 0.2.0, active, cloud-amd64: verified</strong></td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>AMD64 Docker</strong></td>
+      <td style="text-align: left">Pull по digest и immutable-тегу, повторный offline verify: 22 образца, 308 состояний, 111 идентичных файлов</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>Предыдущая версия</strong></td>
+      <td style="text-align: left"><a href="https://caps.onsiteseq.io/CAPS-2026-00054">CAPS-2026-00054</a> 0.1.0 — <code class="language-plaintext highlighter-rouge">superseded</code></td>
     </tr>
     <tr>
       <td style="text-align: left"><strong>OnSiteSeq Cockpit Edge</strong></td>
-      <td style="text-align: left">В разработке: ARM64-образ на Jetson не собран</td>
+      <td style="text-align: left">ARM64-образ на Jetson не собран</td>
     </tr>
     <tr>
       <td style="text-align: left"><strong>OnSiteSeq Cockpit Desktop</strong></td>
       <td style="text-align: left">В разработке</td>
     </tr>
-    <tr>
-      <td style="text-align: left"><strong>OnSiteSeq Cloud / Caps</strong></td>
-      <td style="text-align: left"><strong><a href="https://caps.onsiteseq.io/CAPS-2026-00054">CAPS-2026-00054</a> 0.1.0, active, cloud-amd64: verified</strong></td>
-    </tr>
   </tbody>
 </table>
 
-<h2 id="маркеры-панели-010">Маркеры панели 0.1.0</h2>
+<h2 id="маркеры-020">Маркеры 0.2.0</h2>
 
 <table>
   <thead>
@@ -206,8 +208,8 @@ window.addEventListener('load', function() {
   <tbody>
     <tr>
       <td style="text-align: left"><strong>AsSdhB</strong></td>
-      <td style="text-align: left">H277Y/R в NL03003 = литературные H278Y/R</td>
-      <td style="text-align: left">Аллели SDHI-устойчивости; фенотип отдельного изолята не предсказывается автоматически</td>
+      <td style="text-align: left">H277Y/R = литературные H278Y/R</td>
+      <td style="text-align: left">Аллели SDHI-устойчивости; фенотип требует подтверждения</td>
     </tr>
     <tr>
       <td style="text-align: left"><strong>AsSdhC</strong></td>
@@ -217,7 +219,7 @@ window.addEventListener('load', function() {
     <tr>
       <td style="text-align: left"><strong>AsSdhC</strong></td>
       <td style="text-align: left">H134Q</td>
-      <td style="text-align: left">Только ассоциация, не доказанный фенотип</td>
+      <td style="text-align: left">Только ассоциация</td>
     </tr>
     <tr>
       <td style="text-align: left"><strong>AsSdhD</strong></td>
@@ -227,48 +229,53 @@ window.addEventListener('load', function() {
     <tr>
       <td style="text-align: left"><strong>cytb</strong></td>
       <td style="text-align: left">F129L: TTA или CTC</td>
-      <td style="text-align: left">QoI; другие лейциновые кодоны получают <code class="language-plaintext highlighter-rouge">OTHER</code>, а не положительный вызов</td>
+      <td style="text-align: left">Другие кодоны получают <code class="language-plaintext highlighter-rouge">OTHER</code>, а не положительный вызов</td>
     </tr>
   </tbody>
 </table>
 
-<p>В NL03003 белок SdhB содержит 306 а.о. и остаток <strong>H277</strong>; в 307-а.о. референсе Mallik тот же остаток называется <strong>H278</strong>. Панель хранит обе системы обозначений. <code class="language-plaintext highlighter-rouge">SdhB I280V</code> и <code class="language-plaintext highlighter-rouge">SdhD N75S</code> не включены из-за недостаточной доказательности.</p>
+<h2 id="структурный-вызов-gigii">Структурный вызов GI/GII</h2>
 
-<h2 id="структурный-контроль-cytb">Структурный контроль cytb</h2>
+<p>FASTQ независимо картируется на два локальных геномных референса:</p>
 
-<p>У <em>A. solani</em> описаны митохондриальные генотипы GI/GII с разной интрон-экзонной структурой. Обычного SNP-вызова по одной непрерывной CDS недостаточно. F129L принимается при глубине кодона ≥30 и покрытии ≥90% окна ±100 п.н. при <code class="language-plaintext highlighter-rouge">MAPQ ≥ 10</code>, <code class="language-plaintext highlighter-rouge">BaseQ ≥ 13</code>. Структурный обрыв даёт <code class="language-plaintext highlighter-rouge">NO-CALL</code> и <code class="language-plaintext highlighter-rouge">STRUCTURE_REVIEW_REQUIRED</code>, даже если глубина кодона высокая.</p>
+<ul>
+  <li><strong>GI <code class="language-plaintext highlighter-rouge">DQ209284.1</code></strong>: пять экзонов и четыре интрона; нужны покрытие интрона 1 ≥90%, ≥10 ридов интрона и по ≥10 ридов на двух стыках.</li>
+  <li><strong>GII <code class="language-plaintext highlighter-rouge">SRR15182838</code></strong>: экзоны 1+2 слиты; нужны ≥10 ридов через непрерывный стык.</li>
+</ul>
 
-<p>Это предохранитель против ложного <code class="language-plaintext highlighter-rouge">REF</code>, а не валидированный вызов всех GI/GII-структур.</p>
+<p>PASS получает только одна структура. Две поддержанные структуры дают <code class="language-plaintext highlighter-rouge">AMBIGUOUS + NO-CALL</code>; неизвестная структура — <code class="language-plaintext highlighter-rouge">NO-CALL</code>, даже при высокой глубине кодона. <code class="language-plaintext highlighter-rouge">REF</code> без доказанной структуры запрещён.</p>
+
+<p>После выбора структуры считаются полные кодоны 129 в одном риде при <code class="language-plaintext highlighter-rouge">MAPQ ≥10</code>, <code class="language-plaintext highlighter-rouge">BaseQ ≥13</code>: минимум 30 кодонов; <code class="language-plaintext highlighter-rouge">ALT</code> требует ≥10 точных <code class="language-plaintext highlighter-rouge">TTA</code>/<code class="language-plaintext highlighter-rouge">CTC</code> и AF ≥0.80. Смесь или другой кодон дают <code class="language-plaintext highlighter-rouge">OTHER</code>.</p>
 
 <h2 id="видовой-контроль">Видовой контроль</h2>
 
-<p><code class="language-plaintext highlighter-rouge">GAPDH</code>, <code class="language-plaintext highlighter-rouge">RBP2</code> и <code class="language-plaintext highlighter-rouge">TEF1</code> сравниваются у <em>A. solani</em>, <em>A. alternata</em>, <em>A. dauci</em> и <em>A. porri</em>. Пороги для локуса: identity ≥0.97, coverage ≥0.90, не менее 10 прочтений. <code class="language-plaintext highlighter-rouge">A_SOLANI_RESEARCH_PASS</code> требует прохождения всех трёх локусов. При другом ближайшем референсе — <code class="language-plaintext highlighter-rouge">SPECIES_REVIEW_REQUIRED</code>; если ни один локус не прошёл — <code class="language-plaintext highlighter-rouge">NO-CALL</code>, а не выбор вида по шуму.</p>
+<p><code class="language-plaintext highlighter-rouge">GAPDH</code>, <code class="language-plaintext highlighter-rouge">RBP2</code> и <code class="language-plaintext highlighter-rouge">TEF1</code> сравниваются у <em>A. solani</em>, <em>A. alternata</em>, <em>A. dauci</em> и <em>A. porri</em>. Это исследовательский флаг, а не окончательная идентификация. При видовом <code class="language-plaintext highlighter-rouge">NO-CALL</code> общий результат не выдаётся как уверенный анализ изолята.</p>
 
 <h2 id="проверка">Проверка</h2>
 
 <ul>
-  <li><strong><a href="https://caps.onsiteseq.io/CAPS-2026-00055">RefCheck</a>: PASS, 57 проверок, 0 mismatch, 0 not_found.</strong> Намеренно неверный H278Y в координатах NL03003 отклонён: наблюдаемый остаток — 277.</li>
-  <li>Синтетический набор включает все семь положительных маркеров, другой лейциновый кодон, низкую глубину, случайную последовательность, три родственных вида и структурный обрыв <code class="language-plaintext highlighter-rouge">cytb</code>. Два прогона проверяют 112 состояний на прогон и 65 побайтно совпадающих файлов.</li>
-  <li>Реальный DE_NM011 подтверждает <code class="language-plaintext highlighter-rouge">SdhB H277Y</code> с глубиной 96 и AF 0.980. У DE_NM006/DE_NM007 по ряду кодонов недостаточно глубины, поэтому результат — <code class="language-plaintext highlighter-rouge">NO-CALL</code>.</li>
-  <li>У реального <em>A. alternata</em> все три своих баркода проходят пороги; ближайший референс <code class="language-plaintext highlighter-rouge">A_alternata</code>, статус <code class="language-plaintext highlighter-rouge">SPECIES_REVIEW_REQUIRED</code>, маркеры <em>A. solani</em> не вызываются.</li>
-  <li>У DE_NM006 глубина кодона F129L равна 169, но покрытие структурного окна — 55.2%: результат <code class="language-plaintext highlighter-rouge">NO-CALL</code>, а не <code class="language-plaintext highlighter-rouge">REF</code> или обещанный QoI-вывод.</li>
+  <li><strong><a href="https://caps.onsiteseq.io/CAPS-2026-00055">RefCheck</a>: 57 PASS</strong>, плюс 12 структурных builder-проверок; изменённый GII <code class="language-plaintext highlighter-rouge">TTC→TTA</code> отклонён негативным контролем.</li>
+  <li>Два verify внутри закреплённого AMD64-образа: <strong>22 сценария, 7/7 маркеров, 308 состояний, 111 побайтно совпадающих файлов</strong>, <code class="language-plaintext highlighter-rouge">network=none</code>, read-only input.</li>
+  <li>Реальный GI ONT <code class="language-plaintext highlighter-rouge">SRR37517893</code>: <code class="language-plaintext highlighter-rouge">REF</code>, 131 <code class="language-plaintext highlighter-rouge">TTC</code>, покрытие интрона 1.000, стыки 63/125.</li>
+  <li>Реальные GII: DE_NM006 <code class="language-plaintext highlighter-rouge">REF</code> 228 <code class="language-plaintext highlighter-rouge">TTC</code>; DE_NM007 <code class="language-plaintext highlighter-rouge">TTA</code> 247, AF 0.988; DE_NM011 <code class="language-plaintext highlighter-rouge">TTA</code> 1446, AF 0.984; DE_NM015 <code class="language-plaintext highlighter-rouge">CTC</code> 39, AF 1.000.</li>
+  <li>Малые префиксы остаются <code class="language-plaintext highlighter-rouge">NO-CALL</code>; пороги не снижались.</li>
 </ul>
 
-<p>Синтетические риды не заменяют реальный ONT. Открытые изоляты имеют неполные сопоставленные фенотипы; PPV панели не измерен. Видовой флаг и генотип не заменяют культуру, фенотипический тест и независимую полевую валидацию.</p>
+<p>Подробности — в <a href="https://gitverse.ru/onsiteseq/onsiteseq_agro/src/branch/master/alternaria/README.md">описании пайплайна</a>. Один GI ONT-контроль не является полной ONT/полевой валидацией. Локальные референсы не охватывают все митохондриальные структуры.</p>
 
 <h2 id="первоисточники">Первоисточники</h2>
 
 <ul>
   <li><a href="https://pubmed.ncbi.nlm.nih.gov/23901829/">SdhB и SDHI у A. solani</a></li>
-  <li><a href="https://pubmed.ncbi.nlm.nih.gov/30673534/">Полевые QoI/SDHI-аллели и SdhC H134Q</a></li>
-  <li><a href="https://pubmed.ncbi.nlm.nih.gov/31545700/">SdhB/SdhC/SdhD и чувствительность к SDHI</a></li>
-  <li><a href="https://hereditasjournal.biomedcentral.com/articles/10.1186/s41065-016-0014-0">cytb F129L и митохондриальные генотипы</a></li>
-  <li><a href="https://pubmed.ncbi.nlm.nih.gov/16688790/">Структура cytb и устойчивость к QoI</a></li>
+  <li><a href="https://pubmed.ncbi.nlm.nih.gov/30673534/">Полевые QoI/SDHI-аллели</a></li>
+  <li><a href="https://pubmed.ncbi.nlm.nih.gov/16688790/">Структура cytb DQ209284.1</a></li>
+  <li><a href="https://link.springer.com/article/10.1007/s10658-019-01826-8">GI/GII и F129L</a></li>
+  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9624079/">Открытые WGS PRJNA746421</a></li>
 </ul>
 
 </div>
-<script src="/assets/js/i18n.js?v=1796413031"></script>
-<script src="/assets/js/content-tables.js?v=1796413031"></script>
+<script src="/assets/js/i18n.js?v=1796499970"></script>
+<script src="/assets/js/content-tables.js?v=1796499970"></script>
 
         
           <button title="Toggle Theme" class="theme-toggle">

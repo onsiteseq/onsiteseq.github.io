@@ -47,7 +47,7 @@
   <meta name="theme-color" content="#ffffff">
   <!-- Favicon -->
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=1796413031" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=1796499970" />
   
     <script type="text/javascript">
   /* Тема: localStorage может быть недоступен (запрет данных сайта) и бросает
@@ -150,9 +150,9 @@ window.addEventListener('load', function() {
       <h1 class="agro-hero__title">OnSiteSeq Agro</h1>
       <p class="agro-hero__lead">Агро-конфигурация автономного ПАК OnSiteSeq Edge — от образца растения или материала переносчика до исследовательского отчёта на месте отбора.</p>
       <dl class="agro-stats">
-        <div><dt>4</dt><dd>опубликованные капсулы</dd></div>
-        <div><dt>8</dt><dd>направлений в работе</dd></div>
-        <div><dt>0.2.3</dt><dd>версия каталога</dd></div>
+        <div><dt>8</dt><dd>опубликованные капсулы</dd></div>
+        <div><dt>4</dt><dd>направлений в работе</dd></div>
+        <div><dt>0.2.15</dt><dd>версия каталога</dd></div>
       </dl>
     </div>
     <div class="agro-hero__mosaic" aria-hidden="true"><span style="--accent: #b8912a"><img src="/assets/images/logo/icon_magnaporthe.svg" alt=""></span><span style="--accent: #2e7d32"><img src="/assets/images/logo/icon_phytophthora_infestans.svg" alt=""></span><span style="--accent: #607d8b"><img src="/assets/images/logo/icon_botrytis_cinerea.svg" alt=""></span><span style="--accent: #7cb342"><img src="/assets/images/logo/icon_phytophthora_sojae.svg" alt=""></span><span style="--accent: #c2185b"><img src="/assets/images/logo/icon_fusarium_oxysporum.svg" alt=""></span><span style="--accent: #e0607e"><img src="/assets/images/logo/icon_fusarium_graminearum.svg" alt=""></span><span style="--accent: #8d6e63"><img src="/assets/images/logo/icon_alternaria_solani.svg" alt=""></span><span style="--accent: #00897b"><img src="/assets/images/logo/icon_pythium.svg" alt=""></span><span style="--accent: #7b3fa0"><img src="/assets/images/logo/icon_plasmopara_viticola.svg" alt=""></span><span style="--accent: #e0a100"><img src="/assets/images/logo/icon_peronospora.svg" alt=""></span><span style="--accent: #e64a19"><img src="/assets/images/logo/icon_asfv.svg" alt=""></span><span style="--accent: #f57c00"><img src="/assets/images/logo/icon_hlb.svg" alt=""></span></div>
@@ -210,26 +210,34 @@ window.addEventListener('load', function() {
           </div>
         </div>
       </li>
-      <li class="agro-card is-work" style="--accent: #7cb342">
+      <li class="agro-card is-caps" style="--accent: #7cb342">
         <div class="agro-card__art">
           <img src="/assets/images/logo/icon_phytophthora_sojae.svg" alt="" loading="lazy">
-          <span class="agro-badge agro-badge--work">В работе</span>
+          <a class="agro-badge agro-badge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00063" title="Открыть капсулу в реестре">CAPS-2026-00063</a>
         </div>
         <div class="agro-card__body">
           <h3 class="agro-card__title"><a class="agro-card__link" href="/phytophthora-sojae/">Корневая гниль сои</a></h3>
           <p class="agro-card__latin"><em>Phytophthora sojae</em></p>
-          <p class="agro-card__desc">Корневая и стеблевая гниль сои — детекция вида, маркеры рас и устойчивости.</p>
+          <p class="agro-card__desc">Видовая панель cox1/ITS/tigA/β-tub и пять лабораторных CAA-аллелей CesA3 с RefCheck; без автоматического вызова расы или полевой устойчивости.</p>
+          <div class="agro-chips">
+            <span class="agro-chip agro-chip--ok">Cloud · готово</span>
+            <span class="agro-chip agro-chip--none">Edge · впереди</span>
+          </div>
         </div>
       </li>
-      <li class="agro-card is-work" style="--accent: #c2185b">
+      <li class="agro-card is-caps" style="--accent: #c2185b">
         <div class="agro-card__art">
           <img src="/assets/images/logo/icon_fusarium_oxysporum.svg" alt="" loading="lazy">
-          <span class="agro-badge agro-badge--work">В работе</span>
+          <a class="agro-badge agro-badge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00060" title="Открыть капсулу в реестре">CAPS-2026-00060</a>
         </div>
         <div class="agro-card__body">
           <h3 class="agro-card__title"><a class="agro-card__link" href="/fusarium-oxysporum/">Фузариозное увядание</a></h3>
           <p class="agro-card__latin">Комплекс <em>Fusarium oxysporum</em></p>
-          <p class="agro-card__desc">Увядание томата, огурца и других культур — специализированные формы и маркеры резистентности.</p>
+          <p class="agro-card__desc">ДНК изолятов FOSC — исследовательский профиль SIX1/SIX2/SIX3 и вспомогательный SIX4. RefCheck 36/36; AMD64-капсула проверена. Без автоматического вызова формы или расы.</p>
+          <div class="agro-chips">
+            <span class="agro-chip agro-chip--ok">Cloud · готово</span>
+            <span class="agro-chip agro-chip--none">Edge · впереди</span>
+          </div>
         </div>
       </li>
       <li class="agro-card is-caps" style="--accent: #e0607e">
@@ -247,15 +255,19 @@ window.addEventListener('load', function() {
           </div>
         </div>
       </li>
-      <li class="agro-card is-work" style="--accent: #8d6e63">
+      <li class="agro-card is-caps" style="--accent: #8d6e63">
         <div class="agro-card__art">
           <img src="/assets/images/logo/icon_alternaria_solani.svg" alt="" loading="lazy">
-          <span class="agro-badge agro-badge--work">В работе</span>
+          <a class="agro-badge agro-badge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00057" title="Открыть капсулу в реестре">CAPS-2026-00057</a>
         </div>
         <div class="agro-card__body">
           <h3 class="agro-card__title"><a class="agro-card__link" href="/alternaria-solani/">Ранний ожог</a></h3>
           <p class="agro-card__latin"><em>Alternaria solani</em></p>
-          <p class="agro-card__desc">Альтернариоз картофеля и томата — дифференциация вида и маркеры QoI/SDHI-резистентности.</p>
+          <p class="agro-card__desc">Шесть SDH-аллелей и структурный cytb F129L GI/GII; реальные ONT/WGS-контроли и проверенная AMD64-капсула.</p>
+          <div class="agro-chips">
+            <span class="agro-chip agro-chip--ok">Cloud · готово</span>
+            <span class="agro-chip agro-chip--none">Edge · впереди</span>
+          </div>
         </div>
       </li>
       <li class="agro-card is-work" style="--accent: #00897b">
@@ -269,15 +281,19 @@ window.addEventListener('load', function() {
           <p class="agro-card__desc">Корневые гнили и выпревание рассады — целевые виды задаются отдельно, отличие от Fusarium и Rhizoctonia.</p>
         </div>
       </li>
-      <li class="agro-card is-work" style="--accent: #7b3fa0">
+      <li class="agro-card is-caps" style="--accent: #7b3fa0">
         <div class="agro-card__art">
           <img src="/assets/images/logo/icon_plasmopara_viticola.svg" alt="" loading="lazy">
-          <span class="agro-badge agro-badge--work">В работе</span>
+          <a class="agro-badge agro-badge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00065" title="Открыть капсулу в реестре">CAPS-2026-00065</a>
         </div>
         <div class="agro-card__body">
           <h3 class="agro-card__title"><a class="agro-card__link" href="/plasmopara-viticola/">Милдью винограда</a></h3>
           <p class="agro-card__latin"><em>Plasmopara viticola</em></p>
-          <p class="agro-card__desc">Ложная мучнистая роса винограда — детекция и маркеры устойчивости к QoI, CAA и фениламидам.</p>
+          <p class="agro-card__desc">Видовая панель, cytb QoI/QiI/QoSI и CesA3 CAA с RefCheck. AMD64-капсула CAPS-2026-00065 проверена; Jetson и полевая валидация впереди.</p>
+          <div class="agro-chips">
+            <span class="agro-chip agro-chip--ok">Cloud · готово</span>
+            <span class="agro-chip agro-chip--none">Edge · впереди</span>
+          </div>
         </div>
       </li>
       <li class="agro-card is-work" style="--accent: #e0a100">
@@ -288,7 +304,11 @@ window.addEventListener('load', function() {
         <div class="agro-card__body">
           <h3 class="agro-card__title"><a class="agro-card__link" href="/peronospora/">Ложная мучнистая роса подсолнечника и лука</a></h3>
           <p class="agro-card__latin"><em>Plasmopara halstedii</em> · <em>Peronospora destructor</em></p>
-          <p class="agro-card__desc">Два раздельных пакета знаний — детекция и мониторинг популяций.</p>
+          <p class="agro-card__desc">Два независимых RUO-прототипа CAPS-150 с RefCheck и реальными контролями; оба AMD64-образа проверены offline, Caps и ARM64 впереди.</p>
+          <div class="agro-chips">
+            <span class="agro-chip agro-chip--none">Cloud · впереди</span>
+            <span class="agro-chip agro-chip--none">Edge · впереди</span>
+          </div>
         </div>
       </li>
       <li class="agro-card is-work" style="--accent: #e64a19">
@@ -418,7 +438,7 @@ window.addEventListener('load', function() {
       </li>
       <li class="agro-road__item agro-road__item--next">
         <strong>Следующие пакеты</strong>
-        <p>Fusarium и Alternaria, затем оомицеты и Liberibacter; ASFV — отдельным ветеринарным RUO-контуром. Допуск в Agro — только после проверки пакета, контролей и офлайн-запуска.</p>
+        <p>FOL, фузариоз колоса и ранний ожог опубликованы; далее — оомицеты и Liberibacter. ASFV — отдельным ветеринарным RUO-контуром. Допуск в Agro — только после проверки пакета, контролей и офлайн-запуска.</p>
       </li>
     </ol>
   </section>
@@ -441,9 +461,9 @@ window.addEventListener('load', function() {
       <h1 class="agro-hero__title">OnSiteSeq Agro</h1>
       <p class="agro-hero__lead">Agricultural configuration of the autonomous OnSiteSeq Edge complex — from a plant or vector sample to an on-site research report.</p>
       <dl class="agro-stats">
-        <div><dt>4</dt><dd>published capsules</dd></div>
-        <div><dt>8</dt><dd>directions in progress</dd></div>
-        <div><dt>0.2.3</dt><dd>catalogue version</dd></div>
+        <div><dt>8</dt><dd>published capsules</dd></div>
+        <div><dt>4</dt><dd>directions in progress</dd></div>
+        <div><dt>0.2.15</dt><dd>catalogue version</dd></div>
       </dl>
     </div>
     <div class="agro-hero__mosaic" aria-hidden="true"><span style="--accent: #b8912a"><img src="/assets/images/logo/icon_magnaporthe.svg" alt=""></span><span style="--accent: #2e7d32"><img src="/assets/images/logo/icon_phytophthora_infestans.svg" alt=""></span><span style="--accent: #607d8b"><img src="/assets/images/logo/icon_botrytis_cinerea.svg" alt=""></span><span style="--accent: #7cb342"><img src="/assets/images/logo/icon_phytophthora_sojae.svg" alt=""></span><span style="--accent: #c2185b"><img src="/assets/images/logo/icon_fusarium_oxysporum.svg" alt=""></span><span style="--accent: #e0607e"><img src="/assets/images/logo/icon_fusarium_graminearum.svg" alt=""></span><span style="--accent: #8d6e63"><img src="/assets/images/logo/icon_alternaria_solani.svg" alt=""></span><span style="--accent: #00897b"><img src="/assets/images/logo/icon_pythium.svg" alt=""></span><span style="--accent: #7b3fa0"><img src="/assets/images/logo/icon_plasmopara_viticola.svg" alt=""></span><span style="--accent: #e0a100"><img src="/assets/images/logo/icon_peronospora.svg" alt=""></span><span style="--accent: #e64a19"><img src="/assets/images/logo/icon_asfv.svg" alt=""></span><span style="--accent: #f57c00"><img src="/assets/images/logo/icon_hlb.svg" alt=""></span></div>
@@ -501,26 +521,34 @@ window.addEventListener('load', function() {
           </div>
         </div>
       </li>
-      <li class="agro-card is-work" style="--accent: #7cb342">
+      <li class="agro-card is-caps" style="--accent: #7cb342">
         <div class="agro-card__art">
           <img src="/assets/images/logo/icon_phytophthora_sojae.svg" alt="" loading="lazy">
-          <span class="agro-badge agro-badge--work">In progress</span>
+          <a class="agro-badge agro-badge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00063" title="Open the capsule in the registry">CAPS-2026-00063</a>
         </div>
         <div class="agro-card__body">
           <h3 class="agro-card__title"><a class="agro-card__link" href="/phytophthora-sojae/">Soybean root rot</a></h3>
           <p class="agro-card__latin"><em>Phytophthora sojae</em></p>
-          <p class="agro-card__desc">Soybean root and stem rot — species detection, race and resistance markers.</p>
+          <p class="agro-card__desc">cox1/ITS/tigA/β-tub species panel and five laboratory CAA alleles in CesA3 with RefCheck; no automatic race or field-resistance call.</p>
+          <div class="agro-chips">
+            <span class="agro-chip agro-chip--ok">Cloud · ready</span>
+            <span class="agro-chip agro-chip--none">Edge · ahead</span>
+          </div>
         </div>
       </li>
-      <li class="agro-card is-work" style="--accent: #c2185b">
+      <li class="agro-card is-caps" style="--accent: #c2185b">
         <div class="agro-card__art">
           <img src="/assets/images/logo/icon_fusarium_oxysporum.svg" alt="" loading="lazy">
-          <span class="agro-badge agro-badge--work">In progress</span>
+          <a class="agro-badge agro-badge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00060" title="Open the capsule in the registry">CAPS-2026-00060</a>
         </div>
         <div class="agro-card__body">
           <h3 class="agro-card__title"><a class="agro-card__link" href="/fusarium-oxysporum/">Fusarium wilt</a></h3>
           <p class="agro-card__latin"><em>Fusarium oxysporum</em> complex</p>
-          <p class="agro-card__desc">Wilt of tomato, cucumber and other crops — specialised forms and resistance markers.</p>
+          <p class="agro-card__desc">FOSC isolate DNA — research SIX1/SIX2/SIX3 profile and auxiliary SIX4. RefCheck 36/36; verified AMD64 capsule. No automatic forma specialis or race calls.</p>
+          <div class="agro-chips">
+            <span class="agro-chip agro-chip--ok">Cloud · ready</span>
+            <span class="agro-chip agro-chip--none">Edge · ahead</span>
+          </div>
         </div>
       </li>
       <li class="agro-card is-caps" style="--accent: #e0607e">
@@ -538,15 +566,19 @@ window.addEventListener('load', function() {
           </div>
         </div>
       </li>
-      <li class="agro-card is-work" style="--accent: #8d6e63">
+      <li class="agro-card is-caps" style="--accent: #8d6e63">
         <div class="agro-card__art">
           <img src="/assets/images/logo/icon_alternaria_solani.svg" alt="" loading="lazy">
-          <span class="agro-badge agro-badge--work">In progress</span>
+          <a class="agro-badge agro-badge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00057" title="Open the capsule in the registry">CAPS-2026-00057</a>
         </div>
         <div class="agro-card__body">
           <h3 class="agro-card__title"><a class="agro-card__link" href="/alternaria-solani/">Early blight</a></h3>
           <p class="agro-card__latin"><em>Alternaria solani</em></p>
-          <p class="agro-card__desc">Early blight of potato and tomato — species differentiation and QoI/SDHI resistance markers.</p>
+          <p class="agro-card__desc">Six SDH alleles and structural cytb F129L GI/GII; real ONT/WGS controls and a verified AMD64 capsule.</p>
+          <div class="agro-chips">
+            <span class="agro-chip agro-chip--ok">Cloud · ready</span>
+            <span class="agro-chip agro-chip--none">Edge · ahead</span>
+          </div>
         </div>
       </li>
       <li class="agro-card is-work" style="--accent: #00897b">
@@ -560,15 +592,19 @@ window.addEventListener('load', function() {
           <p class="agro-card__desc">Root rots and damping-off — target species are defined separately, distinguished from Fusarium and Rhizoctonia.</p>
         </div>
       </li>
-      <li class="agro-card is-work" style="--accent: #7b3fa0">
+      <li class="agro-card is-caps" style="--accent: #7b3fa0">
         <div class="agro-card__art">
           <img src="/assets/images/logo/icon_plasmopara_viticola.svg" alt="" loading="lazy">
-          <span class="agro-badge agro-badge--work">In progress</span>
+          <a class="agro-badge agro-badge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00065" title="Open the capsule in the registry">CAPS-2026-00065</a>
         </div>
         <div class="agro-card__body">
           <h3 class="agro-card__title"><a class="agro-card__link" href="/plasmopara-viticola/">Grape downy mildew</a></h3>
           <p class="agro-card__latin"><em>Plasmopara viticola</em></p>
-          <p class="agro-card__desc">Downy mildew of grapevine — detection and QoI, CAA and phenylamide resistance markers.</p>
+          <p class="agro-card__desc">Species panel, cytb QoI/QiI/QoSI and CesA3 CAA with RefCheck. AMD64 capsule CAPS-2026-00065 is verified; Jetson and field validation are ahead.</p>
+          <div class="agro-chips">
+            <span class="agro-chip agro-chip--ok">Cloud · ready</span>
+            <span class="agro-chip agro-chip--none">Edge · ahead</span>
+          </div>
         </div>
       </li>
       <li class="agro-card is-work" style="--accent: #e0a100">
@@ -579,7 +615,11 @@ window.addEventListener('load', function() {
         <div class="agro-card__body">
           <h3 class="agro-card__title"><a class="agro-card__link" href="/peronospora/">Sunflower and onion downy mildew</a></h3>
           <p class="agro-card__latin"><em>Plasmopara halstedii</em> · <em>Peronospora destructor</em></p>
-          <p class="agro-card__desc">Two separate knowledge packs — detection and population monitoring.</p>
+          <p class="agro-card__desc">Two independent CAPS-150 RUO prototypes with RefCheck and real controls; both AMD64 images verified offline, Caps and ARM64 remain ahead.</p>
+          <div class="agro-chips">
+            <span class="agro-chip agro-chip--none">Cloud · ahead</span>
+            <span class="agro-chip agro-chip--none">Edge · ahead</span>
+          </div>
         </div>
       </li>
       <li class="agro-card is-work" style="--accent: #e64a19">
@@ -709,7 +749,7 @@ window.addEventListener('load', function() {
       </li>
       <li class="agro-road__item agro-road__item--next">
         <strong>Next packs</strong>
-        <p>Fusarium and Alternaria, then oomycetes and Liberibacter; ASFV as a separate veterinary RUO track. Admission to Agro only after the pack, controls and offline run are checked.</p>
+        <p>FOL, Fusarium head blight and early blight are published; oomycetes and Liberibacter follow. ASFV remains a separate veterinary RUO track. Admission to Agro only after the pack, controls and offline run are checked.</p>
       </li>
     </ol>
   </section>
@@ -732,9 +772,9 @@ window.addEventListener('load', function() {
       <h1 class="agro-hero__title">OnSiteSeq Agro</h1>
       <p class="agro-hero__lead">自主式 OnSiteSeq Edge 软硬件一体机的农业配置 — 从植物样本或传播媒介材料,到采样现场生成的研究报告。</p>
       <dl class="agro-stats">
-        <div><dt>4</dt><dd>已发布胶囊</dd></div>
-        <div><dt>8</dt><dd>进行中的方向</dd></div>
-        <div><dt>0.2.3</dt><dd>目录版本</dd></div>
+        <div><dt>8</dt><dd>已发布胶囊</dd></div>
+        <div><dt>4</dt><dd>进行中的方向</dd></div>
+        <div><dt>0.2.15</dt><dd>目录版本</dd></div>
       </dl>
     </div>
     <div class="agro-hero__mosaic" aria-hidden="true"><span style="--accent: #b8912a"><img src="/assets/images/logo/icon_magnaporthe.svg" alt=""></span><span style="--accent: #2e7d32"><img src="/assets/images/logo/icon_phytophthora_infestans.svg" alt=""></span><span style="--accent: #607d8b"><img src="/assets/images/logo/icon_botrytis_cinerea.svg" alt=""></span><span style="--accent: #7cb342"><img src="/assets/images/logo/icon_phytophthora_sojae.svg" alt=""></span><span style="--accent: #c2185b"><img src="/assets/images/logo/icon_fusarium_oxysporum.svg" alt=""></span><span style="--accent: #e0607e"><img src="/assets/images/logo/icon_fusarium_graminearum.svg" alt=""></span><span style="--accent: #8d6e63"><img src="/assets/images/logo/icon_alternaria_solani.svg" alt=""></span><span style="--accent: #00897b"><img src="/assets/images/logo/icon_pythium.svg" alt=""></span><span style="--accent: #7b3fa0"><img src="/assets/images/logo/icon_plasmopara_viticola.svg" alt=""></span><span style="--accent: #e0a100"><img src="/assets/images/logo/icon_peronospora.svg" alt=""></span><span style="--accent: #e64a19"><img src="/assets/images/logo/icon_asfv.svg" alt=""></span><span style="--accent: #f57c00"><img src="/assets/images/logo/icon_hlb.svg" alt=""></span></div>
@@ -792,26 +832,34 @@ window.addEventListener('load', function() {
           </div>
         </div>
       </li>
-      <li class="agro-card is-work" style="--accent: #7cb342">
+      <li class="agro-card is-caps" style="--accent: #7cb342">
         <div class="agro-card__art">
           <img src="/assets/images/logo/icon_phytophthora_sojae.svg" alt="" loading="lazy">
-          <span class="agro-badge agro-badge--work">进行中</span>
+          <a class="agro-badge agro-badge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00063" title="在注册表中打开胶囊">CAPS-2026-00063</a>
         </div>
         <div class="agro-card__body">
           <h3 class="agro-card__title"><a class="agro-card__link" href="/phytophthora-sojae/">大豆根腐病</a></h3>
           <p class="agro-card__latin"><em>Phytophthora sojae</em></p>
-          <p class="agro-card__desc">大豆根腐与茎腐病 — 菌种检测、生理小种与抗性标志物。</p>
+          <p class="agro-card__desc">cox1/ITS/tigA/β-tub 物种面板和五个 CesA3 实验室 CAA 等位基因，含 RefCheck；不自动判定生理小种或田间抗性。</p>
+          <div class="agro-chips">
+            <span class="agro-chip agro-chip--ok">Cloud · 就绪</span>
+            <span class="agro-chip agro-chip--none">Edge · 待构建</span>
+          </div>
         </div>
       </li>
-      <li class="agro-card is-work" style="--accent: #c2185b">
+      <li class="agro-card is-caps" style="--accent: #c2185b">
         <div class="agro-card__art">
           <img src="/assets/images/logo/icon_fusarium_oxysporum.svg" alt="" loading="lazy">
-          <span class="agro-badge agro-badge--work">进行中</span>
+          <a class="agro-badge agro-badge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00060" title="在注册表中打开胶囊">CAPS-2026-00060</a>
         </div>
         <div class="agro-card__body">
           <h3 class="agro-card__title"><a class="agro-card__link" href="/fusarium-oxysporum/">镰刀菌枯萎病</a></h3>
           <p class="agro-card__latin"><em>Fusarium oxysporum</em> 复合种</p>
-          <p class="agro-card__desc">番茄、黄瓜等作物枯萎病 — 专化型与抗性标志物。</p>
+          <p class="agro-card__desc">FOSC 分离株 DNA — 研究性 SIX1/SIX2/SIX3 谱和辅助 SIX4。RefCheck 36/36；AMD64 胶囊已验证。不自动判定专化型或生理小种。</p>
+          <div class="agro-chips">
+            <span class="agro-chip agro-chip--ok">Cloud · 就绪</span>
+            <span class="agro-chip agro-chip--none">Edge · 待构建</span>
+          </div>
         </div>
       </li>
       <li class="agro-card is-caps" style="--accent: #e0607e">
@@ -829,15 +877,19 @@ window.addEventListener('load', function() {
           </div>
         </div>
       </li>
-      <li class="agro-card is-work" style="--accent: #8d6e63">
+      <li class="agro-card is-caps" style="--accent: #8d6e63">
         <div class="agro-card__art">
           <img src="/assets/images/logo/icon_alternaria_solani.svg" alt="" loading="lazy">
-          <span class="agro-badge agro-badge--work">进行中</span>
+          <a class="agro-badge agro-badge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00057" title="在注册表中打开胶囊">CAPS-2026-00057</a>
         </div>
         <div class="agro-card__body">
           <h3 class="agro-card__title"><a class="agro-card__link" href="/alternaria-solani/">早疫病</a></h3>
           <p class="agro-card__latin"><em>Alternaria solani</em></p>
-          <p class="agro-card__desc">马铃薯与番茄早疫病 — 菌种鉴别及 QoI/SDHI 抗性标志物。</p>
+          <p class="agro-card__desc">六个 SDH 等位基因和结构性 cytb F129L GI/GII；真实 ONT/WGS 对照和已验证的 AMD64 胶囊。</p>
+          <div class="agro-chips">
+            <span class="agro-chip agro-chip--ok">Cloud · 就绪</span>
+            <span class="agro-chip agro-chip--none">Edge · 待构建</span>
+          </div>
         </div>
       </li>
       <li class="agro-card is-work" style="--accent: #00897b">
@@ -851,15 +903,19 @@ window.addEventListener('load', function() {
           <p class="agro-card__desc">根腐病与幼苗猝倒病 — 目标菌种单独设定,并与镰刀菌、丝核菌相区分。</p>
         </div>
       </li>
-      <li class="agro-card is-work" style="--accent: #7b3fa0">
+      <li class="agro-card is-caps" style="--accent: #7b3fa0">
         <div class="agro-card__art">
           <img src="/assets/images/logo/icon_plasmopara_viticola.svg" alt="" loading="lazy">
-          <span class="agro-badge agro-badge--work">进行中</span>
+          <a class="agro-badge agro-badge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00065" title="在注册表中打开胶囊">CAPS-2026-00065</a>
         </div>
         <div class="agro-card__body">
           <h3 class="agro-card__title"><a class="agro-card__link" href="/plasmopara-viticola/">葡萄霜霉病</a></h3>
           <p class="agro-card__latin"><em>Plasmopara viticola</em></p>
-          <p class="agro-card__desc">葡萄霜霉病 — 病原检测及 QoI、CAA 与苯基酰胺类抗性标志物。</p>
+          <p class="agro-card__desc">物种面板、cytb QoI/QiI/QoSI 和 CesA3 CAA，含 RefCheck。AMD64 胶囊 CAPS-2026-00065 已验证；Jetson 与田间验证待进行。</p>
+          <div class="agro-chips">
+            <span class="agro-chip agro-chip--ok">Cloud · 就绪</span>
+            <span class="agro-chip agro-chip--none">Edge · 待构建</span>
+          </div>
         </div>
       </li>
       <li class="agro-card is-work" style="--accent: #e0a100">
@@ -870,7 +926,11 @@ window.addEventListener('load', function() {
         <div class="agro-card__body">
           <h3 class="agro-card__title"><a class="agro-card__link" href="/peronospora/">向日葵与洋葱霜霉病</a></h3>
           <p class="agro-card__latin"><em>Plasmopara halstedii</em> · <em>Peronospora destructor</em></p>
-          <p class="agro-card__desc">两个独立的知识包 — 病原检测与群体监测。</p>
+          <p class="agro-card__desc">两个独立的 CAPS-150 RUO 原型，含 RefCheck 和真实对照；两个 AMD64 镜像均通过离线验证，Caps 和 ARM64 待完成。</p>
+          <div class="agro-chips">
+            <span class="agro-chip agro-chip--none">Cloud · 待构建</span>
+            <span class="agro-chip agro-chip--none">Edge · 待构建</span>
+          </div>
         </div>
       </li>
       <li class="agro-card is-work" style="--accent: #e64a19">
@@ -1000,7 +1060,7 @@ window.addEventListener('load', function() {
       </li>
       <li class="agro-road__item agro-road__item--next">
         <strong>后续知识包</strong>
-        <p>先镰刀菌与链格孢,再到卵菌与韧皮部杆菌;ASFV 作为独立的兽医 RUO 路线。只有在知识包、对照与离线运行检查通过后才纳入 Agro。</p>
+        <p>FOL、禾谷镰刀菌与早疫病已发布；后续为卵菌与韧皮部杆菌。ASFV 仍为独立的兽医 RUO 路线。只有在知识包、对照与离线运行检查通过后才纳入 Agro。</p>
       </li>
     </ol>
   </section>
@@ -1017,8 +1077,8 @@ window.addEventListener('load', function() {
 </div>
 
 </div>
-<script src="/assets/js/i18n.js?v=1796413031"></script>
-<script src="/assets/js/content-tables.js?v=1796413031"></script>
+<script src="/assets/js/i18n.js?v=1796499970"></script>
+<script src="/assets/js/content-tables.js?v=1796499970"></script>
 
         
           <button title="Toggle Theme" class="theme-toggle">

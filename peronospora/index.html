@@ -47,7 +47,7 @@
   <meta name="theme-color" content="#ffffff">
   <!-- Favicon -->
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=1796413031" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=1796499970" />
   
     <script type="text/javascript">
   /* Тема: localStorage может быть недоступен (запрет данных сайта) и бросает
@@ -145,21 +145,24 @@ window.addEventListener('load', function() {
 <div class="product-header" style="text-align: center; margin-bottom: 2rem;">
   <img src="/assets/images/logo/icon_peronospora.svg" alt="Ложная мучнистая роса подсолнечника и лука" style="max-height: 120px; margin-bottom: 1rem;" />
   <h1>Ложная мучнистая роса подсолнечника и лука</h1>
-  <p style="font-size: 1.2em; color: #555;">Два раздельных исследовательских пакета для Plasmopara halstedii и Peronospora destructor</p>
+  <p style="font-size: 1.2em; color: #555;">Два независимых RUO-пакета: Plasmopara halstedii и Peronospora destructor</p>
 </div>
 
 <hr />
 
-<h2 id="описание-направления">Описание направления</h2>
+<h2 id="описание-прототипов">Описание прототипов</h2>
 
-<p>Эти болезни объединены по клинической картине и семейству Peronosporaceae, но не по родом возбудителя. Ложную мучнистую росу подсолнечника вызывает <em>Plasmopara halstedii</em> (в литературе также встречается название <em>P. helianthi</em>), а лука — <em>Peronospora destructor</em>. Поэтому общий заголовок «Peronospora spp.» для обеих культур был таксономически неточным.</p>
+<p>В CAPS-150 направление реализовано как <strong>два раздельных пакета</strong>, а не условный <code class="language-plaintext highlighter-rouge">Peronospora spp.</code>: подсолнечник — <em>Plasmopara halstedii</em> (в литературе также <em>P. helianthi</em>), лук — <em>Peronospora destructor</em>. У каждого пакета собственные целевые референсы, обязательные локусы, хозяйский контроль и итоговый статус.</p>
 
-<p>В OnSiteSeq Agro направление разделено на два пакета знаний. Каждый получает собственные референсы, дискриминирующие локусы, контроли близких оомицетов и правила интерпретации. Общим остаётся только исполнение на OnSiteSeq Edge.</p>
+<p><img src="/assets/images/diagrams/peronospora_flow.svg" alt="Два отдельных пакета с RefCheck, четырьмя обязательными локусами, NO-CALL и JSON/HTML" style="display:block;max-width:100%;height:auto;margin:1.5rem auto;" /></p>
 
 <ul>
-  <li><strong>На входе:</strong> <code class="language-plaintext highlighter-rouge">FASTQ</code> после basecalling; культура, материал, химия секвенирования и модель базколлинга фиксируются в метаданных исследования.</li>
-  <li><strong>На выходе после реализации:</strong> исследовательский HTML-отчёт (RUO) — детекция целевого вида, QC и только те характеристики популяции, которые прошли независимую проверку.</li>
+  <li><strong>На входе:</strong> <code class="language-plaintext highlighter-rouge">data/raw/SRA/&lt;образец&gt;.fastq.gz</code>. По умолчанию <code class="language-plaintext highlighter-rouge">map-ont</code>; для Illumina/Ion Torrent — <code class="language-plaintext highlighter-rouge">sr</code>, для PacBio — <code class="language-plaintext highlighter-rouge">map-pb</code>.</li>
+  <li><strong>На выходе:</strong> исследовательская видовая поддержка, голоса по локусам и QC в JSON; HTML — в <code class="language-plaintext highlighter-rouge">results/archive/</code>.</li>
+  <li><strong>Чего нет:</strong> вызова расы/клады, фениламидной устойчивости, полевого фенотипа, количественной mNGS и рекомендации обработки.</li>
 </ul>
+
+<p><strong>RUO. Только для научных исследований. Не для диагностики и не для автоматического назначения фунгицида.</strong></p>
 
 <h2 id="доступность-продукта">Доступность продукта</h2>
 
@@ -167,69 +170,158 @@ window.addEventListener('load', function() {
   <thead>
     <tr>
       <th style="text-align: left">Платформа</th>
-      <th style="text-align: left">Статус доступности</th>
+      <th style="text-align: left">Статус</th>
     </tr>
   </thead>
   <tbody>
     <tr>
+      <td style="text-align: left"><strong>Исходные Snakemake</strong></td>
+      <td style="text-align: left">Два RUO-прототипа; каждый проверен на 14 сценариях, 336 состояниях и 44 идентичных файлах</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>AMD64 Docker</strong></td>
+      <td style="text-align: left">Два раздельных образа на A4H; каждый прошёл полный verify при <code class="language-plaintext highlighter-rouge">network=none</code> и read-only входе; Harbor/Caps не опубликованы</td>
+    </tr>
+    <tr>
       <td style="text-align: left"><strong>OnSiteSeq Cockpit Edge</strong></td>
-      <td style="text-align: left">В разработке</td>
+      <td style="text-align: left">В разработке: ARM64-образы на Jetson не собраны</td>
     </tr>
     <tr>
       <td style="text-align: left"><strong>OnSiteSeq Cockpit Desktop</strong></td>
       <td style="text-align: left">В разработке</td>
     </tr>
     <tr>
-      <td style="text-align: left"><strong>OnSiteSeq Cockpit Cloud</strong></td>
-      <td style="text-align: left">Недоступно</td>
+      <td style="text-align: left"><strong>OnSiteSeq Cloud / Caps</strong></td>
+      <td style="text-align: left">Не опубликовано</td>
     </tr>
   </tbody>
 </table>
 
-<h2 id="границы-интерпретации">Границы интерпретации</h2>
+<h2 id="пакет-для-подсолнечника">Пакет для подсолнечника</h2>
+
+<p>Целевой организм — только <em>Plasmopara halstedii</em>:</p>
 
 <table>
   <thead>
     <tr>
-      <th style="text-align: left">Вопрос</th>
-      <th style="text-align: left">Правило для капсулы</th>
+      <th style="text-align: left">Локус</th>
+      <th style="text-align: left">Версионированная запись</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td style="text-align: left"><strong>Вид возбудителя</strong></td>
-      <td style="text-align: left">Отдельный пакет для <em>P. halstedii</em> и отдельный — для <em>P. destructor</em>; контроль близких оомицетов обязателен</td>
+      <td style="text-align: left">cox1</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">QB299683.1</code></td>
     </tr>
     <tr>
-      <td style="text-align: left"><strong>Раса / патотип</strong></td>
-      <td style="text-align: left">Вызывается только при наличии проверенного баркода и достаточного покрытия; иначе «не определено»</td>
+      <td style="text-align: left">cox2</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">QB299684.1</code></td>
     </tr>
     <tr>
-      <td style="text-align: left"><strong>Фениламид-резистентность</strong></td>
-      <td style="text-align: left">Маркеры включаются только с первоисточником для соответствующего вида; полиморфизм популяции сам по себе не является маркером</td>
+      <td style="text-align: left">ITS</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">PX648573.1</code></td>
     </tr>
     <tr>
-      <td style="text-align: left"><strong>Низкое покрытие</strong></td>
-      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">NO-CALL</code>, а не «чувствителен» или «раса не найдена»</td>
+      <td style="text-align: left">ypt1</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">XM_024719101.1</code></td>
     </tr>
   </tbody>
 </table>
 
-<p>Облигатный образ жизни этих патогенов затрудняет культивирование, но не делает метагеномику автоматически достаточной: низкая доля прочтений возбудителя на фоне растительной матрицы должна учитываться при оценке чувствительности метода.</p>
+<h2 id="пакет-для-лука">Пакет для лука</h2>
 
-<h2 id="связанные-источники">Связанные источники</h2>
+<p>Целевой организм — только <em>Peronospora destructor</em>:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Локус</th>
+      <th style="text-align: left">Версионированная запись</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">cox1</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">KJ654046.1</code></td>
+    </tr>
+    <tr>
+      <td style="text-align: left">cox2</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">KJ654195.1</code></td>
+    </tr>
+    <tr>
+      <td style="text-align: left">ITS</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">JQ966211.1</code></td>
+    </tr>
+    <tr>
+      <td style="text-align: left">nad9/cob</td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">MZ226685.1</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Отсутствующие локусы не заменяются чужими записями: например, для P. destructor не подставляются ypt1/β-tub других видов.</p>
+
+<h2 id="общие-правила-и-контроли">Общие правила и контроли</h2>
+
+<p>Каждый пакет содержит 36 версионированных FASTA/GenBank-записей: оба целевых вида, P. viticola, P. obducens, Pseudoperonospora cubensis/humuli, Phytophthora infestans, Botrytis cinerea и хозяйские ITS Helianthus annuus/Allium cepa.</p>
+
+<p>Один рид сначала выбирает один лучший локус по alignment score; при отрыве &lt;4 между локусами он отбрасывается как неоднозначный. Это исключает двойной голос гомологичных cox1/cox2. Затем сравниваются видовые группы: минимум 10 голосов, доля победителя ≥0.60 и отрыв ≥0.20.</p>
+
+<p><code class="language-plaintext highlighter-rouge">SPECIES_SUPPORTED_RUO</code> требует PASS целевого вида по всем четырём обязательным локусам. Недостаток данных даёт <code class="language-plaintext highlighter-rouge">INSUFFICIENT_DATA</code>; смесь или конфликт — <code class="language-plaintext highlighter-rouge">SPECIES_REVIEW_REQUIRED</code>. Дополнительные локусы остаются аудитом и не заменяют обязательные.</p>
+
+<h2 id="refcheck-и-повторяемость">RefCheck и повторяемость</h2>
 
 <ul>
-  <li><a href="https://www.frac.info/">FRAC — Комитет по резистентности к фунгицидам</a></li>
-  <li><a href="http://www.phi-base.org/">PHI-base — база взаимодействий патоген-хозяин</a></li>
+  <li><strong>Настоящий RefCheck 0.3.0 встроен в каждый DAG: PASS по 36 записям, 51 проверка, 0 mismatch, 0 not_found.</strong> Намеренно неверная координата отклоняется с кодом 1.</li>
+  <li>При <code class="language-plaintext highlighter-rouge">codon_start=1</code> проверяется также первый аннотированный остаток белка. Для частичных CDS с <code class="language-plaintext highlighter-rouge">codon_start=2/3</code> выполняется только базовая проверка: остаток через <code class="language-plaintext highlighter-rouge">refcheck genome</code> не заявляется.</li>
+  <li>Два полных DAG на каждый пакет с read-only входом проверяют 14 сценариев, 336 состояний и 44 побайтово совпадающих файла.</li>
+  <li>Контроли включают целевой вид, хозяина, другой целевой вид, родственные группы, низкую глубину, случайный вход, смесь и конфликт локусов.</li>
+</ul>
+
+<h2 id="открытые-данные">Открытые данные</h2>
+
+<p>Шесть реальных запусков сохранены в <code class="language-plaintext highlighter-rouge">peronospora_common/public_controls.json</code> с SHA256 входов и полными метриками:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Вход</th>
+      <th style="text-align: left">Результат</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">P. halstedii <code class="language-plaintext highlighter-rouge">SRR12618193</code>, Illumina MiSeq, 265700 ридов</td>
+      <td style="text-align: left">REVIEW в обоих пакетах: cox1 неоднозначен, ITS/ypt1 недостаточны</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">P. halstedii <code class="language-plaintext highlighter-rouge">SRR24893994</code>, PacBio RS II, 27950 ридов</td>
+      <td style="text-align: left">REVIEW в обоих пакетах; в целевом cox2 и ITS поддерживают P. halstedii, но cox1 AMBIGUOUS, ypt1 NO-CALL</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">P. destructor <code class="language-plaintext highlighter-rouge">SRR14921214</code>, WGA Ion Torrent, 582500 ридов</td>
+      <td style="text-align: left">REVIEW в обоих пакетах; ITS сильно поддерживает P. destructor, но cox1 выбирает P. humuli, cox2 и nad9/cob NO-CALL</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Ни один открытый вход не получил SPECIES_SUPPORTED_RUO.</strong> Это честные контроли неполных/конфликтных данных, а не доказательство отсутствия патогенов и не оценка чувствительности. Пороги не снижены.</p>
+
+<h2 id="код-и-первоисточники">Код и первоисточники</h2>
+
+<ul>
+  <li><a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">Репозиторий OnSiteSeq Agro</a></li>
+  <li><a href="https://pubmed.ncbi.nlm.nih.gov/25728598/">Choi et al. 2015 — cox1/cox2 баркоды оомицетов</a></li>
+  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4594904/">Sharma et al. 2015 — геном P. halstedii</a></li>
+  <li><a href="https://pubmed.ncbi.nlm.nih.gov/32237963/">Natesan et al. 2020 — геном P. destructor</a></li>
   <li><a href="https://www.ncbi.nlm.nih.gov/datasets/taxonomy/?term=Plasmopara%20halstedii">NCBI Taxonomy — Plasmopara halstedii</a></li>
   <li><a href="https://www.ncbi.nlm.nih.gov/datasets/taxonomy/?term=Peronospora%20destructor">NCBI Taxonomy — Peronospora destructor</a></li>
   <li><a href="/agro/">OnSiteSeq Agro — общий каталог</a></li>
 </ul>
 
 </div>
-<script src="/assets/js/i18n.js?v=1796413031"></script>
-<script src="/assets/js/content-tables.js?v=1796413031"></script>
+<script src="/assets/js/i18n.js?v=1796499970"></script>
+<script src="/assets/js/content-tables.js?v=1796499970"></script>
 
         
           <button title="Toggle Theme" class="theme-toggle">
