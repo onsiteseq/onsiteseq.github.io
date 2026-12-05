@@ -469,7 +469,8 @@ farmer_entries:
   - title: Милдью винограда (Plasmopara viticola)
     url: plasmopara-viticola
     accent: "#7b3fa0"
-    desc: "RUO-панель CAPS-149: видовые cox1/ITS/ypt1/β-tub, cytb QoI/QiI/QoSI и CesA3 CAA с RefCheck; без клады, фениламидов и рекомендации обработки"
+    caps: [CAPS-2026-00065]
+    desc: "Видовая панель, cytb QoI/QiI/QoSI и CesA3 CAA с RefCheck — AMD64-капсула CAPS-2026-00065, active и cloud-amd64 verified; Jetson ARM64 впереди"
     image: /assets/images/logo/icon_plasmopara_viticola.svg
 
   - title: Ложная мучнистая роса подсолнечника и лука

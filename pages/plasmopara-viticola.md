@@ -29,10 +29,10 @@ permalink: /plasmopara-viticola/
 | Платформа | Статус |
 | :--- | :--- |
 | **Исходный Snakemake** | RUO-прототип: 32 WGS-сценария, 726 состояний и 202 идентичных файла в повторных DAG |
-| **AMD64 Docker** | Образ `0.1.0-d4e14751-cloud`: полный verify при `network=none` и read-only входе пройден; Harbor/Caps не опубликованы |
+| **AMD64 Docker** | Образ опубликован; pull по digest/immutable-тегу и повторный полный offline-verify пройдены |
 | **OnSiteSeq Cockpit Edge** | В разработке: ARM64-образ на Jetson не собран |
 | **OnSiteSeq Cockpit Desktop** | В разработке |
-| **OnSiteSeq Cloud / Caps** | Не опубликовано |
+| **OnSiteSeq Cloud / Caps** | **[CAPS-2026-00065](https://caps.onsiteseq.io/CAPS-2026-00065), active, cloud-amd64: verified** |
 
 ## Видовая панель
 

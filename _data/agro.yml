@@ -3,7 +3,7 @@
 # без caps — как «В работе». Платформы: ok | demo | none.
 # После публикации капсулы: добавить caps и platforms, поправить desc на трёх языках.
 
-catalogue_version: "0.2.12"
+catalogue_version: "0.2.14"
 source_url: https://gitverse.ru/onsiteseq/onsiteseq_agro
 caps_base: https://caps.onsiteseq.io/
 
@@ -153,18 +153,20 @@ directions:
   - slug: plasmopara-viticola
     image: /assets/images/logo/icon_plasmopara_viticola.svg
     accent: "#7b3fa0"
+    caps: CAPS-2026-00065
+    platforms: { cloud: ok, edge: none }
     ru:
       title: Милдью винограда
       latin: <em>Plasmopara viticola</em>
-      desc: RUO-прототип CAPS-149 — видовая панель, cytb QoI/QiI/QoSI и CesA3 CAA с RefCheck; без клады, фениламидов и рекомендации обработки.
+      desc: Видовая панель, cytb QoI/QiI/QoSI и CesA3 CAA с RefCheck. AMD64-капсула CAPS-2026-00065 проверена; Jetson и полевая валидация впереди.
     en:
       title: Grape downy mildew
       latin: <em>Plasmopara viticola</em>
-      desc: CAPS-149 RUO prototype — species panel, cytb QoI/QiI/QoSI and CesA3 CAA with RefCheck; no clade, phenylamide or treatment call.
+      desc: Species panel, cytb QoI/QiI/QoSI and CesA3 CAA with RefCheck. AMD64 capsule CAPS-2026-00065 is verified; Jetson and field validation are ahead.
     zh:
       title: 葡萄霜霉病
       latin: <em>Plasmopara viticola</em>
-      desc: CAPS-149 RUO 原型 — 物种面板、cytb QoI/QiI/QoSI 和 CesA3 CAA，含 RefCheck；不判定进化枝、苯酰胺抗性或用药。
+      desc: 物种面板、cytb QoI/QiI/QoSI 和 CesA3 CAA，含 RefCheck。AMD64 胶囊 CAPS-2026-00065 已验证；Jetson 与田间验证待进行。
 
   - slug: peronospora
     image: /assets/images/logo/icon_peronospora.svg

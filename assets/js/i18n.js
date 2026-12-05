@@ -1100,10 +1100,10 @@
     '<h2>Availability</h2>' +
     tbl(['Platform', 'Status'], [
       ['<strong>Source Snakemake</strong>', 'RUO prototype: 32 WGS scenarios, 726 states and 202 identical files in repeated DAG runs'],
-      ['<strong>AMD64 Docker</strong>', 'Image 0.1.0-d4e14751-cloud passed full verification with network=none and read-only input; Harbor/Caps not published'],
+      ['<strong>AMD64 Docker</strong>', 'Published image; pull by digest/immutable tag and repeated full offline verification passed'],
       ['<strong>OnSiteSeq Cockpit Edge</strong>', 'In development: ARM64 image not built on Jetson'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', 'In development'],
-      ['<strong>OnSiteSeq Cloud / Caps</strong>', 'Not published']
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00065">CAPS-2026-00065</a>: active, cloud-amd64 verified']
     ]) +
     '<h2>Species panel</h2>' +
     '<p>The panel contains 29 versioned GenBank references from seven groups and uses cox1, ITS, ypt1 and β-tub. <code>P_VITICOLA_RESEARCH_PASS</code> requires all four loci to support <em>P. viticola</em>: at least 10 votes, winner fraction ≥0.60 and margin ≥0.20. Missing data gives NO-CALL; mixtures or conflicts give SPECIES_REVIEW_REQUIRED. A versioned <em>Vitis vinifera</em> sequence is only a matrix control. Different clades are not called.</p>' +
@@ -6661,10 +6661,10 @@
     '<h2>产品可用性</h2>' +
     tbl(['平台', '状态'], [
       ['<strong>源代码 Snakemake</strong>', 'RUO 原型：重复 DAG 验证 32 个 WGS 场景、726 个状态和 202 个一致文件'],
-      ['<strong>AMD64 Docker</strong>', '镜像 0.1.0-d4e14751-cloud 已在 network=none 和只读输入下通过完整验证；尚未发布 Harbor/Caps'],
+      ['<strong>AMD64 Docker</strong>', '镜像已发布；按 digest/immutable 标签拉取及重复完整离线验证均已通过'],
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '开发中：尚未在 Jetson 构建 ARM64 镜像'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '开发中'],
-      ['<strong>OnSiteSeq Cloud / Caps</strong>', '尚未发布']
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00065">CAPS-2026-00065</a>：active，cloud-amd64 verified']
     ]) +
     '<h2>物种面板</h2>' +
     '<p>面板包含七组共 29 个固定 GenBank 参考序列，使用 cox1、ITS、ypt1 和 β-tub。<code>P_VITICOLA_RESEARCH_PASS</code> 要求四个位点均支持葡萄生单轴霉：至少 10 票、获胜比例 ≥0.60、票差 ≥0.20。数据不足为 NO-CALL；混合或冲突为 SPECIES_REVIEW_REQUIRED。固定的葡萄序列仅作基质对照，不判定进化枝。</p>' +
@@ -9200,7 +9200,7 @@
       'alternaria-solani': ['Early Blight (Alternaria solani)', 'SDHI alleles and structural GI/GII cytb F129L — AMD64 capsule CAPS-2026-00057, active and cloud-amd64 verified; real GI ONT and GII WT/TTA/CTC controls; Jetson ARM64 ahead'],
       'botrytis-cinerea': ['Grey Mould (Botrytis cinerea)', '17 nuclear markers plus cytb G143A with intron and heteroplasmy — AMD64 RUO capsule CAPS-2026-00045, active and cloud-amd64 verified; Jetson ARM64 ahead'],
       'pythium': ['Pythium spp.', 'Root rots and damping-off — target species, differentiation from Fusarium/Rhizoctonia and resistance-marker verification'],
-      'plasmopara-viticola': ['Grape Downy Mildew (Plasmopara viticola)', 'CAPS-149 RUO prototype — species panel, cytb QoI/QiI/QoSI and CesA3 CAA with RefCheck; no clade, phenylamide or treatment call'],
+      'plasmopara-viticola': ['Grape Downy Mildew (Plasmopara viticola)', 'Species panel, cytb QoI/QiI/QoSI and CesA3 CAA with RefCheck — AMD64 capsule CAPS-2026-00065, active and cloud-amd64 verified; Jetson ARM64 ahead'],
       'peronospora': ['Sunflower and Onion Downy Mildew', 'Plasmopara halstedii and Peronospora destructor — two separate packs for detection and population monitoring'],
       'asfv': ['African Swine Fever (ASFV)', 'Research ASFV detection — p72 genotyping, CD2v/MGF deletion analysis and markers differentiating classical swine fever']
     },
@@ -9320,7 +9320,7 @@
       'alternaria-solani': ['早疫病(茄链格孢)', 'SDHI 等位基因与 GI/GII 结构性 cytb F129L — AMD64 胶囊 CAPS-2026-00057,active 且 cloud-amd64 verified;真实 GI ONT 和 GII WT/TTA/CTC 对照;Jetson ARM64 待构建'],
       'botrytis-cinerea': ['灰霉病(灰葡萄孢)', '17 个核基因标志物及 cytb G143A,含内含子和异质性分析 — AMD64 RUO 胶囊 CAPS-2026-00045,active 且 cloud-amd64 已验证;Jetson ARM64 待构建'],
       'pythium': ['腐霉属 (Pythium spp.)', '根腐病与幼苗猝倒病 — 目标菌种、与镰刀菌/丝核菌鉴别及抗性标志物验证'],
-      'plasmopara-viticola': ['葡萄霜霉病(葡萄生单轴霉)', 'CAPS-149 RUO 原型 — 物种面板、cytb QoI/QiI/QoSI 和 CesA3 CAA，含 RefCheck；不判定进化枝、苯基酰胺抗性或用药'],
+      'plasmopara-viticola': ['葡萄霜霉病(葡萄生单轴霉)', '物种面板、cytb QoI/QiI/QoSI 和 CesA3 CAA，含 RefCheck — AMD64 胶囊 CAPS-2026-00065，active 且 cloud-amd64 verified；Jetson ARM64 待构建'],
       'peronospora': ['向日葵和洋葱霜霉病', 'Plasmopara halstedii 与 Peronospora destructor — 两个独立的病原检测与群体监测包'],
       'edge': ['OnSiteSeq Edge(现场测序一体机)', '自主软硬件一体化系统。在样本采集现场和偏远地区测序,仅供研究使用 (RUO)。arm64 架构,Nvidia Jetson AGX GPU。'],
       'agro': ['OnSiteSeq Agro(农业版)', '用于植物与农业病原体研究的 Edge 农业配置。稻瘟病流程已实现;其他方向采用独立验证的知识包。仅供研究使用 (RUO)。'],
