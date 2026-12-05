@@ -777,10 +777,10 @@
     '<h2>Product availability</h2>' +
     tbl(['Platform', 'Status'], [
       ['<strong>Snakemake source</strong>', 'RUO prototype; full verify and open reference-derived controls'],
-      ['<strong>AMD64 Docker</strong>', 'A4H image passed full network=none/read-only verify; not published to Harbor/Caps'],
+      ['<strong>AMD64 Docker</strong>', 'Published to Harbor; pull by digest and full network=none/read-only verify repeated'],
       ['<strong>OnSiteSeq Cockpit Edge</strong>', 'In development: ARM64 Jetson image not built'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', 'In development'],
-      ['<strong>OnSiteSeq Cloud / Caps</strong>', 'Not published']
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00070">CAPS-2026-00070</a>: active, cloud-amd64 verified']
     ]) + '<hr>' +
     '<h2>Sources</h2>' +
     '<ul><li>📄 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11512349/">O’Donnell et al. 2024 — full-length B646L sequencing</a></li>' +
@@ -4647,10 +4647,10 @@
     '<h2>产品可用性</h2>' +
     tbl(['平台', '状态'], [
       ['<strong>Snakemake 源码</strong>', 'RUO 原型;完整 verify 与开放参考衍生对照'],
-      ['<strong>AMD64 Docker</strong>', 'A4H 镜像已通过完整 network=none/只读输入验证;未发布到 Harbor/Caps'],
+      ['<strong>AMD64 Docker</strong>', '已发布到 Harbor;已按 digest 拉取并重复完整 network=none/只读输入验证'],
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '开发中:尚未构建 ARM64 Jetson 镜像'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '开发中'],
-      ['<strong>OnSiteSeq Cloud / Caps</strong>', '未发布']
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00070">CAPS-2026-00070</a>:active,cloud-amd64 verified']
     ]) + '<hr>' +
     '<h2>参考来源</h2>' +
     '<ul><li>📄 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11512349/">O’Donnell 等,2024 — 全长 B646L 测序</a></li>' +

@@ -73,10 +73,10 @@ FASTA сверены с GenBank ORIGIN; URL и SHA256 закреплены в м
 | Платформа | Статус |
 | :--- | :--- |
 | **Исходные Snakemake** | RUO-прототип; полный verify и открытые reference-derived контроли |
-| **AMD64 Docker** | Образ на A4H прошёл полный verify при `network=none` и read-only входе; Harbor/Caps не опубликованы |
+| **AMD64 Docker** | Образ опубликован в Harbor; pull по digest и полный `network=none`/read-only verify повторно пройдены |
 | **OnSiteSeq Cockpit Edge** | В разработке: ARM64-образ на Jetson не собран |
 | **OnSiteSeq Cockpit Desktop** | В разработке |
-| **OnSiteSeq Cloud / Caps** | Не опубликовано |
+| **OnSiteSeq Cloud / Caps** | Доступно: [CAPS-2026-00070](https://caps.onsiteseq.io/CAPS-2026-00070), `active`, `cloud-amd64: verified` |
 
 ---
 
