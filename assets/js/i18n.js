@@ -1058,31 +1058,49 @@
   /* ── pythium ── */
   EN['/pythium/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_pythium.svg" alt="Pythium spp." style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>Root Rots and Damping-Off — Pythium spp.</h1>' +
-    '<p style="font-size:1.2em;color:#555">Metagenomic differentiation of seedling root rots — <em>Pythium</em> versus <em>Rhizoctonia</em> and <em>Fusarium</em></p></div><hr>' +
-    '<h2>🧬 Pipeline Description</h2>' +
-    '<p><em>Pythium spp.</em> are oomycetes (not true fungi) — the causal agents of root rots and damping-off of seedlings and young plants, the main cause of losses in greenhouse and nursery production. Like all oomycetes, <em>Pythium</em> is <strong>insensitive to azoles and most "antifungal" fungicides</strong>: only oomycete-specific compounds work — mefenoxam/metalaxyl, ethaboxam, propamocarb, cyazofamid. A wrong diagnosis means treating with a product that is guaranteed to be ineffective.</p>' +
-    '<p>Our pipeline performs <strong>metagenomic nanopore sequencing</strong> (mNGS) of seedling roots and substrate. With the similar symptoms of root rots, substrate metagenomics is the only way to reliably distinguish <em>Pythium</em> from <em>Rhizoctonia</em> and <em>Fusarium</em> in a single assay, without multi-day culturing. Along with species identification, the agronomist receives a <strong>fungicide resistance profile</strong>.</p>' +
-    '<ul><li><strong>📥 Input:</strong> raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: seedling and young-plant root homogenate, substrate, soil wash.</li>' +
-    '<li><strong>📤 Output:</strong> A research-use-only (RUO) HTML report for the agronomist — detected pathogens, quantitative abundance, fungicide resistance profile.</li></ul><hr>' +
-    av('dev', 'dev', 'none') + '<hr>' +
-    '<h2>🎯 Fungicide Resistance Markers</h2>' +
-    tbl(['Gene', 'Mutations', 'Fungicide (class)'], [
-      ['<strong>—</strong> (polygenic resistance)', 'Population polymorphisms', 'Mefenoxam / Metalaxyl (phenylamides)'],
-      ['<strong>CesA3</strong> (cellulose synthase)', 'Point substitutions', 'CAA fungicides'],
-      ['<strong>—</strong> (intrinsic insensitivity)', 'Absence of the target (ergosterol)', 'Azoles / DMI — ineffective against oomycetes']
-    ]) + '<hr>' +
-    '<h2>🌍 Global Context</h2>' +
-    '<ul><li><strong>Greenhouses and nurseries</strong> — damping-off can destroy up to 100% of seedlings in an outbreak within a few days.</li>' +
-    '<li><strong>Mefenoxam resistance</strong> — resistant populations of <em>P. irregulare</em> and <em>P. ultimum</em> are widespread in operations with regular phenylamide use.</li>' +
-    '<li><strong>Similar symptoms</strong> — root rots caused by <em>Pythium</em>, <em>Rhizoctonia</em>, and <em>Fusarium</em> are visually indistinguishable yet require different protection.</li>' +
-    '<li><strong>Oomycetes ≠ fungi</strong> — standard "antifungal" products (azoles) do not work against <em>Pythium</em>; correct diagnosis saves treatments.</li></ul><hr>' +
-    '<h2>🔬 Sources</h2>' +
-    '<ul><li>📄 <a href="https://www.frac.info/">FRAC — Fungicide Resistance Action Committee</a></li>' +
-    '<li>📄 <a href="http://www.phi-base.org/">PHI-base — Pathogen-Host Interactions database</a></li>' +
-    '<li>📄 <a href="https://unite.ut.ee/">UNITE — ITS barcoding database for fungi and oomycetes</a></li>' +
-    '<li>📄 <a href="https://www.ncbi.nlm.nih.gov/taxonomy">NCBI Taxonomy — Pythium</a></li></ul>';
+    '<img src="/assets/images/logo/icon_pythium.svg" alt="Pythium/Globisporangium" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>Pythium Root Rots and Damping-Off</h1>' +
+    '<p style="font-size:1.2em;color:#555">Three Pythium/Globisporangium targets with RefCheck and real positive controls</p></div><hr>' +
+    '<h2>Prototype description</h2>' +
+    '<p>CAPS-148 is not a universal Pythium spp. test. It is a research panel for Pythium aphanidermatum, Globisporangium irregulare (Pythium irregulare) and Globisporangium ultimum (Pythium ultimum). Each read selects one best locus before group voting. No race, clade, mefenoxam-resistance, field-phenotype or fungicide call is made.</p>' +
+    '<img src="/assets/images/diagrams/pythium_flow.svg" alt="FASTQ, one best locus per read, RefCheck, votes, one target and final JSON/HTML" style="display:block;max-width:100%;height:auto;margin:1.5rem auto">' +
+    '<ul><li><strong>Input:</strong> <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>; <code>map-ont</code> by default, <code>sr</code> for Illumina/Ion Torrent/454 and <code>map-pb</code> for PacBio.</li>' +
+    '<li><strong>Output:</strong> target status, locus votes, QC and limitations in JSON; HTML in <code>results/archive/</code>.</li></ul>' +
+    '<p><strong>RUO. Research use only. Not for diagnosis or automatic fungicide selection.</strong></p>' +
+    '<h2>Availability</h2>' +
+    tbl(['Platform', 'Status'], [
+      ['<strong>Source Snakemake</strong>', 'RUO prototype: 21 scenarios, 312 states and 65 identical files in two DAG runs'],
+      ['<strong>AMD64 Docker</strong>', 'Image 0.1.0-755b7eae-cloud passed full verification with network=none and read-only input; Harbor/Caps not published'],
+      ['<strong>OnSiteSeq Cockpit Edge</strong>', 'In development: ARM64 image not built on Jetson'],
+      ['<strong>OnSiteSeq Cockpit Desktop</strong>', 'In development'],
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', 'Not published']
+    ]) +
+    '<h2>Target matrix</h2>' +
+    tbl(['Target', 'Required versioned loci'], [
+      ['<strong>P. aphanidermatum</strong>', 'cox1 QB310293.1; cox2 QB310295.1; ITS QB283046.1; ypt1 KJ755135.1'],
+      ['<strong>G. irregulare</strong>', 'cox1 LC944854.1; cox2 OL332026.1; ITS PZ885055.1; no ypt1 substitution'],
+      ['<strong>G. ultimum</strong>', 'cox1 LC944874.1; cox2 PV009301.1; ITS QB033578.1; ypt1 KJ755180.1']
+    ]) +
+    '<p>The 58 records include non-target P. oligandrum, P. periplocum and P. dissotocum, other oomycetes, Fusarium, Rhizoctonia and host ITS controls.</p>' +
+    '<h2>Calling rules</h2>' +
+    '<p>Thresholds are aligned query ≥80, identity ≥0.75, score margin ≥4, at least 10 votes, winner fraction ≥0.60 and margin ≥0.20. A read is discarded if its best two loci have a smaller margin, preventing homologous cox1/cox2 double voting. PYTHIUM_TARGET_SUPPORTED_RUO requires exactly one target with PASS at all required loci. Missing data gives INSUFFICIENT_DATA; mixtures, conflicts or non-target signals give SPECIES_REVIEW_REQUIRED.</p>' +
+    '<h2>RefCheck and reproducibility</h2>' +
+    '<ul><li><strong>Actual RefCheck 0.3.0 runs in every DAG: PASS across 58 records, 80 checks, 0 mismatch, 0 not_found.</strong> A wrong KJ755135.1 base is rejected with exit code 1.</li>' +
+    '<li>For codon_start=1 the first annotated protein residue is checked. Partial CDS records with codon_start=2/3 receive base-level checks only.</li>' +
+    '<li>Two complete read-only DAG runs verify 21 scenarios, 312 states and 65 byte-identical files.</li></ul>' +
+    '<h2>Real positive controls</h2>' +
+    tbl(['Target', 'Public input', 'Result'], [
+      ['<strong>P. aphanidermatum</strong>', 'SRR234645 + SRR234646, 454 WGS, 1,966,810 reads', 'Supported: cox1/cox2/ITS and ypt1=10'],
+      ['<strong>G. irregulare</strong>', 'SRR12618207, MiSeq WGS, 361,118 reads', 'Supported: cox1/cox2/ITS; ypt1 not required'],
+      ['<strong>G. ultimum</strong>', 'SRR042493, 454 WGS, 469,415 reads', 'Supported: cox1/cox2/ITS and ypt1=12']
+    ]) +
+    '<p>Individual P. aphanidermatum libraries have only 3 and 7 ypt1 votes; G. ultimum SRR042494/SRR042495 have 4 and 7. They remain REVIEW, with no threshold reduction. The combined P. aphanidermatum input is not independent isolate validation. SHA256 and all seven real executions are stored in <code>pythium/public_controls.json</code>. This is not a limit-of-detection or field-sensitivity estimate.</p>' +
+    '<h2>Code and primary sources</h2><ul>' +
+    '<li><a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">OnSiteSeq Agro repository</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/25728598/">Choi et al. 2015 — cox1/cox2 oomycete barcodes</a></li>' +
+    '<li><a href="https://www.ncbi.nlm.nih.gov/nuccore/KJ755135.1">KJ755135.1</a> · <a href="https://www.ncbi.nlm.nih.gov/nuccore/KJ755180.1">KJ755180.1</a></li>' +
+    '<li><a href="https://www.ncbi.nlm.nih.gov/sra/SRR12618207">SRR12618207</a> · <a href="https://www.ncbi.nlm.nih.gov/sra/SRR042493">SRR042493</a></li>' +
+    '<li><a href="/agro/">OnSiteSeq Agro — shared catalogue</a></li></ul>';
 
   /* ── plasmopara-viticola ── */
   EN['/plasmopara-viticola/'] =
@@ -6691,36 +6709,49 @@
   /* ── 腐霉根腐病与猝倒病 (pythium) ── */
   ZH['/pythium/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_pythium.svg" alt="腐霉属 (Pythium spp.)" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>根腐病与猝倒病 — 腐霉属 Pythium spp.</h1>' +
-    '<p style="font-size:1.2em;color:#555">幼苗根腐病的宏基因组鉴别 — 腐霉属与丝核菌属、镰刀菌属的区分</p></div><hr>' +
-    '<h2>🧬 流程说明</h2>' +
-    '<p>腐霉属 (<em>Pythium spp.</em>) 为卵菌(并非真正的真菌)— 是幼苗和幼株根腐病与猝倒病的病原,温室和苗圃生产损失的首要原因。与所有卵菌一样,腐霉<strong>对唑类和大多数"抗真菌"杀菌剂不敏感</strong>:只有卵菌特异性药剂有效 — 精甲霜灵/甲霜灵、ethaboxam、霜霉威、氰霜唑。诊断错误就意味着使用注定无效的药剂。</p>' +
-    '<p>我们的流程对幼苗根系和栽培基质进行<strong>宏基因组纳米孔测序</strong> (mNGS)。在根腐病症状相似的情况下,基质宏基因组学是在一次检测中可靠区分腐霉属与丝核菌属、镰刀菌属的唯一方法,无需多日培养。除物种鉴定外,农艺师还将获得<strong>杀菌剂抗性谱</strong>。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:幼苗与幼株根系匀浆、栽培基质、土壤洗液。</li>' +
-    '<li><strong>📤 输出:</strong> 面向农艺师的仅供研究使用 (RUO) HTML 报告 — 检出的病原、定量丰度、杀菌剂抗性谱。</li></ul><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    tbl(['平台', '可用状态'], [
-      ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🔴 不可用']
-    ]) + '<hr>' +
-    '<h2>🎯 杀菌剂抗性标志物</h2>' +
-    tbl(['基因', '突变', '杀菌剂(类别)'], [
-      ['<strong>—</strong>(多基因抗性)', '群体多态性', '精甲霜灵 / 甲霜灵(苯基酰胺类)'],
-      ['<strong>CesA3</strong>(纤维素合酶)', '点突变', 'CAA 杀菌剂'],
-      ['<strong>—</strong>(固有不敏感)', '缺乏靶标(麦角甾醇)', '唑类 / DMI — 对卵菌无效']
-    ]) + '<hr>' +
-    '<h2>🌍 全球背景</h2>' +
-    '<ul><li><strong>温室与苗圃</strong> — 猝倒病暴发时可在数天内摧毁多达 100% 的幼苗。</li>' +
-    '<li><strong>精甲霜灵抗性</strong> — 在常规使用苯基酰胺类的生产单位中,<em>P. irregulare</em> 和 <em>P. ultimum</em> 的抗性群体广泛存在。</li>' +
-    '<li><strong>症状相似</strong> — 由腐霉属、丝核菌属和镰刀菌属引起的根腐病在视觉上无法区分,却需要不同的防治方案。</li>' +
-    '<li><strong>卵菌 ≠ 真菌</strong> — 标准"抗真菌"药剂(唑类)对腐霉属无效;正确诊断可避免无效施药。</li></ul><hr>' +
-    '<h2>🔬 参考来源</h2>' +
-    '<ul><li>📄 <a href="https://www.frac.info/">FRAC — 杀菌剂抗性行动委员会</a></li>' +
-    '<li>📄 <a href="http://www.phi-base.org/">PHI-base — 病原-宿主互作数据库</a></li>' +
-    '<li>📄 <a href="https://unite.ut.ee/">UNITE — 真菌与卵菌 ITS 条形码数据库</a></li>' +
-    '<li>📄 <a href="https://www.ncbi.nlm.nih.gov/taxonomy">NCBI Taxonomy — Pythium</a></li></ul>';
+    '<img src="/assets/images/logo/icon_pythium.svg" alt="Pythium/Globisporangium" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>腐霉根腐病与猝倒病</h1>' +
+    '<p style="font-size:1.2em;color:#555">三个 Pythium/Globisporangium 目标，含 RefCheck 和真实阳性对照</p></div><hr>' +
+    '<h2>原型说明</h2>' +
+    '<p>CAPS-148 不是通用 Pythium spp. 检测，而是针对 Pythium aphanidermatum、Globisporangium irregulare（Pythium irregulare）和 Globisporangium ultimum（Pythium ultimum）的研究面板。每条 read 先选择一个最佳位点，再进行物种组投票。不判定生理小种、进化枝、苯基酰胺抗性、田间表型或杀菌剂建议。</p>' +
+    '<img src="/assets/images/diagrams/pythium_flow.svg" alt="FASTQ、每条 read 一个最佳位点、RefCheck、投票、一个目标和最终 JSON/HTML" style="display:block;max-width:100%;height:auto;margin:1.5rem auto">' +
+    '<ul><li><strong>输入：</strong><code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>；默认 <code>map-ont</code>，Illumina/Ion Torrent/454 使用 <code>sr</code>，PacBio 使用 <code>map-pb</code>。</li>' +
+    '<li><strong>输出：</strong>目标状态、位点投票、QC 和限制；HTML 位于 <code>results/archive/</code>。</li></ul>' +
+    '<p><strong>RUO。仅供科研使用，不用于诊断或自动选择杀菌剂。</strong></p>' +
+    '<h2>产品可用性</h2>' +
+    tbl(['平台', '状态'], [
+      ['<strong>源代码 Snakemake</strong>', 'RUO 原型：两次 DAG 验证 21 个场景、312 个状态和 65 个一致文件'],
+      ['<strong>AMD64 Docker</strong>', '镜像 0.1.0-755b7eae-cloud 已在 network=none 和只读输入下通过完整验证；尚未发布 Harbor/Caps'],
+      ['<strong>OnSiteSeq Cockpit Edge</strong>', '开发中：尚未在 Jetson 构建 ARM64 镜像'],
+      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '开发中'],
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '尚未发布']
+    ]) +
+    '<h2>目标矩阵</h2>' +
+    tbl(['目标', '必需的固定位点'], [
+      ['<strong>P. aphanidermatum</strong>', 'cox1 QB310293.1；cox2 QB310295.1；ITS QB283046.1；ypt1 KJ755135.1'],
+      ['<strong>G. irregulare</strong>', 'cox1 LC944854.1；cox2 OL332026.1；ITS PZ885055.1；不替代 ypt1'],
+      ['<strong>G. ultimum</strong>', 'cox1 LC944874.1；cox2 PV009301.1；ITS QB033578.1；ypt1 KJ755180.1']
+    ]) +
+    '<p>58 条记录包括非目标 P. oligandrum、P. periplocum、P. dissotocum、其他卵菌、Fusarium、Rhizoctonia 和宿主 ITS 对照。</p>' +
+    '<h2>判定规则</h2>' +
+    '<p>阈值为 aligned query ≥80、identity ≥0.75、score margin ≥4、至少 10 票、获胜比例 ≥0.60、票差 ≥0.20。若两个最佳位点的分差更小，则丢弃该 read，避免同源 cox1/cox2 重复投票。PYTHIUM_TARGET_SUPPORTED_RUO 要求恰好一个目标在所有必需位点均为 PASS。数据不足为 INSUFFICIENT_DATA；混合、冲突或非目标信号为 SPECIES_REVIEW_REQUIRED。</p>' +
+    '<h2>RefCheck 与重复性</h2>' +
+    '<ul><li><strong>每个 DAG 都运行真正的 RefCheck 0.3.0：58 条记录、80 项检查 PASS，0 个不匹配，0 个未找到。</strong>错写 KJ755135.1 的碱基会以退出码 1 被拒绝。</li>' +
+    '<li>codon_start=1 时检查第一个注释蛋白残基；codon_start=2/3 的部分 CDS 仅进行碱基坐标检查。</li>' +
+    '<li>两次完整只读输入 DAG 验证 21 个场景、312 个状态和 65 个字节一致的文件。</li></ul>' +
+    '<h2>真实阳性对照</h2>' +
+    tbl(['目标', '公开输入', '结果'], [
+      ['<strong>P. aphanidermatum</strong>', 'SRR234645 + SRR234646，454 WGS，1,966,810 条 reads', '支持：cox1/cox2/ITS 和 ypt1=10'],
+      ['<strong>G. irregulare</strong>', 'SRR12618207，MiSeq WGS，361,118 条 reads', '支持：cox1/cox2/ITS；不要求 ypt1'],
+      ['<strong>G. ultimum</strong>', 'SRR042493，454 WGS，469,415 条 reads', '支持：cox1/cox2/ITS 和 ypt1=12']
+    ]) +
+    '<p>P. aphanidermatum 单独文库仅有 3 和 7 个 ypt1 票；G. ultimum SRR042494/SRR042495 分别为 4 和 7。它们仍为 REVIEW，未降低阈值。P. aphanidermatum 合并输入不等于独立分离株验证。SHA256 和全部七次真实运行保存于 <code>pythium/public_controls.json</code>。这不是检测限或田间灵敏度评估。</p>' +
+    '<h2>代码与原始文献</h2><ul>' +
+    '<li><a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">OnSiteSeq Agro 仓库</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/25728598/">Choi 等 2015 — cox1/cox2 卵菌条形码</a></li>' +
+    '<li><a href="https://www.ncbi.nlm.nih.gov/nuccore/KJ755135.1">KJ755135.1</a> · <a href="https://www.ncbi.nlm.nih.gov/nuccore/KJ755180.1">KJ755180.1</a></li>' +
+    '<li><a href="https://www.ncbi.nlm.nih.gov/sra/SRR12618207">SRR12618207</a> · <a href="https://www.ncbi.nlm.nih.gov/sra/SRR042493">SRR042493</a></li>' +
+    '<li><a href="/agro/">OnSiteSeq Agro — 共同目录</a></li></ul>';
 
   /* ── 葡萄霜霉病 (plasmopara-viticola) ── */
   ZH['/plasmopara-viticola/'] =
@@ -9324,7 +9355,7 @@
       'fusarium-graminearum': ['Fusarium Head Blight (Fusarium graminearum)', 'Head blight of wheat and barley — TRI genetic chemotype and resistance markers under verification'],
       'alternaria-solani': ['Early Blight (Alternaria solani)', 'SDHI alleles and structural GI/GII cytb F129L — AMD64 capsule CAPS-2026-00057, active and cloud-amd64 verified; real GI ONT and GII WT/TTA/CTC controls; Jetson ARM64 ahead'],
       'botrytis-cinerea': ['Grey Mould (Botrytis cinerea)', '17 nuclear markers plus cytb G143A with intron and heteroplasmy — AMD64 RUO capsule CAPS-2026-00045, active and cloud-amd64 verified; Jetson ARM64 ahead'],
-      'pythium': ['Pythium spp.', 'Root rots and damping-off — target species, differentiation from Fusarium/Rhizoctonia and resistance-marker verification'],
+      'pythium': ['Pythium/Globisporangium rots', 'CAPS-148 — three target species with RefCheck and real positive controls; AMD64 image verified offline; Caps and ARM64 remain ahead'],
       'plasmopara-viticola': ['Grape Downy Mildew (Plasmopara viticola)', 'Species panel, cytb QoI/QiI/QoSI and CesA3 CAA with RefCheck — AMD64 capsule CAPS-2026-00065, active and cloud-amd64 verified; Jetson ARM64 ahead'],
       'peronospora': ['Sunflower and Onion Downy Mildew', 'Two independent CAPS-150 RUO packs with RefCheck and real controls; both AMD64 images verified offline; Caps and ARM64 remain ahead'],
       'asfv': ['African Swine Fever (ASFV)', 'Research ASFV detection — p72 genotyping, CD2v/MGF deletion analysis and markers differentiating classical swine fever']
@@ -9447,7 +9478,7 @@
       'fusarium-graminearum': ['小麦赤霉病(禾谷镰刀菌)', '小麦和大麦赤霉病 — TRI 遗传化学型与待验证的抗性标志物'],
       'alternaria-solani': ['早疫病(茄链格孢)', 'SDHI 等位基因与 GI/GII 结构性 cytb F129L — AMD64 胶囊 CAPS-2026-00057,active 且 cloud-amd64 verified;真实 GI ONT 和 GII WT/TTA/CTC 对照;Jetson ARM64 待构建'],
       'botrytis-cinerea': ['灰霉病(灰葡萄孢)', '17 个核基因标志物及 cytb G143A,含内含子和异质性分析 — AMD64 RUO 胶囊 CAPS-2026-00045,active 且 cloud-amd64 已验证;Jetson ARM64 待构建'],
-      'pythium': ['腐霉属 (Pythium spp.)', '根腐病与幼苗猝倒病 — 目标菌种、与镰刀菌/丝核菌鉴别及抗性标志物验证'],
+      'pythium': ['Pythium/Globisporangium 根腐病', 'CAPS-148 — 三个目标物种，含 RefCheck 和真实阳性对照；AMD64 镜像已通过离线验证；Caps 和 ARM64 待完成'],
       'plasmopara-viticola': ['葡萄霜霉病(葡萄生单轴霉)', '物种面板、cytb QoI/QiI/QoSI 和 CesA3 CAA，含 RefCheck — AMD64 胶囊 CAPS-2026-00065，active 且 cloud-amd64 verified；Jetson ARM64 待构建'],
       'peronospora': ['向日葵和洋葱霜霉病', '两个独立的 CAPS-150 RUO 包，含 RefCheck 和真实对照；两个 AMD64 镜像均通过离线验证；Caps 和 ARM64 待完成'],
       'edge': ['OnSiteSeq Edge(现场测序一体机)', '自主软硬件一体化系统。在样本采集现场和偏远地区测序,仅供研究使用 (RUO)。arm64 架构,Nvidia Jetson AGX GPU。'],

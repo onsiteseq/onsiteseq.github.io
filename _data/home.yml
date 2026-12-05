@@ -484,7 +484,7 @@ farmer_entries:
   - title: Питиум (Pythium spp.)
     url: pythium
     accent: "#00897b"
-    desc: Корневые гнили и демпинг-офф рассады — целевые виды, отличие от Fusarium/Rhizoctonia и проверка маркеров резистентности
+    desc: CAPS-148 — три целевых Pythium/Globisporangium, RefCheck и реальные положительные контроли; AMD64-образ проверен offline, Caps/ARM64 впереди
     image: /assets/images/logo/icon_pythium.svg
 
   - title: Милдью винограда (Plasmopara viticola)
