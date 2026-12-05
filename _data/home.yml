@@ -421,7 +421,7 @@ farmer_entries:
   - title: Корневая гниль сои (Phytophthora sojae)
     url: phytophthora-sojae
     accent: "#7cb342"
-    desc: Корневая и стеблевая гниль сои — детекция вида и исследование маркеров рас и устойчивости
+    desc: Видовая панель cox1/ITS/tigA/β-tub и лабораторные CAA-аллели CesA3 с RefCheck, без автоматического вызова расы или полевой устойчивости
     image: /assets/images/logo/icon_phytophthora_sojae.svg
 
   - title: Фузариозное увядание (Fusarium oxysporum)

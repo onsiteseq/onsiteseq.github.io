@@ -835,29 +835,48 @@
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
     '<img src="/assets/images/logo/icon_phytophthora_sojae.svg" alt="Phytophthora sojae" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>Soybean Root and Stem Rot — <em>Phytophthora sojae</em></h1>' +
-    '<p style="font-size:1.2em;color:#555">Metagenomic detection of soybean Phytophthora rot with pathotype determination and a fungicide resistance profile</p></div><hr>' +
-    '<h2>🧬 Pipeline Description</h2>' +
-    '<p><em>Phytophthora sojae</em> is an oomycete, the causal agent of soybean root and stem rot. Pathogen populations exhibit a pronounced <strong>race structure</strong>: pathotypes differ in their ability to overcome soybean <em>Rps</em> resistance genes, so the race composition directly determines which varieties will be infected. Oospores persist in the soil for years, making infested fields a long-term source of infection.</p>' +
-    '<p>Our pipeline performs <strong>metagenomic nanopore sequencing</strong> (mNGS) of root tissue and soil wash. Within a few hours, the agronomist receives confirmation of the pathogen species, an estimate of its abundance in the sample, and a <strong>fungicide resistance profile</strong> — for selecting effective seed treatment and seedling protection.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw data in <code>FASTQ</code> format after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: homogenate of soybean roots and lower stem, soil wash.</li>' +
-    '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — detected pathogen, quantitative abundance, fungicide resistance profile.</li></ul><hr>' +
-    av('dev', 'dev', 'none') + '<hr>' +
-    '<h2>🎯 Fungicide Resistance Markers</h2>' +
-    tbl(['Gene', 'Mutations', 'Fungicide (class)'], [
-      ['<strong>—</strong> (polygenic resistance)', 'Population polymorphisms', 'Metalaxyl / Mefenoxam (phenylamides)'],
-      ['<strong>CesA3</strong> (cellulose synthase)', 'Point substitutions', 'Mandipropamid (CAA fungicides)'],
-      ['<strong>β-tubulin</strong>', 'Point substitutions', 'Ethaboxam (benzamides)']
-    ]) + '<hr>' +
-    '<h2>🌍 Global Context</h2>' +
-    '<ul><li><strong>Economics</strong> — global soybean yield losses from <em>P. sojae</em> are estimated at <strong>$1–2 billion annually</strong>.</li>' +
-    '<li><strong>Race evolution</strong> — the widespread use of a limited set of <em>Rps</em> genes in breeding has led to the rapid accumulation of pathotypes that overcome varietal resistance.</li>' +
-    '<li><strong>Russia</strong> — the expansion of soybean acreage in the Amur region and the Far East increases the relevance of soybean Phytophthora rot monitoring.</li>' +
-    '<li><strong>Diagnostics</strong> — metagenomics makes it possible to simultaneously identify the pathogen and assess the race composition of the population without weeks of culturing.</li></ul><hr>' +
-    '<h2>🔬 Sources</h2>' +
-    '<ul><li>📄 <a href="https://www.frac.info/">FRAC — Fungicide Resistance Action Committee</a></li>' +
-    '<li>📄 <a href="http://www.phi-base.org/">PHI-base — pathogen-host interactions database</a></li>' +
-    '<li>📄 <a href="https://unite.ut.ee/">UNITE — ITS barcoding database for fungi and oomycetes</a></li>' +
-    '<li>📄 <a href="https://www.ncbi.nlm.nih.gov/taxonomy">NCBI Taxonomy — Phytophthora sojae</a></li></ul>';
+    '<p style="font-size:1.2em;color:#555">Research cox1/ITS/tigA/β-tub species panel and laboratory CAA alleles in CesA3</p></div><hr>' +
+    '<h2>Prototype description</h2>' +
+    '<p>The separate CAPS-144 RUO prototype 0.1.0 in <code>onsiteseq_agro</code> first evaluates species support and then calls five CesA3 markers using whole codons within individual reads.</p>' +
+    '<ul><li><strong>Input:</strong> <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>; <code>map-ont</code> by default and <code>sr</code> for Illumina.</li>' +
+    '<li><strong>Output:</strong> separate species and CesA3 states in JSON, with HTML in <code>results/archive/</code>.</li>' +
+    '<li><strong>Not included:</strong> Avr-Rps race calls, phenylamide resistance, field phenotype, quantitative mNGS or treatment recommendations.</li></ul>' +
+    '<p><strong>RUO. Research use only. Not for diagnosis or automatic fungicide selection.</strong></p>' +
+    '<h2>Availability</h2>' +
+    tbl(['Platform', 'Status'], [
+      ['<strong>Source Snakemake</strong>', 'RUO prototype: 25 scenarios, 250 states and 102 identical files in two DAG runs'],
+      ['<strong>AMD64 Docker</strong>', 'Built on A4H; full offline verification passed with network=none and read-only input'],
+      ['<strong>OnSiteSeq Cockpit Edge</strong>', 'In development: ARM64 image not built on Jetson'],
+      ['<strong>OnSiteSeq Cockpit Desktop</strong>', 'In development'],
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', 'Not published']
+    ]) +
+    '<h2>Species panel</h2>' +
+    '<p>The panel uses cox1, ITS, tigA and β-tub, recommended by Yang and Hong 2018, with 36 versioned GenBank references from nine groups: P. sojae, P. vignae, P. melonis, P. sansomeana, P. pisi, P. infestans, P. capsici, P. ramorum and P. cactorum.</p>' +
+    '<p><code>P_SOJAE_RESEARCH_PASS</code> requires all four loci to agree: aligned query ≥80, identity ≥0.75, score margin ≥4, at least 10 votes, winner fraction ≥0.60 and margin ≥0.20. Missing data gives <code>NO-CALL</code>; mixtures or conflicts require review. This is research evidence, not definitive taxonomy. A versioned <em>Glycine max</em> ITS sequence is a matrix control, not validated plant or soil mNGS.</p>' +
+    '<h2>CesA3: laboratory alleles only</h2>' +
+    tbl(['Marker', 'Reference → alternative codon', 'Evidence'], [
+      ['<strong>Q992H</strong>', 'CAG→CAT', 'CRISPR: high laboratory CAA resistance with or without I1027V'],
+      ['<strong>G1020A</strong>', 'GGC→GCC', 'CRISPR: increased resistance with I1027V and an effect alone'],
+      ['<strong>G1020S</strong>', 'GGC→AGC', 'CRISPR: increased resistance with I1027V and an effect alone'],
+      ['<strong>V1025L</strong>', 'GTG→TTG', 'CRISPR: stepwise combination with I1027V'],
+      ['<strong>I1027V</strong>', 'ATT→GTT', 'CRISPR: low baseline CAA resistance']
+    ]) +
+    '<p>The source is <code>EF563999.1</code>, CDS 32..3196, 3165 bp, with pinned protein <code>ABP96908.1</code>. It matches P6497 <code>GCF_000149755.1</code> exactly: 3240/3240 matches and NM=0. Cross-species numbering is never reused.</p>' +
+    '<p>Only complete codons within one read count, at MAPQ ≥20 and BaseQ ≥10; minimum depth is 30. ALT requires ≥10 exact codons and fraction ≥0.80. MIX represents possible heterozygosity or a mixture at supported fraction ≥0.20. Other codons give OTHER and insufficient data gives NO-CALL. G1020A/S share a codon: a supported alternative is marked SUPPORTED_ALTERNATIVE and a mixture of both is MIX.</p>' +
+    '<p><strong>This is not an EC50, field phenotype or CAA recommendation.</strong> No flumorph resistance was found in the 120 field isolates of the source study.</p>' +
+    '<h2>Verification</h2>' +
+    '<ul><li><strong>Actual RefCheck 0.3.0 runs in every DAG: PASS, 37 checks, 0 mismatch, 0 not_found.</strong> A deliberately wrong I1027V TTT/F instead of ATT/I is rejected with exit code 1.</li>' +
+    '<li>Two read-only-input DAG runs verify 25 scenarios, 250 states and 102 byte-identical files, including all five alleles, stepwise combination, heterozygote, unsupported Q992L, G1020A/S mixture, partial codon, low depth, random input, soybean matrix, related species and species conflicts.</li></ul>' +
+    '<h2>Public WGS — low coverage</h2>' +
+    '<p>DAOM BR 1079 (<code>SRR12618202</code>, 392370 reads ×250 bp) was processed by the same DAG with <code>sr</code>: cox1 has 23790 votes at P. sojae fraction 0.998949; β-tub 126 votes at 1.0; ITS 18 votes at 1.0; tigA has one vote and is NO-CALL. The result is <code>INSUFFICIENT_DATA</code>; all five CesA3 markers are NO-CALL at depth zero, not REF.</p>' +
+    '<p>PS21 (<code>SRR10321565</code>, 21475420 reads ×150 bp) supports P. sojae through cox1/ITS/β-tub, but tigA is AMBIGUOUS: 269 votes, winner fraction 0.472119 versus 0.60 required. The result is <code>SPECIES_REVIEW_REQUIRED</code>; all CesA3 markers remain NO-CALL at depth 14–25. No thresholds were lowered.</p>' +
+    '<p>Both real WGS are controls with limited data, not proof of allele absence, a field phenotype or sensitivity validation. P6497 is a separate sequence-level CesA3 control, not WGS.</p>' +
+    '<h2>Code and primary sources</h2><ul>' +
+    '<li><a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">OnSiteSeq Agro repository</a></li>' +
+    '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6178919/">Yang &amp; Hong 2018 — Phytophthora marker resolution</a></li>' +
+    '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8061276/">Cai et al. 2021 — CesA3 and CAA resistance in P. sojae</a></li>' +
+    '<li><a href="https://www.ncbi.nlm.nih.gov/nuccore/EF563999.1">EF563999.1</a> · <a href="https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000149755.1/">P6497 GCF_000149755.1</a></li>' +
+    '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9868715/">Avr effectors and pathotyping limitations</a></li></ul>';
 
   /* ── fusarium-oxysporum ── */
   EN['/fusarium-oxysporum/'] =
@@ -6357,34 +6376,48 @@
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
     '<img src="/assets/images/logo/icon_phytophthora_sojae.svg" alt="大豆疫霉 (Phytophthora sojae)" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>大豆根腐与茎腐病 — <em>Phytophthora sojae</em></h1>' +
-    '<p style="font-size:1.2em;color:#555">大豆疫霉根腐病的宏基因组检测,含致病型鉴定与杀菌剂抗性谱</p></div><hr>' +
-    '<h2>🧬 流程说明</h2>' +
-    '<p>大豆疫霉(<em>Phytophthora sojae</em>)是一种卵菌,为大豆根腐与茎腐病的病原。病原群体具有明显的<strong>生理小种结构</strong>:各致病型在克服大豆 <em>Rps</em> 抗病基因的能力上各不相同,因此小种组成直接决定哪些品种会被侵染。卵孢子可在土壤中存活多年,使受侵染田块成为长期的侵染源。</p>' +
-    '<p>我们的流程对根组织与土壤洗液进行<strong>宏基因组纳米孔测序</strong> (mNGS)。数小时内,农艺师即可获得病原种的确认、其在样本中的丰度估计以及<strong>杀菌剂抗性谱</strong> — 用于选择有效的种子处理与幼苗保护方案。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:大豆根部与茎基部匀浆、土壤洗液。</li>' +
-    '<li><strong>📤 输出:</strong> 面向农艺师的仅供研究使用 (RUO) HTML 报告 — 检出的病原、定量丰度、杀菌剂抗性谱。</li></ul><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    tbl(['平台', '可用状态'], [
-      ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🔴 不可用']
-    ]) + '<hr>' +
-    '<h2>🎯 杀菌剂抗性标志物</h2>' +
-    tbl(['基因', '突变', '杀菌剂(类别)'], [
-      ['<strong>—</strong>(多基因抗性)', '群体多态性', '甲霜灵 / 精甲霜灵(苯基酰胺类)'],
-      ['<strong>CesA3</strong>(纤维素合酶)', '点突变', '双炔酰菌胺 (CAA 杀菌剂)'],
-      ['<strong>β-微管蛋白</strong>', '点突变', 'Ethaboxam(苯甲酰胺类)']
-    ]) + '<hr>' +
-    '<h2>🌍 全球背景</h2>' +
-    '<ul><li><strong>经济</strong> — 大豆疫霉造成的全球大豆产量损失估计为<strong>每年 10–20 亿美元</strong>。</li>' +
-    '<li><strong>小种进化</strong> — 育种中广泛使用有限的 <em>Rps</em> 基因组合,导致能够克服品种抗性的致病型迅速积累。</li>' +
-    '<li><strong>俄罗斯</strong> — 阿穆尔州和远东地区大豆种植面积的扩大,使大豆疫霉根腐病监测日益重要。</li>' +
-    '<li><strong>诊断</strong> — 宏基因组学可在无需数周培养的情况下同时鉴定病原并评估群体的小种组成。</li></ul><hr>' +
-    '<h2>🔬 参考来源</h2>' +
-    '<ul><li>📄 <a href="https://www.frac.info/">FRAC — 杀菌剂抗性行动委员会</a></li>' +
-    '<li>📄 <a href="http://www.phi-base.org/">PHI-base — 病原-宿主互作数据库</a></li>' +
-    '<li>📄 <a href="https://unite.ut.ee/">UNITE — 真菌与卵菌 ITS 条形码数据库</a></li>' +
-    '<li>📄 <a href="https://www.ncbi.nlm.nih.gov/taxonomy">NCBI Taxonomy — Phytophthora sojae</a></li></ul>';
+    '<p style="font-size:1.2em;color:#555">研究性 cox1/ITS/tigA/β-tub 物种面板与 CesA3 实验室 CAA 等位基因</p></div><hr>' +
+    '<h2>原型说明</h2>' +
+    '<p><code>onsiteseq_agro</code> 中独立的 CAPS-144 RUO 原型 0.1.0 先评估物种支持，再用单条 read 中的完整密码子检测五个 CesA3 标记。</p>' +
+    '<ul><li><strong>输入：</strong><code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>；默认 <code>map-ont</code>，Illumina 使用 <code>sr</code>。</li>' +
+    '<li><strong>输出：</strong>JSON 分别给出物种和 CesA3 状态，HTML 位于 <code>results/archive/</code>。</li>' +
+    '<li><strong>不包括：</strong>Avr-Rps 生理小种、苯酰胺抗性、田间表型、定量 mNGS 或处理建议。</li></ul>' +
+    '<p><strong>仅供科研使用（RUO）。不用于诊断或自动选择杀菌剂。</strong></p>' +
+    '<h2>产品可用性</h2>' +
+    tbl(['平台', '状态'], [
+      ['<strong>Snakemake 源码</strong>', 'RUO 原型：两次 DAG 验证 25 个场景、250 个状态和 102 个一致文件'],
+      ['<strong>AMD64 Docker</strong>', '已在 A4H 构建；在 network=none 和只读输入下通过完整离线验证'],
+      ['<strong>OnSiteSeq Cockpit Edge</strong>', '开发中：尚未在 Jetson 构建 ARM64 镜像'],
+      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '开发中'],
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '尚未发布']
+    ]) +
+    '<h2>物种面板</h2>' +
+    '<p>面板采用 Yang 与 Hong 2018 推荐的 cox1、ITS、tigA 和 β-tub，包含九个组、36 个固定 GenBank 参考序列：大豆疫霉、P. vignae、P. melonis、P. sansomeana、P. pisi、致病疫霉、辣椒疫霉、P. ramorum 和 P. cactorum。</p>' +
+    '<p><code>P_SOJAE_RESEARCH_PASS</code> 要求四个位点一致：aligned query ≥80、identity ≥0.75、score margin ≥4、至少 10 票、获胜比例 ≥0.60、票差 ≥0.20。数据不足为 <code>NO-CALL</code>；混合或冲突需要复核。这是研究证据，不是最终分类。固定的 <em>Glycine max</em> ITS 序列仅作基质对照，不代表已验证的植物或土壤 mNGS。</p>' +
+    '<h2>CesA3：仅限实验室等位基因</h2>' +
+    tbl(['标记', '参考 → 替代密码子', '证据'], [
+      ['<strong>Q992H</strong>', 'CAG→CAT', 'CRISPR：有无 I1027V 均有高水平实验室 CAA 抗性'],
+      ['<strong>G1020A</strong>', 'GGC→GCC', 'CRISPR：与 I1027V 联合增强，单独亦有效应'],
+      ['<strong>G1020S</strong>', 'GGC→AGC', 'CRISPR：与 I1027V 联合增强，单独亦有效应'],
+      ['<strong>V1025L</strong>', 'GTG→TTG', 'CRISPR：与 I1027V 的阶梯式组合'],
+      ['<strong>I1027V</strong>', 'ATT→GTT', 'CRISPR：低水平基础 CAA 抗性']
+    ]) +
+    '<p>来源为 <code>EF563999.1</code>，CDS 32..3196，3165 bp，固定蛋白 <code>ABP96908.1</code>。与 P6497 <code>GCF_000149755.1</code> 完全匹配：3240/3240，NM=0。绝不沿用其他物种的编号。</p>' +
+    '<p>仅统计同一 read 中的完整密码子，MAPQ ≥20、BaseQ ≥10，最低深度 30。ALT 要求至少 10 个精确密码子且比例 ≥0.80。MIX 表示支持比例 ≥0.20 时可能的杂合或混合。其他密码子为 OTHER，数据不足为 NO-CALL。G1020A/S 位于同一密码子：支持的其他等位基因为 SUPPORTED_ALTERNATIVE，两者混合为 MIX。</p>' +
+    '<p><strong>这不是 EC50、田间表型或 CAA 用药建议。</strong>原始研究的 120 个田间分离株均未发现氟吗啉抗性。</p>' +
+    '<h2>验证</h2>' +
+    '<ul><li><strong>每个 DAG 都运行真正的 RefCheck 0.3.0：PASS，37 项检查，0 个不匹配，0 个未找到。</strong>故意将 I1027V 的 ATT/I 错写为 TTT/F 会被拒绝，退出码为 1。</li>' +
+    '<li>两次只读输入 DAG 验证 25 个场景、250 个状态和 102 个字节一致的文件，包括五个等位基因、阶梯组合、杂合体、不支持的 Q992L、G1020A/S 混合、部分密码子、低深度、随机输入、大豆基质、近缘种和物种冲突。</li></ul>' +
+    '<h2>公开 WGS — 低覆盖</h2>' +
+    '<p>DAOM BR 1079（<code>SRR12618202</code>，392370 条 reads ×250 bp）使用相同 DAG 和 <code>sr</code>：cox1 有 23790 票，大豆疫霉比例 0.998949；β-tub 126 票，比例 1.0；ITS 18 票，比例 1.0；tigA 仅一票，为 NO-CALL。结果为 <code>INSUFFICIENT_DATA</code>；五个 CesA3 标记在零深度均为 NO-CALL，而非 REF。</p>' +
+    '<p>PS21（<code>SRR10321565</code>，21475420 条 reads ×150 bp）通过 cox1/ITS/β-tub 支持大豆疫霉，但 tigA 为 AMBIGUOUS：269 票，获胜比例 0.472119，低于所需的 0.60。结果为 <code>SPECIES_REVIEW_REQUIRED</code>；所有 CesA3 标记在深度 14–25 时均为 NO-CALL。未降低任何阈值。</p>' +
+    '<p>两个真实 WGS 都是数据有限的对照，不证明等位基因缺失、田间表型或灵敏度。P6497 是独立的 CesA3 序列对照，不是 WGS。</p>' +
+    '<h2>代码与原始文献</h2><ul>' +
+    '<li><a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">OnSiteSeq Agro 仓库</a></li>' +
+    '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6178919/">Yang 与 Hong 2018 — 疫霉属标记分辨率</a></li>' +
+    '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8061276/">Cai 等 2021 — 大豆疫霉 CesA3 与 CAA 抗性</a></li>' +
+    '<li><a href="https://www.ncbi.nlm.nih.gov/nuccore/EF563999.1">EF563999.1</a> · <a href="https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000149755.1/">P6497 GCF_000149755.1</a></li>' +
+    '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9868715/">Avr 效应子与致病型鉴定局限</a></li></ul>';
 
   /* ── 镰刀菌枯萎病 (fusarium-oxysporum) ── */
   ZH['/fusarium-oxysporum/'] =
@@ -9110,7 +9143,7 @@
       'identikit':    ['DNA Forensic Portrait', 'Appearance, ancestry and age prediction from crime scene DNA — Forensic DNA Phenotyping via nanopore sequencing'],
       'phytophthora': ['Phytophthora & Plant Pathogens', 'Metagenomic identification of plant pathogens and fungicide resistance — P. infestans, Fusarium, Botrytis, etc. Right in the field.'],
       'phytophthora-infestans': ['Late Blight (Phytophthora infestans)', 'CesA3 G1105S/V/A and RPA190 Y382F panel — AMD64 capsule CAPS-2026-00043, active and cloud-amd64 verified; Jetson ARM64 pending'],
-      'phytophthora-sojae': ['Soybean Root Rot (Phytophthora sojae)', 'Soybean root and stem rot — species detection and research on race and resistance markers'],
+      'phytophthora-sojae': ['Soybean Root Rot (Phytophthora sojae)', 'cox1/ITS/tigA/β-tub species panel and laboratory CAA alleles in CesA3 with RefCheck; no automatic race or field-resistance call'],
       'fusarium-oxysporum': ['Fusarium Wilt (Fusarium oxysporum)', 'FOSC isolate DNA — research SIX1/SIX2/SIX3 profile and auxiliary SIX4, without automatic forma specialis or race calls'],
       'fusarium-graminearum': ['Fusarium Head Blight (Fusarium graminearum)', 'Head blight of wheat and barley — TRI genetic chemotype and resistance markers under verification'],
       'alternaria-solani': ['Early Blight (Alternaria solani)', 'SDHI alleles and structural GI/GII cytb F129L — AMD64 capsule CAPS-2026-00057, active and cloud-amd64 verified; real GI ONT and GII WT/TTA/CTC controls; Jetson ARM64 ahead'],
@@ -9229,7 +9262,7 @@
       'identikit': ['DNA 法医画像', '从犯罪现场 DNA 预测外貌、祖源与年龄 — 基于纳米孔测序的法医 DNA 表型分型'],
       'phytophthora': ['疫霉与植物病原体', '植物病原体及杀菌剂抗性的宏基因组鉴定 — 致病疫霉、镰刀菌、灰葡萄孢等。就在田间。'],
       'phytophthora-infestans': ['晚疫病(致病疫霉)', 'CesA3 G1105S/V/A 与 RPA190 Y382F 面板 — AMD64 胶囊 CAPS-2026-00043,active 且 cloud-amd64 verified,Jetson ARM64 待构建'],
-      'phytophthora-sojae': ['大豆根腐病(大豆疫霉)', '大豆根腐与茎腐病 — 菌种鉴定及生理小种和抗性标志物研究'],
+      'phytophthora-sojae': ['大豆根腐病(大豆疫霉)', 'cox1/ITS/tigA/β-tub 物种面板与 CesA3 实验室 CAA 等位基因，含 RefCheck；不自动判定生理小种或田间抗性'],
       'fusarium-oxysporum': ['镰刀菌枯萎病(尖孢镰刀菌)', 'FOSC 分离株 DNA — 研究性 SIX1/SIX2/SIX3 谱和辅助 SIX4，不自动判定专化型或生理小种'],
       'fusarium-graminearum': ['小麦赤霉病(禾谷镰刀菌)', '小麦和大麦赤霉病 — TRI 遗传化学型与待验证的抗性标志物'],
       'alternaria-solani': ['早疫病(茄链格孢)', 'SDHI 等位基因与 GI/GII 结构性 cytb F129L — AMD64 胶囊 CAPS-2026-00057,active 且 cloud-amd64 verified;真实 GI ONT 和 GII WT/TTA/CTC 对照;Jetson ARM64 待构建'],
