@@ -1089,29 +1089,46 @@
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
     '<img src="/assets/images/logo/icon_plasmopara_viticola.svg" alt="Plasmopara viticola" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>Grapevine Downy Mildew — <em>Plasmopara viticola</em></h1>' +
-    '<p style="font-size:1.2em;color:#555">Metagenomic detection of grapevine downy mildew with monitoring of resistance to QoI and CAA fungicides</p></div><hr>' +
-    '<h2>🧬 Pipeline Description</h2>' +
-    '<p><em>Plasmopara viticola</em> is an oomycete, an obligate biotroph, and the causal agent of grapevine downy mildew — the principal disease of viticulture in temperate climates. The pathogen was introduced into Europe from North America in 1878; the fight against downy mildew led to the invention of Bordeaux mixture, the first fungicide in history. As an obligate parasite, <em>P. viticola</em> cannot be cultured on artificial media, which makes molecular diagnostics the primary tool for its study and monitoring.</p>' +
-    '<p>Our pipeline performs <strong>metagenomic nanopore sequencing</strong> (mNGS) of leaves with oil-spot lesions. Within a few hours, the agronomist receives confirmation of the pathogen and a <strong>fungicide resistance profile</strong>: resistance to strobilurins (QoI) is widespread in European populations, and resistance to CAA fungicides has been emerging since 2007 — without molecular monitoring, a vineyard protection program quickly loses its effectiveness.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Sample material: homogenate of a grapevine leaf with oil-spot lesions.</li>' +
-    '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — detected pathogen, quantitative abundance, fungicide resistance profile.</li></ul><hr>' +
-    av('dev', 'dev', 'none') + '<hr>' +
-    '<h2>🎯 Fungicide Resistance Markers</h2>' +
-    tbl(['Gene', 'Mutations', 'Fungicide (class)'], [
-      ['<strong>Cytb</strong> (cytochrome b)', 'G143A', 'Strobilurins / QoI (azoxystrobin)'],
-      ['<strong>PvCesA3</strong> (cellulose synthase)', 'G1105S, G1105V', 'CAA fungicides (mandipropamid, dimethomorph)'],
-      ['<strong>—</strong> (polygenic resistance)', 'Population polymorphisms', 'Metalaxyl (phenylamides)']
-    ]) + '<hr>' +
-    '<h2>🌍 Global Context</h2>' +
-    '<ul><li><strong>1878</strong> — downy mildew was introduced into Europe from North America and within a few decades became the principal threat to European viticulture.</li>' +
-    '<li><strong>Bordeaux mixture</strong> — the fight against downy mildew led to the creation of the first fungicide in the history of agriculture.</li>' +
-    '<li><strong>QoI resistance</strong> — the G143A mutation is widespread in European populations; strobilurins are ineffective without resistance monitoring.</li>' +
-    '<li><strong>CAA resistance</strong> — mutations in <em>PvCesA3</em> were first detected around 2007 and have since been tracked by FRAC as a priority marker.</li></ul><hr>' +
-    '<h2>🔬 Sources</h2>' +
-    '<ul><li>📄 <a href="https://www.frac.info/">FRAC — Fungicide Resistance Action Committee</a></li>' +
-    '<li>📄 <a href="http://www.phi-base.org/">PHI-base — Pathogen-Host Interactions database</a></li>' +
-    '<li>📄 <a href="https://unite.ut.ee/">UNITE — ITS barcoding database for fungi and oomycetes</a></li>' +
-    '<li>📄 <a href="https://www.ncbi.nlm.nih.gov/taxonomy">NCBI Taxonomy — Plasmopara viticola</a></li></ul>';
+    '<p style="font-size:1.2em;color:#555">Research species panel, cytb QoI/QiI/QoSI and CesA3 CAA with RefCheck</p></div><hr>' +
+    '<h2>Prototype description</h2>' +
+    '<p>The separate CAPS-149 RUO prototype 0.1.0 in <code>onsiteseq_agro</code> evaluates four species loci and then calls cytb and CesA3 markers from complete codons within individual reads. It also checks cytb CDS coverage and two exact six-base insertions.</p>' +
+    '<img src="/assets/images/diagrams/plasmopara_viticola_flow.svg" alt="FASTQ, species loci, whole codons, cytb structure and RefCheck lead to JSON/HTML or NO-CALL" style="display:block;max-width:100%;height:auto;margin:1.5rem auto">' +
+    '<ul><li><strong>Input:</strong> <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>, with <code>wgs</code> or full <code>cytb_amplicon</code> mode; <code>map-ont</code> by default and <code>sr</code> for Illumina.</li>' +
+    '<li><strong>Output:</strong> separate species, cytb and CesA3 states in JSON, with HTML in <code>results/archive/</code>.</li>' +
+    '<li><strong>Not included:</strong> clade calls, field phenotype, phenylamide resistance, quantitative mNGS or treatment recommendations.</li></ul>' +
+    '<p><strong>RUO. Research use only. Not for diagnosis or automatic fungicide selection.</strong></p>' +
+    '<h2>Availability</h2>' +
+    tbl(['Platform', 'Status'], [
+      ['<strong>Source Snakemake</strong>', 'RUO prototype: 32 WGS scenarios, 726 states and 202 identical files in repeated DAG runs'],
+      ['<strong>AMD64 Docker</strong>', 'Image 0.1.0-d4e14751-cloud passed full verification with network=none and read-only input; Harbor/Caps not published'],
+      ['<strong>OnSiteSeq Cockpit Edge</strong>', 'In development: ARM64 image not built on Jetson'],
+      ['<strong>OnSiteSeq Cockpit Desktop</strong>', 'In development'],
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', 'Not published']
+    ]) +
+    '<h2>Species panel</h2>' +
+    '<p>The panel contains 29 versioned GenBank references from seven groups and uses cox1, ITS, ypt1 and β-tub. <code>P_VITICOLA_RESEARCH_PASS</code> requires all four loci to support <em>P. viticola</em>: at least 10 votes, winner fraction ≥0.60 and margin ≥0.20. Missing data gives NO-CALL; mixtures or conflicts give SPECIES_REVIEW_REQUIRED. A versioned <em>Vitis vinifera</em> sequence is only a matrix control. Different clades are not called.</p>' +
+    '<p><code>cytb_amplicon</code> explicitly returns NOT_ASSESSED_AMPLICON for the species panel and CesA3.</p>' +
+    '<h2>Markers</h2>' +
+    tbl(['Gene', 'Markers', 'Research scope'], [
+      ['<strong>cytb</strong>', 'S34L; F129L TTA/TTG/CTT; G143A; L201S', 'QoI, QiI and QoSI-associated alleles'],
+      ['<strong>cytb</strong>', 'E203-DE-V204 (+GATGAG); E203-VE-V204 (+GTAGAG)', 'Exact 6-bp insertions associated with cyazofamid response'],
+      ['<strong>CesA3</strong>', 'G1105S (AGC), G1105V (GTC), G1105W (TGG)', 'CAA-associated alleles; W needs two changes in one codon']
+    ]) +
+    '<p>cytb uses <code>DQ459459.1</code>, CDS 819..1973 and protein <code>ABF29492.1</code>. CesA3 uses <code>GQ258975.1</code>, CDS join(1..143,244..3550), phases 0,1 and protein <code>ADD84672.1</code>. Only complete codons within one read count at MAPQ ≥20 and BaseQ ≥10; minimum depth is 30. ALT requires ≥10 exact observations and fraction ≥0.80; MIX uses supported complete codons at fraction ≥0.20. Partial reads remain QC and do not create MIX by themselves. Other codons give OTHER.</p>' +
+    '<p>Insertions require exact CIGAR and ≥20-bp flanks, with pinned sequence-equivalent repeat representations. <strong>This is not an EC50, field phenotype or fungicide recommendation.</strong> REF/NOT_DETECTED does not prove allele absence.</p>' +
+    '<h2>Verification and public data</h2>' +
+    '<ul><li><strong>Actual RefCheck 0.3.0 runs in every DAG: PASS, 60 checks, 0 mismatch, 0 not_found.</strong> Wrong G143A TTT/F instead of GGT/G is rejected with exit code 1.</li>' +
+    '<li>Two WGS and two amplicon read-only DAG runs verify 32 WGS scenarios, 726 states and 202 byte-identical files. G1105W and insertions have separate read-level controls.</li></ul>' +
+    '<p>Five public ONT amplicons from PRJNA892502 were run without changing thresholds. CONI-P6 gave <strong>G143A ALT, AF 0.908207</strong>, versus 94% in the publication; CONI-P2 remained negative. CONI-P1/P5/P9 gave DE AF 0.138519/0.220959/0.254286 versus 48%/81%/95% by BLAST. Exact-CIGAR underestimates frequency in these old ONT reads; quantitative concordance is not claimed.</p>' +
+    '<p>WGS Pv4135 (<code>SRR21604463</code>, 13,616,446 concatenated 150-bp reads) gave SPECIES_REVIEW_REQUIRED because ITS was AMBIGUOUS; all markers and insertions were gated to NO-CALL. This is a species-conflict control, not proof of allele absence. Input SHA256 and complete results are stored in <code>public_controls.json</code>.</p>' +
+    '<h2>Code and primary sources</h2><ul>' +
+    '<li><a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">OnSiteSeq Agro repository</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/17586672/">Chen 2007 — cytb and QoI</a></li>' +
+    '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9851517/">Cherrad 2023 — cytb variants and public ONT data</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/20226261/">Blum 2010 — CesA3 and CAA</a></li>' +
+    '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11592065/">ddPCR 2024 — CesA3 G1105S/V/W</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/40153275/">Heger 2025 — clade interpretation limitations</a></li>' +
+    '<li><a href="https://www.ncbi.nlm.nih.gov/nuccore/DQ459459.1">DQ459459.1</a> · <a href="https://www.ncbi.nlm.nih.gov/nuccore/GQ258975.1">GQ258975.1</a></li></ul>';
 
   /* ── peronospora ── */
   EN['/peronospora/'] =
@@ -6633,34 +6650,46 @@
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
     '<img src="/assets/images/logo/icon_plasmopara_viticola.svg" alt="葡萄生单轴霉 (Plasmopara viticola)" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>葡萄霜霉病 — <em>Plasmopara viticola</em></h1>' +
-    '<p style="font-size:1.2em;color:#555">葡萄霜霉病的宏基因组检测,监测对 QoI 和 CAA 杀菌剂的抗性</p></div><hr>' +
-    '<h2>🧬 流程说明</h2>' +
-    '<p>葡萄生单轴霉(<em>Plasmopara viticola</em>)是一种卵菌、专性活体寄生菌,为葡萄霜霉病的病原 — 温带气候区葡萄栽培的首要病害。该病 1878 年从北美传入欧洲;对霜霉病的斗争催生了波尔多液 — 历史上第一种杀菌剂。作为专性寄生菌,葡萄生单轴霉无法在人工培养基上培养,这使分子诊断成为研究和监测的主要工具。</p>' +
-    '<p>我们的流程对带"油斑"病斑的叶片进行<strong>宏基因组纳米孔测序</strong> (mNGS)。数小时内,农艺师即可获得病原确认和<strong>杀菌剂抗性谱</strong>:欧洲群体中对甲氧基丙烯酸酯类 (QoI) 的抗性普遍存在,对 CAA 杀菌剂的抗性自 2007 年起开始出现 — 没有分子监测,葡萄园保护方案会迅速失效。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:带油斑病斑的葡萄叶片匀浆。</li>' +
-    '<li><strong>📤 输出:</strong> 面向农艺师的仅供研究使用 (RUO) HTML 报告 — 检出的病原、定量丰度、杀菌剂抗性谱。</li></ul><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    tbl(['平台', '可用状态'], [
-      ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🔴 不可用']
-    ]) + '<hr>' +
-    '<h2>🎯 杀菌剂抗性标志物</h2>' +
-    tbl(['基因', '突变', '杀菌剂(类别)'], [
-      ['<strong>Cytb</strong>(细胞色素 b)', 'G143A', '甲氧基丙烯酸酯类 / QoI(嘧菌酯)'],
-      ['<strong>PvCesA3</strong>(纤维素合酶)', 'G1105S、G1105V', 'CAA 杀菌剂(双炔酰菌胺、烯酰吗啉)'],
-      ['<strong>—</strong>(多基因抗性)', '群体多态性', '甲霜灵(苯基酰胺类)']
-    ]) + '<hr>' +
-    '<h2>🌍 全球背景</h2>' +
-    '<ul><li><strong>1878 年</strong> — 霜霉病从北美传入欧洲,几十年内成为欧洲葡萄栽培的首要威胁。</li>' +
-    '<li><strong>波尔多液</strong> — 对霜霉病的斗争催生了农业史上第一种杀菌剂。</li>' +
-    '<li><strong>QoI 抗性</strong> — G143A 突变在欧洲群体中广泛存在;不进行抗性监测,甲氧基丙烯酸酯类就会失效。</li>' +
-    '<li><strong>CAA 抗性</strong> — <em>PvCesA3</em> 的突变于 2007 年前后首次被发现,此后被 FRAC 列为优先监测标志物。</li></ul><hr>' +
-    '<h2>🔬 参考来源</h2>' +
-    '<ul><li>📄 <a href="https://www.frac.info/">FRAC — 杀菌剂抗性行动委员会</a></li>' +
-    '<li>📄 <a href="http://www.phi-base.org/">PHI-base — 病原-宿主互作数据库</a></li>' +
-    '<li>📄 <a href="https://unite.ut.ee/">UNITE — 真菌与卵菌 ITS 条形码数据库</a></li>' +
-    '<li>📄 <a href="https://www.ncbi.nlm.nih.gov/taxonomy">NCBI Taxonomy — Plasmopara viticola</a></li></ul>';
+    '<p style="font-size:1.2em;color:#555">研究性物种面板、cytb QoI/QiI/QoSI 和 CesA3 CAA，含 RefCheck</p></div><hr>' +
+    '<h2>原型说明</h2>' +
+    '<p><code>onsiteseq_agro</code> 中独立的 CAPS-149 RUO 原型 0.1.0 先评估四个物种位点，再根据单条 read 内的完整密码子分析 cytb 和 CesA3 标记，并检查 cytb CDS 覆盖及两个精确的六碱基插入。</p>' +
+    '<img src="/assets/images/diagrams/plasmopara_viticola_flow.svg" alt="FASTQ、物种位点、完整密码子、cytb 结构和 RefCheck 经质控后生成 JSON/HTML 或 NO-CALL" style="display:block;max-width:100%;height:auto;margin:1.5rem auto">' +
+    '<ul><li><strong>输入：</strong><code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>，支持 <code>wgs</code> 或完整 <code>cytb_amplicon</code>；默认 <code>map-ont</code>，Illumina 使用 <code>sr</code>。</li>' +
+    '<li><strong>输出：</strong>JSON 中分列物种、cytb 和 CesA3 状态；HTML 位于 <code>results/archive/</code>。</li>' +
+    '<li><strong>不包括：</strong>进化枝、田间表型、苯基酰胺抗性、定量 mNGS 或用药建议。</li></ul>' +
+    '<p><strong>RUO。仅供科研使用，不用于诊断或自动选择杀菌剂。</strong></p>' +
+    '<h2>产品可用性</h2>' +
+    tbl(['平台', '状态'], [
+      ['<strong>源代码 Snakemake</strong>', 'RUO 原型：重复 DAG 验证 32 个 WGS 场景、726 个状态和 202 个一致文件'],
+      ['<strong>AMD64 Docker</strong>', '镜像 0.1.0-d4e14751-cloud 已在 network=none 和只读输入下通过完整验证；尚未发布 Harbor/Caps'],
+      ['<strong>OnSiteSeq Cockpit Edge</strong>', '开发中：尚未在 Jetson 构建 ARM64 镜像'],
+      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '开发中'],
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '尚未发布']
+    ]) +
+    '<h2>物种面板</h2>' +
+    '<p>面板包含七组共 29 个固定 GenBank 参考序列，使用 cox1、ITS、ypt1 和 β-tub。<code>P_VITICOLA_RESEARCH_PASS</code> 要求四个位点均支持葡萄生单轴霉：至少 10 票、获胜比例 ≥0.60、票差 ≥0.20。数据不足为 NO-CALL；混合或冲突为 SPECIES_REVIEW_REQUIRED。固定的葡萄序列仅作基质对照，不判定进化枝。</p>' +
+    '<p><code>cytb_amplicon</code> 模式对物种面板和 CesA3 明确返回 NOT_ASSESSED_AMPLICON。</p>' +
+    '<h2>标记</h2>' +
+    tbl(['基因', '标记', '研究范围'], [
+      ['<strong>cytb</strong>', 'S34L；F129L TTA/TTG/CTT；G143A；L201S', 'QoI、QiI 和 QoSI 相关等位基因'],
+      ['<strong>cytb</strong>', 'E203-DE-V204 (+GATGAG)；E203-VE-V204 (+GTAGAG)', '与氰唑菌抑菌作用相关的精确 6 bp 插入'],
+      ['<strong>CesA3</strong>', 'G1105S (AGC)、G1105V (GTC)、G1105W (TGG)', 'CAA 相关等位基因；W 需要同一密码子中的两个替换']
+    ]) +
+    '<p>cytb 使用 <code>DQ459459.1</code>、CDS 819..1973 和蛋白 <code>ABF29492.1</code>。CesA3 使用 <code>GQ258975.1</code>、CDS join(1..143,244..3550)、相位 0,1 和蛋白 <code>ADD84672.1</code>。仅统计同一 read 内的完整密码子，MAPQ ≥20、BaseQ ≥10、最低深度 30。ALT 要求至少 10 个精确观察且比例 ≥0.80；MIX 依据比例 ≥0.20 的支持性完整密码子。不完整 reads 仅作为 QC，不会单独造成 MIX。其他密码子为 OTHER。</p>' +
+    '<p>插入要求精确 CIGAR 和至少 20 bp 侧翼，并固定重复区域中的序列等价表示。<strong>这不是 EC50、田间表型或杀菌剂建议。</strong>REF/NOT_DETECTED 不证明等位基因缺失。</p>' +
+    '<h2>验证与公开数据</h2>' +
+    '<ul><li><strong>每个 DAG 都运行真正的 RefCheck 0.3.0：PASS，60 项检查，0 个不匹配，0 个未找到。</strong>故意将 G143A 的 GGT/G 错写为 TTT/F 会被拒绝，退出码为 1。</li>' +
+    '<li>两次 WGS 和两次扩增子只读输入 DAG 验证 32 个 WGS 场景、726 个状态和 202 个字节一致的文件。G1105W 和插入使用独立的 read 级对照。</li></ul>' +
+    '<p>五个公开 ONT 扩增子在不改变阈值的情况下运行。CONI-P6 得到 <strong>G143A ALT，AF 0.908207</strong>，文献为 94%；CONI-P2 保持阴性。CONI-P1/P5/P9 的 DE AF 分别为 0.138519/0.220959/0.254286，而文献 BLAST 为 48%/81%/95%。精确 CIGAR 在这些旧 ONT reads 上低估频率，因此不声称定量一致性。</p>' +
+    '<p>WGS Pv4135（<code>SRR21604463</code>，合并后 13,616,446 条 150-bp reads）因 ITS AMBIGUOUS 得到 SPECIES_REVIEW_REQUIRED；所有标记和插入均为 NO-CALL。这是物种冲突对照，不证明等位基因缺失。输入 SHA256 和完整结果见 <code>public_controls.json</code>。</p>' +
+    '<h2>代码与原始文献</h2><ul>' +
+    '<li><a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">OnSiteSeq Agro 仓库</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/17586672/">Chen 2007 — cytb 与 QoI</a></li>' +
+    '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9851517/">Cherrad 2023 — cytb 变异与公开 ONT 数据</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/20226261/">Blum 2010 — CesA3 与 CAA</a></li>' +
+    '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11592065/">ddPCR 2024 — CesA3 G1105S/V/W</a></li>' +
+    '<li><a href="https://pubmed.ncbi.nlm.nih.gov/40153275/">Heger 2025 — 进化枝解释的限制</a></li>' +
+    '<li><a href="https://www.ncbi.nlm.nih.gov/nuccore/DQ459459.1">DQ459459.1</a> · <a href="https://www.ncbi.nlm.nih.gov/nuccore/GQ258975.1">GQ258975.1</a></li></ul>';
 
   /* ── 霜霉病 (peronospora) ── */
   ZH['/peronospora/'] =
@@ -9171,7 +9200,7 @@
       'alternaria-solani': ['Early Blight (Alternaria solani)', 'SDHI alleles and structural GI/GII cytb F129L — AMD64 capsule CAPS-2026-00057, active and cloud-amd64 verified; real GI ONT and GII WT/TTA/CTC controls; Jetson ARM64 ahead'],
       'botrytis-cinerea': ['Grey Mould (Botrytis cinerea)', '17 nuclear markers plus cytb G143A with intron and heteroplasmy — AMD64 RUO capsule CAPS-2026-00045, active and cloud-amd64 verified; Jetson ARM64 ahead'],
       'pythium': ['Pythium spp.', 'Root rots and damping-off — target species, differentiation from Fusarium/Rhizoctonia and resistance-marker verification'],
-      'plasmopara-viticola': ['Grape Downy Mildew (Plasmopara viticola)', 'Downy mildew of grapevine — detection and research on QoI, CAA and phenylamide resistance markers'],
+      'plasmopara-viticola': ['Grape Downy Mildew (Plasmopara viticola)', 'CAPS-149 RUO prototype — species panel, cytb QoI/QiI/QoSI and CesA3 CAA with RefCheck; no clade, phenylamide or treatment call'],
       'peronospora': ['Sunflower and Onion Downy Mildew', 'Plasmopara halstedii and Peronospora destructor — two separate packs for detection and population monitoring'],
       'asfv': ['African Swine Fever (ASFV)', 'Research ASFV detection — p72 genotyping, CD2v/MGF deletion analysis and markers differentiating classical swine fever']
     },
@@ -9291,7 +9320,7 @@
       'alternaria-solani': ['早疫病(茄链格孢)', 'SDHI 等位基因与 GI/GII 结构性 cytb F129L — AMD64 胶囊 CAPS-2026-00057,active 且 cloud-amd64 verified;真实 GI ONT 和 GII WT/TTA/CTC 对照;Jetson ARM64 待构建'],
       'botrytis-cinerea': ['灰霉病(灰葡萄孢)', '17 个核基因标志物及 cytb G143A,含内含子和异质性分析 — AMD64 RUO 胶囊 CAPS-2026-00045,active 且 cloud-amd64 已验证;Jetson ARM64 待构建'],
       'pythium': ['腐霉属 (Pythium spp.)', '根腐病与幼苗猝倒病 — 目标菌种、与镰刀菌/丝核菌鉴别及抗性标志物验证'],
-      'plasmopara-viticola': ['葡萄霜霉病(葡萄生单轴霉)', '葡萄霜霉病 — 病原检测及 QoI、CAA 和苯基酰胺类抗性标志物研究'],
+      'plasmopara-viticola': ['葡萄霜霉病(葡萄生单轴霉)', 'CAPS-149 RUO 原型 — 物种面板、cytb QoI/QiI/QoSI 和 CesA3 CAA，含 RefCheck；不判定进化枝、苯基酰胺抗性或用药'],
       'peronospora': ['向日葵和洋葱霜霉病', 'Plasmopara halstedii 与 Peronospora destructor — 两个独立的病原检测与群体监测包'],
       'edge': ['OnSiteSeq Edge(现场测序一体机)', '自主软硬件一体化系统。在样本采集现场和偏远地区测序,仅供研究使用 (RUO)。arm64 架构,Nvidia Jetson AGX GPU。'],
       'agro': ['OnSiteSeq Agro(农业版)', '用于植物与农业病原体研究的 Edge 农业配置。稻瘟病流程已实现;其他方向采用独立验证的知识包。仅供研究使用 (RUO)。'],

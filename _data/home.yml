@@ -469,7 +469,7 @@ farmer_entries:
   - title: Милдью винограда (Plasmopara viticola)
     url: plasmopara-viticola
     accent: "#7b3fa0"
-    desc: Ложная мучнистая роса винограда — детекция и исследование маркеров QoI, CAA и фениламид-резистентности
+    desc: "RUO-панель CAPS-149: видовые cox1/ITS/ypt1/β-tub, cytb QoI/QiI/QoSI и CesA3 CAA с RefCheck; без клады, фениламидов и рекомендации обработки"
     image: /assets/images/logo/icon_plasmopara_viticola.svg
 
   - title: Ложная мучнистая роса подсолнечника и лука
