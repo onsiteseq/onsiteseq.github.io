@@ -45,13 +45,23 @@ permalink: /itc/
 
 ---
 
+## Связка с RoB 2 — 0.3.0
+
+Версия 0.3.0 принимает `rob_for_itc.csv` и `rob_lock.json` из [rob2](/rob2/) только вместе с ожидаемым
+`rob_lock` и `rob_crosswalk.csv`. Каждая строка ITC связывается ровно с одним результатом RoB 2; капсула
+пересчитывает ключ и SHA-256 экспорта, сверяет study/trial, исход, срок, сравнение и estimand. Подмена или
+неполный crosswalk останавливает объединение. В заранее заданном sensitivity-анализе `low_rob_only` остаются
+только исследования с подтверждённым low. Это не доказывает правильность самих экспертных ответов.
+
+---
+
 ## 📊 Доступность продукта
 
 | Платформа | Статус доступности |
 | :--- | :--- |
 | **OnSiteSeq Cockpit Edge** | 🔴 Не предусмотрено |
 | **OnSiteSeq Cockpit Desktop** | 🔴 Не предусмотрено |
-| **OnSiteSeq Cockpit Cloud** | 🟢 **Доступно** — капсула [CAPS-2026-00050](https://caps.onsiteseq.io/CAPS-2026-00050) |
+| **OnSiteSeq Cockpit Cloud** | 🟢 **Доступно** — капсула [CAPS-2026-00076](https://caps.onsiteseq.io/CAPS-2026-00076), версия 0.3.0 |
 
 ---
 
@@ -65,5 +75,5 @@ permalink: /itc/
 
 * 📄 [Rücker G, Schwarzer G. Ranking treatments in frequentist network meta-analysis works without resampling methods. BMC Med Res Methodol. 2015;15:58](https://doi.org/10.1186/s12874-015-0060-8)
 * 📄 [Bucher HC et al. The results of direct and indirect treatment comparisons in meta-analysis of randomized controlled trials. J Clin Epidemiol. 1997;50(6):683–691](https://doi.org/10.1016/s0895-4356(97)00049-8)
-* 📄 [Карточка капсулы в реестре OnSiteSeq Caps](https://caps.onsiteseq.io/CAPS-2026-00050)
+* 📄 [Карточка капсулы в реестре OnSiteSeq Caps](https://caps.onsiteseq.io/CAPS-2026-00076)
 * 📄 [Сравнение с внешней контрольной группой (RWE-ATT) — соседняя капсула раздела](/rwe-iptw/)

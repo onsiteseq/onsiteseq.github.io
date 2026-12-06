@@ -63,6 +63,13 @@ project_entries:
     image: /assets/images/logo/icon_magnaporthe.svg
 
 clinstat_entries:
+  - title: RoB 2 — риск систематической ошибки РКИ
+    url: rob2
+    accent: "#b45309"
+    caps: [CAPS-2026-00077]
+    desc: "Result-level оценка RoB 2: два эксперта, источники у ответов, алгоритм IRPG, согласие/взвешенная каппа, консенсус и rob_lock. Явный crosswalk в ITC 0.3.0. Без автоматических ответов и GRADE. Капсула CAPS-2026-00077."
+    image: /assets/images/logo/icon_itc.svg
+
   - title: Поиск PubMed и воспроизводимый снимок (pubmed.search)
     url: pubmed-search
     accent: "#0369a1"
@@ -87,8 +94,8 @@ clinstat_entries:
   - title: Метаанализ и непрямые сравнения (ITC)
     url: itc
     accent: "#1e40af"
-    caps: [CAPS-2026-00050]
-    desc: "Синтез доказательств по опубликованным данным для ОТЗ: попарный метаанализ, Бухер, сетевой метаанализ. Источник у каждой строки, стоп-флаги для ИИ-агента, объединение — только после утверждения данных человеком. Капсула CAPS-2026-00050."
+    caps: [CAPS-2026-00076]
+    desc: "Синтез доказательств для ОТЗ: попарный метаанализ, Бухер, сетевой метаанализ. Утверждение данных человеком, проверяемый rob_lock + crosswalk и анализ low_rob_only. Капсула CAPS-2026-00076."
     image: /assets/images/logo/icon_itc.svg
 
   - title: Анализ выживаемости (Каплан–Мейер, Кокс, RMST)

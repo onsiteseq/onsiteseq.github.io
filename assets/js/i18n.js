@@ -4188,6 +4188,34 @@
     '<p><strong>10 项必需测试无跳过</strong>，通过真实 CLI 和 loopback E-utilities 检查两页 EFetch、500 重试、replay、API key 脱敏及篡改/lock/count/XML/路径控制。最终 A4H 镜像在 <code>--network none</code> 下完成两次逐字节一致的离线 replay，并拒绝修改后的 XML。</p>' +
     '<p>真实 Cloud 检索 <code>10.1038/s41408-025-01413-7[doi]</code> 返回 PMID <code>41353340</code>。Cloud replay 报告 <code>network_used=false</code>，规范化输出逐字节一致。这是集成检查，不是检索完整性评估或临床验证。RefCheck 不适用。</p>';
 
+  /* ── rob2: verifiable risk of bias (CAPS-2026-00077) ── */
+  EN['/rob2/'] =
+    '<h1>RoB 2 — verifiable risk-of-bias assessment</h1>' +
+    '<p><strong>rob2 0.1.0</strong> checks two assessors’ answers for a specific randomized-trial result, applies the 2019-08-22 IRPG algorithm, reports disagreements and weighted kappa, and locks human consensus.</p>' +
+    '<p>It does not read papers, answer signalling questions, verify quote truth, assign GRADE or decide review inclusion. Only individually randomized parallel-group trials are supported; nonrandomized, cluster and crossover designs are rejected. Research use only.</p><hr>' +
+    '<h2>Evidence and two stages</h2>' +
+    '<ul><li>Result-specific outcome, timepoint, comparison and analysis, with assignment or adherence as the effect of interest;</li>' +
+    '<li>Confirmed Y/PY/PN/N/NI/NA answers, conditional logic, source/locator/rationale and justified expert overrides;</li>' +
+    '<li>D1–D5 and overall rule traces, agreement and linearly weighted kappa.</li></ul>' +
+    '<p><strong>Check</strong> produces assessor/algorithm tables and an HTML traffic light, but no final export. <strong>Consensus</strong> requires resolved_by/resolution and produces <code>rob_for_itc.csv</code> and <code>rob_lock.json</code>. Multiple some-concerns domains require explicit justified overall reasoning; automatic escalation is forbidden.</p>' +
+    '<p><a href="/itc/">ITC 0.3.0</a> accepts the export only with an expected rob_lock and a result-to-row crosswalk covering study/trial, outcome, timepoint, comparison and estimand. A lock detects changes; it is not a signature or proof that assessments were not changed after synthesis.</p><hr>' +
+    '<h2>Availability and verification</h2>' +
+    '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00077">CAPS-2026-00077</a>, version <strong>0.1.0</strong>, cloud-amd64 verified. <strong>14/14 tests</strong> and <strong>48,946 configurations</strong> passed; the final A4H image passed repeated offline check/consensus and lock-mismatch rejection. A real Cloud check → consensus produced a valid lock.</p>' +
+    '<p>The CC BY 4.0 Zenodo 10590681 profile matched 9/9 evaluable domains and 1/1 valid overall judgement. One published input issue was preserved rather than silently repaired. Six CapsBench cases and the strict grader passed; real agent runs, independent clinical validation and VBA comparison were not performed.</p>';
+  ZH['/rob2/'] =
+    '<h1>RoB 2：可验证的偏倚风险评估</h1>' +
+    '<p><strong>rob2 0.1.0</strong> 检查两名评估者针对随机试验具体结果的回答，应用 2019-08-22 IRPG 算法，报告分歧和加权 kappa，并锁定人工共识。</p>' +
+    '<p>胶囊不阅读论文、不回答信号问题、不验证引文真实性、不评估 GRADE，也不决定纳入。仅支持个体随机平行对照试验；拒绝非随机、整群和交叉设计。仅供研究使用。</p><hr>' +
+    '<h2>证据与两个阶段</h2>' +
+    '<ul><li>按结果、时间点、比较和分析评估，明确 assignment 或 adherence；</li>' +
+    '<li>确认的 Y/PY/PN/N/NI/NA 回答、条件逻辑、来源/定位/理由以及有依据的评估者覆盖；</li>' +
+    '<li>D1–D5 和 overall 规则轨迹、一致性及线性加权 kappa。</li></ul>' +
+    '<p><strong>Check</strong> 输出评估者/算法表和 HTML 灯号，不输出最终导出。<strong>Consensus</strong> 要求 resolved_by/resolution，并生成 <code>rob_for_itc.csv</code> 和 <code>rob_lock.json</code>。多个 some_concerns 需要明确且有理由的 overall 判断，不自动升级。</p>' +
+    '<p><a href="/itc/">ITC 0.3.0</a> 仅在提供预期 rob_lock 和逐行结果映射时接受导出，并核对 study/trial、结局、时间、比较和 estimand。锁用于发现变化，不是签名，也不证明合成后未修改评估。</p><hr>' +
+    '<h2>可用性与验证</h2>' +
+    '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00077">CAPS-2026-00077</a>，版本 <strong>0.1.0</strong>，cloud-amd64 已验证。<strong>14/14 测试</strong>和<strong>48,946 种配置</strong>通过；最终 A4H 镜像通过重复离线 check/consensus 和 lock 不匹配拒绝。真实 Cloud check → consensus 生成有效锁。</p>' +
+    '<p>CC BY 4.0 Zenodo 10590681 配置匹配 9/9 可评估域和 1/1 有效 overall。一个已发表输入问题被保留而非静默修复。六个 CapsBench 案例和严格评分器通过；未进行真实代理运行、独立临床验证或 VBA 比较。</p>';
+
   /* ── RWE-ATT: external control arm (CAPS-2026-00046) ── */
   EN['/rwe-iptw/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
@@ -4224,7 +4252,7 @@
     '<li>📄 <a href="https://doi.org/10.1080/00273171.2011.568786">Austin PC. An Introduction to Propensity Score Methods for Reducing the Effects of Confounding in Observational Studies. Multivariate Behav Res. 2011</a></li>' +
     '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00046">Capsule card in the OnSiteSeq Caps registry</a></li></ul>';
 
-  /* ── ITC: meta-analysis and indirect comparisons (CAPS-2026-00050) ── */
+  /* ── ITC: meta-analysis and indirect comparisons (CAPS-2026-00076) ── */
   EN['/itc/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
     '<img src="/assets/images/logo/icon_itc.svg" alt="Evidence network: indirect comparison through a common comparator" style="max-height:120px;margin-bottom:1rem">' +
@@ -4245,13 +4273,14 @@
     '<h2>Published-study profiles — 0.2.0</h2>' +
     '<p>Profiles <code>souto-filho-2025-pfs</code> and <code>souto-filho-2025-os</code> reproduce the aggregate network analysis in Souto Filho et al., Blood Cancer Journal 2025;15:212. League-table and P-score checks: <strong>PFS 15/15 within tolerance; OS 12/15 plus three explicitly explained discrepancies between the paper’s tables.</strong> The profiles use classical CIs to match the publication; t-distribution CIs remain the default for custom analyses.</p>' +
     '<p>Numerical reproduction does not prove transitivity or reproduce the paper’s reconstructed patient-level analysis. Seven CapsBench episodes are prepared; actual agent runs have not yet been performed. Different controls, including mixed DPd/PVd, are not automatically merged: disconnected comparisons are not estimated.</p><hr>' +
-    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00050">CAPS-2026-00050</a>') + '<hr>' +
+    '<h2>RoB 2 lock and crosswalk — 0.3.0</h2><p>ITC accepts <code>rob_for_itc.csv</code> only with the expected rob_lock and a result-to-row crosswalk. It recomputes the lock and export hash and checks study/trial, outcome, timepoint, comparison and estimand. Changed or incomplete mappings block pooling. Prespecified <code>low_rob_only</code> retains confirmed low-risk studies; this does not prove the underlying expert answers.</p><hr>' +
+    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00076">CAPS-2026-00076</a>') + '<hr>' +
     '<h2>⚖️ What the capsule does not do</h2>' +
     '<p>It does not search for or select trials, does not assess risk of bias or certainty of evidence, and does not run Bayesian network meta-analysis. The capsule shows transitivity but does not prove it. A ranking does not mean superiority. Research use only (RUO), not a treatment recommendation.</p><hr>' +
     '<h2>🔬 Key sources</h2>' +
     '<ul><li>📄 <a href="https://doi.org/10.1186/s12874-015-0060-8">Rücker G, Schwarzer G. Ranking treatments in frequentist network meta-analysis works without resampling methods. BMC Med Res Methodol. 2015;15:58</a></li>' +
     '<li>📄 <a href="https://doi.org/10.1016/s0895-4356(97)00049-8">Bucher HC et al. The results of direct and indirect treatment comparisons in meta-analysis of randomized controlled trials. J Clin Epidemiol. 1997;50(6):683–691</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00050">Capsule card in the OnSiteSeq Caps registry</a></li>' +
+    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00076">Capsule card in the OnSiteSeq Caps registry</a></li>' +
     '<li>📄 <a href="/rwe-iptw/">Comparison with an external control arm (RWE-ATT) — sibling capsule in this section</a></li></ul>';
 
   /* ── Survival analysis: Kaplan–Meier, Cox, RMST (CAPS-2026-00067) ── */
@@ -4514,7 +4543,7 @@
      Fallback: pages without ZH entry show EN, then RU.
   ════════════════════════════════════════════════════ */
 
-  /* ── ITC 荟萃分析与间接比较 (CAPS-2026-00050) ── */
+  /* ── ITC 荟萃分析与间接比较 (CAPS-2026-00076) ── */
   ZH['/itc/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
     '<img src="/assets/images/logo/icon_itc.svg" alt="证据网络:经共同对照的间接比较" style="max-height:120px;margin-bottom:1rem">' +
@@ -4539,14 +4568,14 @@
     tbl(['平台', '可用状态'], [
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '🔴 不提供'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🔴 不提供'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00050">CAPS-2026-00050</a>']
+      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00076">CAPS-2026-00076</a>']
     ]) + '<hr>' +
     '<h2>⚖️ 胶囊不做什么</h2>' +
     '<p>不检索或筛选试验,不评估偏倚风险与证据确定性,不进行贝叶斯网络荟萃分析。胶囊展示传递性,但不证明传递性。排序不代表优越性。仅供研究使用 (RUO),不提供治疗建议。</p><hr>' +
     '<h2>🔬 主要来源</h2>' +
     '<ul><li>📄 <a href="https://doi.org/10.1186/s12874-015-0060-8">Rücker G, Schwarzer G. Ranking treatments in frequentist network meta-analysis works without resampling methods. BMC Med Res Methodol. 2015;15:58</a></li>' +
     '<li>📄 <a href="https://doi.org/10.1016/s0895-4356(97)00049-8">Bucher HC et al. The results of direct and indirect treatment comparisons in meta-analysis of randomized controlled trials. J Clin Epidemiol. 1997;50(6):683–691</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00050">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
+    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00076">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
     '<li>📄 <a href="/rwe-iptw/">与外部对照组的比较 (RWE-ATT) — 本栏目中的相邻胶囊</a></li></ul>';
 
   /* ── 生存分析 (CAPS-2026-00067) ── */
@@ -9261,9 +9290,10 @@
       'cloud':        ['OnSiteSeq Cloud', 'Cockpit version for cloud providers. Available at cloud.onsiteseq.io. x86 architecture.'],
       'hiv':          ['HIV', 'HIV-1 drug resistance and subtype determination. Cloud capsules CAPS-2026-00033 (ONT) and CAPS-2026-00034 (Sanger).'],
       'tuberculosis': ['Tuberculosis', 'Drug resistance and lineage determination of Mycobacterium tuberculosis. Cloud capsule CAPS-2026-00005.'],
+      'rob2': ['RoB 2 — Risk of Bias in Randomized Trials', 'Result-specific RoB 2: two assessors, evidence-backed answers, IRPG algorithm, weighted kappa, consensus and rob_lock. Explicit ITC 0.3.0 crosswalk. No automatic answers or GRADE. Capsule CAPS-2026-00077.'],
       'pubmed-search': ['PubMed Search and Reproducible Snapshot', 'NCBI ESearch history and complete paginated EFetch: PMID/CSV/records, raw JSON/XML with SHA-256 and verified offline replay. Use a custom query or an approved review.plan. No screening or guarantee of clinical search completeness. Capsule CAPS-2026-00075.'],
       'rwe-iptw':     ['Comparison with an External Control Arm (RWE-ATT)', 'A single-arm trial versus real-world therapy on individual patient data: IPTW-ATT, stop flags for the AI agent, outcomes only after a human approves the design. Moreau et al. 2024 profile (teclistamab). Capsule CAPS-2026-00046.'],
-      'itc':          ['Meta-Analysis and Indirect Comparisons (ITC)', 'Evidence synthesis from published data for HTA: pairwise meta-analysis, Bucher, network meta-analysis. A source for every row, stop flags for the AI agent, pooling only after a human approves the data. Capsule CAPS-2026-00050.'],
+      'itc':          ['Meta-Analysis and Indirect Comparisons (ITC)', 'Evidence synthesis for HTA with human-approved data, verified rob_lock + crosswalk and low_rob_only sensitivity analysis. Capsule CAPS-2026-00076.'],
       'survival':     ['Survival Analysis (Kaplan–Meier, Cox, RMST)', 'Time to event in two groups on individual data: Kaplan–Meier curves, Cox with a proportional-hazards check, RMST up to a prespecified horizon. The plan comes before computation; the primary method is never swapped after the results. Capsule CAPS-2026-00067.'],
       'hpv':          ['Human Papillomavirus (HPV)', 'High-risk HPV genotyping, host-genome integration status and methylation triage for cervical cancer prevention — from the root cause to the key element of prevention'],
       'cdifficile':   ['C. difficile (Clostridia)', 'Drug resistance and toxigenicity determination of Clostridioides difficile — causative agent of antibiotic-associated colitis. In the cloud, per isolate — capsule CAPS-2026-00026, toxinotype not covered.'],
@@ -9386,9 +9416,10 @@
       'tuberculosis': ['结核病', '结核分枝杆菌耐药性与谱系(基因型)鉴定。云端胶囊 CAPS-2026-00005。'],
       'helicobacter': ['幽门螺杆菌 (H. pylori)', '基于基因组的耐药与毒力谱分析,用于个体化根除治疗'],
       'sarscov2': ['新型冠状病毒 SARS-CoV-2', '变异株(亚型)鉴定与抗病毒药物耐药性检测'],
+      'rob2': ['RoB 2：随机试验偏倚风险', '按具体结果评估 RoB 2：两名评估者、带证据的回答、IRPG 算法、加权 kappa、共识和 rob_lock。与 ITC 0.3.0 明确映射。不自动回答，不评估 GRADE。胶囊 CAPS-2026-00077。'],
       'pubmed-search': ['PubMed 检索与可复现快照', 'NCBI ESearch 历史记录和完整分页 EFetch：PMID/CSV/records、带 SHA-256 的原始 JSON/XML 以及可验证的离线 replay。支持自定义检索式或已批准的 review.plan。不执行筛选，也不保证临床检索完整性。胶囊 CAPS-2026-00075。'],
       'rwe-iptw': ['与外部对照组的比较 (RWE-ATT)', '基于个体患者数据比较单臂试验与真实世界治疗:IPTW-ATT、供 AI 智能体使用的停止标志,结局仅在人批准设计后计算。Moreau 等人 2024 年方案配置(特立妥单抗)。胶囊 CAPS-2026-00046。'],
-      'itc': ['荟萃分析与间接比较 (ITC)', '基于已发表数据的证据综合,用于卫生技术评估:成对荟萃分析、Bucher 法、网络荟萃分析。每行附来源,供 AI 智能体使用的停止标志,仅在人批准数据后合并。胶囊 CAPS-2026-00050。'],
+      'itc': ['荟萃分析与间接比较 (ITC)', '用于卫生技术评估的证据综合：人工批准数据、可验证的 rob_lock + 交叉映射和 low_rob_only 敏感性分析。胶囊 CAPS-2026-00076。'],
       'survival': ['生存分析 (Kaplan–Meier、Cox、RMST)', '基于个体数据的两组事件发生时间:Kaplan–Meier 曲线、带比例风险检验的 Cox 模型、截至预设时间界限的 RMST。先定计划再计算;主要方法绝不根据结果替换。胶囊 CAPS-2026-00067。'],
       'taxa-screen': ['物种筛查与混合信号', '单端/双端 FASTQ 或 FASTA：初步分类谱、预期生物、人类序列、未分类比例及对照。属信号不等于物种鉴定，read 比例不等于细胞比例。仅供研究。胶囊 CAPS-2026-00053。'],
       'longreads-qc': ['长读段质量控制', '长读段 → 按您声明的 chopper 过滤前后的产出、长度、N50 与名义 Q，并生成 NanoPlot。仪器须明确声明，且不提供任何阈值；不建立 Q 校准。可识别占位的恒定 Q。仅供研究。胶囊 CAPS-2026-00068。'],
