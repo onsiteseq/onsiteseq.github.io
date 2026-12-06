@@ -752,7 +752,7 @@
     '<p style="font-size:1.2em;color:#555">Research panel for direct CesA3 and RPA190 genotyping from nanopore FASTQ</p></div><hr>' +
     '<h2>Description</h2>' +
     '<p><em>Phytophthora infestans</em> causes late blight of potato and tomato. Populations differ in clonal lineage, mating type and ploidy. This panel measures depth and allele fraction at specific positions; two genes are not used to infer genome-wide ploidy.</p>' +
-    '<p>The first OnSiteSeq Agro package is implemented in <a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">onsiteseq_agro</a>: <code>FASTQ → minimap2 → identity filter → samtools mpileup → JSON + HTML</code>. No Clair3 model is used, so the rice haploid assumption is not transferred.</p>' +
+    '<p>The first OnSiteSeq Agro package is implemented in <code>onsiteseq_agro</code>: <code>FASTQ → minimap2 → identity filter → samtools mpileup → JSON + HTML</code>. No Clair3 model is used, so the rice haploid assumption is not transferred.</p>' +
     '<p><img src="/releases/agro-phytophthora/0.1.0/diagrams/flow.svg" alt="FASTQ processing and branching into REF, ALT, MIX, OTHER, NO-CALL and REFERENCE_MISMATCH" style="max-width:100%"></p>' +
     '<ul><li><strong>Input:</strong> <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>; sequencing chemistry and the basecalling model belong in the study metadata.</li>' +
     '<li><strong>Output:</strong> <code>results/summary.json</code> using <code>onsiteseq-step-summary/1</code>, per-sample <code>results/summary/</code>, <code>results/calls/</code> and a research HTML report in <code>results/archive/</code> with depth, AF, evidence and limitations.</li></ul><hr>' +
@@ -761,7 +761,7 @@
       ['<strong>OnSiteSeq Cockpit Edge</strong>', 'In development: the ARM64 image has not been built on Jetson'],
       ['<strong>Desktop / source Snakemake</strong>', 'RUO prototype implemented'],
       ['<strong>OnSiteSeq Caps (AMD64)</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00043">CAPS-2026-00043</a>, active, cloud-amd64: verified']
-    ]) + '<p>Tracked as.</p><hr>' +
+    ]) + '<hr>' +
     '<h2>Marker panel 0.1.0</h2>' +
     tbl(['Target', 'Marker', 'Evidence and interpretation'], [
       ['<strong>CesA3</strong>', '<strong>G1105S</strong>', 'Confirmed in field CAA-resistant <em>P. infestans</em> and independently validated by ddPCR'],
@@ -796,7 +796,7 @@
     '<h1>Soybean Root and Stem Rot — <em>Phytophthora sojae</em></h1>' +
     '<p style="font-size:1.2em;color:#555">Research cox1/ITS/tigA/β-tub species panel and laboratory CAA alleles in CesA3</p></div><hr>' +
     '<h2>Prototype description</h2>' +
-    '<p>The separate CAPS-144 RUO prototype 0.1.0 in <code>onsiteseq_agro</code> first evaluates species support and then calls five CesA3 markers using whole codons within individual reads.</p>' +
+    '<p>The separate RUO prototype 0.1.0 in <code>onsiteseq_agro</code> first evaluates species support and then calls five CesA3 markers using whole codons within individual reads.</p>' +
     '<ul><li><strong>Input:</strong> <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>; <code>map-ont</code> by default and <code>sr</code> for Illumina.</li>' +
     '<li><strong>Output:</strong> separate species and CesA3 states in JSON, with HTML in <code>results/archive/</code>.</li>' +
     '<li><strong>Not included:</strong> Avr-Rps race calls, phenylamide resistance, field phenotype, quantitative mNGS or treatment recommendations.</li></ul>' +
@@ -830,8 +830,7 @@
     '<p>DAOM BR 1079 (<code>SRR12618202</code>, 392370 reads ×250 bp) was processed by the same DAG with <code>sr</code>: cox1 has 23790 votes at P. sojae fraction 0.998949; β-tub 126 votes at 1.0; ITS 18 votes at 1.0; tigA has one vote and is NO-CALL. The result is <code>INSUFFICIENT_DATA</code>; all five CesA3 markers are NO-CALL at depth zero, not REF.</p>' +
     '<p>PS21 (<code>SRR10321565</code>, 21475420 reads ×150 bp) supports P. sojae through cox1/ITS/β-tub, but tigA is AMBIGUOUS: 269 votes, winner fraction 0.472119 versus 0.60 required. The result is <code>SPECIES_REVIEW_REQUIRED</code>; all CesA3 markers remain NO-CALL at depth 14–25. No thresholds were lowered.</p>' +
     '<p>Both real WGS are controls with limited data, not proof of allele absence, a field phenotype or sensitivity validation. P6497 is a separate sequence-level CesA3 control, not WGS.</p>' +
-    '<h2>Code and primary sources</h2><ul>' +
-    '<li><a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">OnSiteSeq Agro repository</a></li>' +
+    '<h2>Primary sources</h2><ul>' +
     '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6178919/">Yang &amp; Hong 2018 — Phytophthora marker resolution</a></li>' +
     '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8061276/">Cai et al. 2021 — CesA3 and CAA resistance in P. sojae</a></li>' +
     '<li><a href="https://www.ncbi.nlm.nih.gov/nuccore/EF563999.1">EF563999.1</a> · <a href="https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000149755.1/">P6497 GCF_000149755.1</a></li>' +
@@ -845,7 +844,7 @@
     '<p style="font-size:1.2em;color:#555">Research SIX profile for FOSC isolate DNA with auxiliary SIX4</p></div><hr>' +
     '<h2>Prototype description</h2>' +
     '<p><em>Fusarium oxysporum</em> species complex (FOSC) includes many formae speciales. Secreted in Xylem (SIX) effectors are informative for research on FOL, but their combination alone does not prove a forma specialis, race or ability to cause tomato wilt.</p>' +
-    '<p>The separate CAPS-145 RUO prototype 0.1.0 in <code>onsiteseq_agro</code> uses Fol4287 <code>GCF_000149955.1</code> and independent SIX4 <code>AM234064.2</code>.</p>' +
+    '<p>The separate RUO prototype 0.1.0 in <code>onsiteseq_agro</code> uses Fol4287 <code>GCF_000149955.1</code> and independent SIX4 <code>AM234064.2</code>.</p>' +
     '<ul><li><strong>Input:</strong> <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>, isolated fungal DNA; <code>map-ont</code> is the default.</li>' +
     '<li><strong>Output:</strong> separate species, four SIX-locus and FOL-compatible-profile states in JSON, with HTML in <code>results/archive/</code>.</li>' +
     '<li><strong>Not included:</strong> plant or soil mNGS, automatic forma specialis/race calls, pathogenicity proof, resistance markers or treatment recommendations.</li></ul>' +
@@ -879,8 +878,7 @@
     '<h2>Open assemblies are not real WGS</h2>' +
     '<p>Fol4287 has full exact SIX1/SIX2/SIX3 alignments and no SIX4 alignment. Foc TR4 has only partial SIX1 (coverage 0.1905) and partial/divergent SIX4 (coverage 0.8676, identity 0.9462), so no compatible profile is assigned. Fo47 and <em>F. verticillioides</em> have no supported SIX alignments; this does not prove absence.</p>' +
     '<p>These are sequence-level assembly controls, not FASTQ, real ONT/WGS or sensitivity validation. Independent isolates, sequencing, pathogenicity assays and field validation remain necessary.</p>' +
-    '<h2>Code and primary sources</h2><ul>' +
-    '<li><a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">OnSiteSeq Agro repository</a></li>' +
+    '<h2>Primary sources</h2><ul>' +
     '<li><a href="https://pubmed.ncbi.nlm.nih.gov/19799634/">Lievens et al., 2009 — SIX effectors and FOL</a></li>' +
     '<li><a href="https://pubmed.ncbi.nlm.nih.gov/28323535/">Jelinski et al., 2017 — effector suites do not suffice to predict tomato wilt</a></li>' +
     '<li><a href="https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000149955.1/">Fol4287 GCF_000149955.1</a> · <a href="https://www.ncbi.nlm.nih.gov/nuccore/AM234064.2">SIX4 AM234064.2</a></li></ul>';
@@ -975,7 +973,7 @@
     '<p style="font-size:1.2em;color:#555">Research panel of 17 nuclear markers with separate cytb G143A and intron analysis</p></div><hr>' +
     '<h2>Prototype description</h2>' +
     '<p><em>Botrytis cinerea</em> causes grey mould of grape, strawberry and vegetables. Populations may combine several resistance mechanisms, so one marker does not establish an isolate phenotype or a plant-protection recommendation.</p>' +
-    '<p>A separate RUO prototype is implemented in <a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">onsiteseq_agro</a>: <code>FASTQ → minimap2 → bcftools → amino-acid calls → JSON + HTML</code>. Changes within one codon are combined before translation. Mitochondrial <code>cytb</code> uses a separate anchor method because codon 143 is adjacent to a variable intron.</p>' +
+    '<p>A separate RUO prototype is implemented in <code>onsiteseq_agro</code>: <code>FASTQ → minimap2 → bcftools → amino-acid calls → JSON + HTML</code>. Changes within one codon are combined before translation. Mitochondrial <code>cytb</code> uses a separate anchor method because codon 143 is adjacent to a variable intron.</p>' +
     '<ul><li><strong>Input:</strong> <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>. ONT is the default alignment mode; the real controls for this version are Illumina WGS. Plant matrices and sample preparation are not validated.</li>' +
     '<li><strong>Output:</strong> root and per-sample JSON, amino-acid TSV, cytb state and a research HTML report in <code>results/archive/</code>, with depth, allele fraction and <code>NO-CALL</code>.</li>' +
     '<li><strong>Not included:</strong> quantitative pathogen abundance, efflux activation, CYP51 promoters or automatic fungicide recommendations.</li></ul>' +
@@ -1021,7 +1019,7 @@
     '<h1>Pythium Root Rots and Damping-Off</h1>' +
     '<p style="font-size:1.2em;color:#555">Three Pythium/Globisporangium targets with RefCheck and real positive controls</p></div><hr>' +
     '<h2>Prototype description</h2>' +
-    '<p>CAPS-148 is not a universal Pythium spp. test. It is a research panel for Pythium aphanidermatum, Globisporangium irregulare (Pythium irregulare) and Globisporangium ultimum (Pythium ultimum). Each read selects one best locus before group voting. No race, clade, mefenoxam-resistance, field-phenotype or fungicide call is made.</p>' +
+    '<p>This is not a universal Pythium spp. test. It is a research panel for Pythium aphanidermatum, Globisporangium irregulare (Pythium irregulare) and Globisporangium ultimum (Pythium ultimum). Each read selects one best locus before group voting. No race, clade, mefenoxam-resistance, field-phenotype or fungicide call is made.</p>' +
     '<img src="/assets/images/diagrams/pythium_flow.svg" alt="FASTQ, one best locus per read, RefCheck, votes, one target and final JSON/HTML" style="display:block;max-width:100%;height:auto;margin:1.5rem auto">' +
     '<ul><li><strong>Input:</strong> <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>; <code>map-ont</code> by default, <code>sr</code> for Illumina/Ion Torrent/454 and <code>map-pb</code> for PacBio.</li>' +
     '<li><strong>Output:</strong> target status, locus votes, QC and limitations in JSON; HTML in <code>results/archive/</code>.</li></ul>' +
@@ -1054,8 +1052,7 @@
       ['<strong>G. ultimum</strong>', 'SRR042493, 454 WGS, 469,415 reads', 'Supported: cox1/cox2/ITS and ypt1=12']
     ]) +
     '<p>Individual P. aphanidermatum libraries have only 3 and 7 ypt1 votes; G. ultimum SRR042494/SRR042495 have 4 and 7. They remain REVIEW, with no threshold reduction. The combined P. aphanidermatum input is not independent isolate validation. SHA256 and all seven real executions are stored in <code>pythium/public_controls.json</code>. This is not a limit-of-detection or field-sensitivity estimate.</p>' +
-    '<h2>Code and primary sources</h2><ul>' +
-    '<li><a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">OnSiteSeq Agro repository</a></li>' +
+    '<h2>Primary sources</h2><ul>' +
     '<li><a href="https://pubmed.ncbi.nlm.nih.gov/25728598/">Choi et al. 2015 — cox1/cox2 oomycete barcodes</a></li>' +
     '<li><a href="https://www.ncbi.nlm.nih.gov/nuccore/KJ755135.1">KJ755135.1</a> · <a href="https://www.ncbi.nlm.nih.gov/nuccore/KJ755180.1">KJ755180.1</a></li>' +
     '<li><a href="https://www.ncbi.nlm.nih.gov/sra/SRR12618207">SRR12618207</a> · <a href="https://www.ncbi.nlm.nih.gov/sra/SRR042493">SRR042493</a></li>' +
@@ -1068,7 +1065,7 @@
     '<h1>Grapevine Downy Mildew — <em>Plasmopara viticola</em></h1>' +
     '<p style="font-size:1.2em;color:#555">Research species panel, cytb QoI/QiI/QoSI and CesA3 CAA with RefCheck</p></div><hr>' +
     '<h2>Prototype description</h2>' +
-    '<p>The separate CAPS-149 RUO prototype 0.1.0 in <code>onsiteseq_agro</code> evaluates four species loci and then calls cytb and CesA3 markers from complete codons within individual reads. It also checks cytb CDS coverage and two exact six-base insertions.</p>' +
+    '<p>The separate RUO prototype 0.1.0 in <code>onsiteseq_agro</code> evaluates four species loci and then calls cytb and CesA3 markers from complete codons within individual reads. It also checks cytb CDS coverage and two exact six-base insertions.</p>' +
     '<img src="/assets/images/diagrams/plasmopara_viticola_flow.svg" alt="FASTQ, species loci, whole codons, cytb structure and RefCheck lead to JSON/HTML or NO-CALL" style="display:block;max-width:100%;height:auto;margin:1.5rem auto">' +
     '<ul><li><strong>Input:</strong> <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>, with <code>wgs</code> or full <code>cytb_amplicon</code> mode; <code>map-ont</code> by default and <code>sr</code> for Illumina.</li>' +
     '<li><strong>Output:</strong> separate species, cytb and CesA3 states in JSON, with HTML in <code>results/archive/</code>.</li>' +
@@ -1098,8 +1095,7 @@
     '<li>Two WGS and two amplicon read-only DAG runs verify 32 WGS scenarios, 726 states and 202 byte-identical files. G1105W and insertions have separate read-level controls.</li></ul>' +
     '<p>Five public ONT amplicons from PRJNA892502 were run without changing thresholds. CONI-P6 gave <strong>G143A ALT, AF 0.908207</strong>, versus 94% in the publication; CONI-P2 remained negative. CONI-P1/P5/P9 gave DE AF 0.138519/0.220959/0.254286 versus 48%/81%/95% by BLAST. Exact-CIGAR underestimates frequency in these old ONT reads; quantitative concordance is not claimed.</p>' +
     '<p>WGS Pv4135 (<code>SRR21604463</code>, 13,616,446 concatenated 150-bp reads) gave SPECIES_REVIEW_REQUIRED because ITS was AMBIGUOUS; all markers and insertions were gated to NO-CALL. This is a species-conflict control, not proof of allele absence. Input SHA256 and complete results are stored in <code>public_controls.json</code>.</p>' +
-    '<h2>Code and primary sources</h2><ul>' +
-    '<li><a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">OnSiteSeq Agro repository</a></li>' +
+    '<h2>Primary sources</h2><ul>' +
     '<li><a href="https://pubmed.ncbi.nlm.nih.gov/17586672/">Chen 2007 — cytb and QoI</a></li>' +
     '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9851517/">Cherrad 2023 — cytb variants and public ONT data</a></li>' +
     '<li><a href="https://pubmed.ncbi.nlm.nih.gov/20226261/">Blum 2010 — CesA3 and CAA</a></li>' +
@@ -1114,7 +1110,7 @@
     '<h1>Sunflower and Onion Downy Mildew</h1>' +
     '<p style="font-size:1.2em;color:#555">Two independent RUO packs: Plasmopara halstedii and Peronospora destructor</p></div><hr>' +
     '<h2>Prototype description</h2>' +
-    '<p>CAPS-150 is implemented as two separate packs, not a generic Peronospora spp. test. Sunflower downy mildew uses Plasmopara halstedii; onion downy mildew uses Peronospora destructor. Each has its own target references, required loci, host control and final status.</p>' +
+    '<p>This is implemented as two separate packs, not a generic Peronospora spp. test. Sunflower downy mildew uses Plasmopara halstedii; onion downy mildew uses Peronospora destructor. Each has its own target references, required loci, host control and final status.</p>' +
     '<img src="/assets/images/diagrams/peronospora_flow.svg" alt="Two separate packs with RefCheck, four required loci, NO-CALL and JSON/HTML" style="display:block;max-width:100%;height:auto;margin:1.5rem auto">' +
     '<ul><li><strong>Input:</strong> <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>; <code>map-ont</code> by default, <code>sr</code> for Illumina/Ion Torrent and <code>map-pb</code> for PacBio.</li>' +
     '<li><strong>Output:</strong> research species support, per-locus votes and QC in JSON; HTML in <code>results/archive/</code>.</li>' +
@@ -1143,12 +1139,11 @@
     '<h2>Public data</h2>' +
     '<p>Six real executions are recorded in <code>peronospora_common/public_controls.json</code> with input SHA256. P. halstedii SRR12618193 and PacBio SRR24893994 require review in both packs; the PacBio input supports cox2/ITS, but cox1 is AMBIGUOUS and ypt1 is NO-CALL. P. destructor WGA SRR14921214 has strong target ITS, but cox1 selects P. humuli and cox2/nad9-cob are NO-CALL.</p>' +
     '<p><strong>No public input received SPECIES_SUPPORTED_RUO.</strong> These are controls of incomplete or conflicting data, not proof of pathogen absence or a sensitivity estimate. Thresholds were not lowered.</p>' +
-    '<h2>Independent CAPS-236 audit</h2>' +
+    '<h2>Independent audit</h2>' +
     '<p>The audit does not import production <code>allele_votes.py</code>. The 36 references were tiled into <strong>454 exact reads</strong> on both strands at 150/300/800 bp, yielding <strong>108 marker/preset records and zero cross-group assignments per pack</strong>. Short P. halstedii cox1/cox2 reads can be cross-locus ambiguous and are discarded rather than assigned to another species. All P. destructor target loci have self-rate 1.0.</p>' +
     '<p>Six real libraries produced <strong>12 conservative cross-pack results</strong>, all NO-CALL/AMBIGUOUS. Qc52 and Qc9 contain high-identity non-target cox1 reads despite strong target ITS and insufficient mitochondrial loci. DAOM 54452 has <em>Senecio suaveolens</em> as its host and is not a clean positive control for the sunflower pathogen.</p>' +
     '<p><strong>Analytical code and thresholds remain unchanged.</strong> Independent targeted positive controls with known species, host and coverage of all required loci are still necessary. Methods, SHA256 and JSON are stored in <code>peronospora_common/audit/</code>.</p>' +
-    '<h2>Code and primary sources</h2><ul>' +
-    '<li><a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">OnSiteSeq Agro repository</a></li>' +
+    '<h2>Primary sources</h2><ul>' +
     '<li><a href="https://pubmed.ncbi.nlm.nih.gov/25728598/">Choi et al. 2015 — cox1/cox2 oomycete barcodes</a></li>' +
     '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4594904/">Sharma et al. 2015 — P. halstedii genome</a></li>' +
     '<li><a href="https://pubmed.ncbi.nlm.nih.gov/32237963/">Natesan et al. 2020 — P. destructor genome</a></li>' +
@@ -3133,7 +3128,7 @@
     '<h1>Citrus Huanglongbing — CLas / CLaf / CLam</h1>' +
     '<p style="font-size:1.2em;color:#555">Research four-locus panel for three Liberibacter species with RefCheck</p></div><hr>' +
     '<h2>Prototype description</h2>' +
-    '<p>CAPS-152 is a research molecular panel for <em>Candidatus</em> Liberibacter asiaticus (CLas), Ca. L. africanus (CLaf) and Ca. L. americanus (CLam), not a universal Liberibacter spp. test.</p>' +
+    '<p>This is a research molecular panel for <em>Candidatus</em> Liberibacter asiaticus (CLas), Ca. L. africanus (CLaf) and Ca. L. americanus (CLam), not a universal Liberibacter spp. test.</p>' +
     '<p>Each read selects one best locus and then votes for a group. dnaA, dnaE, murC and lysS must all support exactly one target. CLso, Liberibacter crescens, mixtures and locus conflicts do not become PASS.</p>' +
     '<p><img src="/assets/images/diagrams/hlb_flow.svg" alt="FASTQ, one best locus per read, RefCheck, four species loci and final JSON or NO-CALL" style="display:block;max-width:100%;height:auto;margin:1.5rem auto"></p>' +
     '<ul><li><strong>Input:</strong> <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>; map-ont by default, sr for short reads and map-pb for PacBio.</li>' +
@@ -3166,8 +3161,7 @@
     '<h2>Real control</h2>' +
     '<p><code>SRR8177702</code>, CLas YNJS7C, Illumina paired-end WGS, 110266 reads / 55133 pairs, produced <code>HLB_TARGET_SUPPORTED_RUO</code> for CLas: <strong>dnaA=82, dnaE=140, murC=54 and lysS=86</strong> votes, with winner fraction 1.0 at every locus. FASTQ SHA256 is <code>8f9cb45ecc2aa20feee472e907d7ae8101d47abc8c238cf3dd20f075d4d2c51e</code>.</p>' +
     '<p>This is one positive example, not a limit-of-detection, sensitivity or specificity estimate, and not Nanopore, plant-mNGS or insect-mNGS validation. The ENA taxid queries used here returned no CLaf or CLam runs, so their read-level validation is not claimed; sequence-level and synthetic checks were completed. Metadata and observed results are stored in <code>hlb/public_controls.json</code>.</p>' +
-    '<h2>Code and primary sources</h2><ul>' +
-    '<li><a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">OnSiteSeq Agro repository</a></li>' +
+    '<h2>Primary sources</h2><ul>' +
     '<li><a href="https://www.ncbi.nlm.nih.gov/nuccore/NC_012985.3">CLas NC_012985.3</a> · <a href="https://www.ncbi.nlm.nih.gov/nuccore/CP004021.1">CLaf CP004021.1</a> · <a href="https://www.ncbi.nlm.nih.gov/nuccore/NC_022793.1">CLam NC_022793.1</a></li>' +
     '<li><a href="https://www.ncbi.nlm.nih.gov/nuccore/CP002371.1">CLso CP002371.1</a> · <a href="https://www.ncbi.nlm.nih.gov/nuccore/NC_019907.1">L. crescens NC_019907.1</a></li>' +
     '<li><a href="https://www.ncbi.nlm.nih.gov/sra/SRR8177702">Real control SRR8177702</a></li>' +
@@ -5058,7 +5052,7 @@
     '<h1>柑橘黄龙病 — CLas / CLaf / CLam</h1>' +
     '<p style="font-size:1.2em;color:#555">基于四个位点和 RefCheck 的三种韧皮部杆菌研究性鉴别面板</p></div><hr>' +
     '<h2>原型说明</h2>' +
-    '<p>CAPS-152 是用于 <em>Candidatus</em> Liberibacter asiaticus (CLas)、Ca. L. africanus (CLaf) 和 Ca. L. americanus (CLam) 的研究性分子鉴别面板,不是通用 Liberibacter spp. 检测。</p>' +
+    '<p>本面板是用于 <em>Candidatus</em> Liberibacter asiaticus (CLas)、Ca. L. africanus (CLaf) 和 Ca. L. americanus (CLam) 的研究性分子鉴别面板,不是通用 Liberibacter spp. 检测。</p>' +
     '<p>每条读段先选择一个最佳位点,再对物种组投票。dnaA、dnaE、murC 和 lysS 必须一致支持唯一目标。CLso、Liberibacter crescens、混合样本和位点冲突不会得到 PASS。</p>' +
     '<p><img src="/assets/images/diagrams/hlb_flow.svg" alt="FASTQ、每条读段一个最佳位点、RefCheck、四个物种位点以及最终 JSON 或 NO-CALL" style="display:block;max-width:100%;height:auto;margin:1.5rem auto"></p>' +
     '<ul><li><strong>输入:</strong> <code>data/raw/SRA/&lt;样本&gt;.fastq.gz</code>;默认 map-ont,短读长选 sr,PacBio 选 map-pb。</li>' +
@@ -5091,8 +5085,7 @@
     '<h2>真实对照</h2>' +
     '<p><code>SRR8177702</code>,CLas YNJS7C,Illumina 双端 WGS,110266 条读段 / 55133 对,完整 DAG 给出 CLas 的 <code>HLB_TARGET_SUPPORTED_RUO</code>:<strong>dnaA=82、dnaE=140、murC=54、lysS=86</strong> 票,每个位点胜者比例均为 1.0。FASTQ SHA256 为 <code>8f9cb45ecc2aa20feee472e907d7ae8101d47abc8c238cf3dd20f075d4d2c51e</code>。</p>' +
     '<p>这只是一个阳性示例,不是检测限、灵敏度或特异度估计,也不是 Nanopore、植物 mNGS 或媒介昆虫 mNGS 验证。本研究使用的 ENA taxid 查询未返回 CLaf 或 CLam 运行,因此不声称其真实读段验证;已完成序列水平与合成数据检查。元数据与实际结果保存在 <code>hlb/public_controls.json</code>。</p>' +
-    '<h2>代码与原始来源</h2><ul>' +
-    '<li><a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">OnSiteSeq Agro 仓库</a></li>' +
+    '<h2>原始来源</h2><ul>' +
     '<li><a href="https://www.ncbi.nlm.nih.gov/nuccore/NC_012985.3">CLas NC_012985.3</a> · <a href="https://www.ncbi.nlm.nih.gov/nuccore/CP004021.1">CLaf CP004021.1</a> · <a href="https://www.ncbi.nlm.nih.gov/nuccore/NC_022793.1">CLam NC_022793.1</a></li>' +
     '<li><a href="https://www.ncbi.nlm.nih.gov/nuccore/CP002371.1">CLso CP002371.1</a> · <a href="https://www.ncbi.nlm.nih.gov/nuccore/NC_019907.1">L. crescens NC_019907.1</a></li>' +
     '<li><a href="https://www.ncbi.nlm.nih.gov/sra/SRR8177702">真实对照 SRR8177702</a></li>' +
@@ -6360,7 +6353,7 @@
     '<p style="font-size:1.2em;color:#555">基于纳米孔 FASTQ 的 CesA3 与 RPA190 直接基因分型研究面板</p></div><hr>' +
     '<h2>说明</h2>' +
     '<p>致病疫霉(<em>Phytophthora infestans</em>)是马铃薯和番茄晚疫病的病原。不同群体具有不同克隆谱系、交配型和倍性。本面板测量特定位点的覆盖深度和等位基因比例,不利用两个基因推断全基因组倍性。</p>' +
-    '<p>首个 OnSiteSeq Agro 知识包已在 <a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">onsiteseq_agro</a> 实现:<code>FASTQ → minimap2 → 同一性过滤 → samtools mpileup → JSON + HTML</code>。不使用 Clair3,因此不会移植水稻流程的单倍体假设。</p>' +
+    '<p>首个 OnSiteSeq Agro 知识包已在 <code>onsiteseq_agro</code> 实现:<code>FASTQ → minimap2 → 同一性过滤 → samtools mpileup → JSON + HTML</code>。不使用 Clair3,因此不会移植水稻流程的单倍体假设。</p>' +
     '<p><img src="/releases/agro-phytophthora/0.1.0/diagrams/flow.svg" alt="FASTQ 处理及 REF、ALT、MIX、OTHER、NO-CALL 和 REFERENCE_MISMATCH 分支示意图" style="max-width:100%"></p>' +
     '<ul><li><strong>输入:</strong> <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>;测序化学体系和碱基识别模型记录在研究元数据中。</li>' +
     '<li><strong>输出:</strong>符合 <code>onsiteseq-step-summary/1</code> 的 <code>results/summary.json</code>、逐样本 <code>results/summary/</code>、<code>results/calls/</code> 以及 <code>results/archive/</code> 中的研究用 HTML 报告。</li></ul><hr>' +
@@ -6404,7 +6397,7 @@
     '<h1>大豆根腐与茎腐病 — <em>Phytophthora sojae</em></h1>' +
     '<p style="font-size:1.2em;color:#555">研究性 cox1/ITS/tigA/β-tub 物种面板与 CesA3 实验室 CAA 等位基因</p></div><hr>' +
     '<h2>原型说明</h2>' +
-    '<p><code>onsiteseq_agro</code> 中独立的 CAPS-144 RUO 原型 0.1.0 先评估物种支持，再用单条 read 中的完整密码子检测五个 CesA3 标记。</p>' +
+    '<p><code>onsiteseq_agro</code> 中独立的 RUO 原型 0.1.0 先评估物种支持，再用单条 read 中的完整密码子检测五个 CesA3 标记。</p>' +
     '<ul><li><strong>输入：</strong><code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>；默认 <code>map-ont</code>，Illumina 使用 <code>sr</code>。</li>' +
     '<li><strong>输出：</strong>JSON 分别给出物种和 CesA3 状态，HTML 位于 <code>results/archive/</code>。</li>' +
     '<li><strong>不包括：</strong>Avr-Rps 生理小种、苯酰胺抗性、田间表型、定量 mNGS 或处理建议。</li></ul>' +
@@ -6438,8 +6431,7 @@
     '<p>DAOM BR 1079（<code>SRR12618202</code>，392370 条 reads ×250 bp）使用相同 DAG 和 <code>sr</code>：cox1 有 23790 票，大豆疫霉比例 0.998949；β-tub 126 票，比例 1.0；ITS 18 票，比例 1.0；tigA 仅一票，为 NO-CALL。结果为 <code>INSUFFICIENT_DATA</code>；五个 CesA3 标记在零深度均为 NO-CALL，而非 REF。</p>' +
     '<p>PS21（<code>SRR10321565</code>，21475420 条 reads ×150 bp）通过 cox1/ITS/β-tub 支持大豆疫霉，但 tigA 为 AMBIGUOUS：269 票，获胜比例 0.472119，低于所需的 0.60。结果为 <code>SPECIES_REVIEW_REQUIRED</code>；所有 CesA3 标记在深度 14–25 时均为 NO-CALL。未降低任何阈值。</p>' +
     '<p>两个真实 WGS 都是数据有限的对照，不证明等位基因缺失、田间表型或灵敏度。P6497 是独立的 CesA3 序列对照，不是 WGS。</p>' +
-    '<h2>代码与原始文献</h2><ul>' +
-    '<li><a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">OnSiteSeq Agro 仓库</a></li>' +
+    '<h2>原始文献</h2><ul>' +
     '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6178919/">Yang 与 Hong 2018 — 疫霉属标记分辨率</a></li>' +
     '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8061276/">Cai 等 2021 — 大豆疫霉 CesA3 与 CAA 抗性</a></li>' +
     '<li><a href="https://www.ncbi.nlm.nih.gov/nuccore/EF563999.1">EF563999.1</a> · <a href="https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000149755.1/">P6497 GCF_000149755.1</a></li>' +
@@ -6453,7 +6445,7 @@
     '<p style="font-size:1.2em;color:#555">用于 FOSC 分离株 DNA 的研究性 SIX 谱及辅助 SIX4</p></div><hr>' +
     '<h2>原型说明</h2>' +
     '<p>尖孢镰刀菌复合种（FOSC）包含多个专化型。木质部分泌（SIX）效应子对番茄枯萎病病原 FOL 的研究有参考价值，但其组合本身不能证明专化型、生理小种或引起番茄枯萎的能力。</p>' +
-    '<p><code>onsiteseq_agro</code> 中独立的 CAPS-145 RUO 原型 0.1.0 使用 Fol4287 <code>GCF_000149955.1</code> 和独立的 SIX4 <code>AM234064.2</code>。</p>' +
+    '<p><code>onsiteseq_agro</code> 中独立的 RUO 原型 0.1.0 使用 Fol4287 <code>GCF_000149955.1</code> 和独立的 SIX4 <code>AM234064.2</code>。</p>' +
     '<ul><li><strong>输入：</strong><code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>，真菌分离株 DNA；默认使用 <code>map-ont</code>。</li>' +
     '<li><strong>输出：</strong>JSON 分别报告物种对照、四个 SIX 位点和 FOL 兼容谱状态，HTML 位于 <code>results/archive/</code>。</li>' +
     '<li><strong>不包括：</strong>植物或土壤 mNGS、自动判定专化型/生理小种、致病性证明、抗性标志物或处理建议。</li></ul>' +
@@ -6486,8 +6478,7 @@
     '<h2>开放组装不是实际 WGS</h2>' +
     '<p>Fol4287 的 SIX1/SIX2/SIX3 全部精确比对，SIX4 无比对。Foc TR4 仅有部分 SIX1（coverage 0.1905）和部分/发散 SIX4（coverage 0.8676、identity 0.9462），因此不赋予兼容谱。Fo47 和 <em>F. verticillioides</em> 无受支持的 SIX 比对，但这不证明基因缺失。</p>' +
     '<p>这些是序列层面的组装对照，不是 FASTQ、真实 ONT/WGS 或灵敏度验证。仍需独立分离株、测序、致病性试验和田间验证。</p>' +
-    '<h2>代码与原始文献</h2><ul>' +
-    '<li><a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">OnSiteSeq Agro 仓库</a></li>' +
+    '<h2>原始文献</h2><ul>' +
     '<li><a href="https://pubmed.ncbi.nlm.nih.gov/19799634/">Lievens 等，2009 — SIX 效应子与 FOL</a></li>' +
     '<li><a href="https://pubmed.ncbi.nlm.nih.gov/28323535/">Jelinski 等，2017 — 效应子组合不足以预测番茄枯萎</a></li>' +
     '<li><a href="https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000149955.1/">Fol4287 GCF_000149955.1</a> · <a href="https://www.ncbi.nlm.nih.gov/nuccore/AM234064.2">SIX4 AM234064.2</a></li></ul>';
@@ -6583,7 +6574,7 @@
     '<p style="font-size:1.2em;color:#555">包含 17 个核基因标志物及独立 cytb G143A/内含子分析的科研流程</p></div><hr>' +
     '<h2>原型说明</h2>' +
     '<p>灰葡萄孢(<em>Botrytis cinerea</em>)可引起葡萄、草莓和蔬菜灰霉病。田间群体可同时具有多种抗性机制,因此单个标志物不能确定分离株表型,也不能直接决定植物保护方案。</p>' +
-    '<p>独立 RUO 原型已在 <a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">onsiteseq_agro</a> 中实现:<code>FASTQ → minimap2 → bcftools → 氨基酸变异 → JSON + HTML</code>。同一代码子内的多个替换会在翻译前合并。由于 143 代码子邻近可变内含子,线粒体 <code>cytb</code> 使用独立的锚定序列方法。</p>' +
+    '<p>独立 RUO 原型已在 <code>onsiteseq_agro</code> 中实现:<code>FASTQ → minimap2 → bcftools → 氨基酸变异 → JSON + HTML</code>。同一代码子内的多个替换会在翻译前合并。由于 143 代码子邻近可变内含子,线粒体 <code>cytb</code> 使用独立的锚定序列方法。</p>' +
     '<ul><li><strong>输入:</strong><code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>。默认比对模式为 ONT;本版本真实对照为 Illumina WGS。植物基质和样本前处理尚未验证。</li>' +
     '<li><strong>输出:</strong>总体与单样本 JSON、氨基酸变异 TSV、cytb 状态和 <code>results/archive/</code> 中的科研 HTML 报告,保留深度、等位基因比例与 <code>NO-CALL</code>。</li>' +
     '<li><strong>不包括:</strong>病原定量丰度、外排激活、CYP51 启动子分析或自动杀菌剂建议。</li></ul>' +
@@ -6627,7 +6618,7 @@
     '<h1>腐霉根腐病与猝倒病</h1>' +
     '<p style="font-size:1.2em;color:#555">三个 Pythium/Globisporangium 目标，含 RefCheck 和真实阳性对照</p></div><hr>' +
     '<h2>原型说明</h2>' +
-    '<p>CAPS-148 不是通用 Pythium spp. 检测，而是针对 Pythium aphanidermatum、Globisporangium irregulare（Pythium irregulare）和 Globisporangium ultimum（Pythium ultimum）的研究面板。每条 read 先选择一个最佳位点，再进行物种组投票。不判定生理小种、进化枝、苯基酰胺抗性、田间表型或杀菌剂建议。</p>' +
+    '<p>这不是通用 Pythium spp. 检测，而是针对 Pythium aphanidermatum、Globisporangium irregulare（Pythium irregulare）和 Globisporangium ultimum（Pythium ultimum）的研究面板。每条 read 先选择一个最佳位点，再进行物种组投票。不判定生理小种、进化枝、苯基酰胺抗性、田间表型或杀菌剂建议。</p>' +
     '<img src="/assets/images/diagrams/pythium_flow.svg" alt="FASTQ、每条 read 一个最佳位点、RefCheck、投票、一个目标和最终 JSON/HTML" style="display:block;max-width:100%;height:auto;margin:1.5rem auto">' +
     '<ul><li><strong>输入：</strong><code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>；默认 <code>map-ont</code>，Illumina/Ion Torrent/454 使用 <code>sr</code>，PacBio 使用 <code>map-pb</code>。</li>' +
     '<li><strong>输出：</strong>目标状态、位点投票、QC 和限制；HTML 位于 <code>results/archive/</code>。</li></ul>' +
@@ -6660,8 +6651,7 @@
       ['<strong>G. ultimum</strong>', 'SRR042493，454 WGS，469,415 条 reads', '支持：cox1/cox2/ITS 和 ypt1=12']
     ]) +
     '<p>P. aphanidermatum 单独文库仅有 3 和 7 个 ypt1 票；G. ultimum SRR042494/SRR042495 分别为 4 和 7。它们仍为 REVIEW，未降低阈值。P. aphanidermatum 合并输入不等于独立分离株验证。SHA256 和全部七次真实运行保存于 <code>pythium/public_controls.json</code>。这不是检测限或田间灵敏度评估。</p>' +
-    '<h2>代码与原始文献</h2><ul>' +
-    '<li><a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">OnSiteSeq Agro 仓库</a></li>' +
+    '<h2>原始文献</h2><ul>' +
     '<li><a href="https://pubmed.ncbi.nlm.nih.gov/25728598/">Choi 等 2015 — cox1/cox2 卵菌条形码</a></li>' +
     '<li><a href="https://www.ncbi.nlm.nih.gov/nuccore/KJ755135.1">KJ755135.1</a> · <a href="https://www.ncbi.nlm.nih.gov/nuccore/KJ755180.1">KJ755180.1</a></li>' +
     '<li><a href="https://www.ncbi.nlm.nih.gov/sra/SRR12618207">SRR12618207</a> · <a href="https://www.ncbi.nlm.nih.gov/sra/SRR042493">SRR042493</a></li>' +
@@ -6674,7 +6664,7 @@
     '<h1>葡萄霜霉病 — <em>Plasmopara viticola</em></h1>' +
     '<p style="font-size:1.2em;color:#555">研究性物种面板、cytb QoI/QiI/QoSI 和 CesA3 CAA，含 RefCheck</p></div><hr>' +
     '<h2>原型说明</h2>' +
-    '<p><code>onsiteseq_agro</code> 中独立的 CAPS-149 RUO 原型 0.1.0 先评估四个物种位点，再根据单条 read 内的完整密码子分析 cytb 和 CesA3 标记，并检查 cytb CDS 覆盖及两个精确的六碱基插入。</p>' +
+    '<p><code>onsiteseq_agro</code> 中独立的 RUO 原型 0.1.0 先评估四个物种位点，再根据单条 read 内的完整密码子分析 cytb 和 CesA3 标记，并检查 cytb CDS 覆盖及两个精确的六碱基插入。</p>' +
     '<img src="/assets/images/diagrams/plasmopara_viticola_flow.svg" alt="FASTQ、物种位点、完整密码子、cytb 结构和 RefCheck 经质控后生成 JSON/HTML 或 NO-CALL" style="display:block;max-width:100%;height:auto;margin:1.5rem auto">' +
     '<ul><li><strong>输入：</strong><code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>，支持 <code>wgs</code> 或完整 <code>cytb_amplicon</code>；默认 <code>map-ont</code>，Illumina 使用 <code>sr</code>。</li>' +
     '<li><strong>输出：</strong>JSON 中分列物种、cytb 和 CesA3 状态；HTML 位于 <code>results/archive/</code>。</li>' +
@@ -6704,8 +6694,7 @@
     '<li>两次 WGS 和两次扩增子只读输入 DAG 验证 32 个 WGS 场景、726 个状态和 202 个字节一致的文件。G1105W 和插入使用独立的 read 级对照。</li></ul>' +
     '<p>五个公开 ONT 扩增子在不改变阈值的情况下运行。CONI-P6 得到 <strong>G143A ALT，AF 0.908207</strong>，文献为 94%；CONI-P2 保持阴性。CONI-P1/P5/P9 的 DE AF 分别为 0.138519/0.220959/0.254286，而文献 BLAST 为 48%/81%/95%。精确 CIGAR 在这些旧 ONT reads 上低估频率，因此不声称定量一致性。</p>' +
     '<p>WGS Pv4135（<code>SRR21604463</code>，合并后 13,616,446 条 150-bp reads）因 ITS AMBIGUOUS 得到 SPECIES_REVIEW_REQUIRED；所有标记和插入均为 NO-CALL。这是物种冲突对照，不证明等位基因缺失。输入 SHA256 和完整结果见 <code>public_controls.json</code>。</p>' +
-    '<h2>代码与原始文献</h2><ul>' +
-    '<li><a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">OnSiteSeq Agro 仓库</a></li>' +
+    '<h2>原始文献</h2><ul>' +
     '<li><a href="https://pubmed.ncbi.nlm.nih.gov/17586672/">Chen 2007 — cytb 与 QoI</a></li>' +
     '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9851517/">Cherrad 2023 — cytb 变异与公开 ONT 数据</a></li>' +
     '<li><a href="https://pubmed.ncbi.nlm.nih.gov/20226261/">Blum 2010 — CesA3 与 CAA</a></li>' +
@@ -6720,7 +6709,7 @@
     '<h1>向日葵和洋葱霜霉病</h1>' +
     '<p style="font-size:1.2em;color:#555">两个独立的 RUO 包：Plasmopara halstedii 和 Peronospora destructor</p></div><hr>' +
     '<h2>原型说明</h2>' +
-    '<p>CAPS-150 实现为两个独立包，而不是笼统的 Peronospora spp. 检测。向日葵霜霉病使用 Plasmopara halstedii，洋葱霜霉病使用 Peronospora destructor。每个包都有独立的目标参考序列、必需位点、宿主对照和最终状态。</p>' +
+    '<p>本流程实现为两个独立包，而不是笼统的 Peronospora spp. 检测。向日葵霜霉病使用 Plasmopara halstedii，洋葱霜霉病使用 Peronospora destructor。每个包都有独立的目标参考序列、必需位点、宿主对照和最终状态。</p>' +
     '<img src="/assets/images/diagrams/peronospora_flow.svg" alt="两个独立包，含 RefCheck、四个必需位点、NO-CALL 和 JSON/HTML" style="display:block;max-width:100%;height:auto;margin:1.5rem auto">' +
     '<ul><li><strong>输入：</strong><code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>；默认 <code>map-ont</code>，Illumina/Ion Torrent 使用 <code>sr</code>，PacBio 使用 <code>map-pb</code>。</li>' +
     '<li><strong>输出：</strong>研究性物种支持、各位点投票和 JSON QC；HTML 位于 <code>results/archive/</code>。</li>' +
@@ -6749,12 +6738,11 @@
     '<h2>公开数据</h2>' +
     '<p>六次真实运行及输入 SHA256 保存于 <code>peronospora_common/public_controls.json</code>。P. halstedii SRR12618193 和 PacBio SRR24893994 在两个包中均需复核；PacBio 的 cox2/ITS 有支持，但 cox1 为 AMBIGUOUS、ypt1 为 NO-CALL。P. destructor WGA SRR14921214 的目标 ITS 很强，但 cox1 选择 P. humuli，cox2/nad9-cob 为 NO-CALL。</p>' +
     '<p><strong>没有公开输入获得 SPECIES_SUPPORTED_RUO。</strong>这些是不完整或冲突数据的对照，不证明病原缺失，也不构成灵敏度评估。未降低任何阈值。</p>' +
-    '<h2>CAPS-236 独立审计</h2>' +
+    '<h2>独立审计</h2>' +
     '<p>审计不导入生产 <code>allele_votes.py</code>。36 个参考序列被切分为双链 150/300/800 bp 的 <strong>454 条精确读段</strong>，每个包得到 <strong>108 个标志物/预设记录，跨物种组分配为零</strong>。P. halstedii 短 cox1/cox2 读段可能在位点间不明确并被丢弃，而不会分配给其他物种。P. destructor 所有目标位点自分配率为 1.0。</p>' +
     '<p>六个真实文库产生 <strong>12 个保守交叉包结果</strong>，均为 NO-CALL/AMBIGUOUS。Qc52 和 Qc9 含高一致性非目标 cox1 读段，目标 ITS 强但线粒体位点不足。DAOM 54452 的宿主为 <em>Senecio suaveolens</em>，不是向日葵病原的纯阳性对照。</p>' +
     '<p><strong>分析代码和阈值保持不变。</strong>仍需已知物种、宿主且覆盖所有必需位点的独立靶向阳性对照。方法、SHA256 和 JSON 保存于 <code>peronospora_common/audit/</code>。</p>' +
-    '<h2>代码与原始文献</h2><ul>' +
-    '<li><a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">OnSiteSeq Agro 仓库</a></li>' +
+    '<h2>原始文献</h2><ul>' +
     '<li><a href="https://pubmed.ncbi.nlm.nih.gov/25728598/">Choi 等 2015 — cox1/cox2 卵菌条形码</a></li>' +
     '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4594904/">Sharma 等 2015 — P. halstedii 基因组</a></li>' +
     '<li><a href="https://pubmed.ncbi.nlm.nih.gov/32237963/">Natesan 等 2020 — P. destructor 基因组</a></li>' +

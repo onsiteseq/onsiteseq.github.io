@@ -14,7 +14,7 @@ permalink: /plasmopara-viticola/
 
 ## Описание прототипа
 
-*Plasmopara viticola* — оомицет и возбудитель милдью винограда. В `onsiteseq_agro` реализован отдельный RUO-прототип **CAPS-149 версии 0.1.0**: видовая поддержка оценивается по четырём локусам, затем маркеры cytb и CesA3 вызываются по полным кодонам в одном риде. Для cytb дополнительно проверяются структура CDS и две шестибазовые вставки.
+*Plasmopara viticola* — оомицет и возбудитель милдью винограда. В `onsiteseq_agro` реализован отдельный RUO-прототип версии 0.1.0: видовая поддержка оценивается по четырём локусам, затем маркеры cytb и CesA3 вызываются по полным кодонам в одном риде. Для cytb дополнительно проверяются структура CDS и две шестибазовые вставки.
 
 <img src="/assets/images/diagrams/plasmopara_viticola_flow.svg" alt="Схема: FASTQ, видовые локусы, полные кодоны, структура cytb и RefCheck проходят контроли и дают JSON/HTML либо NO-CALL" style="display:block;max-width:100%;height:auto;margin:1.5rem auto;">
 
@@ -69,9 +69,8 @@ cytb использует `DQ459459.1`, CDS `819..1973`, белок `ABF29492.1`
 
 Реальный WGS Pv4135 (`SRR21604463`, 13 616 446 объединённых ридов ×150 п.н.) получил `SPECIES_REVIEW_REQUIRED` из-за `ITS AMBIGUOUS`; все маркеры и вставки закрыты в NO-CALL. Это контроль видового конфликта, не доказательство отсутствия аллелей. SHA256 входов и полные результаты сохранены в `plasmopara_viticola/public_controls.json`.
 
-## Код и первоисточники
+## Первоисточники
 
-* [Репозиторий OnSiteSeq Agro](https://gitverse.ru/onsiteseq/onsiteseq_agro)
 * [Chen 2007 — cytb и QoI](https://pubmed.ncbi.nlm.nih.gov/17586672/)
 * [Cherrad 2023 — cytb, вставки и открытые ONT-данные](https://pmc.ncbi.nlm.nih.gov/articles/PMC9851517/)
 * [Blum 2010 — CesA3 и CAA](https://pubmed.ncbi.nlm.nih.gov/20226261/)

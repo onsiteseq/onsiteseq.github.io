@@ -14,7 +14,7 @@ permalink: /phytophthora-sojae/
 
 ## Описание прототипа
 
-*Phytophthora sojae* — оомицет, возбудитель корневой и стеблевой гнили сои. В `onsiteseq_agro` реализован отдельный RUO-прототип CAPS-144 версии 0.1.0: сначала оценивается видовая поддержка, затем пять маркеров CesA3 по полным кодонам в одном риде.
+*Phytophthora sojae* — оомицет, возбудитель корневой и стеблевой гнили сои. В `onsiteseq_agro` реализован отдельный RUO-прототип версии 0.1.0: сначала оценивается видовая поддержка, затем пять маркеров CesA3 по полным кодонам в одном риде.
 
 * **На входе:** `data/raw/SRA/<образец>.fastq.gz`. По умолчанию `map-ont`, для Illumina — `sr`.
 * **На выходе:** раздельные статусы вида и CesA3 в JSON; HTML — в `results/archive/`.
@@ -78,9 +78,8 @@ permalink: /phytophthora-sojae/
 
 Оба реальных WGS — контроли с ограниченными данными, а не доказательство отсутствия аллелей, не полевой фенотип и не валидация чувствительности. P6497 использован как отдельный sequence-level контроль CesA3, а не как WGS.
 
-## Код и первоисточники
+## Первоисточники
 
-* [Репозиторий OnSiteSeq Agro](https://gitverse.ru/onsiteseq/onsiteseq_agro)
 * [Yang & Hong 2018 — разрешение маркеров Phytophthora](https://pmc.ncbi.nlm.nih.gov/articles/PMC6178919/)
 * [Cai et al. 2021 — CesA3 и CAA-резистентность у P. sojae](https://pmc.ncbi.nlm.nih.gov/articles/PMC8061276/)
 * [EF563999.1](https://www.ncbi.nlm.nih.gov/nuccore/EF563999.1)

@@ -14,7 +14,7 @@ permalink: /pythium/
 
 ## Описание прототипа
 
-CAPS-148 — это **не универсальный тест `Pythium spp.`**, а исследовательская панель для трёх явно перечисленных целей:
+Это **не универсальный тест `Pythium spp.`**, а исследовательская панель для трёх явно перечисленных целей:
 
 * **Pythium aphanidermatum**;
 * **Globisporangium irregulare** (синоним Pythium irregulare);
@@ -73,9 +73,8 @@ CAPS-148 — это **не универсальный тест `Pythium spp.`**,
 
 SHA256 и все семь реальных запусков сохранены в `pythium/public_controls.json`. Это не оценка предела обнаружения или полевой чувствительности.
 
-## Код и первоисточники
+## Первоисточники
 
-* [Репозиторий OnSiteSeq Agro](https://gitverse.ru/onsiteseq/onsiteseq_agro)
 * [Choi et al. 2015 — cox1/cox2 баркоды оомицетов](https://pubmed.ncbi.nlm.nih.gov/25728598/)
 * [KJ755135.1](https://www.ncbi.nlm.nih.gov/nuccore/KJ755135.1) · [KJ755180.1](https://www.ncbi.nlm.nih.gov/nuccore/KJ755180.1)
 * [SRR12618207](https://www.ncbi.nlm.nih.gov/sra/SRR12618207) · [SRR042493](https://www.ncbi.nlm.nih.gov/sra/SRR042493)

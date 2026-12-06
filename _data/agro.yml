@@ -4,7 +4,6 @@
 # После публикации капсулы: добавить caps и platforms, поправить desc на трёх языках.
 
 catalogue_version: "0.2.21"
-source_url: https://gitverse.ru/onsiteseq/onsiteseq_agro
 caps_base: https://caps.onsiteseq.io/
 
 directions:

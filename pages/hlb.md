@@ -14,7 +14,7 @@ permalink: /hlb/
 
 ## Описание прототипа
 
-CAPS-152 предназначен для исследовательской молекулярной дискриминации **Candidatus Liberibacter asiaticus (CLas)**, **Ca. L. africanus (CLaf)** и **Ca. L. americanus (CLam)**. Это три целевых вида, связанных с хуанлунбином цитрусовых, а не универсальный тест `Liberibacter spp.`
+Панель предназначена для исследовательской молекулярной дискриминации **Candidatus Liberibacter asiaticus (CLas)**, **Ca. L. africanus (CLaf)** и **Ca. L. americanus (CLam)**. Это три целевых вида, связанных с хуанлунбином цитрусовых, а не универсальный тест `Liberibacter spp.`
 
 Панель использует `dnaA`, `dnaE`, `murC` и `lysS`. Один рид выбирает один лучший локус, затем голосует за видовую группу. Положительный исследовательский вызов требует согласованной поддержки одной цели всеми четырьмя локусами. CLso, Liberibacter crescens, смеси и конфликт локусов не превращаются в PASS.
 
@@ -68,9 +68,8 @@ SHA256 FASTQ: `8f9cb45ecc2aa20feee472e907d7ae8101d47abc8c238cf3dd20f075d4d2c51e`
 
 Для CLaf и CLam использованные ENA taxid-запросы не вернули запусков. Их реальная read-level валидация не заявляется; выполнены sequence-level и синтетические проверки. Это не доказательство отсутствия публичных данных вообще. Метаданные и фактические результаты сохранены в `hlb/public_controls.json`.
 
-## Код и первоисточники
+## Первоисточники
 
-* [Репозиторий OnSiteSeq Agro](https://gitverse.ru/onsiteseq/onsiteseq_agro)
 * [CLas NC_012985.3](https://www.ncbi.nlm.nih.gov/nuccore/NC_012985.3) · [CLaf CP004021.1](https://www.ncbi.nlm.nih.gov/nuccore/CP004021.1) · [CLam NC_022793.1](https://www.ncbi.nlm.nih.gov/nuccore/NC_022793.1)
 * [CLso CP002371.1](https://www.ncbi.nlm.nih.gov/nuccore/CP002371.1) · [L. crescens NC_019907.1](https://www.ncbi.nlm.nih.gov/nuccore/NC_019907.1)
 * [Реальный контроль SRR8177702](https://www.ncbi.nlm.nih.gov/sra/SRR8177702)

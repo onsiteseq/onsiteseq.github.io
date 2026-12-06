@@ -16,7 +16,7 @@ permalink: /phytophthora-infestans/
 
 *Phytophthora infestans* — оомицет, возбудитель фитофтороза картофеля и томата. Популяции различаются по клональным линиям, типам спаривания и плоидности. Поэтому панель измеряет **глубину и долю аллеля** в конкретных позициях, но не пытается оценить общегеномную плоидность по двум генам.
 
-Первый пакет OnSiteSeq Agro реализован в [onsiteseq_agro](https://gitverse.ru/onsiteseq/onsiteseq_agro): `FASTQ → minimap2 → фильтр идентичности → samtools mpileup → JSON + HTML`. Модель Clair3 не используется, поэтому результат не зависит от гаплоидного предположения рисового пайплайна.
+Первый пакет OnSiteSeq Agro реализован в `onsiteseq_agro`: `FASTQ → minimap2 → фильтр идентичности → samtools mpileup → JSON + HTML`. Модель Clair3 не используется, поэтому результат не зависит от гаплоидного предположения рисового пайплайна.
 
 ![Схема обработки FASTQ и ветвления статусов REF, ALT, MIX, OTHER, NO-CALL и REFERENCE_MISMATCH](/releases/agro-phytophthora/0.1.0/diagrams/flow.svg)
 
