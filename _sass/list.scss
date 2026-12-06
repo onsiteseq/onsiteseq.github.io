@@ -21,6 +21,22 @@
   }
 }
 
+@media (min-width: 800px) {
+  .site-nav--inner {
+    flex-wrap: nowrap;
+
+    .horizontal-list {
+      flex: 1 1 auto;
+      flex-wrap: nowrap;
+      font-size: 0.8em;
+    }
+
+    .horizontal-list li {
+      margin-right: 0.45em;
+    }
+  }
+}
+
 .site-nav > a img,
 .site-nav > a > img {
   height: 60px !important;
