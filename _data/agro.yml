@@ -3,7 +3,7 @@
 # без caps — как «В работе». Платформы: ok | demo | none.
 # После публикации капсулы: добавить caps и platforms, поправить desc на трёх языках.
 
-catalogue_version: "0.2.17"
+catalogue_version: "0.2.21"
 source_url: https://gitverse.ru/onsiteseq/onsiteseq_agro
 caps_base: https://caps.onsiteseq.io/
 
@@ -191,18 +191,20 @@ directions:
   - slug: hlb
     image: /assets/images/logo/icon_hlb.svg
     accent: "#f57c00"
+    caps: CAPS-2026-00073
+    platforms: { cloud: ok, edge: none }
     ru:
       title: Хуанлунбин цитрусовых
       latin: CLas · CLaf · CLam
-      desc: «Зеленение» цитрусовых — детекция и дифференциация видов Liberibacter; SNP-кластеры и профаги при достаточном покрытии.
+      desc: Четыре локуса для трёх целевых видов с RefCheck и реальным CLas-контролем. Cloud AMD64 verified; без вызова штамма, SNP-кластеров, профагов и mNGS-валидации.
     en:
       title: Citrus huanglongbing
       latin: CLas · CLaf · CLam
-      desc: Citrus greening — detection and differentiation of Liberibacter species; SNP clusters and prophages at sufficient coverage.
+      desc: Four loci for three target species with RefCheck and a real CLas control. Cloud AMD64 verified; no strain, SNP-cluster, prophage or validated mNGS call.
     zh:
       title: 柑橘黄龙病
       latin: CLas · CLaf · CLam
-      desc: 柑橘"青果病" — 韧皮部杆菌种的检测与鉴别;覆盖度足够时分析 SNP 簇与前噬菌体。
+      desc: 三个目标物种的四个位点面板，含 RefCheck 和真实 CLas 对照。云端 AMD64 已验证；不判定菌株、SNP 簇、前噬菌体，mNGS 尚未验证。
 
 ui:
   ru:
@@ -235,7 +237,7 @@ ui:
       - name: OnSiteSeq Cloud
         arch: AMD64 · OnSiteSeq Caps
         state: ok
-        text: Рис, фитофтороз и серая гниль опубликованы как капсулы, сборка cloud-amd64 проверена.
+        text: 11 направлений имеют опубликованные AMD64-капсулы с проверенной сборкой cloud-amd64. Для каждой указаны CAPS ID и ограничения.
       - name: OnSiteSeq Desktop
         arch: x86 · рабочая станция
         state: dev
@@ -278,8 +280,8 @@ ui:
         title: Серая гниль
         text: AMD64-капсула CAPS-2026-00045 опубликована. RefCheck, офлайн-проверка и проверка по опубликованному digest пройдены.
       - state: next
-        title: Следующие пакеты
-        text: FOL, фузариоз колоса и ранний ожог опубликованы; далее — оомицеты и Liberibacter. Допуск в Agro — только после проверки пакета, контролей и офлайн-запуска.
+        title: Независимая валидация и ARM64
+        text: Все 11 направлений имеют AMD64-капсулы. Следующий этап — реальные контроли оставшихся целей, независимая полевая валидация и сборка новых панелей на Jetson; RUO-ограничения сохраняются.
     source_label: Исходный код и машиночитаемый каталог
     ruo: RUO — только для научных исследований. Не для диагностики и не для автоматического назначения обработок.
 
@@ -313,7 +315,7 @@ ui:
       - name: OnSiteSeq Cloud
         arch: AMD64 · OnSiteSeq Caps
         state: ok
-        text: Rice, late blight and grey mould are published as capsules with verified cloud-amd64 builds.
+        text: Eleven directions have published AMD64 capsules with verified cloud-amd64 builds. Each entry lists its CAPS ID and limitations.
       - name: OnSiteSeq Desktop
         arch: x86 · workstation
         state: dev
@@ -356,8 +358,8 @@ ui:
         title: Grey mould
         text: AMD64 capsule CAPS-2026-00045 published. RefCheck, the offline check and the check against the published digest passed.
       - state: next
-        title: Next packs
-        text: FOL, Fusarium head blight and early blight are published; oomycetes and Liberibacter follow. Admission to Agro only after the pack, controls and offline run are checked.
+        title: Independent validation and ARM64
+        text: All eleven directions have AMD64 capsules. Next are real controls for the remaining targets, independent field validation and Jetson builds of the new panels; RUO limitations remain in force.
     source_label: Source code and machine-readable catalogue
     ruo: RUO — research use only. Not for diagnosis or automatic treatment recommendations.
 
@@ -391,7 +393,7 @@ ui:
       - name: OnSiteSeq Cloud
         arch: AMD64 · OnSiteSeq Caps
         state: ok
-        text: 水稻、晚疫病与灰霉病已作为胶囊发布,cloud-amd64 构建已验证。
+        text: 11 个方向已发布 AMD64 胶囊,cloud-amd64 构建均已验证。各条目注明 CAPS 编号与限制。
       - name: OnSiteSeq Desktop
         arch: x86 · 工作站
         state: dev
@@ -434,7 +436,7 @@ ui:
         title: 灰霉病
         text: AMD64 胶囊 CAPS-2026-00045 已发布。RefCheck、离线检查及按已发布 digest 的检查均已通过。
       - state: next
-        title: 后续知识包
-        text: FOL、禾谷镰刀菌与早疫病已发布；后续为卵菌与韧皮部杆菌。只有在知识包、对照与离线运行检查通过后才纳入 Agro。
+        title: 独立验证与 ARM64
+        text: 11 个方向均已有 AMD64 胶囊。下一步是剩余目标的真实对照、独立田间验证和新面板的 Jetson 构建；RUO 限制仍然适用。
     source_label: 源代码与机器可读目录
     ruo: RUO — 仅供科研使用。不用于诊断,也不用于自动推荐处理方案。

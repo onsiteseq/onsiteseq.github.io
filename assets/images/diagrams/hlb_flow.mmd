@@ -1,0 +1,13 @@
+flowchart TB
+    A[FASTQ] --> B[minimap2: one read selects one best locus]
+    C[22 FASTA/GenBank records + SHA256] --> D[RefCheck 0.3.0]
+    D --> E{22 records / 41 checks PASS?}
+    B --> F[dnaA / dnaE / murC / lysS votes]
+    E --> F
+    F --> G{Exactly one target supported by all four loci?}
+    G -->|Yes| H[HLB_TARGET_SUPPORTED_RUO]
+    G -->|Insufficient data| I[NO-CALL]
+    G -->|Mixture or non-target signal| J[HLB_REVIEW_REQUIRED]
+    H --> K[JSON + HTML archive]
+    I --> K
+    J --> K

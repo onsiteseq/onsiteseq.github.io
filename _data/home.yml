@@ -23,7 +23,7 @@ component_entries:
     url: agro
     accent: "#558b2f"
     status: work
-    desc: Агро-конфигурация Edge для исследовательского анализа патогенов растений и сельского хозяйства. Реализован rice; остальные направления развиваются как отдельные проверяемые пакеты знаний. RUO.
+    desc: Агро-конфигурация Edge для исследовательского анализа патогенов растений и сельского хозяйства. 11 направлений имеют AMD64-капсулы; ARM64 для новых панелей и независимая полевая валидация впереди. RUO.
     image: /assets/images/logo/icon_phytophthora.svg
 
   - title: OnSiteSeq Desktop
@@ -505,7 +505,8 @@ farmer_entries:
   - title: Хуанлунбин цитрусовых (HLB)
     url: hlb
     accent: "#f57c00"
-    desc: "«Зеленение» цитрусовых — детекция и дифференциация CLas/CLaf/CLam; SNP-кластеры и профаги при достаточном покрытии"
+    caps: [CAPS-2026-00073]
+    desc: "Исследовательская панель dnaA/dnaE/murC/lysS для CLas/CLaf/CLam с RefCheck и реальным CLas-контролем; Cloud AMD64 verified, без вызова штамма, SNP-кластеров и профагов"
     image: /assets/images/logo/icon_hlb.svg
 
 criminal_entries:

@@ -3130,47 +3130,48 @@
   EN['/hlb/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
     '<img src="/assets/images/logo/icon_hlb.svg" alt="Citrus Huanglongbing (HLB)" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>Citrus Huanglongbing — <i>Candidatus</i> Liberibacter asiaticus</h1>' +
-    '<p style="font-size:1.2em;color:#555">Field molecular detection of citrus greening with strain typing and prophage profiling — in hours, right in the regional agricultural laboratory</p></div><hr>' +
-    '<h2>🧬 Pipeline Description</h2>' +
-    '<p><em>Candidatus</em> Liberibacter asiaticus (CLas) is a Gram-negative α-proteobacterium, an obligate parasite of citrus phloem and the causative agent of huanglongbing (HLB, citrus greening) — the most devastating disease of world citriculture. The key biological feature of CLas: the pathogen <strong>cannot be cultured on artificial media</strong>, so neither classical microbiology nor rapid microscopic tests work — diagnostics and surveillance are possible <strong>only by molecular methods</strong>.</p>' +
-    '<p>The disease is spread by a vector — the Asian citrus psyllid <em>Diaphorina citri</em> (for the African pathogen species — the African psyllid <em>Trioza erytreae</em>). Characteristic symptoms: <strong>asymmetric blotchy mottling of the leaves</strong> (blotchy mottle), asymmetric underdeveloped fruits that remain green at the peduncle (hence "greening", citrus greening), bitter fruits and premature fruit drop. The tree declines and dies within a few years. <strong>No cure exists</strong> — the only working strategy is early detection → removal of infected trees → psyllid control. That is why the speed and accessibility of diagnostics decide everything.</p>' +
-    '<p>The CLas genome is compact (~1.2 Mb) with a reduced GC content. Its most important feature is the <strong>prophages</strong> (SC1, SC2, types 1/2/3): their composition is used as an epidemiological marker for strain tracking. Strain typing is based on SNP clusters and MLVA loci. Prophage regions and repeat-rich regions assemble poorly from short reads, whereas <strong>ONT long reads deliver complete prophage regions and reliable phylogenetics</strong>. A practical challenge is the low and unevenly distributed bacterial titre in the phloem, so the pipeline relies on targeted enrichment or metagenomic sequencing with host-material depletion. Samples: petioles and midribs of mottled leaves, as well as psyllids.</p>' +
-    '<p>Our pipeline performs <strong>targeted and metagenomic nanopore sequencing</strong> of samples right in the regional agricultural laboratory (Flongle chips). Within a few hours the agronomist receives CLas detection, <strong>species differentiation</strong> of CLas / CLaf (African) / CLam (American) — of direct quarantine significance, <strong>SNP-cluster/lineage determination</strong> and a <strong>prophage profile</strong> (SC1/SC2) for surveillance.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: petioles and midribs of mottled leaves, tissue homogenate, psyllids.</li>' +
-    '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — CLas detection, pathogen species (CLas/CLaf/CLam), SNP lineage, prophage profile.</li></ul><hr>' +
-    av('dev', 'dev', 'none') + '<hr>' +
-    '<h2>🧩 Pipeline Architecture</h2>' +
-    '<ol><li><strong>Pathogen identification</strong> — minimap2 alignment of reads against a reference panel of CLas / CLaf / CLam; species differentiation, quarantine-relevant identification.</li>' +
-    '<li><strong>Consensus and variant calling</strong> — construction of consensus sequences (medaka / clair3) across the target panel (16S, rplKAJL, rpoB and prophage targets).</li>' +
-    '<li><strong>SNP typing and lineage</strong> — assignment of the sample to a CLas SNP cluster / epidemiological lineage.</li>' +
-    '<li><strong>Prophage profile</strong> — reconstruction of complete prophage regions (SC1, SC2, types 1/2/3) on long reads → an epidemiological marker of strain origin.</li>' +
-    '<li><strong>Phylogenetics and surveillance</strong> — building a phylogenetic tree, tracking strain migration between farms and regions.</li></ol>' +
-    '<p>The entire pipeline is implemented in <strong>Snakemake</strong> and distributed as a Docker container via the <code>harbor.onsiteseq.io</code> registry.</p><hr>' +
-    '<h2>🎯 Diagnostic Target Panel</h2>' +
-    tbl(['Target', 'Type', 'Practical significance'], [
-      ['<strong>16S rRNA</strong>', 'Conserved locus', 'Liberibacter detection at genus and species level'],
-      ['<strong>rplKAJL–rpoB</strong> (ribosomal operon)', 'Gene panel', 'Species differentiation of CLas / CLaf / CLam'],
-      ['<strong>Prophage targets (SC1, SC2)</strong>', 'Prophage regions', 'Epidemiological marker, strain tracking'],
-      ['<strong>SNP panel / MLVA loci</strong>', 'Polymorphisms', 'Strain typing, lineage, outbreak cluster analysis']
+    '<h1>Citrus Huanglongbing — CLas / CLaf / CLam</h1>' +
+    '<p style="font-size:1.2em;color:#555">Research four-locus panel for three Liberibacter species with RefCheck</p></div><hr>' +
+    '<h2>Prototype description</h2>' +
+    '<p>CAPS-152 is a research molecular panel for <em>Candidatus</em> Liberibacter asiaticus (CLas), Ca. L. africanus (CLaf) and Ca. L. americanus (CLam), not a universal Liberibacter spp. test.</p>' +
+    '<p>Each read selects one best locus and then votes for a group. dnaA, dnaE, murC and lysS must all support exactly one target. CLso, Liberibacter crescens, mixtures and locus conflicts do not become PASS.</p>' +
+    '<p><img src="/assets/images/diagrams/hlb_flow.svg" alt="FASTQ, one best locus per read, RefCheck, four species loci and final JSON or NO-CALL" style="display:block;max-width:100%;height:auto;margin:1.5rem auto"></p>' +
+    '<ul><li><strong>Input:</strong> <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>; map-ont by default, sr for short reads and map-pb for PacBio.</li>' +
+    '<li><strong>Output:</strong> species status, locus votes, QC and limitations in JSON, with HTML in <code>results/archive/</code>.</li></ul>' +
+    '<p><strong>RUO. Research use only. Not a phytosanitary diagnosis or a treatment recommendation.</strong> No strain, haplotype, SNP-cluster, prophage or field-phenotype call is made; plant and insect mNGS are not validated.</p>' +
+    '<h2>Availability</h2>' +
+    tbl(['Platform', 'Status'], [
+      ['<strong>Source Snakemake</strong>', 'RUO prototype: 14 scenarios, 232 states and 44 identical files in two DAG runs'],
+      ['<strong>AMD64 Docker</strong>', 'Published image; pull by digest and full offline verification passed'],
+      ['<strong>OnSiteSeq Cockpit Edge</strong>', 'In development: no ARM64 image has been built on Jetson'],
+      ['<strong>OnSiteSeq Cockpit Desktop</strong>', 'In development'],
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00073">CAPS-2026-00073</a>, active, cloud-amd64: verified']
     ]) +
-    '<p>The pipeline differentiates the three huanglongbing pathogen species: Asian (CLas), African (<em>Candidatus</em> Liberibacter africanus, CLaf) and American (<em>Candidatus</em> Liberibacter americanus, CLam) — species discrimination is critical for quarantine decisions, since their ranges and vectors differ.</p><hr>' +
-    '<h2>🦠 Vectors and Monitoring Objects</h2>' +
-    tbl(['Object', 'Role', 'What sequencing provides'], [
-      ['<strong>Leaves with blotchy mottle</strong>', 'Plant diagnostic sample', 'CLas detection in the phloem, strain typing'],
-      ['<strong>Asian psyllid <em>Diaphorina citri</em></strong>', 'Main CLas vector', 'Advance monitoring of vector infection before symptoms appear'],
-      ['<strong>African psyllid <em>Trioza erytreae</em></strong>', 'Vector of CLaf (and of CLas in some regions)', 'Pathogen species differentiation in the vector–plant complex']
-    ]) + '<hr>' +
-    '<h2>🌍 Global Context</h2>' +
-    '<ul><li><strong>China</strong> — the largest citrus producer in the world; huanglongbing is endemic to southern China (Guangxi, Guangdong, Fujian, Jiangxi), and Guangxi is the main mandarin-producing region. HLB monitoring there is a task of national scale.</li>' +
-    '<li><strong>Florida</strong> — since the mid-2000s HLB has devastated the state citrus industry: orange production collapsed by tens of percent, and the industry has not recovered to this day.</li>' +
-    '<li><strong>Brazil</strong> — the disease pressures the São Paulo citrus belt, the world\'s largest orange-juice export region.</li>' +
-    '<li><strong>No cure and no resistant varieties</strong> — no commercial citrus varieties with full HLB resistance exist, so the entire strategy is built on early detection, tree removal and psyllid control.</li>' +
-    '<li><strong>Quarantine object</strong> — huanglongbing pathogens are quarantine organisms for a number of countries, including the EU; rapid species differentiation at borders and in new foci has direct phytosanitary significance.</li></ul><hr>' +
-    '<h2>🔬 Related Sources</h2>' +
-    '<ul><li>📄 <a href="https://www.ncbi.nlm.nih.gov/taxonomy">NCBI Taxonomy — Candidatus Liberibacter asiaticus</a></li>' +
-    '<li>📄 <a href="https://www.aphis.usda.gov/">USDA APHIS — Citrus Greening / Huanglongbing</a></li>' +
-    '<li>📄 <a href="https://www.cabidigitallibrary.org/">CABI Invasive Species Compendium — huanglongbing datasheet</a></li></ul>';
+    '<h2>Target matrix</h2>' +
+    tbl(['Group', 'Required loci', 'Complete source genome'], [
+      ['<strong>CLas</strong>', 'dnaA, dnaE, murC, lysS', '<code>NC_012985.3</code>, psy62'],
+      ['<strong>CLaf</strong>', 'dnaA, dnaE, murC, lysS', '<code>CP004021.1</code>, PTSAPSY'],
+      ['<strong>CLam</strong>', 'dnaA, dnaE, murC, lysS', '<code>NC_022793.1</code>, São Paulo'],
+      ['<strong>CLso</strong>', 'The same four non-target controls', '<code>CP002371.1</code>, CLso-ZC1'],
+      ['<strong>L. crescens</strong>', 'The same four non-target controls', '<code>NC_019907.1</code>, BT-1']
+    ]) +
+    '<p>Host controls are Diaphorina citri cox1 <code>PZ794793.1</code> and Citrus sinensis ITS <code>PV589351.1</code>. All 22 versioned records have source GenBank/FASTA and SHA256 in the manifest. A strain name describes the reference and is not assigned to a sample. One genome per group cannot prove coverage of intraspecies diversity.</p>' +
+    '<h2>Calling rules</h2>' +
+    '<p>Thresholds: aligned query ≥80 bp, identity ≥0.75, score margin ≥4, at least 10 votes per locus, winner fraction ≥0.60 and vote margin ≥0.20. <code>HLB_TARGET_SUPPORTED_RUO</code> requires exactly one target with PASS at all four required loci. Insufficient data gives <code>INSUFFICIENT_DATA</code>; a mixture, conflict or non-target signal gives <code>HLB_REVIEW_REQUIRED</code>. NO-CALL does not mean absence.</p>' +
+    '<h2>RefCheck and reproducibility</h2>' +
+    '<ul><li><strong>Actual RefCheck 0.3.0 runs in the DAG: 22 records, 41 checks, 0 mismatch and 0 not_found.</strong> An intentionally incorrect CLas dnaA base is rejected with exit code 1.</li>' +
+    '<li>For 19 complete CDS records, both a genomic base and the first annotated residue are checked. The frameshifted L. crescens lysS pseudogene and two partial/noncoding host controls have base-level checks only.</li>' +
+    '<li>RefCheck exposed double reverse-complementation during CDS normalization. Local coordinates and coding orientation were corrected, the original location was preserved, and the actual gate was rerun rather than bypassed.</li>' +
+    '<li>Two full read-only DAG runs verify <strong>14 scenarios, 232 states and 44 byte-identical files</strong>, including all targets, non-target Liberibacter, hosts, low depth, a partial panel, random input, two mixtures and a locus conflict.</li></ul>' +
+    '<h2>Real control</h2>' +
+    '<p><code>SRR8177702</code>, CLas YNJS7C, Illumina paired-end WGS, 110266 reads / 55133 pairs, produced <code>HLB_TARGET_SUPPORTED_RUO</code> for CLas: <strong>dnaA=82, dnaE=140, murC=54 and lysS=86</strong> votes, with winner fraction 1.0 at every locus. FASTQ SHA256 is <code>8f9cb45ecc2aa20feee472e907d7ae8101d47abc8c238cf3dd20f075d4d2c51e</code>.</p>' +
+    '<p>This is one positive example, not a limit-of-detection, sensitivity or specificity estimate, and not Nanopore, plant-mNGS or insect-mNGS validation. The ENA taxid queries used here returned no CLaf or CLam runs, so their read-level validation is not claimed; sequence-level and synthetic checks were completed. Metadata and observed results are stored in <code>hlb/public_controls.json</code>.</p>' +
+    '<h2>Code and primary sources</h2><ul>' +
+    '<li><a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">OnSiteSeq Agro repository</a></li>' +
+    '<li><a href="https://www.ncbi.nlm.nih.gov/nuccore/NC_012985.3">CLas NC_012985.3</a> · <a href="https://www.ncbi.nlm.nih.gov/nuccore/CP004021.1">CLaf CP004021.1</a> · <a href="https://www.ncbi.nlm.nih.gov/nuccore/NC_022793.1">CLam NC_022793.1</a></li>' +
+    '<li><a href="https://www.ncbi.nlm.nih.gov/nuccore/CP002371.1">CLso CP002371.1</a> · <a href="https://www.ncbi.nlm.nih.gov/nuccore/NC_019907.1">L. crescens NC_019907.1</a></li>' +
+    '<li><a href="https://www.ncbi.nlm.nih.gov/sra/SRR8177702">Real control SRR8177702</a></li>' +
+    '<li><a href="/agro/">OnSiteSeq Agro — shared catalogue</a></li></ul>';
 
   /* ── THALASSEMIA ── */
   EN['/thalassemia/'] =
@@ -5054,52 +5055,48 @@
   ZH['/hlb/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
     '<img src="/assets/images/logo/icon_hlb.svg" alt="柑橘黄龙病 (HLB)" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>柑橘黄龙病 — 亚洲韧皮部杆菌 <i>Candidatus</i> Liberibacter asiaticus</h1>' +
-    '<p style="font-size:1.2em;color:#555">柑橘"青果病"的田间分子检测,含菌株分型与前噬菌体谱分析 — 数小时内完成,就在区域农业实验室</p></div><hr>' +
-    '<h2>🧬 流程说明</h2>' +
-    '<p>亚洲韧皮部杆菌(<em>Candidatus</em> Liberibacter asiaticus,CLas)是一种革兰氏阴性 α-变形菌,为柑橘韧皮部的专性寄生菌,也是黄龙病(HLB,柑橘"青果病")的病原 — 全球柑橘种植业最具破坏性的病害。CLas 的关键生物学特性:病原<strong>无法在人工培养基上培养</strong>,因此经典微生物学方法和快速显微检测均无效 — 诊断与流行病学监测<strong>只能依靠分子方法</strong>。</p>' +
-    '<p>该病由媒介昆虫传播 — 亚洲柑橘木虱 <em>Diaphorina citri</em>(非洲种病原则由非洲木虱 <em>Trioza erytreae</em> 传播)。典型症状:<strong>叶片不对称的斑驳状黄化</strong>(blotchy mottle)、果实不对称发育不良且在果柄处保持绿色(故称"青果病",citrus greening)、果实味苦、提前落果。病树在数年内衰败死亡。<strong>目前无治疗方法</strong> — 唯一有效的策略是:早期检测 → 清除病树 → 防控木虱。因此,诊断的速度与可及性决定一切。</p>' +
-    '<p>CLas 基因组较小(~1.2 Mb),GC 含量偏低。其最重要的特征是<strong>前噬菌体</strong>(SC1、SC2,1/2/3 型):其组成可作为追踪菌株的流行病学标志物。菌株分型基于 SNP 簇和 MLVA 位点。前噬菌体区域和富含重复序列的区域难以用短读长组装,而 <strong>ONT 长读长可获得完整的前噬菌体区域和可靠的系统发育分析</strong>。实际难点在于韧皮部中细菌滴度低且分布不均,因此流程依赖靶向富集或宏基因组测序并去除宿主材料。样本:带斑驳叶片的叶柄与主脉,以及木虱。</p>' +
-    '<p>我们的流程在区域农业实验室(Flongle 芯片)直接对样本进行<strong>靶向与宏基因组纳米孔测序</strong>。数小时内,农艺师即可获得 CLas 检测结果、CLas / CLaf(非洲种)/ CLam(美洲种)的<strong>种间鉴别</strong> — 具有直接检疫意义、<strong>SNP 簇/谱系鉴定</strong>以及用于流行病学监测的<strong>前噬菌体谱</strong>(SC1/SC2)。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:带斑驳叶片的叶柄与主脉、组织匀浆、木虱。</li>' +
-    '<li><strong>📤 输出:</strong> 面向农艺师与植检部门的仅供研究使用 (RUO) HTML 报告 — CLas 检测、病原种 (CLas/CLaf/CLam)、SNP 谱系、前噬菌体谱。</li></ul><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    tbl(['平台', '可用状态'], [
-      ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🟡 <strong>开发中</strong>'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🔴 不可用']
-    ]) + '<hr>' +
-    '<h2>🧩 流程架构</h2>' +
-    '<ol><li><strong>病原鉴定</strong> — 用 minimap2 将读段比对到 CLas / CLaf / CLam 参考面板;种间鉴别,具有检疫意义的鉴定。</li>' +
-    '<li><strong>一致性序列与变异检测</strong> — 基于靶标面板 (16S、rplKAJL、rpoB 及前噬菌体靶标) 构建一致性序列 (medaka / clair3)。</li>' +
-    '<li><strong>SNP 分型与谱系</strong> — 将样本归入 CLas 的 SNP 簇 / 流行病学谱系。</li>' +
-    '<li><strong>前噬菌体谱</strong> — 在长读长上重建完整的前噬菌体区域 (SC1、SC2,1/2/3 型) → 菌株来源的流行病学标志物。</li>' +
-    '<li><strong>系统发育与流行病学监测</strong> — 构建系统发育树,追踪菌株在农场与地区间的迁移。</li></ol>' +
-    '<p>整个流程基于 <strong>Snakemake</strong> 实现,以 Docker 容器形式通过 <code>harbor.onsiteseq.io</code> 镜像仓库分发。</p><hr>' +
-    '<h2>🎯 诊断靶标面板</h2>' +
-    tbl(['靶标', '类型', '实际意义'], [
-      ['<strong>16S rRNA</strong>', '保守位点', '在属和种水平检测韧皮部杆菌'],
-      ['<strong>rplKAJL–rpoB</strong>(核糖体操纵子)', '基因面板', 'CLas / CLaf / CLam 的种间鉴别'],
-      ['<strong>前噬菌体靶标 (SC1、SC2)</strong>', '前噬菌体区域', '流行病学标志物,菌株追踪'],
-      ['<strong>SNP 面板 / MLVA 位点</strong>', '多态性', '菌株分型、谱系、暴发聚集性分析']
+    '<h1>柑橘黄龙病 — CLas / CLaf / CLam</h1>' +
+    '<p style="font-size:1.2em;color:#555">基于四个位点和 RefCheck 的三种韧皮部杆菌研究性鉴别面板</p></div><hr>' +
+    '<h2>原型说明</h2>' +
+    '<p>CAPS-152 是用于 <em>Candidatus</em> Liberibacter asiaticus (CLas)、Ca. L. africanus (CLaf) 和 Ca. L. americanus (CLam) 的研究性分子鉴别面板,不是通用 Liberibacter spp. 检测。</p>' +
+    '<p>每条读段先选择一个最佳位点,再对物种组投票。dnaA、dnaE、murC 和 lysS 必须一致支持唯一目标。CLso、Liberibacter crescens、混合样本和位点冲突不会得到 PASS。</p>' +
+    '<p><img src="/assets/images/diagrams/hlb_flow.svg" alt="FASTQ、每条读段一个最佳位点、RefCheck、四个物种位点以及最终 JSON 或 NO-CALL" style="display:block;max-width:100%;height:auto;margin:1.5rem auto"></p>' +
+    '<ul><li><strong>输入:</strong> <code>data/raw/SRA/&lt;样本&gt;.fastq.gz</code>;默认 map-ont,短读长选 sr,PacBio 选 map-pb。</li>' +
+    '<li><strong>输出:</strong> JSON 中的物种状态、位点投票、QC 与限制;HTML 位于 <code>results/archive/</code>。</li></ul>' +
+    '<p><strong>RUO。仅供科研使用。不用于植物检疫诊断或处理建议。</strong>不判定菌株、单倍型、SNP 簇、前噬菌体或田间表型;植物与媒介昆虫 mNGS 尚未验证。</p>' +
+    '<h2>可用性</h2>' +
+    tbl(['平台', '状态'], [
+      ['<strong>源代码 Snakemake</strong>', 'RUO 原型:两次 DAG 运行,14 个场景、232 个状态和 44 个一致文件'],
+      ['<strong>AMD64 Docker</strong>', '按 digest 和不可变标签拉取后,完整离线验证已通过'],
+      ['<strong>OnSiteSeq Cockpit Edge</strong>', '开发中:尚未在 Jetson 上构建 ARM64 镜像'],
+      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '开发中'],
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00073">CAPS-2026-00073</a>,active,cloud-amd64: verified']
     ]) +
-    '<p>流程可鉴别黄龙病的三种病原:亚洲种 (CLas)、非洲种(<em>Candidatus</em> Liberibacter africanus,CLaf)和美洲种(<em>Candidatus</em> Liberibacter americanus,CLam) — 种间鉴别对检疫决策至关重要,因为它们的分布区和媒介各不相同。</p><hr>' +
-    '<h2>🦠 媒介与监测对象</h2>' +
-    tbl(['对象', '角色', '测序提供的信息'], [
-      ['<strong>带斑驳症状的叶片</strong>', '植物诊断样本', '韧皮部中的 CLas 检测、菌株分型'],
-      ['<strong>亚洲柑橘木虱 <em>Diaphorina citri</em></strong>', 'CLas 的主要媒介', '在症状出现前对媒介带毒情况进行超前监测'],
-      ['<strong>非洲木虱 <em>Trioza erytreae</em></strong>', 'CLaf 的媒介(部分地区也传播 CLas)', '在"媒介–植物"复合体中鉴别病原种']
-    ]) + '<hr>' +
-    '<h2>🌍 全球背景</h2>' +
-    '<ul><li><strong>中国</strong> — 全球最大的柑橘生产国;黄龙病在中国南方(广西、广东、福建、江西)为地方性流行病,广西是主要的柑橘(宽皮橘)产区。HLB 监测在中国具有全国性意义。</li>' +
-    '<li><strong>佛罗里达</strong> — 自 2000 年代中期以来,HLB 摧毁了该州的柑橘产业:橙子产量下降了数十个百分点,行业至今未能恢复。</li>' +
-    '<li><strong>巴西</strong> — 该病侵袭圣保罗柑橘带,全球最大的橙汁出口区。</li>' +
-    '<li><strong>无治疗方法、无抗病品种</strong> — 目前不存在对 HLB 完全抗病的商业化柑橘品种,因此整个防控策略都建立在早期检测、清除病树和防控木虱之上。</li>' +
-    '<li><strong>检疫性有害生物</strong> — 黄龙病病原是包括欧盟在内多个国家的检疫对象;在边境和新发疫点快速进行种间鉴别具有直接的植物检疫意义。</li></ul><hr>' +
-    '<h2>🔬 参考来源</h2>' +
-    '<ul><li>📄 <a href="https://www.ncbi.nlm.nih.gov/taxonomy">NCBI Taxonomy — Candidatus Liberibacter asiaticus</a></li>' +
-    '<li>📄 <a href="https://www.aphis.usda.gov/">USDA APHIS — Citrus Greening / Huanglongbing</a></li>' +
-    '<li>📄 <a href="https://www.cabidigitallibrary.org/">CABI 入侵物种纲要 — 黄龙病资料页</a></li></ul>';
+    '<h2>目标矩阵</h2>' +
+    tbl(['组别', '必需位点', '完整来源基因组'], [
+      ['<strong>CLas</strong>', 'dnaA、dnaE、murC、lysS', '<code>NC_012985.3</code>,psy62'],
+      ['<strong>CLaf</strong>', 'dnaA、dnaE、murC、lysS', '<code>CP004021.1</code>,PTSAPSY'],
+      ['<strong>CLam</strong>', 'dnaA、dnaE、murC、lysS', '<code>NC_022793.1</code>,São Paulo'],
+      ['<strong>CLso</strong>', '相同四个非目标对照', '<code>CP002371.1</code>,CLso-ZC1'],
+      ['<strong>L. crescens</strong>', '相同四个非目标对照', '<code>NC_019907.1</code>,BT-1']
+    ]) +
+    '<p>宿主对照为 Diaphorina citri cox1 <code>PZ794793.1</code> 和 Citrus sinensis ITS <code>PV589351.1</code>。22 条版本化记录均在清单中固定来源 GenBank/FASTA 和 SHA256。菌株名称仅描述参考序列,不赋予样本。每组一个基因组不能证明覆盖种内多样性。</p>' +
+    '<h2>判定规则</h2>' +
+    '<p>阈值:比对查询长度 ≥80 bp,identity ≥0.75,score margin ≥4,每个位点至少 10 票,胜者比例 ≥0.60,投票差 ≥0.20。<code>HLB_TARGET_SUPPORTED_RUO</code> 要求唯一目标在全部四个必需位点均为 PASS。数据不足输出 <code>INSUFFICIENT_DATA</code>;混合、冲突或非目标信号输出 <code>HLB_REVIEW_REQUIRED</code>。NO-CALL 不代表病原体不存在。</p>' +
+    '<h2>RefCheck 与可重复性</h2>' +
+    '<ul><li><strong>实际 RefCheck 0.3.0 在 DAG 中运行:22 条记录、41 项检查、0 mismatch、0 not_found。</strong>故意写错的 CLas dnaA 碱基以退出码 1 被拒绝。</li>' +
+    '<li>19 条完整 CDS 同时检查基因组碱基和第一个注释氨基酸。L. crescens 的 frameshifted lysS 假基因及两个部分/非编码宿主对照仅检查碱基。</li>' +
+    '<li>RefCheck 发现了 CDS 规范化中的双重反向互补。已修正局部坐标与编码方向,保留原始位置,并重新运行实际检查而非绕过。</li>' +
+    '<li>两次完整只读输入 DAG 验证 <strong>14 个场景、232 个状态和 44 个逐字节一致文件</strong>,包括三个目标、非目标韧皮部杆菌、宿主、低深度、部分面板、随机输入、两个混合样本和位点冲突。</li></ul>' +
+    '<h2>真实对照</h2>' +
+    '<p><code>SRR8177702</code>,CLas YNJS7C,Illumina 双端 WGS,110266 条读段 / 55133 对,完整 DAG 给出 CLas 的 <code>HLB_TARGET_SUPPORTED_RUO</code>:<strong>dnaA=82、dnaE=140、murC=54、lysS=86</strong> 票,每个位点胜者比例均为 1.0。FASTQ SHA256 为 <code>8f9cb45ecc2aa20feee472e907d7ae8101d47abc8c238cf3dd20f075d4d2c51e</code>。</p>' +
+    '<p>这只是一个阳性示例,不是检测限、灵敏度或特异度估计,也不是 Nanopore、植物 mNGS 或媒介昆虫 mNGS 验证。本研究使用的 ENA taxid 查询未返回 CLaf 或 CLam 运行,因此不声称其真实读段验证;已完成序列水平与合成数据检查。元数据与实际结果保存在 <code>hlb/public_controls.json</code>。</p>' +
+    '<h2>代码与原始来源</h2><ul>' +
+    '<li><a href="https://gitverse.ru/onsiteseq/onsiteseq_agro">OnSiteSeq Agro 仓库</a></li>' +
+    '<li><a href="https://www.ncbi.nlm.nih.gov/nuccore/NC_012985.3">CLas NC_012985.3</a> · <a href="https://www.ncbi.nlm.nih.gov/nuccore/CP004021.1">CLaf CP004021.1</a> · <a href="https://www.ncbi.nlm.nih.gov/nuccore/NC_022793.1">CLam NC_022793.1</a></li>' +
+    '<li><a href="https://www.ncbi.nlm.nih.gov/nuccore/CP002371.1">CLso CP002371.1</a> · <a href="https://www.ncbi.nlm.nih.gov/nuccore/NC_019907.1">L. crescens NC_019907.1</a></li>' +
+    '<li><a href="https://www.ncbi.nlm.nih.gov/sra/SRR8177702">真实对照 SRR8177702</a></li>' +
+    '<li><a href="/agro/">OnSiteSeq Agro — 共同目录</a></li></ul>';
 
   /* ── 地中海贫血 (thalassemia) ── */
   ZH['/thalassemia/'] =
@@ -9216,7 +9213,7 @@
       'mapping-coverage': ['Mapping and Coverage Assessment', 'FASTQ or BAM/CRAM against a chosen reference: per-target depth and breadth, gaps and mapping uncertainty. No coverage does not establish gene absence. RUO. Capsule CAPS-2026-00052.'],
       'primers': ['Primer Designer', 'Primer3 candidates and panel auditing against uploaded genomes: isolate coverage, 3′ ends, off-target and cross-pair products. Research use only, not wet-lab validation. Capsule CAPS-2026-00051.'],
       'edge':         ['OnSiteSeq Edge', 'Autonomous hardware-software complex. On-site sequencing where samples are collected, in remote regions. Research use only (RUO). arm64 architecture, Nvidia Jetson AGX GPU.'],
-      'agro':         ['OnSiteSeq Agro', 'Agricultural Edge configuration for research on plant and agricultural pathogens. Rice is implemented; other directions use separately validated knowledge packs. RUO.'],
+      'agro':         ['OnSiteSeq Agro', 'Agricultural Edge configuration for research on plant and agricultural pathogens. Eleven directions have published AMD64 capsules; ARM64 builds for new panels and independent field validation remain ahead. RUO.'],
       'desktop':      ['OnSiteSeq Desktop', 'Cockpit pipeline management system for the researcher\'s or laboratory workstation. Runs standalone or paired with Edge. x86 architecture.'],
       'cloud':        ['OnSiteSeq Cloud', 'Cockpit version for cloud providers. Available at cloud.onsiteseq.io. x86 architecture.'],
       'hiv':          ['HIV', 'HIV-1 drug resistance and subtype determination. Cloud capsules CAPS-2026-00033 (ONT) and CAPS-2026-00034 (Sanger).'],
@@ -9251,7 +9248,7 @@
       'sfts':         ['SFTS (Dabie bandavirus)', 'On-site mNGS for severe fever with thrombocytopenia syndrome — L/M/S segment analysis and differential diagnosis of haemorrhagic fevers in endemic areas'],
       'thalassemia':  ['Thalassemia (HBA/HBB)', 'One assay instead of gap-PCR + MLPA + Sanger: α-cluster deletions, HBB mutations and cis/trans phasing on long reads — carrier couple screening and prenatal diagnosis'],
       'magnaporthe':  ['Rice Blast (Magnaporthe oryzae)', 'The most devastating rice disease — race and Avr-effector monitoring, Triticum pathotype (wheat blast), fungicide sensitivity'],
-      'hlb': ['Citrus Huanglongbing (HLB)', 'Citrus greening — unculturable Candidatus Liberibacter asiaticus vectored by psyllids: molecular detection, SNP clusters and prophage profiling, CLas/CLaf/CLam species differentiation'],
+      'hlb': ['Citrus Huanglongbing (HLB)', 'Citrus greening — four-locus CLas/CLaf/CLam research panel with RefCheck and a real CLas control; CAPS-2026-00073, cloud-amd64 verified'],
       'sarscov2':     ['Coronavirus SARS-CoV-2', 'Variant (subtype) and antiviral drug resistance determination'],
       'helicobacter': ['Helicobacter pylori', 'Resistance and virulence profile (cagA/vacA) of H. pylori from a biopsy in one day — for personalised eradication therapy'],
       'staphylococcus': ['S. aureus (Staphylococcus)', 'MRSA/VRSA and full AMR profile determination — leading nosocomial pathogen. In the cloud, per isolate — capsule CAPS-2026-00026.'],
@@ -9341,7 +9338,7 @@
       'sfts': ['发热伴血小板减少综合征 (SFTS)', '现场 mNGS 检测发热伴血小板减少综合征 — L/M/S 节段分析与流行区出血热鉴别诊断'],
       'thalassemia': ['地中海贫血 (HBA/HBB)', '一次检测替代 gap-PCR + MLPA + Sanger:α-簇缺失、HBB 突变与长读长顺/反式定相 — 携带者夫妇筛查与产前诊断'],
       'magnaporthe': ['稻瘟病 (Magnaporthe oryzae)', '最具破坏性的水稻病害 — 生理小种与 Avr 效应蛋白监测、Triticum 致病型(小麦瘟病)、杀菌剂敏感性'],
-      'hlb': ['柑橘黄龙病 (HLB)', '柑橘"青果病" — 由木虱传播、无法人工培养的亚洲韧皮部杆菌 (Candidatus Liberibacter asiaticus):分子检测、SNP 簇与前噬菌体谱分析、CLas/CLaf/CLam 种间鉴别'],
+      'hlb': ['柑橘黄龙病 (HLB)', '柑橘"青果病" — 基于四个位点的 CLas/CLaf/CLam 研究性面板,含 RefCheck 与真实 CLas 对照;CAPS-2026-00073,cloud-amd64 已验证'],
       'tuberculosis': ['结核病', '结核分枝杆菌耐药性与谱系(基因型)鉴定。云端胶囊 CAPS-2026-00005。'],
       'helicobacter': ['幽门螺杆菌 (H. pylori)', '基于基因组的耐药与毒力谱分析,用于个体化根除治疗'],
       'sarscov2': ['新型冠状病毒 SARS-CoV-2', '变异株(亚型)鉴定与抗病毒药物耐药性检测'],
@@ -9401,7 +9398,7 @@
       'plasmopara-viticola': ['葡萄霜霉病(葡萄生单轴霉)', '物种面板、cytb QoI/QiI/QoSI 和 CesA3 CAA，含 RefCheck — AMD64 胶囊 CAPS-2026-00065，active 且 cloud-amd64 verified；Jetson ARM64 待构建'],
       'peronospora': ['向日葵和洋葱霜霉病', '两个独立 RUO 胶囊 CAPS-2026-00071/00072，含 RefCheck 和保守真实对照；云端 AMD64 已验证，独立靶向阳性对照与 ARM64 待完成'],
       'edge': ['OnSiteSeq Edge(现场测序一体机)', '自主软硬件一体化系统。在样本采集现场和偏远地区测序,仅供研究使用 (RUO)。arm64 架构,Nvidia Jetson AGX GPU。'],
-      'agro': ['OnSiteSeq Agro(农业版)', '用于植物与农业病原体研究的 Edge 农业配置。稻瘟病流程已实现;其他方向采用独立验证的知识包。仅供研究使用 (RUO)。'],
+      'agro': ['OnSiteSeq Agro(农业版)', '用于植物与农业病原体研究的 Edge 农业配置。11 个方向已发布 AMD64 胶囊;新面板的 ARM64 构建与独立田间验证待完成。仅供研究使用 (RUO)。'],
       'desktop': ['OnSiteSeq Desktop(研究工作站)', '面向研究人员或实验室工作站的 Cockpit 流程管理系统。可独立运行,也可与 Edge 配套使用。x86 架构。'],
       'cloud': ['OnSiteSeq Cloud(云端版)', '面向云服务商的 Cockpit 版本。访问地址:cloud.onsiteseq.io。x86 架构。']
     }
