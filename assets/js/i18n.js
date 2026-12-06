@@ -4154,6 +4154,37 @@
     '<p><strong>17 required tests without skips</strong>, real CLI calls and final-image verification on A4H with <code>--network none</code>. Check and lock each ran twice with byte-identical stable outputs; an independent oracle recomputed both hashes. Stale approval and an unbalanced PubMed query returned invalid/exit 2. A real Cloud smoke also completed check → lock on a fully synthetic input.</p>' +
     '<p>This is computational change control, not clinical validation. RefCheck is not applicable because the capsule contains no FASTA/GFF/GenBank, CDS or biological markers.</p>';
 
+  ZH['/review-plan/'] =
+    '<h1>系统综述方案（review.plan）</h1>' +
+    '<p><strong>临床问题是否在检索前固定，批准后发生的任何更改是否可被发现？</strong></p>' +
+    '<p>工具胶囊 <strong>review.plan 0.1.0</strong> 检查 PICO/PICOS、纳入与排除标准、结局、时间点和 PubMed 检索策略。流程分为两个阶段：<strong>check → 人工批准 → lock</strong>。</p>' +
+    '<p><strong>胶囊不作临床判断。</strong>它不检索或筛选文献，不提取结局，不评估 RoB 2/GRADE，也不进行荟萃分析。<code>locked</code> 表示通过结构校验并获得哈希绑定的人工批准，而非科学验证或数字签名。仅供研究使用 (RUO)。</p><hr>' +
+    '<h2>检查内容</h2>' +
+    '<ul><li>必填字段、唯一 ID 和严格的 JSON 类型；</li>' +
+    '<li>至少一项纳入标准、一项排除标准和一个主要结局；</li>' +
+    '<li>0.1.0 版仅支持 <code>randomized_parallel_trial</code> 设计；</li>' +
+    '<li>结局指标、时间点、日期和来源链接；</li>' +
+    '<li>一个或多个明确的 PubMed 检索式，包括引号与括号配对；</li>' +
+    '<li>相对路径不得包含 <code>..</code> 或符号链接；Cockpit config 仅允许 <code>{}</code>。</li></ul>' +
+    '<p>检索式的引号和括号配对<strong>并不能证明</strong>其敏感性、特异性或完整性。PICO、药物和标准的临床正确性由研究人员负责评估。</p><hr>' +
+    '<h2>两个阶段</h2>' +
+    '<h3>1. Check</h3>' +
+    '<p>胶囊生成规范化方案、PICO/eligibility/outcomes/search 表、HTML 报告和 <code>approval_candidate.json</code>。状态为 <code>needs_decision</code>，此时不存在 <code>review_lock</code>。</p>' +
+    '<p><code>plan_fingerprint</code> 是方案规范化 JSON 的 SHA-256。若未附来源，必须明确确认并允许 <code>SOURCES_NOT_ATTACHED</code> 警告。</p>' +
+    '<h3>2. Lock</h3>' +
+    '<p>负责人提交与准确 fingerprint 绑定的批准，并填写姓名、时间以及所有警告的处理理由。检查成功后生成 <code>approval.json</code> 和 <code>review_plan.lock.json</code>。</p>' +
+    '<p>对 PICO、标准、结局或检索式的任何实质更改都会改变 fingerprint。旧批准将被拒绝：胶囊不会自动代入新密钥。</p><hr>' +
+    '<h2>可用性</h2>' +
+    tbl(['平台', '状态'], [
+      ['<strong>OnSiteSeq Cloud</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00074">CAPS-2026-00074</a>，版本 <strong>0.1.0</strong>，cloud-amd64 已验证'],
+      ['Edge / Desktop', '尚未发布']
+    ]) +
+    '<p><a href="https://cloud.onsiteseq.io/pipelines">在 Cloud 运行</a> · <a href="https://gitverse.ru/onsiteseq/onsiteseq_review_plan">完整输入约定</a></p><hr>' +
+    '<h2>验证情况</h2>' +
+    '<p><strong>17 项必需测试无跳过</strong>，并调用真实 CLI。最终镜像在 A4H 上使用 <code>--network none</code> 分别执行两次 <code>check</code> 和 <code>lock</code>：稳定输出逐字节一致，独立校验程序重新计算了两个哈希。批准后修改 PICO 以及未闭合的 PubMed 括号均按预期返回 <code>invalid</code>/退出码 2。</p>' +
+    '<p>此外完成了真实 Cloud 冒烟测试：check → <code>needs_decision</code>，lock → <code>locked</code>，指标与合成真值一致。这是方案的计算性检查，<strong>不是综述的临床验证</strong>。</p>' +
+    '<p>RefCheck 不适用：胶囊不含 FASTA/GFF/GenBank、CDS 或生物学标志物。</p>';
+
   /* ── pubmed.search: reproducible PubMed snapshot (CAPS-2026-00075) ── */
   EN['/pubmed-search/'] =
     '<h1>PubMed search and reproducible snapshot (pubmed.search)</h1>' +
