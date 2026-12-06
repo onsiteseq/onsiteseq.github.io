@@ -4133,6 +4133,27 @@
     '<li>📄 <a href="https://www.internationalgenome.org/">1000 Genomes Project</a></li>' +
     '<li>📄 <a href="https://www.hagsc.org/hgdp/">HGDP — Human Genome Diversity Project</a></li></ul>';
 
+  /* ── review.plan: systematic review protocol (CAPS-2026-00074) ── */
+  EN['/review-plan/'] =
+    '<h1>Systematic review protocol (review.plan)</h1>' +
+    '<p><strong>Is the clinical question fixed before the search, and can any post-approval change be detected?</strong></p>' +
+    '<p>The <strong>review.plan 0.1.0</strong> utility capsule validates PICO/PICOS, eligibility criteria, outcomes, timepoints and an explicit PubMed strategy. It has two stages: <strong>check → human approval → lock</strong>.</p>' +
+    '<p>It does not make the clinical judgement, search or screen publications, extract outcomes, assess RoB 2/GRADE or run meta-analysis. <code>locked</code> means structural validation and hash-bound approval, not scientific validation or a digital signature. Research use only.</p><hr>' +
+    '<h2>What is checked</h2>' +
+    '<ul><li>Required fields, unique identifiers and strict JSON types;</li>' +
+    '<li>At least one include criterion, one exclusion and one primary outcome;</li>' +
+    '<li>Only <code>randomized_parallel_trial</code> in version 0.1.0;</li>' +
+    '<li>Outcome measures, timepoints, dates, source references and balanced PubMed quotes/parentheses;</li>' +
+    '<li>Relative paths without traversal or symlinks; the Cockpit override must be empty.</li></ul>' +
+    '<p>Balanced query syntax does not prove search sensitivity, specificity or completeness. The researcher remains responsible for the clinical question and eligibility criteria.</p><hr>' +
+    '<h2>Check and lock</h2>' +
+    '<p><strong>Check</strong> produces the normalized plan, PICO/eligibility/outcomes/search tables, an HTML report and <code>approval_candidate.json</code>. Its status is <code>needs_decision</code>; no review lock exists.</p>' +
+    '<p><strong>Lock</strong> requires human approval bound to the exact canonical plan fingerprint, with written resolutions for every warning. Any substantive change to PICO, criteria, outcomes or the query changes the fingerprint and invalidates the old approval. The capsule never substitutes a new key automatically.</p><hr>' +
+    '<h2>Availability and verification</h2>' +
+    '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00074">CAPS-2026-00074</a>, version <strong>0.1.0</strong>, cloud-amd64 verified. Edge and Desktop builds are not published.</p>' +
+    '<p><strong>17 required tests without skips</strong>, real CLI calls and final-image verification on A4H with <code>--network none</code>. Check and lock each ran twice with byte-identical stable outputs; an independent oracle recomputed both hashes. Stale approval and an unbalanced PubMed query returned invalid/exit 2. A real Cloud smoke also completed check → lock on a fully synthetic input.</p>' +
+    '<p>This is computational change control, not clinical validation. RefCheck is not applicable because the capsule contains no FASTA/GFF/GenBank, CDS or biological markers.</p>';
+
   /* ── RWE-ATT: external control arm (CAPS-2026-00046) ── */
   EN['/rwe-iptw/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +

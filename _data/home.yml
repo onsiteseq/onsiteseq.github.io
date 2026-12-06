@@ -63,6 +63,13 @@ project_entries:
     image: /assets/images/logo/icon_magnaporthe.svg
 
 clinstat_entries:
+  - title: Протокол систематического обзора (review.plan)
+    url: review-plan
+    accent: "#7c3aed"
+    caps: [CAPS-2026-00074]
+    desc: "PICO/PICOS, критерии отбора, исходы и PubMed-стратегия: структурная проверка, затем утверждение человека и hash-bound lock. Изменение плана после approval обнаруживается. Поиск и клиническая правильность не автоматизируются. Капсула CAPS-2026-00074."
+    image: /assets/images/logo/icon_itc.svg
+
   - title: Сравнение с внешней контрольной группой (RWE-ATT)
     url: rwe-iptw
     accent: "#0f766e"
