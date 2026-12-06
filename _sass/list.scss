@@ -5,6 +5,22 @@
   gap: 1.2em;
 }
 
+.site-nav--inner {
+  flex-wrap: wrap;
+
+  .horizontal-list {
+    flex: 1 1 460px;
+  }
+
+  .horizontal-list li {
+    margin-right: 0.7em;
+  }
+
+  .horizontal-list a {
+    white-space: nowrap;
+  }
+}
+
 .site-nav > a img,
 .site-nav > a > img {
   height: 60px !important;
