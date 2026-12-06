@@ -9292,6 +9292,7 @@
       'tuberculosis': ['Tuberculosis', 'Drug resistance and lineage determination of Mycobacterium tuberculosis. Cloud capsule CAPS-2026-00005.'],
       'rob2': ['RoB 2 — Risk of Bias in Randomized Trials', 'Result-specific RoB 2: two assessors, evidence-backed answers, IRPG algorithm, weighted kappa, consensus and rob_lock. Explicit ITC 0.3.0 crosswalk. No automatic answers or GRADE. Capsule CAPS-2026-00077.'],
       'pubmed-search': ['PubMed Search and Reproducible Snapshot', 'NCBI ESearch history and complete paginated EFetch: PMID/CSV/records, raw JSON/XML with SHA-256 and verified offline replay. Use a custom query or an approved review.plan. No screening or guarantee of clinical search completeness. Capsule CAPS-2026-00075.'],
+      'review-plan': ['Systematic Review Protocol (review.plan)', 'PICO/PICOS, eligibility criteria, outcomes and a PubMed strategy: structural checks, then human approval and a hash-bound lock. Changes after approval are detected. Literature search and clinical correctness are not automated. Capsule CAPS-2026-00074.'],
       'rwe-iptw':     ['Comparison with an External Control Arm (RWE-ATT)', 'A single-arm trial versus real-world therapy on individual patient data: IPTW-ATT, stop flags for the AI agent, outcomes only after a human approves the design. Moreau et al. 2024 profile (teclistamab). Capsule CAPS-2026-00046.'],
       'itc':          ['Meta-Analysis and Indirect Comparisons (ITC)', 'Evidence synthesis for HTA with human-approved data, verified rob_lock + crosswalk and low_rob_only sensitivity analysis. Capsule CAPS-2026-00076.'],
       'survival':     ['Survival Analysis (Kaplan–Meier, Cox, RMST)', 'Time to event in two groups on individual data: Kaplan–Meier curves, Cox with a proportional-hazards check, RMST up to a prespecified horizon. The plan comes before computation; the primary method is never swapped after the results. Capsule CAPS-2026-00067.'],
@@ -9325,6 +9326,8 @@
       'hlb': ['Citrus Huanglongbing (HLB)', 'Citrus greening — four-locus CLas/CLaf/CLam research panel with RefCheck and a real CLas control; CAPS-2026-00073, cloud-amd64 verified'],
       'sarscov2':     ['Coronavirus SARS-CoV-2', 'Variant (subtype) and antiviral drug resistance determination'],
       'helicobacter': ['Helicobacter pylori', 'Resistance and virulence profile (cagA/vacA) of H. pylori from a biopsy in one day — for personalised eradication therapy'],
+      'plasmodium': ['Malaria', 'P. falciparum resistance profiling (artemisinin and ACT partner drugs), species identification and hrp2/hrp3 deletion detection — verification of imported cases'],
+      'influenza': ['Influenza', 'Subtyping, genome-segment reassortment (antigenic shift) and antiviral resistance — influenza strain monitoring'],
       'staphylococcus': ['S. aureus (Staphylococcus)', 'MRSA/VRSA and full AMR profile determination — leading nosocomial pathogen. In the cloud, per isolate — capsule CAPS-2026-00026.'],
       'pneumoniae':   ['Pneumococcus (S. pneumoniae)', 'Mosaic pbp2x/pbp2b/pbp1a and cps-locus serotyping: vaccine escape (19A, 22F, 33F) and penicillin resistance that phenotype cannot predict. In the cloud, per isolate — capsule CAPS-2026-00026, serotype not covered.'],
       'pyogenes':     ['Group A Streptococcus (S. pyogenes)', 'emm-typing instead of Sanger, superantigens speA/speC/ssa and macrolide resistance (ermB/mefA) — from pharyngitis to necrotising fasciitis. In the cloud, per isolate — capsule CAPS-2026-00026, emm type not covered.'],
@@ -9374,7 +9377,7 @@
   };
 
   /* ════════════════════════════════════════════════════
-     HOME PAGE TRANSLATIONS — CHINESE (partial, falls back to EN)
+     HOME PAGE TRANSLATIONS — CHINESE
   ════════════════════════════════════════════════════ */
   var ZH_HOME = {
     tagline: 'AI 平台:管理容器化生物信息学分析流程,仅供研究使用 (RUO)。耐药标志物、病原体亚型鉴定等。数据完整性遵循 <a href="/gxp">ALCOA+</a> 原则。',
@@ -9415,9 +9418,12 @@
       'hlb': ['柑橘黄龙病 (HLB)', '柑橘"青果病" — 基于四个位点的 CLas/CLaf/CLam 研究性面板,含 RefCheck 与真实 CLas 对照;CAPS-2026-00073,cloud-amd64 已验证'],
       'tuberculosis': ['结核病', '结核分枝杆菌耐药性与谱系(基因型)鉴定。云端胶囊 CAPS-2026-00005。'],
       'helicobacter': ['幽门螺杆菌 (H. pylori)', '基于基因组的耐药与毒力谱分析,用于个体化根除治疗'],
+      'plasmodium': ['疟疾', '恶性疟原虫 (P. falciparum) 耐药谱（青蒿素及 ACT 联合疗法中的配套药物）、物种鉴定和 hrp2/hrp3 缺失检测 — 输入性病例核验'],
+      'influenza': ['流感', '亚型鉴定、基因组节段重配（抗原转变）及抗病毒药物耐药性 — 流感毒株监测'],
       'sarscov2': ['新型冠状病毒 SARS-CoV-2', '变异株(亚型)鉴定与抗病毒药物耐药性检测'],
       'rob2': ['RoB 2：随机试验偏倚风险', '按具体结果评估 RoB 2：两名评估者、带证据的回答、IRPG 算法、加权 kappa、共识和 rob_lock。与 ITC 0.3.0 明确映射。不自动回答，不评估 GRADE。胶囊 CAPS-2026-00077。'],
       'pubmed-search': ['PubMed 检索与可复现快照', 'NCBI ESearch 历史记录和完整分页 EFetch：PMID/CSV/records、带 SHA-256 的原始 JSON/XML 以及可验证的离线 replay。支持自定义检索式或已批准的 review.plan。不执行筛选，也不保证临床检索完整性。胶囊 CAPS-2026-00075。'],
+      'review-plan': ['系统综述方案 (review.plan)', 'PICO/PICOS、纳入排除标准、结局和 PubMed 检索策略：先进行结构检查，再由人工批准并生成哈希绑定锁。批准后的方案更改可被发现。不自动执行文献检索，也不自动核验临床正确性。胶囊 CAPS-2026-00074。'],
       'rwe-iptw': ['与外部对照组的比较 (RWE-ATT)', '基于个体患者数据比较单臂试验与真实世界治疗:IPTW-ATT、供 AI 智能体使用的停止标志,结局仅在人批准设计后计算。Moreau 等人 2024 年方案配置(特立妥单抗)。胶囊 CAPS-2026-00046。'],
       'itc': ['荟萃分析与间接比较 (ITC)', '用于卫生技术评估的证据综合：人工批准数据、可验证的 rob_lock + 交叉映射和 low_rob_only 敏感性分析。胶囊 CAPS-2026-00076。'],
       'survival': ['生存分析 (Kaplan–Meier、Cox、RMST)', '基于个体数据的两组事件发生时间:Kaplan–Meier 曲线、带比例风险检验的 Cox 模型、截至预设时间界限的 RMST。先定计划再计算;主要方法绝不根据结果替换。胶囊 CAPS-2026-00067。'],
