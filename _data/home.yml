@@ -63,6 +63,13 @@ project_entries:
     image: /assets/images/logo/icon_magnaporthe.svg
 
 clinstat_entries:
+  - title: Поиск PubMed и воспроизводимый снимок (pubmed.search)
+    url: pubmed-search
+    accent: "#0369a1"
+    caps: [CAPS-2026-00075]
+    desc: "NCBI ESearch history и полный постраничный EFetch: PMID/CSV/records, сырые JSON/XML с SHA-256 и проверяемый offline replay. Запрос — вручную или из утверждённого review.plan. Без скрининга и гарантии клинической полноты. Капсула CAPS-2026-00075."
+    image: /assets/images/logo/icon_itc.svg
+
   - title: Протокол систематического обзора (review.plan)
     url: review-plan
     accent: "#7c3aed"
