@@ -9592,9 +9592,9 @@
 
     /* Footer entries */
     Object.keys(H.footer).forEach(function (slug) {
-      ['a[href="/' + slug + '"]', 'a[href="' + slug + '"]'].forEach(function (sel) {
+      ['.footer-item a[href="/' + slug + '"]', '.footer-item a[href="' + slug + '"]'].forEach(function (sel) {
         document.querySelectorAll(sel).forEach(function (a) {
-          var item = a.closest('.footer-item') || a.parentElement;
+          var item = a.closest('.footer-item');
           a.textContent = H.footer[slug];
           if (item) {
             var p = item.querySelector('p');
