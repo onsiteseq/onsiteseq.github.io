@@ -4247,6 +4247,26 @@
     '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00077">CAPS-2026-00077</a>，版本 <strong>0.1.0</strong>，cloud-amd64 已验证。<strong>14/14 测试</strong>和<strong>48,946 种配置</strong>通过；最终 A4H 镜像通过重复离线 check/consensus 和 lock 不匹配拒绝。真实 Cloud check → consensus 生成有效锁。</p>' +
     '<p>CC BY 4.0 Zenodo 10590681 配置匹配 9/9 可评估域和 1/1 有效 overall。一个已发表输入问题被保留而非静默修复。六个 CapsBench 案例和严格评分器通过；未进行真实代理运行、独立临床验证或 VBA 比较。</p>';
 
+  /* ── rct.extract: verifiable RCT extraction (CAPS-2026-00078) ── */
+  EN['/rct-extract/'] =
+    '<h1>rct.extract — verifiable RCT data extraction</h1>' +
+    '<p><strong>rct.extract 0.1.0</strong> compares two independent extractors, checks source-backed aggregate RCT values and, after human consensus, exports ITC 0.3.0 files and result mappings for RoB 2.</p>' +
+    '<p>It does not automatically parse PDFs, screen publications, assess RoB/GRADE, verify quote truth or pool effects. Only confirmed randomized parallel-trial rows enter assessment. Research use only.</p><hr>' +
+    '<h2>Checks and lock</h2><ul><li>Contrast HR/OR/RR/IRR/MD/RD/SMD and binary/continuous arm data;</li>' +
+    '<li>CI arithmetic on log/linear scales, HR direction, events/n, mean/SD, multiarm completeness and duplicate populations;</li>' +
+    '<li>Two-extractor differences, complete resolved_by/resolution consensus and extract_lock.</li></ul>' +
+    '<p>Consensus exports <code>studies.csv</code>, <code>study_characteristics.csv</code>, <code>data_dictionary.yaml</code> and <code>result_map.csv</code>. ITC still requires its own analysis plan and human data approval. A lock detects changes, not clinical correctness or post-synthesis revision.</p>' +
+    '<h2>Availability and verification</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00078">CAPS-2026-00078</a>, version <strong>0.1.0</strong>, cloud-amd64 verified. 12 tests, repeated offline runs and 8/8 published Souto Filho PFS/OS rows passed. This is not independent clinical validation of extraction.</p>';
+  ZH['/rct-extract/'] =
+    '<h1>rct.extract：可验证的随机试验数据提取</h1>' +
+    '<p><strong>rct.extract 0.1.0</strong> 比较两名独立提取者，检查带来源的随机试验汇总值，并在人工共识后导出 ITC 0.3.0 文件及 RoB 2 结果映射。</p>' +
+    '<p>不自动解析 PDF，不筛选文献、不评估 RoB/GRADE、不验证引文真实性，也不合并效应。仅人工确认的随机平行试验记录进入评估。仅供研究使用。</p><hr>' +
+    '<h2>检查与锁定</h2><ul><li>比较型 HR/OR/RR/IRR/MD/RD/SMD 及二分类/连续型组数据；</li>' +
+    '<li>对数/线性尺度 CI、HR 方向、events/n、mean/SD、多臂完整性和重复人群；</li>' +
+    '<li>两名提取者差异、完整 resolved_by/resolution 共识和 extract_lock。</li></ul>' +
+    '<p>共识导出 studies.csv、study_characteristics.csv、data_dictionary.yaml 和 result_map.csv。ITC 仍需自己的分析计划和人工数据批准。锁用于发现变化，不证明临床正确性或合成后未修改。</p>' +
+    '<h2>可用性与验证</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00078">CAPS-2026-00078</a>，版本 <strong>0.1.0</strong>，cloud-amd64 已验证。12 项测试、重复离线运行及 8/8 已发表 Souto Filho PFS/OS 行通过。这不是独立临床提取验证。</p>';
+
   /* ── RWE-ATT: external control arm (CAPS-2026-00046) ── */
   EN['/rwe-iptw/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
@@ -9321,6 +9341,7 @@
       'cloud':        ['OnSiteSeq Cloud', 'Cockpit version for cloud providers. Available at cloud.onsiteseq.io. x86 architecture.'],
       'hiv':          ['HIV', 'HIV-1 drug resistance and subtype determination. Cloud capsules CAPS-2026-00033 (ONT) and CAPS-2026-00034 (Sanger).'],
       'tuberculosis': ['Tuberculosis', 'Drug resistance and lineage determination of Mycobacterium tuberculosis. Cloud capsule CAPS-2026-00005.'],
+      'rct-extract': ['Verifiable RCT Data Extraction', 'Two extractors, sources and human consensus: CI/HR/events/n/multiarm/duplicates, extract_lock and direct ITC 0.3.0 export plus RoB 2 result map. No automatic PDF parsing. Capsule CAPS-2026-00078.'],
       'rob2': ['RoB 2 — Risk of Bias in Randomized Trials', 'Result-specific RoB 2: two assessors, evidence-backed answers, IRPG algorithm, weighted kappa, consensus and rob_lock. Explicit ITC 0.3.0 crosswalk. No automatic answers or GRADE. Capsule CAPS-2026-00077.'],
       'pubmed-search': ['PubMed Search and Reproducible Snapshot', 'NCBI ESearch history and complete paginated EFetch: PMID/CSV/records, raw JSON/XML with SHA-256 and verified offline replay. Use a custom query or an approved review.plan. No screening or guarantee of clinical search completeness. Capsule CAPS-2026-00075.'],
       'review-plan': ['Systematic Review Protocol (review.plan)', 'PICO/PICOS, eligibility criteria, outcomes and a PubMed strategy: structural checks, then human approval and a hash-bound lock. Changes after approval are detected. Literature search and clinical correctness are not automated. Capsule CAPS-2026-00074.'],
@@ -9452,6 +9473,7 @@
       'plasmodium': ['疟疾', '恶性疟原虫 (P. falciparum) 耐药谱（青蒿素及 ACT 联合疗法中的配套药物）、物种鉴定和 hrp2/hrp3 缺失检测 — 输入性病例核验'],
       'influenza': ['流感', '亚型鉴定、基因组节段重配（抗原转变）及抗病毒药物耐药性 — 流感毒株监测'],
       'sarscov2': ['新型冠状病毒 SARS-CoV-2', '变异株(亚型)鉴定与抗病毒药物耐药性检测'],
+      'rct-extract': ['可验证的随机试验数据提取', '两名提取者、来源和人工共识：CI/HR/events/n/multiarm/重复人群、extract_lock、直接 ITC 0.3.0 导出及 RoB 2 结果映射。不自动解析 PDF。胶囊 CAPS-2026-00078。'],
       'rob2': ['RoB 2：随机试验偏倚风险', '按具体结果评估 RoB 2：两名评估者、带证据的回答、IRPG 算法、加权 kappa、共识和 rob_lock。与 ITC 0.3.0 明确映射。不自动回答，不评估 GRADE。胶囊 CAPS-2026-00077。'],
       'pubmed-search': ['PubMed 检索与可复现快照', 'NCBI ESearch 历史记录和完整分页 EFetch：PMID/CSV/records、带 SHA-256 的原始 JSON/XML 以及可验证的离线 replay。支持自定义检索式或已批准的 review.plan。不执行筛选，也不保证临床检索完整性。胶囊 CAPS-2026-00075。'],
       'review-plan': ['系统综述方案 (review.plan)', 'PICO/PICOS、纳入排除标准、结局和 PubMed 检索策略：先进行结构检查，再由人工批准并生成哈希绑定锁。批准后的方案更改可被发现。不自动执行文献检索，也不自动核验临床正确性。胶囊 CAPS-2026-00074。'],

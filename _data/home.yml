@@ -63,6 +63,13 @@ project_entries:
     image: /assets/images/logo/icon_magnaporthe.svg
 
 clinstat_entries:
+  - title: Проверяемая экстракция результатов РКИ (rct.extract)
+    url: rct-extract
+    accent: "#0f766e"
+    caps: [CAPS-2026-00078]
+    desc: "Два extractor-а, источники и человеческий консенсус: CI/HR/events/n/multiarm/duplicates, extract_lock и прямой экспорт ITC 0.3.0 + result map для RoB 2. Без автоматического PDF parsing. Капсула CAPS-2026-00078."
+    image: /assets/images/logo/icon_itc.svg
+
   - title: RoB 2 — риск систематической ошибки РКИ
     url: rob2
     accent: "#b45309"
