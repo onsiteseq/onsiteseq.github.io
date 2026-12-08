@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- target.evidence: источники, структурированная матрица и лекарственная мишень.
+       Схематическая иллюстрация, не график результатов; без знака доказанности или эффективности. -->
+  <g fill="none" stroke="#0f766e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 26 H38 V76 H28 M38 51 H48"/>
+    <path d="M28 51 H38 M69 30 V38"/>
+  </g>
+  <!-- Три документа-источника -->
+  <g fill="#f0fdfa" stroke="#134e4a" stroke-width="2" stroke-linejoin="round">
+    <path d="M12 17 H23 L28 22 V35 H12 Z"/>
+    <path d="M12 42 H23 L28 47 V60 H12 Z"/>
+    <path d="M12 67 H23 L28 72 V85 H12 Z"/>
+  </g>
+  <g fill="none" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M23 17 V22 H28 M16 26 H23 M16 30 H21"/>
+    <path d="M23 42 V47 H28 M16 51 H23 M16 55 H21"/>
+    <path d="M23 67 V72 H28 M16 76 H23 M16 80 H21"/>
+  </g>
+  <!-- Мишень: концентрические кольца, не галочка успешной валидации -->
+  <circle cx="69" cy="20" r="11" fill="#ccfbf1" stroke="#134e4a" stroke-width="2.2"/>
+  <circle cx="69" cy="20" r="5" fill="none" stroke="#0f766e" stroke-width="2"/>
+  <circle cx="69" cy="20" r="1.8" fill="#134e4a"/>
+  <!-- Матрица: три строки с привязкой к документам, без числовых оценок -->
+  <rect x="48" y="38" width="40" height="47" rx="4" fill="#f0fdfa" stroke="#134e4a" stroke-width="2.2"/>
+  <path d="M49 43 Q49 39 53 39 H83 Q87 39 87 43 V49 H49 Z" fill="#99f6e4"/>
+  <g fill="none" stroke="#0f766e" stroke-width="1.6" stroke-linecap="round">
+    <path d="M48 49 H88 M48 61 H88 M48 73 H88 M62 49 V85"/>
+    <path d="M53 55 H57 M68 55 H81 M53 67 H57 M68 67 H81 M53 79 H57 M68 79 H76"/>
+  </g>
+</svg>
