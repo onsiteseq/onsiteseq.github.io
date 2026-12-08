@@ -4361,6 +4361,34 @@
     '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00067">Capsule card in the OnSiteSeq Caps registry</a></li>' +
     '<li>📄 <a href="/rwe-iptw/">External control arm (RWE-ATT)</a> and <a href="/itc/">meta-analysis and indirect comparisons (ITC)</a> — sibling capsules in this section</li></ul>';
 
+  /* ── Diagnostic test accuracy meta-analysis (CAPS-2026-00080) ── */
+  EN['/diagnostic-accuracy/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
+    '<img src="/assets/images/logo/icon_diagnostic_accuracy.svg" alt="ROC space: studies, the HSROC curve and the summary point with its confidence region" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>Diagnostic Test Accuracy Meta-Analysis</h1>' +
+    '<p style="font-size:1.2em;color:#555">Pooled sensitivity and specificity from 2×2 tables of several studies — the plan is approved before any accuracy estimate is visible</p></div><hr>' +
+    '<h2>🧭 Why it matters</h2>' +
+    '<p>Decisions to adopt a test and health technology assessments rely on pooled accuracy from a systematic review. What gets tuned most often in such reviews is the threshold, the set of studies and the model. Different thresholds are pooled into one point, “inconvenient” studies with zero cells are dropped, the model is simplified when the prediction region looks too wide. PPV is computed from the share of diseased participants in case–control studies, although the design fixed that share. The capsule fixes the plan before computing and does not let it change after the results.</p><hr>' +
+    '<h2>🧬 How the capsule works</h2>' +
+    '<ul><li><strong>📥 Input:</strong> 2×2 tables from studies of one index test against one reference standard (TP, FP, FN, TN, threshold, design, QUADAS-2 rating), a data dictionary defining each cell, and an analysis plan: a summary point for a common threshold or a curve for differing ones, the model simplification ladder, prevalence scenarios with a source.</li>' +
+    '<li><strong>Stage 1 — check.</strong> Input, plan and dictionary; the evidence base: thresholds, designs, zero cells, risk of bias. No accuracy estimates. A human approves the plan and data.</li>' +
+    '<li><strong>Stage 2 — computation</strong>, only with the key of the approved data: the Reitsma / Chu–Cole bivariate model (lme4), a prespecified simplification ladder, a summary point with confidence and prediction regions or an HSROC curve, LR+, LR−, DOR. PPV/NPV only for prevalences from the plan.</li>' +
+    '<li><strong>📤 Output:</strong> <code>summary.json</code> for the AI agent, per-study accuracy with Clopper–Pearson intervals, and a research-use-only (RUO) HTML report.</li></ul>' +
+    '<p>Different thresholds are never pooled into one point. Studies with zero cells are not removed. A wide prediction region is a finding, not a reason to change the model. If the dictionary describes FP and FN the other way round, the analysis stops before any estimate.</p><hr>' +
+    '<h2>🔁 How it is validated</h2>' +
+    '<ul><li><strong>Independent implementation:</strong> exact marginal likelihood with adaptive Gauss–Hermite quadrature (Python) — 266 of 266 checks of a protocol fixed before the comparison.</li>' +
+    '<li><strong>Published meta-analyses:</strong> four open data sets (lymphangiography, MRI and CT in cervical cancer; telomerase in bladder cancer) against the published GLMM — 58 of 60 checks. Pooled Se/Sp match the published values. Two log-likelihood maxima differ by 0.007–0.009 with a tolerance of 0.006; the tolerance was not changed.</li>' +
+    '<li><strong>Simulation under a protocol fixed in advance:</strong> 56,000 replicates, 14 conditions, 4 to 20 studies. Confidence intervals with the Hartung–Knapp adjustment passed 27 of 28 checks (coverage 94.1–99.5%). The only failure is high heterogeneity with 20 studies, specificity 94.1%. So with 20 studies or fewer the intervals keep the <code>SMALL_K_CI_UNDERCOVERAGE</code> warning. The first version with ordinary Wald intervals failed the criterion (85.5–93.4%) and was not published.</li></ul><hr>' +
+    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00080">CAPS-2026-00080</a>') + '<hr>' +
+    '<h2>⚖️ What the capsule does not do</h2>' +
+    '<p>It does not extract 2×2 tables from papers or assess risk of bias — a human does that. It does not compare tests, run meta-regression, handle several thresholds from one study or an imperfect reference standard, or test for publication bias. It never picks a threshold, model or set of studies from the results and never substitutes a “typical” prevalence. Synthesis does not correct bias in primary studies. Research use only (RUO), not a recommendation to use the test and not a substitute for clinical judgement.</p><hr>' +
+    '<h2>🔬 Key sources</h2>' +
+    '<ul><li>📄 <a href="https://doi.org/10.1016/j.jclinepi.2005.02.022">Reitsma JB et al. Bivariate analysis of sensitivity and specificity produces informative summary measures in diagnostic reviews. J Clin Epidemiol. 2005;58:982–990</a></li>' +
+    '<li>📄 <a href="https://doi.org/10.1016/j.jclinepi.2006.06.011">Chu H, Cole SR. Bivariate meta-analysis of sensitivity and specificity with sparse data: a generalized linear mixed model approach. J Clin Epidemiol. 2006;59:1331–1332</a></li>' +
+    '<li>📄 <a href="https://doi.org/10.1093/biostatistics/kxl004">Harbord RM et al. A unification of models for meta-analysis of diagnostic accuracy studies. Biostatistics. 2007;8:239–251</a></li>' +
+    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00080">Capsule card in the OnSiteSeq Caps registry</a></li>' +
+    '<li>📄 <a href="/itc/">Meta-analysis and indirect comparisons (ITC)</a> and <a href="/survival/">survival analysis</a> — sibling capsules in this section</li></ul>';
+
   /* ── POST PAGES (layout: post — title handled by i18n-post-title) ── */
 
   /* ── ABOUT ── */
@@ -4660,6 +4688,39 @@
     '<li>📄 <a href="https://doi.org/10.1093/biomet/81.3.515">Grambsch PM, Therneau TM. Proportional hazards tests and diagnostics based on weighted residuals. Biometrika. 1994;81:515–526</a></li>' +
     '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00067">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
     '<li>📄 <a href="/rwe-iptw/">外部对照组 (RWE-ATT)</a> 与 <a href="/itc/">荟萃分析与间接比较 (ITC)</a> — 本栏目中的相邻胶囊</li></ul>';
+
+  /* ── 诊断试验准确性 Meta 分析 (CAPS-2026-00080) ── */
+  ZH['/diagnostic-accuracy/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
+    '<img src="/assets/images/logo/icon_diagnostic_accuracy.svg" alt="ROC 空间：各项研究、HSROC 曲线及带置信区域的汇总点" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>诊断试验准确性 Meta 分析</h1>' +
+    '<p style="font-size:1.2em;color:#555">基于多项研究 2×2 表的合并灵敏度和特异度 — 在看到任何准确性估计之前先批准分析计划</p></div><hr>' +
+    '<h2>🧭 为什么需要</h2>' +
+    '<p>是否采用某项检测以及卫生技术评估，都依赖系统评价中的合并准确性。此类评价中最常被“调整”的是阈值、纳入研究和模型：把不同阈值合并为一个点，剔除含零单元格的“不方便”研究，在预测区域显得过宽时简化模型。还有人用病例对照研究中的患病比例计算 PPV，而这一比例是由设计决定的。本胶囊在计算之前固定计划，不允许根据结果更改。</p><hr>' +
+    '<h2>🧬 胶囊如何工作</h2>' +
+    '<ul><li><strong>📥 输入：</strong>同一指标试验相对同一参考标准的各研究 2×2 表（TP、FP、FN、TN、阈值、设计、QUADAS-2 评级），定义每个单元格的数据字典，以及分析计划：统一阈值时为汇总点，阈值不同时为曲线，模型简化阶梯，带来源的患病率情景。</li>' +
+    '<li><strong>第一阶段 — 检查。</strong>输入、计划与字典；证据基础：阈值、设计、零单元格、偏倚风险。不给出准确性估计。计划和数据由人批准。</li>' +
+    '<li><strong>第二阶段 — 计算</strong>，仅凭已批准数据的密钥：Reitsma / Chu–Cole 双变量模型（lme4）、预先设定的简化阶梯、带置信区域和预测区域的汇总点或 HSROC 曲线、LR+、LR−、DOR。PPV/NPV 仅针对计划中的患病率。</li>' +
+    '<li><strong>📤 输出：</strong>供 AI 智能体使用的 <code>summary.json</code>、带 Clopper–Pearson 区间的各研究准确性，以及仅供研究使用（RUO）的 HTML 报告。</li></ul>' +
+    '<p>不同阈值绝不合并为一个点。含零单元格的研究不会被剔除。预测区域宽是一个结果，而不是更换模型的理由。若字典中 FP 和 FN 的定义颠倒，分析会在任何估计之前停止。</p><hr>' +
+    '<h2>🔁 如何验证</h2>' +
+    '<ul><li><strong>独立实现：</strong>采用自适应 Gauss–Hermite 求积的精确边际似然（Python）— 在比较前固定的方案中通过 266 项检查中的 266 项。</li>' +
+    '<li><strong>已发表的 Meta 分析：</strong>四个公开数据集（宫颈癌的淋巴管造影、MRI 和 CT；膀胱癌的端粒酶）与已发表的 GLMM 比较 — 60 项检查通过 58 项。合并 Se/Sp 与已发表值一致。两个对数似然最大值相差 0.007–0.009，容差为 0.006；容差未作更改。</li>' +
+    '<li><strong>按预先固定方案的模拟：</strong>56,000 次重复、14 种条件、4 至 20 项研究。采用 Hartung–Knapp 校正的置信区间通过 28 项检查中的 27 项（覆盖率 94.1–99.5%）。唯一未通过的是 20 项研究、高异质性下的特异度 94.1%。因此研究数不超过 20 时，区间保留 <code>SMALL_K_CI_UNDERCOVERAGE</code> 警告。使用普通 Wald 区间的第一版未达到标准（85.5–93.4%），未发布。</li></ul><hr>' +
+    '<h2>📊 产品可用性</h2>' +
+    tbl(['平台', '可用状态'], [
+      ['<strong>OnSiteSeq Cockpit Edge</strong>', '🔴 不提供'],
+      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🔴 不提供'],
+      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00080">CAPS-2026-00080</a>']
+    ]) + '<hr>' +
+    '<h2>⚖️ 胶囊不做什么</h2>' +
+    '<p>不从文献中提取 2×2 表，也不评估偏倚风险 — 这由人完成。不比较不同检测，不做 Meta 回归，不处理同一研究的多个阈值或不完美参考标准，不检验发表偏倚。绝不根据结果选择阈值、模型或纳入研究，也不代入“典型”患病率。综合分析不能纠正原始研究的偏倚。仅供研究使用（RUO），不构成使用该检测的建议，也不能替代临床判断。</p><hr>' +
+    '<h2>🔬 主要来源</h2>' +
+    '<ul><li>📄 <a href="https://doi.org/10.1016/j.jclinepi.2005.02.022">Reitsma JB et al. Bivariate analysis of sensitivity and specificity produces informative summary measures in diagnostic reviews. J Clin Epidemiol. 2005;58:982–990</a></li>' +
+    '<li>📄 <a href="https://doi.org/10.1016/j.jclinepi.2006.06.011">Chu H, Cole SR. Bivariate meta-analysis of sensitivity and specificity with sparse data: a generalized linear mixed model approach. J Clin Epidemiol. 2006;59:1331–1332</a></li>' +
+    '<li>📄 <a href="https://doi.org/10.1093/biostatistics/kxl004">Harbord RM et al. A unification of models for meta-analysis of diagnostic accuracy studies. Biostatistics. 2007;8:239–251</a></li>' +
+    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00080">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
+    '<li>📄 <a href="/itc/">荟萃分析与间接比较 (ITC)</a> 与 <a href="/survival/">生存分析</a> — 本栏目中的相邻胶囊</li></ul>';
 
   /* ── RWE-ATT 外部对照组 (CAPS-2026-00046) ── */
   ZH['/rwe-iptw/'] =
@@ -9348,6 +9409,7 @@
       'rwe-iptw':     ['Comparison with an External Control Arm (RWE-ATT)', 'A single-arm trial versus real-world therapy on individual patient data: IPTW-ATT, stop flags for the AI agent, outcomes only after a human approves the design. Moreau et al. 2024 profile (teclistamab). Capsule CAPS-2026-00046.'],
       'itc':          ['Meta-Analysis and Indirect Comparisons (ITC)', 'Evidence synthesis for HTA with human-approved data, verified rob_lock + crosswalk and low_rob_only sensitivity analysis. Capsule CAPS-2026-00076.'],
       'survival':     ['Survival Analysis (Kaplan–Meier, Cox, RMST)', 'Time to event in two groups on individual data: Kaplan–Meier curves, Cox with a proportional-hazards check, RMST up to a prespecified horizon. The plan comes before computation; the primary method is never swapped after the results. Capsule CAPS-2026-00067.'],
+      'diagnostic-accuracy': ['Diagnostic Test Accuracy Meta-Analysis', '2×2 tables from several studies → pooled sensitivity and specificity (Reitsma model), HSROC, prediction regions, LR and DOR. The plan comes before computation, different thresholds are never pooled, PPV only from a prevalence set in the plan. Capsule CAPS-2026-00080.'],
       'hpv':          ['Human Papillomavirus (HPV)', 'High-risk HPV genotyping, host-genome integration status and methylation triage for cervical cancer prevention — from the root cause to the key element of prevention'],
       'cdifficile':   ['C. difficile (Clostridia)', 'Drug resistance and toxigenicity determination of Clostridioides difficile — causative agent of antibiotic-associated colitis. In the cloud, per isolate — capsule CAPS-2026-00026, toxinotype not covered.'],
       'perfringens':  ['Gas Gangrene (C. perfringens)', 'Engine A 0.6.0: nanopore reads or a ready FASTA assembly, species by ANI, MLST and AMR. Toxinotype A–G requires reads; otherwise NO-CALL. Cloud capsule CAPS-2026-00066; RUO, gene absence not proven.'],
@@ -9480,6 +9542,7 @@
       'rwe-iptw': ['与外部对照组的比较 (RWE-ATT)', '基于个体患者数据比较单臂试验与真实世界治疗:IPTW-ATT、供 AI 智能体使用的停止标志,结局仅在人批准设计后计算。Moreau 等人 2024 年方案配置(特立妥单抗)。胶囊 CAPS-2026-00046。'],
       'itc': ['荟萃分析与间接比较 (ITC)', '用于卫生技术评估的证据综合：人工批准数据、可验证的 rob_lock + 交叉映射和 low_rob_only 敏感性分析。胶囊 CAPS-2026-00076。'],
       'survival': ['生存分析 (Kaplan–Meier、Cox、RMST)', '基于个体数据的两组事件发生时间:Kaplan–Meier 曲线、带比例风险检验的 Cox 模型、截至预设时间界限的 RMST。先定计划再计算;主要方法绝不根据结果替换。胶囊 CAPS-2026-00067。'],
+      'diagnostic-accuracy': ['诊断试验准确性 Meta 分析', '多项研究的 2×2 表 → 合并灵敏度和特异度（Reitsma 模型）、HSROC、预测区域、LR 和 DOR。先定计划再计算，不同阈值绝不合并，PPV 仅基于计划设定的患病率。胶囊 CAPS-2026-00080。'],
       'taxa-screen': ['物种筛查与混合信号', '单端/双端 FASTQ 或 FASTA：初步分类谱、预期生物、人类序列、未分类比例及对照。属信号不等于物种鉴定，read 比例不等于细胞比例。仅供研究。胶囊 CAPS-2026-00053。'],
       'longreads-qc': ['长读段质量控制', '长读段 → 按您声明的 chopper 过滤前后的产出、长度、N50 与名义 Q，并生成 NanoPlot。仪器须明确声明，且不提供任何阈值；不建立 Q 校准。可识别占位的恒定 Q。仅供研究。胶囊 CAPS-2026-00068。'],
       'assembly-audit': ['已完成细菌组装的审查', '细菌分离株 FASTA：碎片化、QUAST、CheckM2 完整度/模型污染度及可选读段支持。阈值、覆盖缺口、版本和哈希均明确。N50 不等于正确性；完整度高不能证明某个基因不存在。仅供研究。胶囊 CAPS-2026-00064。'],
