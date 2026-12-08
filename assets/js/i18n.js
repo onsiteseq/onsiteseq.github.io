@@ -9223,6 +9223,17 @@
     '<h2>可用性</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00064">CAPS-2026-00064</a>，版本 0.1.0，cloud-amd64 已验证。Edge / 独立 Desktop 构建未发布。<a href="https://cloud.onsiteseq.io/pipelines">在 Cloud 运行</a>。</p>' +
     '<h2>检查与输出</h2><p>最终离线镜像通过 39 项测试，无跳过；真实 QUAST/CheckM2/minimap2/samtools 场景、MAPQ/BQ、双端重叠、零覆盖碱基与 BED 坐标的独立 SAM 校验均通过；真实 RefCheck 0.3.0 在固定坐标夹具上得到 PASS/0 和故意错误的 MISMATCH/1（并非证明未知组装正确）。数据库损坏时返回 invalid/退出码 2。重复 clean 运行的 summary、HTML、FASTA、contig TSV 和 CheckM2 报告逐字节一致。 HTML、JSON、每 contig TSV、标准化 FASTA、QUAST/CheckM2 原始报告、低覆盖 BED、工具版本及知识和输入哈希。基于已知构造的计算验收，<b>不是生物学或临床验证</b>。</p>';
 
+  EN['/target-evidence/'] =
+    '<h1>Drug-target Evidence Matrix</h1><p>target.evidence 0.1.1 assembles manually curated claims for one target–disease pair with sources and context. Research use only.</p>' +
+    '<h2>Checks</h2><p>The capsule checks input structure, consistency of declared HGNC and MONDO IDs, file SHA-256 and selected upstream schemas and statuses. For PubMed records it checks that the stated PMID exists. Sources and claims are curated by a person; files from separate runs must be assembled manually. Summary checks do not bind a claim to an RNA-seq or enrichment table row.</p>' +
+    '<h2>Limits</h2><p>A hash verifies bytes against a supplied hash, not the authenticity or scientific accuracy of a source. Identifiers and ontology relations are not independently resolved. Expression and enrichment are associations, not proof of mechanism or causality. The capsule does not validate a target, prove drug efficacy or safety, or recommend treatment.</p>' +
+    '<h2>Availability and checks</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00082">CAPS-2026-00082</a>, 0.1.1, cloud-amd64: offline tests and a Cloud smoke run passed. No Edge or separate Desktop build. Thirty-three tests, negative controls, Snakemake and a published EGFR example provide computational acceptance, not biological or clinical validation. Version 0.1.0 was superseded after a Cloud resource-configuration failure, which remains recorded.</p>';
+  ZH['/target-evidence/'] =
+    '<h1>药物靶点证据矩阵</h1><p>target.evidence 0.1.1 为一个靶点—疾病组合汇总人工整理的断言、来源与上下文。仅供研究。</p>' +
+    '<h2>检查范围</h2><p>胶囊检查输入结构、声明的 HGNC 和 MONDO ID 一致性、文件 SHA-256 以及部分上游结果的格式和状态；对 PubMed 记录检查指定 PMID 是否存在。来源和断言由人工整理；不同运行的文件须手动汇集。summary 检查不建立断言与 RNA-seq 或富集结果表中某一行的对应关系。</p>' +
+    '<h2>限制</h2><p>哈希仅比较文件字节与所提供的哈希，不证明来源真实或科学解释正确。不独立核实标识符及本体关系。差异表达和富集是关联，不证明机制或因果性。胶囊不验证靶点，不证明药物有效或安全，也不推荐治疗。</p>' +
+    '<h2>可用性与检查</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00082">CAPS-2026-00082</a>，0.1.1，cloud-amd64：离线测试及 Cloud smoke 已通过。Edge 和独立 Desktop 版本未发布。33 项测试、负向对照、Snakemake 及一项已发表的 EGFR 示例属于计算验收，不是生物学或临床验证。0.1.0 因 Cloud 资源配置失败而被替代；失败记录保留。</p>';
+
   EN['/functional-enrichment/'] =
     '<h1>Functional Enrichment: ORA and GSEA</h1><p>functional.enrichment 0.1.0 tests whether a gene list or ranking is associated with membership in pinned gene sets: GO processes, Reactome pathways, Hallmark sets. Research use only: an association with a gene set is not a proven mechanism, causality or pathway activity.</p>' +
     '<h2>Three inputs</h2><p><b>Gene lists + explicit background → ORA</b> (one-sided hypergeometric). The background is a file and must contain every query gene; for RNA-seq it is the genes that could have been selected, not the whole genome. <b>Ranked table → GSEA</b> (fgsea preranked, signed or nonnegative score, at least 500 genes; the ranking is the background). <b><a href="/rnaseq-de/">rnaseq.de</a> output → ORA and/or GSEA</b>: up/down queries by declared thresholds, tested genes as background, Wald statistic as rank; Ensembl versions are stripped explicitly and logged. Every parameter is declared in the manifest; there are no hidden defaults.</p>' +
@@ -9386,6 +9397,7 @@
       'Главная': 'Home'
     },
     cards: {
+      'target-evidence': ['Drug-target Evidence Matrix', 'Manually curated evidence for one target–disease pair: input structure, IDs, source hashes and limited upstream contract checks. Does not establish source authenticity, claim accuracy, target validation or drug efficacy. Research use only. Capsule CAPS-2026-00082.'],
       'taxa-screen': ['Taxonomic Screening and Mixture Signals', 'FASTQ SE/PE or FASTA: preliminary taxonomic profile, expected organism, human material, unclassified fraction and controls. Genus evidence is not a species call; read fractions are not cell fractions. RUO. Capsule CAPS-2026-00053.'],
       'longreads-qc': ['Long-Read QC', 'Long reads → yield, lengths, N50 and nominal Q before and after the chopper filter you declare, plus NanoPlot. The instrument is declared explicitly and supplies no thresholds; Q calibration is not established. Placeholder constant Q is detected. RUO. Capsule CAPS-2026-00068.'],
       'assembly-audit': ['Finished Bacterial Assembly Audit', 'Bacterial isolate FASTA: fragmentation, QUAST, CheckM2 completeness/model contamination and optional read support. Explicit thresholds, coverage gaps, versions and hashes. N50 is not correctness; high completeness does not prove absence of a particular gene. RUO. Capsule CAPS-2026-00064.'],
@@ -9542,6 +9554,7 @@
       'rwe-iptw': ['与外部对照组的比较 (RWE-ATT)', '基于个体患者数据比较单臂试验与真实世界治疗:IPTW-ATT、供 AI 智能体使用的停止标志,结局仅在人批准设计后计算。Moreau 等人 2024 年方案配置(特立妥单抗)。胶囊 CAPS-2026-00046。'],
       'itc': ['荟萃分析与间接比较 (ITC)', '用于卫生技术评估的证据综合：人工批准数据、可验证的 rob_lock + 交叉映射和 low_rob_only 敏感性分析。胶囊 CAPS-2026-00076。'],
       'survival': ['生存分析 (Kaplan–Meier、Cox、RMST)', '基于个体数据的两组事件发生时间:Kaplan–Meier 曲线、带比例风险检验的 Cox 模型、截至预设时间界限的 RMST。先定计划再计算;主要方法绝不根据结果替换。胶囊 CAPS-2026-00067。'],
+      'target-evidence': ['药物靶点证据矩阵', '人工整理的单个靶点—疾病组合证据：检查输入结构、ID、来源哈希及部分上游格式。不证明来源真实、断言正确、靶点有效或药物疗效。仅供研究。胶囊 CAPS-2026-00082。'],
       'diagnostic-accuracy': ['诊断试验准确性 Meta 分析', '多项研究的 2×2 表 → 合并灵敏度和特异度（Reitsma 模型）、HSROC、预测区域、LR 和 DOR。先定计划再计算，不同阈值绝不合并，PPV 仅基于计划设定的患病率。胶囊 CAPS-2026-00080。'],
       'taxa-screen': ['物种筛查与混合信号', '单端/双端 FASTQ 或 FASTA：初步分类谱、预期生物、人类序列、未分类比例及对照。属信号不等于物种鉴定，read 比例不等于细胞比例。仅供研究。胶囊 CAPS-2026-00053。'],
       'longreads-qc': ['长读段质量控制', '长读段 → 按您声明的 chopper 过滤前后的产出、长度、N50 与名义 Q，并生成 NanoPlot。仪器须明确声明，且不提供任何阈值；不建立 Q 校准。可识别占位的恒定 Q。仅供研究。胶囊 CAPS-2026-00068。'],

@@ -120,6 +120,13 @@ clinstat_entries:
     image: /assets/images/logo/icon_diagnostic_accuracy.svg
 
 service_entries:
+  - title: Матрица свидетельств по лекарственной мишени
+    url: target-evidence
+    accent: "#0f766e"
+    caps: [CAPS-2026-00082]
+    desc: "Ручная матрица свидетельств по одной паре мишень — заболевание: проверка структуры, ID, источников и SHA-256, ограниченные проверки выходов соседних капсул. Не подтверждает подлинность или научную корректность источников, эффективность препарата и валидность мишени. RUO. Капсула CAPS-2026-00082."
+    image: /assets/images/logo/icon_cloud.svg
+
   - title: Контроль длинных прочтений
     url: longreads-qc
     accent: "#4d7c0f"
