@@ -20,6 +20,7 @@
   <url><loc>https://onsiteseq.io/contact/</loc></url>
   <url><loc>https://onsiteseq.io/cryptococcus/</loc></url>
   <url><loc>https://onsiteseq.io/desktop/</loc></url>
+  <url><loc>https://onsiteseq.io/diagnostic-accuracy/</loc></url>
   <url><loc>https://onsiteseq.io/ebv/</loc></url>
   <url><loc>https://onsiteseq.io/ecoli/</loc></url>
   <url><loc>https://onsiteseq.io/edge/</loc></url>
@@ -65,13 +66,17 @@
   <url><loc>https://onsiteseq.io/pneumoniae/</loc></url>
   <url><loc>https://onsiteseq.io/primers/</loc></url>
   <url><loc>https://onsiteseq.io/pseudomonas/</loc></url>
+  <url><loc>https://onsiteseq.io/pubmed-search/</loc></url>
   <url><loc>https://onsiteseq.io/pyogenes/</loc></url>
   <url><loc>https://onsiteseq.io/pythium/</loc></url>
+  <url><loc>https://onsiteseq.io/rct-extract/</loc></url>
   <url><loc>https://onsiteseq.io/refcheck/</loc></url>
   <url><loc>https://onsiteseq.io/reports/hiv/</loc></url>
   <url><loc>https://onsiteseq.io/reports/tub/</loc></url>
+  <url><loc>https://onsiteseq.io/review-plan/</loc></url>
   <url><loc>https://onsiteseq.io/rice/</loc></url>
   <url><loc>https://onsiteseq.io/rnaseq-de/</loc></url>
+  <url><loc>https://onsiteseq.io/rob2/</loc></url>
   <url><loc>https://onsiteseq.io/rwe-iptw/</loc></url>
   <url><loc>https://onsiteseq.io/sequence-align/</loc></url>
   <url><loc>https://onsiteseq.io/sequence-search/</loc></url>
