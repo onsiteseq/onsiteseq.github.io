@@ -4389,6 +4389,33 @@
     '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00080">Capsule card in the OnSiteSeq Caps registry</a></li>' +
     '<li>📄 <a href="/itc/">Meta-analysis and indirect comparisons (ITC)</a> and <a href="/survival/">survival analysis</a> — sibling capsules in this section</li></ul>';
 
+  /* ── km.reconstruct: pseudo-IPD from Kaplan–Meier curves (CAPS-2026-00083) ── */
+  EN['/km-reconstruct/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
+    '<img src="/assets/images/logo/icon_km_reconstruct.svg" alt="Two step Kaplan–Meier curves, digitized points on one of them and a row of the numbers-at-risk table" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>Pseudo-IPD from Kaplan–Meier Curves</h1>' +
+    '<p style="font-size:1.2em;color:#555">Reconstructing (time, event) data from a published curve and its risk table — checked against published values within tolerances fixed before the run</p></div><hr>' +
+    '<h2>🧭 Why it matters</h2>' +
+    '<p>Indirect comparisons, MAIC, survival extrapolation and checking other people\'s conclusions often need individual patient data, while the paper only has a Kaplan–Meier curve and a numbers-at-risk table. The Guyot 2012 algorithm reconstructs pseudo-IPD from them. A digitization error, swapped arm labels or tuned tolerances silently produce a “plausible” curve. The capsule checks the reconstruction against the published numbers and releases no data until a human approves the check.</p><hr>' +
+    '<h2>🧬 How the capsule works</h2>' +
+    '<ul><li><strong>📥 Input:</strong> digitized curve points (by one or two digitizers) with an explicit (0; 1) point, the numbers-at-risk table, published values (events, medians, landmark survival, HR with CI) with their location in the paper, and a plan: arms, numbers randomized, scale, time unit and tolerances.</li>' +
+    '<li><strong>Stage 1 — check.</strong> Guyot reconstruction, Kaplan–Meier curves, medians, Cox HR (Efron ties). Checks against published values: the curve where at least max(10; 10% n) remain at risk, the risk table, events, the median as the point (m; 0.5) on the curve, landmark survival, HR. Two digitizers are compared with each other. The HTML report overlays digitized and reconstructed curves. No pseudo-IPD are released.</li>' +
+    '<li><strong>Stage 2 — lock</strong>, only on human approval bound to the check fingerprint: <code>pseudo_ipd.csv</code> in the survival capsule format, a data dictionary marked “reconstructed”, and <code>recon_lock</code>.</li>' +
+    '<li><strong>📤 Output:</strong> <code>summary.json</code> for the AI agent, <code>fidelity.csv</code> per target, and a research-use-only (RUO) report.</li></ul>' +
+    '<p>Digitization is never fixed silently: negative time, no (0; 1) point, a rise of the curve beyond tolerance, a risk-table interval without points, or n(0) different from the number randomized stops the run. A published HR is preferred to the reconstructed one: an ITC row is released only when no HR was published.</p><hr>' +
+    '<h2>🔁 How it is validated</h2>' +
+    '<ul><li><strong>Reference implementation:</strong> pseudo-IPD identical to IPDfromKM 0.1.10 in 53 of 53 synthetic curves, HR identical to R survival (|Δ log HR| < 10⁻⁸). The only difference: a −1 event from rounding is set to zero with a flag instead of being kept silently.</li>' +
+    '<li><strong>Simulation with known truth</strong> under protocols fixed before the runs (three versions, all results kept). Version three: with 200 or more patients per arm, false blocks 0–4%, swapped arms caught in 100%, an inflated HR in 100%, a substituted median in 98–100%. With 60 per arm the gate rejects up to half of correct reconstructions, so arms below 200 carry the <code>SMALL_ARM_GATE_UNCONFIRMED</code> flag.</li>' +
+    '<li><strong>Published trial:</strong> Bonner 2006 (NEJM, cetuximab plus radiotherapy, locoregional control). The raw digitization was stopped (negative time); after three corrections recorded in advance, HR 0.717 vs the published 0.68, medians 14.8 and 25.4 months vs 14.9 and 24.4 — all targets within tolerance.</li></ul><hr>' +
+    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00083">CAPS-2026-00083</a>') + '<hr>' +
+    '<h2>⚖️ What the capsule does not do</h2>' +
+    '<p>It does not digitize images or read PDFs — a human prepares the points and the risk table. It does not extend the curve beyond the last digitized point. Pseudo-IPD are a reconstruction, not patient data: there are no covariates, so stratified or adjusted analyses are impossible. It never replaces a published HR with a reconstructed one. Research use only (RUO), not a substitute for analysing the original individual data.</p><hr>' +
+    '<h2>🔬 Key sources</h2>' +
+    '<ul><li>📄 <a href="https://doi.org/10.1186/1471-2288-12-9">Guyot P, Ades AE, Ouwens MJNM, Welton NJ. Enhanced secondary analysis of survival data: reconstructing the data from published Kaplan–Meier survival curves. BMC Med Res Methodol. 2012;12:9</a></li>' +
+    '<li>📄 <a href="https://doi.org/10.1186/s12874-021-01308-8">Liu N, Zhou Y, Lee JJ. IPDfromKM: reconstruct individual patient data from published Kaplan–Meier survival curves. BMC Med Res Methodol. 2021;21:111</a></li>' +
+    '<li>📄 <a href="https://doi.org/10.1056/NEJMoa053422">Bonner JA et al. Radiotherapy plus cetuximab for squamous-cell carcinoma of the head and neck. N Engl J Med. 2006;354:567–578</a></li>' +
+    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00083">Capsule card in the OnSiteSeq Caps registry</a></li>' +
+    '<li>📄 <a href="/survival/">Survival analysis</a>, <a href="/itc/">meta-analysis and indirect comparisons (ITC)</a> and <a href="/rct-extract/">RCT data extraction</a> — sibling capsules in this section</li></ul>';
   /* ── POST PAGES (layout: post — title handled by i18n-post-title) ── */
 
   /* ── ABOUT ── */
@@ -4722,6 +4749,38 @@
     '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00080">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
     '<li>📄 <a href="/itc/">荟萃分析与间接比较 (ITC)</a> 与 <a href="/survival/">生存分析</a> — 本栏目中的相邻胶囊</li></ul>';
 
+  /* ── 基于 Kaplan–Meier 曲线的伪个体数据 (CAPS-2026-00083) ── */
+  ZH['/km-reconstruct/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
+    '<img src="/assets/images/logo/icon_km_reconstruct.svg" alt="两条阶梯状 Kaplan–Meier 曲线、其中一条上的数字化点以及一行风险人数表" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>基于 Kaplan–Meier 曲线的伪个体数据</h1>' +
+    '<p style="font-size:1.2em;color:#555">根据已发表曲线和风险人数表重建（时间、事件）数据 — 在运行前固定的容差内与已发表值核对</p></div><hr>' +
+    '<h2>🧭 为什么需要</h2>' +
+    '<p>间接比较、MAIC、生存外推以及核查他人结论常常需要个体患者数据，而文献中只有 Kaplan–Meier 曲线和风险人数表。Guyot 2012 算法可据此重建伪个体数据。但数字化错误、组别标签互换或被“调整”的容差会悄无声息地产生一条“看似合理”的曲线。本胶囊将重建结果与已发表数字核对，在人工批准检查之前不发布数据。</p><hr>' +
+    '<h2>🧬 胶囊如何工作</h2>' +
+    '<ul><li><strong>📥 输入：</strong>由一名或两名数字化人员得到的曲线点（含明确的 (0; 1) 点）、风险人数表、带文中位置的已发表值（事件数、中位数、时间点生存率、带 CI 的 HR），以及分析计划：组别、随机化人数、刻度、时间单位和容差。</li>' +
+    '<li><strong>第一阶段 — 检查。</strong>Guyot 重建、Kaplan–Meier 曲线、中位数、Cox HR（Efron 结处理）。与已发表值核对：风险人数不少于 max(10; 10% n) 区间内的曲线、风险表、事件数、作为曲线上点 (m; 0.5) 的中位数、时间点生存率、HR。两名数字化人员的结果相互比较。HTML 报告叠加数字化曲线与重建曲线。不发布伪个体数据。</li>' +
+    '<li><strong>第二阶段 — lock</strong>，仅在与检查指纹绑定的人工批准之后：采用生存分析胶囊格式的 <code>pseudo_ipd.csv</code>、标记为“重建”的数据字典以及 <code>recon_lock</code>。</li>' +
+    '<li><strong>📤 输出：</strong>供 AI 智能体使用的 <code>summary.json</code>、逐项目标的 <code>fidelity.csv</code>，以及仅供研究使用（RUO）的报告。</li></ul>' +
+    '<p>数字化结果绝不会被悄悄修正：负时间、缺少 (0; 1) 点、曲线上升超过容差、风险表区间内没有点，或 n(0) 与随机化人数不符，都会停止运行。优先采用已发表的 HR 而非重建 HR：仅当未发表 HR 时才发布 ITC 行。</p><hr>' +
+    '<h2>🔁 如何验证</h2>' +
+    '<ul><li><strong>参照实现：</strong>在 53 条合成曲线中 53 条的伪个体数据与 IPDfromKM 0.1.10 完全一致，HR 与 R survival 一致（|Δ log HR| < 10⁻⁸）。唯一差异：舍入产生的 −1 事件被置零并标记，而不是悄悄保留。</li>' +
+    '<li><strong>已知真值的模拟</strong>，按运行前固定的方案进行（三个版本，全部结果保留）。第三版：每组 200 人及以上时，误阻断 0–4%，组别互换 100% 被发现，夸大的 HR 100% 被发现，被替换的中位数 98–100% 被发现。每组 60 人时门控会拒绝多达一半的正确重建，因此每组少于 200 人时带有 <code>SMALL_ARM_GATE_UNCONFIRMED</code> 标记。</li>' +
+    '<li><strong>已发表试验：</strong>Bonner 2006（NEJM，西妥昔单抗联合放疗，局部区域控制）。原始数字化被停止（负时间）；经过三项预先记录的修正后，HR 0.717 对比已发表的 0.68，中位数 14.8 和 25.4 个月对比 14.9 和 24.4 — 所有目标均在容差内。</li></ul><hr>' +
+    '<h2>📊 产品可用性</h2>' +
+    tbl(['平台', '可用状态'], [
+      ['<strong>OnSiteSeq Cockpit Edge</strong>', '🔴 不提供'],
+      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🔴 不提供'],
+      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00083">CAPS-2026-00083</a>']
+    ]) + '<hr>' +
+    '<h2>⚖️ 胶囊不做什么</h2>' +
+    '<p>不对图像进行数字化，也不读取 PDF — 曲线点和风险表由人准备。不将曲线延伸到最后一个数字化点之后。伪个体数据是重建结果而非患者数据：没有协变量，因此无法进行分层或校正分析。绝不以重建 HR 替代已发表 HR。仅供研究使用（RUO），不能替代对原始个体数据的分析。</p><hr>' +
+    '<h2>🔬 主要来源</h2>' +
+    '<ul><li>📄 <a href="https://doi.org/10.1186/1471-2288-12-9">Guyot P, Ades AE, Ouwens MJNM, Welton NJ. Enhanced secondary analysis of survival data: reconstructing the data from published Kaplan–Meier survival curves. BMC Med Res Methodol. 2012;12:9</a></li>' +
+    '<li>📄 <a href="https://doi.org/10.1186/s12874-021-01308-8">Liu N, Zhou Y, Lee JJ. IPDfromKM: reconstruct individual patient data from published Kaplan–Meier survival curves. BMC Med Res Methodol. 2021;21:111</a></li>' +
+    '<li>📄 <a href="https://doi.org/10.1056/NEJMoa053422">Bonner JA et al. Radiotherapy plus cetuximab for squamous-cell carcinoma of the head and neck. N Engl J Med. 2006;354:567–578</a></li>' +
+    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00083">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
+    '<li>📄 <a href="/survival/">生存分析</a>、<a href="/itc/">荟萃分析与间接比较 (ITC)</a> 与 <a href="/rct-extract/">随机试验数据提取</a> — 本栏目中的相邻胶囊</li></ul>';
   /* ── RWE-ATT 外部对照组 (CAPS-2026-00046) ── */
   ZH['/rwe-iptw/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
@@ -9422,6 +9481,7 @@
       'itc':          ['Meta-Analysis and Indirect Comparisons (ITC)', 'Evidence synthesis for HTA with human-approved data, verified rob_lock + crosswalk and low_rob_only sensitivity analysis. Capsule CAPS-2026-00076.'],
       'survival':     ['Survival Analysis (Kaplan–Meier, Cox, RMST)', 'Time to event in two groups on individual data: Kaplan–Meier curves, Cox with a proportional-hazards check, RMST up to a prespecified horizon. The plan comes before computation; the primary method is never swapped after the results. Capsule CAPS-2026-00067.'],
       'diagnostic-accuracy': ['Diagnostic Test Accuracy Meta-Analysis', '2×2 tables from several studies → pooled sensitivity and specificity (Reitsma model), HSROC, prediction regions, LR and DOR. The plan comes before computation, different thresholds are never pooled, PPV only from a prevalence set in the plan. Capsule CAPS-2026-00080.'],
+      'km-reconstruct': ['Pseudo-IPD from Kaplan–Meier Curves (km.reconstruct)', 'A published KM curve and risk table → pseudo individual data (Guyot 2012), checked against published medians, events, landmark survival and HR within tolerances from the plan. Data only after human approval; images are not digitized. Capsule CAPS-2026-00083.'],
       'hpv':          ['Human Papillomavirus (HPV)', 'High-risk HPV genotyping, host-genome integration status and methylation triage for cervical cancer prevention — from the root cause to the key element of prevention'],
       'cdifficile':   ['C. difficile (Clostridia)', 'Drug resistance and toxigenicity determination of Clostridioides difficile — causative agent of antibiotic-associated colitis. In the cloud, per isolate — capsule CAPS-2026-00026, toxinotype not covered.'],
       'perfringens':  ['Gas Gangrene (C. perfringens)', 'Engine A 0.6.0: nanopore reads or a ready FASTA assembly, species by ANI, MLST and AMR. Toxinotype A–G requires reads; otherwise NO-CALL. Cloud capsule CAPS-2026-00066; RUO, gene absence not proven.'],
@@ -9556,6 +9616,7 @@
       'survival': ['生存分析 (Kaplan–Meier、Cox、RMST)', '基于个体数据的两组事件发生时间:Kaplan–Meier 曲线、带比例风险检验的 Cox 模型、截至预设时间界限的 RMST。先定计划再计算;主要方法绝不根据结果替换。胶囊 CAPS-2026-00067。'],
       'target-evidence': ['药物靶点证据矩阵', '人工整理的单个靶点—疾病组合证据：检查输入结构、ID、来源哈希及部分上游格式。不证明来源真实、断言正确、靶点有效或药物疗效。仅供研究。胶囊 CAPS-2026-00082。'],
       'diagnostic-accuracy': ['诊断试验准确性 Meta 分析', '多项研究的 2×2 表 → 合并灵敏度和特异度（Reitsma 模型）、HSROC、预测区域、LR 和 DOR。先定计划再计算，不同阈值绝不合并，PPV 仅基于计划设定的患病率。胶囊 CAPS-2026-00080。'],
+      'km-reconstruct': ['基于 Kaplan–Meier 曲线的伪个体数据 (km.reconstruct)', '已发表的 KM 曲线和风险表 → 伪个体数据（Guyot 2012），在计划容差内与已发表的中位数、事件数、时间点生存率和 HR 核对。仅在人工批准后发布数据；不对图像进行数字化。胶囊 CAPS-2026-00083。'],
       'taxa-screen': ['物种筛查与混合信号', '单端/双端 FASTQ 或 FASTA：初步分类谱、预期生物、人类序列、未分类比例及对照。属信号不等于物种鉴定，read 比例不等于细胞比例。仅供研究。胶囊 CAPS-2026-00053。'],
       'longreads-qc': ['长读段质量控制', '长读段 → 按您声明的 chopper 过滤前后的产出、长度、N50 与名义 Q，并生成 NanoPlot。仪器须明确声明，且不提供任何阈值；不建立 Q 校准。可识别占位的恒定 Q。仅供研究。胶囊 CAPS-2026-00068。'],
       'assembly-audit': ['已完成细菌组装的审查', '细菌分离株 FASTA：碎片化、QUAST、CheckM2 完整度/模型污染度及可选读段支持。阈值、覆盖缺口、版本和哈希均明确。N50 不等于正确性；完整度高不能证明某个基因不存在。仅供研究。胶囊 CAPS-2026-00064。'],
