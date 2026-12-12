@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en" class="html" data-theme="dark"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>
+    
+      OnSiteSeq survival.extrapolate — экстраполяция выживаемости для ОТЗ
+    
+  </title>
+
+  <!-- Begin Jekyll SEO tag v2.7.3 -->
+<meta name="generator" content="Jekyll v4.2.2" />
+<meta property="og:title" content="OnSiteSeq survival.extrapolate — экстраполяция выживаемости для ОТЗ" />
+<meta name="author" content="Roman Gorbenko" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Мы верим, что в скором времени методы секвенирования на месте взятия образца станут такими же рутинными инструментальными методами, какими сейчас являются измерение температуры (термометр), измерение давления (тонометр), измерение сатурации крови (пульсоксиметр) или измерение уровня сахара (глюкометр). Чтобы этот момент наступил как можно скорее, мы разрабатываем программно-аппаратный комплекс OnSiteSeq, объединяющий в себе инновации нанопорового секвенирования, искусственного интеллекта и GPU-вычислений. Сегодня OnSiteSeq — исследовательская платформа (RUO): продукт не является медицинским изделием и не предназначен для диагностики. Также мы верим, что в дальнейшем секвенирование и анализ данных на месте окажут незаменимую помощь фермерам, криминалистам и будут применяться ещё во множестве других сфер. Есть идеи, в каких? OnSiteSeq — это открытая платформа, работающая по принципу биоинформатического маркетплейса. Добавить своё решение помогут руководство пользователя и руководство разработчика." />
+<meta property="og:description" content="Мы верим, что в скором времени методы секвенирования на месте взятия образца станут такими же рутинными инструментальными методами, какими сейчас являются измерение температуры (термометр), измерение давления (тонометр), измерение сатурации крови (пульсоксиметр) или измерение уровня сахара (глюкометр). Чтобы этот момент наступил как можно скорее, мы разрабатываем программно-аппаратный комплекс OnSiteSeq, объединяющий в себе инновации нанопорового секвенирования, искусственного интеллекта и GPU-вычислений. Сегодня OnSiteSeq — исследовательская платформа (RUO): продукт не является медицинским изделием и не предназначен для диагностики. Также мы верим, что в дальнейшем секвенирование и анализ данных на месте окажут незаменимую помощь фермерам, криминалистам и будут применяться ещё во множестве других сфер. Есть идеи, в каких? OnSiteSeq — это открытая платформа, работающая по принципу биоинформатического маркетплейса. Добавить своё решение помогут руководство пользователя и руководство разработчика." />
+<link rel="canonical" href="https://onsiteseq.io/survival-extrapolate/" />
+<meta property="og:url" content="https://onsiteseq.io/survival-extrapolate/" />
+<meta property="og:site_name" content="OnSiteSeq" />
+<meta property="og:image" content="https://soopr.xyz/images/card?url=https://onsiteseq.io/survival-extrapolate/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="og:image" content="https://soopr.xyz/images/card?url=https://onsiteseq.io/survival-extrapolate/" />
+<meta property="twitter:title" content="OnSiteSeq survival.extrapolate — экстраполяция выживаемости для ОТЗ" />
+<meta name="twitter:site" content="@gorbenkoteh" />
+<meta name="twitter:creator" content="@Roman Gorbenko" />
+<script type="application/ld+json">
+{"url":"https://onsiteseq.io/survival-extrapolate/","author":{"@type":"Person","name":"Roman Gorbenko"},"description":"Мы верим, что в скором времени методы секвенирования на месте взятия образца станут такими же рутинными инструментальными методами, какими сейчас являются измерение температуры (термометр), измерение давления (тонометр), измерение сатурации крови (пульсоксиметр) или измерение уровня сахара (глюкометр). Чтобы этот момент наступил как можно скорее, мы разрабатываем программно-аппаратный комплекс OnSiteSeq, объединяющий в себе инновации нанопорового секвенирования, искусственного интеллекта и GPU-вычислений. Сегодня OnSiteSeq — исследовательская платформа (RUO): продукт не является медицинским изделием и не предназначен для диагностики. Также мы верим, что в дальнейшем секвенирование и анализ данных на месте окажут незаменимую помощь фермерам, криминалистам и будут применяться ещё во множестве других сфер. Есть идеи, в каких? OnSiteSeq — это открытая платформа, работающая по принципу биоинформатического маркетплейса. Добавить своё решение помогут руководство пользователя и руководство разработчика.","@type":"WebPage","headline":"OnSiteSeq survival.extrapolate — экстраполяция выживаемости для ОТЗ","@context":"https://schema.org"}</script>
+<script async defer data-soopr-token="" src="https://sdk.soopr.co/soopr.js"  ></script>
+<!-- End Jekyll SEO tag -->
+
+  <link type="application/atom+xml" rel="alternate" href="https://onsiteseq.io/feed.xml" title="OnSiteSeq" />
+
+  <!-- Favicon -->
+  <!-- Маяк OnSiteSeq: SVG и 16–32 px — упрощённый силуэт, 48+ px — детальный -->
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon/favicon-16x16.png">
+  <link rel="manifest" href="/assets/images/favicon/site.webmanifest">
+  <link rel="mask-icon" href="/assets/images/favicon/safari-pinned-tab.svg" color="#14445c">
+  <link rel="shortcut icon" href="/assets/images/favicon/favicon.ico">
+  <meta name="msapplication-TileColor" content="#14445c">
+  <meta name="msapplication-config" content="/assets/images/favicon/browserconfig.xml">
+  <meta name="theme-color" content="#ffffff">
+  <!-- Favicon -->
+
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797104338" />
+  
+    <script type="text/javascript">
+  /* Тема: localStorage может быть недоступен (запрет данных сайта) и бросает
+     исключение — переключение тогда работает без запоминания. Кнопка
+     привязывается по готовности DOM, а не по load (тот ждёт все картинки). */
+  (function () {
+    function readTheme() { try { return localStorage.getItem('theme'); } catch (e) { return null; } }
+    function saveTheme(t) { try { localStorage.setItem('theme', t); } catch (e) { /* без запоминания */ } }
+
+    var saved = readTheme();
+    if (saved) document.documentElement.setAttribute('data-theme', saved);
+
+    function transition() {
+      document.documentElement.classList.add('transition');
+      window.setTimeout(function () { document.documentElement.classList.remove('transition'); }, 1000);
+    }
+
+    function bind() {
+      var button = document.querySelector('.theme-toggle');
+      if (!button) return;
+      button.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        transition();
+        document.documentElement.setAttribute('data-theme', next);
+        saveTheme(next);
+      });
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+    else bind();
+  })();
+</script>
+
+  
+
+<script type="text/javascript">
+function updateLogo() {
+  const logo = document.getElementById('theme-logo');
+  const currentTheme = document.documentElement.getAttribute('data-theme');
+  
+  if (currentTheme === 'dark') {
+    logo.src = '/assets/images/logo/logo_main_dark.gif';
+  } else {
+    logo.src = '/assets/images/logo/logo_main_white.gif';
+  }
+}
+
+// Обновляем логотип при загрузке страницы
+window.addEventListener('load', function() {
+  updateLogo();
+  
+  // Слушаем изменения темы
+  const observer = new MutationObserver(function(mutations) {
+    mutations.forEach(function(mutation) {
+      if (mutation.type === 'attributes' && mutation.attributeName === 'data-theme') {
+        updateLogo();
+      }
+    });
+  });
+  
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme']
+  });
+});
+</script>
+</head>
+<body>
+    <main class="page-content" aria-label="Content">
+      <div class="w">
+        <header class="site-header">
+  <nav class="site-nav site-nav--inner" style="display:flex; align-items:center; gap:0.7em;">
+    <a href="/" style="display:flex; align-items:center; flex-shrink:0; text-decoration:none;">
+      <img id="theme-logo" src="/assets/images/logo/logo_main_white.gif" alt="OnSiteSeq Logo" height="60" style="height:60px; width:auto; display:block;">
+    </a>
+    <ul class="horizontal-list">
+      <li><a href="/">Главная</a>&nbsp;&nbsp;</li>
+      <li><a href="/aboutonsiteseq">О платформе</a>&nbsp;&nbsp;</li>
+      <li><a href="/contact/">Контакты</a>&nbsp;&nbsp;</li>
+      <li><a href="https://cloud.onsiteseq.io" target="_blank" rel="noopener">Вход в Облако</a>&nbsp;&nbsp;</li>
+      <li><a href="https://caps.onsiteseq.io/" target="_blank" rel="noopener">Реестр капсул</a>&nbsp;&nbsp;</li>
+    </ul>
+    <button id="lang-toggle" title="Switch language / Переключить язык"
+      style="background:none;border:1px solid currentColor;border-radius:5px;cursor:pointer;font-size:0.78em;font-weight:700;letter-spacing:0.04em;padding:3px 9px;color:inherit;opacity:0.75;margin-left:0.3em;vertical-align:middle;white-space:nowrap;">
+      🌐 EN
+    </button>
+  </nav>
+  <div class="dashed"></div>
+</header>
+
+<div class="ruo-notice" id="i18n-ruo" role="note" style="margin:0 0 1.5rem;padding:0.6em 1em;border-left:4px solid #e0a100;background:rgba(224,161,0,0.12);border-radius:6px;font-size:0.9em;line-height:1.45;">
+  ⚠️ <strong>RUO — только для научных исследований.</strong> Не является медицинским изделием; не предназначено для диагностики, профилактики или выбора лечения.
+</div>
+
+<div id="i18n-content">
+<div class="product-header" style="text-align: center; margin-bottom: 2rem;">
+  <img src="/assets/images/logo/icon_survival_extrapolate.svg" alt="Ступенчатая кривая выживаемости до конца наблюдения, за ним пунктир прогноза с плато и полосой неопределённости, отклонённая модель и кривая населения сверху" style="max-height: 120px; margin-bottom: 1rem;" />
+  <h1>Экстраполяция выживаемости для ОТЗ</h1>
+  <p style="font-size: 1.2em; color: #555;">Прогноз за пределами наблюдения: диапазоны правдоподобия утверждает человек до подгонки, а без допустимой модели прогноз не выпускается</p>
+</div>
+
+<hr />
+
+<h2 id="-зачем-это-нужно">🧭 Зачем это нужно</h2>
+
+<p>Клиническое испытание длится несколько лет, а оценка технологий здравоохранения требует прогноза на десятилетия. Разные модели почти одинаково описывают наблюдаемый отрезок и резко расходятся за ним. Если выбирать по одному AIC или смотреть на кривые до того, как заданы критерии, прогноз легко подогнать. Капсула фиксирует критерии до подгонки и показывает, какие модели отклонены и почему.</p>
+
+<hr />
+
+<h2 id="-как-работает-капсула">🧬 Как работает капсула</h2>
+
+<ul>
+  <li><strong>📥 На входе:</strong> время и событие по каждому участнику (формат капсулы анализа выживаемости или псевдо-IPD), возраст и пол, план с моделями, горизонтом и диапазонами правдоподобия с источником, таблица смертности — своя или встроенная.</li>
+  <li><strong>Этап 1 — проверка.</strong> Кривая Каплана–Мейера, длительность наблюдения, ожидаемая выживаемость населения того же возраста и пола. Модели не подгоняются.</li>
+  <li><strong>Утверждение человеком.</strong> План привязан к отпечатку проверки: правка плана или данных делает утверждение недействительным.</li>
+  <li><strong>Этап 2 — подгонка.</strong> Шесть стандартных моделей, сплайны Ройстона–Пармара и модели излечения, в том числе Берксона–Гейджа, с фоновой смертностью. Базовый вариант — наименьший AIC среди моделей, прошедших критерии.</li>
+  <li><strong>📤 На выходе:</strong> <code class="language-plaintext highlighter-rouge">summary.json</code> для ИИ-агента, все модели с причинами отказа, кривые, параметры для вероятностного анализа, <code class="language-plaintext highlighter-rouge">extrap_lock</code> и отчёт (RUO).</li>
+</ul>
+
+<p>Если хотя бы в одной группе ни одна модель не прошла критерии, расчёт не выпускается. Модель излечения допускается, только если плато видно в самих данных.</p>
+
+<p><strong>Таблицы смертности России.</strong> Встроены 2022 и 2019 годы, возраст 0–100 лет. Однолетние значения выведены из сокращённой таблицы «Демографического ежегодника России 2023» и официальной однолетней таблицей Росстата не являются; капсула сообщает об этом флагом.</p>
+
+<hr />
+
+<h2 id="-как-проверена">🔁 Как проверена</h2>
+
+<ul>
+  <li><strong>Расчёт:</strong> все 19 моделей с фоновой смертностью и без неё сверены с независимой реализацией.</li>
+  <li><strong>Симуляция с известной истиной</strong> по протоколу, закреплённому до прогона (2100 прогонов): выполнены 55 из 59 определённых проверок, <strong>протокол не пройден</strong>. Главная неудача — ложное излечение: при самом широком допустимом диапазоне правдоподобия оно выпускалось в 10 % прогонов на данных без излечения.</li>
+  <li><strong>Реальное испытание E1684 (меланома):</strong> прогноз общей выживаемости по данным 1996 года отличается от кривых 2019 года не больше чем на 0,06 на 15 и 20 годах. Расчёт безрецидивной выживаемости капсула не выпустила: группа наблюдения чуть превысила допуск. Поэтому <strong>и этот протокол не пройден</strong>; допуск задним числом не менялся.</li>
+  <li><strong>Таблицы смертности:</strong> ожидаемая продолжительность жизни 2022 года — 67,58 и 77,78 года при опубликованных 67,57 и 77,77.</li>
+</ul>
+
+<hr />
+
+<h2 id="-доступность-продукта">📊 Доступность продукта</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Платформа</th>
+      <th style="text-align: left">Статус доступности</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><strong>OnSiteSeq Cockpit Edge</strong></td>
+      <td style="text-align: left">🔴 Не предусмотрено</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>OnSiteSeq Cockpit Desktop</strong></td>
+      <td style="text-align: left">🔴 Не предусмотрено</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>OnSiteSeq Cockpit Cloud</strong></td>
+      <td style="text-align: left">🟢 <strong>Доступно</strong> — капсула <a href="https://caps.onsiteseq.io/CAPS-2026-00087">CAPS-2026-00087</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h2 id="️-чего-капсула-не-делает">⚖️ Чего капсула не делает</h2>
+
+<p>Не оценивает эффект лечения: группы подгоняются независимо, и разность кривых за пределами наблюдения заявлять нельзя — на E1684 она оказалась завышена (0,11 при фактической 0,02). Не придумывает диапазоны правдоподобия за эксперта, не считает стоимость и QALY, не учитывает будущее изменение смертности, не содержит региональных таблиц. На зрелых данных с видимым плато она не точнее простого выбора по AIC. Исследовательский инструмент (RUO).</p>
+
+<hr />
+
+<h2 id="-ключевые-источники">🔬 Ключевые источники</h2>
+
+<ul>
+  <li>📄 <a href="https://doi.org/10.1080/01621459.1952.10501187">Berkson J, Gage RP. Survival curve for cancer patients following treatment. J Am Stat Assoc. 1952;47:501–515</a></li>
+  <li>📄 <a href="https://doi.org/10.1002/sim.1203">Royston P, Parmar MKB. Flexible parametric proportional-hazards and proportional-odds models for censored survival data. Stat Med. 2002;21:2175–2197</a></li>
+  <li>📄 <a href="https://doi.org/10.1177/0272989X12472398">Latimer NR. Survival analysis for economic evaluations alongside clinical trials — extrapolation with patient-level data. Med Decis Making. 2013;33:743–754</a></li>
+  <li>📄 <a href="https://doi.org/10.18637/jss.v070.i08">Jackson CH. flexsurv: a platform for parametric survival modeling in R. J Stat Softw. 2016;70(8)</a></li>
+  <li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00087">Карточка капсулы в реестре OnSiteSeq Caps</a></li>
+  <li>📄 <a href="/survival/">Анализ выживаемости</a> и <a href="/km-reconstruct/">псевдо-IPD по кривым Каплана–Мейера</a> — соседние капсулы раздела</li>
+</ul>
+
+</div>
+<script src="/assets/js/i18n.js?v=1797104338"></script>
+<script src="/assets/js/content-tables.js?v=1797104338"></script>
+
+        
+          <button title="Toggle Theme" class="theme-toggle">
+  <svg viewBox="0 0 32 32" width="24" height="24" fill="currentcolor">
+    <circle cx="16" cy="16" r="14" fill="none" stroke="currentcolor" stroke-width="4"></circle>
+    <path d="
+             M 16 0
+             A 16 16 0 0 0 16 32
+             z">
+    </path>
+  </svg>
+</button>
+
+        
+        <div class="credits" id="i18n-credits">
+          &copy;&nbsp;2026&nbsp;Роман Горбенко, OnSiteSeq<br>
+          AI medtech платформа для управления контейнеризованными биоинформатическими пайплайнами.<br>
+          Edge-платформа. Рабочее место. Облачные вычисления.<br>
+          Свидетельство о государственной регистрации программы для ЭВМ №&nbsp;2026680748.<br>
+          Проект начат в <a href="/mfti">МФТИ</a>, продолжен в аспирантуре <a href="/rnimu/">РНИМУ им. Н.И. Пирогова</a>.<br>
+          Получение разрешений и валидация в процессе. Текущий статус — RUO. Только для научных исследований. Не для диагностики.<br>
+          Проект — участник <a href="https://sociocenter.info/1000stratups" target="_blank" rel="noopener">топ-1000 университетских стартапов</a> и <a href="https://rsmu.ru/research/mcnt/proekty/budushchee-mediciny/akseleracionnaja-programma-budushchee-mediciny" target="_blank" rel="noopener">Акселерационной программы «Будущее медицины»</a>.
+        </div>
+      </div>
+    </main><script async defer src="https://sdk.soopr.co/soopr.js"></script></body>
+</html>
