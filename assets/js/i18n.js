@@ -4414,6 +4414,19 @@
     '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00087">Capsule card in the OnSiteSeq Caps registry</a></li>' +
     '<li>📄 <a href="/survival/">Survival analysis</a> and <a href="/km-reconstruct/">pseudo-IPD from Kaplan–Meier curves</a> — sibling capsules in this section</li></ul>';
 
+  /* ── instrument emulators (CAPS-2026-00089, CAPS-2026-00090) ── */
+  EN['/instrument-emulators/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
+    '<img src="/assets/images/logo/icon_instrument_emulators.svg" alt="A chromatogram with two peaks above a mass spectrum with several lines" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>HPLC and Mass Spectrometer Emulators</h1>' +
+    '<p style="font-size:1.2em;color:#555">Two virtual instruments that an AI agent operates over Physical MCP while a human approves every measurement</p></div><hr>' +
+    '<h2>🧭 Why it matters</h2><p>Before an agent is allowed near a real instrument, the working procedure has to be practised where a mistake costs nothing. The emulators behave like laboratory instruments: they have methods, limits, system suitability tests, controls and faults. <strong>The signal is calculated, it is not a measurement:</strong> no conclusions about real substances can be drawn from the results.</p><hr>' +
+    '<h2>🔬 Two instruments, two different questions</h2><ul><li><strong>The HPLC</strong> (diode-array detector) answers how many compounds are in the vial and in what proportion. It does not know what the compound is, so it passes a swapped but pure vial.</li><li><strong>The mass spectrometer</strong> (single quadrupole, direct injection, ESI+ and ESI−) answers whether the mass agrees with the stated formula and catches a swap. It does not measure purity or tell isomers apart.</li></ul><hr>' +
+    '<h2>🧬 How the work goes</h2><ul><li><strong>Plan.</strong> The agent builds a sequence: blank, system suitability, samples, controls. Fifteen checks assess the plan before anything happens.</li><li><strong>Approval.</strong> A human reads the plan and approves it. Exactly that plan is run: a different sample or method needs a new approval.</li><li><strong>Measurement.</strong> The executor rechecks the instrument, injects the samples and stops if a control fails.</li><li><strong>📤 Output:</strong> a decision for each sample, mzML files, a hash-chained journal and a record of all MCP calls.</li></ul><p><strong>Live lab.</strong> In Cloud both instruments stand on one bench right in the browser. You assemble a batch, grant approval, watch the signal and look for a hidden fault. You can connect your own agent; approval stays with you. The lab interface is in Russian for now.</p><hr>' +
+    '<h2>🔁 How they are validated</h2><ul><li><strong>Blind run</strong> on new compounds and batch numbers: the HPLC judged 274 of 276 samples correctly, the mass spectrometer 120 of 120. The same project generates both the signal and the answers, so this tests the procedure, not accuracy on real instruments.</li><li><strong>Reproducibility:</strong> the same plan yields the same bytes.</li><li><strong>Refusals:</strong> without approval, with a wrong plan hash or on an instrument that is not ready, the capsule does not measure.</li></ul><hr>' +
+    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsules <a href="https://caps.onsiteseq.io/CAPS-2026-00089">CAPS-2026-00089</a> (HPLC) and <a href="https://caps.onsiteseq.io/CAPS-2026-00090">CAPS-2026-00090</a> (mass spectrometer), <a href="https://cloud.onsiteseq.io/tools/hplc">live lab</a>') + '<hr>' +
+    '<h2>⚖️ What the emulators do not do</h2><p>They do not replace an instrument or describe real substances: retention time and spectrum, unless given, are derived from the formula by convention. The capsule records the approver’s name but does not verify identity. Inside the capsule the protocol is driven by a scripted client, not a language model. Research and training use only (RUO).</p>';
+
   /* ── km.reconstruct: pseudo-IPD from Kaplan–Meier curves (CAPS-2026-00083) ── */
   EN['/km-reconstruct/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
@@ -4798,6 +4811,19 @@
     '<li>📄 <a href="https://doi.org/10.18637/jss.v070.i08">Jackson CH. flexsurv: a platform for parametric survival modeling in R. J Stat Softw. 2016;70(8)</a></li>' +
     '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00087">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
     '<li>📄 <a href="/survival/">生存分析</a>和<a href="/km-reconstruct/">基于 Kaplan–Meier 曲线的伪个体数据</a>——本栏目的相关胶囊</li></ul>';
+
+  /* ── instrument emulators (CAPS-2026-00089, CAPS-2026-00090) ── */
+  ZH['/instrument-emulators/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
+    '<img src="/assets/images/logo/icon_instrument_emulators.svg" alt="带两个峰的色谱图，其下为由数条谱线组成的质谱图" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>液相色谱仪与质谱仪模拟器</h1>' +
+    '<p style="font-size:1.2em;color:#555">两台虚拟仪器：AI 智能体通过 Physical MCP 操作，每次测量由人批准</p></div><hr>' +
+    '<h2>🧭 为什么需要它</h2><p>在让智能体接触真实仪器之前，应先在出错没有代价的环境中演练工作流程。模拟器的行为与实验室仪器相似：有方法、限值、系统适用性测试、质控和故障。<strong>信号为计算所得，并非测量结果：</strong>不能据此对真实物质下结论。</p><hr>' +
+    '<h2>🔬 两台仪器，两个不同的问题</h2><ul><li><strong>液相色谱仪</strong>（二极管阵列检测器）回答样品瓶中有几种物质、各占多少。它不知道物质是什么，因此会放过被调换但纯净的样品瓶。</li><li><strong>质谱仪</strong>（单四极杆，直接进样，ESI+ 和 ESI−）回答质量是否与声明的分子式相符，并能发现调换。它不测量纯度，也不能区分异构体。</li></ul><hr>' +
+    '<h2>🧬 工作流程</h2><ul><li><strong>方案。</strong>智能体编制序列：空白、系统适用性、样品、质控。在任何操作之前，由十五项检查评估方案。</li><li><strong>批准。</strong>由人阅读并批准方案。只运行该方案：更换样品或方法需要重新批准。</li><li><strong>测量。</strong>执行器再次检查仪器，进样，并在质控未通过时停止。</li><li><strong>📤 输出：</strong>每个样品的判定、mzML 文件、带哈希链的日志以及全部 MCP 调用记录。</li></ul><p><strong>实时实验室。</strong>在 Cloud 中，两台仪器就在浏览器里的同一张实验台上。您组建批次、给予批准、观察信号并寻找隐藏的故障。可以连接自己的智能体，批准权仍在您手中。实验室界面目前仅提供俄语。</p><hr>' +
+    '<h2>🔁 如何验证</h2><ul><li><strong>盲测</strong>使用新的物质和批次编号：液相色谱仪在 276 个样品中正确判定 274 个，质谱仪为 120/120。信号和答案由同一项目生成，因此这检验的是流程，而不是在真实仪器上的准确性。</li><li><strong>可重复性：</strong>相同方案产生相同字节。</li><li><strong>拒绝：</strong>没有批准、方案哈希不符或仪器未就绪时，胶囊不进行测量。</li></ul><hr>' +
+    av('🔴 未计划', '🔴 未计划', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00089">CAPS-2026-00089</a> (液相色谱仪)和 <a href="https://caps.onsiteseq.io/CAPS-2026-00090">CAPS-2026-00090</a> (质谱仪)，<a href="https://cloud.onsiteseq.io/tools/hplc">实时实验室</a>') + '<hr>' +
+    '<h2>⚖️ 模拟器不做什么</h2><p>不能替代仪器，也不描述真实物质：若未指定，保留时间和光谱按约定由分子式推导。胶囊记录批准者姓名，但不核实身份。胶囊内部由脚本客户端而非语言模型执行协议。仅供研究和教学使用（RUO）。</p>';
 
   /* ── 基于 Kaplan–Meier 曲线的伪个体数据 (CAPS-2026-00083) ── */
   ZH['/km-reconstruct/'] =
@@ -9516,6 +9542,7 @@
       'sequence-search': ['Sequence Search and Locus Extraction', 'BLASTN/TBLASTN against assemblies or extraction by coordinates/GFF3: identity, query coverage, strand, locus and flanks. Partial, edge and identical observed loci are explicit. Similarity is not proof of function or resistance. RUO. Capsule CAPS-2026-00058.'],
       'refcheck': ['RefCheck: Catalogue–Reference Consistency', 'Explicit assertions, exact sequences and annotation: numbering, bases, codons, residues and snapshot integrity. Strict scoped verdict; missing checks cannot PASS. Selected core proved in Lean 4. No phenotype prediction. Capsule CAPS-2026-00055.'],
       'mapping-coverage': ['Mapping and Coverage Assessment', 'FASTQ or BAM/CRAM against a chosen reference: per-target depth and breadth, gaps and mapping uncertainty. No coverage does not establish gene absence. RUO. Capsule CAPS-2026-00052.'],
+      'instrument-emulators': ['HPLC and Mass Spectrometer Emulators', 'Two virtual instruments operated over Physical MCP: the agent plans, a human approves. The HPLC answers the purity question, the mass spectrometer the mass question. The signal is calculated, it is not a measurement. Capsules CAPS-2026-00089 and CAPS-2026-00090.'],
       'primers': ['Primer Designer', 'Primer3 candidates and panel auditing against uploaded genomes: isolate coverage, 3′ ends, off-target and cross-pair products. Research use only, not wet-lab validation. Capsule CAPS-2026-00051.'],
       'edge':         ['OnSiteSeq Edge', 'Autonomous hardware-software complex. On-site sequencing where samples are collected, in remote regions. Research use only (RUO). arm64 architecture, Nvidia Jetson AGX GPU.'],
       'agro':         ['OnSiteSeq Agro', 'Agricultural Edge configuration for research on plant and agricultural pathogens. Eleven directions have published AMD64 capsules; ARM64 builds for new panels and independent field validation remain ahead. RUO.'],
@@ -9678,6 +9705,7 @@
       'sequence-search': ['序列搜索与位点提取', 'BLASTN/TBLASTN 搜索组装或按坐标/GFF3 提取：一致性、查询覆盖、方向、位点及侧翼。明确标记部分、边缘及相同已观察位点。相似不证明功能或耐药性。仅供研究。胶囊 CAPS-2026-00058。'],
       'refcheck': ['RefCheck：目录与参考一致性', '明确断言、准确序列及注释：编号、碱基、密码子、残基和快照完整性。严格限定范围，缺失检查不能 PASS；部分核心已用 Lean 4 证明。不预测表型。胶囊 CAPS-2026-00055。'],
       'mapping-coverage': ['序列比对与覆盖度评估', '使用 FASTQ 或 BAM/CRAM 与选定参考，输出逐目标深度、覆盖广度、缺口及比对不确定性。无覆盖不等于基因缺失。仅供研究。胶囊 CAPS-2026-00052。'],
+      'instrument-emulators': ['液相色谱仪与质谱仪模拟器', '两台通过 Physical MCP 操作的虚拟仪器：智能体制定方案，由人批准。液相色谱仪回答纯度问题，质谱仪回答质量问题。信号为计算所得，并非测量结果。胶囊 CAPS-2026-00089 和 CAPS-2026-00090。'],
       'primers': ['引物设计器', 'Primer3 候选引物及上传基因组的面板审核：菌株覆盖、3′ 末端、脱靶和交叉引物产物。仅供研究，不替代湿实验验证。胶囊 CAPS-2026-00051。'],
       'hpv': ['人乳头瘤病毒 (HPV)', '高危型 HPV 基因分型、宿主基因组整合状态与甲基化分流,用于宫颈癌预防 — 从病因到预防的关键环节'],
       'gonorrhoeae': ['淋病 (淋病奈瑟菌)', '淋病奈瑟菌耐药性检测 — WHO 重点 AMR 病原体。云端按菌株分析:胶囊 CAPS-2026-00026。'],
