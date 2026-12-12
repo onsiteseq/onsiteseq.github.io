@@ -4389,6 +4389,45 @@
     '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00080">Capsule card in the OnSiteSeq Caps registry</a></li>' +
     '<li>📄 <a href="/itc/">Meta-analysis and indirect comparisons (ITC)</a> and <a href="/survival/">survival analysis</a> — sibling capsules in this section</li></ul>';
 
+  /* ── pk.nca: non-compartmental pharmacokinetic analysis (CAPS-2026-00093) ── */
+  EN['/pk-nca/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
+    '<img src="/assets/images/logo/icon_pk_nca.svg" alt="A concentration-time curve after a single oral dose, the area beneath it cut into trapezoids, the peak marked with a point, and the terminal part enclosed by the declared window with a straight fitted line" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>Non-Compartmental Pharmacokinetic Analysis</h1>' +
+    '<p style="font-size:1.2em;color:#555">The units, the rule for values below the limit of quantification and the rule that selects the terminal window are declared, not inferred — otherwise the input is refused</p></div><hr>' +
+    '<h2>🧭 Why it matters</h2>' +
+    '<p>An NCA calculation <strong>always returns a number</strong>. Swap the order of the samples, drop the pre-dose point, quietly substitute zero for &laquo;below the limit of quantification&raquo;, take the wrong terminal window — and the output is not a refusal but a tidy, plausible AUC that looks exactly like a correct one.</p>' +
+    '<p>This is not a quibble about presentation. A published NCA table can be reproduced only under the rule that produced it: Phoenix WinNonlin first takes consecutive declining sets and then the best adjusted R², while PKNCA and Pumas do it the other way round. Comparing lambda_z, half-life, AUCinf, clearance or volume of distribution computed under different rules is therefore <strong>invalid rather than approximate</strong>. The capsule requires the rules to be declared and carries them alongside the numbers.</p><hr>' +
+    '<h2>🧬 How the capsule works</h2>' +
+    '<ul><li><strong>📥 Input:</strong> one JSON document — administration, matrix, analyte role, time and concentration units, dose (mg/kg requires a declared weight), the rule for values below the limit of quantification, the rule for the terminal window, and the time-concentration pairs of each subject.</li>' +
+    '<li><strong>The input layer.</strong> Nothing is inferred from the data: an unknown field, a duplicate JSON key, a duplicate sampling time, a value outside the declared list — refusal with a named reason. Time is <strong>not converted</strong>; concentration is brought to mg/L exactly, every factor being a power of ten.</li>' +
+    '<li><strong>Exact integers.</strong> Times and concentrations are read as exact decimals and scaled to integers: the area is computed without division, in doubled form.</li>' +
+    '<li><strong>Checked against the proof.</strong> On every run the same area is computed by a binary built from the definition proved in Lean 4, then in exact rationals, and only then in double precision.</li>' +
+    '<li><strong>📤 Output:</strong> <code>summary.json</code> for the AI agent (declared units and rules, parameters, the terminal window with its adjusted R², withheld parameters with reasons, flags, limitations, the differential-check block) and an HTML report.</li></ul>' +
+    '<p><strong>The profile of this version is narrow and declared:</strong> a single extravascular dose, plasma, parent analyte. Intravenous routes, multiple dosing, steady state, urine, tissue matrices, metabolites and several analytes are refused <strong>by name</strong> — so that the caller learns the case exists and is not covered.</p><hr>' +
+    '<h2>🧱 Where it refuses, and where it computes</h2>' +
+    '<ul><li><strong>Refusal on data that contradicts the declared route.</strong> A single oral dose has an absorption phase, so the maximum cannot sit at the pre-dose point: that is either an intravenous profile with someone else\'s label or a dose that was never given. A naive calculation returns an area, a half-life and a clearance for such an input.</li>' +
+    '<li><strong>Refusal when every concentration is zero.</strong> The exact area is zero and every proved property holds for it — the arithmetic itself will not object, and there is nothing to appraise.</li>' +
+    '<li><strong>Withholding instead of approximation.</strong> A terminal phase shorter than three points, or a non-declining tail that has no half-life — the slope-dependent parameters are withheld with a stated reason. On a non-declining tail a naive implementation prints a <strong>negative</strong> half-life.</li>' +
+    '<li><strong>A flag rather than a refusal</strong> where the data are accepted but must be read with care: a pre-dose sample with a non-zero concentration (it enters the first trapezoid and is not zeroed), a peak at the earliest sample taken (Tmax is censored by the schedule, Cmax is a lower bound), a window taken from the document, a dose derived from body weight.</li></ul><hr>' +
+    '<h2>🔁 How it is validated</h2>' +
+    '<ul><li><strong>The proof.</strong> The <code>pkcore</code> package in Lean 4 (no mathlib, axioms audited at build time, not one <code>sorry</code>): five theorems about the exact trapezoid area. The <code>pk_twice_auc</code> binary is built from the very definition the theorems are about.</li>' +
+    '<li><strong>A differential check on every run.</strong> The proved binary → an exact mirror in integers and fractions (bit-identical integers, <strong>no tolerance</strong>) → double precision (tolerance 1e-12, justified: with 200 terms the accumulated error is about 2.2e-14). A disagreement <strong>stops the run</strong> and prints nothing: that is a defect in our code, not a bad input.</li>' +
+    '<li><strong>Deliberately wrong controls.</strong> One positive control derivable by hand without this code, and thirteen wrong ones, each of which must fail in a named way — including a replaced proved core. The controls were run against six mutations of the capsule; each was caught by the control meant for it.</li>' +
+    '<li><strong>Offline image acceptance:</strong> 14 of 14 controls and 138 tests inside the image, two runs with a byte-identical <code>summary.json</code>, and separate checks of the platform\'s own invocation and of a refused input.</li>' +
+    '<li><strong>An end-to-end cloud run:</strong> AUClast 56.1 and a half-life of 6.26096815038089 h — identical to the offline acceptance to the last digit; the check against the proved core ran there too. The input is synthetic, so this confirms packaging and reproducibility, not scientific validity.</li>' +
+    '<li><strong>An external reference from another vendor.</strong> Separately from acceptance, a comparison with a <strong>Phoenix WinNonlin 6.3/7.0</strong> export (shipped in the NonCompart package, 2018) is pinned for the Theoph dataset: eight parameters of subject 1, worst relative difference 7.1e-10, which is the rounding of the published values. That comparison <strong>needs the network</strong> and is not part of the offline image acceptance. Agreement means agreement <strong>with the Phoenix rule</strong>, not correctness as such, and nobody has re-run it on 8.x.</li></ul><hr>' +
+    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00093">CAPS-2026-00093</a>') + '<hr>' +
+    '<h2>⚖️ What the capsule does not do</h2>' +
+    '<p>The proofs are about the <strong>exact</strong> trapezoid arithmetic, and the check is about the implementation agreeing with that arithmetic. Neither says that the measurements are right, that the units were declared correctly, that the sampling schedule was adequate, that the terminal-window rule suits these data, or that extrapolation to infinity is admissible. No conclusion about exposure, efficacy, safety or dose follows from an area, and the capsule computes no dosing recommendation. Bioequivalence, group-level statistics, modelling and simulation are outside it. For rules that substitute something for values below the limit of quantification there is no external reference at all — neither Theoph nor Indometh contains a single such value, and the capsule says so with a flag. Research use only (RUO).</p><hr>' +
+    '<h2>🔬 Key sources</h2>' +
+    '<ul><li>📄 <a href="https://raw.githubusercontent.com/wch/r-source/trunk/src/library/datasets/data/Theoph.R">The Theoph dataset (oral theophylline, 12 subjects) in the R sources</a> — the concentrations; provenance: Boeckmann, Sheiner &amp; Beal, <em>NONMEM Users Guide Part V</em> (1994), study by R. Upton</li>' +
+    '<li>📄 <a href="https://cran.r-project.org/package=NonCompart">The NonCompart package on CRAN</a> — the published parameter values, a Phoenix WinNonlin 6.3/7.0 export (Certara, 2018)</li>' +
+    '<li>📄 <a href="https://cran.r-project.org/package=PKNCA">The PKNCA package on CRAN</a> — a different terminal-window rule: best fit first, then the declining filter</li>' +
+    '<li>📄 <a href="https://lean-lang.org/">Lean 4 — the language and proof assistant the PKCore kernel is written in</a></li>' +
+    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00093">Capsule card in the OnSiteSeq Caps registry</a></li>' +
+    '<li>📄 <a href="/target-evidence/">Drug-target evidence matrix</a> and <a href="/survival/">survival analysis</a> — sibling capsules in this section</li></ul>';
+
   /* ── survival.extrapolate: survival extrapolation for HTA (CAPS-2026-00087) ── */
   EN['/survival-extrapolate/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
@@ -4786,6 +4825,45 @@
     '<li>📄 <a href="https://doi.org/10.1093/biostatistics/kxl004">Harbord RM et al. A unification of models for meta-analysis of diagnostic accuracy studies. Biostatistics. 2007;8:239–251</a></li>' +
     '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00080">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
     '<li>📄 <a href="/itc/">荟萃分析与间接比较 (ITC)</a> 与 <a href="/survival/">生存分析</a> — 本栏目中的相邻胶囊</li></ul>';
+
+  /* ── 非房室药代动力学分析 (CAPS-2026-00093) ── */
+  ZH['/pk-nca/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
+    '<img src="/assets/images/logo/icon_pk_nca.svg" alt="单次口服给药后的浓度-时间曲线，曲线下面积被切分为梯形，峰值以圆点标出，末端区段由声明的窗口框住并带有拟合直线" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>非房室药代动力学分析</h1>' +
+    '<p style="font-size:1.2em;color:#555">单位、低于定量下限值的处理规则以及末端窗口的选择规则均须声明，而非由数据推断；否则输入被拒绝</p></div><hr>' +
+    '<h2>🧭 为什么需要它</h2>' +
+    '<p>非房室分析<strong>总会给出一个数字</strong>。采样顺序颠倒、丢掉给药前的点、把&laquo;低于定量下限&raquo;悄悄替换为零、取错末端窗口——输出的不是拒绝，而是一个整齐可信、外观与正确结果无异的 AUC。</p>' +
+    '<p>这不是表述上的挑剔：已发表的非房室分析表只能在产生它的那条规则下复现。Phoenix WinNonlin 先取连续下降的点集，再选校正 R² 最优者；PKNCA 与 Pumas 的顺序相反。因此，用不同规则算出的 lambda_z、半衰期、AUCinf、清除率或分布容积相互比较是<strong>无效的，而不是近似的</strong>。本胶囊要求把规则声明出来，并让规则与数字一同输出。</p><hr>' +
+    '<h2>🧬 胶囊如何工作</h2>' +
+    '<ul><li><strong>📥 输入：</strong>一个 JSON 文档——给药途径、基质、分析物角色、时间与浓度单位、剂量（mg/kg 需声明体重）、低于定量下限值的处理规则、末端窗口规则，以及每位受试者的时间-浓度数据对。</li>' +
+    '<li><strong>输入层。</strong>不从数据推断任何内容：未知字段、重复的 JSON 键、重复的采样时间、超出声明列表的取值——均以明确原因拒绝。时间<strong>不做换算</strong>；浓度精确折算为 mg/L（所有因子均为十的幂）。</li>' +
+    '<li><strong>精确整数。</strong>时间与浓度按精确十进制读入并按比例化为整数：面积以加倍形式计算，完全不做除法。</li>' +
+    '<li><strong>与证明核对。</strong>每次运行都用由 Lean 4 中已证明定义编译出的二进制程序计算同一面积，再用精确有理数计算，最后才用双精度。</li>' +
+    '<li><strong>📤 输出：</strong>供 AI 智能体使用的 <code>summary.json</code>（声明的单位与规则、各项参数、末端窗口及其校正 R²、被扣留的参数及原因、标志、局限、差分核对区块）以及 HTML 报告。</li></ul>' +
+    '<p><strong>本版本的适用范围窄且明确：</strong>单次血管外（口服）给药、血浆、母体药物。静脉给药、多次给药、稳态、尿液、组织基质、代谢物与多分析物均<strong>按名称拒绝</strong>——以便调用方知道该情形存在且未被覆盖。</p><hr>' +
+    '<h2>🧱 何时拒绝，何时计算</h2>' +
+    '<ul><li><strong>数据与所声明给药途径矛盾时拒绝。</strong>单次口服存在吸收相，因此最大值不可能落在给药前的点上：那要么是贴错标签的静脉给药曲线，要么是根本没有给药。对这种输入，朴素算法照样会给出面积、半衰期和清除率。</li>' +
+    '<li><strong>所有浓度为零时拒绝。</strong>精确面积为零，所有已证明性质都成立——算术本身不会反对，但没有可评价的曲线。</li>' +
+    '<li><strong>扣留而非近似。</strong>峰后不足三个点，或末端不下降因而没有半衰期——依赖斜率的参数会被扣留并给出原因。对不下降的末端，朴素实现会打印<strong>负</strong>半衰期。</li>' +
+    '<li><strong>标志而非拒绝</strong>——数据被接受但须谨慎解读的情形：给药前浓度不为零的样本（它计入第一个梯形，不被归零）、峰值落在最早采样点（Tmax 被采样计划截断，Cmax 只是下界）、来自文档的窗口、由体重推导的剂量。</li></ul><hr>' +
+    '<h2>🔁 如何验证</h2>' +
+    '<ul><li><strong>证明。</strong>Lean 4 的 <code>pkcore</code> 包（不依赖 mathlib，构建时审计公理，无任何 <code>sorry</code>）：关于精确梯形面积的五条定理。<code>pk_twice_auc</code> 二进制程序正是由这些定理所针对的定义编译而成。</li>' +
+    '<li><strong>每次运行都做差分核对。</strong>已证明的二进制 → 整数与分数的精确镜像（逐位相同的整数，<strong>不设容差</strong>）→ 双精度（容差 1e-12，有据可依：200 个加项时累积误差约 2.2e-14）。一旦不一致便<strong>中止运行</strong>且不打印任何结果：这是我们代码的缺陷，而非输入的问题。</li>' +
+    '<li><strong>故意出错的对照。</strong>一个无需本代码即可手算的阳性对照，以及十三个错误对照，每个都必须以指定方式失败——其中包括被替换的已证明内核。对照已针对胶囊的六处变异运行；每一处都被对应的对照捕获。</li>' +
+    '<li><strong>离线镜像验收：</strong>镜像内 14 个对照全部通过、138 项测试全部通过，两次运行得到逐字节相同的 <code>summary.json</code>，并单独检验了平台自身的调用方式与被拒绝的输入。</li>' +
+    '<li><strong>云端端到端运行：</strong>AUClast 56.1、半衰期 6.26096815038089 小时——与离线验收完全一致到最后一位；与已证明内核的核对在云端同样执行。输入为合成数据，因此这验证的是封装与可复现性，而非科学正确性。</li>' +
+    '<li><strong>来自其他厂商的外部参照。</strong>在验收之外，还固定了与 <strong>Phoenix WinNonlin 6.3/7.0</strong> 导出结果（随 NonCompart 包发布，2018）在 Theoph 数据集上的比对：受试者 1 的八项参数，最大相对偏差 7.1e-10，即已发表数值的舍入。该比对<strong>需要联网</strong>，不属于离线镜像验收。一致意味着与<strong>Phoenix 规则</strong>一致，而非正确性本身；也无人在 8.x 版本上重跑过。</li></ul><hr>' +
+    av('🔴 未计划', '🔴 未计划', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00093">CAPS-2026-00093</a>') + '<hr>' +
+    '<h2>⚖️ 胶囊不做什么</h2>' +
+    '<p>证明针对的是<strong>精确</strong>梯形算术，核对针对的是实现与该算术的一致性。两者都不说明测量是否正确、单位是否声明无误、采样计划是否充分、末端窗口规则是否适合这些数据，以及向无穷外推是否可行。由面积推不出关于暴露、疗效、安全性或剂量的结论，胶囊也不给出给药建议。生物等效性、组间统计、建模与模拟均不在其内。对于以某值替代低于定量下限的各种规则，根本不存在外部参照——Theoph 与 Indometh 中都没有任何这类数值，胶囊会以标志说明这一点。仅供研究使用（RUO）。</p><hr>' +
+    '<h2>🔬 主要来源</h2>' +
+    '<ul><li>📄 <a href="https://raw.githubusercontent.com/wch/r-source/trunk/src/library/datasets/data/Theoph.R">R 源码中的 Theoph 数据集（口服茶碱，12 名受试者）</a>——浓度数据；来源：Boeckmann、Sheiner 与 Beal，<em>NONMEM Users Guide Part V</em>（1994），R. Upton 的研究</li>' +
+    '<li>📄 <a href="https://cran.r-project.org/package=NonCompart">CRAN 上的 NonCompart 包</a>——已发表的参数值，Phoenix WinNonlin 6.3/7.0 导出结果（Certara，2018）</li>' +
+    '<li>📄 <a href="https://cran.r-project.org/package=PKNCA">CRAN 上的 PKNCA 包</a>——不同的末端窗口规则：先取最优拟合，再按下降筛选</li>' +
+    '<li>📄 <a href="https://lean-lang.org/">Lean 4——编写 PKCore 内核所用的语言与证明助手</a></li>' +
+    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00093">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
+    '<li>📄 <a href="/target-evidence/">药物靶点证据矩阵</a>与<a href="/survival/">生存分析</a>——本栏目中的相邻胶囊</li></ul>';
 
   /* ── survival.extrapolate: survival extrapolation for HTA (CAPS-2026-00087) ── */
   ZH['/survival-extrapolate/'] =
@@ -9532,6 +9610,7 @@
       'Главная': 'Home'
     },
     cards: {
+      'pk-nca': ['Non-Compartmental Pharmacokinetic Analysis', 'AUC, Cmax, Tmax, half-life, clearance and volume of distribution from a concentration-time curve after a single oral dose. The units, the rule for values below the limit of quantification and the rule for the terminal window are declared, not inferred: comparing numbers computed under different rules is invalid. The exact arithmetic is proved in Lean 4, and the implementation is checked against the proved core on every run. Capsule CAPS-2026-00093.'],
       'target-evidence': ['Drug-target Evidence Matrix', 'Manually curated evidence for one target–disease pair: input structure, IDs, source hashes and limited upstream contract checks. Does not establish source authenticity, claim accuracy, target validation or drug efficacy. Research use only. Capsule CAPS-2026-00082.'],
       'taxa-screen': ['Taxonomic Screening and Mixture Signals', 'FASTQ SE/PE or FASTA: preliminary taxonomic profile, expected organism, human material, unclassified fraction and controls. Genus evidence is not a species call; read fractions are not cell fractions. RUO. Capsule CAPS-2026-00053.'],
       'longreads-qc': ['Long-Read QC', 'Long reads → yield, lengths, N50 and nominal Q before and after the chopper filter you declare, plus NanoPlot. The instrument is declared explicitly and supplies no thresholds; Q calibration is not established. Placeholder constant Q is detected. RUO. Capsule CAPS-2026-00068.'],
@@ -9692,6 +9771,7 @@
       'rwe-iptw': ['与外部对照组的比较 (RWE-ATT)', '基于个体患者数据比较单臂试验与真实世界治疗:IPTW-ATT、供 AI 智能体使用的停止标志,结局仅在人批准设计后计算。Moreau 等人 2024 年方案配置(特立妥单抗)。胶囊 CAPS-2026-00046。'],
       'itc': ['荟萃分析与间接比较 (ITC)', '用于卫生技术评估的证据综合：人工批准数据、可验证的 rob_lock + 交叉映射和 low_rob_only 敏感性分析。胶囊 CAPS-2026-00076。'],
       'survival': ['生存分析 (Kaplan–Meier、Cox、RMST)', '基于个体数据的两组事件发生时间:Kaplan–Meier 曲线、带比例风险检验的 Cox 模型、截至预设时间界限的 RMST。先定计划再计算;主要方法绝不根据结果替换。胶囊 CAPS-2026-00067。'],
+      'pk-nca': ['非房室药代动力学分析', '由单次口服给药的浓度-时间曲线给出 AUC、Cmax、Tmax、半衰期、清除率与分布容积。单位、低于定量下限值的处理规则与末端窗口规则均须声明而非推断：用不同规则算出的数字相互比较是无效的。精确算术已在 Lean 4 中证明，实现每次运行都与已证明的内核核对。胶囊 CAPS-2026-00093。'],
       'target-evidence': ['药物靶点证据矩阵', '人工整理的单个靶点—疾病组合证据：检查输入结构、ID、来源哈希及部分上游格式。不证明来源真实、断言正确、靶点有效或药物疗效。仅供研究。胶囊 CAPS-2026-00082。'],
       'diagnostic-accuracy': ['诊断试验准确性 Meta 分析', '多项研究的 2×2 表 → 合并灵敏度和特异度（Reitsma 模型）、HSROC、预测区域、LR 和 DOR。先定计划再计算，不同阈值绝不合并，PPV 仅基于计划设定的患病率。胶囊 CAPS-2026-00080。'],
       'survival-extrapolate': ['用于卫生技术评估的生存外推 (survival.extrapolate)', '随访期之后的生存预测：标准模型、样条以及结合背景死亡率的 Berkson–Gage 治愈模型。合理范围在拟合前由人工批准；没有可接受的模型则不发布预测。不估计组间差异。胶囊 CAPS-2026-00087。'],
