@@ -4509,7 +4509,7 @@
     '<li>📄 <a href="https://www.inchi-trust.org/">InChI — the IUPAC International Chemical Identifier</a> — version 1.07.3; it is the library that computes the keys</li>' +
     '<li>📄 <a href="https://lean-lang.org/">Lean 4 — the language and proof assistant the LibCheck kernel is written in</a></li>' +
     '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00094">Capsule card in the OnSiteSeq Caps registry</a></li>' +
-    '<li>📄 <a href="/pk-nca/">Non-compartmental pharmacokinetic analysis</a> and <a href="/mechanism-chain/">a mechanistic claim link by link</a> — sibling capsules in this section</li></ul>';
+    '<li>📄 <a href="/instrument-emulators/">HPLC and mass spectrometer emulators</a> and <a href="/refcheck/">RefCheck, catalogue–reference consistency</a> — sibling tools in this section</li></ul>';
 
   /* ── survival.extrapolate: survival extrapolation for HTA (CAPS-2026-00087) ── */
   EN['/survival-extrapolate/'] =
@@ -5029,7 +5029,7 @@
     '<li>📄 <a href="https://www.inchi-trust.org/">InChI——IUPAC 国际化学标识符</a>——1.07.3 版；键正是由该库计算</li>' +
     '<li>📄 <a href="https://lean-lang.org/">Lean 4——编写 LibCheck 内核所用的语言与证明助手</a></li>' +
     '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00094">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
-    '<li>📄 <a href="/pk-nca/">非房室药代动力学分析</a>与<a href="/mechanism-chain/">逐环节拆解机制主张</a>——本栏目中的相邻胶囊</li></ul>';
+    '<li>📄 <a href="/instrument-emulators/">液相色谱仪与质谱仪模拟器</a>与<a href="/refcheck/">RefCheck：目录与参考一致性</a>——本栏目中的相邻工具</li></ul>';
 
   /* ── survival.extrapolate: survival extrapolation for HTA (CAPS-2026-00087) ── */
   ZH['/survival-extrapolate/'] =
