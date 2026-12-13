@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<!-- evidence.grade (CAPS-2026-00098): лес-график с линией порога, ниже — четыре ступени определённости,
+     из которых засчитаны три. Без подложки: её даёт карточка. -->
+<rect x="10" y="8" width="80" height="50" rx="5" fill="#f7fee7" stroke="#3f6212" stroke-width="2.5"/>
+<path d="M36 14 V52" stroke="#3f6212" stroke-width="2"/>
+<path d="M50 14 V52" stroke="#b45309" stroke-width="2.2" stroke-dasharray="4 3"/>
+<g stroke="#65a30d" stroke-width="2.4" stroke-linecap="round"><path d="M44 19 H74"/><path d="M30 28 H64"/><path d="M47 37 H82"/></g>
+<g fill="#4d7c0f"><rect x="55" y="15" width="8" height="8"/><rect x="44" y="25" width="6" height="6"/><rect x="61" y="34" width="6" height="6"/></g>
+<path d="M52 48 L60 43.5 L70 48 L60 52.5 Z" fill="#1a2e05"/>
+<path d="M50 58 V66" stroke="#4d7c0f" stroke-width="2.4"/>
+<g stroke="#3f6212" stroke-width="2.6"><circle cx="19" cy="78" r="9" fill="#a3e635"/><circle cx="40" cy="78" r="9" fill="#a3e635"/><circle cx="61" cy="78" r="9" fill="#a3e635"/><circle cx="82" cy="78" r="9" fill="#ffffff"/></g>
+<path d="M19 72.5 V83.5 M13.5 78 H24.5 M40 72.5 V83.5 M34.5 78 H45.5 M61 72.5 V83.5 M55.5 78 H66.5" stroke="#3f6212" stroke-width="2.8" stroke-linecap="round"/>
+</svg>
