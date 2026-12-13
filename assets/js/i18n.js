@@ -4642,6 +4642,56 @@
     '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00093">Capsule card in the OnSiteSeq Caps registry</a></li>' +
     '<li>📄 <a href="/target-evidence/">Drug-target evidence matrix</a> and <a href="/survival/">survival analysis</a> — sibling capsules in this section</li></ul>';
 
+  /* ── pk.bioequivalence: average bioequivalence under declared conventions (CAPS-2026-00099) ── */
+  EN['/pk-bioequivalence/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
+    '<img src="/assets/images/logo/icon_pk_bioequivalence.svg" alt="A geometric mean ratio and a 90% confidence interval against the 0.80-1.25 acceptance range: the lower bound inside the limits, the upper bound outside, the tail of the interval drawn in red" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>Average Bioequivalence under Declared Conventions</h1>' +
+    '<p style="font-size:1.2em;color:#555">The model is the human\'s choice: over the same data two declared models give opposite conclusions, and one interaction term is all that separates them</p></div><hr>' +
+    '<h2>🧭 Why it matters</h2>' +
+    '<p>A bioequivalence conclusion is <strong>not a property of the data</strong>. It is a property of the pair &laquo;data + declared model&raquo;, and the second half decides no less than the first.</p>' +
+    '<p>Here is what that means in practice. In the open-access paper of Bae &amp; Kang (2017) a single crossover study — 91 observations, 47 subjects, Cmax — is analysed twelve ways. Two models running over <strong>the same observations</strong> give:</p>' +
+    '<table><thead><tr><th>Model</th><th>Ratio</th><th>90% CI</th><th>Conclusion at 0.80-1.25</th></tr></thead><tbody>' +
+    '<tr><td>3A</td><td>1.15711</td><td>0.99480 – 1.34591</td><td>🔴 <strong>not equivalent</strong></td></tr>' +
+    '<tr><td>3B</td><td>1.01507</td><td>0.91159 – 1.13029</td><td>🟢 equivalent</td></tr></tbody></table>' +
+    '<p>What separates them is <strong>one interaction term</strong>, insignificant by the paper\'s own test (p = 0.1387). From the number alone the two analyses are indistinguishable: both look equally careful, both come with a confidence interval, both can be presented as the result.</p>' +
+    '<p>And there is a second trap, deeper than the first. Both models pass the <strong>one-sided</strong> test: in model 3A the lower bound of 0.99480 lies inside the limit of 0.80. A report carrying only that would read as proof of equivalence — in both cases. The capsule names the one-sided conclusion in a <strong>separate block</strong> and never reports it as equivalence, because its weakness is not a convention but a proved fact.</p><hr>' +
+    '<h2>🧬 How the capsule works</h2>' +
+    '<ul><li><strong>📥 Input:</strong> one JSON document — the endpoint, the logarithmic transform, the acceptance limits, the significance level, the fixed-effects model, the factors the least-squares mean is averaged over, the rule for subjects who missed a period, and the observations with sequence, period, treatment and value.</li>' +
+    '<li><strong>The input layer.</strong> Nothing is inferred from the data. No model named — refusal. No averaging rule declared where treatment is crossed with a covariate — refusal: the treatment coefficient and the treatment least-squares mean are then <strong>different quantities</strong>. The limits have no default: 0.80-1.25 is not substituted, it is a regulatory decision. An unknown key is refused as a likely typo in a needed one.</li>' +
+    '<li><strong>Measurements are integers</strong> with a declared scale. A decimal literal is refused: the exact arithmetic the output is checked against needs an exact input, and a literal does not say how many digits were measured.</li>' +
+    '<li><strong>Estimability is settled by refutation.</strong> Where the treatment difference is not estimable the capsule does not report that it &laquo;does not differ from zero&raquo; — it <strong>exhibits a null-space vector of the design</strong> that the contrast is not orthogonal to. That is stronger than &laquo;no way was found&raquo;: it means no weights estimate the contrast under any common denominator.</li>' +
+    '<li><strong>📤 Output:</strong> <code>summary.json</code> for the AI agent (the conclusion, the ratio, the interval, the limits, the degrees of freedom, the one-sided conclusion separately, a design summary, every declared rule, the differential-check block, flags and ten limitations) and an HTML report.</li></ul>' +
+    '<p><strong>The profile of this version is declared:</strong> a crossover or parallel design, fixed effects. <strong>Replicate</strong> designs, reference-scaled limits (RSABE), mixed models with a subject-by-formulation term and variance components through REML are refused <strong>by name</strong> — a fixed-effects calculation on such a design answers a different question while looking like an answer to this one.</p><hr>' +
+    '<h2>🧱 Where it refuses, and where it computes</h2>' +
+    '<ul><li><strong>Refusal when the difference is not estimable.</strong> One arm instead of two; a crossover design where every subject sits in one sequence while the model carries a period term (treatment is aliased with period); an empty treatment column. On every such input a naive calculation returns a plausible interval.</li>' +
+    '<li><strong>Refusal on reversed limits</strong> — with no computation at all: it is proved that under such limits there is no conclusion for any data whatsoever.</li>' +
+    '<li><strong>Refusal on zeros and values below the limit of quantification:</strong> the logarithm does not exist, and a substitution rule is a decision with literature behind it, which the capsule does not take.</li>' +
+    '<li><strong>A flag rather than a refusal</strong> where a number does come out but must be read with care: a single sequence without a period term (the number carries the whole period effect inside it), zero residual variance (an interval of zero width — a property of the fit, not evidence about the formulations), limits that are not mutually reciprocal such as 80-120% (on the log scale they are asymmetric), a bound exactly on an acceptance limit, the declared handling of incomplete subjects.</li>' +
+    '<li><strong>A dedicated flag for the main trap:</strong> <code>ONE_SIDED_CONCLUSION_WOULD_PASS</code> — the one-sided test passes where there is no bioequivalence.</li></ul><hr>' +
+    '<h2>🔁 How it is validated</h2>' +
+    '<ul><li><strong>The proof.</strong> The <code>becore</code> package in Lean 4 (no mathlib, <code>decide</code> rather than <code>native_decide</code>, the axiom audit at build time limited to <code>propext</code> and <code>Quot.sound</code>, twelve of the 28 theorems depending on no axiom at all, not one <code>sorry</code>): the confidence-interval conclusion and the two-one-sided-tests conclusion are <strong>one statement</strong> for any data and any scale; the one-sided conclusion is strictly weaker, and a witness is exhibited; under reversed limits there is never a conclusion; invariance of the estimate to the unit of measurement is <strong>equivalent</strong> to the contrast weights summing to zero; an estimable contrast is orthogonal to the null space of the design.</li>' +
+    '<li><strong>Three layers on every run.</strong> The proved binaries → a sixty-digit recomputation (exact fractions, <strong>no tolerance</strong>) → double precision. The tolerance is <strong>derived</strong>, not taken as a constant: terms × machine epsilon × the <strong>measured</strong> condition number of the sum. The estimate is a sum whose terms almost entirely cancel, so a fixed tolerance would either pass everything or reject honest data. A disagreement <strong>stops the run</strong> and prints no quantity at all.</li>' +
+    '<li><strong>Deliberately wrong controls.</strong> Twenty of them: one positive control derivable by hand without this code, fourteen refusals, two disagreements with a replaced proved core. The key pair is <strong>the same data</strong> against 80-125% and against 80-120%: the conclusion flips, the measurements do not change.</li>' +
+    '<li><strong>An independent recomputation of the reference.</strong> Written before the capsule, sharing not a line with it, standard library only, needing no network — which is why it is part of the acceptance <strong>inside the image</strong> and pins four published intervals to the last printed digit, including two models that do not appear in the capsule\'s examples.</li>' +
+    '<li><strong>Offline image acceptance:</strong> 20 of 20 controls and 69 tests inside the image, two runs with a byte-identical <code>summary.json</code>, and separate checks of the platform\'s own invocation and of a refused input.</li>' +
+    '<li><strong>An end-to-end cloud run:</strong> model 3A, <code>not_equivalent</code>, 1.15711 at 0.99480-1.34591 with 38 degrees of freedom — and the cloud run\'s <code>summary.json</code> came out <strong>byte-identical</strong> to a local run of the same document on another machine. The input is the published reference, so this confirms packaging and reproducibility, not scientific validity.</li>' +
+    '<li><strong>A trap in the reference itself.</strong> The first transcription of Table 1 did not agree with the <code>sasLM::BEdata</code> dataset: subject 43 is printed in the TR column although its row reads as a continuation of the RT column. It was found by a row-by-row comparison; after the fix all 91 observations matched.</li></ul><hr>' +
+    '<h2>📊 Availability</h2>' +
+    '<table><thead><tr><th>Platform</th><th>Availability</th></tr></thead><tbody>' +
+    '<tr><td><strong>OnSiteSeq Cockpit Edge</strong></td><td>🔴 Not planned</td></tr>' +
+    '<tr><td><strong>OnSiteSeq Cockpit Desktop</strong></td><td>🔴 Not planned</td></tr>' +
+    '<tr><td><strong>OnSiteSeq Cockpit Cloud</strong></td><td>🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00099">CAPS-2026-00099</a></td></tr>' +
+    '</tbody></table><hr>' +
+    '<h2>⚖️ What the capsule does not do</h2>' +
+    '<p>The <strong>selected</strong> functions of the kernel are proved: the interval conclusion coinciding with the two one-sided tests, the strict weakness of the one-sided conclusion, the refusal under reversed limits, invariance of the estimate to the unit of measurement, the divergence of the arithmetic and geometric summaries, and the estimability criterion. Input parsing, floating point, the choice of model and endpoint, randomisation, power and the exclusion of subjects are <strong>not proved</strong>. The capsule does not choose the acceptance limits: a narrow-therapeutic-index drug usually requires a narrower range, and the capsule knows nothing about that. The degrees of freedom and the Student quantile follow from the declared model, and the proved kernel does not check that they were chosen correctly. A conclusion about an endpoint is a conclusion about <strong>that</strong> endpoint: bioequivalence in Cmax says nothing about AUC, and neither says anything about a clinical outcome or therapeutic interchangeability. The capsule has not been exercised on a real study submitted by a user. Not a regulatory submission and not a registration decision. Research use only (RUO).</p><hr>' +
+    '<h2>🔬 Key sources</h2>' +
+    '<ul><li>📄 <a href="https://doi.org/10.12793/tcp.2017.25.2.93">Bae K., Kang S.-H. Bioequivalence data analysis for the case of separate hospitalization. <em>Transl Clin Pharmacol</em> 2017;25(2):93-100</a> — Table 1 and twelve models over the same data</li>' +
+    '<li>📄 <a href="https://cran.r-project.org/package=sasLM">The sasLM package on CRAN</a> — the same observations as the <code>BEdata</code> dataset (GPL-3), against which the transcription was checked</li>' +
+    '<li>📄 <a href="https://lean-lang.org/">Lean 4 — the language and proof assistant the BECore kernel is written in</a></li>' +
+    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00099">Capsule card in the OnSiteSeq Caps registry</a></li>' +
+    '<li>📄 <a href="/pk-nca/">Non-compartmental pharmacokinetic analysis</a> — the sibling capsule that produces the Cmax and AUC this one compares</li></ul>';
+
   /* ── compound.standardize: chemical identity under declared rules (CAPS-2026-00094) ── */
   EN['/compound-standardize/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
@@ -5212,6 +5262,56 @@
     '<li>📄 <a href="https://lean-lang.org/">Lean 4——编写 PKCore 内核所用的语言与证明助手</a></li>' +
     '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00093">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
     '<li>📄 <a href="/target-evidence/">药物靶点证据矩阵</a>与<a href="/survival/">生存分析</a>——本栏目中的相邻胶囊</li></ul>';
+
+  /* ── pk.bioequivalence: average bioequivalence under declared conventions (CAPS-2026-00099) ── */
+  ZH['/pk-bioequivalence/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
+    '<img src="/assets/images/logo/icon_pk_bioequivalence.svg" alt="几何均值比与 90% 置信区间，与 0.80–1.25 的可接受范围对照：下限落在限值之内，上限落在限值之外，区间的尾部以红色绘出" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>声明规则下的平均生物等效性</h1>' +
+    '<p style="font-size:1.2em;color:#555">模型由人来选：同一批数据下，两个已声明的模型给出相反的结论，而区分它们的只有一个交互项</p></div><hr>' +
+    '<h2>🧭 为什么重要</h2>' +
+    '<p>生物等效性结论<strong>并不是数据的属性</strong>。它是「数据 + 已声明模型」这一组合的属性，而后半部分的决定作用不亚于前半部分。</p>' +
+    '<p>这在实践中意味着什么。在 Bae 与 Kang（2017）的开放获取论文中，同一项交叉研究——91 个观测、47 名受试者、Cmax——被用十二种方式分析。两个跑在<strong>同一批观测</strong>上的模型给出：</p>' +
+    '<table><thead><tr><th>模型</th><th>比值</th><th>90% 置信区间</th><th>在 0.80–1.25 下的结论</th></tr></thead><tbody>' +
+    '<tr><td>3A</td><td>1.15711</td><td>0.99480 – 1.34591</td><td>🔴 <strong>不等效</strong></td></tr>' +
+    '<tr><td>3B</td><td>1.01507</td><td>0.91159 – 1.13029</td><td>🟢 等效</td></tr></tbody></table>' +
+    '<p>区分二者的是<strong>一个交互项</strong>，按论文自己的检验并不显著（p = 0.1387）。单看数字，这两份分析无从分辨：两者看上去同样严谨，都带着置信区间，都可以作为结果呈上。</p>' +
+    '<p>还有第二个陷阱，比第一个更深。两个模型都通过了<strong>单侧</strong>检验：模型 3A 的下限 0.99480 落在限值 0.80 之内。只写单侧结论的报告，在两种情形下都会被读成等效性的证据。胶囊把单侧结论放在<strong>单独一块</strong>里说明，并且从不把它当作等效性提交，因为它的弱是已证明的事实，而不是一项约定。</p><hr>' +
+    '<h2>🧬 胶囊如何工作</h2>' +
+    '<ul><li><strong>📥 输入：</strong>一份 JSON 文档——终点、对数变换、可接受限值、显著性水平、固定效应模型、最小二乘均值所平均的因子、缺失周期受试者的处理规则，以及带序列、周期、制剂和数值的观测。</li>' +
+    '<li><strong>输入层。</strong>任何东西都不从数据里推断。未声明模型——拒绝。制剂与协变量交叉却未声明平均规则——拒绝：此时制剂系数与制剂最小二乘均值是<strong>不同的量</strong>。限值没有默认：0.80–1.25 不会被代入，那是监管决定。未知键按「很可能把需要的键写错了」处理而被拒绝。</li>' +
+    '<li><strong>测量值是整数</strong>，并带已声明的标度。十进制字面量会被拒绝：用来核对输出的精确算术需要精确的输入，而字面量说不出测了多少位。</li>' +
+    '<li><strong>可估性由反驳来判定。</strong>在制剂差异不可估的地方，胶囊不会说它「与零无差异」，而是<strong>给出设计矩阵零空间的一个向量</strong>，对比向量与之不正交。这比「没找到办法」更强：它意味着在任何公分母下都没有任何一组权重能估计该对比。</li>' +
+    '<li><strong>📤 输出：</strong>给 AI 智能体的 <code>summary.json</code>（结论、比值、区间、限值、自由度、单独成块的单侧结论、设计摘要、全部已声明规则、差分核对块、标志与十条限制）以及一份 HTML 报告。</li></ul>' +
+    '<p><strong>本版本的适用范围是声明过的：</strong>交叉或平行设计，固定效应。<strong>重复</strong>设计、按个体内变异缩放限值（RSABE）、带「受试者×制剂」项的混合模型以及通过 REML 估计方差分量，均<strong>按名称</strong>拒绝——在这类设计上做固定效应计算，回答的是另一个问题，看上去却像是在回答这一个。</p><hr>' +
+    '<h2>🧱 哪里拒绝，哪里计算</h2>' +
+    '<ul><li><strong>差异不可估时拒绝。</strong>只有一组而非两组；交叉设计里所有受试者都在同一序列而模型又带周期项（制剂与周期混杂）；制剂列为空。对每一种这样的输入，朴素的算法都会给出一个看着合理的区间。</li>' +
+    '<li><strong>限值颠倒时拒绝</strong>——而且完全不做计算：已证明在这样的限值下，对任何数据都不存在结论。</li>' +
+    '<li><strong>零值与低于定量下限的值一律拒绝：</strong>对数不存在，而代入规则是一项背后有文献的决定，胶囊不替人作这个决定。</li>' +
+    '<li><strong>标志而非拒绝</strong>——数字算得出来、但须谨慎阅读之处：只有一个序列且模型不含周期项（数字把整个周期效应吞在里面）、残差方差为零（宽度为零的区间是拟合的性质，不是关于制剂的证据）、像 80–120% 这样不互为倒数的限值（在对数尺度上并不对称）、边界恰好落在可接受限值上、已声明的不完整受试者处理方式。</li>' +
+    '<li><strong>为首要陷阱专设的标志：</strong><code>ONE_SIDED_CONCLUSION_WOULD_PASS</code>——在并无生物等效性之处，单侧检验照样通过。</li></ul><hr>' +
+    '<h2>🔁 如何验证</h2>' +
+    '<ul><li><strong>证明。</strong>Lean 4 中的 <code>becore</code> 包（不用 mathlib，用 <code>decide</code> 而非 <code>native_decide</code>，构建时的公理审计限定为 <code>propext</code> 与 <code>Quot.sound</code>，28 条定理中有十二条不依赖任何公理，没有一处 <code>sorry</code>）：对任何数据与任何标度，按置信区间下结论与按两个单侧检验下结论是<strong>同一个命题</strong>；单侧结论严格更弱，并给出了见证；限值颠倒时永远得不出结论；估计量与计量单位无关<strong>等价于</strong>对比权重之和为零；可估的对比与设计矩阵的零空间正交。</li>' +
+    '<li><strong>每次运行三层核对。</strong>已证明的二进制 → 六十位重算（精确分数，<strong>零容差</strong>）→ 双精度。容差是<strong>推导出来的</strong>，不是取个常数：项数 × 机器 epsilon × 该求和<strong>实测</strong>的条件数。估计量是一个各项几乎完全相消的和，因此固定容差要么放过一切，要么误判诚实的数据。不一致会<strong>中止运行</strong>，一个数值也不打印。</li>' +
+    '<li><strong>刻意做错的对照。</strong>共二十个：一个不用这份代码也能手算出来的阳性对照、十四个拒绝、两个把已证明内核换掉后的不一致。关键的一对是<strong>同一批数据</strong>分别对 80–125% 与 80–120%：结论翻转，测量值一个没变。</li>' +
+    '<li><strong>对参照研究的独立重算。</strong>写在胶囊之前，与它不共享一行代码，只用标准库，不需要网络——所以它是<strong>镜像内</strong>验收的一部分，并把四个已发表区间钉到最后一位印出的数字，其中两个模型并不出现在胶囊的示例里。</li>' +
+    '<li><strong>镜像离线验收：</strong>镜像内 20 个对照全数通过、69 项测试通过，两次运行得到逐字节相同的 <code>summary.json</code>，另有对平台原样调用方式与被拒输入的单独检查。</li>' +
+    '<li><strong>云端端到端运行：</strong>模型 3A，<code>not_equivalent</code>，1.15711，区间 0.99480–1.34591，自由度 38——而且云端运行的 <code>summary.json</code> 与另一台机器上对同一文档的本地运行<strong>逐字节相同</strong>。输入是已发表的参照研究，因此这确认的是封装与可复现性，而不是科学有效性。</li>' +
+    '<li><strong>参照研究本身的一个坑。</strong>表 1 的第一次转录与 <code>sasLM::BEdata</code> 数据集对不上：受试者 43 印在 TR 列，而他那一行看上去像是 RT 列的延续。这是逐行比对找出来的；改正之后 91 个观测全部吻合。</li></ul><hr>' +
+    '<h2>📊 产品可用性</h2>' +
+    '<table><thead><tr><th>平台</th><th>可用状态</th></tr></thead><tbody>' +
+    '<tr><td><strong>OnSiteSeq Cockpit Edge</strong></td><td>🔴 不计划提供</td></tr>' +
+    '<tr><td><strong>OnSiteSeq Cockpit Desktop</strong></td><td>🔴 不计划提供</td></tr>' +
+    '<tr><td><strong>OnSiteSeq Cockpit Cloud</strong></td><td>🟢 <strong>可用</strong>——胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00099">CAPS-2026-00099</a></td></tr>' +
+    '</tbody></table><hr>' +
+    '<h2>⚖️ 胶囊不做什么</h2>' +
+    '<p>已证明的是内核中<strong>选定</strong>的那些功能：区间结论与两个单侧检验相吻合、单侧结论严格更弱、限值颠倒时拒绝、估计量与计量单位无关、算术汇总与几何汇总的分歧，以及可估性判据。输入解析、浮点运算、模型与终点的选择、随机化、把握度以及受试者的剔除<strong>均未证明</strong>。胶囊不选择可接受限值：治疗窗窄的药物通常需要更窄的范围，而这一点胶囊一无所知。自由度与 Student 分位数由已声明的模型推出，已证明的内核并不检查它们选得对不对。关于某个终点的结论就是关于<strong>那个</strong>终点的结论：Cmax 的生物等效性对 AUC 一无所言，而两者都不说明临床结局与治疗上的可互换性。胶囊尚未在用户提交的真实研究上跑过。不是监管申报，也不是注册决定。仅供研究使用（RUO）。</p><hr>' +
+    '<h2>🔬 主要来源</h2>' +
+    '<ul><li>📄 <a href="https://doi.org/10.12793/tcp.2017.25.2.93">Bae K., Kang S.-H. Bioequivalence data analysis for the case of separate hospitalization. <em>Transl Clin Pharmacol</em> 2017;25(2):93-100</a>——表 1 与同一批数据上的十二个模型</li>' +
+    '<li>📄 <a href="https://cran.r-project.org/package=sasLM">CRAN 上的 sasLM 包</a>——同一批观测作为 <code>BEdata</code> 数据集（GPL-3），转录即以它为准核对</li>' +
+    '<li>📄 <a href="https://lean-lang.org/">Lean 4——编写 BECore 内核所用的语言与证明助手</a></li>' +
+    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00099">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
+    '<li>📄 <a href="/pk-nca/">非房室药代动力学分析</a>——相邻胶囊，它给出的 Cmax 与 AUC 正是这里所比较的</li></ul>';
 
   /* ── compound.standardize: chemical identity under declared rules (CAPS-2026-00094) ── */
   ZH['/compound-standardize/'] =
@@ -10003,6 +10103,7 @@
       'mechanism-chain': ['A Mechanistic Claim, Link by Link', 'A mechanistic claim appraised link by link rather than whole: a chain is no stronger than its weakest link, necessity and sufficiency are incomparable, and a mixture of them supports association only. A separate loop profile decides the sign by the parity of inhibiting steps and demands evidence of amplification in its own right. The algebra is proved in Lean 4 and the engine is cross-checked against the proved core. Capsule CAPS-2026-00086.'],
       'compound-standardize': ['Chemical Identity and Structure Normalisation', 'A standard form, formula, charge, InChI, InChIKey and exact monoisotopic mass for a catalogue of structures. Salt stripping, charge, tautomer, stereochemistry and isotopic labels are declared, not inferred: a key computed under other rules is a different identifier, not an approximation to this one. Labelled compounds, R-groups, polymers and metal complexes are refused by name. The mass arithmetic is proved in Lean 4. Capsule CAPS-2026-00094.'],
       'he-costeffect': ['Cost-Effectiveness of Competing Strategies', 'Total costs and effects of strategies in a cohort state-transition model, the frontier of undominated options, and an ICER only where the move is a genuine trade-off. The cycle and discounting conventions are declared, not inferred: on one reference, eight plausible combinations give ICERs from 6,134 to 6,640. The willingness-to-pay threshold is the human\'s to declare; without it net benefit is not computed. The comparison arithmetic is proved in Lean 4. Capsule CAPS-2026-00097.'],
+      'pk-bioequivalence': ['Average Bioequivalence (pk.bioequivalence)', 'The geometric mean ratio, the 90% confidence interval and the bioequivalence conclusion under a DECLARED model. In one published study two models over the same 91 observations give opposite conclusions, and both pass the one-sided test — which is why the model is declared and a one-sided conclusion is never reported as equivalence. Estimability of the difference is settled by refutation: instead of \u00abdoes not differ from zero\u00bb a null-space vector of the design is exhibited. The conclusion arithmetic and the estimability criterion are proved in Lean 4. Capsule CAPS-2026-00099.'],
       'pk-nca': ['Non-Compartmental Pharmacokinetic Analysis', 'AUC, Cmax, Tmax, half-life, clearance and volume of distribution from a concentration-time curve after a single oral dose. The units, the rule for values below the limit of quantification and the rule for the terminal window are declared, not inferred: comparing numbers computed under different rules is invalid. The exact arithmetic is proved in Lean 4, and the implementation is checked against the proved core on every run. Capsule CAPS-2026-00093.'],
       'target-evidence': ['Drug-target Evidence Matrix', 'Manually curated evidence for one target–disease pair: input structure, IDs, source hashes and limited upstream contract checks. Does not establish source authenticity, claim accuracy, target validation or drug efficacy. Research use only. Capsule CAPS-2026-00082.'],
       'taxa-screen': ['Taxonomic Screening and Mixture Signals', 'FASTQ SE/PE or FASTA: preliminary taxonomic profile, expected organism, human material, unclassified fraction and controls. Genus evidence is not a species call; read fractions are not cell fractions. RUO. Capsule CAPS-2026-00053.'],
@@ -10171,6 +10272,7 @@
       'mechanism-chain': ['逐环节拆解机制主张', '机制主张被逐环拆解而非整体接受：链条的强度等于最弱一环，必要性与充分性不可比较，两者混合只能支持关联。独立的闭环模式按抑制步骤的奇偶性判定符号，并要求放大本身具备证据。代数已在 Lean 4 中证明，引擎与已证明的内核逐一核对。胶囊 CAPS-2026-00086。'],
       'compound-standardize': ['化学结构的身份与规范化', '为结构目录给出标准形式、分子式、电荷、InChI、InChIKey 与精确单同位素质量。脱盐、电荷、互变异构体、立体化学与同位素标记均须声明而非推断：按其他规则算出的键是另一个标识符，而不是对这一个的近似。标记化合物、R 基团、聚合物与金属配合物按名称被拒绝。质量算术已在 Lean 4 中证明。胶囊 CAPS-2026-00094。'],
       'he-costeffect': ['竞争策略的成本效果', '给出队列状态转移模型中各策略的总成本与总效果、非劣势策略构成的前沿，并且只在该变动确属真实权衡时给出 ICER。周期与贴现的约定须声明而非推断：在同一基准上，八种同样合理的组合给出的 ICER 从 6,134 到 6,640。支付意愿阈值由人声明；没有它就不计算净效益。比较所用的算术已在 Lean 4 中证明。胶囊 CAPS-2026-00097。'],
+      'pk-bioequivalence': ['平均生物等效性（pk.bioequivalence）', '在已声明的模型下给出几何均值比、90% 置信区间与生物等效性结论。在同一项已发表研究中，两个模型跑在同样的 91 个观测上却给出相反的结论，而且两者都通过单侧检验——正因如此，模型必须声明，单侧结论也绝不作为等效性提交。差异的可估性由反驳判定：不说「与零无差异」，而是给出设计矩阵零空间的一个向量。结论算术与可估性判据已在 Lean 4 中证明。胶囊 CAPS-2026-00099。'],
       'pk-nca': ['非房室药代动力学分析', '由单次口服给药的浓度-时间曲线给出 AUC、Cmax、Tmax、半衰期、清除率与分布容积。单位、低于定量下限值的处理规则与末端窗口规则均须声明而非推断：用不同规则算出的数字相互比较是无效的。精确算术已在 Lean 4 中证明，实现每次运行都与已证明的内核核对。胶囊 CAPS-2026-00093。'],
       'target-evidence': ['药物靶点证据矩阵', '人工整理的单个靶点—疾病组合证据：检查输入结构、ID、来源哈希及部分上游格式。不证明来源真实、断言正确、靶点有效或药物疗效。仅供研究。胶囊 CAPS-2026-00082。'],
       'diagnostic-accuracy': ['诊断试验准确性 Meta 分析', '多项研究的 2×2 表 → 合并灵敏度和特异度（Reitsma 模型）、HSROC、预测区域、LR 和 DOR。先定计划再计算，不同阈值绝不合并，PPV 仅基于计划设定的患病率。胶囊 CAPS-2026-00080。'],
