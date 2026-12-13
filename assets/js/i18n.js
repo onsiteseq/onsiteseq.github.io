@@ -4470,6 +4470,47 @@
     '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00093">Capsule card in the OnSiteSeq Caps registry</a></li>' +
     '<li>📄 <a href="/target-evidence/">Drug-target evidence matrix</a> and <a href="/survival/">survival analysis</a> — sibling capsules in this section</li></ul>';
 
+  /* ── compound.standardize: chemical identity under declared rules (CAPS-2026-00094) ── */
+  EN['/compound-standardize/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
+    '<img src="/assets/images/logo/icon_compound_standardize.svg" alt="Above, a catalogue record — a structure together with a counter-ion circled by a dashed line; a downward arrow for the declared rules; below, the standard form and the three blocks of an InChIKey" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>Chemical Identity and Structure Normalisation</h1>' +
+    '<p style="font-size:1.2em;color:#555">A standard form is the output of a rule, not a fact about a molecule: a key computed under other rules is a different identifier, not an approximation to this one</p></div><hr>' +
+    '<h2>🧭 Why it matters</h2>' +
+    '<p>A structure normaliser <strong>always returns a key</strong>. Strip the wrong salt, pick a different tautomer, neutralise the charge, lose the stereochemistry, install another version of InChI — and the output is not a refusal but a tidy, plausible InChIKey that looks exactly like a correct one. Two catalogues then agree or disagree, and the keys alone cannot say why.</p>' +
+    '<p>The reason is that <strong>there is no single correct standard form</strong>. ChEMBL, the RDKit standardiser and one laboratory\'s own rules produce different forms of the same substance, and each is right within itself. Comparing keys computed under different rules is therefore <strong>invalid rather than approximate</strong>: two InChIKeys either match or they do not. The capsule requires all six rules to be declared in the input document and carries them alongside the keys.</p><hr>' +
+    '<h2>🧬 How the capsule works</h2>' +
+    '<ul><li><strong>📥 Input:</strong> one JSON document — six rules (input format, salts, charge, tautomer, stereochemistry, isotopic labels), the versions of RDKit and InChI, and records with an identifier and a structure (SMILES or molfile). Up to 2000 records.</li>' +
+    '<li><strong>The input layer.</strong> Nothing is inferred from the data: a rule left unset is a refusal, not a default. The rules of other packages (<code>inchi_standard</code>, <code>chembl_standardiser</code>, <code>major_at_ph74</code>, <code>strip_known_counterions</code>, <code>assign_from_name</code>, <code>keep_labels</code>) are named and refused <strong>by name</strong> — they are other rules, not other implementations of the same one.</li>' +
+    '<li><strong>The structure screen.</strong> Records that have no single identity at all are refused: R-groups and query atoms, polymer repeat units, metal complexes with dative bonds, elements outside the pinned table, and labelled compounds.</li>' +
+    '<li><strong>The rules are applied in the declared order</strong> — salts → charge → tautomer → stereochemistry — and each step records the structure before and after, whether anything changed, and how many stereocentres stood on either side. A removed component is recorded in full, so the removal can be undone on paper.</li>' +
+    '<li><strong>Checked against the proof.</strong> The exact monoisotopic mass of every record is computed by a binary built from a definition proved in Lean 4, then by an integer mirror in Python, and only then compared with RDKit.</li>' +
+    '<li><strong>📤 Output:</strong> <code>summary.json</code> for the AI agent (declared rules and toolkit, step order, standard SMILES, formula, charge, InChI, InChIKey, exact mass, step provenance, removed components, collision groups, flags, eleven limitations) and an HTML report with no external links or scripts.</li></ul><hr>' +
+    '<h2>🧱 Where it refuses, and where it computes</h2>' +
+    '<ul><li><strong>Refusal on a labelled compound.</strong> A labelled substance has <strong>the same</strong> molecular formula as the unlabelled one: RDKit prints <code>CH4</code> for <code>[13CH4]</code> as well, and PubChem gives caffeine-d9 the same formula as caffeine while the masses differ by 9.06 Da. A formula check cannot catch this in principle — so labelled compounds are refused at the input rather than &laquo;weighed carefully&raquo;. An internal standard must not pass as an analyte.</li>' +
+    '<li><strong>Refusal on a record that has no one identity.</strong> An R-group is a family of compounds, and one key for a family is false for every member of it. A repeat unit has no formula until the degree of polymerisation is declared. An element outside the pinned table has <strong>no mass here</strong> at all: hiding an unknown element among known ones is impossible in any position of the formula — that is a theorem, not a check.</li>' +
+    '<li><strong>Refusal when the catalogue contradicts itself.</strong> A formula, mass or InChIKey declared in a record is not an input to the computation but the catalogue\'s claim about itself; a disagreement with the structure beside it is a refusal that names the field. A mass is held to its own printed precision: <code>194.08</code> claims two decimals, no more.</li>' +
+    '<li><strong>A flag rather than a refusal</strong> where the record is accepted but must be read with care: a standard form that shifts when the same rules are applied again (that is not an identity); a stereocentre removed by a rule other than the stereochemistry one; a removed component comparable in size to the one kept (with equal right a second substance rather than a counter-ion); records that reach one key.</li>' +
+    '<li><strong>A key collision is not an error in itself.</strong> Whether it is appropriate depends on what the catalogue is for, and a human knows that: two enantiomers under <code>stereo = strip_all</code> are a collision that was asked for. The capsule distinguishes a duplicate that already matched as text from a collision the rules created.</li></ul><hr>' +
+    '<h2>🔁 How it is validated</h2>' +
+    '<ul><li><strong>The proof.</strong> The <code>libcheck</code> package in Lean 4 (no mathlib, <code>decide</code> rather than <code>native_decide</code>, axioms audited at build time — only <code>propext</code> and <code>Quot.sound</code>, not one <code>sorry</code>): 14 theorems about the arithmetic from a formula to a monoisotopic mass over a pinned table of 16 NIST elements. Every mass is an integer number of attodaltons (1e-18 Da) and there is no division inside the kernel at all, so no rounding happens.</li>' +
+    '<li><strong>Charge and protonation are separated by theorems.</strong> <code>[M+H]⁺</code> is heavier than the cation of the same formula by exactly one hydrogen atom, and the sign of the charge costs exactly one electron in the direction the sign indicates. A reversed sign moves choline by 1.1 mDa — inside a loose tolerance and outside the instrument\'s stated precision, which is exactly the kind of error that is invisible by eye.</li>' +
+    '<li><strong>Three layers per mass, on every run.</strong> The proved binary → an integer mirror in Python (bit-identical integers, <strong>no tolerance</strong>) → RDKit\'s <code>ExactMolWt</code>. A disagreement between the first two <strong>stops the run</strong> and prints nothing: that is a defect in our code, not a property of the substance.</li>' +
+    '<li><strong>The float tolerance is derived, not assigned.</strong> RDKit has its own element table, coarser than the pinned NIST one: carbon agrees exactly, hydrogen to 2.3e-10, phosphorus to 3.7e-7, iodine only to 1.1e-6. A single tolerance would be either too loose for a hydrocarbon or too tight for levothyroxine, which on four iodines differs by 4.4e-6 Da. So the tolerance is computed from the composition of the molecule, and the gaps are read from RDKit <strong>at run time</strong>: a stored copy would go stale and would show up as a passing check.</li>' +
+    '<li><strong>Deliberately wrong controls — 22 of them.</strong> One positive, whose InChIKeys are the <strong>published</strong> keys of caffeine, paracetamol and the choline cation; four that must be accepted with a named flag; sixteen refusals, each with its own mandatory text; and one that replaces the proved core with a binary of the right shape and the wrong number — exit 3 and not one identity. Every layer was checked by mutation: for each disabled rule, reversed electron sign, discarded refusal, dropped flag and rearranged step order the set must fail — and it does.</li>' +
+    '<li><strong>Offline image acceptance:</strong> 22 of 22 controls and 162 tests inside the image, two runs with a byte-identical <code>summary.json</code>, and separate checks of the platform\'s own invocation and of a refused input.</li>' +
+    '<li><strong>An end-to-end cloud run</strong> produced <strong>the byte-identical</strong> <code>summary.json</code> as the acceptance inside the image and an independent run on another machine with a separately built binary: the same SHA-256 in three places. It is not the numbers that agree but the whole document — step provenance and derived tolerances included. The input is a teaching example, so this confirms packaging and reproducibility, not the capsule\'s fitness for any particular catalogue.</li></ul><hr>' +
+    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00094">CAPS-2026-00094</a>') + '<hr>' +
+    '<h2>⚖️ What the capsule does not do</h2>' +
+    '<p>Identity under declared rules is <strong>not</strong> a claim about what is in the vial: not about purity, not about authenticity, not about identity in a regulatory sense. The proofs are about the <strong>exact</strong> arithmetic over the declared table of 16 elements; they do not say that RDKit built the right formula from the structure, that the normalisation rule is appropriate, or that the substance is what the label says. RDKit\'s tautomer canonicalisation <strong>removes</strong> stereochemistry — this was measured on alanine and is reported with a flag, but the rule remains what it is. Standard InChI applies <strong>its own</strong> tautomer rules, so <code>tautomer = as_declared</code> does not separate 2-pyridone from 2-hydroxypyridine into different keys: the declared rule governs the standard SMILES and the structure that is weighed, not the key. Average molecular masses are not computed at all: the masses of the most abundant isotopes are pinned, and mixing them with standard atomic weights is not allowed. Names are resolved into nothing: turning a name or a CAS number into a structure is someone else\'s decision, and its error cannot be caught downstream. The capsule has no network. Sequences, coordinates, CDS and markers are outside it — that is RefCheck. Research use only (RUO).</p><hr>' +
+    '<h2>🔬 Key sources</h2>' +
+    '<ul><li>📄 <a href="https://www.nist.gov/pbs/atomic-weights-and-isotopic-compositions-relative-atomic-masses">Atomic weights and isotopic compositions, NIST</a> — the source of the pinned table of 16 elements</li>' +
+    '<li>📄 <a href="https://www.rdkit.org/">RDKit — the cheminformatics toolkit</a> — version 2026.09.3 in this build</li>' +
+    '<li>📄 <a href="https://www.inchi-trust.org/">InChI — the IUPAC International Chemical Identifier</a> — version 1.07.3; it is the library that computes the keys</li>' +
+    '<li>📄 <a href="https://lean-lang.org/">Lean 4 — the language and proof assistant the LibCheck kernel is written in</a></li>' +
+    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00094">Capsule card in the OnSiteSeq Caps registry</a></li>' +
+    '<li>📄 <a href="/pk-nca/">Non-compartmental pharmacokinetic analysis</a> and <a href="/mechanism-chain/">a mechanistic claim link by link</a> — sibling capsules in this section</li></ul>';
+
   /* ── survival.extrapolate: survival extrapolation for HTA (CAPS-2026-00087) ── */
   EN['/survival-extrapolate/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
@@ -4948,6 +4989,47 @@
     '<li>📄 <a href="https://lean-lang.org/">Lean 4——编写 PKCore 内核所用的语言与证明助手</a></li>' +
     '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00093">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
     '<li>📄 <a href="/target-evidence/">药物靶点证据矩阵</a>与<a href="/survival/">生存分析</a>——本栏目中的相邻胶囊</li></ul>';
+
+  /* ── compound.standardize: chemical identity under declared rules (CAPS-2026-00094) ── */
+  ZH['/compound-standardize/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
+    '<img src="/assets/images/logo/icon_compound_standardize.svg" alt="上方为目录条目——结构连同被虚线圈出的反离子；向下的箭头代表已声明的规则；下方为标准形式与 InChIKey 的三段区块" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>化学结构的身份与规范化</h1>' +
+    '<p style="font-size:1.2em;color:#555">标准形式是规则的产物，而非关于分子的事实：按其他规则算出的键是另一个标识符，而不是对这一个的近似</p></div><hr>' +
+    '<h2>🧭 为什么需要它</h2>' +
+    '<p>结构规范化工具<strong>总会给出一个键</strong>。脱错了盐、选了另一种互变异构体、中和了电荷、丢失了立体化学、装了另一版 InChI——输出的都不是拒绝，而是一个整洁可信、看上去与正确结果别无二致的 InChIKey。两份目录由此相合或相左，而仅凭这些键无法说明原因。</p>' +
+    '<p>根源在于<strong>并不存在唯一正确的标准形式</strong>。ChEMBL、RDKit 的规范化器与某个实验室自定的规则会给出同一物质的不同形式，而每一种在其自身体系内都是正确的。因此，比较按不同规则算出的键是<strong>无效的，而不是近似的</strong>：两个 InChIKey 要么相同，要么不同。本胶囊要求在输入文档中声明全部六项规则，并让规则随键一同传递。</p><hr>' +
+    '<h2>🧬 胶囊如何工作</h2>' +
+    '<ul><li><strong>📥 输入：</strong>一份 JSON 文档——六项规则（输入格式、盐、电荷、互变异构体、立体化学、同位素标记）、RDKit 与 InChI 的版本，以及带标识符和结构（SMILES 或 molfile）的条目。最多 2000 条。</li>' +
+    '<li><strong>输入层。</strong>不从数据中推断任何内容：未设定的规则即为拒绝，而不是采用默认值。其他软件包的规则（<code>inchi_standard</code>、<code>chembl_standardiser</code>、<code>major_at_ph74</code>、<code>strip_known_counterions</code>、<code>assign_from_name</code>、<code>keep_labels</code>）被<strong>按名称</strong>列出并拒绝——它们是另外的规则，而不是同一规则的另一种实现。</li>' +
+    '<li><strong>结构筛查。</strong>根本不具备单一身份的条目会被拒绝：R 基团与查询原子、聚合物重复单元、含配位键的金属配合物、固定元素表之外的元素，以及标记化合物。</li>' +
+    '<li><strong>规则按声明的顺序施加</strong>——盐 → 电荷 → 互变异构体 → 立体化学——每一步都记录施加前后的结构、是否发生变化，以及两侧各有多少立体中心。被去除的组分被完整记录，以便在纸面上复原该次去除。</li>' +
+    '<li><strong>与证明核对。</strong>每一条目的精确单同位素质量先由一个从 Lean 4 中已证明定义编译而成的二进制程序计算，再由 Python 的整数镜像计算，最后才与 RDKit 比对。</li>' +
+    '<li><strong>📤 输出：</strong>供 AI 智能体使用的 <code>summary.json</code>（已声明的规则与工具链、步骤顺序、标准 SMILES、分子式、电荷、InChI、InChIKey、精确质量、各步骤来源、被去除的组分、冲突分组、标志、十一条界限），以及不含外部链接与脚本的 HTML 报告。</li></ul><hr>' +
+    '<h2>🧱 何处拒绝，何处计算</h2>' +
+    '<ul><li><strong>对标记化合物的拒绝。</strong>标记物与未标记物具有<strong>相同的</strong>分子式：RDKit 对 <code>[13CH4]</code> 同样打印 <code>CH4</code>，PubChem 给出的咖啡因-d9 分子式与咖啡因相同，而质量相差 9.06 Da。分子式核对在原理上无法发现这一点——因此标记化合物在输入处即被拒绝，而不是&laquo;小心称量&raquo;。内标不得被当作分析物放行。</li>' +
+    '<li><strong>对不具单一身份条目的拒绝。</strong>R 基团是一族化合物，为一族给出一个键，对其中每一个成员都是错的。在聚合度未声明之前，重复单元没有分子式。固定元素表之外的元素在这里<strong>根本没有质量</strong>：在分子式的任何位置把未知元素混入已知元素之中都不可能——这是一条定理，而不是一项检查。</li>' +
+    '<li><strong>当目录自相矛盾时的拒绝。</strong>条目中声明的分子式、质量或 InChIKey 不是计算的输入，而是目录对自身的主张；与其旁边结构不符即为拒绝，并指明字段名。质量按其自身打印精度看待：<code>194.08</code> 主张的是两位小数，不会更多。</li>' +
+    '<li><strong>给出标志而非拒绝</strong>的情形是：条目被接受，但须谨慎阅读——同一规则再次施加时标准形式发生漂移（那就不是身份）；立体中心被立体化学以外的规则去除；被去除的组分与保留的组分大小相当（同样有理由是第二种物质而非反离子）；多个条目到达同一个键。</li>' +
+    '<li><strong>键冲突本身并不等于错误。</strong>它是否恰当取决于目录的用途，这由人来判断：<code>stereo = strip_all</code> 之下的一对对映体，正是被要求产生的冲突。本胶囊会区分文本上本就相同的重复条目与规则造成的冲突。</li></ul><hr>' +
+    '<h2>🔁 如何验证</h2>' +
+    '<ul><li><strong>证明。</strong>Lean 4 中的 <code>libcheck</code> 包（不依赖 mathlib，使用 <code>decide</code> 而非 <code>native_decide</code>，构建时审计公理——仅 <code>propext</code> 与 <code>Quot.sound</code>，没有一处 <code>sorry</code>）：关于&laquo;分子式 → 单同位素质量&raquo;算术的 14 条定理，建立在固定的 16 种 NIST 元素表之上。所有质量均为整数阿托道尔顿（1e-18 Da），内核中完全没有除法，因而不发生舍入。</li>' +
+    '<li><strong>电荷与质子化由定理分开。</strong><code>[M+H]⁺</code> 比同分子式的阳离子恰重一个氢原子；电荷的符号恰好对应一个电子，方向由符号指明。符号反置会使胆碱偏离 1.1 mDa——落在宽松容差之内、而在仪器所声明的精度之外，正是肉眼看不出的那类错误。</li>' +
+    '<li><strong>每个质量、每次运行三层核对。</strong>已证明的二进制程序 → Python 整数镜像（逐位相等的整数，<strong>无容差</strong>）→ RDKit 的 <code>ExactMolWt</code>。前两者不一致将<strong>中止运行</strong>且不打印任何内容：那是我们代码的缺陷，而不是物质的性质。</li>' +
+    '<li><strong>浮点容差是推导出来的，不是指定的。</strong>RDKit 自带的元素表比固定的 NIST 表更粗：碳完全吻合，氢到 2.3e-10，磷到 3.7e-7，碘只到 1.1e-6。单一容差要么对烃类过于宽松，要么对左旋甲状腺素过于严苛——后者在四个碘上相差 4.4e-6 Da。因此容差由分子组成计算得出，而各元素的差距是<strong>在运行时</strong>从 RDKit 读取的：存一份副本会过时，并表现为一次通过的检查。</li>' +
+    '<li><strong>蓄意出错的对照共 22 项。</strong>一项阳性对照，其 InChIKey 是咖啡因、对乙酰氨基酚与胆碱阳离子<strong>已发表的</strong>键；四项必须被接受并带指定标志；十六项拒绝，各有其必须出现的文本；还有一项以形状正确而数值错误的二进制程序替换已证明的内核——退出码 3，且不输出任何身份。每一层都经过变异检验：对每一处被停用的规则、被反置的电子符号、被丢弃的拒绝、被取消的标志与被调换的步骤顺序，这套对照都必须失败——而它确实失败。</li>' +
+    '<li><strong>镜像的离线验收：</strong>镜像内 22 项对照全部通过、162 项测试全部通过，两次运行得到逐字节相同的 <code>summary.json</code>，并单独检查了平台自身的调用方式与被拒绝的输入。</li>' +
+    '<li><strong>端到端云端运行</strong>得到的 <code>summary.json</code> 与镜像内的验收运行、以及在另一台机器上用单独编译的二进制程序所做的独立运行<strong>逐字节相同</strong>：同一个 SHA-256 出现在三处。相符的不只是数字，而是整份文档——包括各步骤的来源与推导出的容差。输入为教学示例，因此这证实的是封装与可复现性，而非本胶囊对某个具体目录的适用性。</li></ul><hr>' +
+    av('🔴 未规划', '🔴 未规划', '🟢 <strong>可用</strong>——胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00094">CAPS-2026-00094</a>') + '<hr>' +
+    '<h2>⚖️ 本胶囊不做什么</h2>' +
+    '<p>按已声明规则得出的身份<strong>不是</strong>关于瓶中之物的主张：既不涉及纯度，也不涉及真伪，更不涉及监管意义上的同一性。证明针对的是在已声明的 16 种元素表之上的<strong>精确</strong>算术；它们不保证 RDKit 由结构构建出了正确的分子式，不保证规范化规则恰当，也不保证该物质即标签所写之物。RDKit 的互变异构体规范化会<strong>去除</strong>立体化学——这已在丙氨酸上测得并以标志报告，但规则仍是其本来的样子。标准 InChI 施加<strong>其自身的</strong>互变异构规则，因此 <code>tautomer = as_declared</code> 并不能把 2-吡啶酮与 2-羟基吡啶分到不同的键上：已声明的规则支配的是标准 SMILES 和被称量的结构，而不是键。平均分子量完全不计算：这里固定的是最丰同位素的质量，不得与标准原子量混用。名称不被解析为任何东西：把名称或 CAS 号变成结构是别人的决定，其错误在下游已无法捕获。本胶囊没有网络。序列、坐标、CDS 与标记不在其范围内——那是 RefCheck 的事。仅供研究使用（RUO）。</p><hr>' +
+    '<h2>🔬 主要来源</h2>' +
+    '<ul><li>📄 <a href="https://www.nist.gov/pbs/atomic-weights-and-isotopic-compositions-relative-atomic-masses">NIST 原子量与同位素组成</a>——固定的 16 种元素表的来源</li>' +
+    '<li>📄 <a href="https://www.rdkit.org/">RDKit——化学信息学工具包</a>——本次构建中为 2026.09.3 版</li>' +
+    '<li>📄 <a href="https://www.inchi-trust.org/">InChI——IUPAC 国际化学标识符</a>——1.07.3 版；键正是由该库计算</li>' +
+    '<li>📄 <a href="https://lean-lang.org/">Lean 4——编写 LibCheck 内核所用的语言与证明助手</a></li>' +
+    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00094">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
+    '<li>📄 <a href="/pk-nca/">非房室药代动力学分析</a>与<a href="/mechanism-chain/">逐环节拆解机制主张</a>——本栏目中的相邻胶囊</li></ul>';
 
   /* ── survival.extrapolate: survival extrapolation for HTA (CAPS-2026-00087) ── */
   ZH['/survival-extrapolate/'] =
@@ -9695,6 +9777,7 @@
     },
     cards: {
       'mechanism-chain': ['A Mechanistic Claim, Link by Link', 'A mechanistic claim appraised link by link rather than whole: a chain is no stronger than its weakest link, necessity and sufficiency are incomparable, and a mixture of them supports association only. A separate loop profile decides the sign by the parity of inhibiting steps and demands evidence of amplification in its own right. The algebra is proved in Lean 4 and the engine is cross-checked against the proved core. Capsule CAPS-2026-00086.'],
+      'compound-standardize': ['Chemical Identity and Structure Normalisation', 'A standard form, formula, charge, InChI, InChIKey and exact monoisotopic mass for a catalogue of structures. Salt stripping, charge, tautomer, stereochemistry and isotopic labels are declared, not inferred: a key computed under other rules is a different identifier, not an approximation to this one. Labelled compounds, R-groups, polymers and metal complexes are refused by name. The mass arithmetic is proved in Lean 4. Capsule CAPS-2026-00094.'],
       'pk-nca': ['Non-Compartmental Pharmacokinetic Analysis', 'AUC, Cmax, Tmax, half-life, clearance and volume of distribution from a concentration-time curve after a single oral dose. The units, the rule for values below the limit of quantification and the rule for the terminal window are declared, not inferred: comparing numbers computed under different rules is invalid. The exact arithmetic is proved in Lean 4, and the implementation is checked against the proved core on every run. Capsule CAPS-2026-00093.'],
       'target-evidence': ['Drug-target Evidence Matrix', 'Manually curated evidence for one target–disease pair: input structure, IDs, source hashes and limited upstream contract checks. Does not establish source authenticity, claim accuracy, target validation or drug efficacy. Research use only. Capsule CAPS-2026-00082.'],
       'taxa-screen': ['Taxonomic Screening and Mixture Signals', 'FASTQ SE/PE or FASTA: preliminary taxonomic profile, expected organism, human material, unclassified fraction and controls. Genus evidence is not a species call; read fractions are not cell fractions. RUO. Capsule CAPS-2026-00053.'],
@@ -9857,6 +9940,7 @@
       'itc': ['荟萃分析与间接比较 (ITC)', '用于卫生技术评估的证据综合：人工批准数据、可验证的 rob_lock + 交叉映射和 low_rob_only 敏感性分析。胶囊 CAPS-2026-00076。'],
       'survival': ['生存分析 (Kaplan–Meier、Cox、RMST)', '基于个体数据的两组事件发生时间:Kaplan–Meier 曲线、带比例风险检验的 Cox 模型、截至预设时间界限的 RMST。先定计划再计算;主要方法绝不根据结果替换。胶囊 CAPS-2026-00067。'],
       'mechanism-chain': ['逐环节拆解机制主张', '机制主张被逐环拆解而非整体接受：链条的强度等于最弱一环，必要性与充分性不可比较，两者混合只能支持关联。独立的闭环模式按抑制步骤的奇偶性判定符号，并要求放大本身具备证据。代数已在 Lean 4 中证明，引擎与已证明的内核逐一核对。胶囊 CAPS-2026-00086。'],
+      'compound-standardize': ['化学结构的身份与规范化', '为结构目录给出标准形式、分子式、电荷、InChI、InChIKey 与精确单同位素质量。脱盐、电荷、互变异构体、立体化学与同位素标记均须声明而非推断：按其他规则算出的键是另一个标识符，而不是对这一个的近似。标记化合物、R 基团、聚合物与金属配合物按名称被拒绝。质量算术已在 Lean 4 中证明。胶囊 CAPS-2026-00094。'],
       'pk-nca': ['非房室药代动力学分析', '由单次口服给药的浓度-时间曲线给出 AUC、Cmax、Tmax、半衰期、清除率与分布容积。单位、低于定量下限值的处理规则与末端窗口规则均须声明而非推断：用不同规则算出的数字相互比较是无效的。精确算术已在 Lean 4 中证明，实现每次运行都与已证明的内核核对。胶囊 CAPS-2026-00093。'],
       'target-evidence': ['药物靶点证据矩阵', '人工整理的单个靶点—疾病组合证据：检查输入结构、ID、来源哈希及部分上游格式。不证明来源真实、断言正确、靶点有效或药物疗效。仅供研究。胶囊 CAPS-2026-00082。'],
       'diagnostic-accuracy': ['诊断试验准确性 Meta 分析', '多项研究的 2×2 表 → 合并灵敏度和特异度（Reitsma 模型）、HSROC、预测区域、LR 和 DOR。先定计划再计算，不同阈值绝不合并，PPV 仅基于计划设定的患病率。胶囊 CAPS-2026-00080。'],
