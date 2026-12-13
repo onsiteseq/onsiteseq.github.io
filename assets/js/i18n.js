@@ -4344,7 +4344,7 @@
     '<p>共识导出 studies.csv、study_characteristics.csv、data_dictionary.yaml 和 result_map.csv。ITC 仍需自己的分析计划和人工数据批准。锁用于发现变化，不证明临床正确性或合成后未修改。</p>' +
     '<h2>可用性与验证</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00078">CAPS-2026-00078</a>，版本 <strong>0.1.0</strong>，cloud-amd64 已验证。12 项测试、重复离线运行及 8/8 已发表 Souto Filho PFS/OS 行通过。这不是独立临床提取验证。</p>';
 
-  /* ── RWE-ATT: external control arm (CAPS-2026-00046) ── */
+  /* ── RWE-ATT: external control arm (CAPS-2026-00096) ── */
   EN['/rwe-iptw/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
     '<img src="/assets/images/logo/icon_rwe.svg" alt="External control arm, IPTW-ATT" style="max-height:120px;margin-bottom:1rem">' +
@@ -4355,9 +4355,9 @@
     '<p>The method is inverse probability of treatment weighting (IPTW) with the ATT estimand: the external control is reweighted so that its measured baseline characteristics resemble the treated patients. Its weak point is researcher freedom: covariates, eligibility criteria and weight trimming are easy to tune once outcomes are visible. The capsule closes that freedom.</p><hr>' +
     '<h2>🧬 How the capsule works</h2>' +
     '<ul><li><strong>📥 Input:</strong> <code>ipd.csv</code> — one row per patient (baseline characteristics, eligibility criteria, dates, response, PFS, OS, DOR), a data dictionary and, optionally, a custom analysis plan.</li>' +
-    '<li><strong>Stage 1 — design.</strong> Eligibility per the protocol, propensity score, ATT weights, effective sample size of the control, overlap and covariate balance (SMD before and after weighting). <strong>Outcomes are physically not read at this stage.</strong> The design is approved by a human, not by the agent.</li>' +
+    '<li><strong>Stage 1 — design.</strong> Eligibility per the protocol, propensity score, ATT weights, effective sample size of the control, overlap and covariate balance (SMD before and after weighting). <strong>Outcomes are not compared at this stage and do not appear in the results</strong>; the capsule only checks their integrity. The design is approved by a human, not by the agent.</li>' +
     '<li><strong>Stage 2 — outcomes</strong>, only with the key of the approved design: response rates (RR, OR), weighted Kaplan–Meier curves, medians, HR, proportional-hazards check. If data or plan changed after approval, the key does not match and outcomes are not computed.</li>' +
-    '<li><strong>📤 Output:</strong> <code>summary.json</code> for the AI agent (flags, questions for the human, estimates) and a research-use-only (RUO) HTML report: propensity score histograms, balance plot, survival curves.</li></ul><hr>' +
+    '<li><strong>📤 Output:</strong> <code>summary.json</code> for the AI agent (flags, questions for the human, estimates) and a research-use-only (RUO) HTML report: propensity score histograms, balance plot, survival curves. The results contain no patient IDs.</li></ul><hr>' +
     '<h2>🛑 When the capsule stops</h2>' +
     tbl(['Situation', 'Flag'], [
       ['Only published aggregates, no individual patient data', '<code>IPD_REQUIRED</code>'],
@@ -4371,14 +4371,15 @@
     '<h2>🔁 Reproducibility</h2>' +
     '<ul><li>The method is validated on synthetic data with known truth: on a dataset 8 times larger than the paper, the bias of the ATT estimate does not exceed 0.066 on the log scale, versus 0.08–0.21 for the unweighted comparison. Each of seven planted problems raises its own flag.</li>' +
     '<li>The Moreau et al. 2024 protocol profile is pinned in the capsule together with the published values. Comparison with them is enabled when the original individual trial data are supplied; without them the capsule states plainly that the paper is not reproduced.</li>' +
-    '<li>The image is pinned by digest. A repeated offline run gives a byte-identical result, including on another machine.</li></ul><hr>' +
-    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00046">CAPS-2026-00046</a>') + '<hr>' +
+    '<li>The image is pinned by digest. A repeated offline run gives a byte-identical result, including on another machine.</li>' +
+    '<li>The current version is 0.1.1. In 0.1.0 (CAPS-2026-00046) outcomes and patient IDs ended up in a service folder of the results; the calculations are the same in both versions, but a design approved in 0.1.0 must be approved again.</li></ul><hr>' +
+    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00096">CAPS-2026-00096</a>') + '<hr>' +
     '<h2>⚖️ What the capsule does not prove</h2>' +
     '<p>Weighting balances only measured characteristics. Unmeasured confounding, differences in response assessment (independent trial committee versus real-world committee) and different observation periods remain. Successful reproduction does not make the comparison randomised. The capsule is a research-use-only (RUO) tool and gives no treatment recommendations.</p><hr>' +
     '<h2>🔬 Key sources</h2>' +
     '<ul><li>📄 <a href="https://doi.org/10.1007/s12325-023-02738-0">Moreau P et al. Comparative Effectiveness of Teclistamab Versus Real-World Physician\'s Choice of Therapy in LocoMMotion and MoMMent. Adv Ther. 2024;41(2):696–715</a></li>' +
     '<li>📄 <a href="https://doi.org/10.1080/00273171.2011.568786">Austin PC. An Introduction to Propensity Score Methods for Reducing the Effects of Confounding in Observational Studies. Multivariate Behav Res. 2011</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00046">Capsule card in the OnSiteSeq Caps registry</a></li></ul>';
+    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00096">Capsule card in the OnSiteSeq Caps registry</a></li></ul>';
 
   /* ── ITC: meta-analysis and indirect comparisons (CAPS-2026-00076) ── */
   EN['/itc/'] =
@@ -5178,7 +5179,7 @@
     '<li>📄 <a href="https://doi.org/10.1056/NEJMoa053422">Bonner JA et al. Radiotherapy plus cetuximab for squamous-cell carcinoma of the head and neck. N Engl J Med. 2006;354:567–578</a></li>' +
     '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00083">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
     '<li>📄 <a href="/survival/">生存分析</a>、<a href="/itc/">荟萃分析与间接比较 (ITC)</a> 与 <a href="/rct-extract/">随机试验数据提取</a> — 本栏目中的相邻胶囊</li></ul>';
-  /* ── RWE-ATT 外部对照组 (CAPS-2026-00046) ── */
+  /* ── RWE-ATT 外部对照组 (CAPS-2026-00096) ── */
   ZH['/rwe-iptw/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
     '<img src="/assets/images/logo/icon_rwe.svg" alt="外部对照组,IPTW-ATT" style="max-height:120px;margin-bottom:1rem">' +
@@ -5189,9 +5190,9 @@
     '<p>方法为逆概率处理加权 (IPTW),估计目标为 ATT:对外部对照重新加权,使其已测量的基线特征与治疗组相似。其弱点在于研究者的自由度:一旦看到结局,协变量、入选标准和权重截断都很容易被调整。胶囊封堵了这种自由度。</p><hr>' +
     '<h2>🧬 胶囊如何工作</h2>' +
     '<ul><li><strong>📥 输入:</strong><code>ipd.csv</code> — 每位患者一行(基线特征、入选标准、日期、缓解、PFS、OS、DOR),数据字典,以及可选的自定义分析计划。</li>' +
-    '<li><strong>第一阶段 — 设计。</strong>按方案入选、倾向评分、ATT 权重、对照组有效样本量、重叠与协变量平衡(加权前后的 SMD)。<strong>此阶段在物理上不读取结局。</strong>设计由人批准,而非由智能体批准。</li>' +
+    '<li><strong>第一阶段 — 设计。</strong>按方案入选、倾向评分、ATT 权重、对照组有效样本量、重叠与协变量平衡(加权前后的 SMD)。<strong>此阶段不比较结局,结局也不会出现在结果中</strong>;胶囊只检查其完整性。设计由人批准,而非由智能体批准。</li>' +
     '<li><strong>第二阶段 — 结局</strong>,仅凭已批准设计的密钥:缓解率 (RR、OR)、加权 Kaplan–Meier 曲线、中位数、HR、比例风险检验。若批准后数据或计划发生变化,密钥不匹配,结局不会被计算。</li>' +
-    '<li><strong>📤 输出:</strong>供 AI 智能体使用的 <code>summary.json</code>(标志、需要人决定的问题、估计值)以及仅供研究使用 (RUO) 的 HTML 报告:倾向评分直方图、平衡图、生存曲线。</li></ul><hr>' +
+    '<li><strong>📤 输出:</strong>供 AI 智能体使用的 <code>summary.json</code>(标志、需要人决定的问题、估计值)以及仅供研究使用 (RUO) 的 HTML 报告:倾向评分直方图、平衡图、生存曲线。结果中不含患者 ID。</li></ul><hr>' +
     '<h2>🛑 胶囊何时停止</h2>' +
     tbl(['情形', '标志'], [
       ['只有已发表的汇总数据,没有个体患者数据', '<code>IPD_REQUIRED</code>'],
@@ -5205,19 +5206,20 @@
     '<h2>🔁 可重复性</h2>' +
     '<ul><li>方法已在已知真值的合成数据上验证:在比论文大 8 倍的数据集上,ATT 估计在对数尺度上的偏倚不超过 0.066,而未加权比较为 0.08–0.21。七个预埋问题各自触发相应标志。</li>' +
     '<li>Moreau 等人 2024 年的方案配置连同已发表数值固定在胶囊中。提交原始个体试验数据时启用与已发表数值的比对;没有这些数据,胶囊会明确说明论文未被复现。</li>' +
-    '<li>镜像按摘要 (digest) 固定。离线重复运行得到逐字节相同的结果,包括在另一台机器上。</li></ul><hr>' +
+    '<li>镜像按摘要 (digest) 固定。离线重复运行得到逐字节相同的结果,包括在另一台机器上。</li>' +
+    '<li>当前版本为 0.1.1。在 0.1.0(CAPS-2026-00046)中,结局和患者 ID 会进入结果的内部目录;两个版本的计算相同,但在 0.1.0 中批准的设计需要重新批准。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '🔴 不提供'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🔴 不提供'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00046">CAPS-2026-00046</a>']
+      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00096">CAPS-2026-00096</a>']
     ]) + '<hr>' +
     '<h2>⚖️ 胶囊不能证明什么</h2>' +
     '<p>加权只平衡已测量的特征。未测量的混杂、缓解评估的差异(试验独立委员会与真实世界委员会)以及观察期的差异依然存在。成功复现并不能使比较成为随机化比较。胶囊是仅供研究使用 (RUO) 的工具,不提供治疗建议。</p><hr>' +
     '<h2>🔬 主要来源</h2>' +
     '<ul><li>📄 <a href="https://doi.org/10.1007/s12325-023-02738-0">Moreau P et al. Comparative Effectiveness of Teclistamab Versus Real-World Physician\'s Choice of Therapy in LocoMMotion and MoMMent. Adv Ther. 2024;41(2):696–715</a></li>' +
     '<li>📄 <a href="https://doi.org/10.1080/00273171.2011.568786">Austin PC. An Introduction to Propensity Score Methods for Reducing the Effects of Confounding in Observational Studies. Multivariate Behav Res. 2011</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00046">OnSiteSeq Caps 注册表中的胶囊卡片</a></li></ul>';
+    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00096">OnSiteSeq Caps 注册表中的胶囊卡片</a></li></ul>';
 
   /* ── HBV 乙型肝炎 ── */
   ZH['/hbv/'] =
@@ -9879,7 +9881,7 @@
       'review-screen': ['Dual Screening and the PRISMA Flow Diagram (review.screen)', 'Publication selection for a systematic review: two reviewers decide, reasons for exclusion come from the protocol, agreement is measured with Cohen\'s kappa, and a human resolves disagreements. The PRISMA 2020 flow diagram is built from the decisions. The capsule does not select papers itself. Capsule CAPS-2026-00095.'],
       'pubmed-search': ['PubMed Search and Reproducible Snapshot', 'NCBI ESearch history and complete paginated EFetch: PMID/CSV/records, raw JSON/XML with SHA-256 and verified offline replay. Use a custom query or an approved review.plan. No screening or guarantee of clinical search completeness. Capsule CAPS-2026-00079.'],
       'review-plan': ['Systematic Review Protocol (review.plan)', 'PICO/PICOS, eligibility criteria, outcomes and a PubMed strategy: structural checks, then human approval and a hash-bound lock. Changes after approval are detected. Literature search and clinical correctness are not automated. Capsule CAPS-2026-00074.'],
-      'rwe-iptw':     ['Comparison with an External Control Arm (RWE-ATT)', 'A single-arm trial versus real-world therapy on individual patient data: IPTW-ATT, stop flags for the AI agent, outcomes only after a human approves the design. Moreau et al. 2024 profile (teclistamab). Capsule CAPS-2026-00046.'],
+      'rwe-iptw':     ['Comparison with an External Control Arm (RWE-ATT)', 'A single-arm trial versus real-world therapy on individual patient data: IPTW-ATT, stop flags for the AI agent, outcomes only after a human approves the design. Moreau et al. 2024 profile (teclistamab). Capsule CAPS-2026-00096.'],
       'itc':          ['Meta-Analysis and Indirect Comparisons (ITC)', 'Evidence synthesis for HTA with human-approved data, verified rob_lock + crosswalk and low_rob_only sensitivity analysis. Capsule CAPS-2026-00076.'],
       'survival':     ['Survival Analysis (Kaplan–Meier, Cox, RMST)', 'Time to event in two groups on individual data: Kaplan–Meier curves, Cox with a proportional-hazards check, RMST up to a prespecified horizon. The plan comes before computation; the primary method is never swapped after the results. Capsule CAPS-2026-00067.'],
       'diagnostic-accuracy': ['Diagnostic Test Accuracy Meta-Analysis', '2×2 tables from several studies → pooled sensitivity and specificity (Reitsma model), HSROC, prediction regions, LR and DOR. The plan comes before computation, different thresholds are never pooled, PPV only from a prevalence set in the plan. Capsule CAPS-2026-00080.'],
@@ -10015,7 +10017,7 @@
       'review-screen': ['双人筛选与 PRISMA 流程图 (review.screen)', '系统综述的文献筛选：由两位评审者决定，排除理由取自方案，用 Cohen kappa 衡量一致性，分歧由人解决。PRISMA 2020 流程图由这些决定生成。胶囊本身不筛选文献。胶囊 CAPS-2026-00095。'],
       'pubmed-search': ['PubMed 检索与可复现快照', 'NCBI ESearch 历史记录和完整分页 EFetch：PMID/CSV/records、带 SHA-256 的原始 JSON/XML 以及可验证的离线 replay。支持自定义检索式或已批准的 review.plan。不执行筛选，也不保证临床检索完整性。胶囊 CAPS-2026-00079。'],
       'review-plan': ['系统综述方案 (review.plan)', 'PICO/PICOS、纳入排除标准、结局和 PubMed 检索策略：先进行结构检查，再由人工批准并生成哈希绑定锁。批准后的方案更改可被发现。不自动执行文献检索，也不自动核验临床正确性。胶囊 CAPS-2026-00074。'],
-      'rwe-iptw': ['与外部对照组的比较 (RWE-ATT)', '基于个体患者数据比较单臂试验与真实世界治疗:IPTW-ATT、供 AI 智能体使用的停止标志,结局仅在人批准设计后计算。Moreau 等人 2024 年方案配置(特立妥单抗)。胶囊 CAPS-2026-00046。'],
+      'rwe-iptw': ['与外部对照组的比较 (RWE-ATT)', '基于个体患者数据比较单臂试验与真实世界治疗:IPTW-ATT、供 AI 智能体使用的停止标志,结局仅在人批准设计后计算。Moreau 等人 2024 年方案配置(特立妥单抗)。胶囊 CAPS-2026-00096。'],
       'itc': ['荟萃分析与间接比较 (ITC)', '用于卫生技术评估的证据综合：人工批准数据、可验证的 rob_lock + 交叉映射和 low_rob_only 敏感性分析。胶囊 CAPS-2026-00076。'],
       'survival': ['生存分析 (Kaplan–Meier、Cox、RMST)', '基于个体数据的两组事件发生时间:Kaplan–Meier 曲线、带比例风险检验的 Cox 模型、截至预设时间界限的 RMST。先定计划再计算;主要方法绝不根据结果替换。胶囊 CAPS-2026-00067。'],
       'mechanism-chain': ['逐环节拆解机制主张', '机制主张被逐环拆解而非整体接受：链条的强度等于最弱一环，必要性与充分性不可比较，两者混合只能支持关联。独立的闭环模式按抑制步骤的奇偶性判定符号，并要求放大本身具备证据。代数已在 Lean 4 中证明，引擎与已证明的内核逐一核对。胶囊 CAPS-2026-00086。'],

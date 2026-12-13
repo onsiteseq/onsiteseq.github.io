@@ -47,7 +47,7 @@
   <meta name="theme-color" content="#ffffff">
   <!-- Favicon -->
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=1797173213" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797176331" />
   
     <script type="text/javascript">
   /* Тема: localStorage может быть недоступен (запрет данных сайта) и бросает
@@ -163,9 +163,9 @@ window.addEventListener('load', function() {
 
 <ul>
   <li><strong>📥 На входе:</strong> <code class="language-plaintext highlighter-rouge">ipd.csv</code> — одна строка на пациента (исходные характеристики, критерии отбора, даты, ответ, PFS, OS, DOR), словарь данных и при необходимости собственный план анализа.</li>
-  <li><strong>Этап 1 — дизайн.</strong> Отбор по критериям протокола, propensity score, ATT-веса, эффективный размер контрольной выборки, перекрытие и баланс ковариат (SMD до и после взвешивания). <strong>Исходы на этом этапе физически не читаются.</strong> Дизайн утверждает человек, а не агент.</li>
+  <li><strong>Этап 1 — дизайн.</strong> Отбор по критериям протокола, propensity score, ATT-веса, эффективный размер контрольной выборки, перекрытие и баланс ковариат (SMD до и после взвешивания). <strong>Исходы на этом этапе не сравниваются и в результаты не попадают</strong>, капсула проверяет только их целостность. Дизайн утверждает человек, а не агент.</li>
   <li><strong>Этап 2 — исходы</strong>, только по ключу утверждённого дизайна. Доли ответа (RR, OR), взвешенные кривые Каплана–Мейера, медианы, HR, проверка пропорциональности рисков. Если данные или план изменились после утверждения, ключ не совпадёт и исходы не будут посчитаны.</li>
-  <li><strong>📤 На выходе:</strong> <code class="language-plaintext highlighter-rouge">summary.json</code> для ИИ-агента (флаги, решения человеку, оценки) и исследовательский HTML-отчёт (RUO): гистограммы propensity score, график баланса, кривые выживаемости.</li>
+  <li><strong>📤 На выходе:</strong> <code class="language-plaintext highlighter-rouge">summary.json</code> для ИИ-агента (флаги, решения человеку, оценки) и исследовательский HTML-отчёт (RUO): гистограммы propensity score, график баланса, кривые выживаемости. ID пациентов в результатах нет.</li>
 </ul>
 
 <hr />
@@ -217,6 +217,7 @@ window.addEventListener('load', function() {
   <li>Метод проверен на синтетических данных с известной истиной: на наборе в 8 раз больше статьи смещение оценки ATT не превышает 0,066 по логарифмической шкале, у невзвешенного сравнения — 0,08–0,21. Каждая из семи подложенных проблем даёт свой флаг.</li>
   <li>Профиль протокола Moreau et al. 2024 закреплён в капсуле вместе с опубликованными значениями. Сверка с ними включается, когда на вход поданы исходные индивидуальные данные исследований. Без них капсула прямо пишет, что статья не воспроизведена.</li>
   <li>Образ закреплён по digest. Повторный запуск без сети даёт побайтно тот же результат, в том числе на другой машине.</li>
+  <li>Действует версия 0.1.1. В 0.1.0 (CAPS-2026-00046) исходы и ID пациентов попадали в служебный каталог результатов; расчёты в версиях одинаковы, но дизайн, утверждённый в 0.1.0, нужно утвердить заново.</li>
 </ul>
 
 <hr />
@@ -241,7 +242,7 @@ window.addEventListener('load', function() {
     </tr>
     <tr>
       <td style="text-align: left"><strong>OnSiteSeq Cockpit Cloud</strong></td>
-      <td style="text-align: left">🟢 <strong>Доступно</strong> — капсула <a href="https://caps.onsiteseq.io/CAPS-2026-00046">CAPS-2026-00046</a></td>
+      <td style="text-align: left">🟢 <strong>Доступно</strong> — капсула <a href="https://caps.onsiteseq.io/CAPS-2026-00096">CAPS-2026-00096</a></td>
     </tr>
   </tbody>
 </table>
@@ -259,12 +260,12 @@ window.addEventListener('load', function() {
 <ul>
   <li>📄 <a href="https://doi.org/10.1007/s12325-023-02738-0">Moreau P et al. Comparative Effectiveness of Teclistamab Versus Real-World Physician’s Choice of Therapy in LocoMMotion and MoMMent. Adv Ther. 2024;41(2):696–715</a></li>
   <li>📄 <a href="https://doi.org/10.1080/00273171.2011.568786">Austin PC. An Introduction to Propensity Score Methods for Reducing the Effects of Confounding in Observational Studies. Multivariate Behav Res. 2011</a></li>
-  <li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00046">Карточка капсулы в реестре OnSiteSeq Caps</a></li>
+  <li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00096">Карточка капсулы в реестре OnSiteSeq Caps</a></li>
 </ul>
 
 </div>
-<script src="/assets/js/i18n.js?v=1797173213"></script>
-<script src="/assets/js/content-tables.js?v=1797173213"></script>
+<script src="/assets/js/i18n.js?v=1797176331"></script>
+<script src="/assets/js/content-tables.js?v=1797176331"></script>
 
         
           <button title="Toggle Theme" class="theme-toggle">
