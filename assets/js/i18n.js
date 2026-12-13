@@ -4185,11 +4185,11 @@
     '<p>此外完成了真实 Cloud 冒烟测试：check → <code>needs_decision</code>，lock → <code>locked</code>，指标与合成真值一致。这是方案的计算性检查，<strong>不是综述的临床验证</strong>。</p>' +
     '<p>RefCheck 不适用：胶囊不含 FASTA/GFF/GenBank、CDS 或生物学标志物。</p>';
 
-  /* ── pubmed.search: reproducible PubMed snapshot (CAPS-2026-00075) ── */
+  /* ── pubmed.search: reproducible PubMed snapshot (CAPS-2026-00079) ── */
   EN['/pubmed-search/'] =
     '<h1>PubMed search and reproducible snapshot (pubmed.search)</h1>' +
     '<p><strong>How can you retain the query, the exact PubMed responses, the complete PMID set and an offline replay instead of repeating a search against a changing database?</strong></p>' +
-    '<p>The <strong>pubmed.search 0.1.0</strong> utility capsule runs NCBI ESearch with history followed by complete paginated EFetch. It preserves raw JSON/XML with SHA-256, exports PMID/CSV/JSON and creates a snapshot for offline replay.</p>' +
+    '<p>The <strong>pubmed.search 0.1.1</strong> utility capsule runs NCBI ESearch with history followed by complete paginated EFetch. It preserves raw JSON/XML with SHA-256, exports PMID/CSV/JSON and creates a snapshot for offline replay.</p>' +
     '<p>A query can be entered directly or selected from an approved <a href="/review-plan/">review.plan</a> (CAPS-2026-00074). The capsule recomputes the plan fingerprint and review lock before using the selected PubMed <code>search_id</code>.</p>' +
     '<p>It does not establish clinical search completeness, screen publications, retrieve full texts, extract outcomes, assess RoB/GRADE or run meta-analysis. Live PubMed changes; reproducibility applies to the saved server responses, not a future live count. Research use only.</p><hr>' +
     '<h2>Complete export and verified replay</h2>' +
@@ -4199,13 +4199,14 @@
     '<p><code>page_size</code> is the EFetch page size, not a total result cap. Missing or duplicate PMIDs, XML errors, unsupported records and count mismatches produce an invalid result rather than a partial success.</p>' +
     '<p>Replay requires <code>expected_snapshot_sha256</code> from the original summary. It checks the index, every raw hash, query consistency, complete contiguous pagination and the absence of extra files before normalizing again without network calls. Normalized PMID/CSV/records/query outputs match the originals. A hash detects file changes; it is not an NCBI signature or proof of record truth.</p><hr>' +
     '<h2>Availability and verification</h2>' +
-    '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00075">CAPS-2026-00075</a>, version <strong>0.1.0</strong>, cloud-amd64 verified. Edge and Desktop builds are not published. <a href="https://cloud.onsiteseq.io/pipelines">Run in Cloud</a>.</p>' +
-    '<p><strong>10 required tests without skips</strong>, real CLI calls and loopback E-utilities cover two EFetch pages, a 500 retry, replay, API-key redaction and tamper/lock/count/XML/path controls. The final A4H image completed two byte-identical offline replays with <code>--network none</code> and rejected altered XML.</p>' +
-    '<p>A real Cloud search for <code>10.1038/s41408-025-01413-7[doi]</code> returned PMID <code>41353340</code>. Cloud replay reported <code>network_used=false</code> and byte-identical normalized outputs. This is an integration check, not an assessment of search completeness or clinical validation. RefCheck is not applicable.</p>';
+    '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00079">CAPS-2026-00079</a>, version <strong>0.1.1</strong>, cloud-amd64 verified. Edge and Desktop builds are not published. <a href="https://cloud.onsiteseq.io/pipelines">Run in Cloud</a>.</p>' +
+    '<p><strong>11 required tests without skips</strong>, real CLI calls and loopback E-utilities cover two EFetch pages, a 500 retry, replay, API-key redaction and tamper/lock/count/XML/path controls. The final A4H image completed two byte-identical offline replays with <code>--network none</code> and rejected altered XML.</p>' +
+    '<p>Version 0.1.1 also reads PubMed book records (NCBI Bookshelf); 0.1.0 (CAPS-2026-00075) stopped the whole search because of them. The next review step is <a href="/review-screen/">review.screen</a>.</p>' +
+    '<p>With version 0.1.0, a real Cloud search for <code>10.1038/s41408-025-01413-7[doi]</code> returned PMID <code>41353340</code>. Cloud replay reported <code>network_used=false</code> and byte-identical normalized outputs. This is an integration check, not an assessment of search completeness or clinical validation. RefCheck is not applicable.</p>';
   ZH['/pubmed-search/'] =
     '<h1>PubMed 检索与可复现快照（pubmed.search）</h1>' +
     '<p><strong>如何不仅保存检索式，还保存 PubMed 的准确响应、完整 PMID 集合，并无需再次访问不断变化的数据库即可重复规范化？</strong></p>' +
-    '<p><strong>pubmed.search 0.1.0</strong> 通过 NCBI ESearch 历史记录和完整的分页 EFetch，保存带 SHA-256 的原始 JSON/XML，导出 PMID/CSV/JSON，并创建可离线 replay 的快照。</p>' +
+    '<p><strong>pubmed.search 0.1.1</strong> 通过 NCBI ESearch 历史记录和完整的分页 EFetch，保存带 SHA-256 的原始 JSON/XML，导出 PMID/CSV/JSON，并创建可离线 replay 的快照。</p>' +
     '<p>检索式可直接输入，也可从已批准的 <a href="/review-plan/">review.plan</a>（CAPS-2026-00074）中选择。胶囊会重新计算方案指纹和 review lock，然后使用所选 PubMed <code>search_id</code>。</p>' +
     '<p>胶囊不保证临床检索完整性，不执行文献筛选、全文获取、结局提取、RoB/GRADE 或荟萃分析。实时 PubMed 会变化；可复现性仅针对已保存的服务器响应，不保证未来实时计数不变。仅供研究使用。</p><hr>' +
     '<h2>完整导出与可验证 replay</h2>' +
@@ -4215,9 +4216,85 @@
     '<p><code>page_size</code> 是 EFetch 分页大小，不是结果总数上限。PMID 缺失或重复、XML 错误、不支持的记录或计数不匹配均返回 invalid，而不是部分成功。</p>' +
     '<p>Replay 需要原始 summary 中的 <code>expected_snapshot_sha256</code>。它检查索引、每个原始文件哈希、检索式一致性、完整连续分页以及无多余文件，然后无需网络调用即可重新规范化。PMID/CSV/records/query 输出与原始结果一致。哈希可发现文件变化，但不是 NCBI 签名，也不证明记录内容真实。</p><hr>' +
     '<h2>可用性与验证</h2>' +
-    '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00075">CAPS-2026-00075</a>，版本 <strong>0.1.0</strong>，cloud-amd64 已验证。尚未发布 Edge/Desktop 构建。<a href="https://cloud.onsiteseq.io/pipelines">在 Cloud 运行</a>。</p>' +
-    '<p><strong>10 项必需测试无跳过</strong>，通过真实 CLI 和 loopback E-utilities 检查两页 EFetch、500 重试、replay、API key 脱敏及篡改/lock/count/XML/路径控制。最终 A4H 镜像在 <code>--network none</code> 下完成两次逐字节一致的离线 replay，并拒绝修改后的 XML。</p>' +
-    '<p>真实 Cloud 检索 <code>10.1038/s41408-025-01413-7[doi]</code> 返回 PMID <code>41353340</code>。Cloud replay 报告 <code>network_used=false</code>，规范化输出逐字节一致。这是集成检查，不是检索完整性评估或临床验证。RefCheck 不适用。</p>';
+    '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00079">CAPS-2026-00079</a>，版本 <strong>0.1.1</strong>，cloud-amd64 已验证。尚未发布 Edge/Desktop 构建。<a href="https://cloud.onsiteseq.io/pipelines">在 Cloud 运行</a>。</p>' +
+    '<p><strong>11 项必需测试无跳过</strong>，通过真实 CLI 和 loopback E-utilities 检查两页 EFetch、500 重试、replay、API key 脱敏及篡改/lock/count/XML/路径控制。最终 A4H 镜像在 <code>--network none</code> 下完成两次逐字节一致的离线 replay，并拒绝修改后的 XML。</p>' +
+    '<p>0.1.1 版还能读取 PubMed 中的图书记录（NCBI Bookshelf）；0.1.0（CAPS-2026-00075）会因此停止整个检索。综述的下一步是 <a href="/review-screen/">review.screen</a>。</p>' +
+    '<p>使用 0.1.0 版时，真实 Cloud 检索 <code>10.1038/s41408-025-01413-7[doi]</code> 返回 PMID <code>41353340</code>。Cloud replay 报告 <code>network_used=false</code>，规范化输出逐字节一致。这是集成检查，不是检索完整性评估或临床验证。RefCheck 不适用。</p>';
+
+  /* ── review.screen: dual screening and PRISMA (CAPS-2026-00095) ── */
+  EN['/review-screen/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
+    '<img src="/assets/images/logo/icon_review_screen.svg" alt="A stack of search records with two reviewers\' decisions below it; excluded records go aside, included ones are secured with a lock" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>Dual Screening and the PRISMA Flow Diagram</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Two reviewers select the publications; the capsule makes sure no search record is lost</p></div><hr>' +
+    '<h2>🧭 Why it matters</h2>' +
+    '<p>Readers of a systematic review need to see how many publications were found, how many were excluded and why. These numbers are usually collected by hand from spreadsheets, where mistakes are easy: a record is missed, a reason for exclusion is invented afterwards, the totals in the flow diagram do not add up.</p>' +
+    '<p><strong>review.screen</strong> builds the PRISMA 2020 flow diagram from the reviewers\' decisions themselves. A number cannot be typed in: if even one record has no decision, there is no diagram.</p>' +
+    '<p><strong>The capsule does not select publications.</strong> It does not read papers, suggest decisions or choose a reason for exclusion.</p><hr>' +
+    '<h2>🧬 How the work goes</h2>' +
+    '<ol><li><strong>Input.</strong> An approved protocol from <a href="/review-plan/">review.plan</a> and search snapshots from <a href="/pubmed-search/">pubmed.search</a>.</li>' +
+    '<li><strong>Titles and abstracts.</strong> Two reviewers decide independently. The capsule computes agreement (Cohen\'s kappa) and lists the disagreements.</li>' +
+    '<li><strong>Full texts.</strong> The same two reviewers; every exclusion has a reason, which is a criterion from the protocol.</li>' +
+    '<li><strong>People resolve disagreements:</strong> together or through an arbiter, with the reason recorded.</li>' +
+    '<li><strong>Studies.</strong> Publications about the same study are linked, so that patients are not counted twice.</li>' +
+    '<li><strong>Approval.</strong> A human answers every warning in writing, and the selection is fixed with a <code>screen_lock</code> key.</li></ol>' +
+    '<p>The output is the PRISMA 2020 flow diagram, lists of included and excluded publications with reasons, and a template for <a href="/rct-extract/">data extraction</a>.</p><hr>' +
+    '<h2>🧱 When the capsule stops</h2>' +
+    '<ul><li>A search record has no decision from one of the reviewers.</li>' +
+    '<li>The reason for exclusion is missing or does not come from the protocol.</li>' +
+    '<li>A reviewer changed a decision after seeing the disagreements: agreement is computed on the original decisions only.</li>' +
+    '<li>A decision was suggested by software but not confirmed by a human.</li>' +
+    '<li>The protocol, a search snapshot or the approved selection has changed.</li></ul>' +
+    '<p>The capsule also warns when a publication was excluded because it does not report the outcome of interest: this is a common source of bias in reviews.</p><hr>' +
+    '<h2>🔁 How it was checked</h2>' +
+    '<ul><li>44 tests, including a pass through the whole chain from the protocol to the extraction plan.</li>' +
+    '<li>A synthetic training set with numbers worked out by hand: 38 records found, 35 screened, 8 publications on 7 studies included.</li>' +
+    '<li>The Cloud run produced the same selection key as the local one. A set with one missing decision was stopped.</li></ul>' +
+    '<p><strong>The capsule has not been tested on a published systematic review.</strong></p><hr>' +
+    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00095">CAPS-2026-00095</a>') +
+    '<hr><h2>⚖️ What the capsule does not do</h2>' +
+    '<p>Kappa shows how much the reviewers agree, not whether they are right. The keys detect file changes but do not confirm who the reviewers are or that they worked independently. Only PubMed records from the protocol\'s searches are counted; registers, reference lists and other databases are not part of the diagram. The capsule does not retrieve full texts or assess risk of bias; <a href="/rob2/">rob2</a> does that. Research use only.</p><hr>' +
+    '<h2>🔬 Sources</h2>' +
+    '<ul><li>📄 <a href="https://www.prisma-statement.org/prisma-2020-flow-diagram">PRISMA 2020 — official site and flow diagrams</a></li>' +
+    '<li>📄 <a href="https://doi.org/10.1136/bmj.n71">Page MJ et al. The PRISMA 2020 statement. BMJ 2021;372:n71</a></li>' +
+    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00095">Capsule card in the OnSiteSeq Caps registry</a></li></ul>';
+  ZH['/review-screen/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
+    '<img src="/assets/images/logo/icon_review_screen.svg" alt="一叠检索记录，下方是两位评审者的决定；被排除的记录移到一侧，纳入的记录用锁固定" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>双人筛选与 PRISMA 流程图</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">文献由两位评审者筛选，胶囊确保没有任何一条检索记录遗漏</p></div><hr>' +
+    '<h2>🧭 为什么需要它</h2>' +
+    '<p>系统综述的读者需要看到检索到多少文献、排除了多少以及原因。这些数字通常由人工从表格中汇总，很容易出错：漏掉一条记录、事后补编排除理由、流程图中的合计对不上。</p>' +
+    '<p><strong>review.screen</strong> 直接由评审者的决定生成 PRISMA 2020 流程图。数字不能手工填写：只要有一条记录没有决定，就不会生成流程图。</p>' +
+    '<p><strong>胶囊本身不筛选文献。</strong>它不阅读论文，不建议决定，也不选择排除理由。</p><hr>' +
+    '<h2>🧬 工作流程</h2>' +
+    '<ol><li><strong>输入。</strong>来自 <a href="/review-plan/">review.plan</a> 的已批准方案，以及来自 <a href="/pubmed-search/">pubmed.search</a> 的检索快照。</li>' +
+    '<li><strong>标题和摘要。</strong>两位评审者独立作出决定。胶囊计算一致性（Cohen kappa）并列出分歧。</li>' +
+    '<li><strong>全文。</strong>仍由这两位评审者筛选；每次排除都有理由，即方案中的一条标准。</li>' +
+    '<li><strong>分歧由人解决：</strong>两人协商或由仲裁者决定，并记录理由。</li>' +
+    '<li><strong>研究。</strong>将同一研究的多篇文献关联起来，避免重复计算患者。</li>' +
+    '<li><strong>批准。</strong>由人对每条警告作出书面答复，筛选结果用 <code>screen_lock</code> 密钥固定。</li></ol>' +
+    '<p>输出包括 PRISMA 2020 流程图、附理由的纳入与排除文献清单，以及用于<a href="/rct-extract/">数据提取</a>的模板。</p><hr>' +
+    '<h2>🧱 何时停止</h2>' +
+    '<ul><li>某条检索记录缺少其中一位评审者的决定。</li>' +
+    '<li>排除理由缺失，或不属于方案中的标准。</li>' +
+    '<li>评审者在看到分歧后修改了自己的决定：一致性只按最初的决定计算。</li>' +
+    '<li>决定由软件建议，但未经人确认。</li>' +
+    '<li>方案、检索快照或已批准的筛选结果发生了变化。</li></ul>' +
+    '<p>如果某篇文献因未报告所需结局而被排除，胶囊会另行警告：这是综述偏倚的常见来源。</p><hr>' +
+    '<h2>🔁 如何检验</h2>' +
+    '<ul><li>44 项测试，包括从方案到数据提取计划的完整链条。</li>' +
+    '<li>数字由人工算出的合成示例：检索到 38 条记录，筛选 35 条，纳入关于 7 项研究的 8 篇文献。</li>' +
+    '<li>Cloud 运行得到的筛选密钥与本地运行相同。缺少一个决定的数据集被停止。</li></ul>' +
+    '<p><strong>尚未在已发表的系统综述上检验。</strong></p><hr>' +
+    '<h2>📊 产品可用性</h2>' +
+    tbl(['平台', '可用状态'], [['<strong>OnSiteSeq Cockpit Edge</strong>', '🔴 未计划'], ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🔴 未计划'], ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00095">CAPS-2026-00095</a>']]) +
+    '<hr><h2>⚖️ 胶囊不做什么</h2>' +
+    '<p>Kappa 反映评审者之间的一致程度，而不是决定是否正确。密钥能发现文件变化，但不能证明评审者的身份或独立性。只统计按方案检索到的 PubMed 记录；注册库、参考文献列表和其他数据库不计入流程图。胶囊不获取全文，也不评估偏倚风险，后者由 <a href="/rob2/">rob2</a> 完成。仅供研究使用。</p><hr>' +
+    '<h2>🔬 来源</h2>' +
+    '<ul><li>📄 <a href="https://www.prisma-statement.org/prisma-2020-flow-diagram">PRISMA 2020 官方网站与流程图</a></li>' +
+    '<li>📄 <a href="https://doi.org/10.1136/bmj.n71">Page MJ 等。The PRISMA 2020 statement. BMJ 2021;372:n71</a></li>' +
+    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00095">OnSiteSeq Caps 注册表中的胶囊卡片</a></li></ul>';
 
   /* ── rob2: verifiable risk of bias (CAPS-2026-00077) ── */
   EN['/rob2/'] =
@@ -9799,7 +9876,8 @@
       'tuberculosis': ['Tuberculosis', 'Drug resistance and lineage determination of Mycobacterium tuberculosis. Cloud capsule CAPS-2026-00005.'],
       'rct-extract': ['Verifiable RCT Data Extraction', 'Two extractors, sources and human consensus: CI/HR/events/n/multiarm/duplicates, extract_lock and direct ITC 0.3.0 export plus RoB 2 result map. No automatic PDF parsing. Capsule CAPS-2026-00078.'],
       'rob2': ['RoB 2 — Risk of Bias in Randomized Trials', 'Result-specific RoB 2: two assessors, evidence-backed answers, IRPG algorithm, weighted kappa, consensus and rob_lock. Explicit ITC 0.3.0 crosswalk. No automatic answers or GRADE. Capsule CAPS-2026-00077.'],
-      'pubmed-search': ['PubMed Search and Reproducible Snapshot', 'NCBI ESearch history and complete paginated EFetch: PMID/CSV/records, raw JSON/XML with SHA-256 and verified offline replay. Use a custom query or an approved review.plan. No screening or guarantee of clinical search completeness. Capsule CAPS-2026-00075.'],
+      'review-screen': ['Dual Screening and the PRISMA Flow Diagram (review.screen)', 'Publication selection for a systematic review: two reviewers decide, reasons for exclusion come from the protocol, agreement is measured with Cohen\'s kappa, and a human resolves disagreements. The PRISMA 2020 flow diagram is built from the decisions. The capsule does not select papers itself. Capsule CAPS-2026-00095.'],
+      'pubmed-search': ['PubMed Search and Reproducible Snapshot', 'NCBI ESearch history and complete paginated EFetch: PMID/CSV/records, raw JSON/XML with SHA-256 and verified offline replay. Use a custom query or an approved review.plan. No screening or guarantee of clinical search completeness. Capsule CAPS-2026-00079.'],
       'review-plan': ['Systematic Review Protocol (review.plan)', 'PICO/PICOS, eligibility criteria, outcomes and a PubMed strategy: structural checks, then human approval and a hash-bound lock. Changes after approval are detected. Literature search and clinical correctness are not automated. Capsule CAPS-2026-00074.'],
       'rwe-iptw':     ['Comparison with an External Control Arm (RWE-ATT)', 'A single-arm trial versus real-world therapy on individual patient data: IPTW-ATT, stop flags for the AI agent, outcomes only after a human approves the design. Moreau et al. 2024 profile (teclistamab). Capsule CAPS-2026-00046.'],
       'itc':          ['Meta-Analysis and Indirect Comparisons (ITC)', 'Evidence synthesis for HTA with human-approved data, verified rob_lock + crosswalk and low_rob_only sensitivity analysis. Capsule CAPS-2026-00076.'],
@@ -9934,7 +10012,8 @@
       'sarscov2': ['新型冠状病毒 SARS-CoV-2', '变异株(亚型)鉴定与抗病毒药物耐药性检测'],
       'rct-extract': ['可验证的随机试验数据提取', '两名提取者、来源和人工共识：CI/HR/events/n/multiarm/重复人群、extract_lock、直接 ITC 0.3.0 导出及 RoB 2 结果映射。不自动解析 PDF。胶囊 CAPS-2026-00078。'],
       'rob2': ['RoB 2：随机试验偏倚风险', '按具体结果评估 RoB 2：两名评估者、带证据的回答、IRPG 算法、加权 kappa、共识和 rob_lock。与 ITC 0.3.0 明确映射。不自动回答，不评估 GRADE。胶囊 CAPS-2026-00077。'],
-      'pubmed-search': ['PubMed 检索与可复现快照', 'NCBI ESearch 历史记录和完整分页 EFetch：PMID/CSV/records、带 SHA-256 的原始 JSON/XML 以及可验证的离线 replay。支持自定义检索式或已批准的 review.plan。不执行筛选，也不保证临床检索完整性。胶囊 CAPS-2026-00075。'],
+      'review-screen': ['双人筛选与 PRISMA 流程图 (review.screen)', '系统综述的文献筛选：由两位评审者决定，排除理由取自方案，用 Cohen kappa 衡量一致性，分歧由人解决。PRISMA 2020 流程图由这些决定生成。胶囊本身不筛选文献。胶囊 CAPS-2026-00095。'],
+      'pubmed-search': ['PubMed 检索与可复现快照', 'NCBI ESearch 历史记录和完整分页 EFetch：PMID/CSV/records、带 SHA-256 的原始 JSON/XML 以及可验证的离线 replay。支持自定义检索式或已批准的 review.plan。不执行筛选，也不保证临床检索完整性。胶囊 CAPS-2026-00079。'],
       'review-plan': ['系统综述方案 (review.plan)', 'PICO/PICOS、纳入排除标准、结局和 PubMed 检索策略：先进行结构检查，再由人工批准并生成哈希绑定锁。批准后的方案更改可被发现。不自动执行文献检索，也不自动核验临床正确性。胶囊 CAPS-2026-00074。'],
       'rwe-iptw': ['与外部对照组的比较 (RWE-ATT)', '基于个体患者数据比较单臂试验与真实世界治疗:IPTW-ATT、供 AI 智能体使用的停止标志,结局仅在人批准设计后计算。Moreau 等人 2024 年方案配置(特立妥单抗)。胶囊 CAPS-2026-00046。'],
       'itc': ['荟萃分析与间接比较 (ITC)', '用于卫生技术评估的证据综合：人工批准数据、可验证的 rob_lock + 交叉映射和 low_rob_only 敏感性分析。胶囊 CAPS-2026-00076。'],

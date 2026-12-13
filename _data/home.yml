@@ -77,11 +77,18 @@ clinstat_entries:
     desc: "Result-level оценка RoB 2: два эксперта, источники у ответов, алгоритм IRPG, согласие/взвешенная каппа, консенсус и rob_lock. Явный crosswalk в ITC 0.3.0. Без автоматических ответов и GRADE. Капсула CAPS-2026-00077."
     image: /assets/images/logo/icon_itc.svg
 
+  - title: Двойной скрининг и блок-схема PRISMA (review.screen)
+    url: review-screen
+    accent: "#a21caf"
+    caps: [CAPS-2026-00095]
+    desc: "Отбор публикаций для систематического обзора: решения двух экспертов, причины исключения из протокола, согласие (каппа Коэна), расхождения закрывает человек. Блок-схема PRISMA 2020 собирается из решений. Капсула сама не отбирает статьи. Капсула CAPS-2026-00095."
+    image: /assets/images/logo/icon_review_screen.svg
+
   - title: Поиск PubMed и воспроизводимый снимок (pubmed.search)
     url: pubmed-search
     accent: "#0369a1"
-    caps: [CAPS-2026-00075]
-    desc: "NCBI ESearch history и полный постраничный EFetch: PMID/CSV/records, сырые JSON/XML с SHA-256 и проверяемый offline replay. Запрос — вручную или из утверждённого review.plan. Без скрининга и гарантии клинической полноты. Капсула CAPS-2026-00075."
+    caps: [CAPS-2026-00079]
+    desc: "NCBI ESearch history и полный постраничный EFetch: PMID/CSV/records, сырые JSON/XML с SHA-256 и проверяемый offline replay. Запрос — вручную или из утверждённого review.plan. Без скрининга и гарантии клинической полноты. Капсула CAPS-2026-00079."
     image: /assets/images/logo/icon_itc.svg
 
   - title: Протокол систематического обзора (review.plan)
