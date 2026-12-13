@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<!-- maic (CAPS-2026-00100): слева свои пациенты, круги разного размера — их веса; справа статья, от которой
+     известны только сводные строки. Стрелка: веса подогнаны под опубликованные характеристики. -->
+<g stroke="#115e59" stroke-width="2.4"><circle cx="15" cy="22" r="5" fill="#ccfbf1"/><circle cx="33" cy="28" r="10" fill="#2dd4bf"/><circle cx="14" cy="47" r="8.5" fill="#2dd4bf"/><circle cx="36" cy="53" r="6" fill="#99f6e4"/><circle cx="17" cy="72" r="4" fill="#ccfbf1"/><circle cx="35" cy="77" r="9" fill="#2dd4bf"/></g>
+<path d="M47 50 H57 M53 45 L58.5 50 L53 55" fill="none" stroke="#b45309" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M63 14 H83 L93 24 V86 H63 Z" fill="#ffffff" stroke="#115e59" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M83 14 V24 H93" fill="none" stroke="#115e59" stroke-width="2.4" stroke-linejoin="round"/>
+<g stroke="#0f766e" stroke-width="2.6" stroke-linecap="round"><path d="M69 34 H87"/><path d="M69 42 H82"/></g>
+<path d="M69 78 V66 M78 78 V54 M87 78 V61" stroke="#b45309" stroke-width="5" stroke-linecap="butt"/>
+</svg>
