@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<!-- review.screen (CAPS-2026-00095): стопка записей, решения двух экспертов, воронка PRISMA: исключённые
+     уходят в сторону, включённые закреплены внизу. Без подложки: её даёт карточка. -->
+<g fill="#fae8ff" stroke="#86198f" stroke-width="2">
+<rect x="17" y="8" width="40" height="15" rx="3"/><rect x="13" y="12" width="40" height="15" rx="3"/>
+</g>
+<path d="M19 18 H45 M19 22.5 H38" stroke="#d946ef" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M33 27 V35 M33 59 V68" stroke="#a21caf" stroke-width="2.4"/>
+<path d="M29.5 64 L33 69 L36.5 64" fill="none" stroke="#a21caf" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="9" y="35" width="48" height="24" rx="4" fill="#fdf4ff" stroke="#86198f" stroke-width="2.4"/>
+<circle cx="22" cy="47" r="7.5" fill="#a21caf"/><circle cx="44" cy="47" r="7.5" fill="#c026d3"/>
+<g fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M18.5 47 L21 49.8 L25.8 44.2"/><path d="M40.5 47 L43 49.8 L47.8 44.2"/>
+</g>
+<path d="M57 47 H66" stroke="#a21caf" stroke-width="2.4"/>
+<path d="M62.5 43.5 L67 47 L62.5 50.5" fill="none" stroke="#a21caf" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="68" y="36" width="23" height="22" rx="4" fill="#f5f3f7" stroke="#a78ba8" stroke-width="2.2"/>
+<path d="M75 42.5 L84 51.5 M84 42.5 L75 51.5" stroke="#a78ba8" stroke-width="2.8" stroke-linecap="round"/>
+<rect x="9" y="70" width="48" height="21" rx="4" fill="#f0abfc" stroke="#86198f" stroke-width="2.6"/>
+<path d="M17 77.5 H36 M17 84 H31" stroke="#86198f" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M44 79.5 V77.5 C44 73.5 51 73.5 51 77.5 V79.5" fill="none" stroke="#86198f" stroke-width="2"/>
+<rect x="42" y="79.5" width="11" height="8" rx="1.8" fill="#86198f"/>
+</svg>

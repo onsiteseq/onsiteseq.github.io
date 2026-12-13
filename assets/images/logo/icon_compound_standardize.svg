@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<!-- compound.standardize (CAPS-2026-00094): сверху запись каталога — структура вместе с противоионом,
+     обведённым пунктиром; стрелка вниз — применение ОБЪЯВЛЕННЫХ правил; снизу стандартная форма и
+     три блока ключа InChIKey (14-10-1). Без подложки: её даёт карточка. -->
+<g fill="none" stroke="#67e8f9" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M24 20 L36 13 L48 20 L48 34 L36 41 L24 34 Z"/>
+<line x1="48" y1="27" x2="60" y2="27"/>
+</g>
+<circle cx="60" cy="27" r="3" fill="#67e8f9"/>
+<g stroke="#a5b4fc" stroke-width="1.6" fill="none" stroke-dasharray="3.5 3">
+<circle cx="79" cy="27" r="8.5"/>
+</g>
+<line x1="74.5" y1="27" x2="83.5" y2="27" stroke="#a5b4fc" stroke-width="2.2" stroke-linecap="round"/>
+<g stroke="#0e7490" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<line x1="50" y1="46" x2="50" y2="56"/>
+<path d="M45.5 52 L50 57.5 L54.5 52"/>
+</g>
+<g fill="none" stroke="#0e7490" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M24 68 L36 61 L48 68 L48 82 L36 89 L24 82 Z"/>
+<line x1="48" y1="75" x2="58" y2="75"/>
+</g>
+<circle cx="58" cy="75" r="3.2" fill="#0e7490"/>
+<g fill="#0e7490" opacity="0.9">
+<rect x="66" y="62" width="26" height="6" rx="3"/>
+<rect x="66" y="72" width="19" height="6" rx="3"/>
+<rect x="66" y="82" width="7" height="6" rx="3"/>
+</g>
+</svg>

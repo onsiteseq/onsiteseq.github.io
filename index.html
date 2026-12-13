@@ -47,7 +47,7 @@
   <meta name="theme-color" content="#ffffff">
   <!-- Favicon -->
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=1797105046" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797173213" />
   
     <script type="text/javascript">
   /* Тема: localStorage может быть недоступен (запрет данных сайта) и бросает
@@ -331,6 +331,20 @@ window.addEventListener('load', function() {
       <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00077" title="OnSiteSeq Caps · CAPS-2026-00077">CAPS-2026-00077</a>
     </span>
   </li>
+  <li class="hcard is-caps" style="--accent: #a21caf">
+    <a class="hcard__link" href="review-screen">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_review_screen.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Двойной скрининг и блок-схема PRISMA (review.screen)</span>
+        <p class="body">Отбор публикаций для систематического обзора: решения двух экспертов, причины исключения из протокола, согласие (каппа Коэна), расхождения закрывает человек. Блок-схема PRISMA 2020 собирается из решений. Капсула сама не отбирает статьи. Капсула CAPS-2026-00095.</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00095" title="OnSiteSeq Caps · CAPS-2026-00095">CAPS-2026-00095</a>
+    </span>
+  </li>
   <li class="hcard is-caps" style="--accent: #0369a1">
     <a class="hcard__link" href="pubmed-search">
       <span class="hcard__art">
@@ -338,11 +352,11 @@ window.addEventListener('load', function() {
       </span>
       <span class="hcard__body">
         <span class="header">Поиск PubMed и воспроизводимый снимок (pubmed.search)</span>
-        <p class="body">NCBI ESearch history и полный постраничный EFetch: PMID/CSV/records, сырые JSON/XML с SHA-256 и проверяемый offline replay. Запрос — вручную или из утверждённого review.plan. Без скрининга и гарантии клинической полноты. Капсула CAPS-2026-00075.</p>
+        <p class="body">NCBI ESearch history и полный постраничный EFetch: PMID/CSV/records, сырые JSON/XML с SHA-256 и проверяемый offline replay. Запрос — вручную или из утверждённого review.plan. Без скрининга и гарантии клинической полноты. Капсула CAPS-2026-00079.</p>
       </span>
     </a>
     <span class="hcard__badges">
-      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00075" title="OnSiteSeq Caps · CAPS-2026-00075">CAPS-2026-00075</a>
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00079" title="OnSiteSeq Caps · CAPS-2026-00079">CAPS-2026-00079</a>
     </span>
   </li>
   <li class="hcard is-caps" style="--accent: #7c3aed">
@@ -455,6 +469,34 @@ window.addEventListener('load', function() {
     </a>
     <span class="hcard__badges">
       <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00082" title="OnSiteSeq Caps · CAPS-2026-00082">CAPS-2026-00082</a>
+    </span>
+  </li>
+  <li class="hcard is-caps" style="--accent: #4338ca">
+    <a class="hcard__link" href="pk-nca">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_pk_nca.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Некомпартментный анализ фармакокинетики (pk.nca)</span>
+        <p class="body">AUC, Cmax, Tmax, период полувыведения, клиренс и объём распределения по кривой концентрация-время однократного приёма внутрь. Единицы, правило для значений ниже предела измерения и правило выбора терминального окна объявляются, а не выводятся: сравнение чисел, посчитанных по разным правилам, недействительно. Точная арифметика доказана в Lean 4, реализация сверяется с доказанным ядром на каждом прогоне. Капсула CAPS-2026-00093.</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00093" title="OnSiteSeq Caps · CAPS-2026-00093">CAPS-2026-00093</a>
+    </span>
+  </li>
+  <li class="hcard is-caps" style="--accent: #9333ea">
+    <a class="hcard__link" href="mechanism-chain">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_mechanism_chain.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Разбор механизма по звеньям (mechanism.chain)</span>
+        <p class="body">Механистическое утверждение разбирается по звеньям, а не целиком: сила цепочки равна слабейшему звену, необходимость и достаточность несравнимы, и их смесь даёт только ассоциацию. Отдельный профиль петли проверяет знак по чётности торможений и требует собственного свидетельства об усилении. Алгебра доказана в Lean 4, движок сверяется с доказанным ядром. Капсула CAPS-2026-00086.</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00086" title="OnSiteSeq Caps · CAPS-2026-00086">CAPS-2026-00086</a>
     </span>
   </li>
 </ul>
@@ -604,6 +646,20 @@ window.addEventListener('load', function() {
     </a>
     <span class="hcard__badges">
       <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00051" title="OnSiteSeq Caps · CAPS-2026-00051">CAPS-2026-00051</a>
+    </span>
+  </li>
+  <li class="hcard is-caps" style="--accent: #0e7490">
+    <a class="hcard__link" href="compound-standardize">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_compound_standardize.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Идентичность химических структур (compound.standardize)</span>
+        <p class="body">Стандартная форма, формула, заряд, InChI, InChIKey и точная моноизотопная масса по каталогу структур. Снятие соли, заряд, таутомер, стереохимия и изотопные метки объявляются, а не выводятся: ключ, посчитанный по другим правилам, это другой идентификатор, а не приближение к этому. Меченые соединения, R-группы, полимеры и комплексы металлов отвергаются по имени. Арифметика массы доказана в Lean 4. Капсула CAPS-2026-00094.</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00094" title="OnSiteSeq Caps · CAPS-2026-00094">CAPS-2026-00094</a>
     </span>
   </li>
   <li class="hcard is-caps is-multi" style="--accent: #1d4ed8">
@@ -1578,7 +1634,7 @@ window.addEventListener('load', function() {
   </footer>
 
 
-<script src="/assets/js/i18n.js?v=1797105046"></script>
+<script src="/assets/js/i18n.js?v=1797173213"></script>
 
         
           <button title="Toggle Theme" class="theme-toggle">

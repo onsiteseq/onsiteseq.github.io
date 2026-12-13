@@ -4185,11 +4185,11 @@
     '<p>此外完成了真实 Cloud 冒烟测试：check → <code>needs_decision</code>，lock → <code>locked</code>，指标与合成真值一致。这是方案的计算性检查，<strong>不是综述的临床验证</strong>。</p>' +
     '<p>RefCheck 不适用：胶囊不含 FASTA/GFF/GenBank、CDS 或生物学标志物。</p>';
 
-  /* ── pubmed.search: reproducible PubMed snapshot (CAPS-2026-00075) ── */
+  /* ── pubmed.search: reproducible PubMed snapshot (CAPS-2026-00079) ── */
   EN['/pubmed-search/'] =
     '<h1>PubMed search and reproducible snapshot (pubmed.search)</h1>' +
     '<p><strong>How can you retain the query, the exact PubMed responses, the complete PMID set and an offline replay instead of repeating a search against a changing database?</strong></p>' +
-    '<p>The <strong>pubmed.search 0.1.0</strong> utility capsule runs NCBI ESearch with history followed by complete paginated EFetch. It preserves raw JSON/XML with SHA-256, exports PMID/CSV/JSON and creates a snapshot for offline replay.</p>' +
+    '<p>The <strong>pubmed.search 0.1.1</strong> utility capsule runs NCBI ESearch with history followed by complete paginated EFetch. It preserves raw JSON/XML with SHA-256, exports PMID/CSV/JSON and creates a snapshot for offline replay.</p>' +
     '<p>A query can be entered directly or selected from an approved <a href="/review-plan/">review.plan</a> (CAPS-2026-00074). The capsule recomputes the plan fingerprint and review lock before using the selected PubMed <code>search_id</code>.</p>' +
     '<p>It does not establish clinical search completeness, screen publications, retrieve full texts, extract outcomes, assess RoB/GRADE or run meta-analysis. Live PubMed changes; reproducibility applies to the saved server responses, not a future live count. Research use only.</p><hr>' +
     '<h2>Complete export and verified replay</h2>' +
@@ -4199,13 +4199,14 @@
     '<p><code>page_size</code> is the EFetch page size, not a total result cap. Missing or duplicate PMIDs, XML errors, unsupported records and count mismatches produce an invalid result rather than a partial success.</p>' +
     '<p>Replay requires <code>expected_snapshot_sha256</code> from the original summary. It checks the index, every raw hash, query consistency, complete contiguous pagination and the absence of extra files before normalizing again without network calls. Normalized PMID/CSV/records/query outputs match the originals. A hash detects file changes; it is not an NCBI signature or proof of record truth.</p><hr>' +
     '<h2>Availability and verification</h2>' +
-    '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00075">CAPS-2026-00075</a>, version <strong>0.1.0</strong>, cloud-amd64 verified. Edge and Desktop builds are not published. <a href="https://cloud.onsiteseq.io/pipelines">Run in Cloud</a>.</p>' +
-    '<p><strong>10 required tests without skips</strong>, real CLI calls and loopback E-utilities cover two EFetch pages, a 500 retry, replay, API-key redaction and tamper/lock/count/XML/path controls. The final A4H image completed two byte-identical offline replays with <code>--network none</code> and rejected altered XML.</p>' +
-    '<p>A real Cloud search for <code>10.1038/s41408-025-01413-7[doi]</code> returned PMID <code>41353340</code>. Cloud replay reported <code>network_used=false</code> and byte-identical normalized outputs. This is an integration check, not an assessment of search completeness or clinical validation. RefCheck is not applicable.</p>';
+    '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00079">CAPS-2026-00079</a>, version <strong>0.1.1</strong>, cloud-amd64 verified. Edge and Desktop builds are not published. <a href="https://cloud.onsiteseq.io/pipelines">Run in Cloud</a>.</p>' +
+    '<p><strong>11 required tests without skips</strong>, real CLI calls and loopback E-utilities cover two EFetch pages, a 500 retry, replay, API-key redaction and tamper/lock/count/XML/path controls. The final A4H image completed two byte-identical offline replays with <code>--network none</code> and rejected altered XML.</p>' +
+    '<p>Version 0.1.1 also reads PubMed book records (NCBI Bookshelf); 0.1.0 (CAPS-2026-00075) stopped the whole search because of them. The next review step is <a href="/review-screen/">review.screen</a>.</p>' +
+    '<p>With version 0.1.0, a real Cloud search for <code>10.1038/s41408-025-01413-7[doi]</code> returned PMID <code>41353340</code>. Cloud replay reported <code>network_used=false</code> and byte-identical normalized outputs. This is an integration check, not an assessment of search completeness or clinical validation. RefCheck is not applicable.</p>';
   ZH['/pubmed-search/'] =
     '<h1>PubMed 检索与可复现快照（pubmed.search）</h1>' +
     '<p><strong>如何不仅保存检索式，还保存 PubMed 的准确响应、完整 PMID 集合，并无需再次访问不断变化的数据库即可重复规范化？</strong></p>' +
-    '<p><strong>pubmed.search 0.1.0</strong> 通过 NCBI ESearch 历史记录和完整的分页 EFetch，保存带 SHA-256 的原始 JSON/XML，导出 PMID/CSV/JSON，并创建可离线 replay 的快照。</p>' +
+    '<p><strong>pubmed.search 0.1.1</strong> 通过 NCBI ESearch 历史记录和完整的分页 EFetch，保存带 SHA-256 的原始 JSON/XML，导出 PMID/CSV/JSON，并创建可离线 replay 的快照。</p>' +
     '<p>检索式可直接输入，也可从已批准的 <a href="/review-plan/">review.plan</a>（CAPS-2026-00074）中选择。胶囊会重新计算方案指纹和 review lock，然后使用所选 PubMed <code>search_id</code>。</p>' +
     '<p>胶囊不保证临床检索完整性，不执行文献筛选、全文获取、结局提取、RoB/GRADE 或荟萃分析。实时 PubMed 会变化；可复现性仅针对已保存的服务器响应，不保证未来实时计数不变。仅供研究使用。</p><hr>' +
     '<h2>完整导出与可验证 replay</h2>' +
@@ -4215,9 +4216,85 @@
     '<p><code>page_size</code> 是 EFetch 分页大小，不是结果总数上限。PMID 缺失或重复、XML 错误、不支持的记录或计数不匹配均返回 invalid，而不是部分成功。</p>' +
     '<p>Replay 需要原始 summary 中的 <code>expected_snapshot_sha256</code>。它检查索引、每个原始文件哈希、检索式一致性、完整连续分页以及无多余文件，然后无需网络调用即可重新规范化。PMID/CSV/records/query 输出与原始结果一致。哈希可发现文件变化，但不是 NCBI 签名，也不证明记录内容真实。</p><hr>' +
     '<h2>可用性与验证</h2>' +
-    '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00075">CAPS-2026-00075</a>，版本 <strong>0.1.0</strong>，cloud-amd64 已验证。尚未发布 Edge/Desktop 构建。<a href="https://cloud.onsiteseq.io/pipelines">在 Cloud 运行</a>。</p>' +
-    '<p><strong>10 项必需测试无跳过</strong>，通过真实 CLI 和 loopback E-utilities 检查两页 EFetch、500 重试、replay、API key 脱敏及篡改/lock/count/XML/路径控制。最终 A4H 镜像在 <code>--network none</code> 下完成两次逐字节一致的离线 replay，并拒绝修改后的 XML。</p>' +
-    '<p>真实 Cloud 检索 <code>10.1038/s41408-025-01413-7[doi]</code> 返回 PMID <code>41353340</code>。Cloud replay 报告 <code>network_used=false</code>，规范化输出逐字节一致。这是集成检查，不是检索完整性评估或临床验证。RefCheck 不适用。</p>';
+    '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00079">CAPS-2026-00079</a>，版本 <strong>0.1.1</strong>，cloud-amd64 已验证。尚未发布 Edge/Desktop 构建。<a href="https://cloud.onsiteseq.io/pipelines">在 Cloud 运行</a>。</p>' +
+    '<p><strong>11 项必需测试无跳过</strong>，通过真实 CLI 和 loopback E-utilities 检查两页 EFetch、500 重试、replay、API key 脱敏及篡改/lock/count/XML/路径控制。最终 A4H 镜像在 <code>--network none</code> 下完成两次逐字节一致的离线 replay，并拒绝修改后的 XML。</p>' +
+    '<p>0.1.1 版还能读取 PubMed 中的图书记录（NCBI Bookshelf）；0.1.0（CAPS-2026-00075）会因此停止整个检索。综述的下一步是 <a href="/review-screen/">review.screen</a>。</p>' +
+    '<p>使用 0.1.0 版时，真实 Cloud 检索 <code>10.1038/s41408-025-01413-7[doi]</code> 返回 PMID <code>41353340</code>。Cloud replay 报告 <code>network_used=false</code>，规范化输出逐字节一致。这是集成检查，不是检索完整性评估或临床验证。RefCheck 不适用。</p>';
+
+  /* ── review.screen: dual screening and PRISMA (CAPS-2026-00095) ── */
+  EN['/review-screen/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
+    '<img src="/assets/images/logo/icon_review_screen.svg" alt="A stack of search records with two reviewers\' decisions below it; excluded records go aside, included ones are secured with a lock" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>Dual Screening and the PRISMA Flow Diagram</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Two reviewers select the publications; the capsule makes sure no search record is lost</p></div><hr>' +
+    '<h2>🧭 Why it matters</h2>' +
+    '<p>Readers of a systematic review need to see how many publications were found, how many were excluded and why. These numbers are usually collected by hand from spreadsheets, where mistakes are easy: a record is missed, a reason for exclusion is invented afterwards, the totals in the flow diagram do not add up.</p>' +
+    '<p><strong>review.screen</strong> builds the PRISMA 2020 flow diagram from the reviewers\' decisions themselves. A number cannot be typed in: if even one record has no decision, there is no diagram.</p>' +
+    '<p><strong>The capsule does not select publications.</strong> It does not read papers, suggest decisions or choose a reason for exclusion.</p><hr>' +
+    '<h2>🧬 How the work goes</h2>' +
+    '<ol><li><strong>Input.</strong> An approved protocol from <a href="/review-plan/">review.plan</a> and search snapshots from <a href="/pubmed-search/">pubmed.search</a>.</li>' +
+    '<li><strong>Titles and abstracts.</strong> Two reviewers decide independently. The capsule computes agreement (Cohen\'s kappa) and lists the disagreements.</li>' +
+    '<li><strong>Full texts.</strong> The same two reviewers; every exclusion has a reason, which is a criterion from the protocol.</li>' +
+    '<li><strong>People resolve disagreements:</strong> together or through an arbiter, with the reason recorded.</li>' +
+    '<li><strong>Studies.</strong> Publications about the same study are linked, so that patients are not counted twice.</li>' +
+    '<li><strong>Approval.</strong> A human answers every warning in writing, and the selection is fixed with a <code>screen_lock</code> key.</li></ol>' +
+    '<p>The output is the PRISMA 2020 flow diagram, lists of included and excluded publications with reasons, and a template for <a href="/rct-extract/">data extraction</a>.</p><hr>' +
+    '<h2>🧱 When the capsule stops</h2>' +
+    '<ul><li>A search record has no decision from one of the reviewers.</li>' +
+    '<li>The reason for exclusion is missing or does not come from the protocol.</li>' +
+    '<li>A reviewer changed a decision after seeing the disagreements: agreement is computed on the original decisions only.</li>' +
+    '<li>A decision was suggested by software but not confirmed by a human.</li>' +
+    '<li>The protocol, a search snapshot or the approved selection has changed.</li></ul>' +
+    '<p>The capsule also warns when a publication was excluded because it does not report the outcome of interest: this is a common source of bias in reviews.</p><hr>' +
+    '<h2>🔁 How it was checked</h2>' +
+    '<ul><li>44 tests, including a pass through the whole chain from the protocol to the extraction plan.</li>' +
+    '<li>A synthetic training set with numbers worked out by hand: 38 records found, 35 screened, 8 publications on 7 studies included.</li>' +
+    '<li>The Cloud run produced the same selection key as the local one. A set with one missing decision was stopped.</li></ul>' +
+    '<p><strong>The capsule has not been tested on a published systematic review.</strong></p><hr>' +
+    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00095">CAPS-2026-00095</a>') +
+    '<hr><h2>⚖️ What the capsule does not do</h2>' +
+    '<p>Kappa shows how much the reviewers agree, not whether they are right. The keys detect file changes but do not confirm who the reviewers are or that they worked independently. Only PubMed records from the protocol\'s searches are counted; registers, reference lists and other databases are not part of the diagram. The capsule does not retrieve full texts or assess risk of bias; <a href="/rob2/">rob2</a> does that. Research use only.</p><hr>' +
+    '<h2>🔬 Sources</h2>' +
+    '<ul><li>📄 <a href="https://www.prisma-statement.org/prisma-2020-flow-diagram">PRISMA 2020 — official site and flow diagrams</a></li>' +
+    '<li>📄 <a href="https://doi.org/10.1136/bmj.n71">Page MJ et al. The PRISMA 2020 statement. BMJ 2021;372:n71</a></li>' +
+    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00095">Capsule card in the OnSiteSeq Caps registry</a></li></ul>';
+  ZH['/review-screen/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
+    '<img src="/assets/images/logo/icon_review_screen.svg" alt="一叠检索记录，下方是两位评审者的决定；被排除的记录移到一侧，纳入的记录用锁固定" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>双人筛选与 PRISMA 流程图</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">文献由两位评审者筛选，胶囊确保没有任何一条检索记录遗漏</p></div><hr>' +
+    '<h2>🧭 为什么需要它</h2>' +
+    '<p>系统综述的读者需要看到检索到多少文献、排除了多少以及原因。这些数字通常由人工从表格中汇总，很容易出错：漏掉一条记录、事后补编排除理由、流程图中的合计对不上。</p>' +
+    '<p><strong>review.screen</strong> 直接由评审者的决定生成 PRISMA 2020 流程图。数字不能手工填写：只要有一条记录没有决定，就不会生成流程图。</p>' +
+    '<p><strong>胶囊本身不筛选文献。</strong>它不阅读论文，不建议决定，也不选择排除理由。</p><hr>' +
+    '<h2>🧬 工作流程</h2>' +
+    '<ol><li><strong>输入。</strong>来自 <a href="/review-plan/">review.plan</a> 的已批准方案，以及来自 <a href="/pubmed-search/">pubmed.search</a> 的检索快照。</li>' +
+    '<li><strong>标题和摘要。</strong>两位评审者独立作出决定。胶囊计算一致性（Cohen kappa）并列出分歧。</li>' +
+    '<li><strong>全文。</strong>仍由这两位评审者筛选；每次排除都有理由，即方案中的一条标准。</li>' +
+    '<li><strong>分歧由人解决：</strong>两人协商或由仲裁者决定，并记录理由。</li>' +
+    '<li><strong>研究。</strong>将同一研究的多篇文献关联起来，避免重复计算患者。</li>' +
+    '<li><strong>批准。</strong>由人对每条警告作出书面答复，筛选结果用 <code>screen_lock</code> 密钥固定。</li></ol>' +
+    '<p>输出包括 PRISMA 2020 流程图、附理由的纳入与排除文献清单，以及用于<a href="/rct-extract/">数据提取</a>的模板。</p><hr>' +
+    '<h2>🧱 何时停止</h2>' +
+    '<ul><li>某条检索记录缺少其中一位评审者的决定。</li>' +
+    '<li>排除理由缺失，或不属于方案中的标准。</li>' +
+    '<li>评审者在看到分歧后修改了自己的决定：一致性只按最初的决定计算。</li>' +
+    '<li>决定由软件建议，但未经人确认。</li>' +
+    '<li>方案、检索快照或已批准的筛选结果发生了变化。</li></ul>' +
+    '<p>如果某篇文献因未报告所需结局而被排除，胶囊会另行警告：这是综述偏倚的常见来源。</p><hr>' +
+    '<h2>🔁 如何检验</h2>' +
+    '<ul><li>44 项测试，包括从方案到数据提取计划的完整链条。</li>' +
+    '<li>数字由人工算出的合成示例：检索到 38 条记录，筛选 35 条，纳入关于 7 项研究的 8 篇文献。</li>' +
+    '<li>Cloud 运行得到的筛选密钥与本地运行相同。缺少一个决定的数据集被停止。</li></ul>' +
+    '<p><strong>尚未在已发表的系统综述上检验。</strong></p><hr>' +
+    '<h2>📊 产品可用性</h2>' +
+    tbl(['平台', '可用状态'], [['<strong>OnSiteSeq Cockpit Edge</strong>', '🔴 未计划'], ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🔴 未计划'], ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00095">CAPS-2026-00095</a>']]) +
+    '<hr><h2>⚖️ 胶囊不做什么</h2>' +
+    '<p>Kappa 反映评审者之间的一致程度，而不是决定是否正确。密钥能发现文件变化，但不能证明评审者的身份或独立性。只统计按方案检索到的 PubMed 记录；注册库、参考文献列表和其他数据库不计入流程图。胶囊不获取全文，也不评估偏倚风险，后者由 <a href="/rob2/">rob2</a> 完成。仅供研究使用。</p><hr>' +
+    '<h2>🔬 来源</h2>' +
+    '<ul><li>📄 <a href="https://www.prisma-statement.org/prisma-2020-flow-diagram">PRISMA 2020 官方网站与流程图</a></li>' +
+    '<li>📄 <a href="https://doi.org/10.1136/bmj.n71">Page MJ 等。The PRISMA 2020 statement. BMJ 2021;372:n71</a></li>' +
+    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00095">OnSiteSeq Caps 注册表中的胶囊卡片</a></li></ul>';
 
   /* ── rob2: verifiable risk of bias (CAPS-2026-00077) ── */
   EN['/rob2/'] =
@@ -4388,6 +4465,128 @@
     '<li>📄 <a href="https://doi.org/10.1093/biostatistics/kxl004">Harbord RM et al. A unification of models for meta-analysis of diagnostic accuracy studies. Biostatistics. 2007;8:239–251</a></li>' +
     '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00080">Capsule card in the OnSiteSeq Caps registry</a></li>' +
     '<li>📄 <a href="/itc/">Meta-analysis and indirect comparisons (ITC)</a> and <a href="/survival/">survival analysis</a> — sibling capsules in this section</li></ul>';
+
+  /* ── mechanism.chain: a mechanistic claim, link by link (CAPS-2026-00086) ── */
+  EN['/mechanism-chain/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
+    '<img src="/assets/images/logo/icon_mechanism_chain.svg" alt="A chain of three nodes in which the second link is drawn thin and broken — the weakest link sets the strength of the whole chain; a dashed arc returns to the first node, closing a loop" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>A Mechanistic Claim, Link by Link</h1>' +
+    '<p style="font-size:1.2em;color:#555">A chain is no stronger than its weakest link; necessity and sufficiency are incomparable, and a mixture of them supports association only</p></div><hr>' +
+    '<h2>🧭 Why it matters</h2>' +
+    '<p>A mechanistic claim is almost always a chain: A acts on B, B on C, C on D. Each link rests on its own experiment of its own strength — yet in a retelling, a review or a grant application the chain collapses into a single arrow, &laquo;A causes D&raquo;. The capsule does not let it collapse: it appraises the claim link by link and names the one that carries the whole construction.</p>' +
+    '<p><strong>The governing rule: necessity and sufficiency are not two heights on one scale.</strong> Showing that removing the cause abolishes the effect, and showing that supplying the cause produces it, are different findings, and neither follows from the other. A chain whose A→B link was shown only by knockout and whose B→C link only by stimulation therefore supports neither &laquo;A is necessary for C&raquo; nor &laquo;A is sufficient for C&raquo;: along its whole length it carries <strong>association</strong> only, however impeccable both experiments are.</p><hr>' +
+    '<h2>🧬 How the capsule works</h2>' +
+    '<ul><li><strong>📥 Input:</strong> <code>chain.json</code> — nodes with their species and model, links with a direction (<code>increases</code> or <code>decreases</code>) and a list of experiments. Two profiles: an open chain (<code>mechanism-chain-input/1</code>) and a loop (<code>mechanism-loop-input/1</code>).</li>' +
+    '<li><strong>The route is declared, not inferred.</strong> When more than one relation leaves a node, a step of the mechanism cannot be told apart from a claim that jumps over it — and guessing would settle the very question the capsule exists for.</li>' +
+    '<li><strong>An experiment is described as a pair</strong> of what was done and what came out: removal of the cause with the effect abolished gives <code>necessary</code>, supply of the cause with the effect produced gives <code>sufficient</code>, observation gives <code>associated</code>. A mismatched pair is rejected: &laquo;we removed the cause and the effect appeared&raquo; is not an outcome of removal.</li>' +
+    '<li><strong>📤 Output:</strong> <code>summary.json</code> for the AI agent (profile, chain strength, composition of directions, weakest links, species gaps, flags and limitations), <code>links.json</code> with the appraisal of every link and, separately, of claims that jump across the chain, and an HTML report.</li></ul>' +
+    '<p>A direction is mandatory in both profiles: a chain of proved steps that ends in inhibition does not support what its first step hints at.</p><hr>' +
+    '<h2>🔁 A loop: three questions, not one</h2>' +
+    '<ol><li><strong>Does each link hold.</strong> The same appraisal as for a chain.</li>' +
+    '<li><strong>Which way the loop adds up.</strong> It is decided by the <strong>parity</strong> of inhibiting steps, not by the majority: one inhibiting step flips the whole loop from self-reinforcing to self-limiting, however many reinforcing steps surround it; two cancel each other.</li>' +
+    '<li><strong>Whether it actually amplifies — and that does not follow from the first two.</strong> A loop whose every link is proved both ways and whose sign adds up to reinforcement still settles at a finite level if the gain around the circle is below one. That is a quantitative claim and needs evidence of its own: interrupting the loop, restoring it, or estimating the gain.</li></ol>' +
+    '<p>The third refusal is what the profile exists for. Every link proved, the sign reinforcing, no evidence of amplification — the verdict is <code>self_reinforcing_established: false</code> with the reason stated.</p><hr>' +
+    '<h2>🧱 What the capsule refuses to do</h2>' +
+    '<ul><li><strong>Build a chain out of its ends.</strong> A relation that jumps over nodes is reported as a <strong>separate</strong> claim and does not lift the strength of the chain — not even when proved both ways.</li>' +
+    '<li><strong>Cross between species for free.</strong> A change of species inside the route without an explicit cross-species transfer link stops the appraisal and asks a human to decide.</li>' +
+    '<li><strong>Repair a chain by strengthening strong links.</strong> Checked by a test: bringing every other link to the maximum does not change the verdict.</li>' +
+    '<li><strong>Shorten the route quietly.</strong> A missing step, two relations for one step, a relation against the direction and a relation outside the route are all rejected.</li>' +
+    '<li><strong>Treat an empty chain as a complete one.</strong> The lattice would give the top element for an empty minimum; here &laquo;unsupported&raquo; was chosen deliberately.</li></ul><hr>' +
+    '<h2>🔬 How it is validated</h2>' +
+    '<ul><li><strong>The algebra is proved</strong>, not asserted: the <code>chaincore</code> package in Lean 4 (no mathlib, axioms audited at build time, not one <code>sorry</code>). Link strength is a partial order; necessity and sufficiency are incomparable both ways; their meet is exactly association; a chain is no stronger than any of its links; the sign of a loop is the parity of its inhibiting steps.</li>' +
+    '<li><strong>The engine does not take the algebra on trust:</strong> it passes the labels to a binary built from the proved definition and <strong>refuses on any disagreement</strong>. The cross-check is exhaustive — 156 chains up to length 3 and 127 loops up to length 6, not a handful of examples.</li>' +
+    '<li><strong>Acceptance inside the image, without network:</strong> SHA-256 of the whole context re-checked, the proved binary started, the exhaustive cross-check and 55 tests with no skips; the finished image was run twice with a byte-identical <code>summary.json</code>.</li>' +
+    '<li><strong>An end-to-end cloud run</strong> was performed separately from acceptance and verified from <code>summary.json</code>. It checks a synthetic example, not the science of any mechanism.</li>' +
+    '<li><strong>There is no external numeric reference and there cannot be one:</strong> nobody publishes &laquo;chain strength&raquo;. The validation consists of the proof of the algebra, the exhaustive cross-check of the engine against the proved core, and deliberately wrong controls.</li></ul><hr>' +
+    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00086">CAPS-2026-00086</a>') + '<hr>' +
+    '<h2>⚖️ What the capsule does not do</h2>' +
+    '<p>The verdict applies to the <strong>declared labels</strong>. How well the experiment was done, how honest the label is, whether the analysis is right and whether the source is trustworthy are all outside the capsule: it does not replace expert appraisal of the work. A supported chain <strong>does not prove that the declared route is the path biology takes</strong> — the effect may travel a parallel road, and transitive composition assumes the declared route without excluding others. The capsule does not read papers or extract links from text: a human assembles the input. The loop profile appraises one cycle; a chord across the loop is reported separately. It draws no conclusion about treatment, dose, efficacy or safety, and it does not analyse sequences, coordinates, CDS or markers, so it is no substitute for RefCheck. Research use only (RUO).</p><hr>' +
+    '<h2>🔬 Key sources</h2>' +
+    '<ul><li>📄 <a href="https://lean-lang.org/">Lean 4 — the language and proof assistant the <code>chaincore</code> kernel is written in</a></li>' +
+    '<li>📄 <a href="https://doi.org/10.1177/003591576505800503">Hill AB. The environment and disease: association or causation? Proc R Soc Med. 1965;58:295–300</a> — the classic statement of the question</li>' +
+    '<li>📄 <a href="https://doi.org/10.1126/science.aed1271">Yang X et al. Science. 2026;394(6829)</a> — the published claim whose shape the demonstration example follows (we have not read the text; the labels are illustrative)</li>' +
+    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00086">Capsule card in the OnSiteSeq Caps registry</a></li>' +
+    '<li>📄 <a href="/target-evidence/">Drug-target evidence matrix</a> and <a href="/pk-nca/">non-compartmental pharmacokinetic analysis</a> — sibling capsules in this section</li></ul>';
+
+  /* ── pk.nca: non-compartmental pharmacokinetic analysis (CAPS-2026-00093) ── */
+  EN['/pk-nca/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
+    '<img src="/assets/images/logo/icon_pk_nca.svg" alt="A concentration-time curve after a single oral dose, the area beneath it cut into trapezoids, the peak marked with a point, and the terminal part enclosed by the declared window with a straight fitted line" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>Non-Compartmental Pharmacokinetic Analysis</h1>' +
+    '<p style="font-size:1.2em;color:#555">The units, the rule for values below the limit of quantification and the rule that selects the terminal window are declared, not inferred — otherwise the input is refused</p></div><hr>' +
+    '<h2>🧭 Why it matters</h2>' +
+    '<p>An NCA calculation <strong>always returns a number</strong>. Swap the order of the samples, drop the pre-dose point, quietly substitute zero for &laquo;below the limit of quantification&raquo;, take the wrong terminal window — and the output is not a refusal but a tidy, plausible AUC that looks exactly like a correct one.</p>' +
+    '<p>This is not a quibble about presentation. A published NCA table can be reproduced only under the rule that produced it: Phoenix WinNonlin first takes consecutive declining sets and then the best adjusted R², while PKNCA and Pumas do it the other way round. Comparing lambda_z, half-life, AUCinf, clearance or volume of distribution computed under different rules is therefore <strong>invalid rather than approximate</strong>. The capsule requires the rules to be declared and carries them alongside the numbers.</p><hr>' +
+    '<h2>🧬 How the capsule works</h2>' +
+    '<ul><li><strong>📥 Input:</strong> one JSON document — administration, matrix, analyte role, time and concentration units, dose (mg/kg requires a declared weight), the rule for values below the limit of quantification, the rule for the terminal window, and the time-concentration pairs of each subject.</li>' +
+    '<li><strong>The input layer.</strong> Nothing is inferred from the data: an unknown field, a duplicate JSON key, a duplicate sampling time, a value outside the declared list — refusal with a named reason. Time is <strong>not converted</strong>; concentration is brought to mg/L exactly, every factor being a power of ten.</li>' +
+    '<li><strong>Exact integers.</strong> Times and concentrations are read as exact decimals and scaled to integers: the area is computed without division, in doubled form.</li>' +
+    '<li><strong>Checked against the proof.</strong> On every run the same area is computed by a binary built from the definition proved in Lean 4, then in exact rationals, and only then in double precision.</li>' +
+    '<li><strong>📤 Output:</strong> <code>summary.json</code> for the AI agent (declared units and rules, parameters, the terminal window with its adjusted R², withheld parameters with reasons, flags, limitations, the differential-check block) and an HTML report.</li></ul>' +
+    '<p><strong>The profile of this version is narrow and declared:</strong> a single extravascular dose, plasma, parent analyte. Intravenous routes, multiple dosing, steady state, urine, tissue matrices, metabolites and several analytes are refused <strong>by name</strong> — so that the caller learns the case exists and is not covered.</p><hr>' +
+    '<h2>🧱 Where it refuses, and where it computes</h2>' +
+    '<ul><li><strong>Refusal on data that contradicts the declared route.</strong> A single oral dose has an absorption phase, so the maximum cannot sit at the pre-dose point: that is either an intravenous profile with someone else\'s label or a dose that was never given. A naive calculation returns an area, a half-life and a clearance for such an input.</li>' +
+    '<li><strong>Refusal when every concentration is zero.</strong> The exact area is zero and every proved property holds for it — the arithmetic itself will not object, and there is nothing to appraise.</li>' +
+    '<li><strong>Withholding instead of approximation.</strong> A terminal phase shorter than three points, or a non-declining tail that has no half-life — the slope-dependent parameters are withheld with a stated reason. On a non-declining tail a naive implementation prints a <strong>negative</strong> half-life.</li>' +
+    '<li><strong>A flag rather than a refusal</strong> where the data are accepted but must be read with care: a pre-dose sample with a non-zero concentration (it enters the first trapezoid and is not zeroed), a peak at the earliest sample taken (Tmax is censored by the schedule, Cmax is a lower bound), a window taken from the document, a dose derived from body weight.</li></ul><hr>' +
+    '<h2>🔁 How it is validated</h2>' +
+    '<ul><li><strong>The proof.</strong> The <code>pkcore</code> package in Lean 4 (no mathlib, axioms audited at build time, not one <code>sorry</code>): five theorems about the exact trapezoid area. The <code>pk_twice_auc</code> binary is built from the very definition the theorems are about.</li>' +
+    '<li><strong>A differential check on every run.</strong> The proved binary → an exact mirror in integers and fractions (bit-identical integers, <strong>no tolerance</strong>) → double precision (tolerance 1e-12, justified: with 200 terms the accumulated error is about 2.2e-14). A disagreement <strong>stops the run</strong> and prints nothing: that is a defect in our code, not a bad input.</li>' +
+    '<li><strong>Deliberately wrong controls.</strong> One positive control derivable by hand without this code, and thirteen wrong ones, each of which must fail in a named way — including a replaced proved core. The controls were run against six mutations of the capsule; each was caught by the control meant for it.</li>' +
+    '<li><strong>Offline image acceptance:</strong> 14 of 14 controls and 138 tests inside the image, two runs with a byte-identical <code>summary.json</code>, and separate checks of the platform\'s own invocation and of a refused input.</li>' +
+    '<li><strong>An end-to-end cloud run:</strong> AUClast 56.1 and a half-life of 6.26096815038089 h — identical to the offline acceptance to the last digit; the check against the proved core ran there too. The input is synthetic, so this confirms packaging and reproducibility, not scientific validity.</li>' +
+    '<li><strong>An external reference from another vendor.</strong> Separately from acceptance, a comparison with a <strong>Phoenix WinNonlin 6.3/7.0</strong> export (shipped in the NonCompart package, 2018) is pinned for the Theoph dataset: eight parameters of subject 1, worst relative difference 7.1e-10, which is the rounding of the published values. That comparison <strong>needs the network</strong> and is not part of the offline image acceptance. Agreement means agreement <strong>with the Phoenix rule</strong>, not correctness as such, and nobody has re-run it on 8.x.</li></ul><hr>' +
+    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00093">CAPS-2026-00093</a>') + '<hr>' +
+    '<h2>⚖️ What the capsule does not do</h2>' +
+    '<p>The proofs are about the <strong>exact</strong> trapezoid arithmetic, and the check is about the implementation agreeing with that arithmetic. Neither says that the measurements are right, that the units were declared correctly, that the sampling schedule was adequate, that the terminal-window rule suits these data, or that extrapolation to infinity is admissible. No conclusion about exposure, efficacy, safety or dose follows from an area, and the capsule computes no dosing recommendation. Bioequivalence, group-level statistics, modelling and simulation are outside it. For rules that substitute something for values below the limit of quantification there is no external reference at all — neither Theoph nor Indometh contains a single such value, and the capsule says so with a flag. Research use only (RUO).</p><hr>' +
+    '<h2>🔬 Key sources</h2>' +
+    '<ul><li>📄 <a href="https://raw.githubusercontent.com/wch/r-source/trunk/src/library/datasets/data/Theoph.R">The Theoph dataset (oral theophylline, 12 subjects) in the R sources</a> — the concentrations; provenance: Boeckmann, Sheiner &amp; Beal, <em>NONMEM Users Guide Part V</em> (1994), study by R. Upton</li>' +
+    '<li>📄 <a href="https://cran.r-project.org/package=NonCompart">The NonCompart package on CRAN</a> — the published parameter values, a Phoenix WinNonlin 6.3/7.0 export (Certara, 2018)</li>' +
+    '<li>📄 <a href="https://cran.r-project.org/package=PKNCA">The PKNCA package on CRAN</a> — a different terminal-window rule: best fit first, then the declining filter</li>' +
+    '<li>📄 <a href="https://lean-lang.org/">Lean 4 — the language and proof assistant the PKCore kernel is written in</a></li>' +
+    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00093">Capsule card in the OnSiteSeq Caps registry</a></li>' +
+    '<li>📄 <a href="/target-evidence/">Drug-target evidence matrix</a> and <a href="/survival/">survival analysis</a> — sibling capsules in this section</li></ul>';
+
+  /* ── compound.standardize: chemical identity under declared rules (CAPS-2026-00094) ── */
+  EN['/compound-standardize/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
+    '<img src="/assets/images/logo/icon_compound_standardize.svg" alt="Above, a catalogue record — a structure together with a counter-ion circled by a dashed line; a downward arrow for the declared rules; below, the standard form and the three blocks of an InChIKey" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>Chemical Identity and Structure Normalisation</h1>' +
+    '<p style="font-size:1.2em;color:#555">A standard form is the output of a rule, not a fact about a molecule: a key computed under other rules is a different identifier, not an approximation to this one</p></div><hr>' +
+    '<h2>🧭 Why it matters</h2>' +
+    '<p>A structure normaliser <strong>always returns a key</strong>. Strip the wrong salt, pick a different tautomer, neutralise the charge, lose the stereochemistry, install another version of InChI — and the output is not a refusal but a tidy, plausible InChIKey that looks exactly like a correct one. Two catalogues then agree or disagree, and the keys alone cannot say why.</p>' +
+    '<p>The reason is that <strong>there is no single correct standard form</strong>. ChEMBL, the RDKit standardiser and one laboratory\'s own rules produce different forms of the same substance, and each is right within itself. Comparing keys computed under different rules is therefore <strong>invalid rather than approximate</strong>: two InChIKeys either match or they do not. The capsule requires all six rules to be declared in the input document and carries them alongside the keys.</p><hr>' +
+    '<h2>🧬 How the capsule works</h2>' +
+    '<ul><li><strong>📥 Input:</strong> one JSON document — six rules (input format, salts, charge, tautomer, stereochemistry, isotopic labels), the versions of RDKit and InChI, and records with an identifier and a structure (SMILES or molfile). Up to 2000 records.</li>' +
+    '<li><strong>The input layer.</strong> Nothing is inferred from the data: a rule left unset is a refusal, not a default. The rules of other packages (<code>inchi_standard</code>, <code>chembl_standardiser</code>, <code>major_at_ph74</code>, <code>strip_known_counterions</code>, <code>assign_from_name</code>, <code>keep_labels</code>) are named and refused <strong>by name</strong> — they are other rules, not other implementations of the same one.</li>' +
+    '<li><strong>The structure screen.</strong> Records that have no single identity at all are refused: R-groups and query atoms, polymer repeat units, metal complexes with dative bonds, elements outside the pinned table, and labelled compounds.</li>' +
+    '<li><strong>The rules are applied in the declared order</strong> — salts → charge → tautomer → stereochemistry — and each step records the structure before and after, whether anything changed, and how many stereocentres stood on either side. A removed component is recorded in full, so the removal can be undone on paper.</li>' +
+    '<li><strong>Checked against the proof.</strong> The exact monoisotopic mass of every record is computed by a binary built from a definition proved in Lean 4, then by an integer mirror in Python, and only then compared with RDKit.</li>' +
+    '<li><strong>📤 Output:</strong> <code>summary.json</code> for the AI agent (declared rules and toolkit, step order, standard SMILES, formula, charge, InChI, InChIKey, exact mass, step provenance, removed components, collision groups, flags, eleven limitations) and an HTML report with no external links or scripts.</li></ul><hr>' +
+    '<h2>🧱 Where it refuses, and where it computes</h2>' +
+    '<ul><li><strong>Refusal on a labelled compound.</strong> A labelled substance has <strong>the same</strong> molecular formula as the unlabelled one: RDKit prints <code>CH4</code> for <code>[13CH4]</code> as well, and PubChem gives caffeine-d9 the same formula as caffeine while the masses differ by 9.06 Da. A formula check cannot catch this in principle — so labelled compounds are refused at the input rather than &laquo;weighed carefully&raquo;. An internal standard must not pass as an analyte.</li>' +
+    '<li><strong>Refusal on a record that has no one identity.</strong> An R-group is a family of compounds, and one key for a family is false for every member of it. A repeat unit has no formula until the degree of polymerisation is declared. An element outside the pinned table has <strong>no mass here</strong> at all: hiding an unknown element among known ones is impossible in any position of the formula — that is a theorem, not a check.</li>' +
+    '<li><strong>Refusal when the catalogue contradicts itself.</strong> A formula, mass or InChIKey declared in a record is not an input to the computation but the catalogue\'s claim about itself; a disagreement with the structure beside it is a refusal that names the field. A mass is held to its own printed precision: <code>194.08</code> claims two decimals, no more.</li>' +
+    '<li><strong>A flag rather than a refusal</strong> where the record is accepted but must be read with care: a standard form that shifts when the same rules are applied again (that is not an identity); a stereocentre removed by a rule other than the stereochemistry one; a removed component comparable in size to the one kept (with equal right a second substance rather than a counter-ion); records that reach one key.</li>' +
+    '<li><strong>A key collision is not an error in itself.</strong> Whether it is appropriate depends on what the catalogue is for, and a human knows that: two enantiomers under <code>stereo = strip_all</code> are a collision that was asked for. The capsule distinguishes a duplicate that already matched as text from a collision the rules created.</li></ul><hr>' +
+    '<h2>🔁 How it is validated</h2>' +
+    '<ul><li><strong>The proof.</strong> The <code>libcheck</code> package in Lean 4 (no mathlib, <code>decide</code> rather than <code>native_decide</code>, axioms audited at build time — only <code>propext</code> and <code>Quot.sound</code>, not one <code>sorry</code>): 14 theorems about the arithmetic from a formula to a monoisotopic mass over a pinned table of 16 NIST elements. Every mass is an integer number of attodaltons (1e-18 Da) and there is no division inside the kernel at all, so no rounding happens.</li>' +
+    '<li><strong>Charge and protonation are separated by theorems.</strong> <code>[M+H]⁺</code> is heavier than the cation of the same formula by exactly one hydrogen atom, and the sign of the charge costs exactly one electron in the direction the sign indicates. A reversed sign moves choline by 1.1 mDa — inside a loose tolerance and outside the instrument\'s stated precision, which is exactly the kind of error that is invisible by eye.</li>' +
+    '<li><strong>Three layers per mass, on every run.</strong> The proved binary → an integer mirror in Python (bit-identical integers, <strong>no tolerance</strong>) → RDKit\'s <code>ExactMolWt</code>. A disagreement between the first two <strong>stops the run</strong> and prints nothing: that is a defect in our code, not a property of the substance.</li>' +
+    '<li><strong>The float tolerance is derived, not assigned.</strong> RDKit has its own element table, coarser than the pinned NIST one: carbon agrees exactly, hydrogen to 2.3e-10, phosphorus to 3.7e-7, iodine only to 1.1e-6. A single tolerance would be either too loose for a hydrocarbon or too tight for levothyroxine, which on four iodines differs by 4.4e-6 Da. So the tolerance is computed from the composition of the molecule, and the gaps are read from RDKit <strong>at run time</strong>: a stored copy would go stale and would show up as a passing check.</li>' +
+    '<li><strong>Deliberately wrong controls — 22 of them.</strong> One positive, whose InChIKeys are the <strong>published</strong> keys of caffeine, paracetamol and the choline cation; four that must be accepted with a named flag; sixteen refusals, each with its own mandatory text; and one that replaces the proved core with a binary of the right shape and the wrong number — exit 3 and not one identity. Every layer was checked by mutation: for each disabled rule, reversed electron sign, discarded refusal, dropped flag and rearranged step order the set must fail — and it does.</li>' +
+    '<li><strong>Offline image acceptance:</strong> 22 of 22 controls and 162 tests inside the image, two runs with a byte-identical <code>summary.json</code>, and separate checks of the platform\'s own invocation and of a refused input.</li>' +
+    '<li><strong>An end-to-end cloud run</strong> produced <strong>the byte-identical</strong> <code>summary.json</code> as the acceptance inside the image and an independent run on another machine with a separately built binary: the same SHA-256 in three places. It is not the numbers that agree but the whole document — step provenance and derived tolerances included. The input is a teaching example, so this confirms packaging and reproducibility, not the capsule\'s fitness for any particular catalogue.</li></ul><hr>' +
+    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00094">CAPS-2026-00094</a>') + '<hr>' +
+    '<h2>⚖️ What the capsule does not do</h2>' +
+    '<p>Identity under declared rules is <strong>not</strong> a claim about what is in the vial: not about purity, not about authenticity, not about identity in a regulatory sense. The proofs are about the <strong>exact</strong> arithmetic over the declared table of 16 elements; they do not say that RDKit built the right formula from the structure, that the normalisation rule is appropriate, or that the substance is what the label says. RDKit\'s tautomer canonicalisation <strong>removes</strong> stereochemistry — this was measured on alanine and is reported with a flag, but the rule remains what it is. Standard InChI applies <strong>its own</strong> tautomer rules, so <code>tautomer = as_declared</code> does not separate 2-pyridone from 2-hydroxypyridine into different keys: the declared rule governs the standard SMILES and the structure that is weighed, not the key. Average molecular masses are not computed at all: the masses of the most abundant isotopes are pinned, and mixing them with standard atomic weights is not allowed. Names are resolved into nothing: turning a name or a CAS number into a structure is someone else\'s decision, and its error cannot be caught downstream. The capsule has no network. Sequences, coordinates, CDS and markers are outside it — that is RefCheck. Research use only (RUO).</p><hr>' +
+    '<h2>🔬 Key sources</h2>' +
+    '<ul><li>📄 <a href="https://www.nist.gov/pbs/atomic-weights-and-isotopic-compositions-relative-atomic-masses">Atomic weights and isotopic compositions, NIST</a> — the source of the pinned table of 16 elements</li>' +
+    '<li>📄 <a href="https://www.rdkit.org/">RDKit — the cheminformatics toolkit</a> — version 2026.09.3 in this build</li>' +
+    '<li>📄 <a href="https://www.inchi-trust.org/">InChI — the IUPAC International Chemical Identifier</a> — version 1.07.3; it is the library that computes the keys</li>' +
+    '<li>📄 <a href="https://lean-lang.org/">Lean 4 — the language and proof assistant the LibCheck kernel is written in</a></li>' +
+    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00094">Capsule card in the OnSiteSeq Caps registry</a></li>' +
+    '<li>📄 <a href="/instrument-emulators/">HPLC and mass spectrometer emulators</a> and <a href="/refcheck/">RefCheck, catalogue–reference consistency</a> — sibling tools in this section</li></ul>';
 
   /* ── survival.extrapolate: survival extrapolation for HTA (CAPS-2026-00087) ── */
   EN['/survival-extrapolate/'] =
@@ -4786,6 +4985,128 @@
     '<li>📄 <a href="https://doi.org/10.1093/biostatistics/kxl004">Harbord RM et al. A unification of models for meta-analysis of diagnostic accuracy studies. Biostatistics. 2007;8:239–251</a></li>' +
     '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00080">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
     '<li>📄 <a href="/itc/">荟萃分析与间接比较 (ITC)</a> 与 <a href="/survival/">生存分析</a> — 本栏目中的相邻胶囊</li></ul>';
+
+  /* ── 逐环节拆解机制主张 (CAPS-2026-00086) ── */
+  ZH['/mechanism-chain/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
+    '<img src="/assets/images/logo/icon_mechanism_chain.svg" alt="由三个节点组成的链条，其中第二环以细虚线绘制——最弱的一环决定整条链的强度；虚线弧线返回第一个节点，形成闭环" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>逐环节拆解机制主张</h1>' +
+    '<p style="font-size:1.2em;color:#555">链条的强度等于最弱一环；必要性与充分性不可比较，两者混合只能支持关联</p></div><hr>' +
+    '<h2>🧭 为什么需要它</h2>' +
+    '<p>机制主张几乎总是一条链：A 作用于 B，B 作用于 C，C 作用于 D。每一环都依赖各自强度的实验——但在转述、综述或申请书中，整条链会塌缩为一支箭头&laquo;A 导致 D&raquo;。本胶囊不让它塌缩：它逐环拆解主张，并指出承载整个结构的那一环。</p>' +
+    '<p><strong>核心规则：必要性与充分性不是同一标尺上的两个高度。</strong>证明去除原因可消除效应，与证明给予原因可产生效应，是两种不同的发现，彼此互不蕴含。因此，若 A→B 仅由敲除证明、B→C 仅由刺激证明，这条链既不支持&laquo;A 对 C 是必要的&raquo;，也不支持&laquo;A 对 C 是充分的&raquo;：无论两项实验多么无可挑剔，全链只承载<strong>关联</strong>。</p><hr>' +
+    '<h2>🧬 胶囊如何工作</h2>' +
+    '<ul><li><strong>📥 输入：</strong><code>chain.json</code>——带物种与模型的节点，带方向（<code>increases</code> 或 <code>decreases</code>）和实验清单的环节。两种模式：开放链（<code>mechanism-chain-input/1</code>）与闭环（<code>mechanism-loop-input/1</code>）。</li>' +
+    '<li><strong>路径须声明，不由推断得出。</strong>当一个节点引出多条关系时，机制中的一步便无法与跨越该步的主张相区分——而猜测恰好会替人回答本胶囊存在的理由所在的那个问题。</li>' +
+    '<li><strong>实验以&laquo;做了什么&raquo;与&laquo;结果如何&raquo;成对描述：</strong>去除原因且效应消失给出 <code>necessary</code>，给予原因且效应产生给出 <code>sufficient</code>，观察给出 <code>associated</code>。不匹配的组合被拒绝：&laquo;去除原因而效应出现&raquo;不是去除实验的结果。</li>' +
+    '<li><strong>📤 输出：</strong>供 AI 智能体使用的 <code>summary.json</code>（模式、链强度、方向复合、最弱环节、物种断点、标志与局限）、含每一环评定及跨链主张单独评定的 <code>links.json</code>，以及 HTML 报告。</li></ul>' +
+    '<p>两种模式都必须给出方向：由已证明步骤构成、却以抑制结尾的链条，并不支持其第一步所暗示的结论。</p><hr>' +
+    '<h2>🔁 闭环：三个问题，而非一个</h2>' +
+    '<ol><li><strong>每一环是否成立。</strong>与链条相同的评定。</li>' +
+    '<li><strong>闭环朝哪个方向叠加。</strong>由抑制步骤的<strong>奇偶性</strong>决定，而非多数：一个抑制步骤就能把整个闭环从自我强化翻转为自我限制，无论周围有多少增强步骤；两个则相互抵消。</li>' +
+    '<li><strong>它是否真的放大——这一点并不能由前两点推出。</strong>即便每一环都被双向证明、符号叠加为增强，只要环路增益小于 1，闭环仍会稳定在有限水平。这是一个定量主张，需要自己的证据：打断闭环、重建闭环，或估计增益。</li></ol>' +
+    '<p>第三种拒绝正是该模式存在的理由。全部环节已证明、符号为增强、却没有放大的证据——结论即为 <code>self_reinforcing_established: false</code>，并给出原因。</p><hr>' +
+    '<h2>🧱 胶囊拒绝做什么</h2>' +
+    '<ul><li><strong>用两端拼出一条链。</strong>跨越节点的关系作为<strong>单独</strong>主张报告，不提升链条强度——即使它被双向证明也不例外。</li>' +
+    '<li><strong>免费跨物种。</strong>路径内部更换物种而没有明确的跨物种转移环节时，评定会停止并交由人工决定。</li>' +
+    '<li><strong>靠加强强环来修补链条。</strong>已由测试验证：把其余所有环节都提到最高，结论也不改变。</li>' +
+    '<li><strong>悄悄缩短路径。</strong>缺步、一步对应两条关系、与方向相反的关系以及路径之外的关系，均被拒绝。</li>' +
+    '<li><strong>把空链视为完整。</strong>格结构会为空的下确界给出最高元素；此处特意选择&laquo;未获支持&raquo;。</li></ul><hr>' +
+    '<h2>🔬 如何验证</h2>' +
+    '<ul><li><strong>代数已被证明</strong>，而非口头声明：Lean 4 的 <code>chaincore</code> 包（不依赖 mathlib，构建时审计公理，无任何 <code>sorry</code>）。环节强度构成偏序；必要性与充分性双向不可比较；二者的交恰为关联；链条不强于其任何一环；闭环的符号即抑制步骤的奇偶性。</li>' +
+    '<li><strong>引擎不把代数当作信条：</strong>它把标签交给由已证明定义编译出的二进制程序，<strong>一旦不一致便拒绝</strong>。核对是穷尽式的——长度至 3 的 156 条链与长度至 6 的 127 个闭环，而非若干示例。</li>' +
+    '<li><strong>镜像内离线验收：</strong>重新核对整个上下文的 SHA-256、启动已证明的二进制、穷尽式核对以及 55 项测试全部通过且无跳过；成品镜像运行两次得到逐字节相同的 <code>summary.json</code>。</li>' +
+    '<li><strong>云端端到端运行</strong>在验收之外单独执行，并依据 <code>summary.json</code> 核验。它检验的是合成示例，而非任何机制的科学性。</li>' +
+    '<li><strong>不存在外部数值参照，也不可能存在：</strong>没有人发表&laquo;链强度&raquo;。验证由代数的证明、引擎与已证明内核的穷尽式核对，以及故意出错的对照组成。</li></ul><hr>' +
+    av('🔴 未计划', '🔴 未计划', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00086">CAPS-2026-00086</a>') + '<hr>' +
+    '<h2>⚖️ 胶囊不做什么</h2>' +
+    '<p>结论只针对<strong>所声明的标签</strong>。实验做得好不好、标签是否诚实、分析是否正确、来源是否可信，都不在胶囊范围内：它不能替代对研究工作的专家评审。一条获得支持的链<strong>并不证明所声明的路径就是生物学实际走的路</strong>——效应可能走平行通路，而传递性复合只假定所声明的路径，并不排除其他路径。胶囊不读论文，也不从文本中抽取环节：输入包由人工整理。闭环模式只评定一个循环；跨越闭环的弦单独报告。它不给出关于治疗、剂量、疗效或安全性的结论，也不分析序列、坐标、CDS 或标记，因此不能替代 RefCheck。仅供研究使用（RUO）。</p><hr>' +
+    '<h2>🔬 主要来源</h2>' +
+    '<ul><li>📄 <a href="https://lean-lang.org/">Lean 4——编写 <code>chaincore</code> 内核所用的语言与证明助手</a></li>' +
+    '<li>📄 <a href="https://doi.org/10.1177/003591576505800503">Hill AB. The environment and disease: association or causation? Proc R Soc Med. 1965;58:295–300</a>——&laquo;关联还是因果&raquo;这一问题的经典表述</li>' +
+    '<li>📄 <a href="https://doi.org/10.1126/science.aed1271">Yang X 等. Science. 2026;394(6829)</a>——演示示例所依照的已发表主张（我们未阅读正文，标签仅作示意）</li>' +
+    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00086">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
+    '<li>📄 <a href="/target-evidence/">药物靶点证据矩阵</a>与<a href="/pk-nca/">非房室药代动力学分析</a>——本栏目中的相邻胶囊</li></ul>';
+
+  /* ── 非房室药代动力学分析 (CAPS-2026-00093) ── */
+  ZH['/pk-nca/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
+    '<img src="/assets/images/logo/icon_pk_nca.svg" alt="单次口服给药后的浓度-时间曲线，曲线下面积被切分为梯形，峰值以圆点标出，末端区段由声明的窗口框住并带有拟合直线" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>非房室药代动力学分析</h1>' +
+    '<p style="font-size:1.2em;color:#555">单位、低于定量下限值的处理规则以及末端窗口的选择规则均须声明，而非由数据推断；否则输入被拒绝</p></div><hr>' +
+    '<h2>🧭 为什么需要它</h2>' +
+    '<p>非房室分析<strong>总会给出一个数字</strong>。采样顺序颠倒、丢掉给药前的点、把&laquo;低于定量下限&raquo;悄悄替换为零、取错末端窗口——输出的不是拒绝，而是一个整齐可信、外观与正确结果无异的 AUC。</p>' +
+    '<p>这不是表述上的挑剔：已发表的非房室分析表只能在产生它的那条规则下复现。Phoenix WinNonlin 先取连续下降的点集，再选校正 R² 最优者；PKNCA 与 Pumas 的顺序相反。因此，用不同规则算出的 lambda_z、半衰期、AUCinf、清除率或分布容积相互比较是<strong>无效的，而不是近似的</strong>。本胶囊要求把规则声明出来，并让规则与数字一同输出。</p><hr>' +
+    '<h2>🧬 胶囊如何工作</h2>' +
+    '<ul><li><strong>📥 输入：</strong>一个 JSON 文档——给药途径、基质、分析物角色、时间与浓度单位、剂量（mg/kg 需声明体重）、低于定量下限值的处理规则、末端窗口规则，以及每位受试者的时间-浓度数据对。</li>' +
+    '<li><strong>输入层。</strong>不从数据推断任何内容：未知字段、重复的 JSON 键、重复的采样时间、超出声明列表的取值——均以明确原因拒绝。时间<strong>不做换算</strong>；浓度精确折算为 mg/L（所有因子均为十的幂）。</li>' +
+    '<li><strong>精确整数。</strong>时间与浓度按精确十进制读入并按比例化为整数：面积以加倍形式计算，完全不做除法。</li>' +
+    '<li><strong>与证明核对。</strong>每次运行都用由 Lean 4 中已证明定义编译出的二进制程序计算同一面积，再用精确有理数计算，最后才用双精度。</li>' +
+    '<li><strong>📤 输出：</strong>供 AI 智能体使用的 <code>summary.json</code>（声明的单位与规则、各项参数、末端窗口及其校正 R²、被扣留的参数及原因、标志、局限、差分核对区块）以及 HTML 报告。</li></ul>' +
+    '<p><strong>本版本的适用范围窄且明确：</strong>单次血管外（口服）给药、血浆、母体药物。静脉给药、多次给药、稳态、尿液、组织基质、代谢物与多分析物均<strong>按名称拒绝</strong>——以便调用方知道该情形存在且未被覆盖。</p><hr>' +
+    '<h2>🧱 何时拒绝，何时计算</h2>' +
+    '<ul><li><strong>数据与所声明给药途径矛盾时拒绝。</strong>单次口服存在吸收相，因此最大值不可能落在给药前的点上：那要么是贴错标签的静脉给药曲线，要么是根本没有给药。对这种输入，朴素算法照样会给出面积、半衰期和清除率。</li>' +
+    '<li><strong>所有浓度为零时拒绝。</strong>精确面积为零，所有已证明性质都成立——算术本身不会反对，但没有可评价的曲线。</li>' +
+    '<li><strong>扣留而非近似。</strong>峰后不足三个点，或末端不下降因而没有半衰期——依赖斜率的参数会被扣留并给出原因。对不下降的末端，朴素实现会打印<strong>负</strong>半衰期。</li>' +
+    '<li><strong>标志而非拒绝</strong>——数据被接受但须谨慎解读的情形：给药前浓度不为零的样本（它计入第一个梯形，不被归零）、峰值落在最早采样点（Tmax 被采样计划截断，Cmax 只是下界）、来自文档的窗口、由体重推导的剂量。</li></ul><hr>' +
+    '<h2>🔁 如何验证</h2>' +
+    '<ul><li><strong>证明。</strong>Lean 4 的 <code>pkcore</code> 包（不依赖 mathlib，构建时审计公理，无任何 <code>sorry</code>）：关于精确梯形面积的五条定理。<code>pk_twice_auc</code> 二进制程序正是由这些定理所针对的定义编译而成。</li>' +
+    '<li><strong>每次运行都做差分核对。</strong>已证明的二进制 → 整数与分数的精确镜像（逐位相同的整数，<strong>不设容差</strong>）→ 双精度（容差 1e-12，有据可依：200 个加项时累积误差约 2.2e-14）。一旦不一致便<strong>中止运行</strong>且不打印任何结果：这是我们代码的缺陷，而非输入的问题。</li>' +
+    '<li><strong>故意出错的对照。</strong>一个无需本代码即可手算的阳性对照，以及十三个错误对照，每个都必须以指定方式失败——其中包括被替换的已证明内核。对照已针对胶囊的六处变异运行；每一处都被对应的对照捕获。</li>' +
+    '<li><strong>离线镜像验收：</strong>镜像内 14 个对照全部通过、138 项测试全部通过，两次运行得到逐字节相同的 <code>summary.json</code>，并单独检验了平台自身的调用方式与被拒绝的输入。</li>' +
+    '<li><strong>云端端到端运行：</strong>AUClast 56.1、半衰期 6.26096815038089 小时——与离线验收完全一致到最后一位；与已证明内核的核对在云端同样执行。输入为合成数据，因此这验证的是封装与可复现性，而非科学正确性。</li>' +
+    '<li><strong>来自其他厂商的外部参照。</strong>在验收之外，还固定了与 <strong>Phoenix WinNonlin 6.3/7.0</strong> 导出结果（随 NonCompart 包发布，2018）在 Theoph 数据集上的比对：受试者 1 的八项参数，最大相对偏差 7.1e-10，即已发表数值的舍入。该比对<strong>需要联网</strong>，不属于离线镜像验收。一致意味着与<strong>Phoenix 规则</strong>一致，而非正确性本身；也无人在 8.x 版本上重跑过。</li></ul><hr>' +
+    av('🔴 未计划', '🔴 未计划', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00093">CAPS-2026-00093</a>') + '<hr>' +
+    '<h2>⚖️ 胶囊不做什么</h2>' +
+    '<p>证明针对的是<strong>精确</strong>梯形算术，核对针对的是实现与该算术的一致性。两者都不说明测量是否正确、单位是否声明无误、采样计划是否充分、末端窗口规则是否适合这些数据，以及向无穷外推是否可行。由面积推不出关于暴露、疗效、安全性或剂量的结论，胶囊也不给出给药建议。生物等效性、组间统计、建模与模拟均不在其内。对于以某值替代低于定量下限的各种规则，根本不存在外部参照——Theoph 与 Indometh 中都没有任何这类数值，胶囊会以标志说明这一点。仅供研究使用（RUO）。</p><hr>' +
+    '<h2>🔬 主要来源</h2>' +
+    '<ul><li>📄 <a href="https://raw.githubusercontent.com/wch/r-source/trunk/src/library/datasets/data/Theoph.R">R 源码中的 Theoph 数据集（口服茶碱，12 名受试者）</a>——浓度数据；来源：Boeckmann、Sheiner 与 Beal，<em>NONMEM Users Guide Part V</em>（1994），R. Upton 的研究</li>' +
+    '<li>📄 <a href="https://cran.r-project.org/package=NonCompart">CRAN 上的 NonCompart 包</a>——已发表的参数值，Phoenix WinNonlin 6.3/7.0 导出结果（Certara，2018）</li>' +
+    '<li>📄 <a href="https://cran.r-project.org/package=PKNCA">CRAN 上的 PKNCA 包</a>——不同的末端窗口规则：先取最优拟合，再按下降筛选</li>' +
+    '<li>📄 <a href="https://lean-lang.org/">Lean 4——编写 PKCore 内核所用的语言与证明助手</a></li>' +
+    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00093">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
+    '<li>📄 <a href="/target-evidence/">药物靶点证据矩阵</a>与<a href="/survival/">生存分析</a>——本栏目中的相邻胶囊</li></ul>';
+
+  /* ── compound.standardize: chemical identity under declared rules (CAPS-2026-00094) ── */
+  ZH['/compound-standardize/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
+    '<img src="/assets/images/logo/icon_compound_standardize.svg" alt="上方为目录条目——结构连同被虚线圈出的反离子；向下的箭头代表已声明的规则；下方为标准形式与 InChIKey 的三段区块" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>化学结构的身份与规范化</h1>' +
+    '<p style="font-size:1.2em;color:#555">标准形式是规则的产物，而非关于分子的事实：按其他规则算出的键是另一个标识符，而不是对这一个的近似</p></div><hr>' +
+    '<h2>🧭 为什么需要它</h2>' +
+    '<p>结构规范化工具<strong>总会给出一个键</strong>。脱错了盐、选了另一种互变异构体、中和了电荷、丢失了立体化学、装了另一版 InChI——输出的都不是拒绝，而是一个整洁可信、看上去与正确结果别无二致的 InChIKey。两份目录由此相合或相左，而仅凭这些键无法说明原因。</p>' +
+    '<p>根源在于<strong>并不存在唯一正确的标准形式</strong>。ChEMBL、RDKit 的规范化器与某个实验室自定的规则会给出同一物质的不同形式，而每一种在其自身体系内都是正确的。因此，比较按不同规则算出的键是<strong>无效的，而不是近似的</strong>：两个 InChIKey 要么相同，要么不同。本胶囊要求在输入文档中声明全部六项规则，并让规则随键一同传递。</p><hr>' +
+    '<h2>🧬 胶囊如何工作</h2>' +
+    '<ul><li><strong>📥 输入：</strong>一份 JSON 文档——六项规则（输入格式、盐、电荷、互变异构体、立体化学、同位素标记）、RDKit 与 InChI 的版本，以及带标识符和结构（SMILES 或 molfile）的条目。最多 2000 条。</li>' +
+    '<li><strong>输入层。</strong>不从数据中推断任何内容：未设定的规则即为拒绝，而不是采用默认值。其他软件包的规则（<code>inchi_standard</code>、<code>chembl_standardiser</code>、<code>major_at_ph74</code>、<code>strip_known_counterions</code>、<code>assign_from_name</code>、<code>keep_labels</code>）被<strong>按名称</strong>列出并拒绝——它们是另外的规则，而不是同一规则的另一种实现。</li>' +
+    '<li><strong>结构筛查。</strong>根本不具备单一身份的条目会被拒绝：R 基团与查询原子、聚合物重复单元、含配位键的金属配合物、固定元素表之外的元素，以及标记化合物。</li>' +
+    '<li><strong>规则按声明的顺序施加</strong>——盐 → 电荷 → 互变异构体 → 立体化学——每一步都记录施加前后的结构、是否发生变化，以及两侧各有多少立体中心。被去除的组分被完整记录，以便在纸面上复原该次去除。</li>' +
+    '<li><strong>与证明核对。</strong>每一条目的精确单同位素质量先由一个从 Lean 4 中已证明定义编译而成的二进制程序计算，再由 Python 的整数镜像计算，最后才与 RDKit 比对。</li>' +
+    '<li><strong>📤 输出：</strong>供 AI 智能体使用的 <code>summary.json</code>（已声明的规则与工具链、步骤顺序、标准 SMILES、分子式、电荷、InChI、InChIKey、精确质量、各步骤来源、被去除的组分、冲突分组、标志、十一条界限），以及不含外部链接与脚本的 HTML 报告。</li></ul><hr>' +
+    '<h2>🧱 何处拒绝，何处计算</h2>' +
+    '<ul><li><strong>对标记化合物的拒绝。</strong>标记物与未标记物具有<strong>相同的</strong>分子式：RDKit 对 <code>[13CH4]</code> 同样打印 <code>CH4</code>，PubChem 给出的咖啡因-d9 分子式与咖啡因相同，而质量相差 9.06 Da。分子式核对在原理上无法发现这一点——因此标记化合物在输入处即被拒绝，而不是&laquo;小心称量&raquo;。内标不得被当作分析物放行。</li>' +
+    '<li><strong>对不具单一身份条目的拒绝。</strong>R 基团是一族化合物，为一族给出一个键，对其中每一个成员都是错的。在聚合度未声明之前，重复单元没有分子式。固定元素表之外的元素在这里<strong>根本没有质量</strong>：在分子式的任何位置把未知元素混入已知元素之中都不可能——这是一条定理，而不是一项检查。</li>' +
+    '<li><strong>当目录自相矛盾时的拒绝。</strong>条目中声明的分子式、质量或 InChIKey 不是计算的输入，而是目录对自身的主张；与其旁边结构不符即为拒绝，并指明字段名。质量按其自身打印精度看待：<code>194.08</code> 主张的是两位小数，不会更多。</li>' +
+    '<li><strong>给出标志而非拒绝</strong>的情形是：条目被接受，但须谨慎阅读——同一规则再次施加时标准形式发生漂移（那就不是身份）；立体中心被立体化学以外的规则去除；被去除的组分与保留的组分大小相当（同样有理由是第二种物质而非反离子）；多个条目到达同一个键。</li>' +
+    '<li><strong>键冲突本身并不等于错误。</strong>它是否恰当取决于目录的用途，这由人来判断：<code>stereo = strip_all</code> 之下的一对对映体，正是被要求产生的冲突。本胶囊会区分文本上本就相同的重复条目与规则造成的冲突。</li></ul><hr>' +
+    '<h2>🔁 如何验证</h2>' +
+    '<ul><li><strong>证明。</strong>Lean 4 中的 <code>libcheck</code> 包（不依赖 mathlib，使用 <code>decide</code> 而非 <code>native_decide</code>，构建时审计公理——仅 <code>propext</code> 与 <code>Quot.sound</code>，没有一处 <code>sorry</code>）：关于&laquo;分子式 → 单同位素质量&raquo;算术的 14 条定理，建立在固定的 16 种 NIST 元素表之上。所有质量均为整数阿托道尔顿（1e-18 Da），内核中完全没有除法，因而不发生舍入。</li>' +
+    '<li><strong>电荷与质子化由定理分开。</strong><code>[M+H]⁺</code> 比同分子式的阳离子恰重一个氢原子；电荷的符号恰好对应一个电子，方向由符号指明。符号反置会使胆碱偏离 1.1 mDa——落在宽松容差之内、而在仪器所声明的精度之外，正是肉眼看不出的那类错误。</li>' +
+    '<li><strong>每个质量、每次运行三层核对。</strong>已证明的二进制程序 → Python 整数镜像（逐位相等的整数，<strong>无容差</strong>）→ RDKit 的 <code>ExactMolWt</code>。前两者不一致将<strong>中止运行</strong>且不打印任何内容：那是我们代码的缺陷，而不是物质的性质。</li>' +
+    '<li><strong>浮点容差是推导出来的，不是指定的。</strong>RDKit 自带的元素表比固定的 NIST 表更粗：碳完全吻合，氢到 2.3e-10，磷到 3.7e-7，碘只到 1.1e-6。单一容差要么对烃类过于宽松，要么对左旋甲状腺素过于严苛——后者在四个碘上相差 4.4e-6 Da。因此容差由分子组成计算得出，而各元素的差距是<strong>在运行时</strong>从 RDKit 读取的：存一份副本会过时，并表现为一次通过的检查。</li>' +
+    '<li><strong>蓄意出错的对照共 22 项。</strong>一项阳性对照，其 InChIKey 是咖啡因、对乙酰氨基酚与胆碱阳离子<strong>已发表的</strong>键；四项必须被接受并带指定标志；十六项拒绝，各有其必须出现的文本；还有一项以形状正确而数值错误的二进制程序替换已证明的内核——退出码 3，且不输出任何身份。每一层都经过变异检验：对每一处被停用的规则、被反置的电子符号、被丢弃的拒绝、被取消的标志与被调换的步骤顺序，这套对照都必须失败——而它确实失败。</li>' +
+    '<li><strong>镜像的离线验收：</strong>镜像内 22 项对照全部通过、162 项测试全部通过，两次运行得到逐字节相同的 <code>summary.json</code>，并单独检查了平台自身的调用方式与被拒绝的输入。</li>' +
+    '<li><strong>端到端云端运行</strong>得到的 <code>summary.json</code> 与镜像内的验收运行、以及在另一台机器上用单独编译的二进制程序所做的独立运行<strong>逐字节相同</strong>：同一个 SHA-256 出现在三处。相符的不只是数字，而是整份文档——包括各步骤的来源与推导出的容差。输入为教学示例，因此这证实的是封装与可复现性，而非本胶囊对某个具体目录的适用性。</li></ul><hr>' +
+    av('🔴 未规划', '🔴 未规划', '🟢 <strong>可用</strong>——胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00094">CAPS-2026-00094</a>') + '<hr>' +
+    '<h2>⚖️ 本胶囊不做什么</h2>' +
+    '<p>按已声明规则得出的身份<strong>不是</strong>关于瓶中之物的主张：既不涉及纯度，也不涉及真伪，更不涉及监管意义上的同一性。证明针对的是在已声明的 16 种元素表之上的<strong>精确</strong>算术；它们不保证 RDKit 由结构构建出了正确的分子式，不保证规范化规则恰当，也不保证该物质即标签所写之物。RDKit 的互变异构体规范化会<strong>去除</strong>立体化学——这已在丙氨酸上测得并以标志报告，但规则仍是其本来的样子。标准 InChI 施加<strong>其自身的</strong>互变异构规则，因此 <code>tautomer = as_declared</code> 并不能把 2-吡啶酮与 2-羟基吡啶分到不同的键上：已声明的规则支配的是标准 SMILES 和被称量的结构，而不是键。平均分子量完全不计算：这里固定的是最丰同位素的质量，不得与标准原子量混用。名称不被解析为任何东西：把名称或 CAS 号变成结构是别人的决定，其错误在下游已无法捕获。本胶囊没有网络。序列、坐标、CDS 与标记不在其范围内——那是 RefCheck 的事。仅供研究使用（RUO）。</p><hr>' +
+    '<h2>🔬 主要来源</h2>' +
+    '<ul><li>📄 <a href="https://www.nist.gov/pbs/atomic-weights-and-isotopic-compositions-relative-atomic-masses">NIST 原子量与同位素组成</a>——固定的 16 种元素表的来源</li>' +
+    '<li>📄 <a href="https://www.rdkit.org/">RDKit——化学信息学工具包</a>——本次构建中为 2026.09.3 版</li>' +
+    '<li>📄 <a href="https://www.inchi-trust.org/">InChI——IUPAC 国际化学标识符</a>——1.07.3 版；键正是由该库计算</li>' +
+    '<li>📄 <a href="https://lean-lang.org/">Lean 4——编写 LibCheck 内核所用的语言与证明助手</a></li>' +
+    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00094">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
+    '<li>📄 <a href="/instrument-emulators/">液相色谱仪与质谱仪模拟器</a>与<a href="/refcheck/">RefCheck：目录与参考一致性</a>——本栏目中的相邻工具</li></ul>';
 
   /* ── survival.extrapolate: survival extrapolation for HTA (CAPS-2026-00087) ── */
   ZH['/survival-extrapolate/'] =
@@ -9532,6 +9853,9 @@
       'Главная': 'Home'
     },
     cards: {
+      'mechanism-chain': ['A Mechanistic Claim, Link by Link', 'A mechanistic claim appraised link by link rather than whole: a chain is no stronger than its weakest link, necessity and sufficiency are incomparable, and a mixture of them supports association only. A separate loop profile decides the sign by the parity of inhibiting steps and demands evidence of amplification in its own right. The algebra is proved in Lean 4 and the engine is cross-checked against the proved core. Capsule CAPS-2026-00086.'],
+      'compound-standardize': ['Chemical Identity and Structure Normalisation', 'A standard form, formula, charge, InChI, InChIKey and exact monoisotopic mass for a catalogue of structures. Salt stripping, charge, tautomer, stereochemistry and isotopic labels are declared, not inferred: a key computed under other rules is a different identifier, not an approximation to this one. Labelled compounds, R-groups, polymers and metal complexes are refused by name. The mass arithmetic is proved in Lean 4. Capsule CAPS-2026-00094.'],
+      'pk-nca': ['Non-Compartmental Pharmacokinetic Analysis', 'AUC, Cmax, Tmax, half-life, clearance and volume of distribution from a concentration-time curve after a single oral dose. The units, the rule for values below the limit of quantification and the rule for the terminal window are declared, not inferred: comparing numbers computed under different rules is invalid. The exact arithmetic is proved in Lean 4, and the implementation is checked against the proved core on every run. Capsule CAPS-2026-00093.'],
       'target-evidence': ['Drug-target Evidence Matrix', 'Manually curated evidence for one target–disease pair: input structure, IDs, source hashes and limited upstream contract checks. Does not establish source authenticity, claim accuracy, target validation or drug efficacy. Research use only. Capsule CAPS-2026-00082.'],
       'taxa-screen': ['Taxonomic Screening and Mixture Signals', 'FASTQ SE/PE or FASTA: preliminary taxonomic profile, expected organism, human material, unclassified fraction and controls. Genus evidence is not a species call; read fractions are not cell fractions. RUO. Capsule CAPS-2026-00053.'],
       'longreads-qc': ['Long-Read QC', 'Long reads → yield, lengths, N50 and nominal Q before and after the chopper filter you declare, plus NanoPlot. The instrument is declared explicitly and supplies no thresholds; Q calibration is not established. Placeholder constant Q is detected. RUO. Capsule CAPS-2026-00068.'],
@@ -9552,7 +9876,8 @@
       'tuberculosis': ['Tuberculosis', 'Drug resistance and lineage determination of Mycobacterium tuberculosis. Cloud capsule CAPS-2026-00005.'],
       'rct-extract': ['Verifiable RCT Data Extraction', 'Two extractors, sources and human consensus: CI/HR/events/n/multiarm/duplicates, extract_lock and direct ITC 0.3.0 export plus RoB 2 result map. No automatic PDF parsing. Capsule CAPS-2026-00078.'],
       'rob2': ['RoB 2 — Risk of Bias in Randomized Trials', 'Result-specific RoB 2: two assessors, evidence-backed answers, IRPG algorithm, weighted kappa, consensus and rob_lock. Explicit ITC 0.3.0 crosswalk. No automatic answers or GRADE. Capsule CAPS-2026-00077.'],
-      'pubmed-search': ['PubMed Search and Reproducible Snapshot', 'NCBI ESearch history and complete paginated EFetch: PMID/CSV/records, raw JSON/XML with SHA-256 and verified offline replay. Use a custom query or an approved review.plan. No screening or guarantee of clinical search completeness. Capsule CAPS-2026-00075.'],
+      'review-screen': ['Dual Screening and the PRISMA Flow Diagram (review.screen)', 'Publication selection for a systematic review: two reviewers decide, reasons for exclusion come from the protocol, agreement is measured with Cohen\'s kappa, and a human resolves disagreements. The PRISMA 2020 flow diagram is built from the decisions. The capsule does not select papers itself. Capsule CAPS-2026-00095.'],
+      'pubmed-search': ['PubMed Search and Reproducible Snapshot', 'NCBI ESearch history and complete paginated EFetch: PMID/CSV/records, raw JSON/XML with SHA-256 and verified offline replay. Use a custom query or an approved review.plan. No screening or guarantee of clinical search completeness. Capsule CAPS-2026-00079.'],
       'review-plan': ['Systematic Review Protocol (review.plan)', 'PICO/PICOS, eligibility criteria, outcomes and a PubMed strategy: structural checks, then human approval and a hash-bound lock. Changes after approval are detected. Literature search and clinical correctness are not automated. Capsule CAPS-2026-00074.'],
       'rwe-iptw':     ['Comparison with an External Control Arm (RWE-ATT)', 'A single-arm trial versus real-world therapy on individual patient data: IPTW-ATT, stop flags for the AI agent, outcomes only after a human approves the design. Moreau et al. 2024 profile (teclistamab). Capsule CAPS-2026-00046.'],
       'itc':          ['Meta-Analysis and Indirect Comparisons (ITC)', 'Evidence synthesis for HTA with human-approved data, verified rob_lock + crosswalk and low_rob_only sensitivity analysis. Capsule CAPS-2026-00076.'],
@@ -9687,11 +10012,15 @@
       'sarscov2': ['新型冠状病毒 SARS-CoV-2', '变异株(亚型)鉴定与抗病毒药物耐药性检测'],
       'rct-extract': ['可验证的随机试验数据提取', '两名提取者、来源和人工共识：CI/HR/events/n/multiarm/重复人群、extract_lock、直接 ITC 0.3.0 导出及 RoB 2 结果映射。不自动解析 PDF。胶囊 CAPS-2026-00078。'],
       'rob2': ['RoB 2：随机试验偏倚风险', '按具体结果评估 RoB 2：两名评估者、带证据的回答、IRPG 算法、加权 kappa、共识和 rob_lock。与 ITC 0.3.0 明确映射。不自动回答，不评估 GRADE。胶囊 CAPS-2026-00077。'],
-      'pubmed-search': ['PubMed 检索与可复现快照', 'NCBI ESearch 历史记录和完整分页 EFetch：PMID/CSV/records、带 SHA-256 的原始 JSON/XML 以及可验证的离线 replay。支持自定义检索式或已批准的 review.plan。不执行筛选，也不保证临床检索完整性。胶囊 CAPS-2026-00075。'],
+      'review-screen': ['双人筛选与 PRISMA 流程图 (review.screen)', '系统综述的文献筛选：由两位评审者决定，排除理由取自方案，用 Cohen kappa 衡量一致性，分歧由人解决。PRISMA 2020 流程图由这些决定生成。胶囊本身不筛选文献。胶囊 CAPS-2026-00095。'],
+      'pubmed-search': ['PubMed 检索与可复现快照', 'NCBI ESearch 历史记录和完整分页 EFetch：PMID/CSV/records、带 SHA-256 的原始 JSON/XML 以及可验证的离线 replay。支持自定义检索式或已批准的 review.plan。不执行筛选，也不保证临床检索完整性。胶囊 CAPS-2026-00079。'],
       'review-plan': ['系统综述方案 (review.plan)', 'PICO/PICOS、纳入排除标准、结局和 PubMed 检索策略：先进行结构检查，再由人工批准并生成哈希绑定锁。批准后的方案更改可被发现。不自动执行文献检索，也不自动核验临床正确性。胶囊 CAPS-2026-00074。'],
       'rwe-iptw': ['与外部对照组的比较 (RWE-ATT)', '基于个体患者数据比较单臂试验与真实世界治疗:IPTW-ATT、供 AI 智能体使用的停止标志,结局仅在人批准设计后计算。Moreau 等人 2024 年方案配置(特立妥单抗)。胶囊 CAPS-2026-00046。'],
       'itc': ['荟萃分析与间接比较 (ITC)', '用于卫生技术评估的证据综合：人工批准数据、可验证的 rob_lock + 交叉映射和 low_rob_only 敏感性分析。胶囊 CAPS-2026-00076。'],
       'survival': ['生存分析 (Kaplan–Meier、Cox、RMST)', '基于个体数据的两组事件发生时间:Kaplan–Meier 曲线、带比例风险检验的 Cox 模型、截至预设时间界限的 RMST。先定计划再计算;主要方法绝不根据结果替换。胶囊 CAPS-2026-00067。'],
+      'mechanism-chain': ['逐环节拆解机制主张', '机制主张被逐环拆解而非整体接受：链条的强度等于最弱一环，必要性与充分性不可比较，两者混合只能支持关联。独立的闭环模式按抑制步骤的奇偶性判定符号，并要求放大本身具备证据。代数已在 Lean 4 中证明，引擎与已证明的内核逐一核对。胶囊 CAPS-2026-00086。'],
+      'compound-standardize': ['化学结构的身份与规范化', '为结构目录给出标准形式、分子式、电荷、InChI、InChIKey 与精确单同位素质量。脱盐、电荷、互变异构体、立体化学与同位素标记均须声明而非推断：按其他规则算出的键是另一个标识符，而不是对这一个的近似。标记化合物、R 基团、聚合物与金属配合物按名称被拒绝。质量算术已在 Lean 4 中证明。胶囊 CAPS-2026-00094。'],
+      'pk-nca': ['非房室药代动力学分析', '由单次口服给药的浓度-时间曲线给出 AUC、Cmax、Tmax、半衰期、清除率与分布容积。单位、低于定量下限值的处理规则与末端窗口规则均须声明而非推断：用不同规则算出的数字相互比较是无效的。精确算术已在 Lean 4 中证明，实现每次运行都与已证明的内核核对。胶囊 CAPS-2026-00093。'],
       'target-evidence': ['药物靶点证据矩阵', '人工整理的单个靶点—疾病组合证据：检查输入结构、ID、来源哈希及部分上游格式。不证明来源真实、断言正确、靶点有效或药物疗效。仅供研究。胶囊 CAPS-2026-00082。'],
       'diagnostic-accuracy': ['诊断试验准确性 Meta 分析', '多项研究的 2×2 表 → 合并灵敏度和特异度（Reitsma 模型）、HSROC、预测区域、LR 和 DOR。先定计划再计算，不同阈值绝不合并，PPV 仅基于计划设定的患病率。胶囊 CAPS-2026-00080。'],
       'survival-extrapolate': ['用于卫生技术评估的生存外推 (survival.extrapolate)', '随访期之后的生存预测：标准模型、样条以及结合背景死亡率的 Berkson–Gage 治愈模型。合理范围在拟合前由人工批准；没有可接受的模型则不发布预测。不估计组间差异。胶囊 CAPS-2026-00087。'],

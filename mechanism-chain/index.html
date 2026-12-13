@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en" class="html" data-theme="dark"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>
+    
+      OnSiteSeq mechanism.chain — разбор механизма по звеньям
+    
+  </title>
+
+  <!-- Begin Jekyll SEO tag v2.7.3 -->
+<meta name="generator" content="Jekyll v4.2.2" />
+<meta property="og:title" content="OnSiteSeq mechanism.chain — разбор механизма по звеньям" />
+<meta name="author" content="Roman Gorbenko" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Мы верим, что в скором времени методы секвенирования на месте взятия образца станут такими же рутинными инструментальными методами, какими сейчас являются измерение температуры (термометр), измерение давления (тонометр), измерение сатурации крови (пульсоксиметр) или измерение уровня сахара (глюкометр). Чтобы этот момент наступил как можно скорее, мы разрабатываем программно-аппаратный комплекс OnSiteSeq, объединяющий в себе инновации нанопорового секвенирования, искусственного интеллекта и GPU-вычислений. Сегодня OnSiteSeq — исследовательская платформа (RUO): продукт не является медицинским изделием и не предназначен для диагностики. Также мы верим, что в дальнейшем секвенирование и анализ данных на месте окажут незаменимую помощь фермерам, криминалистам и будут применяться ещё во множестве других сфер. Есть идеи, в каких? OnSiteSeq — это открытая платформа, работающая по принципу биоинформатического маркетплейса. Добавить своё решение помогут руководство пользователя и руководство разработчика." />
+<meta property="og:description" content="Мы верим, что в скором времени методы секвенирования на месте взятия образца станут такими же рутинными инструментальными методами, какими сейчас являются измерение температуры (термометр), измерение давления (тонометр), измерение сатурации крови (пульсоксиметр) или измерение уровня сахара (глюкометр). Чтобы этот момент наступил как можно скорее, мы разрабатываем программно-аппаратный комплекс OnSiteSeq, объединяющий в себе инновации нанопорового секвенирования, искусственного интеллекта и GPU-вычислений. Сегодня OnSiteSeq — исследовательская платформа (RUO): продукт не является медицинским изделием и не предназначен для диагностики. Также мы верим, что в дальнейшем секвенирование и анализ данных на месте окажут незаменимую помощь фермерам, криминалистам и будут применяться ещё во множестве других сфер. Есть идеи, в каких? OnSiteSeq — это открытая платформа, работающая по принципу биоинформатического маркетплейса. Добавить своё решение помогут руководство пользователя и руководство разработчика." />
+<link rel="canonical" href="https://onsiteseq.io/mechanism-chain/" />
+<meta property="og:url" content="https://onsiteseq.io/mechanism-chain/" />
+<meta property="og:site_name" content="OnSiteSeq" />
+<meta property="og:image" content="https://soopr.xyz/images/card?url=https://onsiteseq.io/mechanism-chain/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="og:image" content="https://soopr.xyz/images/card?url=https://onsiteseq.io/mechanism-chain/" />
+<meta property="twitter:title" content="OnSiteSeq mechanism.chain — разбор механизма по звеньям" />
+<meta name="twitter:site" content="@gorbenkoteh" />
+<meta name="twitter:creator" content="@Roman Gorbenko" />
+<script type="application/ld+json">
+{"url":"https://onsiteseq.io/mechanism-chain/","author":{"@type":"Person","name":"Roman Gorbenko"},"description":"Мы верим, что в скором времени методы секвенирования на месте взятия образца станут такими же рутинными инструментальными методами, какими сейчас являются измерение температуры (термометр), измерение давления (тонометр), измерение сатурации крови (пульсоксиметр) или измерение уровня сахара (глюкометр). Чтобы этот момент наступил как можно скорее, мы разрабатываем программно-аппаратный комплекс OnSiteSeq, объединяющий в себе инновации нанопорового секвенирования, искусственного интеллекта и GPU-вычислений. Сегодня OnSiteSeq — исследовательская платформа (RUO): продукт не является медицинским изделием и не предназначен для диагностики. Также мы верим, что в дальнейшем секвенирование и анализ данных на месте окажут незаменимую помощь фермерам, криминалистам и будут применяться ещё во множестве других сфер. Есть идеи, в каких? OnSiteSeq — это открытая платформа, работающая по принципу биоинформатического маркетплейса. Добавить своё решение помогут руководство пользователя и руководство разработчика.","@type":"WebPage","headline":"OnSiteSeq mechanism.chain — разбор механизма по звеньям","@context":"https://schema.org"}</script>
+<script async defer data-soopr-token="" src="https://sdk.soopr.co/soopr.js"  ></script>
+<!-- End Jekyll SEO tag -->
+
+  <link type="application/atom+xml" rel="alternate" href="https://onsiteseq.io/feed.xml" title="OnSiteSeq" />
+
+  <!-- Favicon -->
+  <!-- Маяк OnSiteSeq: SVG и 16–32 px — упрощённый силуэт, 48+ px — детальный -->
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon/favicon-16x16.png">
+  <link rel="manifest" href="/assets/images/favicon/site.webmanifest">
+  <link rel="mask-icon" href="/assets/images/favicon/safari-pinned-tab.svg" color="#14445c">
+  <link rel="shortcut icon" href="/assets/images/favicon/favicon.ico">
+  <meta name="msapplication-TileColor" content="#14445c">
+  <meta name="msapplication-config" content="/assets/images/favicon/browserconfig.xml">
+  <meta name="theme-color" content="#ffffff">
+  <!-- Favicon -->
+
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797173213" />
+  
+    <script type="text/javascript">
+  /* Тема: localStorage может быть недоступен (запрет данных сайта) и бросает
+     исключение — переключение тогда работает без запоминания. Кнопка
+     привязывается по готовности DOM, а не по load (тот ждёт все картинки). */
+  (function () {
+    function readTheme() { try { return localStorage.getItem('theme'); } catch (e) { return null; } }
+    function saveTheme(t) { try { localStorage.setItem('theme', t); } catch (e) { /* без запоминания */ } }
+
+    var saved = readTheme();
+    if (saved) document.documentElement.setAttribute('data-theme', saved);
+
+    function transition() {
+      document.documentElement.classList.add('transition');
+      window.setTimeout(function () { document.documentElement.classList.remove('transition'); }, 1000);
+    }
+
+    function bind() {
+      var button = document.querySelector('.theme-toggle');
+      if (!button) return;
+      button.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        transition();
+        document.documentElement.setAttribute('data-theme', next);
+        saveTheme(next);
+      });
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+    else bind();
+  })();
+</script>
+
+  
+
+<script type="text/javascript">
+function updateLogo() {
+  const logo = document.getElementById('theme-logo');
+  const currentTheme = document.documentElement.getAttribute('data-theme');
+  
+  if (currentTheme === 'dark') {
+    logo.src = '/assets/images/logo/logo_main_dark.gif';
+  } else {
+    logo.src = '/assets/images/logo/logo_main_white.gif';
+  }
+}
+
+// Обновляем логотип при загрузке страницы
+window.addEventListener('load', function() {
+  updateLogo();
+  
+  // Слушаем изменения темы
+  const observer = new MutationObserver(function(mutations) {
+    mutations.forEach(function(mutation) {
+      if (mutation.type === 'attributes' && mutation.attributeName === 'data-theme') {
+        updateLogo();
+      }
+    });
+  });
+  
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme']
+  });
+});
+</script>
+</head>
+<body>
+    <main class="page-content" aria-label="Content">
+      <div class="w">
+        <header class="site-header">
+  <nav class="site-nav site-nav--inner" style="display:flex; align-items:center; gap:0.7em;">
+    <a href="/" style="display:flex; align-items:center; flex-shrink:0; text-decoration:none;">
+      <img id="theme-logo" src="/assets/images/logo/logo_main_white.gif" alt="OnSiteSeq Logo" height="60" style="height:60px; width:auto; display:block;">
+    </a>
+    <ul class="horizontal-list">
+      <li><a href="/">Главная</a>&nbsp;&nbsp;</li>
+      <li><a href="/aboutonsiteseq">О платформе</a>&nbsp;&nbsp;</li>
+      <li><a href="/contact/">Контакты</a>&nbsp;&nbsp;</li>
+      <li><a href="https://cloud.onsiteseq.io" target="_blank" rel="noopener">Вход в Облако</a>&nbsp;&nbsp;</li>
+      <li><a href="https://caps.onsiteseq.io/" target="_blank" rel="noopener">Реестр капсул</a>&nbsp;&nbsp;</li>
+    </ul>
+    <button id="lang-toggle" title="Switch language / Переключить язык"
+      style="background:none;border:1px solid currentColor;border-radius:5px;cursor:pointer;font-size:0.78em;font-weight:700;letter-spacing:0.04em;padding:3px 9px;color:inherit;opacity:0.75;margin-left:0.3em;vertical-align:middle;white-space:nowrap;">
+      🌐 EN
+    </button>
+  </nav>
+  <div class="dashed"></div>
+</header>
+
+<div class="ruo-notice" id="i18n-ruo" role="note" style="margin:0 0 1.5rem;padding:0.6em 1em;border-left:4px solid #e0a100;background:rgba(224,161,0,0.12);border-radius:6px;font-size:0.9em;line-height:1.45;">
+  ⚠️ <strong>RUO — только для научных исследований.</strong> Не является медицинским изделием; не предназначено для диагностики, профилактики или выбора лечения.
+</div>
+
+<div id="i18n-content">
+<div class="product-header" style="text-align: center; margin-bottom: 2rem;">
+  <img src="/assets/images/logo/icon_mechanism_chain.svg" alt="Цепочка из трёх узлов, где второе звено нарисовано тонким и прерывистым — слабейшее звено задаёт силу всей цепочки; пунктирная дуга возвращается к первому узлу, образуя петлю" style="max-height: 120px; margin-bottom: 1rem;" />
+  <h1>Разбор механизма по звеньям</h1>
+  <p style="font-size: 1.2em; color: #555;">Сила цепочки равна слабейшему звену; необходимость и достаточность несравнимы, и их смесь даёт только ассоциацию</p>
+</div>
+
+<hr />
+
+<h2 id="-зачем-это-нужно">🧭 Зачем это нужно</h2>
+
+<p>Механистическое утверждение почти всегда цепочка: A действует на B, B на C, C на D. Каждое звено держится на своём опыте своей силы — но в пересказе, в обзоре, в заявке цепочка схлопывается в одну стрелку «A вызывает D». Капсула не даёт ей схлопнуться: она разбирает утверждение по звеньям и называет то, которое держит всю конструкцию.</p>
+
+<p><strong>Главное правило: необходимость и достаточность — не две высоты на одной шкале.</strong> Показать, что удаление причины отменяет эффект, и показать, что подача причины его воспроизводит, — разные находки, и ни одна не следует из другой. Поэтому цепочка, где звено A→B показано только нокаутом, а звено B→C только стимуляцией, не поддерживает ни «A необходимо для C», ни «A достаточно для C»: по всей длине она несёт только <strong>ассоциацию</strong>, какими бы безупречными ни были оба опыта.</p>
+
+<hr />
+
+<h2 id="-как-работает-капсула">🧬 Как работает капсула</h2>
+
+<ul>
+  <li><strong>📥 На входе:</strong> <code class="language-plaintext highlighter-rouge">chain.json</code> — узлы с видом и моделью, звенья с направлением (<code class="language-plaintext highlighter-rouge">increases</code> или <code class="language-plaintext highlighter-rouge">decreases</code>) и списком опытов. Два профиля: открытая цепочка (<code class="language-plaintext highlighter-rouge">mechanism-chain-input/1</code>) и петля (<code class="language-plaintext highlighter-rouge">mechanism-loop-input/1</code>).</li>
+  <li><strong>Маршрут объявляется, а не выводится.</strong> Если из узла выходит несколько связей, отличить шаг механизма от утверждения, перепрыгивающего через него, невозможно — и догадка решала бы ровно тот вопрос, ради которого капсула существует.</li>
+  <li><strong>Опыт описывается парой «что делали» и «что вышло»:</strong> удаление причины с отменой эффекта даёт <code class="language-plaintext highlighter-rouge">necessary</code>, подача причины с воспроизведением — <code class="language-plaintext highlighter-rouge">sufficient</code>, наблюдение — <code class="language-plaintext highlighter-rouge">associated</code>. Несовпадающая пара отвергается: «убрали причину — эффект появился» не является исходом удаления.</li>
+  <li><strong>📤 На выходе:</strong> <code class="language-plaintext highlighter-rouge">summary.json</code> для ИИ-агента (профиль, сила цепочки, композиция направлений, слабейшие звенья, разрывы по видам, флаги и ограничения), <code class="language-plaintext highlighter-rouge">links.json</code> с оценкой каждого звена и отдельно — утверждений, перепрыгивающих через цепочку, и отчёт HTML.</li>
+</ul>
+
+<p>Направление обязательно в обоих профилях: цепочка из доказанных шагов, заканчивающаяся торможением, не поддерживает то, на что намекает её первый шаг.</p>
+
+<hr />
+
+<h2 id="-петля-три-вопроса-вместо-одного">🔁 Петля: три вопроса вместо одного</h2>
+
+<p>Петлю рассказывают как самую сильную форму механизма, и кольцо стрелок прячет за собой три разных вопроса.</p>
+
+<ol>
+  <li><strong>Держится ли каждое звено.</strong> Тот же разбор, что у цепочки.</li>
+  <li><strong>В какую сторону петля складывается.</strong> Решает <strong>чётность</strong> тормозящих шагов, а не большинство: один тормозящий шаг переворачивает всю петлю из самоподдерживающейся в самоограничивающуюся, сколько бы усиливающих его ни окружало; два гасят друг друга.</li>
+  <li><strong>Усиливает ли она на самом деле — и это из первых двух не следует.</strong> Петля, у которой каждое звено доказано обеими перестановками и знак сложился в усиление, всё равно приходит к конечному уровню, если усиление по кругу меньше единицы. Это количественное утверждение, и ему нужно собственное свидетельство: прерывание петли, её восстановление или оценка усиления.</li>
+</ol>
+
+<p>Третий отказ — то, ради чего профиль существует. Все звенья доказаны, знак усиливающий, свидетельства об усилении нет — вердикт <code class="language-plaintext highlighter-rouge">self_reinforcing_established: false</code> с названной причиной.</p>
+
+<hr />
+
+<h2 id="-что-капсула-отказывается-делать">🧱 Что капсула отказывается делать</h2>
+
+<ul>
+  <li><strong>Складывать цепочку из концов.</strong> Связь, перепрыгивающая через узлы, выводится <strong>отдельным</strong> утверждением и силу цепочки не поднимает — даже будучи доказанной обеими перестановками.</li>
+  <li><strong>Переходить между видами бесплатно.</strong> Смена вида внутри маршрута без явного звена переноса между видами останавливает разбор и требует решения человека.</li>
+  <li><strong>Чинить цепочку усилением сильных звеньев.</strong> Проверено тестом: доведение всех прочих звеньев до максимума вердикт не меняет.</li>
+  <li><strong>Молча сокращать маршрут.</strong> Пропущенный шаг, две связи на один шаг, связь против направления и связь вне маршрута отвергаются.</li>
+  <li><strong>Считать пустую цепочку полной.</strong> Решётка дала бы для пустого минимума верхний элемент; здесь осознанно выбрано «не поддержано».</li>
+</ul>
+
+<hr />
+
+<h2 id="-как-проверена">🔬 Как проверена</h2>
+
+<ul>
+  <li><strong>Алгебра доказана</strong>, а не заявлена: пакет <code class="language-plaintext highlighter-rouge">chaincore</code> на Lean 4 (без mathlib, аудит аксиом при сборке, ни одной <code class="language-plaintext highlighter-rouge">sorry</code>). Сила звена — частичный порядок; необходимость и достаточность несравнимы в обе стороны; их сочетание даёт ровно ассоциацию; цепочка не сильнее любого своего звена; знак петли есть чётность тормозящих шагов.</li>
+  <li><strong>Движок не повторяет алгебру на веру:</strong> он передаёт метки бинарю, собранному из доказанного определения, и <strong>отказывается при расхождении</strong>. Сверка идёт исчерпывающим перебором — 156 цепочек длины до 3 и 127 петель длины до 6, а не на примерах.</li>
+  <li><strong>Приёмка внутри образа, без сети:</strong> сверка SHA-256 всего контекста, запуск доказанного бинаря, исчерпывающий перебор и 55 тестов без пропусков; готовый образ прогнан дважды с побайтово одинаковым <code class="language-plaintext highlighter-rouge">summary.json</code>.</li>
+  <li><strong>Сквозной прогон в облаке</strong> выполнен отдельно от приёмки и проверен по <code class="language-plaintext highlighter-rouge">summary.json</code>. Это проверка синтетического примера, а не научная валидация механизма.</li>
+  <li><strong>Внешнего числового эталона у капсулы нет и быть не может:</strong> «силу цепочки» никто не публикует. Проверка состоит из доказательства алгебры, исчерпывающей сверки движка с ядром и намеренно неверных контролей.</li>
+</ul>
+
+<hr />
+
+<h2 id="-доступность-продукта">📊 Доступность продукта</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Платформа</th>
+      <th style="text-align: left">Статус доступности</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><strong>OnSiteSeq Cockpit Edge</strong></td>
+      <td style="text-align: left">🔴 Не предусмотрено</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>OnSiteSeq Cockpit Desktop</strong></td>
+      <td style="text-align: left">🔴 Не предусмотрено</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>OnSiteSeq Cockpit Cloud</strong></td>
+      <td style="text-align: left">🟢 <strong>Доступно</strong> — капсула <a href="https://caps.onsiteseq.io/CAPS-2026-00086">CAPS-2026-00086</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h2 id="️-чего-капсула-не-делает">⚖️ Чего капсула не делает</h2>
+
+<p>Вердикт относится <strong>к объявленным меткам</strong>. Качество опыта, честность метки, правильность анализа и достоверность источника вне капсулы: она не заменяет экспертную оценку работы. Поддержанная цепочка <strong>не доказывает, что заявленный маршрут и есть путь биологии</strong> — эффект может идти параллельной дорогой, а транзитивная композиция предполагает объявленный маршрут и не исключает других. Капсула не читает статьи и не извлекает звенья из текста: входной пакет собирает человек. Профиль петли разбирает один цикл; хорда через петлю выводится отдельным утверждением. Выводов о лечении, дозе, эффективности или безопасности капсула не делает. Последовательности, координаты, CDS и маркеры она не анализирует и RefCheck не заменяет. Исследовательский инструмент (RUO).</p>
+
+<hr />
+
+<h2 id="-ключевые-источники">🔬 Ключевые источники</h2>
+
+<ul>
+  <li>📄 <a href="https://lean-lang.org/">Lean 4 — язык и система доказательств, на которой записано ядро <code class="language-plaintext highlighter-rouge">chaincore</code></a></li>
+  <li>📄 <a href="https://doi.org/10.1177/003591576505800503">Hill AB. The environment and disease: association or causation? Proc R Soc Med. 1965;58:295–300</a> — классическая постановка вопроса «ассоциация или причинность»</li>
+  <li>📄 <a href="https://doi.org/10.1126/science.aed1271">Yang X. и соавт. Science. 2026;394(6829) — опубликованное заявление, по форме которого собран демонстрационный пример (сам текст мы не читали, метки проставлены для иллюстрации)</a></li>
+  <li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00086">Карточка капсулы в реестре OnSiteSeq Caps</a></li>
+  <li>📄 <a href="/target-evidence/">Матрица свидетельств по лекарственной мишени</a> и <a href="/pk-nca/">некомпартментный анализ фармакокинетики</a> — соседние капсулы раздела</li>
+</ul>
+
+</div>
+<script src="/assets/js/i18n.js?v=1797173213"></script>
+<script src="/assets/js/content-tables.js?v=1797173213"></script>
+
+        
+          <button title="Toggle Theme" class="theme-toggle">
+  <svg viewBox="0 0 32 32" width="24" height="24" fill="currentcolor">
+    <circle cx="16" cy="16" r="14" fill="none" stroke="currentcolor" stroke-width="4"></circle>
+    <path d="
+             M 16 0
+             A 16 16 0 0 0 16 32
+             z">
+    </path>
+  </svg>
+</button>
+
+        
+        <div class="credits" id="i18n-credits">
+          &copy;&nbsp;2026&nbsp;Роман Горбенко, OnSiteSeq<br>
+          AI medtech платформа для управления контейнеризованными биоинформатическими пайплайнами.<br>
+          Edge-платформа. Рабочее место. Облачные вычисления.<br>
+          Свидетельство о государственной регистрации программы для ЭВМ №&nbsp;2026680748.<br>
+          Проект начат в <a href="/mfti">МФТИ</a>, продолжен в аспирантуре <a href="/rnimu/">РНИМУ им. Н.И. Пирогова</a>.<br>
+          Получение разрешений и валидация в процессе. Текущий статус — RUO. Только для научных исследований. Не для диагностики.<br>
+          Проект — участник <a href="https://sociocenter.info/1000stratups" target="_blank" rel="noopener">топ-1000 университетских стартапов</a> и <a href="https://rsmu.ru/research/mcnt/proekty/budushchee-mediciny/akseleracionnaja-programma-budushchee-mediciny" target="_blank" rel="noopener">Акселерационной программы «Будущее медицины»</a>.
+        </div>
+      </div>
+    </main><script async defer src="https://sdk.soopr.co/soopr.js"></script></body>
+</html>

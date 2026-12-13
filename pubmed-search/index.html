@@ -47,7 +47,7 @@
   <meta name="theme-color" content="#ffffff">
   <!-- Favicon -->
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=1797105046" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797173213" />
   
     <script type="text/javascript">
   /* Тема: localStorage может быть недоступен (запрет данных сайта) и бросает
@@ -148,7 +148,7 @@ window.addEventListener('load', function() {
 <p><strong>Как сохранить не только запрос, но и точные ответы PubMed, полный набор PMID и возможность повторить
 нормализацию без нового обращения к изменяющейся базе?</strong></p>
 
-<p>Служебная капсула <strong>pubmed.search 0.1.0</strong> выполняет NCBI ESearch с history, затем полный постраничный EFetch.
+<p>Служебная капсула <strong>pubmed.search 0.1.1</strong> выполняет NCBI ESearch с history, затем полный постраничный EFetch.
 Она сохраняет сырые JSON/XML с SHA-256, выпускает PMID/CSV/JSON и создаёт снимок для offline replay.</p>
 
 <p>Запрос можно задать вручную или взять из утверждённого протокола <strong>review.plan</strong> (CAPS-2026-00074): капсула
@@ -196,7 +196,7 @@ SHA-256 обнаруживает изменение файлов, но не яв
   <tbody>
     <tr>
       <td><strong>OnSiteSeq Cloud</strong></td>
-      <td><a href="https://caps.onsiteseq.io/CAPS-2026-00075">CAPS-2026-00075</a>, версия <strong>0.1.0</strong>, cloud-amd64 verified</td>
+      <td><a href="https://caps.onsiteseq.io/CAPS-2026-00079">CAPS-2026-00079</a>, версия <strong>0.1.1</strong>, cloud-amd64 verified</td>
     </tr>
     <tr>
       <td>Edge / Desktop</td>
@@ -209,19 +209,23 @@ SHA-256 обнаруживает изменение файлов, но не яв
 
 <h2 id="что-проверено">Что проверено</h2>
 
-<p><strong>10 обязательных тестов без пропусков</strong>, настоящий CLI и loopback E-utilities: две страницы EFetch,
+<p><strong>11 обязательных тестов без пропусков</strong>, настоящий CLI и loopback E-utilities: две страницы EFetch,
 retry 500, replay, отсутствие утечки API key и контроли подмены снимка, lock/count/XML/путей.
 Конечный образ на A4H прошёл два побайтно одинаковых replay с <code class="language-plaintext highlighter-rouge">--network none</code>; изменённый XML отклонён.</p>
 
-<p>Настоящий Cloud search по DOI <code class="language-plaintext highlighter-rouge">10.1038/s41408-025-01413-7[doi]</code> вернул один результат, PMID <code class="language-plaintext highlighter-rouge">41353340</code>.
+<p>Версия 0.1.1 читает и книжные записи PubMed (NCBI Bookshelf): 0.1.0 (CAPS-2026-00075) останавливала из-за них весь поиск.</p>
+
+<p>Следующий шаг обзора — отбор публикаций в <a href="/review-screen/">review.screen</a>.</p>
+
+<p>На версии 0.1.0 настоящий Cloud search по DOI <code class="language-plaintext highlighter-rouge">10.1038/s41408-025-01413-7[doi]</code> вернул один результат, PMID <code class="language-plaintext highlighter-rouge">41353340</code>.
 Cloud replay дал <code class="language-plaintext highlighter-rouge">network_used=false</code> и побайтно совпадающие нормализованные выходы. Это вычислительная
 проверка интеграции, <strong>не оценка полноты поисковой стратегии и не клиническая валидация</strong>.</p>
 
 <p>RefCheck неприменим: в капсуле нет FASTA/GFF/GenBank, CDS или биологических маркеров.</p>
 
 </div>
-<script src="/assets/js/i18n.js?v=1797105046"></script>
-<script src="/assets/js/content-tables.js?v=1797105046"></script>
+<script src="/assets/js/i18n.js?v=1797173213"></script>
+<script src="/assets/js/content-tables.js?v=1797173213"></script>
 
         
           <button title="Toggle Theme" class="theme-toggle">
