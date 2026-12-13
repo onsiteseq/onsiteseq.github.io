@@ -4296,6 +4296,49 @@
     '<li>📄 <a href="https://doi.org/10.1136/bmj.n71">Page MJ 等。The PRISMA 2020 statement. BMJ 2021;372:n71</a></li>' +
     '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00095">OnSiteSeq Caps 注册表中的胶囊卡片</a></li></ul>';
 
+  /* ── maic: matching-adjusted indirect comparison (CAPS-2026-00100) ── */
+  EN['/maic/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_maic.svg" alt="Circles of different sizes, patients with different weights, and an arrow to an article page with a chart" style="max-height:120px;margin-bottom:1rem"><h1>Matching-Adjusted Indirect Comparison (MAIC)</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Your own drug with patient data against another one known only from an article</p></div><hr>' +
+    '<h2>🧭 Why it matters</h2>' +
+    '<p>Health technology assessment often has to compare two drugs that were never tested together. For your own drug there are patient data, for the other one only a publication, and the patients in the two studies differ: older, more severely ill, treated differently before.</p>' +
+    '<p><strong>maic</strong> weights your patients so that their characteristics match the published ones and compares outcomes under these weights. The method is described in NICE guidance (TSD 18).</p>' +
+    '<p><strong>The answer holds for the population of the other study.</strong> If the populations hardly overlap, the capsule refuses to calculate instead of returning a wide interval.</p><hr>' +
+    '<h2>🧬 How the work goes</h2>' +
+    '<ol><li><strong>Design.</strong> The plan, the characteristics of your patients and the published characteristics. There are no outcomes yet: if they are supplied, the capsule stops.</li><li><strong>Check.</strong> The capsule finds the weights and shows the balance and the effective sample size, that is, how many patients really stand behind the comparison.</li><li><strong>Approval.</strong> A human answers every warning in writing. The design is fixed with a <code>design_lock</code> key.</li><li><strong>Calculation.</strong> Outcomes and the published result are added. The adjusted estimate is always shown next to the unadjusted one.</li></ol>' +
+    '<p>If patient data exist on both sides, use the <a href="/rwe-iptw/">comparison with an external control arm</a>; if there are only publications, use <a href="/itc/">indirect comparisons</a>. <a href="/km-reconstruct/">km.reconstruct</a> recovers a survival curve from the other article.</p><hr>' +
+    '<h2>🧱 When the capsule refuses</h2>' +
+    '<ul><li>No mixture of your patients gives the published characteristics.</li><li>The effective size of an arm is below 30 or below a tenth of the original size.</li><li>One patient carries more than 10% of the weight of an arm.</li><li>A common comparator exists, but the comparison is declared without it.</li><li>The plan, the patients or the publication changed after approval.</li></ul><hr>' +
+    '<h2>🔁 How it was checked</h2>' +
+    '<ul><li>The worked example from the NICE guidance matched to every printed digit; the results of the open maicplus package matched too.</li><li>81 tests, including attempts to get around the checks.</li><li>A simulation with 36 scenarios and 2,000 replicates each: with the recommended standard error, the 95% interval covered the truth in 93.4–98.6% of cases.</li><li>Cloud runs matched the local ones.</li></ul>' +
+    '<p><strong>All reference data are simulated. The capsule has not been tested on real patient data.</strong></p><hr>' +
+    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00100">CAPS-2026-00100</a>') +
+    '<hr><h2>⚖️ What the capsule does not do</h2>' +
+    '<p>The adjustment removes only the differences that are named in the plan and reported in the publication. Without a common comparator the conclusion rests on the assumption that every prognostic factor is included, and this cannot be verified. The result does not transfer by itself to another country: a human decides how similar the populations are. Continuous outcomes are not supported. The capsule does not recommend treatment or decide on reimbursement. Research use only.</p><hr>' +
+    '<h2>🔬 Sources</h2>' +
+    '<ul><li>📄 Phillippo D. M. et al. NICE DSU Technical Support Document 18: Methods for population-adjusted indirect comparisons in submissions to NICE. 2016</li><li>📄 <a href="https://doi.org/10.2165/11538370-000000000-00000">Signorovitch J. E. et al. Comparative effectiveness without head-to-head trials. PharmacoEconomics 2010;28:935–945</a></li><li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00100">Capsule card in the OnSiteSeq Caps registry</a></li></ul>';
+  ZH['/maic/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_maic.svg" alt="大小不同的圆圈代表权重不同的患者，箭头指向带图表的论文页面" style="max-height:120px;margin-bottom:1rem"><h1>匹配调整间接比较（MAIC）</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">自己的药物有患者数据，另一种药物只有论文</p></div><hr>' +
+    '<h2>🧭 为什么需要它</h2>' +
+    '<p>卫生技术评估常常需要比较两种从未在同一试验中对照过的药物。自己的药物有患者数据，另一种药物只有论文，而两项研究的患者并不相同：年龄更大、病情更重，或既往治疗不同。</p>' +
+    '<p><strong>maic</strong> 对自己的患者加权，使其特征与已发表的特征一致，再在这些权重下比较结局。该方法见 NICE 指南（TSD 18）。</p>' +
+    '<p><strong>结论只适用于对方研究的人群。</strong>如果两个人群几乎不重叠，胶囊会拒绝计算，而不是给出很宽的区间。</p><hr>' +
+    '<h2>🧬 工作流程</h2>' +
+    '<ol><li><strong>设计。</strong>计划、自己患者的特征和已发表的特征。此时还没有结局数据；如果提供，胶囊会停止。</li><li><strong>检查。</strong>胶囊求出权重，显示均衡情况和有效样本量，即这一比较实际相当于多少患者。</li><li><strong>批准。</strong>由人对每条警告作出书面答复。设计用 <code>design_lock</code> 密钥固定。</li><li><strong>计算。</strong>加入结局和已发表的结果。调整后的估计值始终与未调整的估计值并列显示。</li></ol>' +
+    '<p>如果双方都有患者数据，请使用<a href="/rwe-iptw/">与外部对照组的比较</a>；如果只有论文，请使用<a href="/itc/">间接比较</a>。<a href="/km-reconstruct/">km.reconstruct</a> 可从对方论文中重建生存曲线。</p><hr>' +
+    '<h2>🧱 何时拒绝</h2>' +
+    '<ul><li>自己的患者无论怎样组合，都得不到已发表的特征。</li><li>某一组的有效样本量低于 30，或低于原样本量的十分之一。</li><li>一名患者占某一组权重的 10% 以上。</li><li>存在共同对照，却声明为无共同对照的比较。</li><li>批准之后，计划、患者数据或已发表数据发生了变化。</li></ul><hr>' +
+    '<h2>🔁 如何检验</h2>' +
+    '<ul><li>NICE 指南中的示例与印刷的每一位数字一致；开源软件包 maicplus 的结果也一致。</li><li>81 项测试，包括绕过检查的尝试。</li><li>模拟研究包含 36 种情形，每种重复 2000 次：使用推荐的标准误时，95% 区间在 93.4–98.6% 的情况下覆盖真值。</li><li>Cloud 运行与本地运行一致。</li></ul>' +
+    '<p><strong>所有参考数据均为模拟数据。尚未在真实患者数据上检验。</strong></p><hr>' +
+    '<h2>📊 产品可用性</h2>' +
+    tbl(['平台', '可用状态'], [['<strong>OnSiteSeq Cockpit Edge</strong>', '🔴 未计划'], ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🔴 未计划'], ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00100">CAPS-2026-00100</a>']]) +
+    '<hr><h2>⚖️ 胶囊不做什么</h2>' +
+    '<p>调整只能消除计划中列出并且论文中报告的差异。没有共同对照时，结论依赖于“已纳入所有预后因素”这一假设，而该假设无法验证。结果不会自动适用于其他国家的患者：人群是否相似由人判断。不支持连续型结局。胶囊不推荐治疗方案，也不作报销决定。仅供研究使用。</p><hr>' +
+    '<h2>🔬 来源</h2>' +
+    '<ul><li>📄 Phillippo D. M. et al. NICE DSU Technical Support Document 18: Methods for population-adjusted indirect comparisons in submissions to NICE. 2016</li><li>📄 <a href="https://doi.org/10.2165/11538370-000000000-00000">Signorovitch J. E. et al. Comparative effectiveness without head-to-head trials. PharmacoEconomics 2010;28:935–945</a></li><li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00100">OnSiteSeq Caps 注册表中的胶囊卡片</a></li></ul>';
+
   /* ── evidence.grade: certainty of evidence (CAPS-2026-00098) ── */
   EN['/evidence-grade/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_evidence_grade.svg" alt="A forest plot with a threshold line; below it four certainty circles, three counted and one empty" style="max-height:120px;margin-bottom:1rem"><h1>Certainty of Evidence (Core GRADE)</h1>' +
@@ -10125,6 +10168,7 @@
       'tuberculosis': ['Tuberculosis', 'Drug resistance and lineage determination of Mycobacterium tuberculosis. Cloud capsule CAPS-2026-00005.'],
       'rct-extract': ['Verifiable RCT Data Extraction', 'Two extractors, sources and human consensus: CI/HR/events/n/multiarm/duplicates, extract_lock and direct ITC 0.3.0 export plus RoB 2 result map. No automatic PDF parsing. Capsule CAPS-2026-00078.'],
       'rob2': ['RoB 2 — Risk of Bias in Randomized Trials', 'Result-specific RoB 2: two assessors, evidence-backed answers, IRPG algorithm, weighted kappa, consensus and rob_lock. Explicit ITC 0.3.0 crosswalk. No automatic answers or GRADE. Capsule CAPS-2026-00077.'],
+      'maic': ['Matching-Adjusted Indirect Comparison (maic)', 'Your own drug with patient data against another one known only from a publication. Patients are weighted to match the published characteristics, a human approves the design before outcomes, and the capsule refuses if the populations do not overlap. The result holds for the population of the other study. Capsule CAPS-2026-00100.'],
       'evidence-grade': ['Certainty of Evidence, Core GRADE (evidence.grade)', 'How far a meta-analysis of randomized trials can be trusted for each outcome. Thresholds are fixed before the results, the capsule recomputes the estimate from rob2 and itc and shows what follows from the Core GRADE 2025 rules, and two raters set the level. No recommendations. Capsule CAPS-2026-00098.'],
       'review-screen': ['Dual Screening and the PRISMA Flow Diagram (review.screen)', 'Publication selection for a systematic review: two reviewers decide, reasons for exclusion come from the protocol, agreement is measured with Cohen\'s kappa, and a human resolves disagreements. The PRISMA 2020 flow diagram is built from the decisions. The capsule does not select papers itself. Capsule CAPS-2026-00095.'],
       'pubmed-search': ['PubMed Search and Reproducible Snapshot', 'NCBI ESearch history and complete paginated EFetch: PMID/CSV/records, raw JSON/XML with SHA-256 and verified offline replay. Use a custom query or an approved review.plan. No screening or guarantee of clinical search completeness. Capsule CAPS-2026-00079.'],
@@ -10262,6 +10306,7 @@
       'sarscov2': ['新型冠状病毒 SARS-CoV-2', '变异株(亚型)鉴定与抗病毒药物耐药性检测'],
       'rct-extract': ['可验证的随机试验数据提取', '两名提取者、来源和人工共识：CI/HR/events/n/multiarm/重复人群、extract_lock、直接 ITC 0.3.0 导出及 RoB 2 结果映射。不自动解析 PDF。胶囊 CAPS-2026-00078。'],
       'rob2': ['RoB 2：随机试验偏倚风险', '按具体结果评估 RoB 2：两名评估者、带证据的回答、IRPG 算法、加权 kappa、共识和 rob_lock。与 ITC 0.3.0 明确映射。不自动回答，不评估 GRADE。胶囊 CAPS-2026-00077。'],
+      'maic': ['匹配调整间接比较 (maic)', '自己的药物有患者数据，另一种药物只有论文。对患者加权，使其与已发表的特征一致；设计在查看结局之前由人批准；如果人群不重叠，胶囊拒绝计算。结论只适用于对方研究的人群。胶囊 CAPS-2026-00100。'],
       'evidence-grade': ['证据确定性 Core GRADE (evidence.grade)', '随机试验荟萃分析的每个结局有多可信。阈值在得到结果之前固定；胶囊根据 rob2 和 itc 重新计算估计值，并显示按 Core GRADE 2025 规则应得出什么；等级由两位评价者确定。不给出推荐意见。胶囊 CAPS-2026-00098。'],
       'review-screen': ['双人筛选与 PRISMA 流程图 (review.screen)', '系统综述的文献筛选：由两位评审者决定，排除理由取自方案，用 Cohen kappa 衡量一致性，分歧由人解决。PRISMA 2020 流程图由这些决定生成。胶囊本身不筛选文献。胶囊 CAPS-2026-00095。'],
       'pubmed-search': ['PubMed 检索与可复现快照', 'NCBI ESearch 历史记录和完整分页 EFetch：PMID/CSV/records、带 SHA-256 的原始 JSON/XML 以及可验证的离线 replay。支持自定义检索式或已批准的 review.plan。不执行筛选，也不保证临床检索完整性。胶囊 CAPS-2026-00079。'],
