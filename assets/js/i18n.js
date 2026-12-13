@@ -4510,6 +4510,57 @@
     '<li>📄 <a href="/target-evidence/">Drug-target evidence matrix</a> and <a href="/pk-nca/">non-compartmental pharmacokinetic analysis</a> — sibling capsules in this section</li></ul>';
 
   /* ── pk.nca: non-compartmental pharmacokinetic analysis (CAPS-2026-00093) ── */
+  EN['/he-costeffect/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
+    '<img src="/assets/images/logo/icon_he_costeffect.svg" alt="A cost-effectiveness plane: strategies as points, a polyline joining the undominated ones, a crossed-out grey point above the line marked as dominated, a hollow point above the dashed chord marked as extendedly dominated, and the increment of one segment drawn as a cost-effect step" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>Cost-Effectiveness of Competing Strategies</h1>' +
+    '<p style="font-size:1.2em;color:#555">The cycle length, the occupancy charged, the half-cycle correction and the discount rates are declared, not inferred — otherwise the input is refused</p></div><hr>' +
+    '<h2>🧭 Why it matters</h2>' +
+    '<p>An ICER calculation <strong>always returns a number</strong>. Charge costs on start-of-cycle occupancy instead of end-of-cycle, use a discount exponent of t instead of t+1, count the initial row of the cohort, leave the half-cycle correction off — and the output is not a refusal but a tidy, plausible ratio that looks exactly like a correct one.</p>' +
+    '<p>How far this is from a quibble about presentation shows on the very reference the capsule reproduces. Eight equally plausible combinations of those conventions give, on one and the same model, total costs from £44,663 to £49,592 — a spread of 11% — and an ICER <strong>from 6,134 to 6,640</strong>. Exactly one of the eight reproduces the published figures. A ratio computed under a different convention is therefore <strong>a different quantity, not an approximation</strong> of this one, and the two cannot be compared. The capsule requires the conventions to be declared and carries them alongside the numbers.</p>' +
+    '<p>There is a second trap, and it is in the arithmetic rather than the conventions. <strong>A ratio loses the sign of the increment.</strong> A move that is cheaper and better and a move that is dearer and worse can yield <strong>the same number</strong>: £5 per life year gained and £5 per life year lost are indistinguishable once the increment has been divided. This is not an artefact of the implementation but a proved property of the ratio, so increments travel inside the engine as a (cost, effect) pair and are never divided, and an <code>icer</code> field appears only where the move is a genuine trade-off.</p><hr>' +
+    '<h2>🧬 How the capsule works</h2>' +
+    '<ul><li><strong>📥 Input:</strong> one JSON document — states with their costs and utilities, strategies with their transition matrices by phase, the horizon in cycles, and the <strong>declared conventions</strong>: the cycle unit and length, occupancy charged at the start or the end of the cycle, the half-cycle correction (none, effects, both), two discount rates and the exponent they use, the effect measure, the perspective. A willingness-to-pay threshold is optional.</li>' +
+    '<li><strong>The input layer.</strong> Nothing is inferred from the data: an unknown field, a duplicate JSON key, <code>NaN</code>, a matrix row that sums to anything but exactly one, an absorbing state with a way out, phases that do not cover the horizon — refusal with a named reason. Numbers are read as exact decimals; rounding happens <strong>once, on output</strong>.</li>' +
+    '<li><strong>Two row forms and no others.</strong> A row is accepted as probabilities summing exactly to one, or as non-negative counts to be normalised. Rates, odds and censored counts are refused <strong>by name</strong>: converting between them is a modelling decision for a human.</li>' +
+    '<li><strong>A frontier, not pairwise comparisons.</strong> Dominated and extendedly dominated strategies are named and removed in that order, as two separate steps: an extendedly dominated option <strong>may be dominated by nobody</strong>, and a dominance filter will never catch it.</li>' +
+    '<li><strong>Checked against the proof.</strong> On every run each cycle of each strategy and the whole frontier are recomputed by binaries built from definitions proved in Lean 4 — in integers, bit for bit, <strong>with no tolerance</strong> — and only then is the same quantity computed in floating point.</li>' +
+    '<li><strong>📤 Output:</strong> <code>summary.json</code> for an AI agent (the declared conventions, discounted and undiscounted costs and effects, the share of the cohort absorbed, the frontier, two separate lists of what was removed, increments with a verdict and exact fractions, flags with their meanings, 11 limitations, the differential-check block) and an HTML report.</li></ul><hr>' +
+    '<h2>🧱 Where it refuses and where it computes</h2>' +
+    '<ul><li><strong>Refusal when a convention is not declared.</strong> No discount rate for effects — the input is refused rather than treated as &laquo;zero by default&raquo;. Substituting the usual choice for a human is not the capsule\'s to make: the half-cycle correction moves the reference ICER from 6,264 to 6,295, so the choice here is not cosmetic.</li>' +
+    '<li><strong>Refusal on a description that contradicts itself:</strong> a matrix row summing to 0.999, an absorbing state with a non-zero way out, QALYs without utilities, a pairwise comparison against a common baseline with four options, a model form outside the single supported one.</li>' +
+    '<li><strong>Refusal instead of choosing for a human.</strong> Two strategies with identical cost and identical effect are refused: which of them is &laquo;the same one&raquo; is a human\'s call.</li>' +
+    '<li><strong>Withholding instead of approximating.</strong> Without a declared willingness-to-pay threshold, net benefit is <strong>not computed at all</strong>, and no accept-or-reject verdict appears in any form. The <code>icer</code> field is absent for the <code>dominant</code>, <code>dominated</code> and <code>same_effect</code> verdicts — not because it is hard to compute, but because there it misleads.</li>' +
+    '<li><strong>A flag rather than a refusal</strong> where the model is accepted but must be read with care: the cohort is not fully absorbed at the horizon, the two discount rates differ, effects are undiscounted, utilities are unity in every living state, an absorbing state carries non-zero costs, there are more than two options (whose arithmetic no external reference confirms).</li></ul><hr>' +
+    '<h2>🔁 How it is verified</h2>' +
+    '<ul><li><strong>The proof.</strong> The <code>cecore</code> package in Lean 4.36.0 (no mathlib, <code>decide</code> rather than <code>native_decide</code>, an axiom audit at build time, not one <code>sorry</code>): fourteen theorems in integer arithmetic. It is proved that the ratio loses the sign of the increment; that extended dominance is equivalent to decreasing sequential ICERs; that an extendedly dominated option may be dominated by nobody; that the frontier is exactly the set of undominated options; that cohort mass is conserved exactly. The build <strong>fails</strong> if the axiom audit shows anything beyond <code>propext</code> and <code>Quot.sound</code>.</li>' +
+    '<li><strong>A differential check on every run.</strong> The proved binaries <code>ce_trace</code> and <code>ce_frontier</code> → an exact mirror in rationals (bit-identical integers, <strong>no tolerance</strong>) → floating point with a tolerance <strong>derived</strong> from the size of the problem rather than taken as a constant. A disagreement <strong>stops the run</strong> and prints nothing: it is a defect in the code, not a bad input.</li>' +
+    '<li><strong>Deliberately wrong controls.</strong> Six positive controls derivable by hand without this code, and eight wrong ones, each of which must fail in a named way — including a substituted proved core.</li>' +
+    '<li><strong>The check itself tested by mutation.</strong> Five faults were introduced: a transposed matrix, the occupancy weighting dropped, strictness removed from dominance, the sign flipped in extended dominance, and the occupancy convention ignored. The first four were caught by a proved binary, the fifth by the floating-point layer: a gap of 2,121.81 against a derived tolerance of 2·10⁻⁸.</li>' +
+    '<li><strong>Offline image acceptance:</strong> 14 of 14 controls and 67 tests with <strong>no skips at all</strong> inside the image, two runs with a byte-identical <code>summary.json</code>, and separate checks of the platform\'s own invocation, of a directory holding several documents, and of a refused input.</li>' +
+    '<li><strong>End-to-end run in the cloud:</strong> monotherapy £44,663.45 and 7.991207 years, combination £50,602.56 and 8.937389, ICER 6,276.92 — to the last digit as in the offline acceptance; the check against the proved core ran there too. The run\'s <code>summary.json</code> was <strong>byte-identical</strong> to a run of the same document on a different machine against separately built binaries. That is a check of packaging and reproducibility, not a scientific validation.</li></ul><hr>' +
+    '<h2>🔎 What was found in the reference itself</h2>' +
+    '<p>The reference is the Chancellor 1997 HIV model as it travels through the vignette of the <code>rdecision</code> package and the Briggs textbook. <strong>All eleven</strong> figures published by the vignette are reproduced to the last printed digit, the half-cycle correction included.</p>' +
+    '<p>In doing so a defect surfaced in the vignette\'s own source: the A→C transition is divided by the total of <strong>another</strong> row (<code>nC</code> instead of <code>nA</code>). It is invisible in every published figure — both denominators give 0.034 at three decimal places, and the vignette\'s own test compares against a tolerance of 0.01. The vignette explains the gap between its ICER of 6,264 and the 6,276 printed by Briggs as &laquo;a rounding error&raquo;; correcting that one denominator gives <strong>6,276.9</strong>, which is the textbook\'s figure.</p>' +
+    '<p>The capsule pins <strong>both</strong> anchors with two examples differing in exactly one matrix row: 6,264.00 as published and 6,276.92 with the denominator corrected. This is deliberate: reproducing someone\'s work and that work being right are different claims, and they must not be mixed.</p><hr>' +
+    '<h2>📊 Availability</h2>' +
+    '<table><thead><tr><th>Platform</th><th>Availability</th></tr></thead><tbody>' +
+    '<tr><td><strong>OnSiteSeq Cockpit Edge</strong></td><td>🔴 Not planned</td></tr>' +
+    '<tr><td><strong>OnSiteSeq Cockpit Desktop</strong></td><td>🔴 Not planned</td></tr>' +
+    '<tr><td><strong>OnSiteSeq Cockpit Cloud</strong></td><td>🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00097">CAPS-2026-00097</a></td></tr>' +
+    '</tbody></table><hr>' +
+    '<h2>⚖️ What the capsule does not do</h2>' +
+    '<p>The proofs cover <strong>selected functions of the core</strong> — dominance, the extraction of the undominated, the criterion for extended dominance, the conservation of cohort mass — and the differential check covers the implementation\'s agreement with them. Parsing the input, sorting, the loop that removes extendedly dominated options, discounting and the half-cycle correction are <strong>not proved</strong>.</p>' +
+    '<p>Transition probabilities, costs and utilities are taken <strong>as declared</strong>: their provenance, currency and applicability to your population are not checked, and a mixture of utilities and costs from different populations cannot be detected — they arrive in the input document already as numbers. The capsule does <strong>not</strong> choose a willingness-to-pay threshold and does <strong>not</strong> decide questions of reimbursement, price or listing. Version 0.1.0 has no probabilistic sensitivity analysis, no confidence intervals around the ICER and no acceptability curves: the model is deterministic. Extrapolation beyond the horizon is not performed — for that, see <a href="/survival-extrapolate/">survival extrapolation</a>. The arithmetic of more than two options is not confirmed by an external reference with published numbers: no such reference could be found. Utilities are not confirmed by an external reference either: in the available reference they are unity in every living state. Research use only (RUO).</p><hr>' +
+    '<h2>🔬 Key sources</h2>' +
+    '<ul><li>📄 Chancellor JV, Hill AM, Sacristán JA, Dewilde S, Fleurette F. Modelling the cost effectiveness of lamivudine/zidovudine combination therapy in HIV infection. <em>PharmacoEconomics</em> 1997;12(1):54–66 — the original model</li>' +
+    '<li>📄 Briggs A, Sculpher M, Claxton K. <em>Decision Modelling for Health Economic Evaluation</em>. Oxford University Press, 2006, Exercise 2.5 — the printed figure of 6,276</li>' +
+    '<li>📄 <a href="https://cran.r-project.org/package=rdecision">The rdecision package on CRAN</a> — the vignette with eleven published figures and the defect in the A→C denominator</li>' +
+    '<li>📄 <a href="https://cran.r-project.org/package=heemod">The heemod package on CRAN</a> — a second open implementation of the same model</li>' +
+    '<li>📄 <a href="https://lean-lang.org/">Lean 4 — the language and proof system the CECore kernel is written in</a></li>' +
+    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00097">The capsule\'s entry in the OnSiteSeq Caps registry</a></li>' +
+    '<li>📄 <a href="/survival-extrapolate/">Survival extrapolation for HTA</a> and <a href="/itc/">meta-analysis and indirect comparisons</a> — sibling capsules in this section</li></ul>';
+
   EN['/pk-nca/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
     '<img src="/assets/images/logo/icon_pk_nca.svg" alt="A concentration-time curve after a single oral dose, the area beneath it cut into trapezoids, the peak marked with a point, and the terminal part enclosed by the declared window with a straight fitted line" style="max-height:120px;margin-bottom:1rem">' +
@@ -5030,6 +5081,57 @@
     '<li>📄 <a href="/target-evidence/">药物靶点证据矩阵</a>与<a href="/pk-nca/">非房室药代动力学分析</a>——本栏目中的相邻胶囊</li></ul>';
 
   /* ── 非房室药代动力学分析 (CAPS-2026-00093) ── */
+  ZH['/he-costeffect/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
+    '<img src="/assets/images/logo/icon_he_costeffect.svg" alt="成本—效果平面：各策略为散点，折线连接非劣势策略，折线上方被划掉的灰点表示被绝对劣势排除，虚线弦上方的空心点表示被扩展劣势排除，其中一段的增量画成成本—效果台阶" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>竞争策略的成本效果</h1>' +
+    '<p style="font-size:1.2em;color:#555">周期长度、按何时的状态占比计费、半周期校正与贴现率均须声明而非推断，否则输入将被拒绝</p></div><hr>' +
+    '<h2>🧭 为什么重要</h2>' +
+    '<p>ICER 的计算<strong>总会给出一个数字</strong>。把成本按周期初而非周期末的占比计入、把贴现指数取 t 而非 t+1、把队列初始行计入、不施加半周期校正——输出的都不是拒绝，而是一个整齐、貌似合理、外观上与正确结果无从分辨的比值。</p>' +
+    '<p>这绝非格式上的吹毛求疵，在本胶囊所复现的基准上即可看清：这些约定的八种同样合理的组合，在同一个模型上给出的总成本从 44,663 英镑到 49,592 英镑（相差 11%），ICER <strong>从 6,134 到 6,640</strong>。八种之中恰好只有一种能复现已发表的数字。因此，在另一套约定下算出的比值是<strong>另一个量，而不是对本结果的近似</strong>，两者不可相互比较。胶囊要求把约定声明出来，并让它们随数字一同传递。</p>' +
+    '<p>还有第二个陷阱，它不在约定里，而在算术本身：<strong>比值会丢失增量的符号</strong>。更便宜且更有效的变动，与更昂贵且更无效的变动，可能给出<strong>同一个数字</strong>：每获得 1 生命年 5 英镑与每损失 1 生命年 5 英镑，一旦把增量相除便无从区分。这不是实现上的瑕疵，而是关于比值的已证明性质，所以在引擎内部增量以（成本，效果）成对传递、从不相除，而 <code>icer</code> 字段只在该变动确属真实权衡时才出现。</p><hr>' +
+    '<h2>🧬 胶囊如何工作</h2>' +
+    '<ul><li><strong>📥 输入：</strong>一份 JSON 文档——带成本与效用的状态、按阶段给出转移矩阵的各策略、以周期计的时间跨度，以及<strong>声明的约定</strong>：周期单位与长度、按周期初还是周期末的占比计费、半周期校正（无、仅效果、两者）、两个贴现率及其所用指数、效果指标、分析视角。支付意愿阈值可选。</li>' +
+    '<li><strong>输入层。</strong>绝不从数据中推断：未知字段、重复的 JSON 键、<code>NaN</code>、和不恰好为 1 的矩阵行、带有出路的吸收状态、未覆盖整个时间跨度的阶段——一律给出具名原因的拒绝。数字按精确小数读取；取整<strong>只在输出时发生一次</strong>。</li>' +
+    '<li><strong>只接受两种行形式。</strong>行可以是恰好求和为 1 的概率，也可以是随后归一化的非负计数。速率、比值比与含删失的计数一律<strong>按名称拒绝</strong>：它们之间的换算是人的建模决定。</li>' +
+    '<li><strong>给出前沿，而非两两比较。</strong>被绝对劣势和被扩展劣势排除的策略会被点名并按此顺序分两步剔除：被扩展劣势排除的方案<strong>可能不被任何方案绝对劣势排除</strong>，仅靠劣势筛选永远抓不到它。</li>' +
+    '<li><strong>与证明对照。</strong>每次运行都由从 Lean 4 已证明定义构建的二进制程序重算每个策略的每个周期以及整条前沿——在整数上逐位比对、<strong>不设容差</strong>——此后才用浮点计算同一数量。</li>' +
+    '<li><strong>📤 输出：</strong>供 AI 代理使用的 <code>summary.json</code>（声明的约定、贴现与未贴现的成本和效果、队列被吸收的比例、前沿、两份分列的剔除名单、带裁决与精确分数的增量、带释义的标志、11 条局限、差分核对块）以及一份 HTML 报告。</li></ul><hr>' +
+    '<h2>🧱 何时拒绝，何时计算</h2>' +
+    '<ul><li><strong>约定未声明即拒绝。</strong>未给出效果的贴现率，输入会被拒绝，而不是当作“默认为零”。替人作出惯常选择不属于胶囊的权限：半周期校正会把基准 ICER 从 6,264 挪到 6,295，可见此处的选择并非装饰性的。</li>' +
+    '<li><strong>对自相矛盾的描述予以拒绝：</strong>求和为 0.999 的矩阵行、出路不为零的吸收状态、没有效用却要 QALY、四个方案却要求与共同基线两两比较、所支持的唯一模型形式之外的形式。</li>' +
+    '<li><strong>宁可拒绝，也不替人选择。</strong>成本与效果完全相同的两个策略会被拒绝：哪一个才是“同一个”，由人决定。</li>' +
+    '<li><strong>宁可不给，也不近似。</strong>没有声明的支付意愿阈值，净效益<strong>根本不予计算</strong>，也不会以任何形式出现“可接受与否”的结论。<code>dominant</code>、<code>dominated</code> 与 <code>same_effect</code> 这三种裁决没有 <code>icer</code> 字段——不是因为难算，而是因为它在那里只会误导。</li>' +
+    '<li><strong>给标志而非拒绝</strong>：模型被接受但需谨慎阅读之处——时间跨度末队列未被完全吸收、两个贴现率不同、效果未贴现、所有存活状态的效用均为 1、吸收状态带有非零成本、方案多于两个（其算术尚无外部基准确认）。</li></ul><hr>' +
+    '<h2>🔁 如何验证</h2>' +
+    '<ul><li><strong>证明。</strong>Lean 4.36.0 的 <code>cecore</code> 包（不依赖 mathlib，用 <code>decide</code> 而非 <code>native_decide</code>，构建时审计公理，没有一处 <code>sorry</code>）：整数算术上的十四条定理。已证明：比值会丢失增量的符号；扩展劣势等价于序贯 ICER 递减；被扩展劣势排除的方案可能不被任何方案绝对劣势排除；前沿恰为非劣势方案之集；队列总量精确守恒。若公理审计出现 <code>propext</code> 与 <code>Quot.sound</code> 之外的内容，构建将<strong>失败</strong>。</li>' +
+    '<li><strong>每次运行的差分核对。</strong>已证明的 <code>ce_trace</code> 与 <code>ce_frontier</code> → 有理数上的精确镜像（整数逐位相同，<strong>不设容差</strong>）→ 浮点，其容差由问题规模<strong>推导</strong>而来，而非取作常数。一旦出现分歧便<strong>终止运行</strong>且不打印任何结果：那是代码的缺陷，而不是输入不好。</li>' +
+    '<li><strong>刻意做错的对照。</strong>六个无需本代码即可手算的阳性对照，以及八个错误对照，每一个都必须以指定的方式失败——包括被替换掉的已证明内核。</li>' +
+    '<li><strong>用变异检验核对本身。</strong>注入了五处错误：矩阵转置、去掉按占比的加权、去掉劣势判定中的严格性、翻转扩展劣势中的符号、忽略占比约定。前四处由已证明的二进制程序抓到，第五处由浮点层抓到：偏差 2,121.81，而推导出的容差为 2·10⁻⁸。</li>' +
+    '<li><strong>无网络的镜像验收：</strong>镜像内 14 个对照全部通过、67 个测试<strong>无一跳过</strong>，两次运行给出逐字节相同的 <code>summary.json</code>，并单独检验了平台自身的调用方式、含多份文档的目录以及被拒绝的输入。</li>' +
+    '<li><strong>云端端到端运行：</strong>单药 44,663.45 英镑与 7.991207 年，联合 50,602.56 英镑与 8.937389 年，ICER 6,276.92——与离线验收精确到最后一位；与已证明内核的核对在云端同样通过。该次运行的 <code>summary.json</code> 与在另一台机器上、针对分别构建的二进制程序运行同一文档的结果<strong>逐字节相同</strong>。这是对封装与可复现性的检验，而非科学验证。</li></ul><hr>' +
+    '<h2>🔎 在基准自身中发现了什么</h2>' +
+    '<p>基准是 Chancellor 1997 的 HIV 模型，经由 <code>rdecision</code> 包的 vignette 与 Briggs 的教科书流传至今。该 vignette 发表的<strong>全部十一个</strong>数值都被复现到最后一位印刷数字，半周期校正在内。</p>' +
+    '<p>与此同时，vignette 的源码中浮现出一处缺陷：A→C 的转移被除以了<strong>另一行</strong>的合计（用了 <code>nC</code> 而非 <code>nA</code>）。它在任何已发表的数字中都看不出来——两个分母保留三位小数都是 0.034，而 vignette 自己的测试以 0.01 的容差比对。vignette 把自己的 ICER 6,264 与 Briggs 印刷的 6,276 之间的差距解释为“舍入误差”；只要改正这一个分母，结果便是 <strong>6,276.9</strong>，正是教科书上的数字。</p>' +
+    '<p>胶囊以两个仅相差一行矩阵的示例钉住<strong>两个</strong>锚点：按已发表为 6,264.00，分母改正后为 6,276.92。这是有意为之：复现他人的工作与那项工作本身正确，是两种不同的主张，不可混为一谈。</p><hr>' +
+    '<h2>📊 产品可用性</h2>' +
+    '<table><thead><tr><th>平台</th><th>可用状态</th></tr></thead><tbody>' +
+    '<tr><td><strong>OnSiteSeq Cockpit Edge</strong></td><td>🔴 不计划提供</td></tr>' +
+    '<tr><td><strong>OnSiteSeq Cockpit Desktop</strong></td><td>🔴 不计划提供</td></tr>' +
+    '<tr><td><strong>OnSiteSeq Cockpit Cloud</strong></td><td>🟢 <strong>可用</strong>——胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00097">CAPS-2026-00097</a></td></tr>' +
+    '</tbody></table><hr>' +
+    '<h2>⚖️ 胶囊不做什么</h2>' +
+    '<p>证明覆盖的是<strong>内核中选定的若干函数</strong>——劣势关系、非劣势集的提取、扩展劣势的判据、队列总量守恒——而差分核对覆盖的是实现与它们的一致性。输入解析、排序、剔除被扩展劣势排除方案的循环、贴现与半周期校正<strong>均未被证明</strong>。</p>' +
+    '<p>转移概率、成本与效用一律<strong>按声明接受</strong>：其来源、时效性以及对您所研究人群的适用性，胶囊不作核查；把不同人群的效用与成本混用也无从发现——它们进入输入文档时已经是数字。胶囊<strong>不</strong>选择支付意愿阈值，<strong>不</strong>就报销、定价与目录准入作出判断。0.1.0 版没有概率敏感性分析、没有围绕 ICER 的置信区间、也没有可接受性曲线：模型是确定性的。不执行超出时间跨度的外推——那请见<a href="/survival-extrapolate/">生存外推</a>。多于两个方案的算术未经带已发表数字的外部基准确认：未能找到这样的基准。效用同样未经外部基准确认：在可得的基准中，所有存活状态的效用均为 1。仅供研究使用（RUO）。</p><hr>' +
+    '<h2>🔬 主要来源</h2>' +
+    '<ul><li>📄 Chancellor JV, Hill AM, Sacristán JA, Dewilde S, Fleurette F. Modelling the cost effectiveness of lamivudine/zidovudine combination therapy in HIV infection. <em>PharmacoEconomics</em> 1997;12(1):54–66——原始模型</li>' +
+    '<li>📄 Briggs A, Sculpher M, Claxton K. <em>Decision Modelling for Health Economic Evaluation</em>. Oxford University Press, 2006, 习题 2.5——印刷数字 6,276</li>' +
+    '<li>📄 <a href="https://cran.r-project.org/package=rdecision">CRAN 上的 rdecision 包</a>——含十一个已发表数值的 vignette，以及 A→C 分母中的缺陷</li>' +
+    '<li>📄 <a href="https://cran.r-project.org/package=heemod">CRAN 上的 heemod 包</a>——同一模型的第二个开源实现</li>' +
+    '<li>📄 <a href="https://lean-lang.org/">Lean 4——书写 CECore 内核所用的语言与证明系统</a></li>' +
+    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00097">胶囊在 OnSiteSeq Caps 注册表中的条目</a></li>' +
+    '<li>📄 <a href="/survival-extrapolate/">用于卫生技术评估的生存外推</a>与<a href="/itc/">荟萃分析与间接比较</a>——本栏目中的相邻胶囊</li></ul>';
+
   ZH['/pk-nca/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
     '<img src="/assets/images/logo/icon_pk_nca.svg" alt="单次口服给药后的浓度-时间曲线，曲线下面积被切分为梯形，峰值以圆点标出，末端区段由声明的窗口框住并带有拟合直线" style="max-height:120px;margin-bottom:1rem">' +
@@ -9857,6 +9959,7 @@
     cards: {
       'mechanism-chain': ['A Mechanistic Claim, Link by Link', 'A mechanistic claim appraised link by link rather than whole: a chain is no stronger than its weakest link, necessity and sufficiency are incomparable, and a mixture of them supports association only. A separate loop profile decides the sign by the parity of inhibiting steps and demands evidence of amplification in its own right. The algebra is proved in Lean 4 and the engine is cross-checked against the proved core. Capsule CAPS-2026-00086.'],
       'compound-standardize': ['Chemical Identity and Structure Normalisation', 'A standard form, formula, charge, InChI, InChIKey and exact monoisotopic mass for a catalogue of structures. Salt stripping, charge, tautomer, stereochemistry and isotopic labels are declared, not inferred: a key computed under other rules is a different identifier, not an approximation to this one. Labelled compounds, R-groups, polymers and metal complexes are refused by name. The mass arithmetic is proved in Lean 4. Capsule CAPS-2026-00094.'],
+      'he-costeffect': ['Cost-Effectiveness of Competing Strategies', 'Total costs and effects of strategies in a cohort state-transition model, the frontier of undominated options, and an ICER only where the move is a genuine trade-off. The cycle and discounting conventions are declared, not inferred: on one reference, eight plausible combinations give ICERs from 6,134 to 6,640. The willingness-to-pay threshold is the human\'s to declare; without it net benefit is not computed. The comparison arithmetic is proved in Lean 4. Capsule CAPS-2026-00097.'],
       'pk-nca': ['Non-Compartmental Pharmacokinetic Analysis', 'AUC, Cmax, Tmax, half-life, clearance and volume of distribution from a concentration-time curve after a single oral dose. The units, the rule for values below the limit of quantification and the rule for the terminal window are declared, not inferred: comparing numbers computed under different rules is invalid. The exact arithmetic is proved in Lean 4, and the implementation is checked against the proved core on every run. Capsule CAPS-2026-00093.'],
       'target-evidence': ['Drug-target Evidence Matrix', 'Manually curated evidence for one target–disease pair: input structure, IDs, source hashes and limited upstream contract checks. Does not establish source authenticity, claim accuracy, target validation or drug efficacy. Research use only. Capsule CAPS-2026-00082.'],
       'taxa-screen': ['Taxonomic Screening and Mixture Signals', 'FASTQ SE/PE or FASTA: preliminary taxonomic profile, expected organism, human material, unclassified fraction and controls. Genus evidence is not a species call; read fractions are not cell fractions. RUO. Capsule CAPS-2026-00053.'],
@@ -10022,6 +10125,7 @@
       'survival': ['生存分析 (Kaplan–Meier、Cox、RMST)', '基于个体数据的两组事件发生时间:Kaplan–Meier 曲线、带比例风险检验的 Cox 模型、截至预设时间界限的 RMST。先定计划再计算;主要方法绝不根据结果替换。胶囊 CAPS-2026-00067。'],
       'mechanism-chain': ['逐环节拆解机制主张', '机制主张被逐环拆解而非整体接受：链条的强度等于最弱一环，必要性与充分性不可比较，两者混合只能支持关联。独立的闭环模式按抑制步骤的奇偶性判定符号，并要求放大本身具备证据。代数已在 Lean 4 中证明，引擎与已证明的内核逐一核对。胶囊 CAPS-2026-00086。'],
       'compound-standardize': ['化学结构的身份与规范化', '为结构目录给出标准形式、分子式、电荷、InChI、InChIKey 与精确单同位素质量。脱盐、电荷、互变异构体、立体化学与同位素标记均须声明而非推断：按其他规则算出的键是另一个标识符，而不是对这一个的近似。标记化合物、R 基团、聚合物与金属配合物按名称被拒绝。质量算术已在 Lean 4 中证明。胶囊 CAPS-2026-00094。'],
+      'he-costeffect': ['竞争策略的成本效果', '给出队列状态转移模型中各策略的总成本与总效果、非劣势策略构成的前沿，并且只在该变动确属真实权衡时给出 ICER。周期与贴现的约定须声明而非推断：在同一基准上，八种同样合理的组合给出的 ICER 从 6,134 到 6,640。支付意愿阈值由人声明；没有它就不计算净效益。比较所用的算术已在 Lean 4 中证明。胶囊 CAPS-2026-00097。'],
       'pk-nca': ['非房室药代动力学分析', '由单次口服给药的浓度-时间曲线给出 AUC、Cmax、Tmax、半衰期、清除率与分布容积。单位、低于定量下限值的处理规则与末端窗口规则均须声明而非推断：用不同规则算出的数字相互比较是无效的。精确算术已在 Lean 4 中证明，实现每次运行都与已证明的内核核对。胶囊 CAPS-2026-00093。'],
       'target-evidence': ['药物靶点证据矩阵', '人工整理的单个靶点—疾病组合证据：检查输入结构、ID、来源哈希及部分上游格式。不证明来源真实、断言正确、靶点有效或药物疗效。仅供研究。胶囊 CAPS-2026-00082。'],
       'diagnostic-accuracy': ['诊断试验准确性 Meta 分析', '多项研究的 2×2 表 → 合并灵敏度和特异度（Reitsma 模型）、HSROC、预测区域、LR 和 DOR。先定计划再计算，不同阈值绝不合并，PPV 仅基于计划设定的患病率。胶囊 CAPS-2026-00080。'],
