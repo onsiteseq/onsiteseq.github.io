@@ -4296,6 +4296,49 @@
     '<li>📄 <a href="https://doi.org/10.1136/bmj.n71">Page MJ 等。The PRISMA 2020 statement. BMJ 2021;372:n71</a></li>' +
     '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00095">OnSiteSeq Caps 注册表中的胶囊卡片</a></li></ul>';
 
+  /* ── evidence.grade: certainty of evidence (CAPS-2026-00098) ── */
+  EN['/evidence-grade/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_evidence_grade.svg" alt="A forest plot with a threshold line; below it four certainty circles, three counted and one empty" style="max-height:120px;margin-bottom:1rem"><h1>Certainty of Evidence (Core GRADE)</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">How far a meta-analysis result can be trusted: the capsule does the calculation, two raters set the level</p></div><hr>' +
+    '<h2>🧭 Why it matters</h2>' +
+    '<p>A meta-analysis gives a number and a confidence interval, but not how far that number can be trusted. The studies may have been flawed, disagree with one another, enrol the wrong patients or be too small. The GRADE approach turns these reasons into one of four levels: high, moderate, low or very low certainty.</p>' +
+    '<p>The level is often set by eye, and the threshold of clinical importance is chosen when the result is already known. <strong>evidence.grade</strong> fixes the thresholds before the results and shows which conclusion follows from the published Core GRADE 2025 rules.</p>' +
+    '<p><strong>The capsule does not set the level.</strong> The authors of the approach warn against applying the rules mechanically. Two raters decide; if they depart from the rules, the report shows it and a written explanation is required.</p><hr>' +
+    '<h2>🧬 How the work goes</h2>' +
+    '<ol><li><strong>Plan.</strong> Outcomes, the minimal important difference and the baseline risk, with sources. The plan is fixed with a <code>plan_lock</code> key while there are no results yet.</li><li><strong>Results.</strong> The outputs of <a href="/rob2/">rob2</a> and <a href="/itc/">itc</a> are added with their keys. The capsule recomputes the pooled estimate from the individual studies and compares it with <code>itc</code>.</li><li><strong>Signals.</strong> For five reasons (risk of bias, inconsistency, indirectness, imprecision and publication bias) it shows what follows from the rules and why.</li><li><strong>Judgements.</strong> Two raters set the levels independently and write justifications. People resolve disagreements: together or through an arbiter.</li><li><strong>Approval.</strong> A human answers every warning in writing, and the profile is fixed with a <code>grade_lock</code> key.</li></ol>' +
+    '<p>The level belongs to an outcome and a group of patients, not to a drug. In the training example the drug lowers the risk of death by the same ratio (RR 0.72). At a baseline risk of 100 per 1000 that is 28 deaths prevented and high certainty of an important benefit; at 30 per 1000 it is 8 deaths, below the threshold, and low certainty that there is little to no effect.</p><hr>' +
+    '<h2>🧱 When the capsule stops</h2>' +
+    '<ul><li>A threshold or the baseline risk is missing or was changed after the plan was fixed.</li><li>The comparison exists only as an indirect or network estimate.</li><li>The pooled estimate recomputed from the studies does not match <code>itc</code>.</li><li>The risk of bias assessment is missing or was changed.</li><li>A rater changed a judgement after seeing the disagreements, or gave no justification.</li></ul><hr>' +
+    '<h2>🔁 How it was checked</h2>' +
+    '<ul><li>98 tests, including attempts to get around the checks.</li><li>The recalculation matched two real <code>itc</code> runs. The study data in them are synthetic.</li><li>For the worked examples in the Core GRADE articles the conclusion matched the authors\' in all cases but one, which is discussed on the capsule card.</li><li>The Cloud run produced the same profile key as the local one. A set with an edited estimate was stopped.</li></ul>' +
+    '<p><strong>The capsule has not been tested on a complete published review.</strong></p><hr>' +
+    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00098">CAPS-2026-00098</a>') +
+    '<hr><h2>⚖️ What the capsule does not do</h2>' +
+    '<p>It gives no recommendations. High certainty does not mean that there is an effect: one can also be certain that there is almost none. Only direct comparisons from randomized trials are supported; network estimates, non-randomized studies and diagnostic test accuracy are not rated. The keys detect file changes but do not prove that the raters were independent, and they cannot tell an honestly chosen threshold from one picked to fit the result. Research use only.</p><hr>' +
+    '<h2>🔬 Sources</h2>' +
+    '<ul><li>📄 <a href="https://doi.org/10.1136/bmj-2024-081903">Guyatt G. et al. Core GRADE 1: overview of the Core GRADE approach. BMJ 2025;389:e081903</a></li><li>📄 <a href="https://doi.org/10.1136/bmj-2024-081904">Guyatt G. et al. Core GRADE 2: target of certainty rating and imprecision. BMJ 2025;389:e081904</a></li><li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00098">Capsule card in the OnSiteSeq Caps registry</a></li></ul>';
+  ZH['/evidence-grade/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_evidence_grade.svg" alt="带阈值线的森林图，下方是四个确定性圆圈：三个计入，一个为空" style="max-height:120px;margin-bottom:1rem"><h1>证据确定性（Core GRADE）</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">荟萃分析的结果有多可信：计算由胶囊完成，等级由两位评价者确定</p></div><hr>' +
+    '<h2>🧭 为什么需要它</h2>' +
+    '<p>荟萃分析给出一个数值和置信区间，但不说明这个数值有多可信。研究可能存在缺陷、彼此不一致、纳入的患者不合适，或者规模太小。GRADE 方法把这些原因归结为四个等级之一：高、中、低或极低确定性。</p>' +
+    '<p>等级常常凭感觉确定，而临床重要性的阈值往往在结果已知之后才选择。<strong>evidence.grade</strong> 在得到结果之前固定阈值，并显示按照已发表的 Core GRADE 2025 规则应得出什么结论。</p>' +
+    '<p><strong>胶囊本身不确定等级。</strong>该方法的作者提醒不要机械地套用规则。等级由两位评价者决定；如果他们偏离规则，报告会显示出来，并要求书面说明。</p><hr>' +
+    '<h2>🧬 工作流程</h2>' +
+    '<ol><li><strong>计划。</strong>结局、最小重要差异和基线风险，并注明来源。在尚无结果时，用 <code>plan_lock</code> 密钥固定计划。</li><li><strong>结果。</strong>加入 <a href="/rob2/">rob2</a> 和 <a href="/itc/">itc</a> 的输出及其密钥。胶囊根据各项研究重新计算合并估计值，并与 <code>itc</code> 核对。</li><li><strong>信号。</strong>针对五个原因（偏倚风险、不一致性、间接性、不精确性、发表偏倚），显示按规则应得出什么以及为什么。</li><li><strong>判断。</strong>两位评价者独立确定等级并写明理由。分歧由人解决：两人协商或由仲裁者决定。</li><li><strong>批准。</strong>由人对每条警告作出书面答复，证据概要用 <code>grade_lock</code> 密钥固定。</li></ol>' +
+    '<p>等级针对的是某个结局和某一类患者，而不是药物。在教学示例中，药物以相同的比例降低死亡风险（RR 0.72）。基线风险为每 1000 人 100 例时，可避免 28 例死亡，重要获益的确定性为“高”；基线风险为每 1000 人 30 例时，可避免 8 例，低于阈值，“几乎没有效应”这一结论的确定性为“低”。</p><hr>' +
+    '<h2>🧱 何时停止</h2>' +
+    '<ul><li>阈值或基线风险缺失，或在计划固定后被修改。</li><li>该比较只有间接或网络估计值。</li><li>根据各项研究重新计算的合并估计值与 <code>itc</code> 不一致。</li><li>偏倚风险评估缺失或被修改。</li><li>评价者在看到分歧后修改了自己的判断，或没有写明理由。</li></ul><hr>' +
+    '<h2>🔁 如何检验</h2>' +
+    '<ul><li>98 项测试，包括绕过检查的尝试。</li><li>重新计算的结果与两次真实的 <code>itc</code> 运行一致，其中的研究数据是合成的。</li><li>对于 Core GRADE 文章中的示例，除一例外，结论均与作者一致；该例在胶囊卡片中有说明。</li><li>Cloud 运行得到的概要密钥与本地运行相同。估计值被修改的数据集被停止。</li></ul>' +
+    '<p><strong>尚未在完整的已发表综述上检验。</strong></p><hr>' +
+    '<h2>📊 产品可用性</h2>' +
+    tbl(['平台', '可用状态'], [['<strong>OnSiteSeq Cockpit Edge</strong>', '🔴 未计划'], ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🔴 未计划'], ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00098">CAPS-2026-00098</a>']]) +
+    '<hr><h2>⚖️ 胶囊不做什么</h2>' +
+    '<p>不给出推荐意见。确定性高并不意味着存在效应：也可以确信几乎没有效应。只支持随机试验的直接比较；不评价网络估计值、非随机研究和诊断试验准确性。密钥能发现文件变化，但不能证明评价者相互独立，也无法区分如实选择的阈值与迎合结果的阈值。仅供研究使用。</p><hr>' +
+    '<h2>🔬 来源</h2>' +
+    '<ul><li>📄 <a href="https://doi.org/10.1136/bmj-2024-081903">Guyatt G. et al. Core GRADE 1: overview of the Core GRADE approach. BMJ 2025;389:e081903</a></li><li>📄 <a href="https://doi.org/10.1136/bmj-2024-081904">Guyatt G. et al. Core GRADE 2: target of certainty rating and imprecision. BMJ 2025;389:e081904</a></li><li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00098">OnSiteSeq Caps 注册表中的胶囊卡片</a></li></ul>';
+
   /* ── rob2: verifiable risk of bias (CAPS-2026-00077) ── */
   EN['/rob2/'] =
     '<h1>RoB 2 — verifiable risk-of-bias assessment</h1>' +
@@ -9981,6 +10024,7 @@
       'tuberculosis': ['Tuberculosis', 'Drug resistance and lineage determination of Mycobacterium tuberculosis. Cloud capsule CAPS-2026-00005.'],
       'rct-extract': ['Verifiable RCT Data Extraction', 'Two extractors, sources and human consensus: CI/HR/events/n/multiarm/duplicates, extract_lock and direct ITC 0.3.0 export plus RoB 2 result map. No automatic PDF parsing. Capsule CAPS-2026-00078.'],
       'rob2': ['RoB 2 — Risk of Bias in Randomized Trials', 'Result-specific RoB 2: two assessors, evidence-backed answers, IRPG algorithm, weighted kappa, consensus and rob_lock. Explicit ITC 0.3.0 crosswalk. No automatic answers or GRADE. Capsule CAPS-2026-00077.'],
+      'evidence-grade': ['Certainty of Evidence, Core GRADE (evidence.grade)', 'How far a meta-analysis of randomized trials can be trusted for each outcome. Thresholds are fixed before the results, the capsule recomputes the estimate from rob2 and itc and shows what follows from the Core GRADE 2025 rules, and two raters set the level. No recommendations. Capsule CAPS-2026-00098.'],
       'review-screen': ['Dual Screening and the PRISMA Flow Diagram (review.screen)', 'Publication selection for a systematic review: two reviewers decide, reasons for exclusion come from the protocol, agreement is measured with Cohen\'s kappa, and a human resolves disagreements. The PRISMA 2020 flow diagram is built from the decisions. The capsule does not select papers itself. Capsule CAPS-2026-00095.'],
       'pubmed-search': ['PubMed Search and Reproducible Snapshot', 'NCBI ESearch history and complete paginated EFetch: PMID/CSV/records, raw JSON/XML with SHA-256 and verified offline replay. Use a custom query or an approved review.plan. No screening or guarantee of clinical search completeness. Capsule CAPS-2026-00079.'],
       'review-plan': ['Systematic Review Protocol (review.plan)', 'PICO/PICOS, eligibility criteria, outcomes and a PubMed strategy: structural checks, then human approval and a hash-bound lock. Changes after approval are detected. Literature search and clinical correctness are not automated. Capsule CAPS-2026-00074.'],
@@ -10117,6 +10161,7 @@
       'sarscov2': ['新型冠状病毒 SARS-CoV-2', '变异株(亚型)鉴定与抗病毒药物耐药性检测'],
       'rct-extract': ['可验证的随机试验数据提取', '两名提取者、来源和人工共识：CI/HR/events/n/multiarm/重复人群、extract_lock、直接 ITC 0.3.0 导出及 RoB 2 结果映射。不自动解析 PDF。胶囊 CAPS-2026-00078。'],
       'rob2': ['RoB 2：随机试验偏倚风险', '按具体结果评估 RoB 2：两名评估者、带证据的回答、IRPG 算法、加权 kappa、共识和 rob_lock。与 ITC 0.3.0 明确映射。不自动回答，不评估 GRADE。胶囊 CAPS-2026-00077。'],
+      'evidence-grade': ['证据确定性 Core GRADE (evidence.grade)', '随机试验荟萃分析的每个结局有多可信。阈值在得到结果之前固定；胶囊根据 rob2 和 itc 重新计算估计值，并显示按 Core GRADE 2025 规则应得出什么；等级由两位评价者确定。不给出推荐意见。胶囊 CAPS-2026-00098。'],
       'review-screen': ['双人筛选与 PRISMA 流程图 (review.screen)', '系统综述的文献筛选：由两位评审者决定，排除理由取自方案，用 Cohen kappa 衡量一致性，分歧由人解决。PRISMA 2020 流程图由这些决定生成。胶囊本身不筛选文献。胶囊 CAPS-2026-00095。'],
       'pubmed-search': ['PubMed 检索与可复现快照', 'NCBI ESearch 历史记录和完整分页 EFetch：PMID/CSV/records、带 SHA-256 的原始 JSON/XML 以及可验证的离线 replay。支持自定义检索式或已批准的 review.plan。不执行筛选，也不保证临床检索完整性。胶囊 CAPS-2026-00079。'],
       'review-plan': ['系统综述方案 (review.plan)', 'PICO/PICOS、纳入排除标准、结局和 PubMed 检索策略：先进行结构检查，再由人工批准并生成哈希绑定锁。批准后的方案更改可被发现。不自动执行文献检索，也不自动核验临床正确性。胶囊 CAPS-2026-00074。'],

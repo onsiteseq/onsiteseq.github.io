@@ -77,6 +77,13 @@ clinstat_entries:
     desc: "Result-level оценка RoB 2: два эксперта, источники у ответов, алгоритм IRPG, согласие/взвешенная каппа, консенсус и rob_lock. Явный crosswalk в ITC 0.3.0. Без автоматических ответов и GRADE. Капсула CAPS-2026-00077."
     image: /assets/images/logo/icon_itc.svg
 
+  - title: Определённость доказательств, Core GRADE (evidence.grade)
+    url: evidence-grade
+    accent: "#4d7c0f"
+    caps: [CAPS-2026-00098]
+    desc: "Насколько можно верить результату метаанализа РКИ по каждому исходу. Пороги закрепляются до результатов, капсула пересчитывает оценку из rob2 и itc и показывает, что следует из правил Core GRADE 2025, уровень ставят два эксперта. Рекомендаций не даёт. Капсула CAPS-2026-00098."
+    image: /assets/images/logo/icon_evidence_grade.svg
+
   - title: Двойной скрининг и блок-схема PRISMA (review.screen)
     url: review-screen
     accent: "#a21caf"
