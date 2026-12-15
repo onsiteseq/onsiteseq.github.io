@@ -37,7 +37,7 @@ permalink: /pythium/
 | **AMD64 Docker** | Образ опубликован; pull по digest/immutable-тегу и повторный полный offline-verify пройдены |
 | **OnSiteSeq Cockpit Edge** | В разработке: ARM64-образ на Jetson не собран |
 | **OnSiteSeq Cockpit Desktop** | В разработке |
-| **OnSiteSeq Cloud / Caps** | **[CAPS-2026-00069](https://caps.onsiteseq.io/CAPS-2026-00069), active, cloud-amd64: verified** |
+| **OnSiteSeq Cloud / Caps** | **[CAPS-2026-00113](https://caps.onsiteseq.io/CAPS-2026-00113), 0.1.1, active, cloud-amd64: verified**; 0.1.0 — [CAPS-2026-00069](https://caps.onsiteseq.io/CAPS-2026-00069), superseded |
 
 ## Целевая матрица
 
@@ -57,7 +57,7 @@ permalink: /pythium/
 
 ## RefCheck и повторяемость
 
-* **Настоящий RefCheck 0.3.0 встроен в DAG: PASS по 58 записям, 80 проверок, 0 mismatch, 0 not_found.** Намеренно неверное основание `KJ755135.1` отклоняется с кодом 1.
+* **Настоящий RefCheck 0.3.1 встроен в DAG: PASS по 58 записям, 80 проверок, 0 mismatch, 0 not_found.** Намеренно неверное основание `KJ755135.1` отклоняется с кодом 1.
 * При `codon_start=1` дополнительно проверяется первый аннотированный остаток белка. Для частичных CDS с `codon_start=2/3` выполняется только базовая проверка, без неподдержанного остатка.
 * Два полных DAG с read-only входом подтверждают 21 сценарий, 312 состояний и 65 побайтово совпадающих файлов.
 

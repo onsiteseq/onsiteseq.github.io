@@ -589,14 +589,14 @@ farmer_entries:
   - title: Корневая гниль сои (Phytophthora sojae)
     url: phytophthora-sojae
     accent: "#7cb342"
-    caps: [CAPS-2026-00063]
+    caps: [CAPS-2026-00115]
     desc: Видовая панель cox1/ITS/tigA/β-tub и лабораторные CAA-аллели CesA3 с RefCheck, без автоматического вызова расы или полевой устойчивости
     image: /assets/images/logo/icon_phytophthora_sojae.svg
 
   - title: Фузариозное увядание (Fusarium oxysporum)
     url: fusarium-oxysporum
     accent: "#c2185b"
-    caps: [CAPS-2026-00060]
+    caps: [CAPS-2026-00114]
     desc: ДНК изолятов FOSC — исследовательский профиль SIX1/SIX2/SIX3 и вспомогательный SIX4, без автоматического вызова формы или расы
     image: /assets/images/logo/icon_fusarium_oxysporum.svg
 
@@ -624,28 +624,28 @@ farmer_entries:
   - title: Питиум (Pythium/Globisporangium)
     url: pythium
     accent: "#00897b"
-    caps: [CAPS-2026-00069]
-    desc: Три целевых вида с RefCheck и реальными положительными контролями — AMD64-капсула CAPS-2026-00069, active и cloud-amd64 verified; Jetson ARM64 впереди
+    caps: [CAPS-2026-00113]
+    desc: Три целевых вида с RefCheck и реальными положительными контролями — AMD64-капсула CAPS-2026-00113, active и cloud-amd64 verified; Jetson ARM64 впереди
     image: /assets/images/logo/icon_pythium.svg
 
   - title: Милдью винограда (Plasmopara viticola)
     url: plasmopara-viticola
     accent: "#7b3fa0"
-    caps: [CAPS-2026-00065]
-    desc: "Видовая панель, cytb QoI/QiI/QoSI и CesA3 CAA с RefCheck — AMD64-капсула CAPS-2026-00065, active и cloud-amd64 verified; Jetson ARM64 впереди"
+    caps: [CAPS-2026-00116]
+    desc: "Видовая панель, cytb QoI/QiI/QoSI и CesA3 CAA с RefCheck — AMD64-капсула CAPS-2026-00116, active и cloud-amd64 verified; Jetson ARM64 впереди"
     image: /assets/images/logo/icon_plasmopara_viticola.svg
 
   - title: Ложная мучнистая роса подсолнечника и лука
     url: peronospora
     accent: "#e0a100"
-    caps: [CAPS-2026-00071, CAPS-2026-00072]
-    desc: Две независимые RUO-капсулы CAPS-2026-00071/00072 с RefCheck и консервативными реальными контролями; Cloud AMD64 verified, независимые таргетированные положительные контроли и ARM64 впереди
+    caps: [CAPS-2026-00117, CAPS-2026-00119]
+    desc: Две независимые RUO-капсулы CAPS-2026-00117/00072 с RefCheck и консервативными реальными контролями; Cloud AMD64 verified, независимые таргетированные положительные контроли и ARM64 впереди
     image: /assets/images/logo/icon_peronospora.svg
 
   - title: Хуанлунбин цитрусовых (HLB)
     url: hlb
     accent: "#f57c00"
-    caps: [CAPS-2026-00073]
+    caps: [CAPS-2026-00112]
     desc: "Исследовательская панель dnaA/dnaE/murC/lysS для CLas/CLaf/CLam с RefCheck и реальным CLas-контролем; Cloud AMD64 verified, без вызова штамма, SNP-кластеров и профагов"
     image: /assets/images/logo/icon_hlb.svg
 

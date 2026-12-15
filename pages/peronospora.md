@@ -32,7 +32,7 @@ permalink: /peronospora/
 | **AMD64 Docker** | Два образа опубликованы в Harbor; pull по digest и повторный `network=none`/read-only verify пройдены |
 | **OnSiteSeq Cockpit Edge** | В разработке: ARM64-образы на Jetson не собраны |
 | **OnSiteSeq Cockpit Desktop** | В разработке |
-| **OnSiteSeq Cloud / Caps** | Доступны две капсулы: [CAPS-2026-00071](https://caps.onsiteseq.io/CAPS-2026-00071) для P. halstedii и [CAPS-2026-00072](https://caps.onsiteseq.io/CAPS-2026-00072) для P. destructor; обе `active`, `cloud-amd64: verified` |
+| **OnSiteSeq Cloud / Caps** | Доступны две капсулы: [CAPS-2026-00117](https://caps.onsiteseq.io/CAPS-2026-00117) для P. halstedii и [CAPS-2026-00119](https://caps.onsiteseq.io/CAPS-2026-00119) для P. destructor; обе версии 0.1.1, `active`, `cloud-amd64: verified`; 0.1.0 — [CAPS-2026-00071](https://caps.onsiteseq.io/CAPS-2026-00071) и [CAPS-2026-00072](https://caps.onsiteseq.io/CAPS-2026-00072), superseded |
 
 ## Пакет для подсолнечника
 
@@ -68,7 +68,7 @@ permalink: /peronospora/
 
 ## RefCheck и повторяемость
 
-* **Настоящий RefCheck 0.3.0 встроен в каждый DAG: PASS по 36 записям, 51 проверка, 0 mismatch, 0 not_found.** Намеренно неверная координата отклоняется с кодом 1.
+* **Настоящий RefCheck 0.3.1 встроен в каждый DAG: PASS по 36 записям, 51 проверка, 0 mismatch, 0 not_found.** Намеренно неверная координата отклоняется с кодом 1.
 * При `codon_start=1` проверяется также первый аннотированный остаток белка. Для частичных CDS с `codon_start=2/3` выполняется только базовая проверка: остаток через `refcheck genome` не заявляется.
 * Два полных DAG на каждый пакет с read-only входом проверяют 14 сценариев, 336 состояний и 44 побайтово совпадающих файла.
 * Контроли включают целевой вид, хозяина, другой целевой вид, родственные группы, низкую глубину, случайный вход, смесь и конфликт локусов.

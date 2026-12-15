@@ -14,7 +14,7 @@ permalink: /plasmopara-viticola/
 
 ## Описание прототипа
 
-*Plasmopara viticola* — оомицет и возбудитель милдью винограда. В `onsiteseq_agro` реализован отдельный RUO-прототип версии 0.1.0: видовая поддержка оценивается по четырём локусам, затем маркеры cytb и CesA3 вызываются по полным кодонам в одном риде. Для cytb дополнительно проверяются структура CDS и две шестибазовые вставки.
+*Plasmopara viticola* — оомицет и возбудитель милдью винограда. В `onsiteseq_agro` реализован отдельный RUO-прототип версии 0.1.1: видовая поддержка оценивается по четырём локусам, затем маркеры cytb и CesA3 вызываются по полным кодонам в одном риде. Для cytb дополнительно проверяются структура CDS и две шестибазовые вставки.
 
 <img src="/assets/images/diagrams/plasmopara_viticola_flow.svg" alt="Схема: FASTQ, видовые локусы, полные кодоны, структура cytb и RefCheck проходят контроли и дают JSON/HTML либо NO-CALL" style="display:block;max-width:100%;height:auto;margin:1.5rem auto;">
 
@@ -32,7 +32,7 @@ permalink: /plasmopara-viticola/
 | **AMD64 Docker** | Образ опубликован; pull по digest/immutable-тегу и повторный полный offline-verify пройдены |
 | **OnSiteSeq Cockpit Edge** | В разработке: ARM64-образ на Jetson не собран |
 | **OnSiteSeq Cockpit Desktop** | В разработке |
-| **OnSiteSeq Cloud / Caps** | **[CAPS-2026-00065](https://caps.onsiteseq.io/CAPS-2026-00065), active, cloud-amd64: verified** |
+| **OnSiteSeq Cloud / Caps** | **[CAPS-2026-00116](https://caps.onsiteseq.io/CAPS-2026-00116), 0.1.1, active, cloud-amd64: verified**; 0.1.0 — [CAPS-2026-00065](https://caps.onsiteseq.io/CAPS-2026-00065), superseded |
 
 ## Видовая панель
 
@@ -60,7 +60,7 @@ cytb использует `DQ459459.1`, CDS `819..1973`, белок `ABF29492.1`
 
 ## Проверка и открытые данные
 
-* **RefCheck 0.3.0 встроен в каждый DAG: PASS, 60 проверок, 0 mismatch, 0 not_found.** Намеренно неверный G143A с `TTT/F` вместо `GGT/G` отклоняется с кодом 1.
+* **RefCheck 0.3.1 встроен в каждый DAG: PASS, 60 проверок, 0 mismatch, 0 not_found.** Намеренно неверный G143A с `TTT/F` вместо `GGT/G` отклоняется с кодом 1.
 * Два WGS и два ампликонных DAG с read-only входом проверяют 32 WGS-сценария, 726 состояний и 202 побайтово совпадающих файла.
 * Контроли включают все аллели, двухбазовый G1105W, связанные и независые замены, обе вставки и их смесь, постороннюю вставку, частичную структуру, низкую глубину, матрицу винограда и родственные виды.
 * G1105W и вставки проверяются отдельными read-level контролями, а не выдаются за проверки RefCheck.

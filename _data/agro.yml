@@ -64,7 +64,7 @@ directions:
   - slug: phytophthora-sojae
     image: /assets/images/logo/icon_phytophthora_sojae.svg
     accent: "#7cb342"
-    caps: CAPS-2026-00063
+    caps: CAPS-2026-00115
     platforms: { cloud: ok, edge: none }
     ru:
       title: Корневая гниль сои
@@ -82,7 +82,7 @@ directions:
   - slug: fusarium-oxysporum
     image: /assets/images/logo/icon_fusarium_oxysporum.svg
     accent: "#c2185b"
-    caps: CAPS-2026-00060
+    caps: CAPS-2026-00114
     platforms: { cloud: ok, edge: none }
     ru:
       title: Фузариозное увядание
@@ -136,61 +136,61 @@ directions:
   - slug: pythium
     image: /assets/images/logo/icon_pythium.svg
     accent: "#00897b"
-    caps: CAPS-2026-00069
+    caps: CAPS-2026-00113
     platforms: { cloud: ok, edge: none }
     ru:
       title: Питиозные гнили
       latin: <em>Pythium</em> / <em>Globisporangium</em>
-      desc: Три целевых вида с RefCheck и реальными положительными контролями. Облачная AMD64-капсула CAPS-2026-00069 проверена; Jetson и полевая валидация впереди.
+      desc: Три целевых вида с RefCheck и реальными положительными контролями. Облачная AMD64-капсула CAPS-2026-00113 проверена; Jetson и полевая валидация впереди.
     en:
       title: Pythium rots
       latin: <em>Pythium</em> / <em>Globisporangium</em>
-      desc: Three target species with RefCheck and real positive controls. Cloud AMD64 capsule CAPS-2026-00069 is verified; Jetson and field validation remain ahead.
+      desc: Three target species with RefCheck and real positive controls. Cloud AMD64 capsule CAPS-2026-00113 is verified; Jetson and field validation remain ahead.
     zh:
       title: 腐霉根腐病
       latin: <em>Pythium</em> / <em>Globisporangium</em>
-      desc: 三个目标物种，含 RefCheck 和真实阳性对照。云端 AMD64 胶囊 CAPS-2026-00069 已验证；Jetson 与田间验证待进行。
+      desc: 三个目标物种，含 RefCheck 和真实阳性对照。云端 AMD64 胶囊 CAPS-2026-00113 已验证；Jetson 与田间验证待进行。
 
   - slug: plasmopara-viticola
     image: /assets/images/logo/icon_plasmopara_viticola.svg
     accent: "#7b3fa0"
-    caps: CAPS-2026-00065
+    caps: CAPS-2026-00116
     platforms: { cloud: ok, edge: none }
     ru:
       title: Милдью винограда
       latin: <em>Plasmopara viticola</em>
-      desc: Видовая панель, cytb QoI/QiI/QoSI и CesA3 CAA с RefCheck. AMD64-капсула CAPS-2026-00065 проверена; Jetson и полевая валидация впереди.
+      desc: Видовая панель, cytb QoI/QiI/QoSI и CesA3 CAA с RefCheck. AMD64-капсула CAPS-2026-00116 проверена; Jetson и полевая валидация впереди.
     en:
       title: Grape downy mildew
       latin: <em>Plasmopara viticola</em>
-      desc: Species panel, cytb QoI/QiI/QoSI and CesA3 CAA with RefCheck. AMD64 capsule CAPS-2026-00065 is verified; Jetson and field validation are ahead.
+      desc: Species panel, cytb QoI/QiI/QoSI and CesA3 CAA with RefCheck. AMD64 capsule CAPS-2026-00116 is verified; Jetson and field validation are ahead.
     zh:
       title: 葡萄霜霉病
       latin: <em>Plasmopara viticola</em>
-      desc: 物种面板、cytb QoI/QiI/QoSI 和 CesA3 CAA，含 RefCheck。AMD64 胶囊 CAPS-2026-00065 已验证；Jetson 与田间验证待进行。
+      desc: 物种面板、cytb QoI/QiI/QoSI 和 CesA3 CAA，含 RefCheck。AMD64 胶囊 CAPS-2026-00116 已验证；Jetson 与田间验证待进行。
 
   - slug: peronospora
     image: /assets/images/logo/icon_peronospora.svg
     accent: "#e0a100"
-    caps: CAPS-2026-00071
+    caps: CAPS-2026-00117
     platforms: { cloud: ok, edge: none }
     ru:
       title: Ложная мучнистая роса подсолнечника и лука
       latin: <em>Plasmopara halstedii</em> · <em>Peronospora destructor</em>
-      desc: Две независимые капсулы CAPS-2026-00071/00072 с RefCheck и консервативными реальными контролями; Cloud AMD64 verified, независимые таргетированные положительные контроли и ARM64 впереди.
+      desc: Две независимые капсулы CAPS-2026-00117/00072 с RefCheck и консервативными реальными контролями; Cloud AMD64 verified, независимые таргетированные положительные контроли и ARM64 впереди.
     en:
       title: Sunflower and onion downy mildew
       latin: <em>Plasmopara halstedii</em> · <em>Peronospora destructor</em>
-      desc: Two independent CAPS-2026-00071/00072 capsules with RefCheck and conservative real controls; Cloud AMD64 verified, independent targeted positive controls and ARM64 remain ahead.
+      desc: Two independent CAPS-2026-00117/00072 capsules with RefCheck and conservative real controls; Cloud AMD64 verified, independent targeted positive controls and ARM64 remain ahead.
     zh:
       title: 向日葵与洋葱霜霉病
       latin: <em>Plasmopara halstedii</em> · <em>Peronospora destructor</em>
-      desc: 两个独立胶囊 CAPS-2026-00071/00072，含 RefCheck 和保守真实对照；云端 AMD64 已验证，独立靶向阳性对照与 ARM64 待完成。
+      desc: 两个独立胶囊 CAPS-2026-00117/00072，含 RefCheck 和保守真实对照；云端 AMD64 已验证，独立靶向阳性对照与 ARM64 待完成。
 
   - slug: hlb
     image: /assets/images/logo/icon_hlb.svg
     accent: "#f57c00"
-    caps: CAPS-2026-00073
+    caps: CAPS-2026-00112
     platforms: { cloud: ok, edge: none }
     ru:
       title: Хуанлунбин цитрусовых

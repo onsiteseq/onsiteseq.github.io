@@ -14,7 +14,7 @@ permalink: /phytophthora-sojae/
 
 ## Описание прототипа
 
-*Phytophthora sojae* — оомицет, возбудитель корневой и стеблевой гнили сои. В `onsiteseq_agro` реализован отдельный RUO-прототип версии 0.1.0: сначала оценивается видовая поддержка, затем пять маркеров CesA3 по полным кодонам в одном риде.
+*Phytophthora sojae* — оомицет, возбудитель корневой и стеблевой гнили сои. В `onsiteseq_agro` реализован отдельный RUO-прототип версии 0.1.1: сначала оценивается видовая поддержка, затем пять маркеров CesA3 по полным кодонам в одном риде.
 
 * **На входе:** `data/raw/SRA/<образец>.fastq.gz`. По умолчанию `map-ont`, для Illumina — `sr`.
 * **На выходе:** раздельные статусы вида и CesA3 в JSON; HTML — в `results/archive/`.
@@ -30,7 +30,7 @@ permalink: /phytophthora-sojae/
 | **AMD64 Docker** | Образ опубликован; pull по digest/immutable-тегу и полный offline-verify пройдены |
 | **OnSiteSeq Cockpit Edge** | В разработке: ARM64-образ на Jetson не собран |
 | **OnSiteSeq Cockpit Desktop** | В разработке |
-| **OnSiteSeq Cloud / Caps** | **[CAPS-2026-00063](https://caps.onsiteseq.io/CAPS-2026-00063), active, cloud-amd64: verified** |
+| **OnSiteSeq Cloud / Caps** | **[CAPS-2026-00115](https://caps.onsiteseq.io/CAPS-2026-00115), 0.1.1, active, cloud-amd64: verified**; 0.1.0 — [CAPS-2026-00063](https://caps.onsiteseq.io/CAPS-2026-00063), superseded |
 
 ## Видовая панель
 
@@ -60,7 +60,7 @@ permalink: /phytophthora-sojae/
 
 ## Проверка
 
-* **Настоящий RefCheck 0.3.0 встроен в каждый DAG: PASS, 37 проверок, 0 mismatch, 0 not_found.** Намеренно неверный I1027V с TTT/F вместо ATT/I отклоняется с кодом 1.
+* **Настоящий RefCheck 0.3.1 встроен в каждый DAG: PASS, 37 проверок, 0 mismatch, 0 not_found.** Намеренно неверный I1027V с TTT/F вместо ATT/I отклоняется с кодом 1.
 * Два полных DAG с read-only входом проверяют 25 сценариев, 250 состояний и 102 побайтово совпадающих файла.
 * Контроли включают все пять аллелей, stepwise-комбинацию, гетерозиготу, неподдержанный Q992L, смесь G1020A/S, частичный кодон, низкую глубину, случайный вход, соевую матрицу, родственные виды и видовые конфликты.
 

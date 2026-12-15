@@ -796,7 +796,7 @@
     '<h1>Soybean Root and Stem Rot — <em>Phytophthora sojae</em></h1>' +
     '<p style="font-size:1.2em;color:#555">Research cox1/ITS/tigA/β-tub species panel and laboratory CAA alleles in CesA3</p></div><hr>' +
     '<h2>Prototype description</h2>' +
-    '<p>The separate RUO prototype 0.1.0 in <code>onsiteseq_agro</code> first evaluates species support and then calls five CesA3 markers using whole codons within individual reads.</p>' +
+    '<p>The separate RUO prototype 0.1.1 in <code>onsiteseq_agro</code> first evaluates species support and then calls five CesA3 markers using whole codons within individual reads.</p>' +
     '<ul><li><strong>Input:</strong> <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>; <code>map-ont</code> by default and <code>sr</code> for Illumina.</li>' +
     '<li><strong>Output:</strong> separate species and CesA3 states in JSON, with HTML in <code>results/archive/</code>.</li>' +
     '<li><strong>Not included:</strong> Avr-Rps race calls, phenylamide resistance, field phenotype, quantitative mNGS or treatment recommendations.</li></ul>' +
@@ -807,7 +807,7 @@
       ['<strong>AMD64 Docker</strong>', 'Published image; pull by digest/immutable tag and full offline verification passed'],
       ['<strong>OnSiteSeq Cockpit Edge</strong>', 'In development: ARM64 image not built on Jetson'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', 'In development'],
-      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00063">CAPS-2026-00063</a>: active, cloud-amd64 verified']
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00115">CAPS-2026-00115</a>: version 0.1.1, active, cloud-amd64 verified; 0.1.0 (CAPS-2026-00063) superseded']
     ]) +
     '<h2>Species panel</h2>' +
     '<p>The panel uses cox1, ITS, tigA and β-tub, recommended by Yang and Hong 2018, with 36 versioned GenBank references from nine groups: P. sojae, P. vignae, P. melonis, P. sansomeana, P. pisi, P. infestans, P. capsici, P. ramorum and P. cactorum.</p>' +
@@ -824,7 +824,7 @@
     '<p>Only complete codons within one read count, at MAPQ ≥20 and BaseQ ≥10; minimum depth is 30. ALT requires ≥10 exact codons and fraction ≥0.80. MIX represents possible heterozygosity or a mixture at supported fraction ≥0.20. Other codons give OTHER and insufficient data gives NO-CALL. G1020A/S share a codon: a supported alternative is marked SUPPORTED_ALTERNATIVE and a mixture of both is MIX.</p>' +
     '<p><strong>This is not an EC50, field phenotype or CAA recommendation.</strong> No flumorph resistance was found in the 120 field isolates of the source study.</p>' +
     '<h2>Verification</h2>' +
-    '<ul><li><strong>Actual RefCheck 0.3.0 runs in every DAG: PASS, 37 checks, 0 mismatch, 0 not_found.</strong> A deliberately wrong I1027V TTT/F instead of ATT/I is rejected with exit code 1.</li>' +
+    '<ul><li><strong>Actual RefCheck 0.3.1 runs in every DAG: PASS, 37 checks, 0 mismatch, 0 not_found.</strong> A deliberately wrong I1027V TTT/F instead of ATT/I is rejected with exit code 1.</li>' +
     '<li>Two read-only-input DAG runs verify 25 scenarios, 250 states and 102 byte-identical files, including all five alleles, stepwise combination, heterozygote, unsupported Q992L, G1020A/S mixture, partial codon, low depth, random input, soybean matrix, related species and species conflicts.</li></ul>' +
     '<h2>Public WGS — low coverage</h2>' +
     '<p>DAOM BR 1079 (<code>SRR12618202</code>, 392370 reads ×250 bp) was processed by the same DAG with <code>sr</code>: cox1 has 23790 votes at P. sojae fraction 0.998949; β-tub 126 votes at 1.0; ITS 18 votes at 1.0; tigA has one vote and is NO-CALL. The result is <code>INSUFFICIENT_DATA</code>; all five CesA3 markers are NO-CALL at depth zero, not REF.</p>' +
@@ -844,7 +844,7 @@
     '<p style="font-size:1.2em;color:#555">Research SIX profile for FOSC isolate DNA with auxiliary SIX4</p></div><hr>' +
     '<h2>Prototype description</h2>' +
     '<p><em>Fusarium oxysporum</em> species complex (FOSC) includes many formae speciales. Secreted in Xylem (SIX) effectors are informative for research on FOL, but their combination alone does not prove a forma specialis, race or ability to cause tomato wilt.</p>' +
-    '<p>The separate RUO prototype 0.1.0 in <code>onsiteseq_agro</code> uses Fol4287 <code>GCF_000149955.1</code> and independent SIX4 <code>AM234064.2</code>.</p>' +
+    '<p>The separate RUO prototype 0.1.1 in <code>onsiteseq_agro</code> uses Fol4287 <code>GCF_000149955.1</code> and independent SIX4 <code>AM234064.2</code>.</p>' +
     '<ul><li><strong>Input:</strong> <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>, isolated fungal DNA; <code>map-ont</code> is the default.</li>' +
     '<li><strong>Output:</strong> separate species, four SIX-locus and FOL-compatible-profile states in JSON, with HTML in <code>results/archive/</code>.</li>' +
     '<li><strong>Not included:</strong> plant or soil mNGS, automatic forma specialis/race calls, pathogenicity proof, resistance markers or treatment recommendations.</li></ul>' +
@@ -855,9 +855,9 @@
       ['<strong>AMD64 Docker</strong>', 'Published image; pull by digest/immutable tag and full offline verification passed'],
       ['<strong>OnSiteSeq Cockpit Edge</strong>', 'In development: ARM64 image not built on Jetson'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', 'In development'],
-      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00060">CAPS-2026-00060</a>: active, cloud-amd64 verified']
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00114">CAPS-2026-00114</a>: version 0.1.1, active, cloud-amd64 verified; 0.1.0 (CAPS-2026-00060) superseded']
     ]) +
-    '<h2>Panel 0.1.0</h2>' +
+    '<h2>Panel 0.1.1</h2>' +
     tbl(['Target', 'Pinned reference', 'Role'], [
       ['<strong>SIX1</strong>', '<code>FOXG_16418 / XP_018257318.1</code>', 'One of three required loci; insufficient alone for FOL'],
       ['<strong>SIX2</strong>', '<code>FOXG_16416 / XP_018257316.1</code>', 'Required locus; reference-like allele only'],
@@ -870,10 +870,10 @@
     '<p><code>PRESENT</code> requires identity ≥0.95, coverage ≥0.90, at least 10 supported reads, MAPQ ≥10 and BaseQ ≥13. <code>SIX1+SIX2+SIX3 PRESENT</code> gives <code>FOL_PROFILE_COMPATIBLE_RUO</code>, not definitive FOL identification. Partial, divergent or low-depth evidence gives <code>NO-CALL</code>; zero coverage with control support gives <code>NOT_DETECTED</code>, which does not prove gene absence or non-pathogenicity.</p>' +
     '<p>TEF1/RPB2 voting uses at least 80 aligned bases, identity ≥0.75, at least 10 votes per locus, winner fraction ≥0.30 and margin ≥0.15. Ambiguous or insufficient control gates effector states to <code>NO-CALL</code>.</p>' +
     '<h2>Verification</h2>' +
-    '<ul><li><strong>Actual RefCheck 0.3.0 runs in every DAG: PASS, 36 checks, 0 mismatch, 0 not_found.</strong> A deliberate SIX1 c.1→c.2 shift is rejected as <code>marker_frame</code> with exit code 1. M1V rows are coordinate anchors, not biological variants.</li>' +
+    '<ul><li><strong>Actual RefCheck 0.3.1 runs in every DAG: PASS, 36 checks, 0 mismatch, 0 not_found.</strong> A deliberate SIX1 c.1→c.2 shift is rejected as <code>marker_frame</code> with exit code 1. M1V rows are coordinate anchors, not biological variants.</li>' +
     '<li>The builder reproduces 10 outputs and separately checks 4 CDS, 5 CDS segments and translations against pinned proteins.</li>' +
     '<li>Two read-only-input DAG runs verify 16 scenarios, 128 states and 66 byte-identical files, including <code>results/qc/refcheck.json</code> and single-marker, partial/divergent locus, low-depth, random, related-species and mixed-species controls.</li>' +
-    '<li>AMD64 capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00060">CAPS-2026-00060</a> is active and cloud-amd64 verified. Post-publication pull by digest and immutable tag <code>caps-2026-00060</code> followed by the same RefCheck/offline verification passed. ARM64 was not built.</li>' +
+    '<li>AMD64 capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00114">CAPS-2026-00114</a> is active and cloud-amd64 verified. Post-publication pull by digest and immutable tag <code>caps-2026-00114</code> followed by the same RefCheck/offline verification passed. ARM64 was not built.</li>' +
     '<li>Four open assemblies passed SHA256 and 8/8 exact TEF1/RPB2 coordinate checks. Two minus-strand TEF1 barcodes were corrected and the complete DAG rerun.</li></ul>' +
     '<h2>Open assemblies are not real WGS</h2>' +
     '<p>Fol4287 has full exact SIX1/SIX2/SIX3 alignments and no SIX4 alignment. Foc TR4 has only partial SIX1 (coverage 0.1905) and partial/divergent SIX4 (coverage 0.8676, identity 0.9462), so no compatible profile is assigned. Fo47 and <em>F. verticillioides</em> have no supported SIX alignments; this does not prove absence.</p>' +
@@ -1030,7 +1030,7 @@
       ['<strong>AMD64 Docker</strong>', 'Published image; pull by digest/immutable tag and repeated full offline verification passed'],
       ['<strong>OnSiteSeq Cockpit Edge</strong>', 'In development: ARM64 image not built on Jetson'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', 'In development'],
-      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00069">CAPS-2026-00069</a>: active, cloud-amd64 verified']
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00113">CAPS-2026-00113</a>: version 0.1.1, active, cloud-amd64 verified; 0.1.0 (CAPS-2026-00069) superseded']
     ]) +
     '<h2>Target matrix</h2>' +
     tbl(['Target', 'Required versioned loci'], [
@@ -1042,7 +1042,7 @@
     '<h2>Calling rules</h2>' +
     '<p>Thresholds are aligned query ≥80, identity ≥0.75, score margin ≥4, at least 10 votes, winner fraction ≥0.60 and margin ≥0.20. A read is discarded if its best two loci have a smaller margin, preventing homologous cox1/cox2 double voting. PYTHIUM_TARGET_SUPPORTED_RUO requires exactly one target with PASS at all required loci. Missing data gives INSUFFICIENT_DATA; mixtures, conflicts or non-target signals give SPECIES_REVIEW_REQUIRED.</p>' +
     '<h2>RefCheck and reproducibility</h2>' +
-    '<ul><li><strong>Actual RefCheck 0.3.0 runs in every DAG: PASS across 58 records, 80 checks, 0 mismatch, 0 not_found.</strong> A wrong KJ755135.1 base is rejected with exit code 1.</li>' +
+    '<ul><li><strong>Actual RefCheck 0.3.1 runs in every DAG: PASS across 58 records, 80 checks, 0 mismatch, 0 not_found.</strong> A wrong KJ755135.1 base is rejected with exit code 1.</li>' +
     '<li>For codon_start=1 the first annotated protein residue is checked. Partial CDS records with codon_start=2/3 receive base-level checks only.</li>' +
     '<li>Two complete read-only DAG runs verify 21 scenarios, 312 states and 65 byte-identical files.</li></ul>' +
     '<h2>Real positive controls</h2>' +
@@ -1065,7 +1065,7 @@
     '<h1>Grapevine Downy Mildew — <em>Plasmopara viticola</em></h1>' +
     '<p style="font-size:1.2em;color:#555">Research species panel, cytb QoI/QiI/QoSI and CesA3 CAA with RefCheck</p></div><hr>' +
     '<h2>Prototype description</h2>' +
-    '<p>The separate RUO prototype 0.1.0 in <code>onsiteseq_agro</code> evaluates four species loci and then calls cytb and CesA3 markers from complete codons within individual reads. It also checks cytb CDS coverage and two exact six-base insertions.</p>' +
+    '<p>The separate RUO prototype 0.1.1 in <code>onsiteseq_agro</code> evaluates four species loci and then calls cytb and CesA3 markers from complete codons within individual reads. It also checks cytb CDS coverage and two exact six-base insertions.</p>' +
     '<img src="/assets/images/diagrams/plasmopara_viticola_flow.svg" alt="FASTQ, species loci, whole codons, cytb structure and RefCheck lead to JSON/HTML or NO-CALL" style="display:block;max-width:100%;height:auto;margin:1.5rem auto">' +
     '<ul><li><strong>Input:</strong> <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>, with <code>wgs</code> or full <code>cytb_amplicon</code> mode; <code>map-ont</code> by default and <code>sr</code> for Illumina.</li>' +
     '<li><strong>Output:</strong> separate species, cytb and CesA3 states in JSON, with HTML in <code>results/archive/</code>.</li>' +
@@ -1077,7 +1077,7 @@
       ['<strong>AMD64 Docker</strong>', 'Published image; pull by digest/immutable tag and repeated full offline verification passed'],
       ['<strong>OnSiteSeq Cockpit Edge</strong>', 'In development: ARM64 image not built on Jetson'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', 'In development'],
-      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00065">CAPS-2026-00065</a>: active, cloud-amd64 verified']
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00116">CAPS-2026-00116</a>: version 0.1.1, active, cloud-amd64 verified; 0.1.0 (CAPS-2026-00065) superseded']
     ]) +
     '<h2>Species panel</h2>' +
     '<p>The panel contains 29 versioned GenBank references from seven groups and uses cox1, ITS, ypt1 and β-tub. <code>P_VITICOLA_RESEARCH_PASS</code> requires all four loci to support <em>P. viticola</em>: at least 10 votes, winner fraction ≥0.60 and margin ≥0.20. Missing data gives NO-CALL; mixtures or conflicts give SPECIES_REVIEW_REQUIRED. A versioned <em>Vitis vinifera</em> sequence is only a matrix control. Different clades are not called.</p>' +
@@ -1091,7 +1091,7 @@
     '<p>cytb uses <code>DQ459459.1</code>, CDS 819..1973 and protein <code>ABF29492.1</code>. CesA3 uses <code>GQ258975.1</code>, CDS join(1..143,244..3550), phases 0,1 and protein <code>ADD84672.1</code>. Only complete codons within one read count at MAPQ ≥20 and BaseQ ≥10; minimum depth is 30. ALT requires ≥10 exact observations and fraction ≥0.80; MIX uses supported complete codons at fraction ≥0.20. Partial reads remain QC and do not create MIX by themselves. Other codons give OTHER.</p>' +
     '<p>Insertions require exact CIGAR and ≥20-bp flanks, with pinned sequence-equivalent repeat representations. <strong>This is not an EC50, field phenotype or fungicide recommendation.</strong> REF/NOT_DETECTED does not prove allele absence.</p>' +
     '<h2>Verification and public data</h2>' +
-    '<ul><li><strong>Actual RefCheck 0.3.0 runs in every DAG: PASS, 60 checks, 0 mismatch, 0 not_found.</strong> Wrong G143A TTT/F instead of GGT/G is rejected with exit code 1.</li>' +
+    '<ul><li><strong>Actual RefCheck 0.3.1 runs in every DAG: PASS, 60 checks, 0 mismatch, 0 not_found.</strong> Wrong G143A TTT/F instead of GGT/G is rejected with exit code 1.</li>' +
     '<li>Two WGS and two amplicon read-only DAG runs verify 32 WGS scenarios, 726 states and 202 byte-identical files. G1105W and insertions have separate read-level controls.</li></ul>' +
     '<p>Five public ONT amplicons from PRJNA892502 were run without changing thresholds. CONI-P6 gave <strong>G143A ALT, AF 0.908207</strong>, versus 94% in the publication; CONI-P2 remained negative. CONI-P1/P5/P9 gave DE AF 0.138519/0.220959/0.254286 versus 48%/81%/95% by BLAST. Exact-CIGAR underestimates frequency in these old ONT reads; quantitative concordance is not claimed.</p>' +
     '<p>WGS Pv4135 (<code>SRR21604463</code>, 13,616,446 concatenated 150-bp reads) gave SPECIES_REVIEW_REQUIRED because ITS was AMBIGUOUS; all markers and insertions were gated to NO-CALL. This is a species-conflict control, not proof of allele absence. Input SHA256 and complete results are stored in <code>public_controls.json</code>.</p>' +
@@ -1122,7 +1122,7 @@
       ['<strong>AMD64 Docker</strong>', 'Both images published to Harbor; pull by digest and repeated network=none/read-only verify passed'],
       ['<strong>OnSiteSeq Cockpit Edge</strong>', 'In development: ARM64 images not built on Jetson'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', 'In development'],
-      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00071">CAPS-2026-00071</a> P. halstedii and <a href="https://caps.onsiteseq.io/CAPS-2026-00072">CAPS-2026-00072</a> P. destructor; both active, cloud-amd64 verified']
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00117">CAPS-2026-00117</a> P. halstedii and <a href="https://caps.onsiteseq.io/CAPS-2026-00119">CAPS-2026-00119</a> P. destructor; both active, cloud-amd64 verified']
     ]) +
     '<h2>Two independent reference sets</h2>' +
     tbl(['Pack', 'Required versioned loci'], [
@@ -1133,7 +1133,7 @@
     '<h2>Rules and controls</h2>' +
     '<p>Each pack contains 36 versioned FASTA/GenBank records for both targets, related oomycetes, Botrytis and host controls. Each read first selects one best locus by alignment score and is discarded if the locus margin is below 4. This prevents double voting by homologous cox1/cox2. Groups then require at least 10 votes, winner fraction ≥0.60 and margin ≥0.20. All four required loci must support the target for SPECIES_SUPPORTED_RUO; missing data gives INSUFFICIENT_DATA, while mixtures or conflicts give SPECIES_REVIEW_REQUIRED.</p>' +
     '<h2>RefCheck and reproducibility</h2>' +
-    '<ul><li><strong>Actual RefCheck 0.3.0 runs in every DAG: PASS across 36 records, 51 checks, 0 mismatch, 0 not_found.</strong> A deliberately wrong coordinate is rejected with exit code 1.</li>' +
+    '<ul><li><strong>Actual RefCheck 0.3.1 runs in every DAG: PASS across 36 records, 51 checks, 0 mismatch, 0 not_found.</strong> A deliberately wrong coordinate is rejected with exit code 1.</li>' +
     '<li>For codon_start=1 the first annotated protein residue is also checked. Partial CDS records with codon_start=2/3 receive base-level checks only.</li>' +
     '<li>Two complete read-only DAG runs per pack verify 14 scenarios, 336 states and 44 byte-identical files.</li></ul>' +
     '<h2>Public data</h2>' +
@@ -3140,7 +3140,7 @@
       ['<strong>AMD64 Docker</strong>', 'Published image; pull by digest and full offline verification passed'],
       ['<strong>OnSiteSeq Cockpit Edge</strong>', 'In development: no ARM64 image has been built on Jetson'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', 'In development'],
-      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00073">CAPS-2026-00073</a>, active, cloud-amd64: verified']
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00112">CAPS-2026-00112</a>: version 0.1.1, active, cloud-amd64 verified; 0.1.0 (CAPS-2026-00073) superseded']
     ]) +
     '<h2>Target matrix</h2>' +
     tbl(['Group', 'Required loci', 'Complete source genome'], [
@@ -3154,7 +3154,7 @@
     '<h2>Calling rules</h2>' +
     '<p>Thresholds: aligned query ≥80 bp, identity ≥0.75, score margin ≥4, at least 10 votes per locus, winner fraction ≥0.60 and vote margin ≥0.20. <code>HLB_TARGET_SUPPORTED_RUO</code> requires exactly one target with PASS at all four required loci. Insufficient data gives <code>INSUFFICIENT_DATA</code>; a mixture, conflict or non-target signal gives <code>HLB_REVIEW_REQUIRED</code>. NO-CALL does not mean absence.</p>' +
     '<h2>RefCheck and reproducibility</h2>' +
-    '<ul><li><strong>Actual RefCheck 0.3.0 runs in the DAG: 22 records, 41 checks, 0 mismatch and 0 not_found.</strong> An intentionally incorrect CLas dnaA base is rejected with exit code 1.</li>' +
+    '<ul><li><strong>Actual RefCheck 0.3.1 runs in the DAG: 22 records, 41 checks, 0 mismatch and 0 not_found.</strong> An intentionally incorrect CLas dnaA base is rejected with exit code 1.</li>' +
     '<li>For 19 complete CDS records, both a genomic base and the first annotated residue are checked. The frameshifted L. crescens lysS pseudogene and two partial/noncoding host controls have base-level checks only.</li>' +
     '<li>RefCheck exposed double reverse-complementation during CDS normalization. Local coordinates and coding orientation were corrected, the original location was preserved, and the actual gate was rerun rather than bypassed.</li>' +
     '<li>Two full read-only DAG runs verify <strong>14 scenarios, 232 states and 44 byte-identical files</strong>, including all targets, non-target Liberibacter, hosts, low depth, a partial panel, random input, two mixtures and a locus conflict.</li></ul>' +
@@ -6311,7 +6311,7 @@
       ['<strong>AMD64 Docker</strong>', '按 digest 和不可变标签拉取后,完整离线验证已通过'],
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '开发中:尚未在 Jetson 上构建 ARM64 镜像'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '开发中'],
-      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00073">CAPS-2026-00073</a>,active,cloud-amd64: verified']
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00112">CAPS-2026-00112</a>: version 0.1.1, active, cloud-amd64 verified; 0.1.0 (CAPS-2026-00073) superseded']
     ]) +
     '<h2>目标矩阵</h2>' +
     tbl(['组别', '必需位点', '完整来源基因组'], [
@@ -6325,7 +6325,7 @@
     '<h2>判定规则</h2>' +
     '<p>阈值:比对查询长度 ≥80 bp,identity ≥0.75,score margin ≥4,每个位点至少 10 票,胜者比例 ≥0.60,投票差 ≥0.20。<code>HLB_TARGET_SUPPORTED_RUO</code> 要求唯一目标在全部四个必需位点均为 PASS。数据不足输出 <code>INSUFFICIENT_DATA</code>;混合、冲突或非目标信号输出 <code>HLB_REVIEW_REQUIRED</code>。NO-CALL 不代表病原体不存在。</p>' +
     '<h2>RefCheck 与可重复性</h2>' +
-    '<ul><li><strong>实际 RefCheck 0.3.0 在 DAG 中运行:22 条记录、41 项检查、0 mismatch、0 not_found。</strong>故意写错的 CLas dnaA 碱基以退出码 1 被拒绝。</li>' +
+    '<ul><li><strong>实际 RefCheck 0.3.1 在 DAG 中运行:22 条记录、41 项检查、0 mismatch、0 not_found。</strong>故意写错的 CLas dnaA 碱基以退出码 1 被拒绝。</li>' +
     '<li>19 条完整 CDS 同时检查基因组碱基和第一个注释氨基酸。L. crescens 的 frameshifted lysS 假基因及两个部分/非编码宿主对照仅检查碱基。</li>' +
     '<li>RefCheck 发现了 CDS 规范化中的双重反向互补。已修正局部坐标与编码方向,保留原始位置,并重新运行实际检查而非绕过。</li>' +
     '<li>两次完整只读输入 DAG 验证 <strong>14 个场景、232 个状态和 44 个逐字节一致文件</strong>,包括三个目标、非目标韧皮部杆菌、宿主、低深度、部分面板、随机输入、两个混合样本和位点冲突。</li></ul>' +
@@ -7655,7 +7655,7 @@
       ['<strong>AMD64 Docker</strong>', '镜像已发布；按 digest/immutable 标签拉取并通过完整离线验证'],
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '开发中：尚未在 Jetson 构建 ARM64 镜像'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '开发中'],
-      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00063">CAPS-2026-00063</a>：active，cloud-amd64 verified']
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00115">CAPS-2026-00115</a>：0.1.1 版，active，cloud-amd64 verified；0.1.0（CAPS-2026-00063）已被取代']
     ]) +
     '<h2>物种面板</h2>' +
     '<p>面板采用 Yang 与 Hong 2018 推荐的 cox1、ITS、tigA 和 β-tub，包含九个组、36 个固定 GenBank 参考序列：大豆疫霉、P. vignae、P. melonis、P. sansomeana、P. pisi、致病疫霉、辣椒疫霉、P. ramorum 和 P. cactorum。</p>' +
@@ -7672,7 +7672,7 @@
     '<p>仅统计同一 read 中的完整密码子，MAPQ ≥20、BaseQ ≥10，最低深度 30。ALT 要求至少 10 个精确密码子且比例 ≥0.80。MIX 表示支持比例 ≥0.20 时可能的杂合或混合。其他密码子为 OTHER，数据不足为 NO-CALL。G1020A/S 位于同一密码子：支持的其他等位基因为 SUPPORTED_ALTERNATIVE，两者混合为 MIX。</p>' +
     '<p><strong>这不是 EC50、田间表型或 CAA 用药建议。</strong>原始研究的 120 个田间分离株均未发现氟吗啉抗性。</p>' +
     '<h2>验证</h2>' +
-    '<ul><li><strong>每个 DAG 都运行真正的 RefCheck 0.3.0：PASS，37 项检查，0 个不匹配，0 个未找到。</strong>故意将 I1027V 的 ATT/I 错写为 TTT/F 会被拒绝，退出码为 1。</li>' +
+    '<ul><li><strong>每个 DAG 都运行真正的 RefCheck 0.3.1：PASS，37 项检查，0 个不匹配，0 个未找到。</strong>故意将 I1027V 的 ATT/I 错写为 TTT/F 会被拒绝，退出码为 1。</li>' +
     '<li>两次只读输入 DAG 验证 25 个场景、250 个状态和 102 个字节一致的文件，包括五个等位基因、阶梯组合、杂合体、不支持的 Q992L、G1020A/S 混合、部分密码子、低深度、随机输入、大豆基质、近缘种和物种冲突。</li></ul>' +
     '<h2>公开 WGS — 低覆盖</h2>' +
     '<p>DAOM BR 1079（<code>SRR12618202</code>，392370 条 reads ×250 bp）使用相同 DAG 和 <code>sr</code>：cox1 有 23790 票，大豆疫霉比例 0.998949；β-tub 126 票，比例 1.0；ITS 18 票，比例 1.0；tigA 仅一票，为 NO-CALL。结果为 <code>INSUFFICIENT_DATA</code>；五个 CesA3 标记在零深度均为 NO-CALL，而非 REF。</p>' +
@@ -7703,9 +7703,9 @@
       ['<strong>AMD64 Docker</strong>', '镜像已发布；按 digest/immutable 标签拉取并通过完整离线验证'],
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '开发中：尚未在 Jetson 构建 ARM64 镜像'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '开发中'],
-      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00060">CAPS-2026-00060</a>：active，cloud-amd64 verified']
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00114">CAPS-2026-00114</a>：0.1.1 版，active，cloud-amd64 verified；0.1.0（CAPS-2026-00060）已被取代']
     ]) +
-    '<h2>面板 0.1.0</h2>' +
+    '<h2>面板 0.1.1</h2>' +
     tbl(['靶标', '固定参考', '用途'], [
       ['<strong>SIX1</strong>', '<code>FOXG_16418 / XP_018257318.1</code>', '三个主要位点之一；单独不能鉴定 FOL'],
       ['<strong>SIX2</strong>', '<code>FOXG_16416 / XP_018257316.1</code>', '主要位点；仅判定参考样等位基因'],
@@ -7718,9 +7718,9 @@
     '<p><code>PRESENT</code> 要求 identity ≥0.95、coverage ≥0.90、至少 10 条支持 reads、MAPQ ≥10、BaseQ ≥13。<code>SIX1+SIX2+SIX3 PRESENT</code> 给出 <code>FOL_PROFILE_COMPATIBLE_RUO</code>，不是最终 FOL 鉴定。部分覆盖、发散或低深度证据给出 <code>NO-CALL</code>；对照充分但零覆盖为 <code>NOT_DETECTED</code>，不证明基因缺失或非致病性。</p>' +
     '<p>TEF1/RPB2 投票要求至少 80 个比对碱基、identity ≥0.75、每个位点至少 10 票、获胜比例 ≥0.30、票差 ≥0.15。对照有歧义或不足时，效应子状态为 <code>NO-CALL</code>。</p>' +
     '<h2>验证</h2>' +
-    '<ul><li><strong>每个 DAG 都运行真正的 RefCheck 0.3.0：PASS，36 项检查，0 个不匹配，0 个未找到。</strong>SIX1 c.1→c.2 的故意偏移被判定为 <code>marker_frame</code>，退出码为 1。M1V 仅为起始密码子坐标锚点，不是生物学变异。</li>' +
+    '<ul><li><strong>每个 DAG 都运行真正的 RefCheck 0.3.1：PASS，36 项检查，0 个不匹配，0 个未找到。</strong>SIX1 c.1→c.2 的故意偏移被判定为 <code>marker_frame</code>，退出码为 1。M1V 仅为起始密码子坐标锚点，不是生物学变异。</li>' +
     '<li>构建器可复现 10 个输出，并另行检查 4 个 CDS、5 个 CDS 区段和固定蛋白翻译。两次只读输入 DAG 验证 16 个场景、128 个状态和 66 个字节一致的 JSON/HTML 文件，包括 <code>results/qc/refcheck.json</code>。</li>' +
-    '<li>AMD64 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00060">CAPS-2026-00060</a> 为 active，cloud-amd64 已验证。发布后按 digest 和 immutable 标签 <code>caps-2026-00060</code> 拉取，并再次通过相同的 RefCheck/离线验证。未构建 ARM64。</li>' +
+    '<li>AMD64 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00114">CAPS-2026-00114</a> 为 active，cloud-amd64 已验证。发布后按 digest 和 immutable 标签 <code>caps-2026-00114</code> 拉取，并再次通过相同的 RefCheck/离线验证。未构建 ARM64。</li>' +
     '<li>四个开放基因组通过 SHA256 和 8/8 精确 TEF1/RPB2 坐标检查；修正两个负链 TEF1 条形码后重新运行完整 DAG。</li></ul>' +
     '<h2>开放组装不是实际 WGS</h2>' +
     '<p>Fol4287 的 SIX1/SIX2/SIX3 全部精确比对，SIX4 无比对。Foc TR4 仅有部分 SIX1（coverage 0.1905）和部分/发散 SIX4（coverage 0.8676、identity 0.9462），因此不赋予兼容谱。Fo47 和 <em>F. verticillioides</em> 无受支持的 SIX 比对，但这不证明基因缺失。</p>' +
@@ -7876,7 +7876,7 @@
       ['<strong>AMD64 Docker</strong>', '镜像已发布；按 digest/immutable 标签拉取及重复完整离线验证均已通过'],
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '开发中：尚未在 Jetson 构建 ARM64 镜像'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '开发中'],
-      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00069">CAPS-2026-00069</a>：active，cloud-amd64 verified']
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00113">CAPS-2026-00113</a>：0.1.1 版，active，cloud-amd64 verified；0.1.0（CAPS-2026-00069）已被取代']
     ]) +
     '<h2>目标矩阵</h2>' +
     tbl(['目标', '必需的固定位点'], [
@@ -7888,7 +7888,7 @@
     '<h2>判定规则</h2>' +
     '<p>阈值为 aligned query ≥80、identity ≥0.75、score margin ≥4、至少 10 票、获胜比例 ≥0.60、票差 ≥0.20。若两个最佳位点的分差更小，则丢弃该 read，避免同源 cox1/cox2 重复投票。PYTHIUM_TARGET_SUPPORTED_RUO 要求恰好一个目标在所有必需位点均为 PASS。数据不足为 INSUFFICIENT_DATA；混合、冲突或非目标信号为 SPECIES_REVIEW_REQUIRED。</p>' +
     '<h2>RefCheck 与重复性</h2>' +
-    '<ul><li><strong>每个 DAG 都运行真正的 RefCheck 0.3.0：58 条记录、80 项检查 PASS，0 个不匹配，0 个未找到。</strong>错写 KJ755135.1 的碱基会以退出码 1 被拒绝。</li>' +
+    '<ul><li><strong>每个 DAG 都运行真正的 RefCheck 0.3.1：58 条记录、80 项检查 PASS，0 个不匹配，0 个未找到。</strong>错写 KJ755135.1 的碱基会以退出码 1 被拒绝。</li>' +
     '<li>codon_start=1 时检查第一个注释蛋白残基；codon_start=2/3 的部分 CDS 仅进行碱基坐标检查。</li>' +
     '<li>两次完整只读输入 DAG 验证 21 个场景、312 个状态和 65 个字节一致的文件。</li></ul>' +
     '<h2>真实阳性对照</h2>' +
@@ -7923,7 +7923,7 @@
       ['<strong>AMD64 Docker</strong>', '镜像已发布；按 digest/immutable 标签拉取及重复完整离线验证均已通过'],
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '开发中：尚未在 Jetson 构建 ARM64 镜像'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '开发中'],
-      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00065">CAPS-2026-00065</a>：active，cloud-amd64 verified']
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00116">CAPS-2026-00116</a>：0.1.1 版，active，cloud-amd64 verified；0.1.0（CAPS-2026-00065）已被取代']
     ]) +
     '<h2>物种面板</h2>' +
     '<p>面板包含七组共 29 个固定 GenBank 参考序列，使用 cox1、ITS、ypt1 和 β-tub。<code>P_VITICOLA_RESEARCH_PASS</code> 要求四个位点均支持葡萄生单轴霉：至少 10 票、获胜比例 ≥0.60、票差 ≥0.20。数据不足为 NO-CALL；混合或冲突为 SPECIES_REVIEW_REQUIRED。固定的葡萄序列仅作基质对照，不判定进化枝。</p>' +
@@ -7937,7 +7937,7 @@
     '<p>cytb 使用 <code>DQ459459.1</code>、CDS 819..1973 和蛋白 <code>ABF29492.1</code>。CesA3 使用 <code>GQ258975.1</code>、CDS join(1..143,244..3550)、相位 0,1 和蛋白 <code>ADD84672.1</code>。仅统计同一 read 内的完整密码子，MAPQ ≥20、BaseQ ≥10、最低深度 30。ALT 要求至少 10 个精确观察且比例 ≥0.80；MIX 依据比例 ≥0.20 的支持性完整密码子。不完整 reads 仅作为 QC，不会单独造成 MIX。其他密码子为 OTHER。</p>' +
     '<p>插入要求精确 CIGAR 和至少 20 bp 侧翼，并固定重复区域中的序列等价表示。<strong>这不是 EC50、田间表型或杀菌剂建议。</strong>REF/NOT_DETECTED 不证明等位基因缺失。</p>' +
     '<h2>验证与公开数据</h2>' +
-    '<ul><li><strong>每个 DAG 都运行真正的 RefCheck 0.3.0：PASS，60 项检查，0 个不匹配，0 个未找到。</strong>故意将 G143A 的 GGT/G 错写为 TTT/F 会被拒绝，退出码为 1。</li>' +
+    '<ul><li><strong>每个 DAG 都运行真正的 RefCheck 0.3.1：PASS，60 项检查，0 个不匹配，0 个未找到。</strong>故意将 G143A 的 GGT/G 错写为 TTT/F 会被拒绝，退出码为 1。</li>' +
     '<li>两次 WGS 和两次扩增子只读输入 DAG 验证 32 个 WGS 场景、726 个状态和 202 个字节一致的文件。G1105W 和插入使用独立的 read 级对照。</li></ul>' +
     '<p>五个公开 ONT 扩增子在不改变阈值的情况下运行。CONI-P6 得到 <strong>G143A ALT，AF 0.908207</strong>，文献为 94%；CONI-P2 保持阴性。CONI-P1/P5/P9 的 DE AF 分别为 0.138519/0.220959/0.254286，而文献 BLAST 为 48%/81%/95%。精确 CIGAR 在这些旧 ONT reads 上低估频率，因此不声称定量一致性。</p>' +
     '<p>WGS Pv4135（<code>SRR21604463</code>，合并后 13,616,446 条 150-bp reads）因 ITS AMBIGUOUS 得到 SPECIES_REVIEW_REQUIRED；所有标记和插入均为 NO-CALL。这是物种冲突对照，不证明等位基因缺失。输入 SHA256 和完整结果见 <code>public_controls.json</code>。</p>' +
@@ -7968,7 +7968,7 @@
       ['<strong>AMD64 Docker</strong>', '两个镜像均已发布到 Harbor；已按 digest 拉取并重复 network=none/只读输入验证'],
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '开发中：尚未在 Jetson 构建 ARM64 镜像'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '开发中'],
-      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00071">CAPS-2026-00071</a> P. halstedii 与 <a href="https://caps.onsiteseq.io/CAPS-2026-00072">CAPS-2026-00072</a> P. destructor；均为 active，cloud-amd64 verified']
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00117">CAPS-2026-00117</a> P. halstedii 与 <a href="https://caps.onsiteseq.io/CAPS-2026-00119">CAPS-2026-00119</a> P. destructor；均为 active，cloud-amd64 verified']
     ]) +
     '<h2>两套独立参考序列</h2>' +
     tbl(['包', '必需的固定位点'], [
@@ -7979,7 +7979,7 @@
     '<h2>规则与对照</h2>' +
     '<p>每个包包含 36 个固定 FASTA/GenBank 记录，涵盖两个目标、近缘卵菌、Botrytis 和宿主对照。每条 read 先按 alignment score 选择一个最佳位点；位点间分差低于 4 时丢弃，以避免同源 cox1/cox2 重复投票。随后比较物种组：至少 10 票、获胜比例 ≥0.60、票差 ≥0.20。只有四个必需位点均支持目标时才返回 SPECIES_SUPPORTED_RUO；数据不足为 INSUFFICIENT_DATA，混合或冲突为 SPECIES_REVIEW_REQUIRED。</p>' +
     '<h2>RefCheck 与重复性</h2>' +
-    '<ul><li><strong>每个 DAG 都运行真正的 RefCheck 0.3.0：36 条记录、51 项检查 PASS，0 个不匹配，0 个未找到。</strong>故意错写的坐标以退出码 1 被拒绝。</li>' +
+    '<ul><li><strong>每个 DAG 都运行真正的 RefCheck 0.3.1：36 条记录、51 项检查 PASS，0 个不匹配，0 个未找到。</strong>故意错写的坐标以退出码 1 被拒绝。</li>' +
     '<li>codon_start=1 时还检查第一个注释蛋白残基；codon_start=2/3 的部分 CDS 仅进行碱基坐标检查。</li>' +
     '<li>每个包两次完整只读输入 DAG 验证 14 个场景、336 个状态和 44 个字节一致的文件。</li></ul>' +
     '<h2>公开数据</h2>' +
@@ -10371,7 +10371,7 @@
     '<h2>Six modes</h2><p>markers: FASTA/GFF3/TSV, CDS, phases, numbering and single-base codon edits. genome: explicit bases on one contig, optionally GenBank for residues. who: supported WHO HGVS/VCF assertions, not arbitrary VCF. protein: versioned, hashed protein residue claims. integrity: snapshot bytes, not biological assertions. demo: three Alternaria cases with expected PASS/MISMATCH/INCOMPLETE.</p>' +
     '<h2>What 0.3.1 added</h2><p>«The named gene is absent from the annotation», «the annotation carries no /gene= at all» and «no annotation was supplied» are different statements, and until 0.3.1 all three came back as one not_found reading as gene absence, so a missing qualifier looked like a missing gene. Every finding now carries a reason column, and summary.json carries n_named_cds, the number of named CDS. Matching through /product= stays off: a product name is not a gene name, and under an explicit --match-product a hit is marked matched_by_product. Verdicts did not change on any control or example: a reason explains a not_found, it does not turn one into a pass. An absent gene record still says nothing about the organism.</p>' +
     '<h2>Inputs and results</h2><p>refcheck.json declares mode, provenance, conventions, relative files and SHA-256. Symlinks, extra files, escaping paths and changed hashes are rejected. Empty normal input is not a demo. Outputs include archive/refcheck.html, summary.json, raw reports, commands, assertion inventory and evidence hashes. Strict scoped PASS requires a nonempty supported supplied scope; missing or unsupported checks yield INCOMPLETE, contradictions MISMATCH. Input/execution errors are separate. Raw CLI PASS may coexist with unsupported findings and is preserved, not substituted for the wrapper result.</p>' +
-    '<h2>Availability</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00108">CAPS-2026-00108</a>, version 0.3.1, cloud-amd64, offline acceptance and end-to-end runs passed. <a href="https://cloud.onsiteseq.io/pipelines">Run in Cloud</a>. The previous <a href="https://caps.onsiteseq.io/CAPS-2026-00055">CAPS-2026-00055</a> / 0.3.0 is marked superseded in the registry; the OnSiteSeq pathogen packs still take the checker from it, so where a pack says «RefCheck 0.3.0» that matches its image. No separate Edge/Desktop build. Full instructions are on the capsule page. Profile: 2 vCPU, 4 GB RAM, 10 GB disk, reflecting provider constraints rather than measured workload requirements. Legacy CAPS-2026-00039 is a different CIViC/BRCA/MAVISp replay.</p>' +
+    '<h2>Availability</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00108">CAPS-2026-00108</a>, version 0.3.1, cloud-amd64, offline acceptance and end-to-end runs passed. <a href="https://cloud.onsiteseq.io/pipelines">Run in Cloud</a>. The previous <a href="https://caps.onsiteseq.io/CAPS-2026-00055">CAPS-2026-00055</a> / 0.3.0 is marked superseded in the registry but remains available: it is the release described by the Zenodo archive and the submitted manuscript. Pathogen packs move to 0.3.1 as they are re-released — eight <code>onsiteseq_agro</code> capsules (ASFV, HLB, Pythium, Fusarium oxysporum, Phytophthora sojae, Plasmopara viticola, P. halstedii, Peronospora destructor) were re-released as 0.1.1 on 15 December 2026 and take the checker from 00108; the rest still take it from 00055, so where such a pack says «RefCheck 0.3.0» that matches its image. The re-release changed no verdict: 0.3.1 only added the <code>reason</code> column and the <code>n_named_cds</code> counter to the report. No separate Edge/Desktop build. Full instructions are on the capsule page. Profile: 2 vCPU, 4 GB RAM, 10 GB disk, reflecting provider constraints rather than measured workload requirements. Legacy CAPS-2026-00039 is a different CIViC/BRCA/MAVISp replay.</p>' +
     '<h2>Checks and limits</h2><p>80 local Python tests and the Lean audit; two full network-disabled image checks, each with 25 wrapper scenarios and the 8 gene-lookup-reason scenarios run against the packaged binary, then nine pairs of repeated mode/control runs with byte-identical stable outputs. Six end-to-end Cloud runs from the pinned image: markers PASS 9/9; the same fixture with H277Y shifted to H278Y MISMATCH on the marker number; two genome cases INCOMPLETE with reasons gene_absent_from_annotation (n_named_cds 1) and annotation_lacks_gene_qualifier (n_named_cds 0); demo PASS with its three expected outcomes; and the demo parameter requested over a non-empty input INVALID_INPUT, because a demonstration never replaces user files. Every scientific output was byte-identical to local runs of the same inputs on another machine; only the provenance block of evidence.json and what embeds it differs. Both genome cases run on a synthetic nine-base reference: they exercise the lookup, not an organism. Technical acceptance, not independent phenotypic or clinical validation. Parsers, wrapper, aggregation, skill, annotations and alignments are not proved as a whole. Missing CDS annotation is not gene absence; reference match is not wild type. No treatment, catalogue-completeness or literature-truth inference. Hashes bind bytes, not authenticity. Research use only.</p>';
   ZH['/refcheck/'] =
     '<h1>RefCheck：目录与参考序列一致性检查</h1><p>RefCheck 0.3.1 将明确的目录断言与准确的参考序列和注释进行比较。部分比较函数已在 Lean 4 中证明；不预测表型，也不证明目录的生物学真实性。</p>' +
@@ -10379,7 +10379,7 @@
     '<h2>六种模式</h2><p>markers：FASTA/GFF3/TSV、CDS、相位、编号和单碱基密码子变化。genome：单个 contig 的明确碱基断言，可选 GenBank 检查残基。who：支持的 WHO HGVS/VCF 断言，不是任意 VCF。protein：指定版本与哈希的蛋白残基。integrity：快照字节，不是生物断言。demo：三个 Alternaria 对照，预期 PASS/MISMATCH/INCOMPLETE。</p>' +
     '<h2>0.3.1 新增的内容</h2><p>「注释中没有该命名基因」、「注释中根本没有 /gene=」和「未提交注释」是三个不同的论断；在 0.3.1 之前它们都返回同一个 not_found，文字读起来像是基因缺失，于是缺少限定符被当成缺少基因。现在每条发现都带 reason 列，summary.json 带 n_named_cds（命名 CDS 数）。按 /product= 匹配仍默认关闭：产物名不是基因名，显式使用 --match-product 时命中会标记为 matched_by_product。所有对照和示例的结论均未改变：原因只是解释 not_found，不会把它变成 PASS。没有基因记录仍然不能说明生物体本身。</p>' +
     '<h2>输入与结果</h2><p>refcheck.json 声明模式、来源、约定、相对路径和 SHA-256。拒绝符号链接、额外文件、越界路径和哈希不符。普通空输入不会自动演示。输出包括 archive/refcheck.html、summary.json、原始报告、命令、断言清单和证据哈希。严格的范围内 PASS 要求输入范围非空且受支持；缺失或不支持返回 INCOMPLETE，矛盾返回 MISMATCH，输入和执行错误单独处理。原始 CLI 可能在含 unsupported 时返回 PASS；原始报告保留，不代替包装层结论。</p>' +
-    '<h2>可用性</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00108">CAPS-2026-00108</a>，版本 0.3.1，cloud-amd64，已通过断网验收和端到端运行。上一版 <a href="https://caps.onsiteseq.io/CAPS-2026-00055">CAPS-2026-00055</a> / 0.3.0 在登记处标为已被替代；OnSiteSeq 病原体包目前仍从它取用校验模块，因此包说明里写「RefCheck 0.3.0」与其镜像一致。<a href="https://cloud.onsiteseq.io/pipelines">在 Cloud 运行</a>。无独立 Edge/Desktop 构建，完整输入说明见胶囊页面。管理员配置为 2 vCPU、4 GB 内存、10 GB 磁盘，是提供商限制下的配置，不是工作负载测量。旧 CAPS-2026-00039 是不同的 CIViC/BRCA/MAVISp 重放。</p>' +
+    '<h2>可用性</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00108">CAPS-2026-00108</a>，版本 0.3.1，cloud-amd64，已通过断网验收和端到端运行。上一版 <a href="https://caps.onsiteseq.io/CAPS-2026-00055">CAPS-2026-00055</a> / 0.3.0 在登记处标为已被替代，但仍可访问：Zenodo 存档与已投稿的论文描述的正是该版本。病原体包随重新发布逐步转向 0.3.1——<code>onsiteseq_agro</code> 的八个胶囊（ASFV、HLB、Pythium、Fusarium oxysporum、Phytophthora sojae、Plasmopara viticola、P. halstedii、Peronospora destructor）已于 2026 年 12 月 15 日以 0.1.1 重新发布，从 00108 取用校验模块；其余仍从 00055 取用，因此这些包说明里写「RefCheck 0.3.0」与其镜像一致。重新发布未改变任何判定：0.3.1 只是在报告中新增了 <code>reason</code> 列和 <code>n_named_cds</code> 计数。<a href="https://cloud.onsiteseq.io/pipelines">在 Cloud 运行</a>。无独立 Edge/Desktop 构建，完整输入说明见胶囊页面。管理员配置为 2 vCPU、4 GB 内存、10 GB 磁盘，是提供商限制下的配置，不是工作负载测量。旧 CAPS-2026-00039 是不同的 CIViC/BRCA/MAVISp 重放。</p>' +
     '<h2>检查与限制</h2><p>80 项本地 Python 测试和 Lean 审计；镜像两次断网完整检查，每次在打包后的二进制上运行 25 个包装层场景和 8 个基因查找原因场景，然后是九对重复模式/对照，稳定输出逐字节一致。从固定镜像出发的六次 Cloud 端到端运行：markers PASS 9/9；同一固定样本将 H277Y 改为 H278Y 则在标记编号上 MISMATCH；两个基因组案例返回 INCOMPLETE，原因分别为 gene_absent_from_annotation（n_named_cds 为 1）和 annotation_lacks_gene_qualifier（n_named_cds 为 0）；demo 以三个预期结果 PASS；在非空输入上请求 demo 参数则返回 INVALID_INPUT，因为演示不会替换用户文件。所有科学输出与另一台机器上相同输入的本地运行逐字节一致，仅 evidence.json 的来源块及其嵌入位置不同。两个基因组案例使用长九个碱基的合成参考：它们检验的是查找，而不是生物体。这是技术验收，不是独立表型或临床验证。解析器、包装层、汇总、skill、注释和比对未被整体证明。注释缺 CDS 不等于基因缺失，与参考一致不等于野生型。不推断治疗、目录完整性或文献真实性。哈希固定字节，不证明来源真实性。仅供研究。</p>';
 
   EN['/taxa-screen/'] =
@@ -10516,7 +10516,7 @@
       'sfts':         ['SFTS (Dabie bandavirus)', 'On-site mNGS for severe fever with thrombocytopenia syndrome — L/M/S segment analysis and differential diagnosis of haemorrhagic fevers in endemic areas'],
       'thalassemia':  ['Thalassemia (HBA/HBB)', 'One assay instead of gap-PCR + MLPA + Sanger: α-cluster deletions, HBB mutations and cis/trans phasing on long reads — carrier couple screening and prenatal diagnosis'],
       'magnaporthe':  ['Rice Blast (Magnaporthe oryzae)', 'The most devastating rice disease — race and Avr-effector monitoring, Triticum pathotype (wheat blast), fungicide sensitivity'],
-      'hlb': ['Citrus Huanglongbing (HLB)', 'Citrus greening — four-locus CLas/CLaf/CLam research panel with RefCheck and a real CLas control; CAPS-2026-00073, cloud-amd64 verified'],
+      'hlb': ['Citrus Huanglongbing (HLB)', 'Citrus greening — four-locus CLas/CLaf/CLam research panel with RefCheck and a real CLas control; CAPS-2026-00112, cloud-amd64 verified'],
       'sarscov2':     ['Coronavirus SARS-CoV-2', 'Variant (subtype) and antiviral drug resistance determination'],
       'helicobacter': ['Helicobacter pylori', 'Resistance and virulence profile (cagA/vacA) of H. pylori from a biopsy in one day — for personalised eradication therapy'],
       'plasmodium': ['Malaria', 'P. falciparum resistance profiling (artemisinin and ACT partner drugs), species identification and hrp2/hrp3 deletion detection — verification of imported cases'],
@@ -10543,9 +10543,9 @@
       'fusarium-graminearum': ['Fusarium Head Blight (Fusarium graminearum)', 'Head blight of wheat and barley — TRI genetic chemotype and resistance markers under verification'],
       'alternaria-solani': ['Early Blight (Alternaria solani)', 'SDHI alleles and structural GI/GII cytb F129L — AMD64 capsule CAPS-2026-00057, active and cloud-amd64 verified; real GI ONT and GII WT/TTA/CTC controls; Jetson ARM64 ahead'],
       'botrytis-cinerea': ['Grey Mould (Botrytis cinerea)', '17 nuclear markers plus cytb G143A with intron and heteroplasmy — AMD64 RUO capsule CAPS-2026-00045, active and cloud-amd64 verified; Jetson ARM64 ahead'],
-      'pythium': ['Pythium/Globisporangium rots', 'Three target species with RefCheck and real positive controls — AMD64 capsule CAPS-2026-00069, active and cloud-amd64 verified; Jetson ARM64 ahead'],
-      'plasmopara-viticola': ['Grape Downy Mildew (Plasmopara viticola)', 'Species panel, cytb QoI/QiI/QoSI and CesA3 CAA with RefCheck — AMD64 capsule CAPS-2026-00065, active and cloud-amd64 verified; Jetson ARM64 ahead'],
-      'peronospora': ['Sunflower and Onion Downy Mildew', 'Two independent CAPS-2026-00071/00072 RUO capsules with RefCheck and conservative real controls; Cloud AMD64 verified, independent targeted positive controls and ARM64 remain ahead'],
+      'pythium': ['Pythium/Globisporangium rots', 'Three target species with RefCheck and real positive controls — AMD64 capsule CAPS-2026-00113, active and cloud-amd64 verified; Jetson ARM64 ahead'],
+      'plasmopara-viticola': ['Grape Downy Mildew (Plasmopara viticola)', 'Species panel, cytb QoI/QiI/QoSI and CesA3 CAA with RefCheck — AMD64 capsule CAPS-2026-00116, active and cloud-amd64 verified; Jetson ARM64 ahead'],
+      'peronospora': ['Sunflower and Onion Downy Mildew', 'Two independent CAPS-2026-00117/00072 RUO capsules with RefCheck and conservative real controls; Cloud AMD64 verified, independent targeted positive controls and ARM64 remain ahead'],
     },
     footer: {
       'normativ': 'Want to learn about legislation supporting innovation and personalised medicine?',
@@ -10608,7 +10608,7 @@
       'sfts': ['发热伴血小板减少综合征 (SFTS)', '现场 mNGS 检测发热伴血小板减少综合征 — L/M/S 节段分析与流行区出血热鉴别诊断'],
       'thalassemia': ['地中海贫血 (HBA/HBB)', '一次检测替代 gap-PCR + MLPA + Sanger:α-簇缺失、HBB 突变与长读长顺/反式定相 — 携带者夫妇筛查与产前诊断'],
       'magnaporthe': ['稻瘟病 (Magnaporthe oryzae)', '最具破坏性的水稻病害 — 生理小种与 Avr 效应蛋白监测、Triticum 致病型(小麦瘟病)、杀菌剂敏感性'],
-      'hlb': ['柑橘黄龙病 (HLB)', '柑橘"青果病" — 基于四个位点的 CLas/CLaf/CLam 研究性面板,含 RefCheck 与真实 CLas 对照;CAPS-2026-00073,cloud-amd64 已验证'],
+      'hlb': ['柑橘黄龙病 (HLB)', '柑橘"青果病" — 基于四个位点的 CLas/CLaf/CLam 研究性面板,含 RefCheck 与真实 CLas 对照;CAPS-2026-00112,cloud-amd64 已验证'],
       'tuberculosis': ['结核病', '结核分枝杆菌耐药性与谱系(基因型)鉴定。云端胶囊 CAPS-2026-00005。'],
       'helicobacter': ['幽门螺杆菌 (H. pylori)', '基于基因组的耐药与毒力谱分析,用于个体化根除治疗'],
       'plasmodium': ['疟疾', '恶性疟原虫 (P. falciparum) 耐药谱（青蒿素及 ACT 联合疗法中的配套药物）、物种鉴定和 hrp2/hrp3 缺失检测 — 输入性病例核验'],
@@ -10686,9 +10686,9 @@
       'fusarium-graminearum': ['小麦赤霉病(禾谷镰刀菌)', '小麦和大麦赤霉病 — TRI 遗传化学型与待验证的抗性标志物'],
       'alternaria-solani': ['早疫病(茄链格孢)', 'SDHI 等位基因与 GI/GII 结构性 cytb F129L — AMD64 胶囊 CAPS-2026-00057,active 且 cloud-amd64 verified;真实 GI ONT 和 GII WT/TTA/CTC 对照;Jetson ARM64 待构建'],
       'botrytis-cinerea': ['灰霉病(灰葡萄孢)', '17 个核基因标志物及 cytb G143A,含内含子和异质性分析 — AMD64 RUO 胶囊 CAPS-2026-00045,active 且 cloud-amd64 已验证;Jetson ARM64 待构建'],
-      'pythium': ['Pythium/Globisporangium 根腐病', '三个目标物种，含 RefCheck 和真实阳性对照 — AMD64 胶囊 CAPS-2026-00069，active 且 cloud-amd64 verified；Jetson ARM64 待构建'],
-      'plasmopara-viticola': ['葡萄霜霉病(葡萄生单轴霉)', '物种面板、cytb QoI/QiI/QoSI 和 CesA3 CAA，含 RefCheck — AMD64 胶囊 CAPS-2026-00065，active 且 cloud-amd64 verified；Jetson ARM64 待构建'],
-      'peronospora': ['向日葵和洋葱霜霉病', '两个独立 RUO 胶囊 CAPS-2026-00071/00072，含 RefCheck 和保守真实对照；云端 AMD64 已验证，独立靶向阳性对照与 ARM64 待完成'],
+      'pythium': ['Pythium/Globisporangium 根腐病', '三个目标物种，含 RefCheck 和真实阳性对照 — AMD64 胶囊 CAPS-2026-00113，active 且 cloud-amd64 verified；Jetson ARM64 待构建'],
+      'plasmopara-viticola': ['葡萄霜霉病(葡萄生单轴霉)', '物种面板、cytb QoI/QiI/QoSI 和 CesA3 CAA，含 RefCheck — AMD64 胶囊 CAPS-2026-00116，active 且 cloud-amd64 verified；Jetson ARM64 待构建'],
+      'peronospora': ['向日葵和洋葱霜霉病', '两个独立 RUO 胶囊 CAPS-2026-00117/00072，含 RefCheck 和保守真实对照；云端 AMD64 已验证，独立靶向阳性对照与 ARM64 待完成'],
       'edge': ['OnSiteSeq Edge(现场测序一体机)', '自主软硬件一体化系统。在样本采集现场和偏远地区测序,仅供研究使用 (RUO)。arm64 架构,Nvidia Jetson AGX GPU。'],
       'agro': ['OnSiteSeq Agro(农业版)', '用于植物与农业病原体研究的 Edge 农业配置。11 个方向已发布 AMD64 胶囊;新面板的 ARM64 构建与独立田间验证待完成。仅供研究使用 (RUO)。'],
       'desktop': ['OnSiteSeq Desktop(研究工作站)', '面向研究人员或实验室工作站的 Cockpit 流程管理系统。可独立运行,也可与 Edge 配套使用。x86 架构。'],

@@ -33,7 +33,7 @@ permalink: /hlb/
 | **AMD64 Docker** | Образ опубликован; pull по digest и полный offline-verify пройдены |
 | **OnSiteSeq Cockpit Edge** | В разработке: ARM64-образ на Jetson не собран |
 | **OnSiteSeq Cockpit Desktop** | В разработке |
-| **OnSiteSeq Cloud / Caps** | **[CAPS-2026-00073](https://caps.onsiteseq.io/CAPS-2026-00073), active, cloud-amd64: verified** |
+| **OnSiteSeq Cloud / Caps** | **[CAPS-2026-00112](https://caps.onsiteseq.io/CAPS-2026-00112), 0.1.1, active, cloud-amd64: verified**; 0.1.0 — [CAPS-2026-00073](https://caps.onsiteseq.io/CAPS-2026-00073), superseded |
 
 ## Целевая матрица
 
@@ -55,7 +55,7 @@ permalink: /hlb/
 
 ## RefCheck и повторяемость
 
-* **Настоящий RefCheck 0.3.0 встроен в DAG: PASS по 22 записям, 41 проверка, 0 mismatch, 0 not_found.** Намеренно неверный нуклеотид `CLas__dnaA` отклоняется с кодом 1.
+* **Настоящий RefCheck 0.3.1 встроен в DAG: PASS по 22 записям, 41 проверка, 0 mismatch, 0 not_found.** Намеренно неверный нуклеотид `CLas__dnaA` отклоняется с кодом 1.
 * Для 19 полноценных CDS проверяются нуклеотид и первый аннотированный остаток. Для frameshifted-псевдогена `lysS` у L. crescens и двух частичных/некодирующих хозяйских контролей проверяется только нуклеотид.
 * RefCheck помог обнаружить двойное reverse-complement при нормализации CDS. Локальные координаты и coding orientation исправлены; исходная локация сохранена в provenance. Gate выполняется заново, а не обходится.
 * Два полных DAG с read-only входом подтверждают **14 сценариев, 232 состояния и 44 побайтово совпадающих файла**: три цели, цель с хозяйским фоном, CLso, L. crescens, оба хозяина, низкая глубина, частичная панель, случайный вход, две смеси и конфликт локусов.

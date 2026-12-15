@@ -16,7 +16,7 @@ permalink: /fusarium-oxysporum/
 
 *Fusarium oxysporum* species complex (FOSC) включает множество специализированных форм. Гены эффекторов **Secreted in Xylem (SIX)** информативны для исследования *F. oxysporum* f. sp. *lycopersici* (FOL), но их сочетание само по себе не доказывает форму, расу или способность вызвать увядание томата.
 
-В `onsiteseq_agro` реализован отдельный RUO-прототип версии 0.1.0 с референсом Fol4287 `GCF_000149955.1` и независимым SIX4-референсом `AM234064.2`.
+В `onsiteseq_agro` реализован отдельный RUO-прототип версии 0.1.1 с референсом Fol4287 `GCF_000149955.1` и независимым SIX4-референсом `AM234064.2`.
 
 * **На входе:** `data/raw/SRA/<образец>.fastq.gz`, ДНК грибного изолята. По умолчанию используется `map-ont`.
 * **На выходе:** раздельные статусы видового контроля, четырёх SIX-локусов и FOL-совместимого профиля в JSON; HTML — в `results/archive/`.
@@ -32,9 +32,9 @@ permalink: /fusarium-oxysporum/
 | **AMD64 Docker** | Образ опубликован; pull по digest/immutable-тегу и полный offline-verify пройдены |
 | **OnSiteSeq Cockpit Edge** | В разработке: ARM64-образ на Jetson не собран |
 | **OnSiteSeq Cockpit Desktop** | В разработке |
-| **OnSiteSeq Cloud / Caps** | **[CAPS-2026-00060](https://caps.onsiteseq.io/CAPS-2026-00060), active, cloud-amd64: verified** |
+| **OnSiteSeq Cloud / Caps** | **[CAPS-2026-00114](https://caps.onsiteseq.io/CAPS-2026-00114), 0.1.1, active, cloud-amd64: verified**; 0.1.0 — [CAPS-2026-00060](https://caps.onsiteseq.io/CAPS-2026-00060), superseded |
 
-## Панель версии 0.1.0
+## Панель версии 0.1.1
 
 | Мишень | Закреплённый референс | Роль |
 | :--- | :--- | :--- |
@@ -59,10 +59,10 @@ SIX5 и автоматическая дифференциация race 1/2/3 в 
 
 ## Проверка референсов и логики
 
-* **Настоящий RefCheck 0.3.0 выполняется правилом каждого DAG: PASS, 36 проверок, 0 mismatch, 0 not_found.** Сдвиг SIX1 c.1→c.2 отклоняется как `marker_frame` с кодом 1; технические M1V-якоря не являются биологическими маркерами.
+* **Настоящий RefCheck 0.3.1 выполняется правилом каждого DAG: PASS, 36 проверок, 0 mismatch, 0 not_found.** Сдвиг SIX1 c.1→c.2 отклоняется как `marker_frame` с кодом 1; технические M1V-якоря не являются биологическими маркерами.
 * Builder побайтово воспроизводит 10 выходов и дополнительно проверяет 4 CDS, 5 CDS-сегментов и трансляции против pinned proteins.
 * Два полных verify-прогона с read-only входом дают 16 сценариев, 128 состояний и 66 побайтово совпадающих файлов, включая `results/qc/refcheck.json`.
-* AMD64-капсула [CAPS-2026-00060](https://caps.onsiteseq.io/CAPS-2026-00060), `active`, `cloud-amd64: verified`; образ закреплён как `harbor.onsiteseq.io/onsiteseq_pipelines/onsiteseq_agro_fusarium_oxysporum@sha256:84bd4b4b7531e4434cccf81b3cd8096a24fbac46961ccaf51a37434ca69b3ff7`, immutable-тег `caps-2026-00060`. После публикации pull по digest/immutable-тегу и повторный verify с RefCheck прошли при `network=none`.
+* AMD64-капсула [CAPS-2026-00114](https://caps.onsiteseq.io/CAPS-2026-00114), `active`, `cloud-amd64: verified`; образ закреплён как `harbor.onsiteseq.io/onsiteseq_pipelines/onsiteseq_agro_fusarium_oxysporum@sha256:aa070a79c44d5b937fa2b8bb41deda3008669fa57f710a5f9088aa5ef7283ec7`, immutable-тег `caps-2026-00114`. После публикации pull по digest/immutable-тегу и повторный verify с RefCheck прошли при `network=none`.
 * Контроли включают полный профиль, отсутствие SIX4, одиночные маркеры, частичный и расходящийся локус, низкую глубину, случайный вход, родственные виды и смешанный/неоднозначный видовой контроль.
 * Внешняя проверка четырёх открытых геномов подтверждает SHA256 и 8/8 точных TEF1/RPB2-координат. При ней исправлены ориентации двух минус-цепочечных TEF1-баркодов, после чего весь DAG повторно пройден.
 
