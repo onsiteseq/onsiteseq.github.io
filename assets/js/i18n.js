@@ -4152,7 +4152,7 @@
     '<h3>Profile <code>mechanism</code></h3>' +
     '<ul><li>A route of 2 to 64 nodes without repeats, and exactly one link per step;</li>' +
     '<li>The species and model behind every node;</li>' +
-    '<li>Admissible evidence pairs drawn only from the vocabulary <a href="https://caps.onsiteseq.io/CAPS-2026-00128">mechanism.chain</a> accepts;</li>' +
+    '<li>Admissible evidence pairs drawn only from the vocabulary <a href="https://caps.onsiteseq.io/CAPS-2026-00132">mechanism.chain</a> accepts;</li>' +
     '<li><strong>Species change.</strong> A step that changes species must be declared as a cross-species transfer, and a link declared as one must actually change species. The requirement cannot be switched off;</li>' +
     '<li><strong>The predicted composition.</strong> mechanism.chain composes a chain by the <em>parity</em> of inhibitory steps, not by their majority: one decreasing step flips the whole composition. The capsule recomputes it from the declared directions and refuses when it disagrees with the prediction.</li></ul>' +
     '<p>Both gates come from a campaign we ran ourselves: a route that stepped from human cell lines to mouse with no transfer link, and per-link directions chosen <em>after</em> the abstracts had been read. A campaign that declares no directions has predicted nothing.</p>' +
@@ -4185,7 +4185,7 @@
     '<h3>模式 <code>mechanism</code></h3>' +
     '<ul><li>由 2 至 64 个不重复节点组成的路径，每一步恰好一条连边；</li>' +
     '<li>每个节点背后的物种与模型；</li>' +
-    '<li>可接受的证据类型只能取自 <a href="https://caps.onsiteseq.io/CAPS-2026-00128">mechanism.chain</a> 所接受的词表；</li>' +
+    '<li>可接受的证据类型只能取自 <a href="https://caps.onsiteseq.io/CAPS-2026-00132">mechanism.chain</a> 所接受的词表；</li>' +
     '<li><strong>物种变化。</strong>改变物种的那一步必须被声明为跨物种外推，而被如此声明的连边必须确实改变物种。该要求无法关闭；</li>' +
     '<li><strong>所预测的合成方向。</strong>mechanism.chain 按抑制性步骤的<em>奇偶性</em>而非多数来合成整条链：一个「降低」的步骤就会翻转整个合成结果。胶囊会依据所声明的方向重新计算，并在与预测不一致时拒绝。</li></ul>' +
     '<p>这两道闸门都来自我们自己跑过的一次研究：路径从人源细胞系跨到小鼠却没有外推连边，而每条连边的方向是在读过摘要<em>之后</em>才填上的。没有声明方向的研究计划，等于什么也没有预测。</p>' +
@@ -4577,7 +4577,7 @@
     '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00080">Capsule card in the OnSiteSeq Caps registry</a></li>' +
     '<li>📄 <a href="/itc/">Meta-analysis and indirect comparisons (ITC)</a> and <a href="/survival/">survival analysis</a> — sibling capsules in this section</li></ul>';
 
-  /* ── mechanism.chain: a mechanistic claim, link by link (CAPS-2026-00128) ── */
+  /* ── mechanism.chain: a mechanistic claim, link by link (CAPS-2026-00132) ── */
   EN['/mechanism-chain/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
     '<img src="/assets/images/logo/icon_mechanism_chain.svg" alt="A chain of three nodes in which the second link is drawn thin and broken — the weakest link sets the strength of the whole chain; a dashed arc returns to the first node, closing a loop" style="max-height:120px;margin-bottom:1rem">' +
@@ -4597,6 +4597,17 @@
     '<li><strong>Which way the loop adds up.</strong> It is decided by the <strong>parity</strong> of inhibiting steps, not by the majority: one inhibiting step flips the whole loop from self-reinforcing to self-limiting, however many reinforcing steps surround it; two cancel each other.</li>' +
     '<li><strong>Whether it actually amplifies — and that does not follow from the first two.</strong> A loop whose every link is proved both ways and whose sign adds up to reinforcement still settles at a finite level if the gain around the circle is below one. That is a quantitative claim and needs evidence of its own: interrupting the loop, restoring it, or estimating the gain.</li></ol>' +
     '<p>The third refusal is what the profile exists for. Every link proved, the sign reinforcing, no evidence of amplification — the verdict is <code>self_reinforcing_established: false</code> with the reason stated.</p><hr>' +
+    '<h2>🧫 One link, several systems</h2>' +
+    '<p>A link is not always shown by experiments from one place. A removal may have been done in human cell lines and a supply in a mouse. Pool them and the link is handed the top label of the lattice — the very collapse the capsule was written to stop, one level below the chain: neither experiment speaks about the other\u2019s system, and between them they establish no arrow in either.</p>' +
+    '<p>The rule has two steps, and the second is the point. <strong>Within</strong> a system the join is taken: two perturbations in one system do show the link both ways. <strong>Across</strong> systems the join is taken only when a single system already reaches it; otherwise the systems are held to what they agree on.</p>' +
+    '<table><thead><tr><th>What is declared</th><th>What the link carries</th></tr></thead><tbody>' +
+    '<tr><td>Removal in human cells, supply in a mouse</td><td>Association, with the reason named</td></tr>' +
+    '<tr><td>Both perturbations in human cells, an observation in a mouse</td><td>The top label: one system reached it on its own</td></tr>' +
+    '<tr><td>Removal in human cells, a null result in a mouse</td><td>Necessity: a failed experiment elsewhere is not a refutation</td></tr>' +
+    '<tr><td>No system declared at all</td><td>The label is still given, but the run says the question was never asked and waits for a decision</td></tr>' +
+    '</tbody></table>' +
+    '<p>That last row is what the capsule will not do: <strong>guess</strong>. Where the input does not carry the system of each experiment, it does not answer the question silently on the user\u2019s behalf. The same rule governs the evidence of amplification in the loop profile: interrupting a loop in one organism and reconstituting it in another are no more a pair.</p>' +
+    '<p>This was found by <strong>a run on real literature, not by reading the code</strong>: one link carried necessity from human cell lines and sufficiency from a mouse, and the capsule gave it the top label with not a single flag.</p><hr>' +
     '<h2>📜 Is this the chain that was approved</h2>' +
     '<p>Appraising a chain link by link is not enough when the route and the admissible evidence were chosen by someone who had already read the papers. The capsule can therefore hold a chain to the <strong>campaign protocol</strong> that <a href="/review-plan/">review.plan</a> fixes by hash <strong>before the first piece of evidence is read</strong>. The lock file goes into the same input directory, and the capsule checks that this is that very construction: the route fingerprint recomputed from the block, the claim, the route, the nodes and their species, the identity of every link together with its ends, relation, direction and kind, every evidence record against the pairs its own link admits, necessity and sufficiency from one system where the protocol demands it, and the composed direction against the one the campaign predicted.</p>' +
     '<p><strong>Any disagreement refuses the input rather than annotating a verdict.</strong> A chain that is not the approved one has not been appraised under any protocol, and a verdict with a note attached would still read as a protocol-bound verdict. With no protocol the appraisal runs, but it is flagged <code>NO_APPROVED_PROTOCOL</code> and asks a human to decide.</p>' +
@@ -4610,18 +4621,18 @@
     '<li><strong>Treat an empty chain as a complete one.</strong> The lattice would give the top element for an empty minimum; here &laquo;unsupported&raquo; was chosen deliberately.</li></ul><hr>' +
     '<h2>🔬 How it is validated</h2>' +
     '<ul><li><strong>The algebra is proved</strong>, not asserted: the <code>chaincore</code> package in Lean 4 (no mathlib, axioms audited at build time, not one <code>sorry</code>). Link strength is a partial order; necessity and sufficiency are incomparable both ways; their meet is exactly association; a chain is no stronger than any of its links; the sign of a loop is the parity of its inhibiting steps.</li>' +
-    '<li><strong>The engine does not take the algebra on trust:</strong> it passes the labels to a binary built from the proved definition and <strong>refuses on any disagreement</strong>. The cross-check is exhaustive — 156 chains up to length 3 and 127 loops up to length 6, not a handful of examples.</li>' +
-    '<li><strong>Acceptance inside the image, without network:</strong> SHA-256 of the whole context re-checked, the proved binary started, the exhaustive cross-check and 70 tests with no skips; the finished image was run twice with a byte-identical <code>summary.json</code>. Both halves of the protocol check are exercised in the finished image as well: a conforming chain passes and records the protocol, while the same chain with its last route step removed — internally sound on its own — is refused.</li>' +
+    '<li><strong>The engine does not take the algebra on trust:</strong> it passes the labels to a binary built from the proved definition and <strong>refuses on any disagreement</strong>. The cross-check is exhaustive — 156 chains up to length 3, 127 loops up to length 6 and 937 links — every set of experiments one system can report and every combination up to four systems — not a handful of examples.</li>' +
+    '<li><strong>Acceptance inside the image, without network:</strong> SHA-256 of the whole context re-checked, the proved binary started, the exhaustive cross-check and 80 tests with no skips; the finished image was run twice with a byte-identical <code>summary.json</code>. Both halves of the protocol check are exercised in the finished image as well: a conforming chain passes and records the protocol, while the same chain with its last route step removed — internally sound on its own — is refused.</li>' +
     '<li><strong>An end-to-end cloud run</strong> was performed separately from acceptance and verified from <code>summary.json</code>. It checks a synthetic example, not the science of any mechanism.</li>' +
     '<li><strong>There is no external numeric reference and there cannot be one:</strong> nobody publishes &laquo;chain strength&raquo;. The validation consists of the proof of the algebra, the exhaustive cross-check of the engine against the proved core, and deliberately wrong controls.</li></ul><hr>' +
-    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00128">CAPS-2026-00128</a>') + '<hr>' +
+    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00132">CAPS-2026-00132</a>') + '<hr>' +
     '<h2>⚖️ What the capsule does not do</h2>' +
     '<p>The verdict applies to the <strong>declared labels</strong>. How well the experiment was done, how honest the label is, whether the analysis is right and whether the source is trustworthy are all outside the capsule: it does not replace expert appraisal of the work. A supported chain <strong>does not prove that the declared route is the path biology takes</strong> — the effect may travel a parallel road, and transitive composition assumes the declared route without excluding others. The capsule does not read papers or extract links from text: a human assembles the input. The loop profile appraises one cycle; a chord across the loop is reported separately. It draws no conclusion about treatment, dose, efficacy or safety, and it does not analyse sequences, coordinates, CDS or markers, so it is no substitute for RefCheck. Research use only (RUO).</p><hr>' +
     '<h2>🔬 Key sources</h2>' +
     '<ul><li>📄 <a href="https://lean-lang.org/">Lean 4 — the language and proof assistant the <code>chaincore</code> kernel is written in</a></li>' +
     '<li>📄 <a href="https://doi.org/10.1177/003591576505800503">Hill AB. The environment and disease: association or causation? Proc R Soc Med. 1965;58:295–300</a> — the classic statement of the question</li>' +
     '<li>📄 <a href="https://doi.org/10.1126/science.aed1271">Yang X et al. Science. 2026;394(6829)</a> — the published claim whose shape the demonstration example follows (we have not read the text; the labels are illustrative)</li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00128">Capsule card in the OnSiteSeq Caps registry</a></li>' +
+    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00132">Capsule card in the OnSiteSeq Caps registry</a></li>' +
     '<li>📄 <a href="/target-evidence/">Drug-target evidence matrix</a> and <a href="/pk-nca/">non-compartmental pharmacokinetic analysis</a> — sibling capsules in this section</li></ul>';
 
   /* ── pk.nca: non-compartmental pharmacokinetic analysis (CAPS-2026-00093) ── */
@@ -5355,7 +5366,7 @@
     '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00080">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
     '<li>📄 <a href="/itc/">荟萃分析与间接比较 (ITC)</a> 与 <a href="/survival/">生存分析</a> — 本栏目中的相邻胶囊</li></ul>';
 
-  /* ── 逐环节拆解机制主张 (CAPS-2026-00128) ── */
+  /* ── 逐环节拆解机制主张 (CAPS-2026-00132) ── */
   ZH['/mechanism-chain/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
     '<img src="/assets/images/logo/icon_mechanism_chain.svg" alt="由三个节点组成的链条，其中第二环以细虚线绘制——最弱的一环决定整条链的强度；虚线弧线返回第一个节点，形成闭环" style="max-height:120px;margin-bottom:1rem">' +
@@ -5375,6 +5386,17 @@
     '<li><strong>闭环朝哪个方向叠加。</strong>由抑制步骤的<strong>奇偶性</strong>决定，而非多数：一个抑制步骤就能把整个闭环从自我强化翻转为自我限制，无论周围有多少增强步骤；两个则相互抵消。</li>' +
     '<li><strong>它是否真的放大——这一点并不能由前两点推出。</strong>即便每一环都被双向证明、符号叠加为增强，只要环路增益小于 1，闭环仍会稳定在有限水平。这是一个定量主张，需要自己的证据：打断闭环、重建闭环，或估计增益。</li></ol>' +
     '<p>第三种拒绝正是该模式存在的理由。全部环节已证明、符号为增强、却没有放大的证据——结论即为 <code>self_reinforcing_established: false</code>，并给出原因。</p><hr>' +
+    '<h2>🧫 同一环节，多个体系</h2>' +
+    '<p>一个环节未必由同一处的实验给出：去除可能做在人源细胞系上，而供给做在小鼠上。把两者合并，环节就拿到了格中的最高标签——这正是本胶囊要阻止的那种坍缩，只是下沉了一层：两个实验都不谈论对方的体系，合在一起也没有在任何一方确立箭头。</p>' +
+    '<p>规则分两步，第二步才是要害。<strong>体系之内</strong>取并：同一体系里的两种扰动确实从两侧显示了该环节。<strong>跨体系</strong>只有在某一个体系已经独自达到该标签时才取并；否则各体系只被允许主张它们一致的部分。</p>' +
+    '<table><thead><tr><th>输入声明了什么</th><th>环节得到什么</th></tr></thead><tbody>' +
+    '<tr><td>在人源细胞中去除，在小鼠中供给</td><td>关联，并写明原因</td></tr>' +
+    '<tr><td>两种扰动都在人源细胞中，小鼠中只有观察</td><td>最高标签：有一个体系自己达到了</td></tr>' +
+    '<tr><td>在人源细胞中去除，在小鼠中为零结果</td><td>必要性：别处的失败实验不是反驳</td></tr>' +
+    '<tr><td>根本没有声明体系</td><td>标签照给，但运行会说明这个问题从未被提出，并等待人来决定</td></tr>' +
+    '</tbody></table>' +
+    '<p>最后一行正是胶囊不愿做的事：<strong>猜测</strong>。当输入不带每个实验的体系时，它不会替使用者默默作答。闭环模式中关于放大的证据同样适用此规则：在一个生物体中打断闭环、在另一个中重建它，同样不构成一对。</p>' +
+    '<p>这一点是<strong>在真实文献上跑出来的，而不是读代码读出来的</strong>：某个环节的必要性来自人源细胞系、充分性来自小鼠，而胶囊给了它最高标签，连一个标记都没有。</p><hr>' +
     '<h2>📜 这是否就是当初批准的那条链</h2>' +
     '<p>若路线与可采信的证据是由已经读过文献的人选定的，逐环拆解本身并不够。因此胶囊可以把一条链约束到<strong>活动方案</strong>上——<a href="/review-plan/">review.plan</a> 在<strong>读到第一条证据之前</strong>就以哈希固定了它。把锁定文件放进同一个输入目录，胶囊便会核对眼前的正是那套构造：由该区块重算的路线指纹、主张、路线、节点及其物种、每个环节的身份及其两端、关系、方向与类型、每条证据记录是否属于其所在环节所允许的配对、在方案要求同一体系时必要性与充分性是否来自同一体系，以及合成方向是否与活动当初的预测一致。</p>' +
     '<p><strong>任何不一致都在输入处被拒绝，而不是给结论加一条附注。</strong>不是被批准的那条链，就没有在任何方案之下被拆解过；带附注的结论读起来仍然像是在方案约束下得出的结论。没有方案时拆解照常进行，但会标记 <code>NO_APPROVED_PROTOCOL</code> 并要求由人决定。</p>' +
@@ -5388,18 +5410,18 @@
     '<li><strong>把空链视为完整。</strong>格结构会为空的下确界给出最高元素；此处特意选择&laquo;未获支持&raquo;。</li></ul><hr>' +
     '<h2>🔬 如何验证</h2>' +
     '<ul><li><strong>代数已被证明</strong>，而非口头声明：Lean 4 的 <code>chaincore</code> 包（不依赖 mathlib，构建时审计公理，无任何 <code>sorry</code>）。环节强度构成偏序；必要性与充分性双向不可比较；二者的交恰为关联；链条不强于其任何一环；闭环的符号即抑制步骤的奇偶性。</li>' +
-    '<li><strong>引擎不把代数当作信条：</strong>它把标签交给由已证明定义编译出的二进制程序，<strong>一旦不一致便拒绝</strong>。核对是穷尽式的——长度至 3 的 156 条链与长度至 6 的 127 个闭环，而非若干示例。</li>' +
-    '<li><strong>镜像内离线验收：</strong>重新核对整个上下文的 SHA-256、启动已证明的二进制、穷尽式核对以及 70 项测试全部通过且无跳过；成品镜像运行两次得到逐字节相同的 <code>summary.json</code>。方案核对的两半也在成品镜像中验证过：一致的链通过并记录方案，而同一条链去掉路线最后一步——就其自身而言内部自洽——会被拒绝。</li>' +
+    '<li><strong>引擎不把代数当作信条：</strong>它把标签交给由已证明定义编译出的二进制程序，<strong>一旦不一致便拒绝</strong>。核对是穷尽式的——长度至 3 的 156 条链、长度至 6 的 127 个闭环，以及 937 个环节——一个体系所能报告的每一组实验，以及至多四个体系的每一种组合——而非若干示例。</li>' +
+    '<li><strong>镜像内离线验收：</strong>重新核对整个上下文的 SHA-256、启动已证明的二进制、穷尽式核对以及 80 项测试全部通过且无跳过；成品镜像运行两次得到逐字节相同的 <code>summary.json</code>。方案核对的两半也在成品镜像中验证过：一致的链通过并记录方案，而同一条链去掉路线最后一步——就其自身而言内部自洽——会被拒绝。</li>' +
     '<li><strong>云端端到端运行</strong>在验收之外单独执行，并依据 <code>summary.json</code> 核验。它检验的是合成示例，而非任何机制的科学性。</li>' +
     '<li><strong>不存在外部数值参照，也不可能存在：</strong>没有人发表&laquo;链强度&raquo;。验证由代数的证明、引擎与已证明内核的穷尽式核对，以及故意出错的对照组成。</li></ul><hr>' +
-    av('🔴 未计划', '🔴 未计划', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00128">CAPS-2026-00128</a>') + '<hr>' +
+    av('🔴 未计划', '🔴 未计划', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00132">CAPS-2026-00132</a>') + '<hr>' +
     '<h2>⚖️ 胶囊不做什么</h2>' +
     '<p>结论只针对<strong>所声明的标签</strong>。实验做得好不好、标签是否诚实、分析是否正确、来源是否可信，都不在胶囊范围内：它不能替代对研究工作的专家评审。一条获得支持的链<strong>并不证明所声明的路径就是生物学实际走的路</strong>——效应可能走平行通路，而传递性复合只假定所声明的路径，并不排除其他路径。胶囊不读论文，也不从文本中抽取环节：输入包由人工整理。闭环模式只评定一个循环；跨越闭环的弦单独报告。它不给出关于治疗、剂量、疗效或安全性的结论，也不分析序列、坐标、CDS 或标记，因此不能替代 RefCheck。仅供研究使用（RUO）。</p><hr>' +
     '<h2>🔬 主要来源</h2>' +
     '<ul><li>📄 <a href="https://lean-lang.org/">Lean 4——编写 <code>chaincore</code> 内核所用的语言与证明助手</a></li>' +
     '<li>📄 <a href="https://doi.org/10.1177/003591576505800503">Hill AB. The environment and disease: association or causation? Proc R Soc Med. 1965;58:295–300</a>——&laquo;关联还是因果&raquo;这一问题的经典表述</li>' +
     '<li>📄 <a href="https://doi.org/10.1126/science.aed1271">Yang X 等. Science. 2026;394(6829)</a>——演示示例所依照的已发表主张（我们未阅读正文，标签仅作示意）</li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00128">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
+    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00132">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
     '<li>📄 <a href="/target-evidence/">药物靶点证据矩阵</a>与<a href="/pk-nca/">非房室药代动力学分析</a>——本栏目中的相邻胶囊</li></ul>';
 
   /* ── 非房室药代动力学分析 (CAPS-2026-00093) ── */
@@ -10484,7 +10506,7 @@
       'Главная': 'Home'
     },
     cards: {
-      'mechanism-chain': ['A Mechanistic Claim, Link by Link', 'A mechanistic claim appraised link by link rather than whole: a chain is no stronger than its weakest link, necessity and sufficiency are incomparable, and a mixture of them supports association only. A separate loop profile decides the sign by the parity of inhibiting steps and demands evidence of amplification in its own right. A chain can also be held to the campaign protocol review.plan locked before any evidence was read: any disagreement refuses the input. Conformance establishes that this is the approved chain, not when its evidence was read. The algebra is proved in Lean 4 and the engine is cross-checked against the proved core. Capsule CAPS-2026-00128.'],
+      'mechanism-chain': ['A Mechanistic Claim, Link by Link', 'A mechanistic claim appraised link by link rather than whole: a chain is no stronger than its weakest link, necessity and sufficiency are incomparable, and a mixture of them supports association only. A separate loop profile decides the sign by the parity of inhibiting steps and demands evidence of amplification in its own right. A chain can also be held to the campaign protocol review.plan locked before any evidence was read: any disagreement refuses the input. A link is not shown both ways by two different systems: a removal in human cells and a supply in a mouse carry association, not the top label. The algebra is proved in Lean 4 and the engine is cross-checked against the proved core. Capsule CAPS-2026-00132.'],
       'compound-standardize': ['Chemical Identity and Structure Normalisation', 'A standard form, formula, charge, InChI, InChIKey and exact monoisotopic mass for a catalogue of structures. Salt stripping, charge, tautomer, stereochemistry and isotopic labels are declared, not inferred: a key computed under other rules is a different identifier, not an approximation to this one. Labelled compounds, R-groups, polymers and metal complexes are refused by name. The mass arithmetic is proved in Lean 4. Capsule CAPS-2026-00094.'],
       'he-costeffect': ['Cost-Effectiveness of Competing Strategies', 'Total costs and effects of strategies in a cohort state-transition model, the frontier of undominated options, and an ICER only where the move is a genuine trade-off. The cycle and discounting conventions are declared, not inferred: on one reference, eight plausible combinations give ICERs from 6,134 to 6,640. The willingness-to-pay threshold is the human\'s to declare; without it net benefit is not computed. The comparison arithmetic is proved in Lean 4. Capsule CAPS-2026-00097.'],
       'trial-estimand': ['The Treatment Effect under a Declared Estimand (trial.estimand)', 'A difference of proportions in a clinical trial under an ICH E9(R1) estimand: the population, the variable, the strategy for each intercurrent event, the summary measure and the threshold are DECLARED, not inferred. On the 1948 streptomycin trial the same 107 patients reach opposite verdicts under two strategies for death \u2014 1041/2860 reaches a threshold of one third, 577/1938 does not \u2014 which is why the alternative strategy is always printed beside the declared one. Where an outcome is unobserved there is no point estimate: bounds and a tipping point come instead. The arithmetic is proved in Lean 4 and checked integer for integer with no tolerance. Capsule CAPS-2026-00102.'],
@@ -10658,7 +10680,7 @@
       'rwe-iptw': ['与外部对照组的比较 (RWE-ATT)', '基于个体患者数据比较单臂试验与真实世界治疗:IPTW-ATT、供 AI 智能体使用的停止标志,结局仅在人批准设计后计算。Moreau 等人 2024 年方案配置(特立妥单抗)。胶囊 CAPS-2026-00096。'],
       'itc': ['荟萃分析与间接比较 (ITC)', '用于卫生技术评估的证据综合：人工批准数据、可验证的 rob_lock + 交叉映射和 low_rob_only 敏感性分析。胶囊 CAPS-2026-00076。'],
       'survival': ['生存分析 (Kaplan–Meier、Cox、RMST)', '基于个体数据的两组事件发生时间:Kaplan–Meier 曲线、带比例风险检验的 Cox 模型、截至预设时间界限的 RMST。先定计划再计算;主要方法绝不根据结果替换。胶囊 CAPS-2026-00067。'],
-      'mechanism-chain': ['逐环节拆解机制主张', '机制主张被逐环拆解而非整体接受：链条的强度等于最弱一环，必要性与充分性不可比较，两者混合只能支持关联。独立的闭环模式按抑制步骤的奇偶性判定符号，并要求放大本身具备证据。还可把链约束到 review.plan 在读到任何证据之前就已锁定的活动方案上：任何不一致都在输入处被拒绝；一致性确立的是这就是被批准的那条链，而非其证据是何时被读到的。代数已在 Lean 4 中证明，引擎与已证明的内核逐一核对。胶囊 CAPS-2026-00128。'],
+      'mechanism-chain': ['逐环节拆解机制主张', '机制主张被逐环拆解而非整体接受：链条的强度等于最弱一环，必要性与充分性不可比较，两者混合只能支持关联。独立的闭环模式按抑制步骤的奇偶性判定符号，并要求放大本身具备证据。还可把链约束到 review.plan 在读到任何证据之前就已锁定的活动方案上：任何不一致都在输入处被拒绝。两个不同体系合不出"双向成立"：人源细胞中的去除与小鼠中的供给只给出关联，而非最高标签。代数已在 Lean 4 中证明，引擎与已证明的内核逐一核对。胶囊 CAPS-2026-00132。'],
       'compound-standardize': ['化学结构的身份与规范化', '为结构目录给出标准形式、分子式、电荷、InChI、InChIKey 与精确单同位素质量。脱盐、电荷、互变异构体、立体化学与同位素标记均须声明而非推断：按其他规则算出的键是另一个标识符，而不是对这一个的近似。标记化合物、R 基团、聚合物与金属配合物按名称被拒绝。质量算术已在 Lean 4 中证明。胶囊 CAPS-2026-00094。'],
       'he-costeffect': ['竞争策略的成本效果', '给出队列状态转移模型中各策略的总成本与总效果、非劣势策略构成的前沿，并且只在该变动确属真实权衡时给出 ICER。周期与贴现的约定须声明而非推断：在同一基准上，八种同样合理的组合给出的 ICER 从 6,134 到 6,640。支付意愿阈值由人声明；没有它就不计算净效益。比较所用的算术已在 Lean 4 中证明。胶囊 CAPS-2026-00097。'],
       'trial-estimand': ['已声明估计目标下的治疗效应（trial.estimand）', '在 ICH E9(R1) 的估计目标之下给出临床试验的率差：人群、变量、对每一个伴发事件的处理策略、汇总指标与阈值都是「声明」的，而不是推断出来的。在 1948 年的链霉素试验上，同样的 107 名患者在两种对死亡的处理策略下得到相反的结论——1041/2860 达到三分之一的阈值，577/1938 则没有——正因如此，替代策略始终与已声明的策略并排打印。只要有结局未观测，就不给点估计：取而代之的是一对界与一个转折点。算术已在 Lean 4 中证明，并逐整数、无任何容差地加以核对。胶囊 CAPS-2026-00102。'],
