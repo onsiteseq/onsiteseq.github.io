@@ -4133,56 +4133,80 @@
     '<li>📄 <a href="https://www.internationalgenome.org/">1000 Genomes Project</a></li>' +
     '<li>📄 <a href="https://www.hagsc.org/hgdp/">HGDP — Human Genome Diversity Project</a></li></ul>';
 
-  /* ── review.plan: systematic review protocol (CAPS-2026-00074) ── */
+  /* ── review.plan: review and campaign protocol (CAPS-2026-00126) ── */
   EN['/review-plan/'] =
-    '<h1>Systematic review protocol (review.plan)</h1>' +
-    '<p><strong>Is the clinical question fixed before the search, and can any post-approval change be detected?</strong></p>' +
-    '<p>The <strong>review.plan 0.1.0</strong> utility capsule validates PICO/PICOS, eligibility criteria, outcomes, timepoints and an explicit PubMed strategy. It has two stages: <strong>check → human approval → lock</strong>.</p>' +
-    '<p>It does not make the clinical judgement, search or screen publications, extract outcomes, assess RoB 2/GRADE or run meta-analysis. <code>locked</code> means structural validation and hash-bound approval, not scientific validation or a digital signature. Research use only.</p><hr>' +
-    '<h2>What is checked</h2>' +
+    '<h1>Review and campaign protocol (review.plan)</h1>' +
+    '<p><strong>Is what will be appraised fixed before the first piece of evidence is read?</strong></p>' +
+    '<p>The <strong>review.plan 0.2.0</strong> utility capsule works in two profiles, chosen by the plan\'s <code>review_type</code>. <code>intervention</code> validates PICO/PICOS, eligibility criteria, outcomes, timepoints and an explicit PubMed strategy. <code>mechanism</code> validates the protocol of a mechanism campaign: the claim under test, the refutation criterion, one causal route, the direction of every link and the evidence admissible on it. Both run the same two stages: <strong>check → human approval → lock</strong>.</p>' +
+    '<p>It makes neither the clinical nor the biological judgement. It does not search or screen publications, extract outcomes, assess RoB 2/GRADE, run meta-analysis or deliver a verdict on a causal chain. <code>locked</code> means structural validation and hash-bound approval, not scientific validation or a digital signature. Research use only.</p><hr>' +
+    '<h2>What is checked in both profiles</h2>' +
     '<ul><li>Required fields, unique identifiers and strict JSON types;</li>' +
-    '<li>At least one include criterion, one exclusion and one primary outcome;</li>' +
-    '<li>Only <code>randomized_parallel_trial</code> in version 0.1.0;</li>' +
-    '<li>Outcome measures, timepoints, dates, source references and balanced PubMed quotes/parentheses;</li>' +
+    '<li>One or more explicit PubMed queries, including balanced quotes and parentheses;</li>' +
     '<li>Relative paths without traversal or symlinks; the Cockpit override must be empty.</li></ul>' +
-    '<p>Balanced query syntax does not prove search sensitivity, specificity or completeness. The researcher remains responsible for the clinical question and eligibility criteria.</p><hr>' +
+    '<p>Balanced query syntax does not prove search sensitivity, specificity or completeness.</p>' +
+    '<h3>Profile <code>intervention</code></h3>' +
+    '<ul><li>At least one include criterion, one exclusion and one primary outcome;</li>' +
+    '<li>Only <code>randomized_parallel_trial</code>;</li>' +
+    '<li>Outcome measures, timepoints, dates and source references.</li></ul>' +
+    '<p>The researcher remains responsible for the clinical question and eligibility criteria.</p>' +
+    '<h3>Profile <code>mechanism</code></h3>' +
+    '<ul><li>A route of 2 to 64 nodes without repeats, and exactly one link per step;</li>' +
+    '<li>The species and model behind every node;</li>' +
+    '<li>Admissible evidence pairs drawn only from the vocabulary <a href="https://caps.onsiteseq.io/CAPS-2026-00086">mechanism.chain</a> accepts;</li>' +
+    '<li><strong>Species change.</strong> A step that changes species must be declared as a cross-species transfer, and a link declared as one must actually change species. The requirement cannot be switched off;</li>' +
+    '<li><strong>The predicted composition.</strong> mechanism.chain composes a chain by the <em>parity</em> of inhibitory steps, not by their majority: one decreasing step flips the whole composition. The capsule recomputes it from the declared directions and refuses when it disagrees with the prediction.</li></ul>' +
+    '<p>Both gates come from a campaign we ran ourselves: a route that stepped from human cell lines to mouse with no transfer link, and per-link directions chosen <em>after</em> the abstracts had been read. A campaign that declares no directions has predicted nothing.</p>' +
+    '<p>A locked route is a declaration of what will be appraised, <strong>not evidence that biology takes that path</strong>. The verdict on the chain belongs to mechanism.chain, not here.</p><hr>' +
     '<h2>Check and lock</h2>' +
-    '<p><strong>Check</strong> produces the normalized plan, PICO/eligibility/outcomes/search tables, an HTML report and <code>approval_candidate.json</code>. Its status is <code>needs_decision</code>; no review lock exists.</p>' +
-    '<p><strong>Lock</strong> requires human approval bound to the exact canonical plan fingerprint, with written resolutions for every warning. Any substantive change to PICO, criteria, outcomes or the query changes the fingerprint and invalidates the old approval. The capsule never substitutes a new key automatically.</p><hr>' +
+    '<p><strong>Check</strong> produces the normalized plan, an HTML report and <code>approval_candidate.json</code>; the tables depend on the profile — PICO/eligibility/outcomes, or the route and its links. Its status is <code>needs_decision</code>; no review lock exists.</p>' +
+    '<p><strong>Lock</strong> requires human approval bound to the exact canonical plan fingerprint, with written resolutions for every warning. Any substantive change to PICO, criteria, outcomes, the query, the route or a link direction changes the fingerprint and invalidates the old approval. The capsule never substitutes a new key automatically.</p>' +
+    '<p>In the <code>mechanism</code> profile the lock also carries a route fingerprint and the contract a later mechanism.chain input has to reproduce. The capsule <strong>declares</strong> that contract but does not enforce it on the other capsule, and it cannot establish <strong>when</strong> the evidence was actually read.</p><hr>' +
     '<h2>Availability and verification</h2>' +
-    '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00074">CAPS-2026-00074</a>, version <strong>0.1.0</strong>, cloud-amd64 verified. Edge and Desktop builds are not published.</p>' +
-    '<p><strong>17 required tests without skips</strong>, real CLI calls and final-image verification on A4H with <code>--network none</code>. Check and lock each ran twice with byte-identical stable outputs; an independent oracle recomputed both hashes. Stale approval and an unbalanced PubMed query returned invalid/exit 2. A real Cloud smoke also completed check → lock on a fully synthetic input.</p>' +
-    '<p>This is computational change control, not clinical validation. RefCheck is not applicable because the capsule contains no FASTA/GFF/GenBank, CDS or biological markers.</p>';
+    '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00126">CAPS-2026-00126</a>, version <strong>0.2.0</strong>, cloud-amd64 verified. Edge and Desktop builds are not published.</p>' +
+    '<p><strong>37 required tests without skips</strong>, real CLI calls and final-image verification on A4H with <code>--network none</code>. Check and lock each ran twice in both profiles with byte-identical stable outputs; an independent oracle recomputed both hashes. Negative controls returned invalid/exit 2 as expected: stale approval, an unbalanced PubMed query, a human-to-mouse step with no transfer link, a route node with no declared system, and a single inhibitory link against a reinforcing prediction.</p>' +
+    '<p>Real Cloud runs also completed check → lock, and the actual route of the campaign above was refused before it could run, with the reason visible in the cloud rather than only in the source.</p>' +
+    '<p>This is computational change control, not clinical or biological validation. RefCheck is not applicable because the capsule contains no FASTA/GFF/GenBank, CDS or biological markers.</p>';
 
   ZH['/review-plan/'] =
-    '<h1>系统综述方案（review.plan）</h1>' +
-    '<p><strong>临床问题是否在检索前固定，批准后发生的任何更改是否可被发现？</strong></p>' +
-    '<p>工具胶囊 <strong>review.plan 0.1.0</strong> 检查 PICO/PICOS、纳入与排除标准、结局、时间点和 PubMed 检索策略。流程分为两个阶段：<strong>check → 人工批准 → lock</strong>。</p>' +
-    '<p><strong>胶囊不作临床判断。</strong>它不检索或筛选文献，不提取结局，不评估 RoB 2/GRADE，也不进行荟萃分析。<code>locked</code> 表示通过结构校验并获得哈希绑定的人工批准，而非科学验证或数字签名。仅供研究使用 (RUO)。</p><hr>' +
-    '<h2>检查内容</h2>' +
+    '<h1>综述与机制方案（review.plan）</h1>' +
+    '<p><strong>在读取第一份证据之前，将要评价的内容是否已被固定？</strong></p>' +
+    '<p>工具胶囊 <strong>review.plan 0.2.0</strong> 有两种模式，由方案的 <code>review_type</code> 决定。<code>intervention</code> 检查 PICO/PICOS、纳入与排除标准、结局、时间点和 PubMed 检索策略。<code>mechanism</code> 检查机制研究计划的方案：待检验的论断、反驳标准、一条因果路径、每条连边的方向及其可接受的证据类型。两者流程相同：<strong>check → 人工批准 → lock</strong>。</p>' +
+    '<p><strong>胶囊既不作临床判断，也不作生物学判断。</strong>它不检索或筛选文献，不提取结局，不评估 RoB 2/GRADE，不进行荟萃分析，也不对因果链作出裁决。<code>locked</code> 表示通过结构校验并获得哈希绑定的人工批准，而非科学验证或数字签名。仅供研究使用 (RUO)。</p><hr>' +
+    '<h2>两种模式共同的检查内容</h2>' +
     '<ul><li>必填字段、唯一 ID 和严格的 JSON 类型；</li>' +
-    '<li>至少一项纳入标准、一项排除标准和一个主要结局；</li>' +
-    '<li>0.1.0 版仅支持 <code>randomized_parallel_trial</code> 设计；</li>' +
-    '<li>结局指标、时间点、日期和来源链接；</li>' +
     '<li>一个或多个明确的 PubMed 检索式，包括引号与括号配对；</li>' +
     '<li>相对路径不得包含 <code>..</code> 或符号链接；Cockpit config 仅允许 <code>{}</code>。</li></ul>' +
-    '<p>检索式的引号和括号配对<strong>并不能证明</strong>其敏感性、特异性或完整性。PICO、药物和标准的临床正确性由研究人员负责评估。</p><hr>' +
+    '<p>检索式的引号和括号配对<strong>并不能证明</strong>其敏感性、特异性或完整性。</p>' +
+    '<h3>模式 <code>intervention</code></h3>' +
+    '<ul><li>至少一项纳入标准、一项排除标准和一个主要结局；</li>' +
+    '<li>仅支持 <code>randomized_parallel_trial</code> 设计；</li>' +
+    '<li>结局指标、时间点、日期和来源链接。</li></ul>' +
+    '<p>PICO、药物和标准的临床正确性由研究人员负责评估。</p>' +
+    '<h3>模式 <code>mechanism</code></h3>' +
+    '<ul><li>由 2 至 64 个不重复节点组成的路径，每一步恰好一条连边；</li>' +
+    '<li>每个节点背后的物种与模型；</li>' +
+    '<li>可接受的证据类型只能取自 <a href="https://caps.onsiteseq.io/CAPS-2026-00086">mechanism.chain</a> 所接受的词表；</li>' +
+    '<li><strong>物种变化。</strong>改变物种的那一步必须被声明为跨物种外推，而被如此声明的连边必须确实改变物种。该要求无法关闭；</li>' +
+    '<li><strong>所预测的合成方向。</strong>mechanism.chain 按抑制性步骤的<em>奇偶性</em>而非多数来合成整条链：一个「降低」的步骤就会翻转整个合成结果。胶囊会依据所声明的方向重新计算，并在与预测不一致时拒绝。</li></ul>' +
+    '<p>这两道闸门都来自我们自己跑过的一次研究：路径从人源细胞系跨到小鼠却没有外推连边，而每条连边的方向是在读过摘要<em>之后</em>才填上的。没有声明方向的研究计划，等于什么也没有预测。</p>' +
+    '<p>被锁定的路径是对「将要评价什么」的声明，<strong>而不是生物学确实走这条路的证据</strong>。对链条的裁决属于 mechanism.chain，不属于这里。</p><hr>' +
     '<h2>两个阶段</h2>' +
     '<h3>1. Check</h3>' +
-    '<p>胶囊生成规范化方案、PICO/eligibility/outcomes/search 表、HTML 报告和 <code>approval_candidate.json</code>。状态为 <code>needs_decision</code>，此时不存在 <code>review_lock</code>。</p>' +
+    '<p>胶囊生成规范化方案、HTML 报告和 <code>approval_candidate.json</code>；表格取决于模式——PICO/eligibility/outcomes，或路径与连边。状态为 <code>needs_decision</code>，此时不存在 <code>review_lock</code>。</p>' +
     '<p><code>plan_fingerprint</code> 是方案规范化 JSON 的 SHA-256。若未附来源，必须明确确认并允许 <code>SOURCES_NOT_ATTACHED</code> 警告。</p>' +
     '<h3>2. Lock</h3>' +
     '<p>负责人提交与准确 fingerprint 绑定的批准，并填写姓名、时间以及所有警告的处理理由。检查成功后生成 <code>approval.json</code> 和 <code>review_plan.lock.json</code>。</p>' +
-    '<p>对 PICO、标准、结局或检索式的任何实质更改都会改变 fingerprint。旧批准将被拒绝：胶囊不会自动代入新密钥。</p><hr>' +
+    '<p>对 PICO、标准、结局、检索式、路径或某条连边方向的任何实质更改都会改变 fingerprint。旧批准将被拒绝：胶囊不会自动代入新密钥。</p>' +
+    '<p>在 <code>mechanism</code> 模式下，锁文件还带有路径指纹，以及后续 mechanism.chain 输入必须复现的约定。胶囊<strong>声明</strong>该约定，但并不强制另一个胶囊遵守，也无法确定证据<strong>实际是何时</strong>被读取的。</p><hr>' +
     '<h2>可用性</h2>' +
     tbl(['平台', '状态'], [
-      ['<strong>OnSiteSeq Cloud</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00074">CAPS-2026-00074</a>，版本 <strong>0.1.0</strong>，cloud-amd64 已验证'],
+      ['<strong>OnSiteSeq Cloud</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00126">CAPS-2026-00126</a>，版本 <strong>0.2.0</strong>，cloud-amd64 已验证'],
       ['Edge / Desktop', '尚未发布']
     ]) +
     '<p><a href="https://cloud.onsiteseq.io/pipelines">在 Cloud 运行</a> · <a href="https://gitverse.ru/onsiteseq/onsiteseq_review_plan">完整输入约定</a></p><hr>' +
     '<h2>验证情况</h2>' +
-    '<p><strong>17 项必需测试无跳过</strong>，并调用真实 CLI。最终镜像在 A4H 上使用 <code>--network none</code> 分别执行两次 <code>check</code> 和 <code>lock</code>：稳定输出逐字节一致，独立校验程序重新计算了两个哈希。批准后修改 PICO 以及未闭合的 PubMed 括号均按预期返回 <code>invalid</code>/退出码 2。</p>' +
-    '<p>此外完成了真实 Cloud 冒烟测试：check → <code>needs_decision</code>，lock → <code>locked</code>，指标与合成真值一致。这是方案的计算性检查，<strong>不是综述的临床验证</strong>。</p>' +
+    '<p><strong>37 项必需测试无跳过</strong>，并调用真实 CLI。最终镜像在 A4H 上使用 <code>--network none</code>，在两种模式下分别执行两次 <code>check</code> 和 <code>lock</code>：稳定输出逐字节一致，独立校验程序重新计算了两个哈希。以下反向对照均按预期返回 <code>invalid</code>/退出码 2：批准后修改 PICO、未闭合的 PubMed 括号、人到小鼠却无外推连边、路径节点未声明系统，以及在「增强」预测下出现单个抑制性连边。</p>' +
+    '<p>此外完成了真实 Cloud 运行：check → <code>needs_decision</code>，lock → <code>locked</code>；上述研究的真实路径在运行之前即被拒绝，且拒绝原因在云端可见，而不只存在于源码里。这是方案的计算性检查，<strong>不是临床或生物学验证</strong>。</p>' +
     '<p>RefCheck 不适用：胶囊不含 FASTA/GFF/GenBank、CDS 或生物学标志物。</p>';
 
   /* ── pubmed.search: reproducible PubMed snapshot (CAPS-2026-00079) ── */
@@ -4190,7 +4214,7 @@
     '<h1>PubMed search and reproducible snapshot (pubmed.search)</h1>' +
     '<p><strong>How can you retain the query, the exact PubMed responses, the complete PMID set and an offline replay instead of repeating a search against a changing database?</strong></p>' +
     '<p>The <strong>pubmed.search 0.1.1</strong> utility capsule runs NCBI ESearch with history followed by complete paginated EFetch. It preserves raw JSON/XML with SHA-256, exports PMID/CSV/JSON and creates a snapshot for offline replay.</p>' +
-    '<p>A query can be entered directly or selected from an approved <a href="/review-plan/">review.plan</a> (CAPS-2026-00074). The capsule recomputes the plan fingerprint and review lock before using the selected PubMed <code>search_id</code>.</p>' +
+    '<p>A query can be entered directly or selected from an approved <a href="/review-plan/">review.plan</a> (CAPS-2026-00126). The capsule recomputes the plan fingerprint and review lock before using the selected PubMed <code>search_id</code>.</p>' +
     '<p>It does not establish clinical search completeness, screen publications, retrieve full texts, extract outcomes, assess RoB/GRADE or run meta-analysis. Live PubMed changes; reproducibility applies to the saved server responses, not a future live count. Research use only.</p><hr>' +
     '<h2>Complete export and verified replay</h2>' +
     '<ul><li>Original query, filters, NCBI QueryTranslation, request parameters and timestamps;</li>' +
@@ -4207,7 +4231,7 @@
     '<h1>PubMed 检索与可复现快照（pubmed.search）</h1>' +
     '<p><strong>如何不仅保存检索式，还保存 PubMed 的准确响应、完整 PMID 集合，并无需再次访问不断变化的数据库即可重复规范化？</strong></p>' +
     '<p><strong>pubmed.search 0.1.1</strong> 通过 NCBI ESearch 历史记录和完整的分页 EFetch，保存带 SHA-256 的原始 JSON/XML，导出 PMID/CSV/JSON，并创建可离线 replay 的快照。</p>' +
-    '<p>检索式可直接输入，也可从已批准的 <a href="/review-plan/">review.plan</a>（CAPS-2026-00074）中选择。胶囊会重新计算方案指纹和 review lock，然后使用所选 PubMed <code>search_id</code>。</p>' +
+    '<p>检索式可直接输入，也可从已批准的 <a href="/review-plan/">review.plan</a>（CAPS-2026-00126）中选择。胶囊会重新计算方案指纹和 review lock，然后使用所选 PubMed <code>search_id</code>。</p>' +
     '<p>胶囊不保证临床检索完整性，不执行文献筛选、全文获取、结局提取、RoB/GRADE 或荟萃分析。实时 PubMed 会变化；可复现性仅针对已保存的服务器响应，不保证未来实时计数不变。仅供研究使用。</p><hr>' +
     '<h2>完整导出与可验证 replay</h2>' +
     '<ul><li>原始检索式、过滤器、NCBI QueryTranslation、请求参数和时间；</li>' +
@@ -10482,7 +10506,7 @@
       'evidence-grade': ['Certainty of Evidence, Core GRADE (evidence.grade)', 'How far a meta-analysis of randomized trials can be trusted for each outcome. Thresholds are fixed before the results, the capsule recomputes the estimate from rob2 and itc and shows what follows from the Core GRADE 2025 rules, and two raters set the level. No recommendations. Capsule CAPS-2026-00098.'],
       'review-screen': ['Dual Screening and the PRISMA Flow Diagram (review.screen)', 'Publication selection for a systematic review: two reviewers decide, reasons for exclusion come from the protocol, agreement is measured with Cohen\'s kappa, and a human resolves disagreements. The PRISMA 2020 flow diagram is built from the decisions. The capsule does not select papers itself. Capsule CAPS-2026-00095.'],
       'pubmed-search': ['PubMed Search and Reproducible Snapshot', 'NCBI ESearch history and complete paginated EFetch: PMID/CSV/records, raw JSON/XML with SHA-256 and verified offline replay. Use a custom query or an approved review.plan. No screening or guarantee of clinical search completeness. Capsule CAPS-2026-00079.'],
-      'review-plan': ['Systematic Review Protocol (review.plan)', 'PICO/PICOS, eligibility criteria, outcomes and a PubMed strategy: structural checks, then human approval and a hash-bound lock. Changes after approval are detected. Literature search and clinical correctness are not automated. Capsule CAPS-2026-00074.'],
+      'review-plan': ['Review and Campaign Protocol (review.plan)', 'Two profiles: an intervention review (PICO/PICOS, eligibility, outcomes, PubMed) and a mechanism campaign (claim, route, per-link direction, admissible evidence, refutation criterion). Structural checks, then human approval and a hash-bound lock, so changes after approval are detected. Literature search, clinical correctness and the verdict on a causal chain are not automated. Capsule CAPS-2026-00126.'],
       'rwe-iptw':     ['Comparison with an External Control Arm (RWE-ATT)', 'A single-arm trial versus real-world therapy on individual patient data: IPTW-ATT, stop flags for the AI agent, outcomes only after a human approves the design. Moreau et al. 2024 profile (teclistamab). Capsule CAPS-2026-00096.'],
       'itc':          ['Meta-Analysis and Indirect Comparisons (ITC)', 'Evidence synthesis for HTA with human-approved data, verified rob_lock + crosswalk and low_rob_only sensitivity analysis. Capsule CAPS-2026-00076.'],
       'survival':     ['Survival Analysis (Kaplan–Meier, Cox, RMST)', 'Time to event in two groups on individual data: Kaplan–Meier curves, Cox with a proportional-hazards check, RMST up to a prespecified horizon. The plan comes before computation; the primary method is never swapped after the results. Capsule CAPS-2026-00067.'],
@@ -10620,7 +10644,7 @@
       'evidence-grade': ['证据确定性 Core GRADE (evidence.grade)', '随机试验荟萃分析的每个结局有多可信。阈值在得到结果之前固定；胶囊根据 rob2 和 itc 重新计算估计值，并显示按 Core GRADE 2025 规则应得出什么；等级由两位评价者确定。不给出推荐意见。胶囊 CAPS-2026-00098。'],
       'review-screen': ['双人筛选与 PRISMA 流程图 (review.screen)', '系统综述的文献筛选：由两位评审者决定，排除理由取自方案，用 Cohen kappa 衡量一致性，分歧由人解决。PRISMA 2020 流程图由这些决定生成。胶囊本身不筛选文献。胶囊 CAPS-2026-00095。'],
       'pubmed-search': ['PubMed 检索与可复现快照', 'NCBI ESearch 历史记录和完整分页 EFetch：PMID/CSV/records、带 SHA-256 的原始 JSON/XML 以及可验证的离线 replay。支持自定义检索式或已批准的 review.plan。不执行筛选，也不保证临床检索完整性。胶囊 CAPS-2026-00079。'],
-      'review-plan': ['系统综述方案 (review.plan)', 'PICO/PICOS、纳入排除标准、结局和 PubMed 检索策略：先进行结构检查，再由人工批准并生成哈希绑定锁。批准后的方案更改可被发现。不自动执行文献检索，也不自动核验临床正确性。胶囊 CAPS-2026-00074。'],
+      'review-plan': ['综述与机制方案 (review.plan)', '两种模式：干预综述（PICO/PICOS、纳入排除标准、结局、PubMed）与机制研究计划（论断、路径、每条连边的方向、可接受的证据、反驳标准）。先进行结构检查，再由人工批准并生成哈希绑定锁，因此批准后的更改可被发现。不自动执行文献检索，不自动核验临床正确性，也不对因果链作出裁决。胶囊 CAPS-2026-00126。'],
       'rwe-iptw': ['与外部对照组的比较 (RWE-ATT)', '基于个体患者数据比较单臂试验与真实世界治疗:IPTW-ATT、供 AI 智能体使用的停止标志,结局仅在人批准设计后计算。Moreau 等人 2024 年方案配置(特立妥单抗)。胶囊 CAPS-2026-00096。'],
       'itc': ['荟萃分析与间接比较 (ITC)', '用于卫生技术评估的证据综合：人工批准数据、可验证的 rob_lock + 交叉映射和 low_rob_only 敏感性分析。胶囊 CAPS-2026-00076。'],
       'survival': ['生存分析 (Kaplan–Meier、Cox、RMST)', '基于个体数据的两组事件发生时间:Kaplan–Meier 曲线、带比例风险检验的 Cox 模型、截至预设时间界限的 RMST。先定计划再计算;主要方法绝不根据结果替换。胶囊 CAPS-2026-00067。'],
