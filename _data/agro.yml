@@ -190,7 +190,7 @@ directions:
   - slug: hlb
     image: /assets/images/logo/icon_hlb.svg
     accent: "#f57c00"
-    caps: CAPS-2026-00112
+    caps: CAPS-2026-00122
     platforms: { cloud: ok, edge: none }
     ru:
       title: Хуанлунбин цитрусовых

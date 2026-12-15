@@ -3140,7 +3140,7 @@
       ['<strong>AMD64 Docker</strong>', 'Published image; pull by digest and full offline verification passed'],
       ['<strong>OnSiteSeq Cockpit Edge</strong>', 'In development: no ARM64 image has been built on Jetson'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', 'In development'],
-      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00112">CAPS-2026-00112</a>: version 0.1.1, active, cloud-amd64 verified; 0.1.0 (CAPS-2026-00073) superseded']
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00122">CAPS-2026-00122</a>: version 0.1.2, active, cloud-amd64 verified; 0.1.1 (CAPS-2026-00112) and 0.1.0 (CAPS-2026-00073) superseded']
     ]) +
     '<h2>Target matrix</h2>' +
     tbl(['Group', 'Required loci', 'Complete source genome'], [
@@ -6311,7 +6311,7 @@
       ['<strong>AMD64 Docker</strong>', '按 digest 和不可变标签拉取后,完整离线验证已通过'],
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '开发中:尚未在 Jetson 上构建 ARM64 镜像'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '开发中'],
-      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00112">CAPS-2026-00112</a>: version 0.1.1, active, cloud-amd64 verified; 0.1.0 (CAPS-2026-00073) superseded']
+      ['<strong>OnSiteSeq Cloud / Caps</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00122">CAPS-2026-00122</a>: version 0.1.2, active, cloud-amd64 verified; 0.1.1 (CAPS-2026-00112) and 0.1.0 (CAPS-2026-00073) superseded']
     ]) +
     '<h2>目标矩阵</h2>' +
     tbl(['组别', '必需位点', '完整来源基因组'], [
@@ -10516,7 +10516,7 @@
       'sfts':         ['SFTS (Dabie bandavirus)', 'On-site mNGS for severe fever with thrombocytopenia syndrome — L/M/S segment analysis and differential diagnosis of haemorrhagic fevers in endemic areas'],
       'thalassemia':  ['Thalassemia (HBA/HBB)', 'One assay instead of gap-PCR + MLPA + Sanger: α-cluster deletions, HBB mutations and cis/trans phasing on long reads — carrier couple screening and prenatal diagnosis'],
       'magnaporthe':  ['Rice Blast (Magnaporthe oryzae)', 'The most devastating rice disease — race and Avr-effector monitoring, Triticum pathotype (wheat blast), fungicide sensitivity'],
-      'hlb': ['Citrus Huanglongbing (HLB)', 'Citrus greening — four-locus CLas/CLaf/CLam research panel with RefCheck and a real CLas control; CAPS-2026-00112, cloud-amd64 verified'],
+      'hlb': ['Citrus Huanglongbing (HLB)', 'Citrus greening — four-locus CLas/CLaf/CLam research panel with RefCheck and a real CLas control; CAPS-2026-00122, cloud-amd64 verified'],
       'sarscov2':     ['Coronavirus SARS-CoV-2', 'Variant (subtype) and antiviral drug resistance determination'],
       'helicobacter': ['Helicobacter pylori', 'Resistance and virulence profile (cagA/vacA) of H. pylori from a biopsy in one day — for personalised eradication therapy'],
       'plasmodium': ['Malaria', 'P. falciparum resistance profiling (artemisinin and ACT partner drugs), species identification and hrp2/hrp3 deletion detection — verification of imported cases'],
@@ -10608,7 +10608,7 @@
       'sfts': ['发热伴血小板减少综合征 (SFTS)', '现场 mNGS 检测发热伴血小板减少综合征 — L/M/S 节段分析与流行区出血热鉴别诊断'],
       'thalassemia': ['地中海贫血 (HBA/HBB)', '一次检测替代 gap-PCR + MLPA + Sanger:α-簇缺失、HBB 突变与长读长顺/反式定相 — 携带者夫妇筛查与产前诊断'],
       'magnaporthe': ['稻瘟病 (Magnaporthe oryzae)', '最具破坏性的水稻病害 — 生理小种与 Avr 效应蛋白监测、Triticum 致病型(小麦瘟病)、杀菌剂敏感性'],
-      'hlb': ['柑橘黄龙病 (HLB)', '柑橘"青果病" — 基于四个位点的 CLas/CLaf/CLam 研究性面板,含 RefCheck 与真实 CLas 对照;CAPS-2026-00112,cloud-amd64 已验证'],
+      'hlb': ['柑橘黄龙病 (HLB)', '柑橘"青果病" — 基于四个位点的 CLas/CLaf/CLam 研究性面板,含 RefCheck 与真实 CLas 对照;CAPS-2026-00122,cloud-amd64 已验证'],
       'tuberculosis': ['结核病', '结核分枝杆菌耐药性与谱系(基因型)鉴定。云端胶囊 CAPS-2026-00005。'],
       'helicobacter': ['幽门螺杆菌 (H. pylori)', '基于基因组的耐药与毒力谱分析,用于个体化根除治疗'],
       'plasmodium': ['疟疾', '恶性疟原虫 (P. falciparum) 耐药谱（青蒿素及 ACT 联合疗法中的配套药物）、物种鉴定和 hrp2/hrp3 缺失检测 — 输入性病例核验'],

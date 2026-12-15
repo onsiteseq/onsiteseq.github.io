@@ -645,7 +645,7 @@ farmer_entries:
   - title: Хуанлунбин цитрусовых (HLB)
     url: hlb
     accent: "#f57c00"
-    caps: [CAPS-2026-00112]
+    caps: [CAPS-2026-00122]
     desc: "Исследовательская панель dnaA/dnaE/murC/lysS для CLas/CLaf/CLam с RefCheck и реальным CLas-контролем; Cloud AMD64 verified, без вызова штамма, SNP-кластеров и профагов"
     image: /assets/images/logo/icon_hlb.svg
 

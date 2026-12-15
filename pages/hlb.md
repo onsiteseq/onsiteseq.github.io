@@ -33,7 +33,7 @@ permalink: /hlb/
 | **AMD64 Docker** | Образ опубликован; pull по digest и полный offline-verify пройдены |
 | **OnSiteSeq Cockpit Edge** | В разработке: ARM64-образ на Jetson не собран |
 | **OnSiteSeq Cockpit Desktop** | В разработке |
-| **OnSiteSeq Cloud / Caps** | **[CAPS-2026-00112](https://caps.onsiteseq.io/CAPS-2026-00112), 0.1.1, active, cloud-amd64: verified**; 0.1.0 — [CAPS-2026-00073](https://caps.onsiteseq.io/CAPS-2026-00073), superseded |
+| **OnSiteSeq Cloud / Caps** | **[CAPS-2026-00122](https://caps.onsiteseq.io/CAPS-2026-00122), 0.1.2, active, cloud-amd64: verified**; 0.1.1 — [CAPS-2026-00112](https://caps.onsiteseq.io/CAPS-2026-00112), 0.1.0 — [CAPS-2026-00073](https://caps.onsiteseq.io/CAPS-2026-00073), обе superseded |
 
 ## Целевая матрица
 
