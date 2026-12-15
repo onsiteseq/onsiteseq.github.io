@@ -4635,6 +4635,62 @@
     '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00132">Capsule card in the OnSiteSeq Caps registry</a></li>' +
     '<li>📄 <a href="/target-evidence/">Drug-target evidence matrix</a> and <a href="/pk-nca/">non-compartmental pharmacokinetic analysis</a> — sibling capsules in this section</li></ul>';
 
+  /* ── target.structure: a declared residue position against the deposited structure (CAPS-2026-00130) ── */
+  EN['/target-structure/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
+    '<img src="/assets/images/logo/icon_target_structure.svg" alt="A chain of five residues with three rows of numbers beneath it: polymer 1-5; author -1, 0, 1, 3, 4 with the two missing; reference dash, 1, 2, 3, 4; the two leftmost residues hollow — declared and not modelled" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>A Declared Residue Position Against the Deposited Structure</h1>' +
+    '<p style="font-size:1.2em;color:#555">The same atoms, a different declared reference — and the differences go from four to ten</p></div><hr>' +
+    '<h2>🧭 Why it matters</h2>' +
+    '<p>&laquo;Mutation G12D in structure 7RPZ&raquo; sounds like a checkable claim. But <strong>a residue position is not one number</strong>. A PDB entry carries three at once: the position in the polymer sequence, the author numbering the depositors chose, and the position in the reference sequence they tied their construct to. On real entries the three disagree.</p>' +
+    '<p>Here are two KRAS entries describing almost the same construct incompatibly:</p>' +
+    tbl(['', '7RPZ (KRAS G12D + MRTX-1133)', '8AZV (KRAS + BI-2865)'], [
+      ['Author number 1', 'threonine', 'methionine'],
+      ['Author number 2', '<strong>does not exist</strong>: THR 1 is followed by GLU 3', 'threonine'],
+      ['Declared reference', '<code>P01116-2</code> (isoform 2B)', '<code>P01116</code> (canonical 2A)'],
+      ['Deliberate cysteine substitutions', 'called <code>conflict</code>', 'C118S called <code>engineered mutation</code>'],
+      ['Not modelled', 'the tag and the initial methionine', 'the last two residues']
+    ]) +
+    '<p>The consequences are unpleasant. A position recomputed &laquo;by an offset&raquo; lands on <strong>the wrong residue</strong> in 7RPZ: the hole in the author numbering means no single offset exists — that is a theorem here, not an observation. And the number of differences from the reference turns out to be a property not of the structure but of <strong>the choice of isoform</strong>:</p>' +
+    tbl(['Structure', 'Against isoform 2B (<code>P01116-2</code>)', 'Against isoform 2A (<code>P01116-1</code>, canonical)'], [
+      ['7RPZ (declares 2B)', '<strong>4</strong> differences', '<strong>10</strong> differences'],
+      ['8AZV (declares 2A)', '<strong>1</strong> difference', '<strong>3</strong> differences']
+    ]) +
+    '<p>Nobody declared the six extra differences of 7RPZ. They appear from one change of reference, <strong>without a single coordinate changing</strong>. And agreement at the &laquo;key&raquo; position cannot catch it: isoforms 2A and 2B are identical through position 150, so agreement at position 12 says nothing about whether the right reference was taken.</p><hr>' +
+    '<h2>🧬 How the capsule works</h2>' +
+    '<ul><li><strong>📥 Input:</strong> one JSON document, an mmCIF structure file and a FASTA reference. The document declares the PDB entry and the chain, the reference accession <strong>together with its isoform suffix</strong>, the SHA-256 of both files, and — for every claim — <strong>which numbering</strong> the position is written in. Not declared means refusal, not a guess.</li>' +
+    '<li><strong>The correspondence is the depositor&rsquo;s, not computed.</strong> The capsule reads <code>_struct_ref</code>, <code>_struct_ref_seq</code>, <code>_struct_ref_seq_dif</code> and <code>_pdbx_poly_seq_scheme</code> and builds the chain from those alone. No alignment is computed at all; rows the deposition assigned to no reference position are listed separately rather than attributed to one by guesswork.</li>' +
+    '<li><strong>Four verdicts instead of two.</strong> <code>SUPPORTED</code> — confirmed by the deposition and modelled. <code>CONTRADICTED</code> — the deposition says otherwise. <code>UNMODELLED</code> — the residue is declared and has no coordinates: exactly true of the initial methionine of 7RPZ. <code>UNCOVERED</code> — no such position exists in that numbering; &laquo;not checked&raquo; and &laquo;no such residue&raquo; have to be different answers.</li>' +
+    '<li><strong>The scheme says HOW the position is written, not whose residue is claimed.</strong> In 7RPZ position 51 in author numbering is <code>SUPPORTED</code> and the same position in reference numbering is <code>CONTRADICTED</code>. It is one and the same place: serine in the construct, cysteine in the reference. The reference residue is printed beside it in its own column instead of replacing the verdict.</li>' +
+    '<li><strong>The depositor&rsquo;s claims about the reference are checked by a proved core.</strong> They go to pinned <a href="/refcheck/">RefCheck</a> 0.3.1 — and if 8AZV is asked against isoform 2B, <strong>two claims of the entry itself do not hold</strong>. The entry calls the substitutions <code>R151G</code> and <code>E153D</code> engineered mutations, which asserts that the reference carries <code>ARG</code> at 151 and <code>GLU</code> at 153; isoform 2B carries exactly <code>GLY</code> and <code>ASP</code> there — the very residues the construct has. The &laquo;engineered mutation&raquo; turns out to be the difference between isoforms 2A and 2B rather than a change made to the construct, and against 2A the same claims pass. The capsule says so and <strong>does not undertake to decide who erred</strong>: the run returns exit code 0, status <code>needs_decision</code>, and names the refuted claims one by one. A substituted reference like that cannot be caught by agreement at position 12 — and the depositor&rsquo;s own claims about positions past 150 do catch it.</li>' +
+    '<li><strong>📤 Output:</strong> <code>summary.json</code> for the AI agent (the verdict of every claim, the deposition&rsquo;s residue and the reference&rsquo;s residue side by side, the list of differences, the rows with no declared correspondence, the cross-check against the proved core, flags and limitations) and a self-contained HTML report.</li></ul><hr>' +
+    '<h2>🧱 What the capsule always says out loud</h2>' +
+    '<ul><li><strong><code>STRUCTURE_IS_NOT_FUNCTION</code></strong> stands on <strong>every</strong> run: the coordinates were never read, and there is not one claim here about function, binding, a pocket or geometry. A test checks that, rather than a promise: no module of the capsule touches <code>_atom_site</code>.</li>' +
+    '<li><strong><code>AUTHOR_NUMBERING_NOT_ONE_OFFSET</code></strong> — the author numbering of this entry is not given by any single offset. A position recomputed by an offset would land on a different residue.</li>' +
+    '<li><strong><code>ACCESSION_STRING_DIFFERS_FROM_THE_DEPOSITION</code></strong> — the caller declared one reference, the deposition declares another. The capsule does not resolve accessions and does not know which isoform an accession without a suffix denotes; it compares strings and says so plainly.</li>' +
+    '<li><strong><code>REFCHECK_MISMATCH</code></strong> — a depositor&rsquo;s claim about the reference does not hold against the attached sequence.</li>' +
+    '<li><strong><code>UNMODELLED_RESIDUES_PRESENT</code>, <code>UNALIGNED_RESIDUES_PRESENT</code></strong> — the entry holds declared residues without coordinates and rows with no declared correspondence to the reference.</li></ul><hr>' +
+    '<h2>🔒 What exactly is proved</h2>' +
+    '<p>The verdicts, the list of differences and the count of rows without a declared correspondence are proved in Lean 4 — the <code>StructCore</code> kernel, no mathlib, settled by the kernel through <code>decide</code>. <strong>Every fact about the real depositions depends on <code>propext</code> alone</strong>: integer comparison and the sign test are written out by hand for that reason, because <code>BEq Int</code> from the language core pulls in <code>Classical.choice</code> and the build fails if it appears under a fact. <code>native_decide</code> is forbidden by a check of its own: it would trust the compiler instead of the kernel.</p>' +
+    '<p>On every run the capsule computes the answer itself, asks the same answer of a binary built from the proved definitions, and compares <strong>element by element with no tolerance</strong>. A disagreement with the core, or an inability to consult it, stops the run and prints not a single value: a report that cannot vouch for its answer does not print it.</p>' +
+    '<p>Four deliberately wrong implementations are shown to disagree on the real entries — among them the one that recomputes a position by a single offset, and the one that answers yes/no instead of four verdicts.</p><hr>' +
+    '<h2>🔬 How it is validated</h2>' +
+    '<ul><li><strong>Acceptance runs inside the image, without network:</strong> SHA-256 of the whole context re-checked, the proved binary and pinned RefCheck started, the capsule&rsquo;s arithmetic cross-checked against the core on 567 claims over 60 unseen documents covering all four verdicts, 22 controls and 223 tests with no skips. The finished image was run twice with a byte-identical <code>summary.json</code>.</li>' +
+    '<li><strong>The controls exhibit the refusals instead of promising them:</strong> seven positive cases, ten refused inputs (wrong hash, the other isoform attached, a chain not in the entry, a predicted model, residue <code>X</code>, an insertion code under polymer numbering) and five broken cores, including a hidden RefCheck and a core that refutes a claim we computed ourselves. The control runner itself is falsified: one flipped expectation gives exactly one FAIL.</li>' +
+    '<li><strong>The image found a real defect in itself:</strong> on the first remote build the acceptance inside the image turned out to be shorter than in the repository (two tests skipped quietly, one failing because <code>git</code> was absent) — and the build failed. That is the point of running acceptance from inside.</li>' +
+    '<li><strong>Four end-to-end cloud runs</strong> were performed separately from acceptance: 7RPZ against 2A gave 10 differences, 7RPZ against 2B gave 4, 8AZV against 2B gave one difference and <code>REFCHECK_MISMATCH</code>, and a document attaching isoform 2A under the declared accession <code>P01116-2</code> was refused at the input. They run on real PDB entries, but they are not scientific validation of anybody&rsquo;s claim about a target.</li></ul><hr>' +
+    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00130">CAPS-2026-00130</a>') + '<hr>' +
+    '<h2>⚖️ What the capsule does not do</h2>' +
+    '<p>This is <strong>not</strong> a claim about function, binding, a pocket, geometry or &laquo;druggability&raquo;: the coordinates are not read. The correspondence of polymer positions to reference positions is <strong>the depositor&rsquo;s record</strong>, not the result of an alignment; where the deposition declared none, the rows are listed separately and attributed to no position. The class of a difference (<code>engineered mutation</code>, <code>conflict</code>, <code>expression tag</code>) is the depositor&rsquo;s text: it is recorded and influences no conclusion. The capsule does not resolve accessions and does not decide which isoform an accession without a suffix meant. <strong>A hash binds bytes, not truth</strong>: the PDB archive re-releases entries and UniProt changes sequences between releases. Predicted models are refused by name, as are nucleic acids, comparison of several entries, structural variants and residue <code>X</code>. Where the capsule finds a depositor&rsquo;s claim unmet, it says so and <strong>does not undertake to decide who erred</strong>. Research use only (RUO); the specialist decides.</p><hr>' +
+    '<h2>🔬 Key sources</h2>' +
+    '<ul><li>📄 <a href="https://www.rcsb.org/structure/7RPZ">PDB 7RPZ — KRAS G12D in complex with MRTX-1133</a> — the first reference entry; PDB data under CC0 1.0</li>' +
+    '<li>📄 <a href="https://www.rcsb.org/structure/8AZV">PDB 8AZV — KRAS in complex with BI-2865</a> — the second reference entry</li>' +
+    '<li>📄 <a href="https://www.uniprot.org/uniprotkb/P01116/entry">UniProt P01116 (RASK_HUMAN)</a> — isoforms 2A and 2B, identical through position 150; UniProt data under CC BY 4.0</li>' +
+    '<li>📄 <a href="https://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Categories/struct_ref_seq_dif.html">PDBx/mmCIF dictionary: <code>struct_ref_seq_dif</code></a> — the category in which the depositor names the reference residue</li>' +
+    '<li>📄 <a href="/refcheck/">RefCheck — a proved core for checking claims against a reference</a> — the tool the sequence claims are sent to</li>' +
+    '<li>📄 <a href="https://lean-lang.org/">Lean 4 — the language and proof assistant the StructCore kernel is written in</a></li>' +
+    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00130">Capsule card in the OnSiteSeq Caps registry</a></li></ul>';
+
   /* ── pk.nca: non-compartmental pharmacokinetic analysis (CAPS-2026-00093) ── */
   EN['/he-costeffect/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
@@ -5423,6 +5479,63 @@
     '<li>📄 <a href="https://doi.org/10.1126/science.aed1271">Yang X 等. Science. 2026;394(6829)</a>——演示示例所依照的已发表主张（我们未阅读正文，标签仅作示意）</li>' +
     '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00132">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
     '<li>📄 <a href="/target-evidence/">药物靶点证据矩阵</a>与<a href="/pk-nca/">非房室药代动力学分析</a>——本栏目中的相邻胶囊</li></ul>';
+
+  /* ── 所声明的残基位置与已存入结构的核对 (CAPS-2026-00130) ── */
+  ZH['/target-structure/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
+    '<img src="/assets/images/logo/icon_target_structure.svg" alt="由五个残基组成的链条，下方有三行编号：聚合物编号 1-5；作者编号 -1、0、1、3、4，其中缺少 2；参考序列编号为短横线、1、2、3、4；最左侧两个残基为空心——已声明但未建模" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>所声明的残基位置与已存入结构的核对</h1>' +
+    '<p style="font-size:1.2em;color:#555">同样的原子，换一个所声明的参考序列——差异便由四处变为十处</p></div><hr>' +
+    '<h2>🧭 为什么需要它</h2>' +
+    '<p>&laquo;结构 7RPZ 中的 G12D 突变&raquo;听上去是一个可核验的主张。但<strong>残基位置并不是一个数字</strong>。一条 PDB 记录同时携带三种编号：聚合物序列中的位置、存入者自行选定的作者编号，以及他们所依附的参考序列中的位置。在真实记录中，这三者互不一致。</p>' +
+    '<p>以下两条 KRAS 记录，描述的构建几乎相同，写法却互不兼容：</p>' +
+    tbl(['', '7RPZ (KRAS G12D + MRTX-1133)', '8AZV (KRAS + BI-2865)'], [
+      ['作者编号 1', '苏氨酸', '甲硫氨酸'],
+      ['作者编号 2', '<strong>并不存在</strong>：THR 1 之后直接是 GLU 3', '苏氨酸'],
+      ['所声明的参考序列', '<code>P01116-2</code>（异构体 2B）', '<code>P01116</code>（标准型 2A）'],
+      ['有意引入的半胱氨酸替换', '标为 <code>conflict</code>', 'C118S 标为 <code>engineered mutation</code>'],
+      ['未建模部分', '标签与起始甲硫氨酸', '最后两个残基']
+    ]) +
+    '<p>由此引出的后果并不轻微。在 7RPZ 中，用&laquo;偏移量&raquo;换算出的位置会落到<strong>另一个残基</strong>上：作者编号中的空缺意味着根本不存在任何单一偏移量——这在此处是一条定理，而非一项观察。而与参考序列之间的差异数目，原来不是结构的属性，而是<strong>异构体选择</strong>的属性：</p>' +
+    tbl(['结构', '与异构体 2B (<code>P01116-2</code>) 相比', '与异构体 2A (<code>P01116-1</code>，标准型) 相比'], [
+      ['7RPZ（声明 2B）', '<strong>4</strong> 处差异', '<strong>10</strong> 处差异'],
+      ['8AZV（声明 2A）', '<strong>1</strong> 处差异', '<strong>3</strong> 处差异']
+    ]) +
+    '<p>7RPZ 多出的六处差异无人声明。它们仅因更换参考序列而出现，<strong>没有任何一个坐标发生变化</strong>。而且，靠&laquo;关键&raquo;位置的一致也无法发现这一点：异构体 2A 与 2B 在第 150 位及以前完全相同，因此第 12 位的一致，对于&laquo;是否取对了参考序列&raquo;毫无说明力。</p><hr>' +
+    '<h2>🧬 胶囊如何工作</h2>' +
+    '<ul><li><strong>📥 输入：</strong>一份 JSON 文档、一个 mmCIF 结构文件和一个 FASTA 参考序列文件。文档须声明 PDB 记录与链、<strong>带异构体后缀的</strong>参考序列登录号、两个文件的 SHA-256，并为每一条主张声明<strong>位置采用哪一种编号</strong>。未声明即拒绝，而不是猜测。</li>' +
+    '<li><strong>对应关系取自存入者，不由计算得出。</strong>胶囊读取 <code>_struct_ref</code>、<code>_struct_ref_seq</code>、<code>_struct_ref_seq_dif</code> 与 <code>_pdbx_poly_seq_scheme</code>，并仅据此构建链条。此处完全不做序列比对；存入记录未归属到任何参考位置的行会单独列出，而不是凭猜测归入某一位置。</li>' +
+    '<li><strong>四种结论，而非两种。</strong><code>SUPPORTED</code>——存入记录确认且已建模。<code>CONTRADICTED</code>——存入记录另有其说。<code>UNMODELLED</code>——残基已声明却没有坐标：7RPZ 的起始甲硫氨酸正是如此。<code>UNCOVERED</code>——在该编号体系中不存在这个位置；&laquo;未核查&raquo;与&laquo;不存在该残基&raquo;必须是两个不同的回答。</li>' +
+    '<li><strong>编号体系说明的是位置&laquo;如何书写&raquo;，而不是主张的是谁的残基。</strong>在 7RPZ 中，作者编号的第 51 位为 <code>SUPPORTED</code>，而同一位置按参考编号则为 <code>CONTRADICTED</code>。这本是同一处：构建中为丝氨酸，参考序列中为半胱氨酸。参考序列的残基以单独一列并排打印，而不是取代结论。</li>' +
+    '<li><strong>存入者关于参考序列的主张交由已证明的内核核对。</strong>它们被送往锁定版本的 <a href="/refcheck/">RefCheck</a> 0.3.1——若以异构体 2B 去询问 8AZV，<strong>记录自身的两条主张并不成立</strong>。该记录把 <code>R151G</code> 与 <code>E153D</code> 称为工程化突变，这等于断言参考序列第 151 位是 <code>ARG</code>、第 153 位是 <code>GLU</code>；而异构体 2B 在这两处恰恰是 <code>GLY</code> 与 <code>ASP</code>——正是构建中所带的残基。此处的&laquo;工程化突变&raquo;原来是异构体 2A 与 2B 之间的差异，而不是对构建所做的改动；对照 2A，同样这两条主张则成立。胶囊如实说出这一点，并<strong>不承担判定谁出了错的责任</strong>：运行返回退出码 0、状态 <code>needs_decision</code>，并逐条点名被驳回的主张。这样的参考序列调换无法靠第 12 位的一致发现——而存入者自己关于第 150 位之后各位置的主张却能发现它。</li>' +
+    '<li><strong>📤 输出：</strong>供 AI 智能体使用的 <code>summary.json</code>（每条主张的结论、存入记录的残基与参考序列的残基并排列出、差异清单、没有声明对应关系的行、与已证明内核的核对结果、标志与局限），以及自包含的 HTML 报告。</li></ul><hr>' +
+    '<h2>🧱 胶囊每次都明说的内容</h2>' +
+    '<ul><li><strong><code>STRUCTURE_IS_NOT_FUNCTION</code></strong> 出现在<strong>每一次</strong>运行中：坐标根本没有被读取，这里没有任何关于功能、结合、口袋或几何的主张。这一点由测试核查，而非口头承诺：胶囊的任何模块都不触及 <code>_atom_site</code>。</li>' +
+    '<li><strong><code>AUTHOR_NUMBERING_NOT_ONE_OFFSET</code></strong>——该记录的作者编号无法由任何单一偏移量给出。用偏移量换算出的位置会落到另一个残基上。</li>' +
+    '<li><strong><code>ACCESSION_STRING_DIFFERS_FROM_THE_DEPOSITION</code></strong>——调用方声明了一个参考序列，存入记录声明的却是另一个。胶囊不解析登录号，也不知道不带后缀的登录号指的是哪个异构体；它比较字符串，并直说这一点。</li>' +
+    '<li><strong><code>REFCHECK_MISMATCH</code></strong>——存入者关于参考序列的某条主张，对照所附序列并不成立。</li>' +
+    '<li><strong><code>UNMODELLED_RESIDUES_PRESENT</code>、<code>UNALIGNED_RESIDUES_PRESENT</code></strong>——记录中存在已声明却无坐标的残基，以及没有声明与参考序列对应关系的行。</li></ul><hr>' +
+    '<h2>🔒 究竟证明了什么</h2>' +
+    '<p>结论、差异清单以及没有声明对应关系的行数，均在 Lean 4 中得到证明——<code>StructCore</code> 内核，不依赖 mathlib，由内核通过 <code>decide</code> 判定。<strong>关于真实存入记录的全部事实只依赖 <code>propext</code></strong>：为此，整数比较与符号判断都是手工写出的，因为语言内核中的 <code>BEq Int</code> 会引入 <code>Classical.choice</code>，而一旦它出现在某条事实之下，构建即告失败。<code>native_decide</code> 由专门的检查加以禁止：它会以信任编译器取代信任内核。</p>' +
+    '<p>每次运行时，胶囊自己算出答案，再向由已证明定义编译出的二进制程序索取同一答案，并<strong>逐元素、无容差地</strong>比较。与内核不一致，或无法向其求证，都会中止运行并且一个数值也不打印：无法为自己的答案负责的报告，就不打印这个答案。</p>' +
+    '<p>四种故意写错的实现已被证明在真实记录上给出不同答案——其中包括用单一偏移量换算位置的那一种，以及以&laquo;是/否&raquo;取代四种结论的那一种。</p><hr>' +
+    '<h2>🔬 如何验证</h2>' +
+    '<ul><li><strong>验收在镜像内部离线进行：</strong>重新核对整个上下文的 SHA-256、启动已证明的二进制与锁定版本的 RefCheck、在 60 份未曾见过的文档共 567 条主张（覆盖全部四种结论）上将胶囊的算术与内核逐一核对、22 项对照以及 223 项测试全部通过且无跳过。成品镜像运行两次，得到逐字节相同的 <code>summary.json</code>。</li>' +
+    '<li><strong>对照是把拒绝摆出来，而不是承诺拒绝：</strong>七个正例、十个被拒输入（哈希不符、附上了另一个异构体、链不属于该记录、预测模型、残基 <code>X</code>、在聚合物编号下给出插入码）以及五个被破坏的内核，其中包括被藏起来的 RefCheck，和一个驳回我们自己算出的主张的内核。对照运行器本身也经过证伪：翻转一处预期，恰好得到一个 FAIL。</li>' +
+    '<li><strong>镜像在自身中找出了一个真实缺陷：</strong>首次远程构建时，镜像内部的验收被发现比仓库中的更短（两项测试被悄悄跳过，一项因缺少 <code>git</code> 而失败）——构建随即失败。从内部运行验收，正是为此。</li>' +
+    '<li><strong>四次云端端到端运行</strong>在验收之外单独执行：7RPZ 对照 2A 得到 10 处差异，7RPZ 对照 2B 得到 4 处，8AZV 对照 2B 得到一处差异并给出 <code>REFCHECK_MISMATCH</code>，而在所声明的登录号 <code>P01116-2</code> 之下附上异构体 2A 的文档在输入处即被拒绝。它们运行在真实的 PDB 记录上，但并不构成对任何人关于靶点之主张的科学验证。</li></ul><hr>' +
+    '<h2>📊 产品可用性</h2>' +
+    tbl(['平台', '可用状态'], [['<strong>OnSiteSeq Cockpit Edge</strong>', '🔴 未计划'], ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🔴 未计划'], ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00130">CAPS-2026-00130</a>']]) +
+    '<hr><h2>⚖️ 胶囊不做什么</h2>' +
+    '<p>这<strong>不是</strong>关于功能、结合、口袋、几何或&laquo;成药性&raquo;的主张：坐标并未被读取。聚合物位置与参考序列位置之间的对应关系是<strong>存入者的记载</strong>，而非比对的结果；凡存入记录未作声明之处，相关行单独列出，不归属于任何位置。差异的类别（<code>engineered mutation</code>、<code>conflict</code>、<code>expression tag</code>）是存入者的文字：仅作记录，不影响任何结论。胶囊不解析登录号，也不判定不带后缀的登录号指的是哪个异构体。<strong>哈希约束的是字节，而不是真相</strong>：PDB 档案会重新发布记录，UniProt 也会在不同版本之间更改序列。预测模型按名称拒绝，核酸、多条记录之间的比较、结构变异以及残基 <code>X</code> 亦然。当胶囊发现存入者的某条主张不成立时，它如实说出，并<strong>不承担判定谁出了错的责任</strong>。仅供研究使用（RUO），由专业人员作出决定。</p><hr>' +
+    '<h2>🔬 主要来源</h2>' +
+    '<ul><li>📄 <a href="https://www.rcsb.org/structure/7RPZ">PDB 7RPZ——KRAS G12D 与 MRTX-1133 的复合物</a>——第一条参照记录；PDB 数据采用 CC0 1.0</li>' +
+    '<li>📄 <a href="https://www.rcsb.org/structure/8AZV">PDB 8AZV——KRAS 与 BI-2865 的复合物</a>——第二条参照记录</li>' +
+    '<li>📄 <a href="https://www.uniprot.org/uniprotkb/P01116/entry">UniProt P01116 (RASK_HUMAN)</a>——异构体 2A 与 2B 在第 150 位及以前完全相同；UniProt 数据采用 CC BY 4.0</li>' +
+    '<li>📄 <a href="https://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Categories/struct_ref_seq_dif.html">PDBx/mmCIF 词典：<code>struct_ref_seq_dif</code></a>——存入者在该类别中自行给出参考序列的残基</li>' +
+    '<li>📄 <a href="/refcheck/">RefCheck——用于与参考序列核对的已证明内核</a>——序列类主张被送往的工具</li>' +
+    '<li>📄 <a href="https://lean-lang.org/">Lean 4——编写 StructCore 内核所用的语言与证明助手</a></li>' +
+    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00130">OnSiteSeq Caps 注册表中的胶囊卡片</a></li></ul>';
 
   /* ── 非房室药代动力学分析 (CAPS-2026-00093) ── */
   ZH['/he-costeffect/'] =
@@ -10508,6 +10621,7 @@
       'Главная': 'Home'
     },
     cards: {
+      'target-structure': ['A Declared Residue Position Against the Deposited Structure', 'A claim of the form \u00abmutation G12D in structure 7RPZ\u00bb checked against what the depositor recorded: a position is declared TOGETHER WITH ITS NUMBERING (polymer, author, reference) or the input is refused. In 7RPZ, THR 1 is followed by GLU 3 \u2014 a hole in the author numbering means no single offset exists, and a position recomputed by an offset would land on a different residue. The number of differences from the reference is a property of the choice of isoform, not of the structure: the same atoms of 7RPZ give 4 differences against the isoform the entry declares and 10 against the canonical sequence, and agreement at position 12 says nothing about it, because the isoforms are identical through position 150. Four verdicts instead of two: \u00abno such position in this numbering\u00bb and \u00abdeclared but not modelled\u00bb are different answers. The polymer-to-reference correspondence is the depositor\u2019s record, no alignment is computed, and the coordinates are not read at all. The depositor\u2019s claims about the reference go to pinned RefCheck: asked against isoform 2B, two claims of 8AZV itself do not hold, because its \u00abengineered mutations\u00bb R151G and E153D are the difference between isoforms 2A and 2B \u2014 a finding, not a failure. The verdicts and the list of differences are proved in Lean 4 and cross-checked against the proved core element by element. RUO. Capsule CAPS-2026-00130.'],
       'mechanism-chain': ['A Mechanistic Claim, Link by Link', 'A mechanistic claim appraised link by link rather than whole: a chain is no stronger than its weakest link, necessity and sufficiency are incomparable, and a mixture of them supports association only. A separate loop profile decides the sign by the parity of inhibiting steps and demands evidence of amplification in its own right. A chain can also be held to the campaign protocol review.plan locked before any evidence was read: any disagreement refuses the input. A link is not shown both ways by two different systems: a removal in human cells and a supply in a mouse carry association, not the top label. The algebra is proved in Lean 4 and the engine is cross-checked against the proved core. Capsule CAPS-2026-00132.'],
       'compound-standardize': ['Chemical Identity and Structure Normalisation', 'A standard form, formula, charge, InChI, InChIKey and exact monoisotopic mass for a catalogue of structures. Salt stripping, charge, tautomer, stereochemistry and isotopic labels are declared, not inferred: a key computed under other rules is a different identifier, not an approximation to this one. Labelled compounds, R-groups, polymers and metal complexes are refused by name. The mass arithmetic is proved in Lean 4. Capsule CAPS-2026-00094.'],
       'he-costeffect': ['Cost-Effectiveness of Competing Strategies', 'Total costs and effects of strategies in a cohort state-transition model, the frontier of undominated options, and an ICER only where the move is a genuine trade-off. The cycle and discounting conventions are declared, not inferred: on one reference, eight plausible combinations give ICERs from 6,134 to 6,640. The willingness-to-pay threshold is the human\'s to declare; without it net benefit is not computed. The comparison arithmetic is proved in Lean 4. Capsule CAPS-2026-00097.'],
@@ -10682,6 +10796,7 @@
       'rwe-iptw': ['与外部对照组的比较 (RWE-ATT)', '基于个体患者数据比较单臂试验与真实世界治疗:IPTW-ATT、供 AI 智能体使用的停止标志,结局仅在人批准设计后计算。Moreau 等人 2024 年方案配置(特立妥单抗)。胶囊 CAPS-2026-00096。'],
       'itc': ['荟萃分析与间接比较 (ITC)', '用于卫生技术评估的证据综合：人工批准数据、可验证的 rob_lock + 交叉映射和 low_rob_only 敏感性分析。胶囊 CAPS-2026-00076。'],
       'survival': ['生存分析 (Kaplan–Meier、Cox、RMST)', '基于个体数据的两组事件发生时间:Kaplan–Meier 曲线、带比例风险检验的 Cox 模型、截至预设时间界限的 RMST。先定计划再计算;主要方法绝不根据结果替换。胶囊 CAPS-2026-00067。'],
+      'target-structure': ['所声明的残基位置与已存入结构的核对', '\u00ab结构 7RPZ 中的 G12D 突变\u00bb一类主张，与存入者自己记载的内容逐一核对：位置必须连同编号体系一并声明（聚合物、作者、参考序列），否则输入即被拒绝。在 7RPZ 中，THR 1 之后直接是 GLU 3——作者编号中的空缺意味着根本不存在单一偏移量，用偏移量换算出的位置会落到另一个残基上。与参考序列之间的差异数目是异构体选择的属性，而非结构的属性：7RPZ 同样的原子，对照记录自身所声明的异构体为 4 处差异，对照标准型则为 10 处，而第 12 位的一致对此毫无说明力，因为两个异构体在第 150 位及以前完全相同。四种结论而非两种：\u00ab该编号体系中不存在这个位置\u00bb与\u00ab已声明但未建模\u00bb是不同的回答。聚合物与参考序列的对应关系取自存入者的记载，不做序列比对，坐标根本不被读取。存入者关于参考序列的主张被送往锁定版本的 RefCheck：若以异构体 2B 去询问，8AZV 自身的两条主张并不成立，因为它所称的\u00ab工程化突变\u00bbR151G 与 E153D 其实是异构体 2A 与 2B 之间的差异——这是发现，而不是故障。结论与差异清单已在 Lean 4 中证明，并与已证明的内核逐元素核对。仅供研究使用。胶囊 CAPS-2026-00130。'],
       'mechanism-chain': ['逐环节拆解机制主张', '机制主张被逐环拆解而非整体接受：链条的强度等于最弱一环，必要性与充分性不可比较，两者混合只能支持关联。独立的闭环模式按抑制步骤的奇偶性判定符号，并要求放大本身具备证据。还可把链约束到 review.plan 在读到任何证据之前就已锁定的活动方案上：任何不一致都在输入处被拒绝。两个不同体系合不出"双向成立"：人源细胞中的去除与小鼠中的供给只给出关联，而非最高标签。代数已在 Lean 4 中证明，引擎与已证明的内核逐一核对。胶囊 CAPS-2026-00132。'],
       'compound-standardize': ['化学结构的身份与规范化', '为结构目录给出标准形式、分子式、电荷、InChI、InChIKey 与精确单同位素质量。脱盐、电荷、互变异构体、立体化学与同位素标记均须声明而非推断：按其他规则算出的键是另一个标识符，而不是对这一个的近似。标记化合物、R 基团、聚合物与金属配合物按名称被拒绝。质量算术已在 Lean 4 中证明。胶囊 CAPS-2026-00094。'],
       'he-costeffect': ['竞争策略的成本效果', '给出队列状态转移模型中各策略的总成本与总效果、非劣势策略构成的前沿，并且只在该变动确属真实权衡时给出 ICER。周期与贴现的约定须声明而非推断：在同一基准上，八种同样合理的组合给出的 ICER 从 6,134 到 6,640。支付意愿阈值由人声明；没有它就不计算净效益。比较所用的算术已在 Lean 4 中证明。胶囊 CAPS-2026-00097。'],
