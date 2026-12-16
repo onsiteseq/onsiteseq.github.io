@@ -4524,33 +4524,6 @@
     '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00076">Capsule card in the OnSiteSeq Caps registry</a></li>' +
     '<li>📄 <a href="/rwe-iptw/">Comparison with an external control arm (RWE-ATT) — sibling capsule in this section</a></li></ul>';
 
-  /* ── Survival analysis: Kaplan–Meier, Cox, RMST (CAPS-2026-00067) ── */
-  EN['/survival/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_survival.svg" alt="Kaplan–Meier curves and the area under the curve up to a prespecified horizon" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>Survival Analysis: Kaplan–Meier, Cox and RMST</h1>' +
-    '<p style="font-size:1.2em;color:#555">Time-to-event comparison of two groups on individual data — the plan is approved before any effect estimate is visible</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>Overall and progression-free survival are the main outcomes of oncology and many other trials. They are usually reduced to a single hazard ratio (HR), but an HR is meaningful only when hazards are proportional. If curves separate late or cross, it is more honest to report the difference in restricted mean survival time (RMST): how many more months free of the event up to a chosen horizon. The weak point is the choice — which method is primary, which horizon. It is easy to tune once the result is visible. The capsule fixes the plan before computing.</p><hr>' +
-    '<h2>🧬 How the capsule works</h2>' +
-    '<ul><li><strong>📥 Input:</strong> a table of participants (time, event or censoring, group, source), a data dictionary with explicit event coding, and an analysis plan: the primary method (RMST or HR) and the horizon.</li>' +
-    '<li><strong>Stage 1 — check.</strong> Format and completeness, plan and dictionary agreement, the number at risk at the horizon. No curves or estimates. A human approves the plan.</li>' +
-    '<li><strong>Stage 2 — computation</strong>, only with the key of the approved data: Kaplan–Meier curves, a Cox model with proportional-hazards diagnostics, RMST up to the horizon with the between-group difference.</li>' +
-    '<li><strong>📤 Output:</strong> <code>summary.json</code> for the AI agent, survival and number-at-risk tables, and a research-use-only (RUO) HTML report.</li></ul>' +
-    '<p>The primary method is never swapped after the results: if the plan says HR and hazards are not proportional, the answer is withheld and not replaced by RMST. A horizon without enough follow-up is neither shortened nor extrapolated.</p><hr>' +
-    '<h2>🔁 How it is validated</h2>' +
-    '<ul><li><strong>Independent implementation:</strong> RMST, its standard error, CI and p-value match the survRM2 package on 70 data sets, including censoring before the horizon.</li>' +
-    '<li><strong>Open teaching data set:</strong> Veterans\' Administration Lung Cancer (Kalbfleisch, Prentice, 1980; 137 participants) — 14 of 14 reference values.</li>' +
-    '<li><strong>Simulation under a protocol fixed in advance:</strong> 72,000 replicates with early censoring, 18 conditions. Coverage of the 95% RMST intervals 94.3–95.7%; every condition passed the preset bar (simultaneous Monte Carlo lower bound of at least 93%). False positives with no true difference are about 5%.</li></ul><hr>' +
-    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00067">CAPS-2026-00067</a>') + '<hr>' +
-    '<h2>⚖️ What the capsule does not do</h2>' +
-    '<p>It does not adjust for confounding or use covariates, and does not support competing risks, interval censoring or recurrent events. It does not verify that censoring is non-informative and never picks a horizon or method from the results. An observational comparison is an association, not a causal effect. Research use only (RUO), not a treatment recommendation.</p><hr>' +
-    '<h2>🔬 Key sources</h2>' +
-    '<ul><li>📄 <a href="https://doi.org/10.1200/JCO.2014.55.2208">Uno H et al. Moving beyond the hazard ratio in quantifying the between-group difference in survival analysis. J Clin Oncol. 2014;32:2380–2385</a></li>' +
-    '<li>📄 <a href="https://doi.org/10.1093/biomet/81.3.515">Grambsch PM, Therneau TM. Proportional hazards tests and diagnostics based on weighted residuals. Biometrika. 1994;81:515–526</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00067">Capsule card in the OnSiteSeq Caps registry</a></li>' +
-    '<li>📄 <a href="/rwe-iptw/">External control arm (RWE-ATT)</a> and <a href="/itc/">meta-analysis and indirect comparisons (ITC)</a> — sibling capsules in this section</li></ul>';
-
   /* ── Diagnostic test accuracy meta-analysis (CAPS-2026-00080) ── */
   EN['/diagnostic-accuracy/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
@@ -4577,7 +4550,7 @@
     '<li>📄 <a href="https://doi.org/10.1016/j.jclinepi.2006.06.011">Chu H, Cole SR. Bivariate meta-analysis of sensitivity and specificity with sparse data: a generalized linear mixed model approach. J Clin Epidemiol. 2006;59:1331–1332</a></li>' +
     '<li>📄 <a href="https://doi.org/10.1093/biostatistics/kxl004">Harbord RM et al. A unification of models for meta-analysis of diagnostic accuracy studies. Biostatistics. 2007;8:239–251</a></li>' +
     '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00080">Capsule card in the OnSiteSeq Caps registry</a></li>' +
-    '<li>📄 <a href="/itc/">Meta-analysis and indirect comparisons (ITC)</a> and <a href="/survival/">survival analysis</a> — sibling capsules in this section</li></ul>';
+    '<li>📄 <a href="/itc/">Meta-analysis and indirect comparisons (ITC)</a> — sibling capsule in this section</li></ul>';
 
   /* ── mechanism.chain: a mechanistic claim, link by link (CAPS-2026-00132) ── */
   EN['/mechanism-chain/'] =
@@ -5124,7 +5097,7 @@
     '</tbody></table><hr>' +
     '<h2>⚖️ What the capsule does not do</h2>' +
     '<p>The proofs cover <strong>selected functions of the core</strong> — dominance, the extraction of the undominated, the criterion for extended dominance, the conservation of cohort mass — and the differential check covers the implementation\'s agreement with them. Parsing the input, sorting, the loop that removes extendedly dominated options, discounting and the half-cycle correction are <strong>not proved</strong>.</p>' +
-    '<p>Transition probabilities, costs and utilities are taken <strong>as declared</strong>: their provenance, currency and applicability to your population are not checked, and a mixture of utilities and costs from different populations cannot be detected — they arrive in the input document already as numbers. The capsule does <strong>not</strong> choose a willingness-to-pay threshold and does <strong>not</strong> decide questions of reimbursement, price or listing. Version 0.1.0 has no probabilistic sensitivity analysis, no confidence intervals around the ICER and no acceptability curves: the model is deterministic. Extrapolation beyond the horizon is not performed — for that, see <a href="/survival-extrapolate/">survival extrapolation</a>. The arithmetic of more than two options is not confirmed by an external reference with published numbers: no such reference could be found. Utilities are not confirmed by an external reference either: in the available reference they are unity in every living state. Research use only (RUO).</p><hr>' +
+    '<p>Transition probabilities, costs and utilities are taken <strong>as declared</strong>: their provenance, currency and applicability to your population are not checked, and a mixture of utilities and costs from different populations cannot be detected — they arrive in the input document already as numbers. The capsule does <strong>not</strong> choose a willingness-to-pay threshold and does <strong>not</strong> decide questions of reimbursement, price or listing. Version 0.1.0 has no probabilistic sensitivity analysis, no confidence intervals around the ICER and no acceptability curves: the model is deterministic. Extrapolation beyond the horizon is not performed. The arithmetic of more than two options is not confirmed by an external reference with published numbers: no such reference could be found. Utilities are not confirmed by an external reference either: in the available reference they are unity in every living state. Research use only (RUO).</p><hr>' +
     '<h2>🔬 Key sources</h2>' +
     '<ul><li>📄 Chancellor JV, Hill AM, Sacristán JA, Dewilde S, Fleurette F. Modelling the cost effectiveness of lamivudine/zidovudine combination therapy in HIV infection. <em>PharmacoEconomics</em> 1997;12(1):54–66 — the original model</li>' +
     '<li>📄 Briggs A, Sculpher M, Claxton K. <em>Decision Modelling for Health Economic Evaluation</em>. Oxford University Press, 2006, Exercise 2.5 — the printed figure of 6,276</li>' +
@@ -5132,7 +5105,7 @@
     '<li>📄 <a href="https://cran.r-project.org/package=heemod">The heemod package on CRAN</a> — a second open implementation of the same model</li>' +
     '<li>📄 <a href="https://lean-lang.org/">Lean 4 — the language and proof system the CECore kernel is written in</a></li>' +
     '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00097">The capsule\'s entry in the OnSiteSeq Caps registry</a></li>' +
-    '<li>📄 <a href="/survival-extrapolate/">Survival extrapolation for HTA</a> and <a href="/itc/">meta-analysis and indirect comparisons</a> — sibling capsules in this section</li></ul>';
+    '<li>📄 <a href="/itc/">Meta-analysis and indirect comparisons</a> — sibling capsule in this section</li></ul>';
 
   EN['/pk-nca/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
@@ -5170,7 +5143,7 @@
     '<li>📄 <a href="https://cran.r-project.org/package=PKNCA">The PKNCA package on CRAN</a> — a different terminal-window rule: best fit first, then the declining filter</li>' +
     '<li>📄 <a href="https://lean-lang.org/">Lean 4 — the language and proof assistant the PKCore kernel is written in</a></li>' +
     '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00093">Capsule card in the OnSiteSeq Caps registry</a></li>' +
-    '<li>📄 <a href="/target-evidence/">Drug-target evidence matrix</a> and <a href="/survival/">survival analysis</a> — sibling capsules in this section</li></ul>';
+    '<li>📄 <a href="/target-evidence/">Drug-target evidence matrix</a> — sibling capsule in this section</li></ul>';
 
   /* ── pk.bioequivalence: average bioequivalence under declared conventions (CAPS-2026-00099) ── */
   EN['/pk-bioequivalence/'] =
@@ -5415,31 +5388,6 @@
     '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00094">Capsule card in the OnSiteSeq Caps registry</a></li>' +
     '<li>📄 <a href="/instrument-emulators/">HPLC and mass spectrometer emulators</a> and <a href="/refcheck/">RefCheck, catalogue–reference consistency</a> — sibling tools in this section</li></ul>';
 
-  /* ── survival.extrapolate: survival extrapolation for HTA (CAPS-2026-00087) ── */
-  EN['/survival-extrapolate/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_survival_extrapolate.svg" alt="A step survival curve up to the end of follow-up, then a dashed projection with a plateau and an uncertainty band, a rejected model and the general-population curve above" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>Survival Extrapolation for HTA</h1>' +
-    '<p style="font-size:1.2em;color:#555">Projection beyond follow-up: a human approves plausibility ranges before any fit, and without an admissible model no projection is released</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>A trial lasts a few years, while health technology assessment needs a projection over decades. Different models describe the observed period almost equally well and diverge sharply beyond it. Choosing by AIC alone, or looking at the curves before criteria are set, makes the projection easy to tune. The capsule fixes the criteria before fitting and shows which models were rejected and why.</p><hr>' +
-    '<h2>🧬 How the capsule works</h2>' +
-    '<ul><li><strong>📥 Input:</strong> time and event for each participant (the survival capsule format or pseudo-IPD), age and sex, a plan with models, horizon and sourced plausibility ranges, and a life table — your own or built in.</li><li><strong>Stage 1 — check.</strong> Kaplan–Meier curve, length of follow-up, expected survival of the general population of the same age and sex. No model is fitted.</li><li><strong>Human approval.</strong> The plan is bound to the check fingerprint: any change to the plan or data voids the approval.</li><li><strong>Stage 2 — fit.</strong> Six standard models, Royston–Parmar splines and cure models, including Berkson–Gage, with background mortality. The base case is the lowest AIC among models that pass the criteria.</li><li><strong>📤 Output:</strong> <code>summary.json</code> for the AI agent, every model with the reasons for rejection, curves, parameters for probabilistic analysis, <code>extrap_lock</code> and a report (RUO).</li></ul>' +
-    '<p>If no model passes the criteria in at least one group, the analysis is not released. A cure model is admissible only when the plateau is visible in the data themselves.</p>' +
-    '<p><strong>Russian life tables.</strong> 2022 and 2019 are built in, ages 0–100. Single-year values are derived from the abridged table of the Demographic Yearbook of Russia 2023 and are not an official Rosstat single-year table; the capsule reports this with a flag.</p><hr>' +
-    '<h2>🔁 How it is validated</h2>' +
-    '<ul><li><strong>Computation:</strong> all 19 models, with and without background mortality, were checked against an independent implementation.</li><li><strong>Simulation with known truth</strong> under a protocol fixed before the run (2,100 runs): 55 of 59 defined checks were met, so the <strong>protocol was not passed</strong>. The main failure is false cure: with the widest admissible plausibility range it was released in 10% of runs on data without cure.</li><li><strong>Real trial E1684 (melanoma):</strong> the overall survival projection from 1996 data differs from the 2019 curves by no more than 0.06 at 15 and 20 years. The capsule did not release the relapse-free survival analysis: the observation group slightly exceeded the tolerance. <strong>This protocol was not passed either</strong>; the tolerance was not changed afterwards.</li><li><strong>Life tables:</strong> 2022 life expectancy is 67.58 and 77.78 years against the published 67.57 and 77.77.</li></ul><hr>' +
-    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00087">CAPS-2026-00087</a>') + '<hr>' +
-    '<h2>⚖️ What the capsule does not do</h2>' +
-    '<p>It does not estimate a treatment effect: groups are fitted independently, and the difference between curves beyond follow-up must not be claimed — in E1684 it was overestimated (0.11 against an actual 0.02). It does not invent plausibility ranges for the expert, compute costs or QALYs, account for future mortality change or include regional tables. On mature data with a visible plateau it is no more accurate than plain AIC selection. Research use only (RUO).</p><hr>' +
-    '<h2>🔬 Key sources</h2>' +
-    '<ul><li>📄 <a href="https://doi.org/10.1080/01621459.1952.10501187">Berkson J, Gage RP. Survival curve for cancer patients following treatment. J Am Stat Assoc. 1952;47:501–515</a></li>' +
-    '<li>📄 <a href="https://doi.org/10.1002/sim.1203">Royston P, Parmar MKB. Flexible parametric proportional-hazards and proportional-odds models for censored survival data. Stat Med. 2002;21:2175–2197</a></li>' +
-    '<li>📄 <a href="https://doi.org/10.1177/0272989X12472398">Latimer NR. Survival analysis for economic evaluations alongside clinical trials — extrapolation with patient-level data. Med Decis Making. 2013;33:743–754</a></li>' +
-    '<li>📄 <a href="https://doi.org/10.18637/jss.v070.i08">Jackson CH. flexsurv: a platform for parametric survival modeling in R. J Stat Softw. 2016;70(8)</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00087">Capsule card in the OnSiteSeq Caps registry</a></li>' +
-    '<li>📄 <a href="/survival/">Survival analysis</a> and <a href="/km-reconstruct/">pseudo-IPD from Kaplan–Meier curves</a> — sibling capsules in this section</li></ul>';
-
   /* ── instrument emulators (CAPS-2026-00089, CAPS-2026-00090) ── */
   EN['/instrument-emulators/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
@@ -5464,7 +5412,7 @@
     '<h2>🧬 How the capsule works</h2>' +
     '<ul><li><strong>📥 Input:</strong> digitized curve points (by one or two digitizers) with an explicit (0; 1) point, the numbers-at-risk table, published values (events, medians, landmark survival, HR with CI) with their location in the paper, and a plan: arms, numbers randomized, scale, time unit and tolerances.</li>' +
     '<li><strong>Stage 1 — check.</strong> Guyot reconstruction, Kaplan–Meier curves, medians, Cox HR (Efron ties). Checks against published values: the curve where at least max(10; 10% n) remain at risk, the risk table, events, the median as the point (m; 0.5) on the curve, landmark survival, HR. Two digitizers are compared with each other. The HTML report overlays digitized and reconstructed curves. No pseudo-IPD are released.</li>' +
-    '<li><strong>Stage 2 — lock</strong>, only on human approval bound to the check fingerprint: <code>pseudo_ipd.csv</code> in the survival capsule format, a data dictionary marked “reconstructed”, and <code>recon_lock</code>.</li>' +
+    '<li><strong>Stage 2 — lock</strong>, only on human approval bound to the check fingerprint: <code>pseudo_ipd.csv</code> (columns <code>subject_id</code>, <code>group</code>, <code>time</code>, <code>event</code>, <code>source</code>), a data dictionary marked “reconstructed”, and <code>recon_lock</code>.</li>' +
     '<li><strong>📤 Output:</strong> <code>summary.json</code> for the AI agent, <code>fidelity.csv</code> per target, and a research-use-only (RUO) report.</li></ul>' +
     '<p>Digitization is never fixed silently: negative time, no (0; 1) point, a rise of the curve beyond tolerance, a risk-table interval without points, or n(0) different from the number randomized stops the run. A published HR is preferred to the reconstructed one: an ITC row is released only when no HR was published.</p><hr>' +
     '<h2>🔁 How it is validated</h2>' +
@@ -5479,7 +5427,7 @@
     '<li>📄 <a href="https://doi.org/10.1186/s12874-021-01308-8">Liu N, Zhou Y, Lee JJ. IPDfromKM: reconstruct individual patient data from published Kaplan–Meier survival curves. BMC Med Res Methodol. 2021;21:111</a></li>' +
     '<li>📄 <a href="https://doi.org/10.1056/NEJMoa053422">Bonner JA et al. Radiotherapy plus cetuximab for squamous-cell carcinoma of the head and neck. N Engl J Med. 2006;354:567–578</a></li>' +
     '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00083">Capsule card in the OnSiteSeq Caps registry</a></li>' +
-    '<li>📄 <a href="/survival/">Survival analysis</a>, <a href="/itc/">meta-analysis and indirect comparisons (ITC)</a> and <a href="/rct-extract/">RCT data extraction</a> — sibling capsules in this section</li></ul>';
+    '<li>📄 <a href="/itc/">Meta-analysis and indirect comparisons (ITC)</a> and <a href="/rct-extract/">RCT data extraction</a> — sibling capsules in this section</li></ul>';
   /* ── POST PAGES (layout: post — title handled by i18n-post-title) ── */
 
   /* ── ABOUT ── */
@@ -5748,38 +5696,6 @@
     '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00076">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
     '<li>📄 <a href="/rwe-iptw/">与外部对照组的比较 (RWE-ATT) — 本栏目中的相邻胶囊</a></li></ul>';
 
-  /* ── 生存分析 (CAPS-2026-00067) ── */
-  ZH['/survival/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_survival.svg" alt="Kaplan–Meier 曲线及预设时间界限前的曲线下面积" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>生存分析:Kaplan–Meier、Cox 与 RMST</h1>' +
-    '<p style="font-size:1.2em;color:#555">基于个体数据比较两组的事件发生时间 — 在看到效应估计之前先批准分析计划</p></div><hr>' +
-    '<h2>🧭 为什么需要</h2>' +
-    '<p>总生存期和无进展生存期是肿瘤学及许多其他试验的主要结局。人们通常将其归结为单一风险比 (HR),但只有在风险成比例时 HR 才有意义。若曲线较晚分离或相互交叉,更诚实的做法是报告限制性平均生存时间 (RMST) 的差异:在所选时间界限内多出多少个月无事件时间。薄弱环节在于选择 — 哪种方法为主要方法、哪个时间界限。一旦结果可见,很容易对其进行调整。胶囊在计算之前固定计划。</p><hr>' +
-    '<h2>🧬 胶囊如何工作</h2>' +
-    '<ul><li><strong>📥 输入:</strong>参与者表(时间、事件或删失、分组、来源)、明确事件编码的数据字典,以及分析计划:主要方法(RMST 或 HR)和时间界限。</li>' +
-    '<li><strong>第一阶段 — 检查。</strong>格式与完整性、计划与字典一致性、时间界限处的风险人数。不生成曲线和估计值。计划由人批准。</li>' +
-    '<li><strong>第二阶段 — 计算</strong>,仅凭已批准数据的密钥:Kaplan–Meier 曲线、带比例风险诊断的 Cox 模型、截至时间界限的 RMST 及组间差异。</li>' +
-    '<li><strong>📤 输出:</strong>供 AI 智能体使用的 <code>summary.json</code>、生存曲线与风险人数表,以及仅供研究使用 (RUO) 的 HTML 报告。</li></ul>' +
-    '<p>主要方法绝不会根据结果替换:若计划为 HR 而风险不成比例,则保留该答案并不以 RMST 代替。随访不足的时间界限既不缩短也不外推。</p><hr>' +
-    '<h2>🔁 如何验证</h2>' +
-    '<ul><li><strong>独立实现:</strong>RMST、其标准误、置信区间和 p 值在 70 个数据集(包括时间界限之前的删失)上与 survRM2 软件包一致。</li>' +
-    '<li><strong>公开教学数据集:</strong>退伍军人管理局肺癌数据 (Kalbfleisch, Prentice, 1980;137 名参与者) — 14 个参考值中 14 个一致。</li>' +
-    '<li><strong>按预先固定方案的模拟:</strong>72,000 次含早期删失的重复、18 种条件。95% RMST 区间覆盖率 94.3–95.7%;所有条件均达到预设标准(蒙特卡罗同时下界不低于 93%)。无真实差异时假阳性约 5%。</li></ul><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    tbl(['平台', '可用状态'], [
-      ['<strong>OnSiteSeq Cockpit Edge</strong>', '🔴 不提供'],
-      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🔴 不提供'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00067">CAPS-2026-00067</a>']
-    ]) + '<hr>' +
-    '<h2>⚖️ 胶囊不做什么</h2>' +
-    '<p>不校正混杂、不使用协变量,不支持竞争风险、区间删失和复发事件。不验证删失是否非信息性,也绝不根据结果选择时间界限或方法。观察性比较只是关联,而非因果效应。仅供研究使用 (RUO),不提供治疗建议。</p><hr>' +
-    '<h2>🔬 主要来源</h2>' +
-    '<ul><li>📄 <a href="https://doi.org/10.1200/JCO.2014.55.2208">Uno H et al. Moving beyond the hazard ratio in quantifying the between-group difference in survival analysis. J Clin Oncol. 2014;32:2380–2385</a></li>' +
-    '<li>📄 <a href="https://doi.org/10.1093/biomet/81.3.515">Grambsch PM, Therneau TM. Proportional hazards tests and diagnostics based on weighted residuals. Biometrika. 1994;81:515–526</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00067">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
-    '<li>📄 <a href="/rwe-iptw/">外部对照组 (RWE-ATT)</a> 与 <a href="/itc/">荟萃分析与间接比较 (ITC)</a> — 本栏目中的相邻胶囊</li></ul>';
-
   /* ── 诊断试验准确性 Meta 分析 (CAPS-2026-00080) ── */
   ZH['/diagnostic-accuracy/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
@@ -5811,7 +5727,7 @@
     '<li>📄 <a href="https://doi.org/10.1016/j.jclinepi.2006.06.011">Chu H, Cole SR. Bivariate meta-analysis of sensitivity and specificity with sparse data: a generalized linear mixed model approach. J Clin Epidemiol. 2006;59:1331–1332</a></li>' +
     '<li>📄 <a href="https://doi.org/10.1093/biostatistics/kxl004">Harbord RM et al. A unification of models for meta-analysis of diagnostic accuracy studies. Biostatistics. 2007;8:239–251</a></li>' +
     '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00080">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
-    '<li>📄 <a href="/itc/">荟萃分析与间接比较 (ITC)</a> 与 <a href="/survival/">生存分析</a> — 本栏目中的相邻胶囊</li></ul>';
+    '<li>📄 <a href="/itc/">荟萃分析与间接比较 (ITC)</a> — 本栏目中的相邻胶囊</li></ul>';
 
   /* ── 逐环节拆解机制主张 (CAPS-2026-00132) ── */
   ZH['/mechanism-chain/'] =
@@ -6360,7 +6276,7 @@
     '</tbody></table><hr>' +
     '<h2>⚖️ 胶囊不做什么</h2>' +
     '<p>证明覆盖的是<strong>内核中选定的若干函数</strong>——劣势关系、非劣势集的提取、扩展劣势的判据、队列总量守恒——而差分核对覆盖的是实现与它们的一致性。输入解析、排序、剔除被扩展劣势排除方案的循环、贴现与半周期校正<strong>均未被证明</strong>。</p>' +
-    '<p>转移概率、成本与效用一律<strong>按声明接受</strong>：其来源、时效性以及对您所研究人群的适用性，胶囊不作核查；把不同人群的效用与成本混用也无从发现——它们进入输入文档时已经是数字。胶囊<strong>不</strong>选择支付意愿阈值，<strong>不</strong>就报销、定价与目录准入作出判断。0.1.0 版没有概率敏感性分析、没有围绕 ICER 的置信区间、也没有可接受性曲线：模型是确定性的。不执行超出时间跨度的外推——那请见<a href="/survival-extrapolate/">生存外推</a>。多于两个方案的算术未经带已发表数字的外部基准确认：未能找到这样的基准。效用同样未经外部基准确认：在可得的基准中，所有存活状态的效用均为 1。仅供研究使用（RUO）。</p><hr>' +
+    '<p>转移概率、成本与效用一律<strong>按声明接受</strong>：其来源、时效性以及对您所研究人群的适用性，胶囊不作核查；把不同人群的效用与成本混用也无从发现——它们进入输入文档时已经是数字。胶囊<strong>不</strong>选择支付意愿阈值，<strong>不</strong>就报销、定价与目录准入作出判断。0.1.0 版没有概率敏感性分析、没有围绕 ICER 的置信区间、也没有可接受性曲线：模型是确定性的。不执行超出时间跨度的外推。多于两个方案的算术未经带已发表数字的外部基准确认：未能找到这样的基准。效用同样未经外部基准确认：在可得的基准中，所有存活状态的效用均为 1。仅供研究使用（RUO）。</p><hr>' +
     '<h2>🔬 主要来源</h2>' +
     '<ul><li>📄 Chancellor JV, Hill AM, Sacristán JA, Dewilde S, Fleurette F. Modelling the cost effectiveness of lamivudine/zidovudine combination therapy in HIV infection. <em>PharmacoEconomics</em> 1997;12(1):54–66——原始模型</li>' +
     '<li>📄 Briggs A, Sculpher M, Claxton K. <em>Decision Modelling for Health Economic Evaluation</em>. Oxford University Press, 2006, 习题 2.5——印刷数字 6,276</li>' +
@@ -6368,7 +6284,7 @@
     '<li>📄 <a href="https://cran.r-project.org/package=heemod">CRAN 上的 heemod 包</a>——同一模型的第二个开源实现</li>' +
     '<li>📄 <a href="https://lean-lang.org/">Lean 4——书写 CECore 内核所用的语言与证明系统</a></li>' +
     '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00097">胶囊在 OnSiteSeq Caps 注册表中的条目</a></li>' +
-    '<li>📄 <a href="/survival-extrapolate/">用于卫生技术评估的生存外推</a>与<a href="/itc/">荟萃分析与间接比较</a>——本栏目中的相邻胶囊</li></ul>';
+    '<li>📄 <a href="/itc/">荟萃分析与间接比较</a>——本栏目中的相邻胶囊</li></ul>';
 
   ZH['/pk-nca/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
@@ -6406,7 +6322,7 @@
     '<li>📄 <a href="https://cran.r-project.org/package=PKNCA">CRAN 上的 PKNCA 包</a>——不同的末端窗口规则：先取最优拟合，再按下降筛选</li>' +
     '<li>📄 <a href="https://lean-lang.org/">Lean 4——编写 PKCore 内核所用的语言与证明助手</a></li>' +
     '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00093">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
-    '<li>📄 <a href="/target-evidence/">药物靶点证据矩阵</a>与<a href="/survival/">生存分析</a>——本栏目中的相邻胶囊</li></ul>';
+    '<li>📄 <a href="/target-evidence/">药物靶点证据矩阵</a>——本栏目中的相邻胶囊</li></ul>';
 
   /* ── pk.bioequivalence: average bioequivalence under declared conventions (CAPS-2026-00099) ── */
   ZH['/pk-bioequivalence/'] =
@@ -6652,31 +6568,6 @@
     '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00094">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
     '<li>📄 <a href="/instrument-emulators/">液相色谱仪与质谱仪模拟器</a>与<a href="/refcheck/">RefCheck：目录与参考一致性</a>——本栏目中的相邻工具</li></ul>';
 
-  /* ── survival.extrapolate: survival extrapolation for HTA (CAPS-2026-00087) ── */
-  ZH['/survival-extrapolate/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_survival_extrapolate.svg" alt="随访结束前的阶梯状生存曲线，其后为带平台和不确定性区间的虚线预测、被拒绝的模型以及上方的一般人群曲线" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>用于卫生技术评估的生存外推</h1>' +
-    '<p style="font-size:1.2em;color:#555">随访期之后的预测：合理范围须在拟合前由人工批准；没有可接受的模型则不发布预测</p></div><hr>' +
-    '<h2>🧭 为什么需要它</h2>' +
-    '<p>临床试验只持续数年，而卫生技术评估需要数十年的预测。不同模型对观察期的描述几乎同样好，但在其后差异很大。若仅按 AIC 选择，或在设定标准之前先看曲线，预测就很容易被调整。本胶囊在拟合前固定标准，并说明哪些模型被拒绝及其原因。</p><hr>' +
-    '<h2>🧬 胶囊如何工作</h2>' +
-    '<ul><li><strong>📥 输入：</strong>每位参与者的时间和事件（生存分析胶囊格式或伪个体数据）、年龄和性别，包含模型、时间范围和有来源的合理范围的计划，以及寿命表（自备或内置）。</li><li><strong>阶段 1 — check。</strong>Kaplan–Meier 曲线、随访时长、同年龄同性别一般人群的预期生存率。不拟合任何模型。</li><li><strong>人工批准。</strong>计划与 check 指纹绑定：修改计划或数据会使批准失效。</li><li><strong>阶段 2 — fit。</strong>六种标准模型、Royston–Parmar 样条，以及结合背景死亡率的治愈模型（包括 Berkson–Gage）。基准方案为通过标准的模型中 AIC 最小者。</li><li><strong>📤 输出：</strong>供 AI 智能体使用的 <code>summary.json</code>、全部模型及拒绝原因、曲线、概率分析参数、<code>extrap_lock</code> 和报告（RUO）。</li></ul>' +
-    '<p>只要有一个组没有任何模型通过标准，就不发布分析。只有当数据本身显示出平台时，治愈模型才可接受。</p>' +
-    '<p><strong>俄罗斯寿命表。</strong>内置 2022 年和 2019 年，0–100 岁。单岁数值由《俄罗斯人口年鉴 2023》的简略寿命表推导而来，并非 Rosstat 官方单岁寿命表；胶囊会以标志说明这一点。</p><hr>' +
-    '<h2>🔁 如何验证</h2>' +
-    '<ul><li><strong>计算：</strong>全部 19 种模型（含与不含背景死亡率）均与独立实现核对。</li><li><strong>已知真值的模拟</strong>，方案在运行前固定（2100 次运行）：59 项已定义检查中满足 55 项，因此<strong>方案未通过</strong>。主要问题是虚假治愈：在允许的最宽合理范围下，对无治愈数据有 10% 的运行发布了治愈模型。</li><li><strong>真实试验 E1684（黑色素瘤）：</strong>基于 1996 年数据的总生存预测与 2019 年曲线在 15 年和 20 年处相差不超过 0.06。胶囊未发布无复发生存分析：观察组略微超出容差。因此<strong>该方案也未通过</strong>；事后未更改容差。</li><li><strong>寿命表：</strong>2022 年预期寿命为 67.58 和 77.78 岁，已发表值为 67.57 和 77.77。</li></ul><hr>' +
-    av('🔴 未计划', '🔴 未计划', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00087">CAPS-2026-00087</a>') + '<hr>' +
-    '<h2>⚖️ 胶囊不做什么</h2>' +
-    '<p>不估计治疗效应：各组独立拟合，不得宣称随访期之后的曲线差异——在 E1684 中该差异被高估（0.11，实际为 0.02）。不代替专家编造合理范围，不计算成本或 QALY，不考虑未来死亡率变化，不含地区寿命表。对于平台清晰可见的成熟数据，其准确性并不优于单纯按 AIC 选择。仅供研究使用（RUO）。</p><hr>' +
-    '<h2>🔬 主要来源</h2>' +
-    '<ul><li>📄 <a href="https://doi.org/10.1080/01621459.1952.10501187">Berkson J, Gage RP. Survival curve for cancer patients following treatment. J Am Stat Assoc. 1952;47:501–515</a></li>' +
-    '<li>📄 <a href="https://doi.org/10.1002/sim.1203">Royston P, Parmar MKB. Flexible parametric proportional-hazards and proportional-odds models for censored survival data. Stat Med. 2002;21:2175–2197</a></li>' +
-    '<li>📄 <a href="https://doi.org/10.1177/0272989X12472398">Latimer NR. Survival analysis for economic evaluations alongside clinical trials — extrapolation with patient-level data. Med Decis Making. 2013;33:743–754</a></li>' +
-    '<li>📄 <a href="https://doi.org/10.18637/jss.v070.i08">Jackson CH. flexsurv: a platform for parametric survival modeling in R. J Stat Softw. 2016;70(8)</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00087">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
-    '<li>📄 <a href="/survival/">生存分析</a>和<a href="/km-reconstruct/">基于 Kaplan–Meier 曲线的伪个体数据</a>——本栏目的相关胶囊</li></ul>';
-
   /* ── instrument emulators (CAPS-2026-00089, CAPS-2026-00090) ── */
   ZH['/instrument-emulators/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
@@ -6701,7 +6592,7 @@
     '<h2>🧬 胶囊如何工作</h2>' +
     '<ul><li><strong>📥 输入：</strong>由一名或两名数字化人员得到的曲线点（含明确的 (0; 1) 点）、风险人数表、带文中位置的已发表值（事件数、中位数、时间点生存率、带 CI 的 HR），以及分析计划：组别、随机化人数、刻度、时间单位和容差。</li>' +
     '<li><strong>第一阶段 — 检查。</strong>Guyot 重建、Kaplan–Meier 曲线、中位数、Cox HR（Efron 结处理）。与已发表值核对：风险人数不少于 max(10; 10% n) 区间内的曲线、风险表、事件数、作为曲线上点 (m; 0.5) 的中位数、时间点生存率、HR。两名数字化人员的结果相互比较。HTML 报告叠加数字化曲线与重建曲线。不发布伪个体数据。</li>' +
-    '<li><strong>第二阶段 — lock</strong>，仅在与检查指纹绑定的人工批准之后：采用生存分析胶囊格式的 <code>pseudo_ipd.csv</code>、标记为“重建”的数据字典以及 <code>recon_lock</code>。</li>' +
+    '<li><strong>第二阶段 — lock</strong>，仅在与检查指纹绑定的人工批准之后：<code>pseudo_ipd.csv</code>（列：<code>subject_id</code>、<code>group</code>、<code>time</code>、<code>event</code>、<code>source</code>）、标记为“重建”的数据字典以及 <code>recon_lock</code>。</li>' +
     '<li><strong>📤 输出：</strong>供 AI 智能体使用的 <code>summary.json</code>、逐项目标的 <code>fidelity.csv</code>，以及仅供研究使用（RUO）的报告。</li></ul>' +
     '<p>数字化结果绝不会被悄悄修正：负时间、缺少 (0; 1) 点、曲线上升超过容差、风险表区间内没有点，或 n(0) 与随机化人数不符，都会停止运行。优先采用已发表的 HR 而非重建 HR：仅当未发表 HR 时才发布 ITC 行。</p><hr>' +
     '<h2>🔁 如何验证</h2>' +
@@ -6721,7 +6612,7 @@
     '<li>📄 <a href="https://doi.org/10.1186/s12874-021-01308-8">Liu N, Zhou Y, Lee JJ. IPDfromKM: reconstruct individual patient data from published Kaplan–Meier survival curves. BMC Med Res Methodol. 2021;21:111</a></li>' +
     '<li>📄 <a href="https://doi.org/10.1056/NEJMoa053422">Bonner JA et al. Radiotherapy plus cetuximab for squamous-cell carcinoma of the head and neck. N Engl J Med. 2006;354:567–578</a></li>' +
     '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00083">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
-    '<li>📄 <a href="/survival/">生存分析</a>、<a href="/itc/">荟萃分析与间接比较 (ITC)</a> 与 <a href="/rct-extract/">随机试验数据提取</a> — 本栏目中的相邻胶囊</li></ul>';
+    '<li>📄 <a href="/itc/">荟萃分析与间接比较 (ITC)</a> 与 <a href="/rct-extract/">随机试验数据提取</a> — 本栏目中的相邻胶囊</li></ul>';
   /* ── RWE-ATT 外部对照组 (CAPS-2026-00096) ── */
   ZH['/rwe-iptw/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
@@ -11444,9 +11335,7 @@
       'review-plan': ['Review and Campaign Protocol (review.plan)', 'Two profiles: an intervention review (PICO/PICOS, eligibility, outcomes, PubMed) and a mechanism campaign (claim, route, per-link direction, admissible evidence, refutation criterion). Structural checks, then human approval and a hash-bound lock, so changes after approval are detected. Literature search, clinical correctness and the verdict on a causal chain are not automated. Capsule CAPS-2026-00126.'],
       'rwe-iptw':     ['Comparison with an External Control Arm (RWE-ATT)', 'A single-arm trial versus real-world therapy on individual patient data: IPTW-ATT, stop flags for the AI agent, outcomes only after a human approves the design. Moreau et al. 2024 profile (teclistamab). Capsule CAPS-2026-00096.'],
       'itc':          ['Meta-Analysis and Indirect Comparisons (ITC)', 'Evidence synthesis for HTA with human-approved data, verified rob_lock + crosswalk and low_rob_only sensitivity analysis. Capsule CAPS-2026-00076.'],
-      'survival':     ['Survival Analysis (Kaplan–Meier, Cox, RMST)', 'Time to event in two groups on individual data: Kaplan–Meier curves, Cox with a proportional-hazards check, RMST up to a prespecified horizon. The plan comes before computation; the primary method is never swapped after the results. Capsule CAPS-2026-00067.'],
       'diagnostic-accuracy': ['Diagnostic Test Accuracy Meta-Analysis', '2×2 tables from several studies → pooled sensitivity and specificity (Reitsma model), HSROC, prediction regions, LR and DOR. The plan comes before computation, different thresholds are never pooled, PPV only from a prevalence set in the plan. Capsule CAPS-2026-00080.'],
-      'survival-extrapolate': ['Survival Extrapolation for HTA (survival.extrapolate)', 'Survival projection beyond follow-up: standard models, splines and Berkson–Gage cure with background mortality. A human approves plausibility ranges before fitting; without an admissible model no projection is released. Does not estimate the difference between groups. Capsule CAPS-2026-00087.'],
       'km-reconstruct': ['Pseudo-IPD from Kaplan–Meier Curves (km.reconstruct)', 'A published KM curve and risk table → pseudo individual data (Guyot 2012), checked against published medians, events, landmark survival and HR within tolerances from the plan. Data only after human approval; images are not digitized. Capsule CAPS-2026-00083.'],
       'hpv':          ['Human Papillomavirus (HPV)', 'High-risk HPV genotyping, host-genome integration status and methylation triage for cervical cancer prevention — from the root cause to the key element of prevention'],
       'cdifficile':   ['C. difficile (Clostridia)', 'Drug resistance and toxigenicity determination of Clostridioides difficile — causative agent of antibiotic-associated colitis. In the cloud, per isolate — capsule CAPS-2026-00026, toxinotype not covered.'],
@@ -11582,7 +11471,6 @@
       'review-plan': ['综述与机制方案 (review.plan)', '两种模式：干预综述（PICO/PICOS、纳入排除标准、结局、PubMed）与机制研究计划（论断、路径、每条连边的方向、可接受的证据、反驳标准）。先进行结构检查，再由人工批准并生成哈希绑定锁，因此批准后的更改可被发现。不自动执行文献检索，不自动核验临床正确性，也不对因果链作出裁决。胶囊 CAPS-2026-00126。'],
       'rwe-iptw': ['与外部对照组的比较 (RWE-ATT)', '基于个体患者数据比较单臂试验与真实世界治疗:IPTW-ATT、供 AI 智能体使用的停止标志,结局仅在人批准设计后计算。Moreau 等人 2024 年方案配置(特立妥单抗)。胶囊 CAPS-2026-00096。'],
       'itc': ['荟萃分析与间接比较 (ITC)', '用于卫生技术评估的证据综合：人工批准数据、可验证的 rob_lock + 交叉映射和 low_rob_only 敏感性分析。胶囊 CAPS-2026-00076。'],
-      'survival': ['生存分析 (Kaplan–Meier、Cox、RMST)', '基于个体数据的两组事件发生时间:Kaplan–Meier 曲线、带比例风险检验的 Cox 模型、截至预设时间界限的 RMST。先定计划再计算;主要方法绝不根据结果替换。胶囊 CAPS-2026-00067。'],
       'target-structure': ['所声明的残基位置与已存入结构的核对', '\u00ab结构 7RPZ 中的 G12D 突变\u00bb一类主张，与存入者自己记载的内容逐一核对：位置必须连同编号体系一并声明（聚合物、作者、参考序列），否则输入即被拒绝。在 7RPZ 中，THR 1 之后直接是 GLU 3——作者编号中的空缺意味着根本不存在单一偏移量，用偏移量换算出的位置会落到另一个残基上。与参考序列之间的差异数目是异构体选择的属性，而非结构的属性：7RPZ 同样的原子，对照记录自身所声明的异构体为 4 处差异，对照标准型则为 10 处，而第 12 位的一致对此毫无说明力，因为两个异构体在第 150 位及以前完全相同。四种结论而非两种：\u00ab该编号体系中不存在这个位置\u00bb与\u00ab已声明但未建模\u00bb是不同的回答。聚合物与参考序列的对应关系取自存入者的记载，不做序列比对，坐标根本不被读取。存入者关于参考序列的主张被送往锁定版本的 RefCheck：若以异构体 2B 去询问，8AZV 自身的两条主张并不成立，因为它所称的\u00ab工程化突变\u00bbR151G 与 E153D 其实是异构体 2A 与 2B 之间的差异——这是发现，而不是故障。结论与差异清单已在 Lean 4 中证明，并与已证明的内核逐元素核对。仅供研究使用。胶囊 CAPS-2026-00130。'],
       'docking-screen': ['在所声明的约定之下运行的对接 (docking.screen)', '在锁定且已准备好的结构上运行对接，并在它所获得的约定之下报告，而不是在读者自行补上的约定之下报告。对接结果从不只是一个构象加一个数字：有三件事在任何人看坐标之前就已定下，而它们没有一个写在坐标里——构象中的哪个原子对应晶体中的哪个原子（这是化学上的主张：脒基的两个氮原子可以互换）、恰好落在搜索盒面上的原子算不算在盒内，以及两个打分在多大精度下才算不同。PDB 3PTB 的脒基苯用 AutoDock Vina 1.2.7 重新对接回它自己的受体：在 2.0 Å 阈值下，两种约定都通过（原子按文件所写为 1.132 Å，按所声明的氮原子互换为 0.377 Å）；而在 0.5 Å 阈值下，这两种约定对同一个构象给出\u00ab相反\u00bb的结论——因此通过被报告为\u00ab在恒等对应之下通过\u00bb。同一次运行拒绝指出最佳构象：模式 1 与模式 2 相差 0.002 kcal/mol，而所声明的精度是 0.1，且在所声明精度下的不可区分性不具传递性，所以最佳构象是一个等价类，而不是文件的第一行。重复运行逐字节比较，因为声明了版本与种子并不等于可重复。位点残基的位置是被声明的，而不是用偏移量算出来的：在 3PTB 上偏移量取三个不同的值，而该记录自身的比对与 P00760 的现行版本相差三个位置，使催化组氨酸落到丝氨酸所在之处。打分不是亲和力，构象不是结合方式，结构的准备工作被刻意置于胶囊之外。重对接结论、搜索盒的包含关系以及最佳模式的等价类已在 Lean 4 中证明，并由同一批定义构建的二进制程序逐个整数、零容差地重新推导。仅供研究使用。胶囊 CAPS-2026-00134。'],
       'sar-explore': ['在所声明的约定之下阅读的活性序列 (sar.explore)', '一组被锁定的已测活性序列，在它所获得的约定之下阅读，而不是在读者自行补上的约定之下阅读。它只回答三个问题，不多一个：在所声明的倍数之下谁比谁更有活性、最近邻预测离测量值有多远，以及划分是否真的把测试化合物挡在训练化合物之外。在来自 ChEMBL 37 的 36 个针对 EGFR T790M 的已测 IC50 上，根本只有 14 个化合物能够为模型评分：19 个属训练集，2 个被删失，还有一个拥有\u00ab两个\u00bb同样接近的训练近邻（都是 75 位中的 59 位），而这两者彼此相差两倍、是可区分的——在这里，\u00ab最近邻\u00bb并不是数据的函数。在所声明的两倍实验分辨率之下，模型对不依赖结构的基线的优势严格介于每个化合物 1.227 倍与 1.228 倍之间，比实验本身所能分辨的还小五倍；因此状态是 needs_decision，而不是\u00ab模型更好\u00bb。按骨架的划分并非没有泄漏：跨越它的最近一对为 0.913；若改为按行划分，一个测试化合物与训练化合物的相似度达到 1.0，而那时模型根本胜不过基线。最重要的结果是以一次运行、而非一段文字呈现的：把两个\u00ab> 5000 nM\u00bb改写为\u00ab= 5000 nM\u00bb之后，基线的平均倍数误差从 3.128 倍升到 6.856 倍，模型从 2.548 倍升到 5.895 倍，而报告中的发现反而\u00ab更少\u00bb——九项对七项。说谎的表格读起来比诚实的表格更干净。突变位置要连同到参考编号的偏移量及该偏移量的理由一起声明：T790M 在成熟蛋白编号中是第 766 位，而声明\u00abT766M\u00bb却不给偏移量，会被锁定的 RefCheck 以退出码 0 驳回，但人们习以为常的突变型残基检查反而会确认它——两者都会印出。化合物的次序、近邻之间的平局、中位数与倍数乘积已在 Lean 4 中证明（30 条定理，只依赖 propext，其中 17 条不依赖任何公理；化合物以序号而非名称标识，因为语言内核中的字符串相等会带进 Classical.choice），并由同一批定义构建的二进制程序逐个整数、零容差地重新推导。IC50 不是亲和力，也不是体内活性。仅供研究使用。胶囊 CAPS-2026-00137。'],
@@ -11599,7 +11487,6 @@
       'pk-nca': ['非房室药代动力学分析', '由单次口服给药的浓度-时间曲线给出 AUC、Cmax、Tmax、半衰期、清除率与分布容积。单位、低于定量下限值的处理规则与末端窗口规则均须声明而非推断：用不同规则算出的数字相互比较是无效的。精确算术已在 Lean 4 中证明，实现每次运行都与已证明的内核核对。胶囊 CAPS-2026-00093。'],
       'target-evidence': ['药物靶点证据矩阵', '人工整理的单个靶点—疾病组合证据：检查输入结构、ID、来源哈希及部分上游格式。不证明来源真实、断言正确、靶点有效或药物疗效。拒绝输入仍是失败的运行，但原因写在 summary.json 中，而不仅在日志里。仅供研究。胶囊 CAPS-2026-00133。'],
       'diagnostic-accuracy': ['诊断试验准确性 Meta 分析', '多项研究的 2×2 表 → 合并灵敏度和特异度（Reitsma 模型）、HSROC、预测区域、LR 和 DOR。先定计划再计算，不同阈值绝不合并，PPV 仅基于计划设定的患病率。胶囊 CAPS-2026-00080。'],
-      'survival-extrapolate': ['用于卫生技术评估的生存外推 (survival.extrapolate)', '随访期之后的生存预测：标准模型、样条以及结合背景死亡率的 Berkson–Gage 治愈模型。合理范围在拟合前由人工批准；没有可接受的模型则不发布预测。不估计组间差异。胶囊 CAPS-2026-00087。'],
       'km-reconstruct': ['基于 Kaplan–Meier 曲线的伪个体数据 (km.reconstruct)', '已发表的 KM 曲线和风险表 → 伪个体数据（Guyot 2012），在计划容差内与已发表的中位数、事件数、时间点生存率和 HR 核对。仅在人工批准后发布数据；不对图像进行数字化。胶囊 CAPS-2026-00083。'],
       'taxa-screen': ['物种筛查与混合信号', '单端/双端 FASTQ 或 FASTA：初步分类谱、预期生物、人类序列、未分类比例及对照。属信号不等于物种鉴定，read 比例不等于细胞比例。仅供研究。胶囊 CAPS-2026-00053。'],
       'longreads-qc': ['长读段质量控制', '长读段 → 按您声明的 chopper 过滤前后的产出、长度、N50 与名义 Q，并生成 NanoPlot。仪器须明确声明，且不提供任何阈值；不建立 Q 校准。可识别占位的恒定 Q。仅供研究。胶囊 CAPS-2026-00068。'],

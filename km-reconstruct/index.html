@@ -47,7 +47,7 @@
   <meta name="theme-color" content="#ffffff">
   <!-- Favicon -->
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=1797455589" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797457900" />
   
     <script type="text/javascript">
   /* Тема: localStorage может быть недоступен (запрет данных сайта) и бросает
@@ -162,7 +162,7 @@ window.addEventListener('load', function() {
 <ul>
   <li><strong>📥 На входе:</strong> оцифрованные точки кривых (одним или двумя оцифровщиками) с явной точкой (0; 1), таблица числа под риском, опубликованные значения (события, медианы, выживаемость в точках, HR с ДИ) с указанием места в статье и план: руки, число рандомизированных, шкала, единица времени и допуски.</li>
   <li><strong>Этап 1 — проверка.</strong> Реконструкция Guyot, кривые Каплана–Мейера, медианы, HR Кокса (связи по Эфрону). Сверка с опубликованным: кривая там, где под риском не меньше max(10; 10 % n), таблица риска, события, медиана как точка (m; 0,5) на кривой, выживаемость в точках, HR. Два оцифровщика сравниваются между собой. HTML-отчёт накладывает оцифрованную и восстановленную кривые. Псевдо-IPD не выпускаются.</li>
-  <li><strong>Этап 2 — lock</strong>, только по утверждению человека с отпечатком проверки: <code class="language-plaintext highlighter-rouge">pseudo_ipd.csv</code> в формате капсулы анализа выживаемости, словарь данных с пометкой «реконструкция» и <code class="language-plaintext highlighter-rouge">recon_lock</code>.</li>
+  <li><strong>Этап 2 — lock</strong>, только по утверждению человека с отпечатком проверки: <code class="language-plaintext highlighter-rouge">pseudo_ipd.csv</code> (столбцы <code class="language-plaintext highlighter-rouge">subject_id</code>, <code class="language-plaintext highlighter-rouge">group</code>, <code class="language-plaintext highlighter-rouge">time</code>, <code class="language-plaintext highlighter-rouge">event</code>, <code class="language-plaintext highlighter-rouge">source</code>), словарь данных с пометкой «реконструкция» и <code class="language-plaintext highlighter-rouge">recon_lock</code>.</li>
   <li><strong>📤 На выходе:</strong> <code class="language-plaintext highlighter-rouge">summary.json</code> для ИИ-агента, <code class="language-plaintext highlighter-rouge">fidelity.csv</code> по каждой цели, отчёт (RUO).</li>
 </ul>
 
@@ -230,12 +230,12 @@ window.addEventListener('load', function() {
   <li>📄 <a href="https://doi.org/10.1186/s12874-021-01308-8">Liu N, Zhou Y, Lee JJ. IPDfromKM: reconstruct individual patient data from published Kaplan–Meier survival curves. BMC Med Res Methodol. 2021;21:111</a></li>
   <li>📄 <a href="https://doi.org/10.1056/NEJMoa053422">Bonner JA et al. Radiotherapy plus cetuximab for squamous-cell carcinoma of the head and neck. N Engl J Med. 2006;354:567–578</a></li>
   <li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00083">Карточка капсулы в реестре OnSiteSeq Caps</a></li>
-  <li>📄 <a href="/survival/">Анализ выживаемости</a>, <a href="/itc/">метаанализ и непрямые сравнения (ITC)</a> и <a href="/rct-extract/">экстракция результатов РКИ</a> — соседние капсулы раздела</li>
+  <li>📄 <a href="/itc/">Метаанализ и непрямые сравнения (ITC)</a> и <a href="/rct-extract/">экстракция результатов РКИ</a> — соседние капсулы раздела</li>
 </ul>
 
 </div>
-<script src="/assets/js/i18n.js?v=1797455589"></script>
-<script src="/assets/js/content-tables.js?v=1797455589"></script>
+<script src="/assets/js/i18n.js?v=1797457900"></script>
+<script src="/assets/js/content-tables.js?v=1797457900"></script>
 
         
           <button title="Toggle Theme" class="theme-toggle">
