@@ -292,7 +292,7 @@ service_entries:
     url: taxa-screen
     accent: "#0f766e"
     caps: [CAPS-2026-00053]
-    desc: "FASTQ SE/PE или FASTA: предварительный таксономический профиль, ожидаемый организм, материал человека, неклассифицированная доля и контроли. Родовой сигнал не заменяет вид, доли прочтений не равны долям клеток. RUO. Капсула CAPS-2026-00053."
+    desc: "FASTQ SE/PE или FASTA: предварительный таксономический профиль, ожидаемый организм, прочтения человека, неклассифицированная доля и контроли. Родовой сигнал не заменяет вид, доли прочтений не равны долям клеток. RUO. Капсула CAPS-2026-00053."
     image: /assets/images/logo/icon_cloud.svg
 
   - title: Картирование и оценка прочитанности
@@ -453,7 +453,7 @@ old_project_entries:
   - title: Helicobacter pylori
     url: helicobacter
     accent: "#5c6bc0"
-    desc: Профиль устойчивости и вирулентности (cagA/vacA) H. pylori из биоптата за день — для исследований резистентности к эрадикационным схемам (RUO)
+    desc: Профиль устойчивости и вирулентности (cagA/vacA) H. pylori по данным FASTQ за день — для исследований резистентности к эрадикационным схемам (RUO)
     image: /assets/images/logo/icon_helicobacter.png
 
 clostridia_entries:
@@ -480,7 +480,7 @@ clostridia_entries:
   - title: Токсический шок (P. sordellii и C. septicum)
     url: sordellii
     accent: "#f57f17"
-    desc: Шок без лихорадки после родов и спонтанная гангрена — маркер скрытого рака — детекция tcsL/tcsH и csa из крови и ткани за часы
+    desc: Шок без лихорадки после родов и спонтанная гангрена — маркер скрытого рака — детекция tcsL/tcsH и csa в данных FASTQ за часы
     image: /assets/images/logo/icon_sordellii.svg
 
   - title: Онколитик C. novyi-NT
@@ -598,7 +598,7 @@ herpes_entries:
   - title: Простой герпес (HSV-1/HSV-2)
     url: hsv
     accent: "#b45309"
-    desc: "Энцефалит — каждый час = нейроны: mNGS ликвора и резистентность к ацикловиру (UL23/UL30) у иммуносупрессированных за часы"
+    desc: "Энцефалит — каждый час = нейроны: анализ mNGS FASTQ и резистентность к ацикловиру (UL23/UL30) у иммуносупрессированных за часы"
     image: /assets/images/logo/icon_hsv.svg
 
   - title: Вирус Эпштейна–Барр (EBV)

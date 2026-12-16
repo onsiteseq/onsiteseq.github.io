@@ -327,7 +327,7 @@
     '<li><strong>70%</strong> of women screened with a high-performance HPV test (by ages 35 and 45);</li>' +
     '<li><strong>90%</strong> of women with identified disease receive treatment.</li></ul>' +
     '<p>The second pillar — the "high-performance HPV test" — is the niche where sequencing delivers what classic qPCR screening cannot. This is where OnSiteSeq kicks the door into oncology.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1). Material: cervical swab or self-collected vaginal sample.</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — HPV genotype(s), integration status, methylation triage with risk category (low / moderate / high CIN2+ risk); QC report for the bioinformatician.</li></ul><hr>' +
     '<h2>🧭 Baltimore Class: I — dsDNA</h2>' +
     '<p>Class I comprises double-stranded DNA viruses: their genome is transcribed into mRNA by cellular RNA polymerase II, following the same logic as the host cell\'s own genes. HPV carries a small circular dsDNA genome (~8 kb) that is usually maintained in epithelial cells as an <strong>episome</strong> — an autonomous circular molecule in the nucleus, without integration into chromosomes. The clinical turning point comes with <strong>integration</strong>: the circular viral DNA breaks (most often near the <em>E2</em> gene) and inserts into the host genome — losing E2 control releases the brake on the <em>E6/E7</em> oncogenes and launches carcinogenesis. It is precisely this episome → integration transition that our pipeline detects from chimeric "virus–human" reads (see the "What the Pipeline Determines" section below), while the dsDNA nature of the genome allows native DNA to be read directly by the nanopore — including direct methylation calling without bisulfite conversion.</p>' +
@@ -569,8 +569,8 @@
     '<p style="font-size:1.2em;color:#555">Genomic resistance and virulence profiling for personalized eradication therapy</p></div><hr>' +
     '<h2>🧬 Pipeline Description</h2>' +
     '<p><em>Helicobacter pylori</em> is a Gram-negative bacterium colonizing the gastric mucosa — the leading cause of chronic gastritis and peptic ulcer disease, and a risk factor for gastric cancer (IARC Group 1 carcinogen). Eradication success depends directly on strain susceptibility — above all to clarithromycin and levofloxacin.</p>' +
-    '<p>From nanopore sequencing data our pipeline determines the complete resistance profile and key virulence factors (<em>cagA</em>, <em>vacA</em>) directly from biopsy material, without culture — <em>H. pylori</em> is fastidious and slow-growing, so classical bacteriology takes 7–14 days.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (R10.4.1 chemistry, Dorado SUP). Material: antrum or gastric body biopsy. Optimal: amplicon sequencing of <em>23S rRNA</em> and <em>gyrA</em> loci <strong>or</strong> whole-genome sequencing (WGS) of culture/enriched sample.</li>' +
+    '<p>From nanopore sequencing data our pipeline determines the complete resistance profile and key virulence factors (<em>cagA</em>, <em>vacA</em>) directly from FASTQ files, without culture — <em>H. pylori</em> is fastidious and slow-growing, so classical bacteriology takes 7–14 days.</p>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (R10.4.1 chemistry, Dorado SUP). Optimal: amplicon sequencing of <em>23S rRNA</em> and <em>gyrA</em> loci <strong>or</strong> whole-genome sequencing (WGS).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report with susceptibility profile for eradication regimens and virulence factor status; QC report for the bioinformatician.</li></ul><hr>' +
     av('dev', 'dev', 'none') + '<hr>' +
     '<h2>🎯 Resistance Genes and Mutations</h2>' +
@@ -638,7 +638,7 @@
     '<h2>🧬 Pipeline Description</h2>' +
     '<p><strong>Influenza virus</strong> combines a high point-mutation rate (antigenic drift) with the ability to swap whole genome segments during co-infection — <strong>reassortment</strong>, whose consequence is antigenic shift and the emergence of new pandemic strains. Subtyping alone is not enough: the origin of each of the 8 segments matters.</p>' +
     '<p>The pipeline performs whole-genome influenza analysis: HA/NA subtyping, reconstruction of all segments, reassortant detection and antiviral resistance profiling. Segment ancestry is tracked with <strong>locus-level graph alignment (OnSiteSeq-PanG)</strong>: the graph encodes the history of known segments and shows which "historical pieces" the patient\'s virus is assembled from. Subtyping and segment assembly use mature standard tools (IRMA, CDC).</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1). Material: naso-/oropharyngeal swab, virus culture. Optimal: WGS of all 8 segments (multiplex PCR).</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1). Optimal: WGS of all 8 segments (multiplex PCR).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report with subtype (H1N1pdm09, H3N2, Victoria/Yamagata), Nextclade assignment, reassortant segment information and resistance profile.</li></ul><hr>' +
     '<h2>🧭 Baltimore Class: V — (−)ssRNA, negative-sense single-stranded RNA</h2>' +
     '<p>In Class V viruses the genome is negative-sense single-stranded RNA: such a strand cannot be translated directly by cellular ribosomes, so the virus first synthesises a complementary (+)strand from which proteins are then translated. The required enzyme — RNA-dependent RNA polymerase (RdRp) — is carried inside the virion: the cell has none to offer. The influenza genome is divided into <strong>8 separate (−)ssRNA segments</strong>, and it is precisely this segmentation that enables <strong>reassortment</strong> — the exchange of whole segments when two strains co-infect a single cell, the mechanism of antigenic shift and the birth of pandemic variants. That is why the pipeline analyses the origin of each segment separately (OnSiteSeq-PanG), rather than reporting only the averaged virus subtype.</p>' +
@@ -700,7 +700,7 @@
     '<h2>🧬 Pipeline Description</h2>' +
     '<p><em>Plasmodium falciparum</em> causes the most severe form of malaria. The major threat of recent years is the spread of partial <strong>artemisinin</strong> resistance (first-line therapy) from Southeast Asia into Africa. For Russia malaria is an imported infection: the pipeline\'s task here is <strong>verification of imported cases</strong>, species identification and resistance assessment of the imported strain within hours instead of reference laboratories.</p>' +
     '<p>The pipeline analyses WHO-validated resistance markers (<em>kelch13</em>, <em>pfcrt</em>, <em>pfmdr1</em>, <em>dhfr</em>, <em>dhps</em>, <em>plasmepsin2/3</em> amplification) and deletions of the diagnostic genes <em>hrp2/hrp3</em>. For hypervariable loci, <strong>locus-level graph alignment (OnSiteSeq-PanG)</strong> reduces reference bias; conserved markers are analysed with standard alignment.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1). Material: whole blood (with parasite DNA enrichment or amplicon enrichment of target loci).</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report with Plasmodium species, susceptibility profile, <em>hrp2/hrp3</em> status and detected mutations.</li></ul><hr>' +
     av('dev', 'dev', 'none') + '<hr>' +
     '<h2>🎯 Resistance Genes and Mutations</h2>' +
@@ -1176,7 +1176,7 @@
     '<h2>🧬 Pipeline Description</h2>' +
     '<p><strong>Hepatitis B virus (HBV)</strong> is a hepadnavirus with a partially double-stranded DNA genome (~3.2 kb). Chronic hepatitis B is the leading cause of cirrhosis and hepatocellular carcinoma (HCC) worldwide: WHO estimates ~254 million people live with HBV, and roughly a third of the global burden is in China. Modern nucleos(t)ide analogues (entecavir, tenofovir) have a high resistance barrier, but millions of patients in Asia received lamivudine and adefovir for years — and carry accumulated resistance mutations.</p>' +
     '<p>From nanopore sequencing data our pipeline determines the <strong>virus genotype (A–J)</strong>, the <strong>reverse transcriptase (polymerase) resistance profile</strong>, preC/BCP mutations driving HBeAg-negative disease, and HBsAg escape mutations — a complete genomic passport of the virus for therapy selection and adjustment.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: blood plasma/serum. Optimal: amplicon sequencing of <em>pol</em> and preS/S <strong>or</strong> target enrichment with whole-genome coverage.</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Optimal: amplicon sequencing of <em>pol</em> and preS/S <strong>or</strong> target enrichment with whole-genome coverage.</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — HBV genotype, nucleos(t)ide analogue susceptibility profile, preC/BCP and HBsAg-escape status, therapy interpretation.</li></ul><hr>' +
     '<h2>🧭 Baltimore Class: VII — dsDNA-RT (pararetroviruses)</h2>' +
     '<p>Class VII — the pararetroviruses: their genome is DNA, but it replicates via reverse transcription — the mirror image of Class VI retroviruses. HBV virions package a partially double-stranded circular DNA (rcDNA, ~3.2 kb), which in the hepatocyte nucleus is repaired into covalently closed circular DNA (<strong>cccDNA</strong>) — cccDNA is the very reservoir of chronicity that modern nucleos(t)ide analogues cannot eliminate. From cccDNA the pregenomic RNA (<strong>pgRNA</strong>) is transcribed, which the viral polymerase (<em>pol</em> gene) reverse-transcribes back into DNA during the assembly of new particles. That is why HBV resistance mutations are mutations in the rt domain of the <em>pol</em> gene: the classic YMDD substitution <strong>rtM204V</strong> alters the catalytic motif of the reverse transcriptase and abolishes lamivudine sensitivity (see the mutation table below).</p>' +
@@ -1244,7 +1244,7 @@
     '<p><em>Neisseria meningitidis</em> (meningococcus) is the causative agent of meningococcal disease: from nasopharyngeal carriage to fulminant meningococcemia, in which only a few hours may pass from the first symptoms to death. <strong>Every hour of delay in diagnosis and therapy increases mortality.</strong> Standard diagnostics — CSF or blood culture — take 1–3 days and are often negative because antibiotic therapy has already been started.</p>' +
     '<p>The meningococcal genotype determines all further case management: the <strong>serogroup</strong> (A, B, C, W, Y, X) defines the vaccination strategy for contacts, while the <strong>resistance profile</strong> guides the choice of chemoprophylaxis for the outbreak (ciprofloxacin-resistant strains are increasingly reported).</p>' +
     '<p>Our pipeline provides the complete nanopore data analysis cycle <strong>on site</strong>: serogroup determination, drug resistance profile and clonal assignment of the strain — on the same day, without transferring data to external servers.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: CSF, blood, throat swab; optimal — amplicon sequencing of capsular loci and resistance genes or WGS.</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Optimal — amplicon sequencing of capsular loci and resistance genes or WGS.</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — serogroup, susceptibility profile; QC report for the bioinformatician.</li></ul><hr>' +
     av('dev', 'dev', '🟢 <strong>Partly available</strong> — per isolate: capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a> (serogroup not covered)') + '<hr>' +
     '<h2>🎯 Serogroups and Resistance Markers</h2>' +
@@ -1318,7 +1318,7 @@
     '<p><em>Mycoplasma genitalium</em> is the smallest self-replicating bacterium and an underestimated sexually transmitted pathogen: it causes non-gonococcal urethritis in men, cervicitis and pelvic inflammatory disease in women. The bacterium <strong>has no cell wall</strong>, so it is intrinsically resistant to all β-lactams, and standard culture is virtually impossible — in routine STI diagnostics the pathogen is <strong>frequently missed</strong>.</p>' +
     '<p>The main problem is the speed of resistance growth. Resistance to <strong>azithromycin</strong> already exceeds 50% in a number of countries, yet azithromycin continues to be prescribed "blind" in empirical urethritis regimens. Resistance to <strong>moxifloxacin</strong> — the reserve drug — is spreading in the wake of macrolides. International guidelines (BASHH, Australian STI guidelines) require <strong>resistance testing before therapy</strong> (resistance-guided therapy): a drug can be prescribed only knowing the genotype of the specific strain.</p>' +
     '<p>Our pipeline analyses nanopore data from amplicon sequencing of key resistance loci (<em>23S rRNA</em>, <em>gyrA</em>, <em>parC</em>) or metagenomic sequencing of a sample and determines genetic resistance markers (RUO; not for therapy selection).</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Optimal: amplicon sequencing of <em>23S rRNA</em>, <em>gyrA</em>, <em>parC</em> loci <strong>or</strong> microbiome sequencing of a swab.</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Optimal: amplicon sequencing of <em>23S rRNA</em>, <em>gyrA</em>, <em>parC</em> loci <strong>or</strong> microbiome sequencing.</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — macrolide and fluoroquinolone susceptibility profile, and a QC report for the bioinformatician.</li></ul><hr>' +
     av('dev', 'dev', 'none') + '<hr>' +
     '<h2>🎯 Resistance Genes and Mutations</h2>' +
@@ -1683,7 +1683,7 @@
     '<h2>🧬 Pipeline Description</h2>' +
     '<p><em>Candida albicans</em> is the leading agent of invasive candidiasis in humans: <strong>candidaemia in intensive care units</strong> (one of the main causes of bloodstream infections in hospitals), mucosal and cutaneous candidiasis, and <strong>biofilms on catheters and implants</strong> — azole tolerance within a biofilm is many times higher than in planktonic cells. The hallmark of the species is <strong>yeast ↔ hypha dimorphism</strong>: morphology switching is a key factor of virulence, tissue invasion and biofilm formation.</p>' +
     '<p>The key molecular feature that shapes the pipeline architecture: <em>C. albicans</em> is a <strong>diploid</strong> organism without a full sexual cycle, and in it resistance often develops not through point mutations but through <strong>aneuploidies and structural rearrangements</strong> — the classic example is <strong>isochromosome 5L</strong>, which carries both <em>ERG11</em> (the fluconazole target) and the regulator <em>TAC1</em>. Short reads resolve such rearrangements poorly; nanopore sequencing sees structural variants, copy number changes (CNV) and allows <strong>allele phasing</strong> in a diploid genome. Our pipeline combines <strong>SNV + CNV + aneuploidies in a single run</strong>.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: pure isolate or blood culture. Optimal: rapid library preparation and a <strong>Flongle</strong> run for the on-site scenario (Edge).</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Optimal: rapid library preparation and a <strong>Flongle</strong> run for the on-site scenario (Edge).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — species identification (ITS), AMR profile (azoles, echinocandins), CNV/aneuploidies (including isochromosome 5L), biofilm markers; technical QC report for the bioinformatician.</li></ul><hr>' +
     av('dev', 'dev', 'none') + '<hr>' +
     '<h2>🎯 Markers: Identification, Resistance, Structural Variants</h2>' +
@@ -1753,7 +1753,7 @@
     '<li><strong>Nosocomial outbreaks</strong> — persistent survival on surfaces and patient skin, transmission in ICUs; resistance to a number of disinfectants requires agents with proven activity against <em>C. auris</em>.</li>' +
     '<li><strong>Misidentification</strong> — phenotypic systems confuse it with <em>C. haemulonii</em> and other yeasts; reliable identification is only <strong>molecular</strong> (ITS/D1–D2) or MALDI-TOF with updated databases.</li></ul>' +
     '<p>From nanopore sequencing data our pipeline performs <strong>molecular species identification</strong>, <strong>clade determination (I–VI)</strong> from a SNP panel/whole genome, the <strong>AMR profile</strong> (ERG11, FKS1) and <strong>outbreak tracking</strong>: SNP analysis of isolate relatedness answers the infection control question "who infected whom" and documents nosocomial transmission.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: isolate or screening swabs (axilla/groin). Optimal: rapid library preparation and a <strong>Flongle</strong> run for the hospital scenario (Edge).</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Optimal: rapid library preparation and a <strong>Flongle</strong> run for the hospital scenario (Edge).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) report for the hospital infection control service — species identification, clade, AMR profile, SNP clustering of outbreak isolates; technical QC report for the bioinformatician.</li></ul><hr>' +
     av('dev', 'dev', 'none') + '<hr>' +
     '<h2>🎯 Markers: Identification, Clades, Resistance</h2>' +
@@ -1826,7 +1826,7 @@
     '<p><em>Candida glabrata</em> (modern name — <em>Nakaseomyces glabratus</em>) is the <strong>second most frequent cause of candidaemia</strong> in adults in developed countries and the headliner of the new "Candidiasis Universe" section. Unlike <em>C. albicans</em>, this pathogen is <strong>haploid</strong> and <strong>forms neither true hyphae nor pseudohyphae</strong> — only small budding yeast cells. Persistence in the host is provided by adhesins of the <strong>EPA family</strong>, and its main clinical weapon is a striking ability to evolve resistance right in the course of therapy.</p>' +
     '<p>The core of the problem is <strong>resistance evolving "in front of the eyes of the physician"</strong>. <em>C. glabrata</em> is intrinsically <strong>less susceptible to fluconazole</strong> (SDD category — susceptible, dose-dependent), and under therapeutic pressure rapidly acquires full resistance: <strong>gain-of-function PDR1 mutations</strong> lead to overexpression of the <strong>CDR1/CDR2</strong> efflux pumps (azole resistance), while <strong>FKS1 and FKS2 hot-spot mutations</strong> (e.g. S629P in FKS1, S663P in FKS2) confer resistance to echinocandins. The classic scenario: an ICU patient on micafungin, a few weeks later — <strong>breakthrough candidaemia with a resistant strain</strong>. A separate feature of the species is <strong>MSH2</strong> mutations (mismatch repair system) producing a <strong>mutator (hypermutable) phenotype</strong> that accelerates this whole evolution. Isolates resistant <strong>to both azoles and echinocandins simultaneously</strong> have been described — in such cases practically only amphotericin B remains among the treatment options.</p>' +
     '<p>From nanopore sequencing data of <strong>serial isolates from a single patient</strong> (before and during therapy) our pipeline builds the profile of key resistance genes, performs ITS species identification and <strong>compares the serial isolates with each other</strong> — tracking microevolution within the patient. Long reads give complete coverage of the target genes and <strong>CNV</strong> control (copy number of pumps and targets).</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: culture of serial isolates from blood and other sterile sites. Optimal: rapid library preparation and a <strong>Flongle</strong> run for the on-site scenario (Edge).</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Optimal: rapid library preparation and a <strong>Flongle</strong> run for the on-site scenario (Edge).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — species identification, PDR1/FKS1/FKS2/MSH2 profile, mutation dynamics across serial isolates; technical QC report for the bioinformatician.</li></ul><hr>' +
     av('dev', 'dev', 'none') + '<hr>' +
     '<h2>🎯 Markers: Resistance, Identification, Microevolution</h2>' +
@@ -1896,7 +1896,7 @@
     '<h2>🧬 Pipeline Description</h2>' +
     '<p><em>Candida parapsilosis</em> is a yeast-like fungus and a classic agent of <strong>outbreaks in neonatal intensive care units (NICUs)</strong>. The key mechanism is transmission via the <strong>hands of medical staff</strong> and <strong>invasive devices</strong>: the fungus has a pronounced tropism for biofilms on polymers, so central venous catheters and parenteral nutrition systems become the gateway of <strong>catheter-associated candidaemia</strong>. Historically <em>C. parapsilosis</em> was considered less virulent than <em>C. albicans</em>, but its outbreak potential, persistence in the ward and growing resistance have made it one of the main infection control problems in neonatology.</p>' +
     '<p>From nanopore sequencing data of outbreak isolates our pipeline performs <strong>species identification</strong> (ITS, with differentiation from <em>C. orthopsilosis</em> and <em>C. metapsilosis</em> — a complex of related species with different epidemiology), the <strong>AMR profile</strong> (ERG11 Y132F, TAC1, FKS1) and <strong>SNP-based outbreak tracking</strong> — a genomic answer for infection control: is it a single clone, and where is its source — staff hands or equipment.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: isolates from blood, swabs from staff hands and surfaces, catheter biofilm. Optimal: a <strong>Flongle</strong> run on site for the rapid scenario (Edge).</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Optimal: a <strong>Flongle</strong> run on site for the rapid scenario (Edge).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — species identification, AMR profile (azole-resistance marker <strong>ERG11 Y132F</strong>), SNP clustering of outbreak isolates; technical QC report for the bioinformatician.</li></ul><hr>' +
     av('dev', 'dev', 'none') + '<hr>' +
     '<h2>🎯 Markers: Identification, Resistance, Outbreak</h2>' +
@@ -1958,7 +1958,7 @@
     '<p><em>Candida tropicalis</em> is one of the leading causes of candidaemia in the <strong>Asia-Pacific region</strong> and in haematological/oncological patients against a background of <strong>neutropenia</strong>. The key problem of recent years is the wide spread (first and foremost described for <strong>China</strong>) of clones with <strong>azole cross-resistance</strong> caused by mutations in the <strong>ERG11</strong> gene (primarily <strong>Y132F</strong> and <strong>A395T</strong>, often in combination). Such clones are resistant to <strong>fluconazole and voriconazole</strong> and are detected, among others, in patients <strong>without prior azole exposure</strong>. This gave rise to the discussed hypothesis of an <strong>environmental reservoir</strong> of resistance and its possible link to the use of azole fungicides in agriculture — a classic <strong>One Health</strong> storyline.</p>' +
     '<p><em>Candida krusei</em> (<em>Pichia kudriavzevii</em>) is a species with <strong>intrinsic fluconazole resistance</strong>: this antifungal must not be prescribed empirically, even without waiting for the susceptibility test. Under the selective pressure of <strong>echinocandins</strong> the species acquires <strong>FKS1</strong> mutations, narrowing an already narrow arsenal. A historical fact: the species is named after the Russian microbiologist <strong>V. I. Kudryavtsev</strong>, a researcher of yeast taxonomy.</p>' +
     '<p>From nanopore sequencing data of an isolate our pipeline performs <strong>ITS species identification</strong> (krusei vs tropicalis differentiation is critical: the species have different starting therapy), determines the <strong>AMR profile</strong> (ERG11 Y132F/A395T, TAC1, FKS1) and <strong>tracks the spread of resistant clones</strong> by SNP distances.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: pure isolate culture (blood culture, sterile sites). Optimal: rapid library preparation and a <strong>Flongle</strong> run for the "isolate → report within a shift" scenario (Edge).</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Optimal: rapid library preparation and a <strong>Flongle</strong> run for the "isolate → report within a shift" scenario (Edge).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — species identification, AMR profile explicitly stating that for <em>C. krusei</em> <strong>fluconazole is excluded</strong>; SNP clustering for the epidemiologist; technical QC report for the bioinformatician.</li></ul><hr>' +
     av('dev', 'dev', 'none') + '<hr>' +
     '<h2>🎯 Markers: Identification, Resistance, Clones</h2>' +
@@ -2024,7 +2024,7 @@
     '<p><strong>Core #2 — culture is laborious, molecular identification is faster and more reliable.</strong> Lipid dependence requires special media (Dixon agar with a lipid supplement), growth is slow (days), and phenotypic methods <strong>do not differentiate the ~18 species of the genus</strong>. Direct molecular identification from blood, a catheter tip or skin by ITS/LSU gives a species-level answer within hours — without waiting for a culture that may never grow.</p>' +
     '<p><strong>Core #3 — zoonotic outbreaks and One Health.</strong> <em>M. pachydermatis</em> is the only <strong>lipid-independent</strong> species of the genus, a permanent inhabitant of canine skin and ears. NICU outbreaks have been documented in which staff <strong>brought the fungus on their hands from household pets</strong>, infecting preterm infants through catheters. <strong>SNP tracing</strong> of genomic data links clinical isolates to the source (the pet of a specific staff member) — this changes infection-control measures from "sterilise everything" to targeted elimination of the source. The One Health loop is closed by resistance: dogs with Malassezia otitis and dermatitis are massively treated with <strong>azoles in veterinary medicine</strong>, and azole-resistant <em>M. pachydermatis</em> strains have already been described — a potential reservoir of resistance next door to the preterm unit. A related topic is catheter-associated outbreaks of <em>Candida parapsilosis</em> in the same NICUs: see the <a href="/parapsilosis/">Candida parapsilosis page</a>.</p>' +
     '<p>From nanopore sequencing data our pipeline performs <strong>species identification</strong> (full-length ITS + D1/D2 LSU), <strong>SNP typing</strong> for outbreak tracing and <strong>detection of azole resistance</strong> via ERG11 and efflux mechanisms.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: blood, catheter tip, skin scraping, canine external ear discharge (veterinary sample). Skin samples are <strong>low biomass</strong>, so the amplicon approach (ITS/D1D2) is optimal, together with a rapid <strong>Flongle</strong> run (Edge).</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). For data with low pathogen read counts, the amplicon approach (ITS/D1D2) is optimal, together with a rapid <strong>Flongle</strong> run (Edge).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — species identification, ERG11/efflux profile, SNP clustering of outbreak isolates with an indication of the probable source; technical QC report for the bioinformatician.</li></ul><hr>' +
     av('dev', 'dev', 'none') + '<hr>' +
     '<h2>🎯 Markers: Identification, Resistance, Tracing</h2>' +
@@ -2087,7 +2087,7 @@
     '<p><em>Cryptococcus neoformans</em> is an encapsulated basidiomycete yeast; <strong>cryptococcal meningitis is the leading cause of adult meningitis</strong> in countries with high HIV prevalence: an estimated <strong>~112,000–152,000 deaths every year</strong>, up to <strong>19% of all HIV-related mortality</strong>. In 2022 the <strong>WHO included Cryptococcus in the fungal priority pathogens list — in the critical group</strong>. The infection is also gaining importance in China — including in patients <strong>without HIV</strong>, which blurs the familiar clinical picture.</p>' +
     '<p>A separate problem is <em>C. gattii</em>: historically a "tropical" species, it infects <strong>immunocompetent</strong> people (the famous Vancouver Island and Pacific Northwest outbreak, with the range expanding together with the climate), causes a more severe course with neuro-obstructions and responds worse to fluconazole. The signature of the genus is the <strong>enormous polysaccharide capsule</strong>: the main virulence factor and at the same time an obstacle to classical PCR DNA extraction (but not to nanopore library preparation).</p>' +
     '<p>From nanopore sequencing data our pipeline performs <strong>species identification</strong> (<em>neoformans</em> vs <em>gattii</em> — prognostically these are different diseases), determines <strong>molecular types</strong> VNI–VNIV (<em>neoformans</em>) and VGI–VGIV (<em>gattii</em>) and builds an <strong>azole resistance profile</strong> — including <strong>aneuploidies and CNVs</strong> that short reads cannot see.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: pure isolate, CSF. Optimal — <strong>ITS / D1–D2</strong> amplicons on <strong>Flongle</strong> for rapid species identification (Edge).</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Optimal — <strong>ITS / D1–D2</strong> amplicons on <strong>Flongle</strong> for rapid species identification (Edge).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — species, molecular type, fluconazole susceptibility profile (ERG11, AFR1, chromosome 1 disomy), virulence markers; technical QC report for the bioinformatician.</li></ul><hr>' +
     av('dev', 'dev', 'none') + '<hr>' +
     '<h2>🎯 Markers: Identification, Typing, Resistance</h2>' +
@@ -2153,7 +2153,7 @@
     '<p><em>Streptococcus pneumoniae</em> (pneumococcus) is a Gram-positive <strong>lancet-shaped diplococcus</strong> with <strong>α-haemolysis</strong> on blood agar and a prominent polysaccharide capsule. It is the leading cause of <strong>community-acquired pneumonia</strong>, bacterial <strong>meningitis</strong> and <strong>acute otitis media in children</strong>, as well as sinusitis and bacteraemia in the elderly. Airborne transmission and nasopharyngeal carriage (up to 20–40% of healthy children) make the pneumococcus a permanent resident of the population — and a permanent source of invasive infections.</p>' +
     '<p>The key genomic theme of the pneumococcus is <strong>penicillin resistance through mosaic pbp2x, pbp2b and pbp1a genes</strong>. The pneumococcus is naturally competent: it takes up DNA from commensal streptococci of the mitis group (<em>S. mitis</em>, <em>S. oralis</em>) and integrates their fragments into its own penicillin-binding protein genes. The resulting <strong>mosaic PBPs</strong> have reduced affinity for β-lactams, with MIC rising stepwise as foreign blocks accumulate. Phenotypic testing cannot predict such a mosaic — whereas <strong>sequencing sees it directly</strong>, block by block.</p>' +
     '<p>The second theme is <strong>serotyping from the capsular cps locus</strong>: <strong>more than 90 serotypes</strong> are known, and the capsule is precisely the target of conjugate vaccines. After the introduction of PCV13 the population structure shifted: <strong>non-vaccine serotypes (19A, 22F, 33F, 8 and others)</strong> are on the rise — a classic vaccine escape that requires continuous genomic surveillance. WGS serotyping (the SeroBA approach) is more accurate than the Quellung reaction and requires no panel of antisera.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: sputum, CSF, blood, nasopharyngeal swab. The mosaic pbp genes of <strong>2–3 kb</strong> and the capsular locus of <strong>~10–20 kb</strong> fit entirely within long nanopore reads — an ideal scenario for a <strong>Flongle</strong> flow cell on the Nanoporus sequencer in on-site format (Edge, RUO).</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). The mosaic pbp genes of <strong>2–3 kb</strong> and the capsular locus of <strong>~10–20 kb</strong> fit entirely within long nanopore reads — an ideal scenario for a <strong>Flongle</strong> flow cell on the Nanoporus sequencer in on-site format (Edge, RUO).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — species identification, capsular serotype, susceptibility profile (β-lactams, macrolides, fluoroquinolones) with interpretation of mosaic pbp; technical QC report for the bioinformatician.</li></ul><hr>' +
     av('dev', 'dev', '🟢 <strong>Partly available</strong> — per isolate: capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a> (cps serotype not covered)') + '<hr>' +
     '<h2>🎯 Markers: Identification, Resistance, Serotype</h2>' +
@@ -2224,7 +2224,7 @@
     '<h2>🧬 Pipeline Description</h2>' +
     '<p><em>Streptococcus pyogenes</em> (group A β-haemolytic streptococcus, <strong>GAS</strong>) is a Gram-positive coccus forming chains (hence "strepto-") and one of the most strictly human-adapted pathogens: it colonises and infects humans only. The spectrum of disease is unusually wide: from <strong>streptococcal pharyngitis, scarlet fever and erysipelas</strong> to <strong>invasive forms</strong> — necrotising fasciitis and streptococcal toxic shock syndrome (STSS) with a case fatality of <strong>30–70%</strong>. A separate cluster is the <strong>non-suppurative sequelae</strong>: rheumatic fever and post-streptococcal glomerulonephritis, which define the long-term burden on cardiology and nephrology.</p>' +
     '<p>From nanopore sequencing data our pipeline performs <strong>emm typing</strong> (from the 5\'-end of the <em>emm</em> gene encoding the M protein) — the gold standard of GAS epidemiology with <strong>250+ known types</strong>; determines the <strong>superantigen toxin profile</strong> (speA, speC, ssa) and <strong>macrolide resistance genes</strong> (ermB, mefA). Sequencing replaces Sanger in emm typing and simultaneously answers virulence and susceptibility — from a single run.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: throat swab, wound discharge, aspirate from the lesion, blood. The genome is small (~1.9 Mb): an amplicon emm assay on <strong>Flongle</strong> is optimal for the on-site scenario (Edge); whole genome — for invasive forms.</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). The genome is small (~1.9 Mb): an amplicon emm assay on <strong>Flongle</strong> is optimal for the on-site scenario (Edge); whole genome — for invasive forms.</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — emm type, toxin profile (STSS risk), macrolide resistance markers; technical QC report for the bioinformatician.</li></ul><hr>' +
     av('dev', 'dev', '🟢 <strong>Partly available</strong> — per isolate: capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a> (emm type not covered)') + '<hr>' +
     '<h2>🎯 Markers: emm Typing, Toxins, Resistance</h2>' +
@@ -2295,7 +2295,7 @@
     '<h2>🧬 Pipeline Description</h2>' +
     '<p><em>Streptococcus agalactiae</em> is a Gram-positive group B coccus (GBS) that harmlessly colonises the gastrointestinal and urogenital tract of <strong>10–30% of pregnant women</strong>, yet remains the <strong>leading cause of neonatal sepsis and meningitis</strong>. Two clinical forms are distinguished: <strong>early-onset disease (up to 7 days of life)</strong> — vertical transmission during delivery from a colonised mother, and <strong>late-onset (up to 3 months)</strong> — with a predominance of meningitis. Without intrapartum prophylaxis up to half of infected newborns fall ill; with prophylaxis the risk drops dozens-fold. The standard is screening of pregnant women at <strong>35–37 weeks</strong> by swab culture: if colonisation is detected, intrapartum prophylaxis with <strong>penicillin</strong> is prescribed. The problem is that culture takes <strong>18–48 hours</strong> and offers nothing to a woman admitted in labour without screening — that is exactly where a rapid molecular answer is needed.</p>' +
     '<p>From nanopore sequencing data our pipeline performs <strong>species identification</strong> (cfb — CAMP factor), <strong>capsular serotyping</strong> (Ia, Ib, II–IX from cps genes), detection of the <strong>hypervirulent clone CC17 (ST-17)</strong> — the main culprit of neonatal invasive forms, and determination of <strong>resistance markers</strong> — critical for pregnant women with penicillin allergy. The small genome (~<strong>2.2 Mb</strong>) is ideal for a rapid run on <strong>Flongle</strong> right in the delivery unit.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: vaginal-rectal swab, neonatal CSF/blood. Optimal: rapid library preparation and a <strong>Flongle</strong> run for the on-site scenario in the labour ward (Edge).</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Optimal: rapid library preparation and a <strong>Flongle</strong> run for the on-site scenario in the labour ward (Edge).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — GBS species identification, capsular serotype, clonal affiliation (CC17), susceptibility profile; technical QC report for the bioinformatician.</li></ul><hr>' +
     av('dev', 'dev', '🟢 <strong>Partly available</strong> — per isolate: capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a> (capsular serotype not covered)') + '<hr>' +
     '<h2>🎯 Markers: Identification, Serotypes, Resistance</h2>' +
@@ -2367,7 +2367,7 @@
     '<h2>🧬 Pipeline Description</h2>' +
     '<p><em>Enterococcus faecium</em> is a Gram-positive coccus (pairs and short chains) and an <strong>ESKAPE pathogen</strong>, one of the main agents of hospital-acquired infections in the ICU: <strong>bacteraemia, urinary tract infections, intra-abdominal infections</strong>. It becomes especially severe in immunosuppressed patients — in <strong>haemato-oncology and transplantology</strong> vancomycin-resistant (VRE) bacteraemia carries high mortality, and the therapeutic arsenal is running out: the hospital clone <strong>CC17</strong> is already resistant to ampicillin (<em>pbp5</em>) and high-level aminoglycosides (<em>aac(6\')-aph(2\'\')</em>), and resistance to the reserve drugs — <strong>linezolid and daptomycin</strong> — is rising (<em>cfr</em>, <em>optrA</em>).</p>' +
     '<p>The key to therapy and epidemiology is the <strong>vanA/vanB clusters</strong> on plasmids and transposons (Tn1546): <strong>vanA</strong> confers high-level resistance to both vancomycin and teicoplanin, while <strong>vanB</strong> confers variable resistance under which teicoplanin may remain active. Therefore <strong>the genotype matters more than the phenotype</strong> for regimen selection. From nanopore sequencing data our pipeline determines the van genotype, the AMR profile, clonal affiliation and — during outbreaks — WGS tracing of transmission (cgMLST / core-genome SNP), turning rectal screening into a manageable infection-control tool.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: rectal swabs (carriage screening), blood culture, urine, intra-abdominal discharge. Optimal: screening sequencing of the vanA/vanB amplicon on <strong>Flongle</strong> for an answer in hours (Edge).</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Optimal: screening sequencing of the vanA/vanB amplicon on <strong>Flongle</strong> for an answer in hours (Edge).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — species identification (<em>ddl</em>), van genotype with interpretation for therapy, AMR profile and, in an outbreak, cluster analysis of isolates; technical QC report for the bioinformatician.</li></ul><hr>' +
     av('dev', 'dev', '🟢 <strong>Partly available</strong> — per isolate: capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a> (plasmid context and Tn1546 structure not covered)') + '<hr>' +
     '<h2>🎯 Markers: Identification, van Clusters, Resistance</h2>' +
@@ -2435,7 +2435,7 @@
     '<h2>🧬 Pipeline Description</h2>' +
     '<p><em>Haemophilus influenzae</em> (Pfeiffer\'s bacillus) is a small Gram-negative <strong>pleomorphic coccobacillus</strong>, a commensal of the nasopharynx and a causative agent of otitis, sinusitis, <strong>COPD exacerbations</strong> (the second most frequent bacterial pathogen after the pneumococcus) and pneumonia; in unvaccinated children — epiglottitis and meningitis (historically the capsular type b, Hib). Culture-based diagnostics is slow and demanding: the bacterium is fastidious, grows only on <strong>chocolate agar</strong> and requires growth factors <strong>X (haemin) and V (NAD)</strong>. Genomics bypasses this problem: the answer does not depend on whether the culture grows.</p>' +
     '<p>From nanopore sequencing data our pipeline determines the <strong>AMR profile with mandatory analysis of ftsI mutations</strong> (the key point — below), the <strong>serotype (a–f or non-typeable NTHi)</strong> from the capsular locus and <strong>species identification</strong> with differentiation from the non-pathogenic look-alike <em>H. haemolyticus</em>. The genome is small (<strong>~1.8 Mb</strong>), and the key targets — the ftsI + blaTEM amplicon and the capsular locus — deliver an answer <strong>within hours</strong> in a hospital or an outpatient clinic on an Edge unit with Flongle.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: sputum, nasopharyngeal swab, middle-ear exudate, CSF, blood. Optimal — rapid library preparation and a run on <strong>Flongle</strong> for the on-site scenario (Edge).</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Optimal — rapid library preparation and a run on <strong>Flongle</strong> for the on-site scenario (Edge).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — species identification, serotype, AMR profile (including BLNAR status); technical QC report for the bioinformatician.</li></ul><hr>' +
     av('dev', 'dev', '🟢 <strong>Partly available</strong> — per isolate: capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a> (a–f/NTHi serotype not covered)') + '<hr>' +
     '<h2>🎯 Markers: Resistance, Serotype, Identification</h2>' +
@@ -2495,7 +2495,7 @@
     '<ul><li><strong>The BLNAR trap is scaling up</strong> — the proportion of BLNAR strains is growing worldwide, and in East Asia (Japan, Korea, China) reaches tens of percent of clinical isolates; low-BLNAR is growing as well. A β-lactamase test "does not see" such a strain, and phenotypic susceptibility testing requires growing a capricious culture — only ftsI sequencing gives the right answer immediately.</li>' +
     '<li><strong>COPD is everyday work</strong> — <em>H. influenzae</em> is the second most frequent bacterial cause of COPD exacerbations and a common cause of community-acquired pneumonia; a wrong empirical regimen in a COPD patient means hospitalisation. An answer within hours on an Edge unit in the outpatient clinic changes tactics the same day.</li>' +
     '<li><strong>Post-Hib epidemiology</strong> — the Hib vaccine (one of the most successful in history) shifted invasive infections towards NTHi and non-b serotypes; Hia outbreaks in Indigenous populations of North America show that serotyping remains clinically and epidemiologically significant — and genomic serotyping is more reliable than agglutination.</li>' +
-    '<li><strong>Fastidiousness as an argument for sequencing</strong> — culturing <em>H. influenzae</em> (chocolate agar, X and V factors, CO₂ incubation) is slow and often fails after the first antibiotic dose. The small genome (~1.8 Mb) makes direct sequencing from clinical material practical even on Flongle.</li>' +
+    '<li><strong>Fastidiousness as an argument for sequencing</strong> — culturing <em>H. influenzae</em> (chocolate agar, X and V factors, CO₂ incubation) is slow and often fails after the first antibiotic dose. Analysis of the small genome (~1.8 Mb) from FASTQ data is practical even on Flongle.</li>' +
     '<li><strong>The H. haemolyticus look-alike</strong> — without molecular verification the share of "NTHi" in swabs is overestimated; composite markers (iga/lgtC) in the pipeline close this question automatically.</li></ul><hr>' +
     '<h2>🔬 Sources</h2>' +
     '<ul><li>📄 <a href="https://www.ncbi.nlm.nih.gov/books/">StatPearls — Haemophilus influenzae (NCBI Bookshelf)</a></li>' +
@@ -2512,7 +2512,7 @@
     '<h2>🧬 Pipeline Description</h2>' +
     '<p>Cytomegalovirus (CMV, HHV-5) is a β-herpesvirus with a <strong>seroprevalence of 60–90% in the adult population</strong>. In an immunocompetent host it lies dormant in monocytes; after <strong>solid-organ or bone marrow transplantation</strong> it becomes the leading viral pathogen: CMV viraemia, pneumonitis, colitis, retinitis, oesophagitis. Beyond direct organ damage, CMV carries <strong>indirect effects</strong>: it increases the risk of graft rejection and opens the door to fungal and bacterial superinfections — which is exactly why the virus is managed prophylactically (valganciclovir, letermovir) and the viral load is monitored.</p>' +
     '<p>The classic clinical trap is <strong>refractory CMV</strong>: the load does not fall on ganciclovir/valganciclovir for weeks. There are only two causes — insufficient immunity or a <strong>resistant virus</strong> — and the solutions are opposite. A reference laboratory (Sanger) answers within <strong>weeks</strong>; our pipeline, from nanopore sequencing data, genotypes the resistance genes <strong>in hours</strong>, on site, in the transplant centre. Deep sequencing catches <strong>minor resistant subpopulations (5–20%)</strong> that Sanger fundamentally cannot see — yet it is precisely they that are selected under therapy and lead to failure of the treatment line.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: plasma/whole blood of a post-transplant patient (viraemia confirmed by PCR). Optimal — a <strong>Flongle</strong> run (Nanoporus sequencer, Edge) right in the transplant centre laboratory.</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Optimal — a <strong>Flongle</strong> run (Nanoporus sequencer, Edge) right in the transplant centre laboratory.</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — resistance genotype across UL97/UL54/UL56/UL51/UL89 with subpopulation fractions, drug-level interpretation (ganciclovir / foscarnet / cidofovir / letermovir / maribavir), viral load estimation from the same data; technical QC report for the bioinformatician.</li></ul><hr>' +
     '<h2>🧭 Baltimore Class: I — double-stranded DNA (dsDNA)</h2>' +
     '<p>CMV belongs to <strong>Class I of the Baltimore classification</strong> — double-stranded DNA viruses. Their expression strategy is the most "cellular": the dsDNA genome is transcribed by DNA-dependent RNA polymerase (host and viral) into mRNA, which is immediately translated into protein — the classic <strong>DNA → mRNA → protein</strong> scheme, with no reverse transcription and no RNA intermediates. The CMV genome — <strong>~235 kb</strong>, the largest among human herpesviruses — is riddled with repeats (inverted b\'/c\' repeats flanking the unique UL and US segments), and in monocytes the virus goes latent, persisting as episomal dsDNA. For the pipeline this means two things: dsDNA is a <strong>stable target</strong> that requires no reverse-transcription step and is read directly by the nanopore, including native methylation; and long ONT reads <strong>span the repeats end to end</strong>, where short reads of a dsDNA genome collapse and fail to phase.</p>' +
@@ -2586,7 +2586,7 @@
     '<p>Herpes simplex virus type 1 (HSV-1, HHV-1) is the leading cause of <strong>sporadic fatal encephalitis</strong> in adults: the virus strikes the <strong>temporal lobes</strong>, causing haemorrhagic necrosis. Without treatment, mortality is <strong>~70%</strong>; with early intravenous acyclovir it falls to <strong>~20–30%</strong> — but every hour of therapeutic delay irreversibly costs neurons and cognitive functions. HSV-2 accounts for genital infection, <strong>neonatal herpes</strong> (sepsis and encephalitis of newborns with mortality up to 60% without treatment) and recurrent aseptic meningitis.</p>' +
     '<p>CSF PCR is the gold standard of diagnostics, but it has blind spots: in the <strong>first 24–72 hours</strong> of illness PCR can be false-negative, atypical and vaccine-associated cases escape it, and above all — <strong>PCR does not answer the question of resistance</strong>. In immunosuppressed patients (organ and HSCT transplantation, HIV) acyclovir resistance reaches <strong>4–14%</strong>: the phenotypic test requires viral culture and takes <strong>weeks</strong>, whereas the genotype across <strong>UL23</strong> (thymidine kinase, ~95% of resistance cases) and <strong>UL30</strong> (DNA polymerase) delivers the answer in hours and immediately points to a change of therapy (foscarnet, cidofovir).</p>' +
     '<p>From nanopore sequencing data our pipeline combines three tasks in a single run: <strong>CSF mNGS</strong> (detection of HSV together with the differential panel — VZV, enteroviruses, HHV-6, bacterial meningitis), <strong>resistance genotyping</strong> across UL23/UL30 and <strong>whole-genome assembly</strong> for strain epidemiology.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: CSF (priority), vesicular fluid, mucosal swabs, blood in neonatal infection. Optimal — a run on <strong>Flongle</strong> for the emergency scenario (Edge) in intensive care.</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Optimal — a run on <strong>Flongle</strong> for the emergency scenario (Edge) in intensive care.</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — species and type of virus (HSV-1/HSV-2 by US6), resistance genotype with interpretation of UL23/UL30 mutations, differential panel by mNGS; technical QC report for the bioinformatician.</li></ul><hr>' +
     '<h2>🧭 Baltimore Class: I — double-stranded DNA (dsDNA)</h2>' +
     '<p>HSV-1 and HSV-2 belong to <strong>Class I of the Baltimore classification</strong> — double-stranded DNA viruses. Their expression strategy is the most "cellular": the dsDNA genome is transcribed by DNA-dependent RNA polymerase (host and viral) into mRNA, which is immediately translated into protein — the classic <strong>DNA → mRNA → protein</strong> scheme, with no reverse transcription and no RNA intermediates. The HSV genome is <strong>~152 kb</strong> of dsDNA with a characteristic architecture: the unique UL and US segments are surrounded by <strong>terminal and internal inverted repeats</strong> (TRL/IRL/IRS/TRS), and in ganglion neurons the virus establishes lifelong latency. For the pipeline this means two things: dsDNA is a <strong>stable target</strong> that requires no reverse-transcription step and is read directly by the nanopore, including native methylation; and long ONT reads <strong>resolve the inverted repeats in full</strong>, allowing the genome to be assembled into a single contig and indels in the homopolymer tracts of UL23 to be mapped precisely.</p>' +
@@ -2669,12 +2669,12 @@
     '<li><strong>~9% of gastric carcinomas</strong> (EBV-associated gastric cancer — a distinct molecular subtype per TCGA);</li>' +
     '<li><strong>Infectious mononucleosis</strong> — the classic manifestation of primary infection;</li>' +
     '<li><strong>Multiple sclerosis</strong> — EBV infection is recognised as the leading risk factor (an almost necessary condition according to large cohorts).</li></ul>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: plasma (cell-free EBV DNA), tumour/lymph node biopsy, nasopharyngeal lavage, whole blood (PTLD monitoring).</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — viral load, strain type (EBV-1/EBV-2), LMP1 variants, clonality assessment by terminal repeats, methylation profile and latency programme; technical QC report for the bioinformatician.</li></ul><hr>' +
     '<h2>🎯 What the Pipeline Determines: Three Levels of Analysis</h2>' +
     '<p>As on our <a href="/hpv/">HPV page</a>, nanopore sequencing in a single run solves tasks for which qPCR and short reads require three different tests — or do not solve them at all.</p>' +
     tbl(['Level', 'Task', 'Clinical Significance'], [
-      ['<strong>1. Detection and load</strong>', 'Quantitative determination of EBV DNA in plasma/material', 'NPC screening and monitoring; PTLD management after transplantation'],
+      ['<strong>1. Detection and load</strong>', 'Quantitative determination of EBV DNA in sequencing data', 'NPC screening and monitoring; PTLD management after transplantation'],
       ['<strong>2. Genomic analysis</strong>', 'Strain typing <strong>EBV-1/EBV-2</strong> (EBNA-2/3 genes), <strong>LMP1</strong> variants (incl. the 30-bp deletion del-LMP1 associated with NPC), <strong>tumour clonality by the number of terminal repeats</strong>', 'Monoclonal episomal EBV = proof that the tumour grew from a single infected cell; deleted LMP1 — a marker of increased oncogenicity'],
       ['<strong>3. Latency epigenetics</strong>', 'Direct reading of <strong>viral genome methylation</strong> from native reads + analysis of the <strong>Cp/Wp</strong> promoters', 'Distinguish the latency programme (I/II/III) from the lytic cycle — the key to understanding tumour state and therapy response']
     ]) +
@@ -2758,7 +2758,7 @@
     '<p><strong>Human herpesviruses 6 (HHV-6A and HHV-6B)</strong> are β-herpesviruses with lifelong latency. HHV-6B causes <strong>exanthem subitum (roseola)</strong> in children, and in transplanted patients HHV-6 reactivation produces severe complications: <strong>post-transplant limbic encephalitis</strong> (a classic after haematopoietic stem cell transplantation, HSCT), pneumonitis and suppression of haematopoiesis.</p>' +
     '<p>But HHV-6 has a unique trap that no other herpesvirus possesses: <strong>iciHHV-6</strong> (inherited chromosomally integrated HHV-6). About <strong>~1% of people</strong> carry the complete HHV-6 genome <strong>chromosomally integrated into the germline</strong> — the virus embedded itself into the telomeric regions of an ancestor\'s chromosomes and is now inherited like an ordinary gene. In such a patient, blood PCR (especially of whole blood) shows <strong>enormous "viral loads" — millions of copies/ml</strong> — but this is not an active infection, it is <strong>their own genome</strong>: every cell carries one copy of the virus. The outcome: false diagnoses of "refractory viraemia", months of unnecessary <strong>ganciclovir/foscarnet</strong> with their myelotoxicity and nephrotoxicity — up to withdrawal of life-sustaining immunosuppression.</p>' +
     '<p>Our pipeline settles the question with <strong>long nanopore reads</strong>: they capture <strong>"virus–chromosome" chimeric reads</strong> and junctions with telomeric repeats <strong>(TTAGGG)n</strong> — direct proof of germline integration, while the coverage ratio (<strong>~1 viral copy per cell</strong> in iciHHV-6 versus growth during replication) distinguishes integration from active reactivation.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: whole blood, plasma, CSF (when encephalitis is suspected).</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — species (HHV-6A/6B), <strong>integration status (iciHHV-6 yes/no)</strong>, copy-number estimate, interpretation of the "viral load"; technical QC report for the bioinformatician.</li></ul><hr>' +
     '<h2>🧭 Baltimore Class: I — double-stranded DNA (dsDNA)</h2>' +
     '<p>HHV-6A and HHV-6B belong to <strong>Class I of the Baltimore classification</strong> — double-stranded DNA viruses. Their expression strategy is the most "cellular": the dsDNA genome is transcribed by DNA-dependent RNA polymerase (host and viral) into mRNA, which is immediately translated into protein — the classic <strong>DNA → mRNA → protein</strong> scheme, with no reverse transcription and no RNA intermediates. The HHV-6 genome is <strong>~160 kb</strong> of dsDNA with telomere-like repeats at its ends, and it is these repeats that enable an ability unique among herpesviruses — <strong>integration into the telomeres of host chromosomes</strong> (iciHHV-6): viral dsDNA embeds into chromosomal dsDNA and is inherited through the germline. For the pipeline this means two things: dsDNA is a <strong>stable target</strong> that requires no reverse-transcription step and is read directly by the nanopore, including native methylation; and long ONT reads <strong>capture the chimeric virus–chromosome junctions in full</strong>, distinguishing integration from replication where qPCR is fundamentally powerless.</p>' +
@@ -2839,7 +2839,7 @@
     '<ul><li><strong>Human Microbiome Project (HMP, NIH, 2007–2016)</strong> — showed that <strong>microbial genes outnumber human genes roughly 100-fold</strong> and that <strong>there is no single "healthy microbiome"</strong>: the taxonomic composition of healthy people differs radically, whereas the <strong>functional profile (metabolic pathways) is more stable</strong> than the species list.</li>' +
     '<li><strong>MetaHIT (EU, 2008–2012)</strong> — built a catalogue of <strong>3.3 million microbial genes</strong>, described <strong>enterotypes</strong> (stable community configurations dominated by <em>Bacteroides</em>, <em>Prevotella</em> or <em>Ruminococcus</em>) and linked <strong>low microbiome gene richness to obesity, systemic inflammation and inflammatory bowel disease (IBD)</strong>.</li></ul>' +
     '<p>The common conclusion of both projects: <strong>the diagnostic value of metagenomics lies in functions and strains, not in a list of genera</strong>. Our pipeline is built exactly this way: full-length 16S and shotgun metagenomics on long nanopore reads deliver species/strain-level resolution, functional annotation and the resistome in a single run.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: stool, rectal swabs, mucosal biopsies. For the <strong>Edge scenario (Flongle)</strong>, 16S/ITS amplicons and targeted panels are optimal; deep gut shotgun sequencing is a Desktop/Cloud task (MinION and above).</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). For the <strong>Edge scenario (Flongle)</strong>, 16S/ITS amplicons and targeted panels are optimal; deep gut shotgun sequencing is a Desktop/Cloud task (MinION and above).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — species-level taxonomic profile, diversity metrics (Shannon index, gene richness), dysbiosis markers, recovery dynamics after FMT, resistome (AMR genes); technical QC report for the bioinformatician.</li></ul><hr>' +
     '<h2>📊 Product Availability</h2>' +
     tbl(['Platform', 'Availability Status'], [
@@ -2910,7 +2910,7 @@
     '<h2>🧬 Pipeline Description</h2>' +
     '<p>The vaginal microbiome — one of the five key body sites of the <strong>Human Microbiome Project</strong> — is unique among human biomes for its <strong>low diversity</strong>: unlike the gut, health here is defined not by species richness but by the <strong>dominance of lactobacilli</strong>. Vaginal communities are described by five types — <strong>Community State Types (CST I–V)</strong>: <strong>CST I</strong> (dominated by <em>Lactobacillus crispatus</em>) is a protective state with low pH and a stable barrier; <strong>CST IV</strong> (diverse anaerobes — <em>Gardnerella</em>, <em>Prevotella</em>, <em>Atopobium</em>) is dysbiosis, clinically corresponding to bacterial vaginosis. Prognostically it is critical to distinguish both "favourable" and "transitional" states: <em>L. iners</em> is not a protector but a bridge to dysbiosis.</p>' +
     '<p>From nanopore <strong>full-length 16S rRNA gene</strong> sequencing data our pipeline determines the CST, the species composition of lactobacilli and key anaerobes, and risk markers of preterm birth and recurrent bacterial vaginosis — from a self-collected sample, within hours.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: a <strong>self-collected</strong> vaginal swab (low biomass is not an obstacle). Optimal: rapid library preparation and a <strong>Flongle</strong> run for the outpatient screening scenario (Edge).</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Optimal: rapid library preparation and a <strong>Flongle</strong> run for the outpatient screening scenario (Edge).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — CST classification, species-level lactobacillus profile, dysbiosis markers and risk assessment; technical QC report for the bioinformatician.</li></ul><hr>' +
     av('dev', 'dev', 'none') + '<hr>' +
     '<h2>🎯 Markers: CST, Lactobacilli, Anaerobes</h2>' +
@@ -2975,7 +2975,7 @@
     '<p><strong>Hypervirulent Klebsiella pneumoniae (hvKP)</strong> is a variant of K. pneumoniae that causes primary pyogenic liver abscesses with metastatic spread (endophthalmitis, meningitis, lung and soft-tissue abscesses) in immunocompetent patients. It is characterised by capsular serotypes <strong>K1/K2</strong>, the dominant sequence type <strong>ST23</strong>, and the hypermucoviscous phenotype (positive string test). The key risk factor is diabetes mellitus.</p>' +
     '<p>Virulence is determined by a large <strong>pLVPK-type plasmid</strong> (~200 kb): its markers are the capsule regulators <strong>rmpA/rmpA2</strong>, the aerobactin locus (<strong>iucA/iutA</strong> — the most specific hvKP marker), salmochelin <strong>iroB</strong> and the metabolic marker <strong>peg-344</strong>. The plasmid is rich in repeats and IS elements, so short reads cannot assemble it — this is the main advantage of nanopore sequencing: long reads deliver the complete structure of virulence and resistance plasmids, a hybrid/T2T assembly and, simultaneously, MLST, capsular type (wzi, Kaptive) and the resistome.</p>' +
     '<p>Our pipeline answers the central question of infection control: <strong>convergence of hypervirulence and carbapenem resistance</strong>. Outbreaks of ST11 CR-hvKP (blaKPC-2) with high mortality in Chinese hospitals have shown that tracking such convergent strains is a priority task.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: culture, ascitic/puncture fluid, blood. Optimal: whole-genome sequencing of the isolate or targeted/metagenomic enrichment.</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Optimal: whole-genome sequencing of the isolate or targeted/metagenomic enrichment.</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — hvKP/cKP verdict, capsular serotype and wzi allele, ST (MLST), pLVPK virulence marker profile, resistome and convergent-risk assessment.</li></ul><hr>' +
     av('dev', 'dev', '🟢 <strong>Partly available</strong> — per isolate: capsules <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a>, <a href="https://caps.onsiteseq.io/CAPS-2026-00027">CAPS-2026-00027</a> (pangenome) and <a href="https://caps.onsiteseq.io/CAPS-2026-00028">CAPS-2026-00028</a> (arbiter)') + '<hr>' +
     '<h2>🎯 Virulence Markers and Typing</h2>' +
@@ -3031,7 +3031,7 @@
     '<p><strong>Dabie bandavirus</strong> (formerly SFTS virus, SFTSV) is a segmented enveloped virus of the <em>Phenuiviridae</em> family (order <em>Bunyavirales</em>), the causative agent of severe fever with thrombocytopenia syndrome. The genome consists of three negative-sense and ambisense single-stranded RNA segments: <strong>L</strong> (~6.3 kb, RNA-dependent RNA polymerase RdRp), <strong>M</strong> (~3.3 kb, glycoproteins Gn/Gc — the main target of neutralising antibodies) and <strong>S</strong> (~1.7 kb, nucleoprotein N and the non-structural protein NSs — an interferon-response antagonist, encoded in ambisense orientation). The virus is transmitted mainly by the tick <em>Haemaphysalis longicornis</em>; foci are located in eastern and central China (Henan, Shandong, Anhui, Hubei, Jiangsu provinces), as well as Japan and South Korea.</p>' +
     '<p>The clinical picture is fever, thrombocytopenia, leukopenia, gastrointestinal symptoms, haemorrhages and multi-organ failure; case fatality reaches 10–30% in different case series. Human-to-human transmission through contact with the blood and secretions of patients has been described (including among medical staff and family members). There is no specific therapy and no licensed vaccine; ribavirin is ineffective, favipiravir was studied in Japan.</p>' +
     '<p>In the acute phase viraemia is high, and the virus is confidently detected by direct sequencing: it is clinical metagenomic sequencing (mNGS), widely deployed in China, that most often yields the diagnosis of SFTS in cases of unclear fever. Our pipeline (RUO) implements <strong>on-site nanopore mNGS for research in endemic regions</strong>: long reads cover entire segments almost completely, making it possible not only to identify the virus but also to perform L/M/S segment analysis, phylogenetics and tracking of segment reassortment between lineages, and to differentiate SFTS from other haemorrhagic fevers and rickettsioses. The Nanoporus sequencer with a Flongle flow cell gives fast time-to-answer and field deployment for research in endemic areas.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: plasma/serum or whole blood in the acute phase. Optimal: metagenomic sequencing with ribosomal RNA/host background depletion <strong>or</strong> targeted enrichment of the L/M/S segments.</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Optimal: metagenomic sequencing with ribosomal RNA/host background depletion <strong>or</strong> targeted enrichment of the L/M/S segments.</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — identification of Dabie bandavirus, coverage and consensuses of the L/M/S segments, genetic lineage and signs of reassortment, and a differential panel of other fever pathogens.</li></ul><hr>' +
     '<h2>🧭 Baltimore Class: V — (−)ssRNA, negative-sense single-stranded RNA</h2>' +
     '<p>Like influenza, SFTSV belongs to Class V: its genome is negative-sense single-stranded RNA, which cannot be translated directly, so the virus brings its own RdRp into the cell to synthesise (+)strand mRNAs. The genome is divided into <strong>three segments</strong>: <strong>L</strong> encodes the RdRp itself, <strong>M</strong> the envelope glycoproteins Gn/Gc, and <strong>S</strong> the nucleocapsid protein N. A textbook subtlety: the S segment of bunyaviruses uses an <strong>ambisense</strong> strategy — the N protein is encoded on the viral (−)strand, while the non-structural protein NSs is encoded in the opposite (+)orientation, meaning that translating both proteins requires RNAs of both polarities. Segmentation, as in influenza, opens the door to reassortment — the exchange of L/M/S segments between lineages, which the pipeline tracks via discordant segment phylogenies.</p>' +
@@ -3102,7 +3102,7 @@
     '<p>The species includes several pathotypes: the rice pathotype (<em>Oryza</em>) and the <em>Triticum</em> pathotype — the causative agent of "wheat blast", which emerged in South America and was introduced into Bangladesh (2016) and Africa. Differentiation of pathotypes is critical for quarantine control.</p>' +
     '<p>The pathogen population evolves very fast: resistant rice varieties (with <strong>Pi</strong> genes) are "broken" within a few years. This is why constant monitoring of races and the effector repertoire right in the field is needed. Avirulence genes (<strong>Avr</strong> effectors: <em>Avr-Pita</em>, <em>Avr-Pik</em>, <em>Avr-Piz-t</em>, <em>Avr-Pii</em> and others) determine which Pi genes still work against the local race. Effector genes often lie in subtelomeric regions among repeats and transposons — short reads resolve them poorly, whereas <strong>ONT long reads deliver complete assembly and phasing</strong> of these loci.</p>' +
     '<p>Our pipeline performs <strong>metagenomic and targeted nanopore sequencing</strong> of affected rice leaves and nodes directly in the field (Flongle chips). Within a few hours the agronomist receives species and pathotype identification, the <strong>Avr-effector profile</strong> (data for resistant-variety selection), the <strong>fungicide-sensitivity profile</strong> (data for fungicide-programme planning) and data for monitoring the migration of pathogen lineages.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: affected rice leaves and nodes, tissue homogenate.</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — species and pathotype of the causative agent, Avr-effector profile, fungicide sensitivity.</li></ul><hr>' +
     av('dev', 'dev', 'none') + '<hr>' +
     '<h2>🧩 Pipeline Architecture</h2>' +
@@ -3198,7 +3198,7 @@
     '<p>Thalassemia diagnostics has historically been fragmented: α-deletions are caught by gap-PCR, deletions and duplications by MLPA, and point mutations of <em>HBB</em> by Sanger sequencing. The reason lies in the genetics of the locus itself: in <strong>α-thalassemia</strong>, <strong>large deletions</strong> predominate (--SEA, -α3.7, -α4.2, --MED, --THAI and others), and the <em>HBA</em> cluster contains highly homologous duplicates and pseudogenes, so short-read NGS fundamentally cannot resolve this region. In <strong>β-thalassemia</strong>, point mutations of <em>HBB</em> form the basis — in China most often CD41-42 (-TTCT), IVS-II-654 (C&gt;T), CD17 (A&gt;T), -28 (A&gt;G) and CD71-72.</p>' +
     '<p><strong>Oxford Nanopore long reads</strong> solve the task in a single assay — LR-PCR amplicons across the <em>HBA/HBB</em> loci or targeted enrichment / adaptive sampling allow: (1) direct detection of large deletions and determination of their exact breakpoints, (2) resolution of <em>HBA1/HBA2</em> homology, (3) phasing of mutations (cis/trans), (4) simultaneous detection of <em>HBB</em> point variants. Published studies show complete agreement of the ONT approach with the gap-PCR/MLPA/Sanger combination — while replacing 3–4 separate tests with one.</p>' +
     '<p>Our pipeline delivers a unified genomic passport: α-deletions and non-deletional variants, <em>HBB</em> mutations, haplotype phasing and a ready-made interpretation for genetic counselling.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: genomic DNA from blood (including chorionic villi / amniocentesis for prenatal diagnosis). Optimal: long-read amplicons (LR-PCR) of the <em>HBA</em> and <em>HBB</em> loci <strong>or</strong> targeted enrichment / adaptive sampling.</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Optimal: long-read amplicons (LR-PCR) of the <em>HBA</em> and <em>HBB</em> loci <strong>or</strong> targeted enrichment / adaptive sampling.</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — genotype at the α and β loci (deletions, point variants, phasing), interpretation of carrier status and risks for the couple, and research data for prenatal / preimplantation (PGT-M) genetics.</li></ul><hr>' +
     av('dev', 'dev', 'none') + '<hr>' +
     '<h2>🎯 Detectable Variants and Clinical Markers</h2>' +
@@ -3265,7 +3265,7 @@
     '<h2>🧬 Pipeline Description</h2>' +
     '<p><em>Clostridioides difficile</em> (C. diff) is a Gram-positive spore-forming anaerobe and the leading cause of antibiotic-associated diarrhoea and pseudomembranous colitis. The key clinical question: <strong>toxigenic strain or non-toxigenic</strong> (does it carry <em>tcdA/tcdB</em> genes)?</p>' +
     '<p>Our pipeline simultaneously determines: toxin gene profile (tcdA/B/C + cdtA/B for hypervirulent strains), antibiotic resistance profile, and PCR ribotype for epidemiological classification.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1). Material: stool culture or direct WGS from enriched culture.</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — toxigenicity status, full AMR profile, ribotype; QC report for bioinformatician.</li></ul><hr>' +
     av('dev', 'dev', '🟢 <strong>Partly available</strong> — per isolate: capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a> (toxinotype and ribotype not covered)') + '<hr>' +
     '<h2>🎯 Toxin Genes and Resistance Determinants</h2>' +
@@ -3325,7 +3325,7 @@
     '<h2>🧬 Pipeline Description</h2>' +
     '<p><em>Clostridium perfringens</em> is an anaerobic spore-forming bacterium associated with gas gangrene, food poisoning and necrotic enteritis. Research genome analysis describes the toxin gene repertoire and resistance mechanisms of an isolate.</p>' +
     '<p>The pipeline assembles the genome de novo, identifies the species against a pinned ANI panel, performs MLST and searches for acquired resistance genes. For <em>C. perfringens</em>, seven toxin genes are also measured directly from reads: the report includes depth and completeness of every CDS, not only a hit in the assembly.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Nanopore <code>FASTQ</code> from <strong>one isolate</strong> or a positive blood culture with a single organism. High Accuracy basecalling is recommended. Direct wound, stool and other mixed clinical specimens are not supported.</li>' +
+    '<ul><li><strong>📥 Input:</strong> Nanopore <code>FASTQ</code> from one sample with a single organism. High Accuracy basecalling is recommended. Mixed data containing multiple organisms are not supported.</li>' +
     '<li><strong>📤 Output:</strong> <code>summary.json</code>, a research-use-only (RUO) HTML report and a technical QC report. S/I/R categories and treatment regimens are not assigned.</li></ul><hr>' +
     av('none', 'none', '🟢 <strong>Available per isolate</strong> — <a href="https://caps.onsiteseq.io/CAPS-2026-00066">CAPS-2026-00066</a>, Engine A 0.6.0') + '<hr>' +
     '<h3>Ready assembly without reads (0.6.0)</h3><p>Select <code>input_mode=assembly</code> in Cloud and provide FASTA with <code>assembly_manifest.json</code>; no reassembly is performed. Species, MLST, AMR and VFDB remain available. Read-based toxinotype is <strong>NO-CALL, not type A</strong>; read depth, copy/mixture evidence, circularity and gene location are unknown. AMR allele names and point mutations are not authorized. Optional assembly.audit evidence is SHA-bound, but completeness never proves absence of a specific gene. See <a href="https://caps.onsiteseq.io/CAPS-2026-00066">capsule instructions</a>.</p>' +
@@ -3391,7 +3391,7 @@
     '<h2>🧬 Pipeline Description</h2>' +
     '<p><em>Clostridium botulinum</em> is an anaerobic spore-forming rod producing <strong>botulinum neurotoxin (BoNT) — the most toxic substance known to science</strong>: the lethal dose for humans is estimated at ~1–2 ng/kg. BoNT is a protease that cleaves proteins of the <strong>SNARE complex</strong> of the nerve terminal and blocks acetylcholine release at the neuromuscular junction. Clinically this manifests as a <strong>descending symmetric flaccid paralysis</strong>: diplopia and ptosis → dysphagia and dysarthria → paralysis of the respiratory muscles and respiratory failure. The antidote — heptavalent botulinum antitoxin (BAT) — binds only circulating toxin and is effective <strong>only when given early</strong>: neurons with already internalised toxin recover over weeks. The speed of laboratory confirmation therefore directly determines the outcome.</p>' +
     '<p>From nanopore sequencing data our pipeline performs <strong>direct detection of the bont gene</strong>, <strong>serotyping (A–G)</strong> from the toxin target specificity, <strong>toxin cluster analysis</strong> (the <em>ntnh</em> and <em>ha</em> genes — the "progenitor toxin complex") and <strong>cluster localisation</strong> — chromosome, plasmid or prophage. Long ONT reads give a fundamental advantage here: they resolve the cluster architecture and the epidemiology of its horizontal transfer.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: remnants of the suspect food product, vomit, stool, serum, wound material. Optimal: rapid library preparation and a <strong>Flongle</strong> run for the field/laboratory express-diagnostics scenario (Edge).</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Optimal: rapid library preparation and a <strong>Flongle</strong> run for the field/laboratory express-diagnostics scenario (Edge).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — bont detection, serotype, cluster structure (ha/ntnh), localisation (chromosome/plasmid/phage), carrier identification; technical QC report for the bioinformatician.</li></ul><hr>' +
     av('dev', 'dev', 'none') + '<hr>' +
     '<h2>🎯 Markers: Toxin, Serotypes, Cluster, Localisation</h2>' +
@@ -3425,7 +3425,7 @@
     tbl(['Form', 'Source / Mechanism', 'Role of Genomics'], [
       ['<strong>Foodborne</strong>', 'Home preserves, dried/smoked fish, mushrooms — hermetically sealed products without oxygen access', 'bont detection in the product sample and in the patient; serotyping for source tracing'],
       ['<strong>Infant</strong>', 'Intestinal colonisation by spores (the classic factor — honey before 1 year of age); toxin is synthesised in situ', 'Confirmation of the toxigenic strain in the infant\'s stool'],
-      ['<strong>Wound</strong>', 'Wound contamination by spores, including in people who inject drugs', 'bont detection from wound material'],
+      ['<strong>Wound</strong>', 'Wound contamination by spores, including in people who inject drugs', 'bont detection in sequencing data'],
       ['<strong>Iatrogenic</strong>', 'Overdose of therapeutic/cosmetic BoNT', 'Differentiation from infectious botulism'],
       ['<strong>Inhalational</strong>', 'Potential biothreat — CDC category A', 'Detection within biosafety and sanitary surveillance']
     ]) +
@@ -3458,7 +3458,7 @@
     '<ul><li><strong>Antitoxin works only in the first hours</strong> — BAT neutralises only circulating toxin, so every hour of delay in laboratory confirmation worsens the prognosis. On-site ONT sequencing could potentially cut the time from sample to genomic answer from days to hours (research direction, RUO).</li>' +
     '<li><strong>Home preserves — a persistent risk in Russia and Eastern Europe</strong> — dried and smoked fish (type E), mushrooms and vegetable preserves remain classic sources of foodborne botulism; hermetic packaging without oxygen creates ideal conditions for spores. Rapid typing matters for outbreak tracing by food-safety authorities.</li>' +
     '<li><strong>Infant botulism and honey</strong> — the most frequent form of botulism in a number of countries; honey is not recommended for children under one year. Confirming the toxigenic strain in the infant\'s stool speeds up diagnosis with a non-specific picture (hypotonia, weak cry, constipation).</li>' +
-    '<li><strong>Wound botulism in people who inject drugs</strong> — a persistent source of outbreaks in Europe and North America requiring rapid detection from wound material.</li>' +
+    '<li><strong>Wound botulism in people who inject drugs</strong> — a persistent source of outbreaks in Europe and North America requiring rapid bont detection in sequencing data.</li>' +
     '<li><strong>"Poison-medicine"</strong> — type A BoNT (Botox and analogues) is the highest-grossing biopharmaceutical in the world; the dual nature of the toxin (poison, medicine, potential bioweapon — CDC category A) makes diagnostics and toxigenicity control a clinical, sanitary and defence task alike.</li>' +
     '<li><strong>Horizontal transfer as a threat</strong> — the discovery of bont in <em>C. baratii</em> and <em>C. butyricum</em> shows that toxigenicity is not tied to a species; monitoring cluster localisation (plasmid/phage) is a forecast of threat evolution.</li></ul>' +
     '<blockquote><p>⚠️ <strong>Dual use.</strong> This page and the pipeline have a strictly medical-diagnostic and defensive purpose (biosafety, food control). The pipeline solves only detection and typing tasks and contains no protocols for producing or cultivating the toxin.</p></blockquote><hr>' +
@@ -3478,7 +3478,7 @@
     '<p><em><strong>Paeniclostridium sordellii</strong></em> (formerly <em>Clostridium sordellii</em>) is the agent of <strong>toxic shock after childbirth and uterine medical interventions</strong> (including medical abortion). The clinical portrait is specific and differs from sepsis: <strong>shock without fever</strong>, refractory hypotension, marked <strong>haemoconcentration</strong> (haematocrit up to 60–70%), <strong>leukaemoid reaction</strong> (leukocytes 40–80 thousand), cavitary effusions. Death occurs within <strong>2–6 days</strong>; lethality of the TSS form in published series is <strong>70–100%</strong>. The cause is the lethal toxin <strong>TcsL</strong> from the family of large clostridial glucosylating toxins (a relative of TcdB of <em>C. difficile</em>): it glucosylates small GTPases (Rac, Ras subfamily) → collapse of the endothelial cytoskeleton → <strong>total capillary leak</strong>. Additional arsenal: the haemorrhagic toxin <strong>TcsH</strong> and neuraminidase <strong>NanS</strong> (a promising target for inhibitors).</p>' +
     '<p><em><strong>Clostridium septicum</strong></em> is the agent of <strong>atraumatic (spontaneous) gas gangrene</strong> and an important clinical marker: <em>C. septicum</em> bacteraemia often points to <strong>occult colon cancer or neutropenia</strong> (the bacterium penetrates through a defect of the intestinal wall and seeds muscle). Its alpha-toxin (gene <strong>csa</strong>) is <strong>pore-forming</strong>, related to aerolysin, and NOT a phospholipase C as in <em>C. perfringens</em>. Lethality of spontaneous gangrene is higher than that of traumatic gangrene.</p>' +
     '<p>From nanopore sequencing data our pipeline performs <strong>direct detection of the toxin genes tcsL/tcsH</strong> (<em>P. sordellii</em>) and <strong>csa</strong> (<em>C. septicum</em>) together with <strong>species identification</strong> (16S rRNA and species-specific markers) and differentiation from <em>C. perfringens</em> and other clostridia — a genomic answer for the intensivist, obstetrician and surgeon in hours, not days.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: blood, lesion tissue, uterine aspirate. Optimal: rapid library preparation and a <strong>Flongle</strong> run for the on-site scenario (Edge).</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Optimal: rapid library preparation and a <strong>Flongle</strong> run for the on-site scenario (Edge).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — species identification, toxin gene profile, clostridial differential series; technical QC report for the bioinformatician.</li></ul><hr>' +
     av('dev', 'dev', 'none') + '<hr>' +
     '<h2>🎯 Markers: Toxins, Identification, Differentiation</h2>' +
@@ -3548,7 +3548,7 @@
     '<ul><li><strong>🧪 Genomic QC of the therapeutic strain</strong> — confirmation of the absence of the α-toxin gene and unwanted insertions; a strain passport from complete assembly: long reads resolve the repeats and plasmids critical for clostridial genomes.</li>' +
     '<li><strong>📍 Biodistribution monitoring</strong> — detection of <em>C. novyi-NT</em> DNA in tumour biopsies and in blood (metagenomics and targeted panels): confirmation that germination occurs precisely in the tumour and not in normal tissues.</li>' +
     '<li><strong>🔗 Oncogenomic context</strong> — prospectively, integration with our oncology pipelines: the tumour mutational landscape as a background for interpreting the response to bacteriotherapy.</li></ul>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: culture of the therapeutic strain, tumour biopsies, blood samples.</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry).</li>' +
     '<li><strong>📤 Output:</strong> Strain genomic passport report (complete assembly, α-toxin locus status, plasmids); biodistribution report (fraction of <em>C. novyi-NT</em> reads per sample); technical QC report for the bioinformatician.</li></ul><hr>' +
     av('dev', 'dev', 'none') + '<hr>' +
     '<h2>🎯 Markers: Genomic Passport and Biodistribution</h2>' +
@@ -3609,7 +3609,7 @@
     '<h2>🧬 Pipeline Description</h2>' +
     '<p><em>Clostridium chauvoei</em> is a Gram-positive anaerobic spore-forming rod, the agent of <strong>blackleg (emphysematous carbuncle)</strong> — a fulminant necrotising infection of cattle. The outdated name of the disease — "symptomatic anthrax" — <strong>must not mislead: blackleg has nothing to do with true anthrax (<em>Bacillus anthracis</em>)</strong>, yet the clinical picture of sudden death requires ruling anthrax out first. Spores persist in soil for years; mainly <strong>young cattle aged 6 months to 2 years</strong> are affected — typically well-fed young bulls on pasture. Spores penetrate the muscles (including via microtraumas), where under anaerobic conditions they germinate and cause <strong>crepitant myositis</strong>: gas in the muscles, lameness, high fever, swelling and crackling of the affected area. The disease is lightning-fast — <strong>the animal is often found already dead</strong>, without warning signs.</p>' +
     '<p>From nanopore sequencing data our pipeline performs <strong>species identification</strong> (16S rRNA + species-specific markers) with differentiation from the closest relative <em>C. septicum</em> (with which <em>C. chauvoei</em> is easily confused; see our page <a href="/sordellii/">P. sordellii and C. septicum</a>), <strong>detection of the main virulence factor cctA</strong> and — the key task for the veterinary service — <strong>molecular exclusion of anthrax</strong> (<em>B. anthracis</em>: pagA/cap markers). In sudden cattle death the carcass must not be opened until anthrax is excluded: a rapid on-site answer decides whether to declare quarantine. Additionally the pipeline builds a <strong>molecular-epidemiological picture of the outbreak</strong> (outbreak map).</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: muscle tissue from the affected area, exudate, impression smear. Optimal: rapid library preparation and a <strong>Flongle</strong> run in a regional veterinary laboratory (Edge).</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Optimal: rapid library preparation and a <strong>Flongle</strong> run in a regional veterinary laboratory (Edge).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — species identification, cctA detection, the <em>B. anthracis</em> exclusion result, epidemiological typing of the outbreak; technical QC report for the bioinformatician.</li></ul><hr>' +
     av('dev', 'dev', 'none') + '<hr>' +
     '<h2>🎯 Markers: Virulence, Identification, Anthrax Exclusion</h2>' +
@@ -3756,7 +3756,7 @@
     '<h2>🧬 Pipeline Description</h2>' +
     '<p>Acute respiratory viral infections (ARVI) are caused by dozens of different viruses with clinically indistinguishable presentations. Rapid accurate pathogen identification is critical for three clinical tasks: <strong>antiviral therapy prescription</strong> (oseltamivir for influenza, nirmatrelvir for COVID-19), <strong>infection control</strong> (RSV patient isolation in paediatrics), and <strong>epidemiological surveillance</strong> (monitoring circulating influenza strains).</p>' +
     '<p>Our pipeline uses <strong>metagenomic nanopore sequencing (mNGS)</strong>: the sample (nasopharyngeal swab, BAL) is sequenced without prior knowledge of the pathogen — all viruses are detected simultaneously. For detected influenza A/B, subtype and antiviral resistance profile are additionally determined.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1). Material: nasopharyngeal swab / nasopharyngeal aspirate / BAL.</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report with identified pathogens, relative abundance, and (for influenza) antiviral resistance profile.</li></ul><hr>' +
     '<h2>🧭 Baltimore Classes as a Map of ARI</h2>' +
     '<p>The Baltimore classification divides viruses into seven classes by genome type and mRNA synthesis strategy. Respiratory viruses are scattered across several classes at once — and metagenomic screening sees them all <strong>simultaneously, with a single method</strong>, because it works with nucleic acid directly: the sequencer does not care which replication strategy a virus uses. This is exactly what distinguishes mNGS from PCR panels, where each genome class requires its own amplification scheme.</p>' +
@@ -3791,7 +3791,7 @@
     '<p>The Flongle adapter yields roughly <strong>1 Gb per run</strong> — an order of magnitude less than a full R9.4.1/R10.4.1 cell. For viral metagenomics this is usually sufficient (viral genomes are small), but the protocol must be tuned:</p>' +
     '<ul><li><strong>Reverse transcription</strong> — all target pathogens are RNA viruses; the library is prepared via an RT step (e.g. Ligation Sequencing Kit with cDNA), which adds 1–2 hours to the protocol.</li>' +
     '<li><strong>Adaptive sampling (Read Until)</strong> — on-the-fly rejection of human reads raises the viral fraction 3–10×; at typical viral loads (Ct &lt; 30) this is enough for full genomes of influenza (~13.5 kb) or RSV (~15 kb).</li>' +
-    '<li><strong>Host depletion</strong> — saponin treatment of the sample before extraction removes 90–99% of human material.</li>' +
+    '<li><strong>Host depletion</strong> — saponin treatment before extraction reduces the fraction of human reads in the resulting sequencing data.</li>' +
     '<li><strong>Sensitivity threshold</strong> — reliable detection and subtyping require the virus at ≥ 0.1% of reads (roughly Ct ≤ 30–32); a negative result does not rule out a low-titer infection.</li>' +
     '<li><strong>Multiplexing</strong> — 2–4 barcoded samples per Flongle keeps per-sample cost at a few thousand rubles.</li></ul>' +
     '<p><em>As flow-cell output and ONT chemistry accuracy improve, the same pipelines move to deeper coverage unchanged — sensitivity thresholds are set by run configuration, not hard-coded.</em></p><hr>' +
@@ -3831,7 +3831,7 @@
     '<p style="font-size:1.2em;color:#555">Research metagenomic identification of bacterial pathogens of pneumonia and ARI with AMR profile (RUO)</p></div><hr>' +
     '<h2>🧬 Pipeline Description</h2>' +
     '<p>Bacterial respiratory infections require accurate identification of the causative agent and its antibiotic susceptibility profile for rational empirical therapy. Our pipeline uses metagenomic nanopore sequencing to simultaneously identify the pathogen and determine its AMR profile.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling. Material: sputum, nasopharyngeal swab, BAL, blood culture.</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling.</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report with identified pathogens and antibiotic susceptibility profile.</li></ul><hr>' +
     av('dev', 'dev', 'none') + '<hr>' +
     '<h2>🦠 Detectable Pathogens</h2>' +
@@ -3898,7 +3898,7 @@
     '<h2>🧬 Pipeline Description</h2>' +
     '<p><em>Staphylococcus aureus</em> — a Gram-positive coccus forming characteristic grape-like clusters. Leading causative agent of a broad spectrum of infections: from skin and soft tissue (furuncles, abscesses) to life-threatening — <strong>bacteraemia, infective endocarditis, osteomyelitis, VAP</strong>. WHO has listed MRSA as a priority AMR pathogen (high priority category).</p>' +
     '<p>The key clinical question for any S. aureus: <strong>MRSA or MSSA</strong>. The answer determines the entire treatment strategy. Our pipeline provides a complete genomic answer: mecA/mecC status, full AMR profile across all antibiotic classes, virulence factors (PVL, TSST-1, biofilm), and molecular strain type.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1). Material: blood, pus, sputum, biopsy, wound swab.</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — MRSA/MSSA status, full AMR profile, key virulence factors, SCCmec type; QC report for bioinformatician.</li></ul><hr>' +
     av('dev', 'dev', '🟢 <strong>Available</strong> — per isolate: capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a>') + '<hr>' +
     '<h2>🎯 Resistance Genes and Clinical Phenotypes</h2>' +
@@ -3999,7 +3999,7 @@
     '<p style="font-size:1.2em;color:#555">Nanopore sequencing for plant protection — P. infestans, Fusarium, Botrytis and others. Right in the field.</p></div><hr>' +
     '<h2>🧬 Pipeline Description</h2>' +
     '<p>Plant diseases caused by oomycetes (Phytophthora), fungi (Fusarium, Botrytis, Alternaria) and bacteria (Pseudomonas, Pectobacterium) cause enormous economic losses in agriculture. Our pipeline provides rapid identification of plant pathogens and their fungicide resistance profile directly in the field — from sample collection to result in hours.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data from ITS amplicon sequencing (ITS1/ITS2) or whole-metagenome. Material: infected leaf, root, fruit tissue.</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data from ITS amplicon sequencing (ITS1/ITS2) or whole-metagenome.</li>' +
     '<li><strong>📤 Output:</strong> RUO report for the agronomist with identified pathogens, fungicide resistance profile.</li></ul><hr>' +
     av('dev', 'dev', 'none') + '<hr>' +
     '<h2>🌿 Detectable Plant Pathogens</h2>' +
@@ -4060,7 +4060,7 @@
     '<h2>🧬 Pipeline Description</h2>' +
     '<p><strong>Forensic DNA Phenotyping (FDP)</strong> is a branch of forensic genomics that generates an appearance description of an unknown individual from biological traces (blood, saliva, hair root, epithelium) — without a DNA profile in a database.</p>' +
     '<p>Unlike traditional DNA profiling (STR analysis for database comparison), FDP <strong>creates a description from nothing</strong>: the investigator receives a probabilistic phenotypic portrait even with no suspects present. Our pipeline, running on OnSiteSeq Edge, performs analysis on-site or in a mobile laboratory without transmitting genetic data to the cloud.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP). Material: blood, saliva, hair root, epithelium from objects.</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP).</li>' +
     '<li><strong>📤 Output:</strong> PDF/HTML report for the investigator — probabilistic phenotypic portrait with confidence intervals for each characteristic; technical QC report with marker coverage data.</li></ul><hr>' +
     av('dev', 'dev', 'none') + '<hr>' +
     '<h2>🔍 Determinable Characteristics</h2>' +
@@ -6682,7 +6682,7 @@
     '<h2>🧬 流程说明</h2>' +
     '<p><strong>乙型肝炎病毒 (HBV)</strong> 是一种嗜肝 DNA 病毒,基因组为部分双链 DNA(约 3.2 kb)。慢性乙型肝炎是全球肝硬化和肝细胞癌 (HCC) 的首要病因:据世界卫生组织估计,全球约有 2.54 亿 HBV 感染者,其中约三分之一在中国。现代核苷(酸)类似物(恩替卡韦、替诺福韦)具有较高的耐药屏障,但亚洲有数百万患者曾长期服用拉米夫定和阿德福韦——体内已积累耐药突变。</p>' +
     '<p>我们的流程基于纳米孔测序数据确定<strong>病毒基因型 (A–J)</strong>、<strong>逆转录酶(聚合酶)耐药谱</strong>、导致 HBeAg 阴性病程的 preC/BCP 突变,以及 HBsAg 逃逸突变——为治疗方案的选择与调整提供完整的病毒基因组档案。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:血浆/血清。最佳方案:<em>pol</em> 与 preS/S 扩增子测序<strong>或</strong>全基因组覆盖的靶向富集。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。最佳方案:<em>pol</em> 与 preS/S 扩增子测序<strong>或</strong>全基因组覆盖的靶向富集。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — HBV 基因型、核苷(酸)类似物敏感性谱、preC/BCP 与 HBsAg 逃逸状态。</li></ul><hr>' +
     '<h2>🧭 巴尔的摩分类:VII — 双链DNA-逆转录(副逆转录病毒)</h2>' +
     '<p>VII 类为副逆转录病毒:基因组是 DNA,但复制需经逆转录 —— 与 VI 类逆转录病毒恰好"镜像"相反。HBV 病毒颗粒中包装的是部分双链环状 DNA(rcDNA,约 3.2 kb),进入肝细胞核后被修复为共价闭合环状 DNA(<strong>cccDNA</strong>)—— cccDNA 正是慢性化的储库,现有核苷(酸)类似物无法将其清除。以 cccDNA 为模板转录出前基因组 RNA(<strong>pgRNA</strong>),病毒聚合酶(<em>pol</em> 基因)在装配新颗粒时将其逆转录回 DNA。因此 HBV 的耐药突变就是 <em>pol</em> 基因 rt 结构域的突变:经典的 YMDD 替换 <strong>rtM204V</strong> 改变逆转录酶的催化基序,使拉米夫定失效(见下方突变表)。</p>' +
@@ -6820,7 +6820,7 @@
     '<h2>🧬 流程说明</h2>' +
     '<p><em>幽门螺杆菌 (Helicobacter pylori)</em> 是一种定植于胃黏膜的革兰阴性细菌 — 慢性胃炎和消化性溃疡的首要病因,也是胃癌的危险因素(IARC 1 类致癌物)。根除成功率直接取决于菌株的敏感性 — 尤其是对克拉霉素和左氧氟沙星的敏感性。</p>' +
     '<p>我们的流程基于纳米孔测序数据,直接从活检样本中确定完整的耐药谱和关键毒力因子(<em>cagA</em>、<em>vacA</em>),无需培养 — 幽门螺杆菌生长缓慢且培养条件苛刻,传统细菌学方法需要 7–14 天。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别(R10.4.1 化学体系,Dorado SUP)后的原始 <code>FASTQ</code> 数据。样本:胃窦或胃体活检组织。最佳方案:<em>23S rRNA</em> 与 <em>gyrA</em> 位点扩增子测序<strong>或</strong>培养物/富集样本的全基因组测序 (WGS)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别(R10.4.1 化学体系,Dorado SUP)后的原始 <code>FASTQ</code> 数据。最佳方案:<em>23S rRNA</em> 与 <em>gyrA</em> 位点扩增子测序<strong>或</strong>全基因组测序 (WGS)。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告,包含根除方案的敏感性谱和毒力因子状态;面向生物信息分析师的质控报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -6973,7 +6973,7 @@
     '<p><strong>高毒力肺炎克雷伯菌 (hvKP)</strong> 是肺炎克雷伯菌的一种变异型,可在免疫功能正常的患者中引起原发性化脓性肝脓肿并发生转移性播散(眼内炎、脑膜炎、肺及软组织脓肿)。其特征为荚膜血清型 <strong>K1/K2</strong>、优势序列型 <strong>ST23</strong> 以及高黏液表型(拉丝试验阳性)。关键危险因素是糖尿病。</p>' +
     '<p>毒力由大型 <strong>pLVPK 型质粒</strong>(约 200 kb)决定:其标志物包括荚膜调控因子 <strong>rmpA/rmpA2</strong>、气杆菌素位点(<strong>iucA/iutA</strong> — hvKP 最具特异性的标志物)、沙门菌素 <strong>iroB</strong> 和代谢标志物 <strong>peg-344</strong>。该质粒富含重复序列与插入序列元件,短读长无法完整组装 — 这正是纳米孔测序的核心优势:长读长可解析毒力与耐药质粒的完整结构,实现混合/T2T 组装,并同时获得 MLST、荚膜分型 (wzi、Kaptive) 和耐药组。</p>' +
     '<p>我们的流程回答感染控制的核心问题:<strong>高毒力与碳青霉烯耐药性的汇聚</strong>。中国医院中高致死率的 ST11 CR-hvKP (blaKPC-2) 暴发表明,追踪此类汇聚型菌株是优先任务。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:培养物、腹水/穿刺液、血液。最佳方案:分离株全基因组测序或靶向/宏基因组富集。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。最佳方案:分离株全基因组测序或靶向/宏基因组富集。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — hvKP/cKP 判定、荚膜血清型与 wzi 等位基因、ST (MLST)、pLVPK 质粒毒力标志物谱、耐药组及汇聚风险评估。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -7034,7 +7034,7 @@
     '<p><strong>大别班达病毒 (Dabie bandavirus)</strong>(旧称 SFTS 病毒,SFTSV)是白纤病毒科 (<em>Phenuiviridae</em>,布尼亚病毒目 <em>Bunyavirales</em>) 的一种分节段有囊膜病毒,为发热伴血小板减少综合征的病原体。基因组由三条负链/双义单链 RNA 节段组成:<strong>L</strong>(约 6.3 kb,RNA 依赖的 RNA 聚合酶 RdRp)、<strong>M</strong>(约 3.3 kb,糖蛋白 Gn/Gc — 中和抗体的主要靶标)和 <strong>S</strong>(约 1.7 kb,核蛋白 N 和非结构蛋白 NSs — 干扰素应答拮抗剂,以双义方向编码)。病毒主要由长角血蜱 (<em>Haemaphysalis longicornis</em>) 传播;疫源地位于中国东部和中部(河南、山东、安徽、湖北、江苏等省)以及日本和韩国。</p>' +
     '<p>临床表现为发热、血小板减少、白细胞减少、胃肠道症状、出血和多器官功能障碍;不同观察系列的病死率可达 10–30%。已有通过接触患者血液和分泌物发生人际传播的报道(包括医务人员和家庭成员)。目前无特异性治疗和获批疫苗;利巴韦林无效,法匹拉韦曾在日本进行研究。</p>' +
     '<p>疾病急性期病毒载量高,病毒可通过直接测序可靠检出:在中国广泛应用的临床宏基因组测序 (mNGS) 最常为不明原因发热带来 SFTS 诊断。我们的流程 (RUO) 实现了<strong>面向流行区现场研究的纳米孔 mNGS</strong>:长读长几乎可以完整覆盖整个节段,不仅能鉴定病毒,还能进行 L/M/S 节段分析、系统发育分析及谱系间节段重配追踪,并将 SFTS 与其他出血热和立克次体病相鉴别。配备 Flongle 测序芯片的 Nanoporus 测序仪可快速给出结果,适合在流行区现场开展研究。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:急性期血浆/血清或全血。最佳方案:去除核糖体 RNA/宿主背景的宏基因组测序<strong>或</strong>针对 L/M/S 节段的靶向富集。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。最佳方案:去除核糖体 RNA/宿主背景的宏基因组测序<strong>或</strong>针对 L/M/S 节段的靶向富集。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — 大别班达病毒鉴定、L/M/S 节段覆盖度与一致序列、遗传谱系与重配迹象,以及与其他发热病原体的鉴别。</li></ul><hr>' +
     '<h2>🧭 巴尔的摩分类:V — 负链ssRNA(负义单链RNA)</h2>' +
     '<p>与流感病毒一样,SFTSV 属于 V 类:基因组为负链单链RNA,无法直接翻译,因此病毒自带 RdRp 进入细胞,合成(+)链 mRNA。基因组分为<strong>三个节段</strong>:<strong>L</strong> 编码 RdRp 本身,<strong>M</strong> 编码囊膜糖蛋白 Gn/Gc,<strong>S</strong> 编码核衣壳蛋白 N。一个教科书式的细节:布尼亚病毒的 S 节段采用<strong>双义(ambisense)</strong>策略 —— N 蛋白由病毒(−)链编码,而非结构蛋白 NSs 以相反的(+)方向编码,即翻译两种蛋白需要两种极性的 RNA。与流感一样,分节段特性为重配打开了大门 —— 不同谱系之间交换 L/M/S 节段,流程正是通过节段系统发育的不一致性来追踪这一现象。</p>' +
@@ -7110,7 +7110,7 @@
     '<p>该种包含多个致病型:水稻致病型 (<em>Oryza</em>) 和 <em>Triticum</em> 致病型 — "小麦瘟病" (wheat blast) 的病原,最早出现于南美洲,后传入孟加拉国 (2016) 和非洲。致病型的鉴别对检疫防控至关重要。</p>' +
     '<p>病原群体进化极快:抗病水稻品种(携带 <strong>Pi</strong> 基因)几年内就会被"突破"。因此需要在田间持续监测生理小种和效应蛋白谱。无毒基因(<strong>Avr</strong> 效应蛋白:<em>Avr-Pita</em>、<em>Avr-Pik</em>、<em>Avr-Piz-t</em>、<em>Avr-Pii</em> 等)决定哪些 Pi 基因对当地小种仍然有效。效应蛋白基因常位于亚端粒区,处于重复序列与转座子之中 — 短读长难以解析,而 <strong>ONT 长读长可实现这些位点的完整组装与定相</strong>。</p>' +
     '<p>我们的流程对感病水稻叶片和节部直接在田间(Flongle 芯片)进行<strong>宏基因组与靶向纳米孔测序</strong>。数小时内,农艺师即可获得病原的种与致病型鉴定、<strong>Avr 效应蛋白谱</strong>(抗病品种选择建议)、<strong>杀菌剂敏感性谱</strong>(杀菌剂方案建议)以及病原谱系迁移监测数据。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:感病水稻叶片与节部、组织匀浆。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。</li>' +
     '<li><strong>📤 输出:</strong> 面向农艺师的仅供研究使用 (RUO) HTML 报告 — 病原的种与致病型、Avr 效应蛋白谱、杀菌剂敏感性。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -7211,7 +7211,7 @@
     '<p>地中海贫血的诊断历来是割裂的:α-缺失用 gap-PCR 检测,缺失与重复用 MLPA,<em>HBB</em> 点突变用 Sanger 测序。根源在于该位点本身的遗传学特点:<strong>α-地中海贫血</strong>以<strong>大片段缺失</strong>为主(--SEA、-α3.7、-α4.2、--MED、--THAI 等),且 <em>HBA</em> 簇含有高度同源的重复序列和假基因,短读长 NGS 原则上无法解析该区域。<strong>β-地中海贫血</strong>则以 <em>HBB</em> 点突变为主 — 在中国最常见的是 CD41-42 (-TTCT)、IVS-II-654 (C&gt;T)、CD17 (A&gt;T)、-28 (A&gt;G) 和 CD71-72。</p>' +
     '<p><strong>Oxford Nanopore 长读长</strong>用一项检测解决问题 — 针对 <em>HBA/HBB</em> 位点的 LR-PCR 扩增子或靶向富集 / adaptive sampling 可以:(1) 直接检出大片段缺失并确定精确断裂点;(2) 解析 <em>HBA1/HBA2</em> 同源性;(3) 对突变进行定相 (cis/trans);(4) 同时检出 <em>HBB</em> 点变异。已发表研究显示 ONT 方法与 gap-PCR/MLPA/Sanger 组合完全一致 — 用一项检测替代 3–4 项独立检测。</p>' +
     '<p>我们的流程输出统一的基因组档案:α-缺失与非缺失型变异、<em>HBB</em> 突变、单倍型定相以及面向遗传咨询的现成解读。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:血液基因组 DNA(包括用于产前诊断的绒毛膜绒毛/羊水)。最佳方案:<em>HBA</em> 与 <em>HBB</em> 位点长读长扩增子 (LR-PCR)<strong>或</strong>靶向富集 / adaptive sampling。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。最佳方案:<em>HBA</em> 与 <em>HBB</em> 位点长读长扩增子 (LR-PCR)<strong>或</strong>靶向富集 / adaptive sampling。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — α 与 β 位点基因型(缺失、点变异、定相)、携带状态与夫妇风险解读、产前/植入前 (PGT-M) 遗传学研究数据。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -7284,7 +7284,7 @@
     '<h2>🧬 流程说明</h2>' +
     '<p><strong>产气荚膜梭菌</strong>是一种厌氧产孢细菌,与气性坏疽、食物中毒及坏死性肠炎相关。研究级基因组分析用于描述分离株的毒素基因组成和耐药机制。</p>' +
     '<p>流程进行 de novo 基因组组装,通过锁定面板的 ANI 鉴定菌种,执行 MLST 并搜索获得性耐药基因。对于产气荚膜梭菌,还直接从测序读段测量七个毒素基因:报告给出每个 CDS 的深度和完整度,而不只是组装中的命中。</p>' +
-    '<ul><li><strong>📥 输入:</strong> <strong>单一分离株</strong>或单一病原阳性血培养的纳米孔 <code>FASTQ</code>;建议高精度碱基识别。不支持直接伤口、粪便及其他混合临床样本。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 单一病原单一样本的纳米孔 <code>FASTQ</code>;建议高精度碱基识别。不支持含多种病原的混合数据。</li>' +
     '<li><strong>📤 输出:</strong> <code>summary.json</code>、仅供研究使用 (RUO) 的 HTML 报告和技术 QC 报告。不给出 S/I/R 类别或治疗方案。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -7355,7 +7355,7 @@
     '<h2>🧬 流程说明</h2>' +
     '<p><em>肉毒梭菌</em>(Clostridium botulinum)是一种厌氧产孢杆菌,产生<strong>肉毒神经毒素 (BoNT) — 已知毒性最强的物质</strong>:对人的致死剂量估计约为 1–2 纳克/公斤。BoNT 是一种蛋白酶,可切割神经末梢 <strong>SNARE 复合体</strong>的蛋白,阻断神经肌肉接头处乙酰胆碱的释放。临床上表现为<strong>下行性对称性弛缓性麻痹</strong>:复视与上睑下垂 → 吞咽困难与构音障碍 → 呼吸肌麻痹与呼吸衰竭。解毒剂——七价肉毒抗毒素 (BAT)——只能中和循环中的毒素,<strong>仅在早期给药时有效</strong>:已内化毒素的神经元需数周才能恢复。因此,实验室确诊的速度直接决定预后。</p>' +
     '<p>我们的流程基于纳米孔测序数据,执行 <strong>bont 基因直接检测</strong>、根据毒素作用靶点进行<strong>血清分型 (A–G)</strong>、<strong>毒素基因簇分析</strong>(<em>ntnh</em> 与 <em>ha</em> 基因——“前体毒素复合体”)以及<strong>基因簇定位</strong>——染色体、质粒或前噬菌体。ONT 长读长在此具有根本优势:可解析基因簇结构及其水平转移的流行病学。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:可疑食品残留、呕吐物、粪便、血清、伤口材料。最佳方案:快速建库并在 <strong>Flongle</strong> 上运行,适用于现场/实验室快速检测场景 (Edge)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。最佳方案:快速建库并在 <strong>Flongle</strong> 上运行,适用于现场/实验室快速检测场景 (Edge)。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — bont 检测、血清型、基因簇结构 (ha/ntnh)、定位(染色体/质粒/噬菌体)、携带者鉴定;面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -7394,7 +7394,7 @@
     tbl(['类型', '来源/机制', '基因组学的作用'], [
       ['<strong>食源性</strong>', '家庭罐头、风干/熏制鱼、蘑菇——无氧密封食品', '在食品样本和患者样本中检测 bont;血清分型用于溯源'],
       ['<strong>婴儿型</strong>', '孢子在肠道定植(经典因素——1 岁前食用蜂蜜);毒素原位合成', '确认婴儿粪便中的产毒菌株'],
-      ['<strong>创伤型</strong>', '伤口被孢子污染,包括注射吸毒者', '从伤口材料中检测 bont'],
+      ['<strong>创伤型</strong>', '伤口被孢子污染,包括注射吸毒者', '在测序数据中检测 bont'],
       ['<strong>医源性</strong>', '治疗/美容用 BoNT 过量', '与感染性肉毒中毒鉴别'],
       ['<strong>吸入性</strong>', '潜在生物威胁——CDC A 类', '生物安全与卫生监督框架内的检测']
     ]) +
@@ -7427,7 +7427,7 @@
     '<ul><li><strong>抗毒素仅在最初几小时有效</strong> — BAT 只能中和循环中的毒素,实验室确诊每延迟一小时,预后就更差。现场 ONT 测序有望把从样本到基因组学答案的时间从数天缩短到数小时(研究方向,RUO)。</li>' +
     '<li><strong>家庭罐头——俄罗斯和东欧的持续风险</strong> — 风干与熏制鱼(E 型)、蘑菇和蔬菜罐头仍是食源性肉毒中毒的经典来源;无氧密封包装为孢子创造了理想条件。快速分型对食品监管机构的暴发溯源同样重要。</li>' +
     '<li><strong>婴儿肉毒中毒与蜂蜜</strong> — 在一些国家是最常见的肉毒中毒类型;不建议一岁内婴儿食用蜂蜜。确认婴儿粪便中的产毒菌株,可在非典型表现(肌张力低下、哭声微弱、便秘)时加速诊断。</li>' +
-    '<li><strong>注射吸毒者的创伤型肉毒中毒</strong> — 欧洲和北美暴发的持续来源,需要从伤口材料中快速检测。</li>' +
+    '<li><strong>注射吸毒者的创伤型肉毒中毒</strong> — 欧洲和北美暴发的持续来源,需要在测序数据中快速检测 bont。</li>' +
     '<li><strong>“毒药-良药”</strong> — A 型 BoNT(保妥适及类似物)是全球最畅销的生物制药;毒素的双重属性(毒药、药物、潜在生物武器——CDC A 类)使诊断与产毒能力监控同时成为临床、卫生和国防任务。</li>' +
     '<li><strong>水平转移作为威胁</strong> — 在 <em>C. baratii</em> 和 <em>C. butyricum</em> 中发现 bont 表明产毒能力并不绑定于物种;监测基因簇定位(质粒/噬菌体)即是对威胁演化的预测。</li></ul>' +
     '<blockquote><p>⚠️ <strong>双重用途。</strong>本页面与流程仅用于严格的医学诊断和防御目的(生物安全、食品监管)。流程只解决检测与分型任务,不含任何毒素制备或培养方案。</p></blockquote><hr>' +
@@ -7447,7 +7447,7 @@
     '<p><em><strong>索氏帕埃尼梭菌</strong></em>(Paeniclostridium sordellii,旧称 <em>Clostridium sordellii</em>)是<strong>分娩及子宫医疗操作(包括药物流产)后中毒性休克</strong>的病原体。其临床特征特异、不同于普通脓毒症:<strong>无发热休克</strong>、难治性低血压、显著<strong>血液浓缩</strong>(血细胞比容升至 60–70%)、<strong>类白血病反应</strong>(白细胞 4–8 万)、浆膜腔积液。死亡发生在 <strong>2–6 天</strong>内,已发表病例系列中 TSS 型病死率达 <strong>70–100%</strong>。病因是致死性毒素 <strong>TcsL</strong>——大梭菌糖基化毒素家族成员(与 <em>C. difficile</em> 的 TcdB 同源):使小 GTP 酶(Rac、Ras 亚家族)糖基化 → 内皮细胞骨架崩塌 → <strong>全面毛细血管渗漏</strong>。其他武器:出血性毒素 <strong>TcsH</strong> 和神经氨酸酶 <strong>NanS</strong>(抑制剂的有前景靶点)。</p>' +
     '<p><em><strong>败血梭菌</strong></em>(Clostridium septicum)是<strong>非创伤性(自发性)气性坏疽</strong>的病原体,也是重要的临床标志物:<em>C. septicum</em> 菌血症常提示<strong>隐匿性结肠癌或中性粒细胞减少</strong>(细菌经肠壁缺损侵入并播种于肌肉)。其 α-毒素(基因 <strong>csa</strong>)为<strong>成孔毒素</strong>,与气溶素同源,而并非 <em>C. perfringens</em> 那样的磷脂酶 C。自发性坏疽的病死率高于创伤性坏疽。</p>' +
     '<p>我们的流程基于纳米孔测序数据,执行<strong>毒素基因 tcsL/tcsH</strong>(<em>P. sordellii</em>)与 <strong>csa</strong>(<em>C. septicum</em>)的<strong>直接检测</strong>,同时进行<strong>菌种鉴定</strong>(16S rRNA 与种特异性标志物)并与 <em>C. perfringens</em> 及其他梭菌鉴别——为重症、产科和外科医生提供以小时而非天计的基因组学答案。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:血液、病灶组织、子宫抽吸物。最佳方案:快速建库并在 <strong>Flongle</strong> 上运行,适用于现场分析场景 (Edge)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。最佳方案:快速建库并在 <strong>Flongle</strong> 上运行,适用于现场分析场景 (Edge)。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — 菌种鉴定、毒素基因谱、梭菌鉴别系列;面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -7522,7 +7522,7 @@
     '<ul><li><strong>🧪 治疗菌株基因组 QC</strong> — 确认 α-毒素基因缺失及无不良插入;以完整组装出具菌株护照:长读长可解析对梭菌基因组至关重要的重复序列和质粒。</li>' +
     '<li><strong>📍 生物分布监测</strong> — 在肿瘤活检组织和血液中检测 <em>C. novyi-NT</em> DNA(宏基因组学与靶向 panel):确认萌发确实发生在肿瘤而非正常组织。</li>' +
     '<li><strong>🔗 肿瘤基因组背景</strong> — 展望与我们肿瘤流程的联动:肿瘤突变景观作为解读细菌治疗应答的背景。</li></ul>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:治疗菌株培养物、肿瘤活检组织、血液样本。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。</li>' +
     '<li><strong>📤 输出:</strong> 菌株基因组护照报告(完整组装、α-毒素位点状态、质粒);生物分布报告(各样本中 <em>C. novyi-NT</em> 读长占比);面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -7588,7 +7588,7 @@
     '<h2>🧬 流程说明</h2>' +
     '<p><em>气肿疽梭菌</em>(Clostridium chauvoei)是一种革兰氏阳性厌氧产孢杆菌,是<strong>气肿疽(blackleg)</strong>——牛急性坏死性感染——的病原体。该病的旧称“类炭疽”<strong>不应引起误解:气肿疽与真正的炭疽(<em>Bacillus anthracis</em>)毫无关系</strong>,但猝死的临床表现要求首先排除炭疽。孢子可在土壤中存活多年;主要感染 <strong>6 月龄至 2 岁的青年牛</strong>——通常是牧场上膘情良好的小公牛。孢子侵入肌肉(包括经微创伤),在厌氧条件下萌发并引起<strong>捻发音性肌炎</strong>:肌肉产气、跛行、高热、患部肿胀与捻发音。病程闪电般迅速——<strong>动物常在无任何前兆时已被发现死亡</strong>。</p>' +
     '<p>我们的流程基于纳米孔测序数据,执行<strong>菌种鉴定</strong>(16S rRNA + 种特异性标志物),并与最近的近缘种 <em>C. septicum</em> 鉴别(两者极易混淆;参见我们的 <a href="/sordellii/">索氏帕埃尼梭菌与败血梭菌</a> 页面),<strong>检测主要毒力因子 cctA</strong>,以及——对兽医部门最关键的任务——<strong>分子学排除炭疽</strong>(<em>B. anthracis</em>:pagA/cap 标志物)。牛猝死时,排除炭疽之前不得剖检尸体:现场快速给出答案,决定是否宣布隔离。此外,流程还构建<strong>暴发的分子流行病学图景</strong>(疫点地图)。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:患部肌肉组织、渗出液、触片。最佳方案:快速建库,在地区兽医实验室用 <strong>Flongle</strong> 运行 (Edge)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。最佳方案:快速建库,在地区兽医实验室用 <strong>Flongle</strong> 运行 (Edge)。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — 菌种鉴定、cctA 检测、<em>B. anthracis</em> 排除结果、疫点流行病学分型;面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -7732,7 +7732,7 @@
     '<li><strong>70%</strong> 的女性接受高性能 HPV 检测筛查(35 岁和 45 岁时);</li>' +
     '<li><strong>90%</strong> 确诊疾病的女性获得治疗。</li></ul>' +
     '<p>第二支柱——"高性能 HPV 检测"——正是测序能够提供经典 qPCR 筛查所无法企及之处的领域。OnSiteSeq 由此叩开肿瘤学的大门。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1) 后的原始 <code>FASTQ</code> 数据。样本:宫颈拭子或自取阴道样本。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1) 后的原始 <code>FASTQ</code> 数据。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — HPV 基因型、整合状态、甲基化分流及风险类别(CIN2+ 风险:低 / 中 / 高);面向生物信息分析师的 QC 报告。</li></ul><hr>' +
     '<h2>🧭 巴尔的摩分类:I — 双链DNA</h2>' +
     '<p>I 类为双链DNA病毒:其基因组由细胞 RNA 聚合酶 II 转录为 mRNA,逻辑与宿主自身基因相同。HPV 携带小型环状双链DNA基因组(约 8 kb),在上皮细胞中通常以<strong>游离体</strong>形式维持 —— 即细胞核内自主的环状分子,不整合入染色体。临床转折点出现在<strong>整合</strong>之时:环状病毒 DNA 断裂(多在 <em>E2</em> 基因附近)并插入宿主基因组 —— 失去 E2 调控会解除对 <em>E6/E7</em> 癌基因的抑制,启动癌变。我们的流程正是通过"病毒–人源"嵌合读长检测这一"游离体 → 整合"转变(见下文"流程检测内容"部分),而基因组的 dsDNA 属性使纳米孔可直接读取天然 DNA —— 包括无需亚硫酸氢盐转化即可直接检测甲基化。</p>' +
@@ -7947,7 +7947,7 @@
     '<h2>🧬 流程说明</h2>' +
     '<p><em>艰难梭菌</em>(Clostridioides difficile,C. diff)是一种革兰氏阳性产孢厌氧菌,是抗生素相关性腹泻和假膜性结肠炎的首要病因。关键临床问题:<strong>产毒株还是非产毒株</strong>(是否携带 <em>tcdA/tcdB</em> 基因)?</p>' +
     '<p>我们的流程同时确定:毒素基因谱(tcdA/B/C + 高毒力菌株的 cdtA/B)、抗生素耐药谱,以及用于流行病学分类的 PCR 核糖体分型。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1) 后的原始 <code>FASTQ</code> 数据。样本:粪便培养物或富集培养物直接 WGS。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1) 后的原始 <code>FASTQ</code> 数据。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — 产毒状态、完整 AMR 谱、核糖体分型;面向生物信息分析师的 QC 报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -8012,7 +8012,7 @@
     '<h2>🧬 流程说明</h2>' +
     '<p><em>金黄色葡萄球菌</em>是一种形成特征性葡萄串状簇的革兰氏阳性球菌。是广谱感染的主要病原体:从皮肤软组织感染(疖、脓肿)到危及生命的<strong>菌血症、感染性心内膜炎、骨髓炎、呼吸机相关性肺炎 (VAP)</strong>。WHO 已将 MRSA 列为重点 AMR 病原体(高优先级类别)。</p>' +
     '<p>任何金黄色葡萄球菌的关键临床问题:<strong>MRSA 还是 MSSA</strong>。答案决定整个治疗策略。我们的流程给出完整的基因组学答案:mecA/mecC 状态、覆盖全部抗生素类别的完整 AMR 谱、毒力因子(PVL、TSST-1、生物膜)以及菌株分子分型。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1) 后的原始 <code>FASTQ</code> 数据。样本:血液、脓液、痰、活检组织、伤口拭子。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1) 后的原始 <code>FASTQ</code> 数据。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — MRSA/MSSA 状态、完整 AMR 谱、关键毒力因子、SCCmec 型别;面向生物信息分析师的 QC 报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -8120,7 +8120,7 @@
     '<h2>🧬 流程说明</h2>' +
     '<p><strong>流感病毒</strong>兼具高点突变率(抗原漂移)和共感染时交换整个基因组节段的能力——<strong>重配 (reassortment)</strong>,其后果是抗原转换和新大流行毒株的出现。仅靠亚型分型不够:8 个节段中每一个的来源都很重要。</p>' +
     '<p>流程执行流感全基因组分析:HA/NA 亚型分型、全部节段重建、重配株检测与抗病毒耐药谱分析。节段来源通过<strong>位点级图比对 (OnSiteSeq-PanG)</strong> 追踪:图编码了已知节段的历史,显示患者病毒由哪些"历史片段"组装而成。亚型分型与节段组装使用成熟的标准工具 (IRMA,CDC)。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1) 后的原始 <code>FASTQ</code> 数据。样本:鼻咽/口咽拭子、病毒培养物。最佳方案:全部 8 个节段的 WGS(多重 PCR)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1) 后的原始 <code>FASTQ</code> 数据。最佳方案:全部 8 个节段的 WGS(多重 PCR)。</li>' +
     '<li><strong>📤 输出:</strong> HTML 报告,含亚型(H1N1pdm09、H3N2、Victoria/Yamagata)、Nextclade 归属、重配节段信息与耐药谱。</li></ul><hr>' +
     '<h2>🧭 巴尔的摩分类:V — 负链ssRNA(负义单链RNA)</h2>' +
     '<p>V 类病毒的基因组为负链单链RNA:该链无法被细胞核糖体直接翻译,因此病毒首先合成互补的(+)链,再由此翻译蛋白。所需的酶 —— RNA 依赖的 RNA 聚合酶(RdRp)—— 由病毒颗粒自带:细胞中没有现成的。流感基因组分为 <strong>8 个独立的负链ssRNA 节段</strong>,正是这种分节段特性使<strong>重配</strong>成为可能 —— 当两个毒株同时感染一个细胞时整体交换节段,这是抗原转变和大流行变异株诞生的机制。因此流程逐一分析每个节段的来源(OnSiteSeq-PanG),而非只给出一个平均化的病毒亚型。</p>' +
@@ -8187,7 +8187,7 @@
     '<h2>🧬 流程说明</h2>' +
     '<p><em>恶性疟原虫</em>引起最严重形式的疟疾。近年来的最大威胁是<strong>青蒿素</strong>(一线治疗)部分耐药从东南亚向非洲扩散。对俄罗斯而言,疟疾是输入性感染:流程在此的任务是<strong>输入病例核实</strong>、虫种鉴定,以及在数小时内(而非转诊参考实验室)评估输入虫株的耐药性。</p>' +
     '<p>流程分析 WHO 验证的耐药标志物(<em>kelch13</em>、<em>pfcrt</em>、<em>pfmdr1</em>、<em>dhfr</em>、<em>dhps</em>、<em>plasmepsin2/3</em> 扩增)以及诊断基因 <em>hrp2/hrp3</em> 缺失。对高变位点,<strong>位点级图比对 (OnSiteSeq-PanG)</strong> 可降低参考偏倚;保守标志物用标准比对分析。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1) 后的原始 <code>FASTQ</code> 数据。样本:全血(经寄生虫 DNA 富集或目标位点扩增子富集)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1) 后的原始 <code>FASTQ</code> 数据。</li>' +
     '<li><strong>📤 输出:</strong> HTML 报告,含疟原虫虫种、药敏谱、<em>hrp2/hrp3</em> 状态与检出突变。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -8247,7 +8247,7 @@
     '<h2>🧬 流程说明</h2>' +
     '<p>急性呼吸道病毒感染 (ARVI) 由数十种临床表现几乎无法区分的病毒引起。快速准确的病原体鉴定对三项临床任务至关重要:<strong>抗病毒治疗处方</strong>(流感用奥司他韦,COVID-19 用奈玛特韦)、<strong>感染控制</strong>(儿科 RSV 患者隔离)和<strong>流行病学监测</strong>(流感流行毒株监测)。</p>' +
     '<p>我们的流程采用<strong>宏基因组纳米孔测序 (mNGS)</strong>:样本(鼻咽拭子、肺泡灌洗液)在事先不知病原体的情况下测序 — 同时检出所有病毒。对检出的甲/乙型流感,还会额外确定亚型与抗病毒耐药谱。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1) 后的原始 <code>FASTQ</code> 数据。样本:鼻咽拭子 / 鼻咽抽吸物 / 肺泡灌洗液 (BAL)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1) 后的原始 <code>FASTQ</code> 数据。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告,含检出的病原体、相对丰度,以及(针对流感)抗病毒耐药谱。</li></ul><hr>' +
     '<h2>🧭 作为急性呼吸道感染地图的巴尔的摩分类</h2>' +
     '<p>巴尔的摩分类法按基因组类型和 mRNA 合成策略将病毒分为七个类别。呼吸道病毒同时散布在多个类别中 —— 而宏基因组筛查能用<strong>同一种方法一次性</strong>看到它们全部,因为它直接作用于核酸:测序仪并不关心病毒采用哪种复制策略。这正是 mNGS 与 PCR 组合检测的区别所在 —— 后者每一类基因组都需要各自的扩增方案。</p>' +
@@ -8327,7 +8327,7 @@
     '<p style="font-size:1.2em;color:#555">肺炎与急性呼吸道感染细菌病原体的研究性宏基因组鉴定及 AMR 谱 (RUO)</p></div><hr>' +
     '<h2>🧬 流程说明</h2>' +
     '<p>细菌性呼吸道感染需要准确鉴定病原体及其抗生素敏感性谱,以指导合理的经验性治疗。我们的流程采用宏基因组纳米孔测序,同时鉴定病原体并确定其 AMR 谱。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别后的原始 <code>FASTQ</code> 数据。样本:痰、鼻咽拭子、肺泡灌洗液 (BAL)、血培养。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别后的原始 <code>FASTQ</code> 数据。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告,含检出的病原体与抗生素敏感性谱。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -8397,7 +8397,7 @@
     '<p style="font-size:1.2em;color:#555">植物保护的纳米孔测序 — 致病疫霉、镰刀菌、灰葡萄孢等。就在田间。</p></div><hr>' +
     '<h2>🧬 流程说明</h2>' +
     '<p>由卵菌(疫霉属 Phytophthora)、真菌(镰刀菌属、灰葡萄孢、链格孢属)和细菌(假单胞菌属、果胶杆菌属)引起的植物病害给农业造成巨大的经济损失。我们的流程可在田间直接快速鉴定植物病原体及其杀菌剂抗性谱 — 从采样到结果仅需数小时。</p>' +
-    '<ul><li><strong>📥 输入:</strong> ITS 扩增子测序 (ITS1/ITS2) 或全宏基因组的原始 <code>FASTQ</code> 数据。样本:感病叶片、根系、果实组织。</li>' +
+    '<ul><li><strong>📥 输入:</strong> ITS 扩增子测序 (ITS1/ITS2) 或全宏基因组的原始 <code>FASTQ</code> 数据。</li>' +
     '<li><strong>📤 输出:</strong> 面向农艺师的仅供研究使用 (RUO) HTML 报告,含鉴定出的病原体、杀菌剂抗性谱。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -8882,7 +8882,7 @@
     '<h2>🧬 流程说明</h2>' +
     '<p><strong>法医 DNA 表型分型 (Forensic DNA Phenotyping, FDP)</strong> 是法医基因组学的一个分支,可从生物痕迹(血液、唾液、毛囊、上皮细胞)生成未知个体的外貌描述 — 无需数据库中已有 DNA 分型。</p>' +
     '<p>与传统 DNA 分型(用于数据库比对的 STR 分析)不同,FDP <strong>从无到有地创建描述</strong>:即使没有嫌疑人,侦查人员也能获得概率性的表型画像。我们的流程运行于 OnSiteSeq Edge,在现场或移动实验室内完成分析,无需将遗传数据传输到云端。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP) 后的原始 <code>FASTQ</code> 数据。样本:物证上的血液、唾液、毛囊、上皮细胞。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP) 后的原始 <code>FASTQ</code> 数据。</li>' +
     '<li><strong>📤 输出:</strong> 面向侦查人员的 PDF/HTML 报告 — 每项特征带置信区间的概率性表型画像;含标志物覆盖度数据的技术 QC 报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -9204,7 +9204,7 @@
     '<p><em>脑膜炎奈瑟菌</em>(脑膜炎球菌)是脑膜炎球菌病的病原体:从鼻咽部携带状态到暴发性脑膜炎球菌血症,后者从出现首批症状到死亡可能仅有数小时。<strong>诊断和治疗每延误一小时,死亡率随之升高。</strong>标准诊断方法——脑脊液或血液培养——需要 1–3 天,且由于已开始的抗生素治疗常呈阴性结果。</p>' +
     '<p>脑膜炎球菌的基因型决定后续所有病例管理:<strong>血清群</strong>(A、B、C、W、Y、X)决定接触者的疫苗预防策略,而<strong>耐药谱</strong>决定疫源地化学预防药物的选择(环丙沙星耐药株日益增多)。</p>' +
     '<p>我们的流程在<strong>样本采集现场</strong>完成纳米孔数据的完整分析周期:当日确定血清群、耐药谱和菌株克隆归属,数据不传输至外部服务器。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:脑脊液、血液、咽拭子;最佳方案——荚膜位点与耐药基因扩增子测序或全基因组测序 (WGS)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告——血清群、药敏谱;以及面向生物信息分析师的质控报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -9283,7 +9283,7 @@
     '<p><em>生殖支原体</em>是最小的可自我复制细菌,也是被低估的性传播病原体:导致男性非淋菌性尿道炎、女性宫颈炎和盆腔炎。该菌<strong>没有细胞壁</strong>,因此对所有 β-内酰胺类抗生素天然耐药,常规培养几乎不可能——在常规性病诊断中该病原体<strong>常被漏诊</strong>。</p>' +
     '<p>主要问题在于耐药性的增长速度。部分国家<strong>阿奇霉素</strong>耐药率已超过 50%,而尿道炎经验性治疗方案仍在"盲目"使用阿奇霉素。紧随大环内酯类之后,对储备药物<strong>莫西沙星</strong>的耐药也在蔓延。国际指南(BASHH、澳大利亚性病指南)要求<strong>治疗前进行耐药检测</strong>(耐药指导治疗,resistance-guided therapy):只有掌握具体菌株的基因型才能开药。</p>' +
     '<p>我们的流程分析关键耐药位点(<em>23S rRNA</em>、<em>gyrA</em>、<em>parC</em>)扩增子测序或临床样本宏基因组测序的纳米孔数据,确定耐药遗传标志物(RUO;不用于选择治疗方案)。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。最佳方案:<em>23S rRNA</em>、<em>gyrA</em>、<em>parC</em> 位点扩增子测序<strong>或</strong>拭子微生物组测序。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。最佳方案:<em>23S rRNA</em>、<em>gyrA</em>、<em>parC</em> 位点扩增子测序<strong>或</strong>微生物组测序。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告——大环内酯类和氟喹诺酮类药敏谱;以及面向生物信息分析师的质控报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -9673,7 +9673,7 @@
     '<h2>🧬 流程说明</h2>' +
     '<p><em>白色念珠菌</em>(Candida albicans)是人类侵袭性念珠菌病的首要病原体:<strong>重症监护室的念珠菌血症</strong>(医院血流感染的主要原因之一)、黏膜与皮肤念珠菌病,以及<strong>导管和植入物上的生物膜</strong>——生物膜内对唑类的耐受性比浮游细胞高出数倍。该物种的标志性特征是<strong>"酵母 ↔ 菌丝"双形态转换</strong>:形态切换是毒力、组织侵袭和生物膜形成的关键因素。</p>' +
     '<p>决定流程架构的核心分子特征:<em>C. albicans</em> 是<strong>二倍体</strong>生物,没有完整的有性生殖周期,其耐药性往往不是通过点突变,而是通过<strong>非整倍体和结构重排</strong>发展而来——经典例子是<strong>5L 等臂染色体</strong>,同时携带 <em>ERG11</em>(氟康唑靶标)和调控因子 <em>TAC1</em>。短读长难以解析这类重排;纳米孔测序能看到结构变异和拷贝数变化 (CNV),并可在二倍体基因组中<strong>定相等位基因</strong>。我们的流程在<strong>单次运行中联合分析 SNV + CNV + 非整倍体</strong>。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:纯培养分离株或血培养。最佳方案:快速建库并在 <strong>Flongle</strong> 上运行,适用于现场分析场景 (Edge)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。最佳方案:快速建库并在 <strong>Flongle</strong> 上运行,适用于现场分析场景 (Edge)。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — 菌种鉴定 (ITS)、AMR 谱(唑类、棘白菌素类)、CNV/非整倍体(含 5L 等臂染色体)、生物膜标志物;面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -9748,7 +9748,7 @@
     '<li><strong>院内暴发</strong> — 在物体表面和患者皮肤上长期存活,在 ICU 内传播;对多种消毒剂耐受,需使用经证明对耳念珠菌有效的消毒产品。</li>' +
     '<li><strong>鉴定错误</strong> — 表型系统会将其与 <em>C. haemulonii</em> 等酵母混淆;可靠鉴定只能靠<strong>分子方法</strong>(ITS/D1–D2)或更新数据库后的 MALDI-TOF。</li></ul>' +
     '<p>我们的流程基于纳米孔测序数据,执行<strong>菌种分子鉴定</strong>、基于 SNP 面板/全基因组的<strong>进化分支判定 (I–VI)</strong>、<strong>AMR 谱</strong>(ERG11、FKS1)以及<strong>暴发追踪</strong>:分离株亲缘关系的 SNP 分析回答感染控制的核心问题"谁传染了谁",并记录院内传播。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:分离株或筛查拭子(腋窝/腹股沟)。最佳方案:快速建库并在 <strong>Flongle</strong> 上运行,适用于医院场景 (Edge)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。最佳方案:快速建库并在 <strong>Flongle</strong> 上运行,适用于医院场景 (Edge)。</li>' +
     '<li><strong>📤 输出:</strong> 面向医院感染控制部门的仅供研究使用 (RUO) 报告 — 菌种鉴定、进化分支、AMR 谱、暴发分离株 SNP 聚类;面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -9826,7 +9826,7 @@
     '<p><em>光滑念珠菌</em>(Candida glabrata,现名 <em>Nakaseomyces glabratus</em>)是发达国家成人<strong>第二常见的念珠菌血症病因</strong>,也是新栏目"念珠菌病宇宙"的主打物种。与白色念珠菌不同,该病原体是<strong>单倍体</strong>,<strong>不形成真菌丝和假菌丝</strong>——只有小型出芽酵母细胞。其在宿主体内的持留依靠 <strong>EPA 家族</strong>黏附素,而主要的临床"武器"是在治疗过程中进化出耐药性的惊人能力。</p>' +
     '<p>问题的核心是<strong>"在医生眼前"产生的耐药性</strong>。光滑念珠菌天然对氟康唑<strong>敏感性降低</strong>(SDD 类别——剂量依赖性敏感),在治疗压力下迅速获得完全耐药:<strong>PDR1 功能获得性突变</strong>导致 <strong>CDR1/CDR2</strong> 外排泵过表达(唑类耐药),<strong>FKS1 和 FKS2 热点突变</strong>(如 FKS1 的 S629P、FKS2 的 S663P)导致棘白菌素类耐药。经典场景:ICU 患者使用米卡芬净,数周后出现<strong>耐药菌株突破性念珠菌血症</strong>。该物种的另一特征是 <strong>MSH2</strong> 突变(错配修复系统),产生<strong>突变子(超突变)表型</strong>,加速整个进化过程。已有<strong>同时对唑类和棘白菌素类耐药</strong>的分离株报道——此时治疗选择几乎只剩两性霉素 B。</p>' +
     '<p>我们的流程基于<strong>同一患者连续分离株</strong>(治疗前和治疗期间)的纳米孔测序数据,构建关键耐药基因谱,进行 ITS 菌种鉴定,并<strong>将连续分离株相互比较</strong>——追踪患者体内的微观进化。长读长提供靶基因的完整覆盖和 <strong>CNV</strong> 控制(泵和靶标的拷贝数)。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:血液及其他无菌部位连续分离株的培养物。最佳方案:快速建库并在 <strong>Flongle</strong> 上运行,适用于现场分析场景 (Edge)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。最佳方案:快速建库并在 <strong>Flongle</strong> 上运行,适用于现场分析场景 (Edge)。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — 菌种鉴定、PDR1/FKS1/FKS2/MSH2 谱、连续分离株的突变动态;面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -9901,7 +9901,7 @@
     '<h2>🧬 流程说明</h2>' +
     '<p><em>近平滑念珠菌</em>(Candida parapsilosis)是一种类酵母真菌,<strong>新生儿重症监护室 (NICU) 暴发</strong>的经典病原体。关键机制是经<strong>医护人员双手</strong>和<strong>侵入性器械</strong>传播:该真菌对聚合物表面生物膜有明显趋向性,因此中心静脉导管和肠外营养系统成为<strong>导管相关念珠菌血症</strong>的入口。历史上近平滑念珠菌被认为毒力低于白色念珠菌,但其暴发能力、在病房内的持留性以及日益增长的耐药性,使其成为新生儿科感染控制的主要难题之一。</p>' +
     '<p>我们的流程基于暴发分离株的纳米孔测序数据,执行<strong>菌种鉴定</strong>(ITS,并与 <em>C. orthopsilosis</em> 和 <em>C. metapsilosis</em> 鉴别——这是流行病学不同的近缘物种复合体)、<strong>AMR 谱</strong>(ERG11 Y132F、TAC1、FKS1)和<strong>基于 SNP 的暴发追踪</strong>——为感染控制提供基因组学答案:是否为同一克隆,来源在哪里——医护人员的手还是设备。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:血液分离株、医护人员手和物体表面拭子、导管生物膜。最佳方案:在病房内直接用 <strong>Flongle</strong> 运行,现场分析场景 (Edge)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。最佳方案:在病房内直接用 <strong>Flongle</strong> 运行,现场分析场景 (Edge)。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — 菌种鉴定、AMR 谱(唑类耐药标志物 <strong>ERG11 Y132F</strong>)、暴发分离株 SNP 聚类;面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -9968,7 +9968,7 @@
     '<p><em>热带念珠菌</em>是<strong>亚太地区</strong>念珠菌血症的主要病因之一,也常见于<strong>中性粒细胞减少</strong>的血液科/肿瘤科患者。近年来的关键问题是携带<strong>唑类交叉耐药</strong>的克隆广泛传播(首先在<strong>中国</strong>报道),由 <strong>ERG11</strong> 基因突变(首先是 <strong>Y132F</strong> 和 <strong>A395T</strong>,常联合出现)所致。此类克隆对<strong>氟康唑和伏立康唑</strong>耐药,甚至在<strong>从未使用过唑类药物</strong>的患者中也能检出。这催生了一个讨论中的假说:耐药性存在<strong>环境储存库</strong>,可能与农业中使用唑类杀菌剂有关——典型的<strong>"同一健康" (One Health)</strong> 故事。</p>' +
     '<p><em>克鲁斯念珠菌</em>(<em>Pichia kudriavzevii</em>)具有<strong>先天氟康唑耐药</strong>:这种抗真菌药甚至不等药敏试验结果就不得经验性使用。在<strong>棘白菌素类</strong>的选择压力下,该物种会产生 <strong>FKS1</strong> 突变,使本已有限的武器库进一步收窄。历史事实:该物种以俄罗斯微生物学家<strong>库德里亚夫采夫 (V. I. Kudryavtsev)</strong> 命名,他是酵母分类学研究者。</p>' +
     '<p>我们的流程基于分离株的纳米孔测序数据,执行 <strong>ITS 菌种鉴定</strong>(克鲁斯与热带的鉴别至关重要:两者的起始治疗不同),确定 <strong>AMR 谱</strong>(ERG11 Y132F/A395T、TAC1、FKS1),并基于 SNP 距离<strong>追踪耐药克隆的传播</strong>。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:分离株纯培养(血培养、无菌部位)。最佳方案:快速建库并在 <strong>Flongle</strong> 上运行,"分离株 → 当班出报告"场景 (Edge)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。最佳方案:快速建库并在 <strong>Flongle</strong> 上运行,"分离株 → 当班出报告"场景 (Edge)。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — 菌种鉴定、AMR 谱(明确指出克鲁斯念珠菌<strong>禁用氟康唑</strong>);面向流行病学家的 SNP 聚类;面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -10039,7 +10039,7 @@
     '<p><strong>核心二:培养艰难,分子鉴定更快更可靠。</strong>脂质依赖性要求特殊培养基(添加脂质的 Dixon 琼脂),生长缓慢(以天计),且表型方法<strong>无法区分该属约 18 个物种</strong>。基于 ITS/LSU 从血液、导管尖端或皮肤直接进行分子鉴定,可在数小时内给出种级答案——无需等待可能永远长不出来的培养。</p>' +
     '<p><strong>核心三:人畜共患暴发与"同一健康" (One Health)。</strong><em>厚皮马拉色菌</em>(M. pachydermatis)是该属唯一<strong>不依赖脂质</strong>的物种,是犬皮肤和耳道的常驻菌。已有文献记载的 NICU 暴发中,工作人员<strong>将真菌从自家宠物经双手带入</strong>,通过导管感染早产儿。基于基因组数据的 <strong>SNP 溯源</strong>将临床分离株与源头(某位员工的宠物)关联起来——这把防疫措施从"全面消毒"变为对源头的精准清除。"同一健康"的闭环由耐药性完成:患马拉色菌性耳炎和皮炎的犬在兽医实践中被大规模使用<strong>唑类药物</strong>治疗,耐唑类 <em>M. pachydermatis</em> 菌株已有报道——这是紧邻早产儿病房的潜在耐药储存库。相关主题还有同一 NICU 中近平滑念珠菌的导管相关暴发:参见<a href="/parapsilosis/">近平滑念珠菌页面</a>。</p>' +
     '<p>我们的流程基于纳米孔测序数据,执行<strong>菌种鉴定</strong>(全长 ITS + D1/D2 LSU)、用于暴发溯源的 <strong>SNP 分型</strong>,以及基于 ERG11 和外排机制的<strong>唑类耐药检测</strong>。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:血液、导管尖端、皮肤刮片、犬外耳道分泌物(兽医样本)。皮肤样本为<strong>低生物量</strong>,因此最佳方案是扩增子方法 (ITS/D1D2) 并在 <strong>Flongle</strong> 上快速运行 (Edge)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。对于病原读长数较低的数据,最佳方案是扩增子方法 (ITS/D1D2) 并在 <strong>Flongle</strong> 上快速运行 (Edge)。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — 菌种鉴定、ERG11/外排谱、暴发分离株 SNP 聚类并指明最可能的源头;面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -10107,7 +10107,7 @@
     '<p><em>新生隐球菌</em>(Cryptococcus neoformans)是一种带荚膜的担子菌酵母;<strong>隐球菌性脑膜炎是 HIV 高流行国家成人脑膜炎的首要病因</strong>:估计每年约有 <strong>112 000–152 000 例死亡</strong>,占全部 HIV 相关死亡的 <strong>19%</strong>。2022 年,<strong>WHO 将隐球菌列入真菌重点病原体清单——关键优先级组</strong>。该病在中国的意义也日益上升——包括<strong>非 HIV</strong> 患者,这模糊了人们习以为常的临床画像。</p>' +
     '<p>另一个独立的问题是<em>格特隐球菌</em>(C. gattii):这个历史上的"热带"菌种会感染<strong>免疫功能正常</strong>的人群(著名的温哥华岛及太平洋西北地区暴发,分布范围随气候变化不断扩大),病程更重,可伴神经梗阻性并发症,对氟康唑的反应也更差。该属的标志性特征是<strong>巨大的多糖荚膜</strong>:既是主要毒力因子,同时也是经典 PCR DNA 提取的障碍(但对纳米孔文库制备不是)。</p>' +
     '<p>我们的流程基于纳米孔测序数据,执行<strong>菌种鉴定</strong>(<em>neoformans</em> vs <em>gattii</em>——两者在预后上是不同的疾病),确定<strong>分子型</strong> VNI–VNIV(<em>neoformans</em>)和 VGI–VGIV(<em>gattii</em>),并构建<strong>唑类耐药谱</strong>——包括短读长无法看到的<strong>非整倍体与 CNV</strong>。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:纯培养分离株、脑脊液。最佳方案 — 在 <strong>Flongle</strong> 上运行 <strong>ITS / D1–D2</strong> 扩增子,实现快速菌种鉴定 (Edge)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。最佳方案 — 在 <strong>Flongle</strong> 上运行 <strong>ITS / D1–D2</strong> 扩增子,实现快速菌种鉴定 (Edge)。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — 菌种、分子型、氟康唑药敏谱(ERG11、AFR1、1 号染色体二体)、毒力标志物;面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -10178,7 +10178,7 @@
     '<p><em>肺炎链球菌</em>(Streptococcus pneumoniae,肺炎球菌)是一种革兰氏阳性<strong>柳叶刀状双球菌</strong>,在血琼脂上呈 <strong>α-溶血</strong>,具有明显的多糖荚膜。它是<strong>社区获得性肺炎</strong>、细菌性<strong>脑膜炎</strong>和儿童<strong>急性中耳炎</strong>的首要病因,也可引起老年人鼻窦炎和菌血症。空气飞沫传播和鼻咽部定植(健康儿童携带率高达 20–40%)使肺炎球菌成为人群中的常驻菌——也是侵袭性感染的持续来源。</p>' +
     '<p>肺炎球菌的关键基因组主题是<strong>通过镶嵌型 pbp2x、pbp2b 和 pbp1a 基因产生青霉素耐药</strong>。肺炎球菌具有天然感受态:它摄取 mitis 群共生链球菌(<em>S. mitis</em>、<em>S. oralis</em>)的 DNA,并将其片段整合进自身的青霉素结合蛋白基因。由此产生的<strong>镶嵌型 PBP</strong> 对 β-内酰胺类亲和力降低,MIC 随外源片段的累积呈阶梯式上升。表型检测无法预测这种镶嵌结构——而<strong>测序能直接看到它</strong>,逐块解析。</p>' +
     '<p>第二个主题是<strong>基于荚膜 cps 基因座的血清分型</strong>:已知<strong>超过 90 种血清型</strong>,而荚膜正是结合疫苗的靶点。PCV13 引入后,群体结构发生了偏移:<strong>非疫苗血清型(19A、22F、33F、8 等)</strong>正在上升——这是典型的疫苗逃逸,需要持续的基因组监测。WGS 血清分型(SeroBA 方法)比荚膜肿胀反应 (Quellung) 更准确,且无需抗血清面板。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:痰液、脑脊液、血液、鼻咽拭子。长度 <strong>2–3 kb</strong> 的镶嵌型 pbp 基因和<strong>约 10–20 kb</strong> 的荚膜基因座可完整落入纳米孔长读长——这是 Nanoporus 测序仪配 <strong>Flongle</strong> 芯片的现场分析场景 (Edge, RUO) 的理想用例。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。长度 <strong>2–3 kb</strong> 的镶嵌型 pbp 基因和<strong>约 10–20 kb</strong> 的荚膜基因座可完整落入纳米孔长读长——这是 Nanoporus 测序仪配 <strong>Flongle</strong> 芯片的现场分析场景 (Edge, RUO) 的理想用例。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — 菌种鉴定、荚膜血清型、药敏谱(β-内酰胺类、大环内酯类、氟喹诺酮类)并附镶嵌型 pbp 解读;面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -10254,7 +10254,7 @@
     '<h2>🧬 流程说明</h2>' +
     '<p><em>化脓性链球菌</em>(Streptococcus pyogenes,A 组 β-溶血性链球菌,<strong>GAS</strong>)是革兰氏阳性球菌,呈链状排列(故名"链"球菌),也是最具"人类专一性"的病原体之一:仅定植和感染人类。疾病谱异常宽广:从<strong>链球菌性咽炎、猩红热和丹毒</strong>到<strong>侵袭性感染</strong>——坏死性筋膜炎和链球菌中毒性休克综合征 (STSS),病死率 <strong>30–70%</strong>。另有单独的<strong>非化脓性并发症</strong>:风湿热和链球菌感染后肾小球肾炎,决定了心内科和肾内科的长期疾病负担。</p>' +
     '<p>我们的流程基于纳米孔测序数据执行 <strong>emm 分型</strong>(基于编码 M 蛋白的 <em>emm</em> 基因 5\' 端)——GAS 流行病学的金标准,已知 <strong>250 余种型别</strong>;确定<strong>超抗原毒素谱</strong>(speA、speC、ssa)和<strong>大环内酯类耐药基因</strong>(ermB、mefA)。测序在 emm 分型中取代 Sanger 法,并同时给出毒力和药敏答案——一次运行全部完成。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:咽拭子、伤口分泌物、病灶穿刺液、血液。基因组很小(约 1.9 Mb):现场分析场景 (Edge) 最优方案是在 <strong>Flongle</strong> 上做 emm 扩增子测序;侵袭性感染则做全基因组。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。基因组很小(约 1.9 Mb):现场分析场景 (Edge) 最优方案是在 <strong>Flongle</strong> 上做 emm 扩增子测序;侵袭性感染则做全基因组。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — emm 型别、毒素谱(STSS 风险)、大环内酯类耐药标志物;面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -10330,7 +10330,7 @@
     '<h2>🧬 流程说明</h2>' +
     '<p><em>无乳链球菌</em>(Streptococcus agalactiae)是革兰氏阳性 B 组球菌 (GBS),可无害地定植于 <strong>10–30% 孕妇</strong>的胃肠道和泌尿生殖道,却同时是<strong>新生儿脓毒症和脑膜炎的首要病因</strong>。临床上分两型:<strong>早发型(出生 7 天内)</strong>——分娩时由定植母亲垂直传播;以及<strong>晚发型(3 个月内)</strong>——以脑膜炎为主。若无分娩期预防,多达半数受感染新生儿发病;采取预防后风险下降数十倍。标准做法是在孕 <strong>35–37 周</strong>行拭子培养筛查:发现定植即给予<strong>青霉素</strong>分娩期预防。问题在于培养需 <strong>18–48 小时</strong>,对未筛查即入院分娩的产妇毫无帮助——这正是需要快速分子诊断的场景。</p>' +
     '<p>我们的流程基于纳米孔测序数据执行<strong>菌种鉴定</strong>(cfb——CAMP 因子)、<strong>荚膜血清分型</strong>(基于 cps 基因的 Ia、Ib、II–IX 型)、检出<strong>高毒力克隆 CC17 (ST-17)</strong>——新生儿侵袭性感染的主要元凶,并测定<strong>耐药标志物</strong>——对青霉素过敏的孕妇至关重要。小基因组(约 <strong>2.2 Mb</strong>)非常适合在产房直接用 <strong>Flongle</strong> 快速运行。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:阴道-直肠拭子、新生儿脑脊液/血液。最佳方案:快速建库并在 <strong>Flongle</strong> 上运行,适用于现场分析场景 (Edge)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。最佳方案:快速建库并在 <strong>Flongle</strong> 上运行,适用于现场分析场景 (Edge)。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — GBS 菌种鉴定、荚膜血清型、克隆归属 (CC17)、药敏谱;面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -10407,7 +10407,7 @@
     '<h2>🧬 流程说明</h2>' +
     '<p><em>屎肠球菌</em>(Enterococcus faecium)是革兰氏阳性球菌(成对及短链状),属 <strong>ESKAPE 病原体</strong>,是 ICU 医院获得性感染的主要病原之一:<strong>菌血症、尿路感染、腹腔感染</strong>。在免疫抑制患者——<strong>血液肿瘤科和器官移植科</strong>——中尤为凶险:万古霉素耐药 (VRE) 菌血症病死率高,而药物武器库正在枯竭:医院克隆 <strong>CC17</strong> 本已耐受氨苄西林(<em>pbp5</em>)和高水平氨基糖苷类(<em>aac(6\')-aph(2\'\')</em>),对后备药物——<strong>利奈唑胺和达托霉素</strong>——的耐药也在上升(<em>cfr</em>、<em>optrA</em>)。</p>' +
     '<p>治疗与流行病学防控的关键在于位于质粒和转座子 (Tn1546) 上的 <strong>vanA/vanB 基因簇</strong>:<strong>vanA</strong> 导致对万古霉素<strong>和</strong>替考拉宁的高水平耐药,<strong>vanB</strong> 则产生可变耐药,此时替考拉宁可能仍保持活性。因此,选方案时<strong>基因型比表型更重要</strong>。我们的流程基于纳米孔测序数据确定 van 基因型、AMR 耐药谱、克隆归属,并在暴发时进行传播链 WGS 追踪 (cgMLST / 核心基因组 SNP),把直肠拭子筛查变成可控的院感防控工具。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:直肠拭子(定植筛查)、血培养、尿液、腹腔分泌物。最佳方案:在 <strong>Flongle</strong> 上做 vanA/vanB 扩增子筛查测序,数小时出结果 (Edge)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。最佳方案:在 <strong>Flongle</strong> 上做 vanA/vanB 扩增子筛查测序,数小时出结果 (Edge)。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — 菌种鉴定(<em>ddl</em>)、van 基因型、AMR 耐药谱,暴发时附分离株聚类分析;面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -10480,7 +10480,7 @@
     '<h2>🧬 流程说明</h2>' +
     '<p><em>流感嗜血杆菌</em>(Haemophilus influenzae,Pfeiffer 杆菌)是一种小型革兰氏阴性<strong>多形性球杆菌</strong>,为鼻咽部共生菌,也是中耳炎、鼻窦炎、<strong>慢阻肺急性加重</strong>(仅次于肺炎球菌的第二常见细菌性病原体)和肺炎的病原;在未接种疫苗的儿童中可引起会厌炎和脑膜炎(历史上为荚膜 b 型,即 Hib)。培养诊断缓慢而苛刻:该菌苛养,仅在<strong>巧克力琼脂</strong>上生长,且需要生长因子 <strong>X(血红素)和 V(NAD)</strong>。基因组学绕开了这一难题:结果不取决于培养是否长出来。</p>' +
     '<p>我们的流程基于纳米孔测序数据,确定<strong>AMR 耐药谱(必做 ftsI 突变分析,要点见下文)</strong>,由荚膜基因座判定<strong>血清型(a–f 或无荚膜的 NTHi)</strong>,并进行<strong>菌种鉴定</strong>——与无致病性的"孪生菌"<em>溶血嗜血杆菌</em>(H. haemolyticus)相鉴别。基因组很小(<strong>约 1.8 Mb</strong>),而关键目标——ftsI + blaTEM 扩增子加荚膜基因座——可在医院或门诊的 Edge 设备上用 Flongle <strong>数小时内</strong>给出答案。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:痰液、鼻咽拭子、中耳渗出液、脑脊液、血液。最佳方案——快速建库并在 <strong>Flongle</strong> 上运行,适用于现场分析场景 (Edge)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。最佳方案——快速建库并在 <strong>Flongle</strong> 上运行,适用于现场分析场景 (Edge)。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — 菌种鉴定、血清型、AMR 耐药谱(含 BLNAR 状态);面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -10562,7 +10562,7 @@
     '<h2>🧬 流程说明</h2>' +
     '<p>巨细胞病毒 (CMV,HHV-5) 是一种 β-疱疹病毒,<strong>成人血清阳性率为 60–90%</strong>。在免疫功能正常的携带者体内,它潜伏于单核细胞中;而在<strong>实体器官或骨髓移植</strong>后,它成为最主要的病毒性病原体:CMV 病毒血症、肺炎、结肠炎、视网膜炎、食管炎。除直接损伤器官外,CMV 还产生<strong>间接效应</strong>:增加移植物排斥风险,并为真菌和细菌继发感染敞开大门——正因如此,临床对其实施预防性用药(缬更昔洛韦、莱特莫韦)并监测病毒载量。</p>' +
     '<p>经典的临床陷阱是<strong>难治性 CMV</strong>:在更昔洛韦/缬更昔洛韦治疗下病毒载量数周不降。病因只有两个——免疫不足或<strong>耐药病毒</strong>——而两者的处理截然相反。参考实验室 (Sanger) 需要<strong>数周</strong>才能给出答复;我们的流程基于纳米孔测序数据,在移植中心现场<strong>数小时内</strong>完成耐药基因分型。深度测序能捕获 Sanger 原则上无法看到的<strong>低频耐药亚群 (5–20%)</strong>——而正是这些亚群在治疗压力下被筛选出来,导致该线治疗失败。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:移植后患者的血浆/全血(病毒血症经 PCR 证实)。最佳方案——在移植中心实验室直接用 <strong>Flongle</strong> 运行(Nanoporus 测序仪,Edge)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。最佳方案——在移植中心实验室直接用 <strong>Flongle</strong> 运行(Nanoporus 测序仪,Edge)。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — UL97/UL54/UL56/UL51/UL89 耐药基因型及亚群比例,按药物解读(更昔洛韦/膦甲酸/西多福韦/莱特莫韦/马立巴韦),并由同一数据估算病毒载量;面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
     '<h2>🧭 巴尔的摩分类:I — 双链DNA(dsDNA)</h2>' +
     '<p>CMV 属于<strong>巴尔的摩分类的 I 类</strong> —— 双链DNA基因组病毒。其表达策略最"细胞化":dsDNA 基因组由 DNA 依赖的 RNA 聚合酶(宿主的和病毒的)转录为 mRNA,随即翻译为蛋白 —— 经典的 <strong>DNA → mRNA → 蛋白</strong> 路线,无逆转录和 RNA 中间体。CMV 基因组约 <strong>235 kb</strong>,是人疱疹病毒中最大的,且遍布重复序列(侧翼于独特区段 UL 和 US 的反向重复 b\'/c\');在单核细胞中病毒进入潜伏,以游离体 dsDNA 形式存留。对流程而言这意味着两点:dsDNA 是<strong>稳定的靶标</strong>,无需逆转录步骤,可由纳米孔直接读取,包括天然甲基化;而 ONT 长读长能够<strong>完整跨越重复序列</strong>,在那里 dsDNA 基因组的短读长会坍塌且无法定相。</p>' +
@@ -10641,7 +10641,7 @@
     '<p>1 型单纯疱疹病毒 (HSV-1,HHV-1) 是成人<strong>散发性致死性脑炎</strong>的首要病因:病毒侵袭<strong>颞叶</strong>,引起出血性坏死。不经治疗病死率约 <strong>70%</strong>;早期静脉阿昔洛韦可将其降至<strong>约 20–30%</strong>——但每延误一小时治疗,都不可逆地损失神经元与认知功能。HSV-2 则导致生殖器感染、<strong>新生儿疱疹</strong>(新生儿脓毒症与脑炎,不治疗病死率高达 60%)以及复发性无菌性脑膜炎。</p>' +
     '<p>脑脊液 PCR 是诊断金标准,但存在盲区:发病<strong>最初 24–72 小时</strong>内 PCR 可呈假阴性,非典型及疫苗相关病例会漏检,更重要的是——<strong>PCR 无法回答耐药问题</strong>。在免疫抑制患者(器官与造血干细胞移植、HIV)中,阿昔洛韦耐药率可达 <strong>4–14%</strong>:表型药敏试验需要病毒培养,耗时<strong>数周</strong>;而基于 <strong>UL23</strong>(胸苷激酶,约占耐药病例 95%)和 <strong>UL30</strong>(DNA 聚合酶)的基因分型数小时内即可给出答案,并直接提示换药方案(膦甲酸、西多福韦)。</p>' +
     '<p>我们的流程基于纳米孔测序数据,在一次运行中合并三项任务:<strong>脑脊液 mNGS</strong>(在鉴别诊断谱中检测 HSV——VZV、肠道病毒、HHV-6、细菌性脑膜炎)、UL23/UL30 <strong>耐药基因分型</strong>以及用于毒株流行病学研究的<strong>全基因组组装</strong>。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:脑脊液(优先)、疱液、黏膜拭子、新生儿感染时的血液。最佳方案——在重症监护室以 <strong>Flongle</strong> 运行,用于急诊场景 (Edge)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。最佳方案——在重症监护室以 <strong>Flongle</strong> 运行,用于急诊场景 (Edge)。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — 病毒种类与型别(按 US6 区分 HSV-1/HSV-2)、耐药基因型(含 UL23/UL30 突变解读)、mNGS 鉴别诊断谱;面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
     '<h2>🧭 巴尔的摩分类:I — 双链DNA(dsDNA)</h2>' +
     '<p>HSV-1 和 HSV-2 属于<strong>巴尔的摩分类的 I 类</strong> —— 双链DNA基因组病毒。其表达策略最"细胞化":dsDNA 基因组由 DNA 依赖的 RNA 聚合酶(宿主的和病毒的)转录为 mRNA,随即翻译为蛋白 —— 经典的 <strong>DNA → mRNA → 蛋白</strong> 路线,无逆转录和 RNA 中间体。HSV 基因组为约 <strong>152 kb</strong> 的 dsDNA,具有特征性结构:独特区段 UL 和 US 被<strong>末端及内部反向重复序列</strong>(TRL/IRL/IRS/TRS)环绕;在神经节神经元中病毒建立终身潜伏。对流程而言这意味着两点:dsDNA 是<strong>稳定的靶标</strong>,无需逆转录步骤,可由纳米孔直接读取,包括天然甲基化;而 ONT 长读长能够<strong>完整解析反向重复序列</strong>,使基因组得以组装为单条重叠群,并精确绘制 UL23 同聚物区段的插入缺失。</p>' +
@@ -10729,7 +10729,7 @@
     '<li><strong>约 9% 的胃癌</strong>(EBV 相关胃癌——TCGA 认定的独立分子亚型);</li>' +
     '<li><strong>传染性单核细胞增多症</strong>——原发感染的典型表现;</li>' +
     '<li><strong>多发性硬化</strong>——EBV 感染被公认为首要危险因素(大型队列研究显示几乎是必要条件)。</li></ul>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:血浆(游离 EBV DNA)、肿瘤/淋巴结活检、鼻咽灌洗液、全血(PTLD 监测)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。</li>' +
     '<li><strong>📤 输出:</strong> HTML 报告 — 病毒载量、毒株型 (EBV-1/EBV-2)、LMP1 变异、基于末端重复的克隆性评估、甲基化谱与潜伏程序;面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
     '<h2>🎯 流程检测内容:三个分析层级</h2>' +
     '<p>与我们的 <a href="/hpv/">HPV 页面</a>一样,纳米孔测序一次运行即可解决 qPCR 和短读长需要三种不同检测——甚至根本无法解决——的任务。</p>' +
@@ -10823,7 +10823,7 @@
     '<p><strong>人类疱疹病毒 6 型 (HHV-6A 和 HHV-6B)</strong> 是终身潜伏的 β-疱疹病毒。HHV-6B 是儿童<strong>幼儿急疹(玫瑰疹)</strong>的病因;在移植患者中,HHV-6 再激活可导致严重并发症:<strong>移植后边缘叶脑炎</strong>(造血干细胞移植 (HSCT) 后的经典并发症)、肺炎和造血抑制。</p>' +
     '<p>但 HHV-6 有一个其他疱疹病毒都不具备的独特陷阱:<strong>iciHHV-6</strong>(遗传性染色体整合 HHV-6)。约 <strong>1% 的人</strong>携带<strong>以生殖系方式整合入染色体</strong>的完整 HHV-6 基因组——病毒在祖先体内嵌入了染色体端粒区,如今像普通基因一样遗传。这类患者的血液 PCR(尤其是全血)会显示<strong>巨大的"病毒载量"——数百万拷贝/毫升</strong>——但这不是活动性感染,而是<strong>他自己的基因组</strong>:每个细胞都带有一份病毒拷贝。后果是:"难治性病毒血症"的误诊,数月不必要的<strong>更昔洛韦/膦甲酸</strong>及其骨髓毒性和肾毒性——甚至被迫停用维持生命的免疫抑制治疗。</p>' +
     '<p>我们的流程用<strong>纳米孔长读长</strong>终结这个问题:长读长可捕获<strong>"病毒-染色体"嵌合读长</strong>以及与端粒重复序列 <strong>(TTAGGG)n</strong> 的连接点——这是生殖系整合的直接证据;而覆盖度比值(iciHHV-6 时<strong>每个细胞约 1 个病毒拷贝</strong>,复制时则升高)可区分整合与活动性再激活。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:全血、血浆、脑脊液(疑似脑炎时)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — 型别 (HHV-6A/6B)、<strong>整合状态(iciHHV-6 是/否)</strong>、拷贝数估算、"病毒载量"解读;面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
     '<h2>🧭 巴尔的摩分类:I — 双链DNA(dsDNA)</h2>' +
     '<p>HHV-6A 和 HHV-6B 属于<strong>巴尔的摩分类的 I 类</strong> —— 双链DNA基因组病毒。其表达策略最"细胞化":dsDNA 基因组由 DNA 依赖的 RNA 聚合酶(宿主的和病毒的)转录为 mRNA,随即翻译为蛋白 —— 经典的 <strong>DNA → mRNA → 蛋白</strong> 路线,无逆转录和 RNA 中间体。HHV-6 基因组为约 <strong>160 kb</strong> 的 dsDNA,两端带有端粒样重复序列,正是它们赋予了疱疹病毒中独一无二的能力 —— <strong>整合入宿主染色体端粒</strong>(iciHHV-6):病毒 dsDNA 嵌入染色体 dsDNA 并沿生殖系遗传。对流程而言这意味着两点:dsDNA 是<strong>稳定的靶标</strong>,无需逆转录步骤,可由纳米孔直接读取,包括天然甲基化;而 ONT 长读长能够<strong>完整捕获"病毒–染色体"嵌合连接</strong>,在 qPCR 根本无能为力之处区分整合与复制。</p>' +
@@ -10909,7 +10909,7 @@
     '<ul><li><strong>人类微生物组计划 (HMP,NIH,2007–2016)</strong>——表明<strong>微生物基因数量约为人类基因的 100 倍</strong>,且<strong>不存在统一的"健康微生物组"</strong>:健康人群的物种组成差异巨大,而<strong>功能谱(代谢通路)比物种名单更稳定</strong>。</li>' +
     '<li><strong>MetaHIT(欧盟,2008–2012)</strong>——构建了包含 <strong>330 万微生物基因</strong>的目录,描述了<strong>肠型</strong>(以 <em>Bacteroides</em>、<em>Prevotella</em> 或 <em>Ruminococcus</em> 为优势的稳定群落构型),并将<strong>微生物组基因丰富度低下与肥胖、系统性炎症及炎症性肠病 (IBD)</strong> 联系起来。</li></ul>' +
     '<p>两大项目的共同结论:<strong>宏基因组学的诊断价值在于功能与菌株,而非属级名单</strong>。我们的流程正是按此构建:基于纳米孔长读长的全长 16S 与鸟枪法宏基因组学,一次运行即可获得物种/菌株级分辨率、功能注释与耐药组分析。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:粪便、直肠拭子、黏膜活检。<strong>Edge 场景 (Flongle)</strong> 最适合 16S/ITS 扩增子与靶向 panel;深度肠道鸟枪测序属于 Desktop/Cloud 任务 (MinION 及以上)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。<strong>Edge 场景 (Flongle)</strong> 最适合 16S/ITS 扩增子与靶向 panel;深度肠道鸟枪测序属于 Desktop/Cloud 任务 (MinION 及以上)。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告——物种级分类谱、多样性指标(香农指数、基因丰富度)、菌群失调标志物、FMT 后的恢复动态、耐药组(AMR 基因);面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -10980,7 +10980,7 @@
     '<h2>🧬 流程说明</h2>' +
     '<p>阴道微生物组是<strong>人类微生物组计划</strong>的五个关键部位之一,在人体各生物群落中以<strong>低多样性</strong>独树一帜:与肠道不同,这里的健康不取决于物种丰富度,而取决于<strong>乳杆菌的优势地位</strong>。阴道群落分为五种类型——<strong>社区状态类型 (CST I–V)</strong>:<strong>CST I</strong>(以卷曲乳杆菌 <em>Lactobacillus crispatus</em> 为优势)是低 pH、屏障稳定的保护性状态;<strong>CST IV</strong>(多种厌氧菌——<em>Gardnerella</em>、<em>Prevotella</em>、<em>Atopobium</em>)是菌群失调,临床上对应细菌性阴道病。在预后上,区分"良好"与"过渡"状态至关重要:惰性乳杆菌 <em>L. iners</em> 并非保护者,而是通往菌群失调的桥梁。</p>' +
     '<p>我们的流程基于纳米孔<strong>全长 16S rRNA 基因</strong>测序数据,确定 CST 分型、乳杆菌与关键厌氧菌的物种组成,以及早产和复发性细菌性阴道病的风险标志物——样本自取,数小时出结果。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:<strong>自取</strong>阴道拭子(低生物量不构成障碍)。最佳方案:快速建库并在 <strong>Flongle</strong> 上运行,适用于门诊筛查场景 (Edge)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。最佳方案:快速建库并在 <strong>Flongle</strong> 上运行,适用于门诊筛查场景 (Edge)。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告——CST 分型、乳杆菌物种谱、菌群失调标志物与风险评估;面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -11137,7 +11137,7 @@
   EN['/assembly-audit/'] =
     '<h1>Audit a Finished Bacterial Assembly</h1><p>assembly.audit 0.1.0 measures fragmentation, estimates completeness and model contamination with CheckM2, retains QUAST reports and optionally assesses read support. <b>RUO. N50 is not correctness; high global completeness does not prove absence of a particular gene.</b></p>' +
     '<h2>Scope and inputs</h2><p>A declared bacterial isolate, not plasmids, viruses, eukaryotes, MAGs or metagenomes. One FASTA/FASTA.gz (up to 30 Mb and 100,000 contigs), no hidden short-contig removal; optional Illumina PE or long-read FASTQ and an optional reference for QUAST comparison only. Reference differences may be genuine strain differences. Organism identity and taxonomic purity are not established; use <a href="/taxa-screen/">taxa_screen</a> separately. Every threshold is declared explicitly. The map-ont long-read alignment heuristic is not instrument/Q calibration and does not silently impose an ONT quality profile on Nanoporus data.</p>' +
-    '<h2>Measurements and limits</h2><p>Length, N50/L50, GC and ambiguous bases; QUAST 5.3.0; CheckM2 1.1.0 with a pinned v3 database and model hashes. CheckM2 contamination is a model estimate, not the fraction of foreign cells or evidence of no human material. Mapped-primary-read fraction is distinct from filtered genome breadth. Zero-covered bases and contigs remain in the denominator, MAPQ/BQ are explicit, PE overlap is counted once, secondary/supplementary/duplicate/QCFAIL records are excluded. Low-coverage intervals use 0-based half-open BED.</p>' +
+    '<h2>Measurements and limits</h2><p>Length, N50/L50, GC and ambiguous bases; QUAST 5.3.0; CheckM2 1.1.0 with a pinned v3 database and model hashes. CheckM2 contamination is a model estimate, not the fraction of foreign cells or evidence of no human reads. Mapped-primary-read fraction is distinct from filtered genome breadth. Zero-covered bases and contigs remain in the denominator, MAPQ/BQ are explicit, PE overlap is counted once, secondary/supplementary/duplicate/QCFAIL records are excluded. Low-coverage intervals use 0-based half-open BED.</p>' +
     '<h2>Verdicts, not universal PASS</h2><p><b>criteria_not_met</b>: a declared criterion fails. <b>limited_evidence</b>: tested criteria meet thresholds but read support was not assessed. <b>declared_criteria_met</b>: criteria meet thresholds under this policy, not proof of correctness. <b>invalid</b>: malformed input, damaged knowledge or tool failure. <code>gene_absence_inference=not_authorized</code> always: biological loss requires locus-specific evidence.</p>' +
     '<h2>Known constructions</h2><p>Whole E. coli MG1655: 100% completeness / 0.14% model contamination, limited evidence without reads. Exact half: 48.63% / 0.01%, LOW_COMPLETENESS. The same full genome split every 4 kb (1161 contigs): 100% / 2.89%, FRAGMENTED. Whole E. coli plus B. subtilis: 100% / 85.46%, HIGH_MODEL_CONTAMINATION. These percentages do not calibrate laboratory admixture. All 4642 synthetic PE reads mapped, yet only 14.73% of the genome had ≥1x coverage: read return is not genome breadth.</p>' +
     '<h2>Availability</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00064">CAPS-2026-00064</a>, version 0.1.0, cloud-amd64 verified. Edge / separate Desktop builds are not published. <a href="https://cloud.onsiteseq.io/pipelines">Run in Cloud</a>.</p>' +
@@ -11344,7 +11344,7 @@
       'pk-bioequivalence': ['Average Bioequivalence (pk.bioequivalence)', 'The geometric mean ratio, the 90% confidence interval and the bioequivalence conclusion under a DECLARED model. In one published study two models over the same 91 observations give opposite conclusions, and both pass the one-sided test — which is why the model is declared and a one-sided conclusion is never reported as equivalence. Estimability of the difference is settled by refutation: instead of \u00abdoes not differ from zero\u00bb a null-space vector of the design is exhibited. The conclusion arithmetic and the estimability criterion are proved in Lean 4. Capsule CAPS-2026-00099.'],
       'pk-nca': ['Non-Compartmental Pharmacokinetic Analysis', 'AUC, Cmax, Tmax, half-life, clearance and volume of distribution from a concentration-time curve after a single oral dose. The units, the rule for values below the limit of quantification and the rule for the terminal window are declared, not inferred: comparing numbers computed under different rules is invalid. The exact arithmetic is proved in Lean 4, and the implementation is checked against the proved core on every run. Capsule CAPS-2026-00093.'],
       'target-evidence': ['Drug-target Evidence Matrix', 'Manually curated evidence for one target–disease pair: input structure, IDs, source hashes and limited upstream contract checks. Does not establish source authenticity, claim accuracy, target validation or drug efficacy. A refused input stays a failed run, but the reason is in summary.json, not only in the log. Research use only. Capsule CAPS-2026-00133.'],
-      'taxa-screen': ['Taxonomic Screening and Mixture Signals', 'FASTQ SE/PE or FASTA: preliminary taxonomic profile, expected organism, human material, unclassified fraction and controls. Genus evidence is not a species call; read fractions are not cell fractions. RUO. Capsule CAPS-2026-00053.'],
+      'taxa-screen': ['Taxonomic Screening and Mixture Signals', 'FASTQ SE/PE or FASTA: preliminary taxonomic profile, expected organism, human reads, unclassified fraction and controls. Genus evidence is not a species call; read fractions are not cell fractions. RUO. Capsule CAPS-2026-00053.'],
       'longreads-qc': ['Long-Read QC', 'Long reads → yield, lengths, N50 and nominal Q before and after the chopper filter you declare, plus NanoPlot. The instrument is declared explicitly and supplies no thresholds; Q calibration is not established. Placeholder constant Q is detected. RUO. Capsule CAPS-2026-00068.'],
       'assembly-audit': ['Finished Bacterial Assembly Audit', 'Bacterial isolate FASTA: fragmentation, QUAST, CheckM2 completeness/model contamination and optional read support. Explicit thresholds, coverage gaps, versions and hashes. N50 is not correctness; high completeness does not prove absence of a particular gene. RUO. Capsule CAPS-2026-00064.'],
       'functional-enrichment': ['Functional Enrichment: ORA and GSEA', 'Gene lists with an explicit background, a ranked table or rnaseq.de output: ORA and preranked fgsea on pinned MSigDB 2026.2 Hallmark/GO:BP/Reactome (human, mouse) or a declared custom pack. FDR, overlap, leading genes, mapped-ID fraction, database versions and the actual background. Stops on unsuitable organism, mass ID loss or invalid background. Association, not mechanism. RUO. Capsule CAPS-2026-00062.'],
@@ -11377,7 +11377,7 @@
       'cdifficile':   ['C. difficile (Clostridia)', 'Drug resistance and toxigenicity determination of Clostridioides difficile — causative agent of antibiotic-associated colitis. In the cloud, per isolate — capsule CAPS-2026-00026, toxinotype not covered.'],
       'perfringens':  ['Gas Gangrene (C. perfringens)', 'Engine A 0.6.0: nanopore reads or a ready FASTA assembly, species by ANI, MLST and AMR. Toxinotype A–G requires reads; otherwise NO-CALL. Cloud capsule CAPS-2026-00066; RUO, gene absence not proven.'],
       'botulinum':    ['Botulism (C. botulinum)', 'bont A–G detection and serotyping in hours — the most potent toxin known; antitoxin works only when given early'],
-      'sordellii':    ['Toxic Shock (P. sordellii & C. septicum)', 'Shock without fever after childbirth and spontaneous gangrene as a marker of occult cancer — tcsL/tcsH and csa detection from blood and tissue in hours'],
+      'sordellii':    ['Toxic Shock (P. sordellii & C. septicum)', 'Shock without fever after childbirth and spontaneous gangrene as a marker of occult cancer — tcsL/tcsH and csa detection in FASTQ data in hours'],
       'novyi':        ['C. novyi-NT Oncolytic', 'Oncolytic clostridia — genomic QC of the therapeutic strain and monitoring of spore germination in the hypoxic tumour core'],
       'chauvoei':     ['Blackleg (C. chauvoei)', 'Emphysematous carbuncle of cattle — field differentiation from anthrax, cctA detection, molecular epidemiology of outbreaks'],
       'gonorrhoeae':  ['Gonorrhoea (N. gonorrhoeae)', 'Drug resistance determination of Neisseria gonorrhoeae — WHO priority AMR pathogen. In the cloud, per isolate — capsule CAPS-2026-00026.'],
@@ -11402,7 +11402,7 @@
       'magnaporthe':  ['Rice Blast (Magnaporthe oryzae)', 'The most devastating rice disease — race and Avr-effector monitoring, Triticum pathotype (wheat blast), fungicide sensitivity'],
       'hlb': ['Citrus Huanglongbing (HLB)', 'Citrus greening — four-locus CLas/CLaf/CLam research panel with RefCheck and a real CLas control; CAPS-2026-00122, cloud-amd64 verified'],
       'sarscov2':     ['Coronavirus SARS-CoV-2', 'Variant (subtype) and antiviral drug resistance determination'],
-      'helicobacter': ['Helicobacter pylori', 'Resistance and virulence profile (cagA/vacA) of H. pylori from a biopsy in one day — for personalised eradication therapy'],
+      'helicobacter': ['Helicobacter pylori', 'Resistance and virulence profile (cagA/vacA) of H. pylori from FASTQ data in one day — for personalised eradication therapy'],
       'plasmodium': ['Malaria', 'P. falciparum resistance profiling (artemisinin and ACT partner drugs), species identification and hrp2/hrp3 deletion detection — verification of imported cases'],
       'influenza': ['Influenza', 'Subtyping, genome-segment reassortment (antigenic shift) and antiviral resistance — influenza strain monitoring'],
       'staphylococcus': ['S. aureus (Staphylococcus)', 'MRSA/VRSA and full AMR profile determination — leading nosocomial pathogen. In the cloud, per isolate — capsule CAPS-2026-00026.'],
@@ -11416,8 +11416,8 @@
       'microbiome':   ['Gut Microbiome', 'In the footsteps of HMP and MetaHIT: full-length 16S to species level, before/after FMT profiling in recurrent C. difficile, ICU resistome — enterotypes and functions over genus lists'],
       'vaginal':      ['Vaginal Microbiome', 'CST typing and L. crispatus vs L. iners on full-length 16S — a predictor of preterm birth and bacterial vaginosis relapse'],
       'cmv':          ['Cytomegalovirus (CMV)', 'Resistance genotyping in transplant care: UL97 (ganciclovir), UL54, UL56 (letermovir) — 5–20% minority subpopulations that Sanger cannot see'],
-      'hsv':          ['Herpes Simplex (HSV-1/HSV-2)', 'Encephalitis — every hour costs neurons: CSF mNGS and acyclovir resistance (UL23/UL30) in immunocompromised patients within hours'],
-      'ebv':          ['Epstein–Barr Virus (EBV)', '"Cantonese cancer" — nasopharyngeal carcinoma screening by plasma EBV DNA, strain typing (del-LMP1) and terminal-repeat clonality; PTLD'],
+      'hsv':          ['Herpes Simplex (HSV-1/HSV-2)', 'Encephalitis — every hour costs neurons: mNGS FASTQ analysis and acyclovir resistance (UL23/UL30) in immunocompromised patients within hours'],
+      'ebv':          ['Epstein–Barr Virus (EBV)', '"Cantonese cancer" — nasopharyngeal carcinoma research using EBV DNA sequencing data, strain typing (del-LMP1) and terminal-repeat clonality; PTLD'],
       'hhv6':         ['HHV-6 & iciHHV-6', 'The integration trap: ~1% of people carry HHV-6 in the germline — chimeric virus–telomere reads tell it from reactivation and spare unneeded ganciclovir'],
       'identikit':    ['DNA Forensic Portrait', 'Appearance, ancestry and age prediction from crime scene DNA — Forensic DNA Phenotyping via nanopore sequencing'],
       'phytophthora': ['Phytophthora & Plant Pathogens', 'Metagenomic identification of plant pathogens and fungicide resistance — P. infestans, Fusarium, Botrytis, etc. Right in the field.'],
@@ -11484,7 +11484,7 @@
       'perfringens': ['气性坏疽(产气荚膜梭菌)', '引擎 A 0.6.0：纳米孔读段或现成 FASTA 组装，ANI 菌种鉴定、MLST 和 AMR。A–G 毒素分型需要读段，否则 NO-CALL。云端胶囊 CAPS-2026-00066；仅供研究，不证明基因缺失。'],
       'cdifficile': ['艰难梭菌 (C. difficile)', '艰难梭菌(Clostridioides difficile)——抗生素相关性结肠炎病原体——的耐药性与产毒能力检测。云端按菌株分析:胶囊 CAPS-2026-00026,不含毒素型。'],
       'botulinum': ['肉毒中毒 (C. botulinum)', '数小时完成 bont A–G 检测与血清分型 — 已知最剧烈的毒素;抗毒素仅在早期给药时有效'],
-      'sordellii': ['中毒性休克 (P. sordellii 与 C. septicum)', '产后无发热休克与作为隐匿癌症标志的自发性坏疽 — 数小时内从血液和组织检测 tcsL/tcsH 与 csa'],
+      'sordellii': ['中毒性休克 (P. sordellii 与 C. septicum)', '产后无发热休克与作为隐匿癌症标志的自发性坏疽 — 数小时内在 FASTQ 数据中检测 tcsL/tcsH 与 csa'],
       'novyi': ['溶瘤梭菌 C. novyi-NT', '溶瘤梭菌 — 治疗菌株基因组质控与肿瘤缺氧核心孢子萌发监测'],
       'chauvoei': ['气肿疽 (C. chauvoei)', '牛气肿疽 — 现场与炭疽鉴别、cctA 检测、暴发的分子流行病学'],
       'hbv':  ['乙型肝炎 (HBV)', 'HBV 基因分型 (A–J)、聚合酶耐药突变 (YMDD)、HBeAg 状态与肝癌风险标志物 — 一次检测完成'],
@@ -11563,8 +11563,8 @@
       'microbiome': ['肠道微生物组', '沿袭 HMP 与 MetaHIT:全长 16S 精确到种、复发性艰难梭菌感染 FMT 前后谱分析、ICU 耐药组 — 肠型与功能胜过属级清单'],
       'vaginal': ['阴道微生物组', '基于全长 16S 的 CST 分型与卷曲乳杆菌/惰性乳杆菌鉴别 — 早产与细菌性阴道病复发的预测指标'],
       'cmv': ['巨细胞病毒 (CMV)', '移植医学中的耐药基因分型:UL97(更昔洛韦)、UL54、UL56(莱特莫韦)— Sanger 测序无法发现的 5–20% 少数亚群'],
-      'hsv': ['单纯疱疹病毒 (HSV-1/HSV-2)', '脑炎 — 每小时都是神经元:脑脊液 mNGS 与免疫抑制患者的阿昔洛韦耐药 (UL23/UL30),数小时出结果'],
-      'ebv': ['EB 病毒 (EBV)', '"广东癌" — 血浆 EBV DNA 鼻咽癌筛查、株型分型 (del-LMP1) 与末端重复序列克隆性分析;PTLD'],
+      'hsv': ['单纯疱疹病毒 (HSV-1/HSV-2)', '脑炎 — 每小时都是神经元:mNGS FASTQ 数据分析与免疫抑制患者的阿昔洛韦耐药 (UL23/UL30),数小时出结果'],
+      'ebv': ['EB 病毒 (EBV)', '"广东癌" — 基于 EBV DNA 测序数据的鼻咽癌研究、株型分型 (del-LMP1) 与末端重复序列克隆性分析;PTLD'],
       'hhv6': ['HHV-6 与 iciHHV-6', '整合陷阱:约 1% 人群生殖系携带 HHV-6 — 病毒-端粒嵌合读段区分整合与再激活,避免不必要的更昔洛韦'],
       'hiv':  ['HIV(艾滋病病毒)', 'HIV-1 耐药性与亚型鉴定。云端胶囊 CAPS-2026-00033(ONT)与 CAPS-2026-00034(Sanger)。'],
       'identikit': ['DNA 法医画像', '从犯罪现场 DNA 预测外貌、祖源与年龄 — 基于纳米孔测序的法医 DNA 表型分型'],
