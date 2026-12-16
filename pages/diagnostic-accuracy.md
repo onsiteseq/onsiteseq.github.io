@@ -59,4 +59,4 @@ permalink: /diagnostic-accuracy/
 * 📄 [Chu H, Cole SR. Bivariate meta-analysis of sensitivity and specificity with sparse data: a generalized linear mixed model approach. J Clin Epidemiol. 2006;59:1331–1332](https://doi.org/10.1016/j.jclinepi.2006.06.011)
 * 📄 [Harbord RM et al. A unification of models for meta-analysis of diagnostic accuracy studies. Biostatistics. 2007;8:239–251](https://doi.org/10.1093/biostatistics/kxl004)
 * 📄 [Карточка капсулы в реестре OnSiteSeq Caps](https://caps.onsiteseq.io/CAPS-2026-00080)
-* 📄 [Метаанализ и непрямые сравнения (ITC)](/itc/) и [анализ выживаемости](/survival/) — соседние капсулы раздела
+* 📄 [Метаанализ и непрямые сравнения (ITC)](/itc/) — соседняя капсула раздела
