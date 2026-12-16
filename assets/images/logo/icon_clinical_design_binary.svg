@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<!-- clinical.design.binary (CAPS-2026-00145): одно объявление — три числа.
+     Три столбика: 45 % против 65 %, α = 0,05, мощность 90 % дают 125, 128 или 131 на
+     группу — в зависимости от того, КАКУЮ формулу назвал протокол. Четвёртая рамка
+     пустая и перечёркнута: протокол, не назвавший формулу, не получает числа вовсе —
+     статус «не определено объявлением», код 0. Число не измеряется, а следует из
+     объявления; разница между столбиками — цена несказанного слова. -->
+<title>Три столбика: 125, 128 и 131 на группу при одном объявлении, и пустая рамка там, где формула не названа</title>
+<g stroke="#6d28d9" stroke-width="2.2" fill="none">
+  <rect x="12" y="46" width="16" height="36" rx="2" fill="#ede9fe"/>
+  <rect x="34" y="40" width="16" height="42" rx="2" fill="#ddd6fe"/>
+  <rect x="56" y="34" width="16" height="48" rx="2" fill="#c4b5fd"/>
+</g>
+<g stroke="#94a3b8" stroke-width="2" fill="none" stroke-dasharray="4 3">
+  <rect x="78" y="34" width="16" height="48" rx="2"/>
+</g>
+<path d="M78 82 L94 34" stroke="#94a3b8" stroke-width="2" fill="none"/>
+<path d="M12 82 L94 82" stroke="#475569" stroke-width="1.8" fill="none"/>
+<text x="20" y="40" font-family="system-ui, sans-serif" font-size="10" fill="#6d28d9" text-anchor="middle">125</text>
+<text x="42" y="34" font-family="system-ui, sans-serif" font-size="10" fill="#6d28d9" text-anchor="middle">128</text>
+<text x="64" y="28" font-family="system-ui, sans-serif" font-size="10" fill="#6d28d9" text-anchor="middle">131</text>
+<text x="86" y="28" font-family="system-ui, sans-serif" font-size="12" fill="#94a3b8" text-anchor="middle">?</text>
+<text x="50" y="96" font-family="system-ui, sans-serif" font-size="9" fill="#64748b" text-anchor="middle">одно объявление — три формулы</text>
+</svg>

@@ -408,19 +408,20 @@
     '<li><strong>Output:</strong> a research-use-only profile of genetic resistance mechanisms: family, allele or catalogued variant, evidence-based drug association, read support, investigated scope and reasons for no-call.</li>' +
     '<li><strong>Not included:</strong> measured MIC, clinical S/I/R categories or treatment recommendations. Absence of a known mechanism does not prove susceptibility.</li></ul><hr>' +
     '<h2>Development Status</h2>' +
-    '<p>The project is <strong>in development</strong>. Architecture and open-data metadata audits are complete, with eight core and five exploratory profile modules defined. The dedicated <em>E. coli</em> pangenome pack, new Arbiter schema, container image and independent validation are not ready.</p>' +
+    '<p>The project is <strong>in development</strong>. The first <code>0.1.0-ruo-dev</code> capsule covers only four chromosomal loci, <code>gyrA/gyrB/parC/parE</code>, and catalogued quinolone-resistance mechanisms. The full profile of eight core and five exploratory modules remains a design. Independent accuracy has not been evaluated (<code>B5 NOT_MET</code>).</p>' +
     tbl(['Platform', 'Status'], [
-      ['<strong>OnSiteSeq Cockpit Edge</strong>', 'Dedicated capsule not published'],
+      ['<strong>OnSiteSeq Cockpit Edge</strong>', 'ARM64 RUO development capsule published for Jetson; native offline controls and x86 comparison passed'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', 'Dedicated capsule not published'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', 'Dedicated capsule not published; broad per-isolate search is available as reusable Engine A, <a href="https://caps.onsiteseq.io/CAPS-2026-00066">CAPS-2026-00066</a>']
+      ['<strong>OnSiteSeq Cockpit Cloud</strong>', 'amd64 development image published in Harbor; broad per-isolate search is also available as reusable Engine A, <a href="https://caps.onsiteseq.io/CAPS-2026-00066">CAPS-2026-00066</a>']
     ]) +
+    '<p>The capsule is available in the OnSiteSeq Cockpit Edge catalog. Input requires one <code>FASTQ.gz</code> and a <code>run_config.json</code> declaring ONT R10.4.1, e8.2/kit 14 chemistry, <code>sup</code> basecalling and a single isolate. HAC or undeclared parameters produce a research refusal. Results contain no negative calls, MIC, S/I/R or treatment recommendations.</p>' +
     '<p><em>E. coli</em> support in general Engine A means an MG1655 reference, Achtman MLST scheme and the AMRFinderPlus <code>Escherichia</code> organism setting. It is neither independent validation of a species-specific profile nor an antibiogram prediction.</p><hr>' +
     '<h2>One Capsule, Three Internal Workflows</h2>' +
     '<ol><li><strong>Input control:</strong> read integrity, data fitness and species checks. Differentiation between <em>E. coli</em> and closely related <em>Shigella</em> requires explicit assessment.</li>' +
     '<li><strong>B-Ecoli, the main pangenomic workflow:</strong> graphs for chromosomal loci, regulatory regions and acquired families; selection of an observed haplotype and verification against reads.</li>' +
     '<li><strong>A, supplementary broad search:</strong> assembly, species identification, MLST and AMRFinderPlus. Findings outside panel B are retained and explicitly labelled as assembly-based rather than graph-confirmed.</li>' +
     '<li><strong>Arbiter with an E. coli profile:</strong> reconciliation, no conclusion on conflict, links to source calls and a reproducible log. Agreement between engines using the same knowledge base is not independent truth.</li></ol>' +
-    '<p>Reused components are Engine A 0.6.0 (<a href="https://caps.onsiteseq.io/CAPS-2026-00066">CAPS-2026-00066</a>), graph Engine B 0.4.1 (<a href="https://caps.onsiteseq.io/CAPS-2026-00027">CAPS-2026-00027</a>) and Arbiter 0.2.1 (<a href="https://caps.onsiteseq.io/CAPS-2026-00028">CAPS-2026-00028</a>). The published B panel targets <em>Klebsiella pneumoniae</em>; changing its reference alone does not make it an <em>E. coli</em> panel.</p><hr>' +
+    '<p>Reused components are Engine A 0.6.0 (<a href="https://caps.onsiteseq.io/CAPS-2026-00066">CAPS-2026-00066</a>), graph Engine B 0.4.1 (<a href="https://caps.onsiteseq.io/CAPS-2026-00027">CAPS-2026-00027</a>) and Arbiter 0.2.1 (<a href="https://caps.onsiteseq.io/CAPS-2026-00028">CAPS-2026-00028</a>). The current v0.1 development capsule separately freezes Engine A 0.5.0. The published B panel targets <em>Klebsiella pneumoniae</em>; changing its reference alone does not make it an <em>E. coli</em> panel.</p><hr>' +
     '<h2>Planned Profile</h2>' +
     '<p>Eight core modules define the intended first-release scope. This is a design, not an approved interpretation catalogue: every determinant-to-drug association requires a separately checked source.</p>' +
     tbl(['Module', 'Targets', 'Interpretation boundary'], [
@@ -439,7 +440,7 @@
     '<ul><li>Low coverage of an acquired locus does not automatically become <code>absent</code>.</li><li>An empty findings list is not proof of absence.</li><li>An unresolved target is not labelled wild type.</li><li>Each result retains pack version and hash, sequence provenance, depth, allele support, copy status, no-call reason and the source of the drug association.</li></ul><hr>' +
     '<h2>Data and Independent Validation</h2>' +
     '<p>The metadata audit produced exact per-isolate links for <strong>1,016 development candidates</strong> from the open Hong Kong 2025 Nanopore dataset and <strong>192 reserve candidates</strong> from the ESC 2024 dataset. The latter contains 188 Unicycler hybrid assemblies and four Flye long-read-only assemblies.</p>' +
-    '<p>This is a <strong>metadata-only freeze</strong>, not an admitted independent reserve. Before graph construction, sequences and assemblies must be checked, truth independently adjudicated, shared and near clonal isolates excluded, and the reserve expanded. The target is at least 250 independent isolates after filtering for the preregistered error criterion; the current 188 hybrid assemblies are insufficient.</p>' +
+    '<p>Independent accuracy validation remains incomplete (<code>B5 NOT_MET</code>), and the development capsule makes no independent-reserve accuracy claim. The preregistered error criterion targets at least 250 independent isolates after filtering; the candidates listed above do not demonstrate that this criterion has been met.</p>' +
     '<hr>' +
     '<h2>Sources</h2><ul>' +
     '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12334759/">Hong Kong, 2025 — 1,016 E. coli isolates with Nanopore reads and research phenotype records</a></li>' +
@@ -461,19 +462,20 @@
     '<li><strong>输出：</strong>仅供研究使用的遗传耐药机制谱，包括基因家族、等位基因或目录变异、有来源的药物关联、读段支持、已研究范围和无法判定的原因。</li>' +
     '<li><strong>不包括：</strong>实测 MIC、临床 S/I/R 分类或治疗建议。未发现已知机制并不等于敏感。</li></ul><hr>' +
     '<h2>开发状态</h2>' +
-    '<p>项目<strong>正在开发</strong>。架构调研和开放数据元数据审计已完成，确定了八个核心模块和五个探索模块。专用大肠杆菌泛基因组包、新仲裁器模式、容器镜像及独立验证尚未完成。</p>' +
+    '<p>项目<strong>正在开发</strong>。首个 <code>0.1.0-ruo-dev</code> 胶囊仅覆盖四个染色体位点 <code>gyrA/gyrB/parC/parE</code> 及目录中的喹诺酮耐药机制。八个核心模块和五个探索模块的完整谱仍是设计方案，尚未进行独立准确性评估（<code>B5 NOT_MET</code>）。</p>' +
     tbl(['平台', '状态'], [
-      ['<strong>OnSiteSeq Cockpit Edge</strong>', '专用胶囊尚未发布'],
+      ['<strong>OnSiteSeq Cockpit Edge</strong>', '面向 Jetson 的 ARM64 RUO 开发胶囊已发布；原生离线对照及与 x86 的比较均通过'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '专用胶囊尚未发布'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '专用胶囊尚未发布；可复用引擎 A <a href="https://caps.onsiteseq.io/CAPS-2026-00066">CAPS-2026-00066</a> 提供分离株广泛搜索']
+      ['<strong>OnSiteSeq Cockpit Cloud</strong>', 'amd64 开发镜像已发布到 Harbor；可复用引擎 A <a href="https://caps.onsiteseq.io/CAPS-2026-00066">CAPS-2026-00066</a> 也提供分离株广泛搜索']
     ]) +
+    '<p>胶囊已在 OnSiteSeq Cockpit Edge 目录中提供。输入需要一个 <code>FASTQ.gz</code> 和明确声明 ONT R10.4.1、e8.2/kit 14 化学、<code>sup</code> 碱基识别及单一分离株的 <code>run_config.json</code>。HAC 或未声明参数会得到研究性拒绝。结果不含阴性判定、MIC、S/I/R 或治疗建议。</p>' +
     '<p>通用引擎 A 对大肠杆菌的支持包括 MG1655 参考、Achtman MLST 方案和 AMRFinderPlus 的 <code>Escherichia</code> 设置。这不等同于物种专用 profile 的独立验证，也不是抗生素敏感性预测。</p><hr>' +
     '<h2>一个胶囊，三条内部流程</h2>' +
     '<ol><li><strong>输入检查：</strong>读段完整性、数据适用性和菌种核验；大肠杆菌与近缘志贺菌的区分需要单独评估。</li>' +
     '<li><strong>B-Ecoli 主泛基因组流程：</strong>为染色体位点、调控区和获得性家族建立图，选择已观察单倍型并以读段验证。</li>' +
     '<li><strong>A 辅助广泛搜索：</strong>组装、菌种鉴定、MLST 和 AMRFinderPlus。面板 B 之外的发现会保留，并明确标为组装结果而非图确认结果。</li>' +
     '<li><strong>大肠杆菌专用仲裁器：</strong>协调证据、冲突时不作结论、链接原始判定并保存可复现日志。共用知识库的两个引擎一致，不构成独立真值。</li></ol>' +
-    '<p>复用组件为引擎 A 0.6.0（<a href="https://caps.onsiteseq.io/CAPS-2026-00066">CAPS-2026-00066</a>）、图引擎 B 0.4.1（<a href="https://caps.onsiteseq.io/CAPS-2026-00027">CAPS-2026-00027</a>）和仲裁器 0.2.1（<a href="https://caps.onsiteseq.io/CAPS-2026-00028">CAPS-2026-00028</a>）。已发布的 B 面板针对肺炎克雷伯菌，仅更换参考不能将其变为大肠杆菌面板。</p><hr>' +
+    '<p>复用组件为引擎 A 0.6.0（<a href="https://caps.onsiteseq.io/CAPS-2026-00066">CAPS-2026-00066</a>）、图引擎 B 0.4.1（<a href="https://caps.onsiteseq.io/CAPS-2026-00027">CAPS-2026-00027</a>）和仲裁器 0.2.1（<a href="https://caps.onsiteseq.io/CAPS-2026-00028">CAPS-2026-00028</a>）。当前 v0.1 开发胶囊单独冻结引擎 A 0.5.0。已发布的 B 面板针对肺炎克雷伯菌，仅更换参考不能将其变为大肠杆菌面板。</p><hr>' +
     '<h2>计划的 profile</h2>' +
     '<p>八个核心模块界定首个版本的范围。这是设计方案，并非已批准的解释目录；每项“决定因子—药物”关联都必须有独立核查的来源。</p>' +
     tbl(['模块', '目标', '解释边界'], [
@@ -492,7 +494,7 @@
     '<ul><li>获得性位点覆盖度低不会自动变为 <code>absent</code>。</li><li>空发现列表不是不存在的证据。</li><li>未解决的靶标不会标为野生型。</li><li>每项结果保留包版本和哈希、序列来源、深度、等位基因支持、拷贝状态、无法判定原因及药物关联来源。</li></ul><hr>' +
     '<h2>数据与独立验证</h2>' +
     '<p>元数据审计已建立精确的逐分离株关联：香港 2025 开放 Nanopore 数据集中的 <strong>1,016 个开发候选</strong>，以及 ESC 2024 数据集中的 <strong>192 个储备候选</strong>。后者包括 188 个 Unicycler 混合组装和四个仅使用长读长的 Flye 组装。</p>' +
-    '<p>目前仅<strong>冻结元数据</strong>，独立储备尚未获准使用。构建图之前必须检查序列和组装、独立裁定真值、排除共同及近缘克隆，并扩充储备。按预注册误差标准，过滤后目标为至少 250 个独立分离株；现有 188 个混合组装不足。</p>' +
+    '<p>独立准确性验证尚未完成（<code>B5 NOT_MET</code>），开发胶囊不对独立储备作准确性声明。预注册误差标准要求过滤后至少 250 个独立分离株；上述候选不能证明该标准已经达成。</p>' +
     '<hr>' +
     '<h2>来源</h2><ul>' +
     '<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12334759/">香港，2025 — 1,016 个大肠杆菌分离株的 Nanopore 读段和研究性表型记录</a></li>' +
@@ -4817,6 +4819,189 @@
     '<li>📄 <a href="/compound-standardize/">OnSiteSeq compound.standardize</a> — chemical identity of the compounds before the analysis</li>' +
     '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00135">Capsule card in the OnSiteSeq Caps registry</a></li></ul>';
 
+  /* ── tox.evidence: counted outcomes and what the study could not see (CAPS-2026-00143) ── */
+  EN['/tox-evidence/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
+    '<img src="/assets/images/logo/icon_tox_evidence.svg" alt="Four incidence bars across dose groups; a dashed line of the detection floor runs above them and the tallest bar does not reach it; a pale block above that bar is what would have gone unseen; at the top an empty crossed-out frame — the overall safety label that is not there" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>Counted Outcomes and What the Study Could Not See</h1>' +
+    '<p style="font-size:1.2em;color:#555">&ldquo;Not distinguished&rdquo; is a statement about the design of the study, not about the substance</p></div><hr>' +
+    '<h2>🧭 Why it matters</h2>' +
+    '<p>&ldquo;No differences from control were detected&rdquo; sounds like a result about a substance. It is in fact a statement about <strong>group sizes and background</strong>: against one background the study would have called five cases a difference, against another forty, and against a third it would have called <strong>nothing</strong> a difference, &ldquo;all of them fell ill&rdquo; included. That is why this capsule cannot print the quiet answer on its own: the verdict and the <strong>detection floor</strong> live in the same row.</p>' +
+    '<p>Here is what that means on a real study. NTP TR 578 — Ginkgo biloba extract, a two-year gavage study (NIH Publication No. 13-5920), male F344/N rats, doses of 0, 100, 300 and 1000 mg/kg per day.</p>' +
+    '<table><thead><tr><th align="left">Finding</th><th align="left">Counts by dose</th><th align="left">Answer at the declared 5%</th></tr></thead><tbody>' +
+    '<tr><td>Thyroid gland, follicular cell adenoma</td><td>2/50 &middot; 1/50 &middot; 3/49 &middot; <strong>5/45</strong></td><td>not distinguished, <code>p</code> = <strong>0.176405</strong></td></tr>' +
+    '<tr><td>Mononuclear cell leukemia</td><td>9/50 &middot; 12/50 &middot; <strong>22/50</strong> &middot; <strong>21/50</strong></td><td><strong>signal</strong> at 300 and 1000 (<code>p</code> = 0.004445 and 0.007808)</td></tr>' +
+    '<tr><td>Thyroid gland, C-cell adenoma</td><td>10/50 &middot; 9/50 &middot; 10/49 &middot; <strong>1/45</strong></td><td>a decrease; <code>p</code> = 0.999522</td></tr>' +
+    '<tr><td>Skin, subcutaneous tissue fibrosarcoma</td><td>0/50 &middot; 0/50 &middot; 0/50 &middot; <strong>3/50</strong></td><td>not distinguished, <code>p</code> = 4/33 &asymp; 0.121</td></tr>' +
+    '</tbody></table>' +
+    '<p>The first row is the one worth reading. The top dose gives <strong>exactly</strong> 129952493/736672313 and does not separate from the control. But with a control of 2 of 50 and a group of 45 animals, the test would have called a difference only <strong>from eight cases</strong>: an incidence of up to <strong>15.6%</strong> would have gone unseen. Five of forty-five is 11.1% — more than twice the control, and still below what this study is able to see.</p>' +
+    '<p><strong>The capsule never issues an overall safety label.</strong> The field <code>overall_safety_label</code> is always <code>null</code> and the reason stands beside it. The run statuses are <code>signals_present</code>, <code>no_signal_distinguished</code> and <code>nothing_this_study_could_see</code>; none of them is a word about safety.</p><hr>' +
+    '<h2>🔁 The control decides the verdict</h2>' +
+    '<p>For that same finding the report prints a <strong>historical control</strong> in a footnote: 6 of 299 in studies with the same vehicle. Substitute it for the concurrent control and the answer inverts:</p>' +
+    '<table><thead><tr><th align="left">Control</th><th align="left">Answer on the same five cases</th></tr></thead><tbody>' +
+    '<tr><td>Concurrent, 2 of 50</td><td>not distinguished at 5% (<code>p</code> = 0.176)</td></tr>' +
+    '<tr><td>Historical, 6 of 299</td><td><strong>a signal even at 1%</strong> (<code>p</code> &asymp; 0.0078)</td></tr>' +
+    '</tbody></table>' +
+    '<p>A historical control was collected on other animals, in other years and often in another laboratory. The capsule accepts it <strong>as context only</strong> and prints it beside the answer; declaring it the control of comparison is refused at exit 2. That run ships with the capsule as a <strong>deliberately wrong control</strong> — it is demonstrated, not described.</p><hr>' +
+    '<h2>➗ The denominator changes the quantity</h2>' +
+    '<p>The same study, the same numerators. The NTP report prints animals examined at the site; the Carcinogenic Potency Database, for the same studies, prints all animals in the group:</p>' +
+    '<table><thead><tr><th align="left">Denominator</th><th align="left">Top dose</th><th align="right"><code>p</code></th></tr></thead><tbody>' +
+    '<tr><td><code>examined_at_site</code></td><td>5 of 45</td><td align="right">0.176405</td></tr>' +
+    '<tr><td><code>animals_in_group</code></td><td>5 of 50</td><td align="right"><strong>0.218016</strong></td></tr>' +
+    '</tbody></table>' +
+    '<p>Both databases are reputable, the numbers are real in both, and the quantity comes out different. So the denominator is <strong>declared</strong>, never implied; a document without it is refused.</p><hr>' +
+    '<h2>👁 What the study could not have seen</h2>' +
+    '<table><thead><tr><th align="left">Background in control</th><th align="right">Animals in group</th><th align="left">A difference would be called from</th></tr></thead><tbody>' +
+    '<tr><td>0 of 50</td><td align="right">50</td><td>5 cases</td></tr>' +
+    '<tr><td>2 of 50</td><td align="right">45</td><td>8 cases (up to <strong>15.6%</strong> unseen)</td></tr>' +
+    '<tr><td>31 of 50</td><td align="right">50</td><td><strong>40 cases</strong> — four animals in five</td></tr>' +
+    '<tr><td>31 of 50</td><td align="right">10</td><td><strong>all ten of them</strong></td></tr>' +
+    '<tr><td>31 of 50</td><td align="right">6</td><td><strong>no outcome whatever</strong></td></tr>' +
+    '</tbody></table>' +
+    '<p>The last row is a status of its own, <code>nothing_this_study_could_see</code>. A negative result from such a study speaks about the design of the study and about nothing else.</p>' +
+    '<p><strong>Survival imbalance</strong> is printed beside every answer, because the declared rule makes no mortality adjustment: 38 of 50 control rats reached the terminal kill against <strong>16 of 45</strong> at the top dose, and in mice 34 of 50 against 21 of 50. These are not two equally observed groups. Disagreement with NTP&rsquo;s own poly-3 follows from that rather than from an error on either side, and its p-values travel in the input document beside ours.</p>' +
+    '<p>Where the data do speak, the answer is not softened: in male mice hepatoblastoma 3/50 — 28/50 — 36/50 — 38/50 is a signal in every group, matching NTP&rsquo;s &ldquo;clear evidence&rdquo;, and the rat leukemia at 300 and 1000 mg/kg agrees with its poly-3 (P = 0.004 and 0.003).</p><hr>' +
+    '<h2>🧮 What is proved</h2>' +
+    '<p>The proved core <strong>ToxCore</strong> in Lean 4 (v4.36.0, no mathlib, <code>decide</code> only, <code>native_decide</code> forbidden): <strong>36 theorems</strong>, <strong>9 on no axiom whatsoever</strong>, none on <code>Classical.choice</code>. Findings and groups are identified <strong>by number and never by name</strong>: String equality in the language core pulls in the axiom of choice, and a conclusion about counted animals should not rest on it.</p>' +
+    '<p><code>Nat.choose</code> is not in core Lean and naive recursion is infeasible in the kernel, so the binomial coefficients are built from Pascal rows and the construction is tied back to the textbook separately: Pascal&rsquo;s rule, the row edges, the row sums and Vandermonde&rsquo;s identity, all by <code>decide</code>.</p>' +
+    '<p>Proved: the exact one-sided test in integers; the detection floor as a <strong>floor</strong> rather than the first number that happened to pass; the monotonicity of <code>p</code>, without which &ldquo;the smallest k&rdquo; may not be called a floor at all; the order of the dose series; whether the dose at which a finding appears is bounded above; survival imbalance; and that &ldquo;nobody was examined&rdquo; is not a zero while &ldquo;more affected than examined&rdquo; is not a count.</p>' +
+    '<p>On every run the capsule computes its own answer, hands the same inputs to a binary built from the same definitions and compares <strong>numbers, not records</strong>: the core prints <code>p</code> as an unreduced pair of integers and the capsule as a reduced fraction, and equality of pairs here would be equality of notation. There is no mode that skips the check. A disagreement with the core, or a core that cannot be consulted, stops the run and prints <strong>no quantity at all</strong>.</p><hr>' +
+    '<h2>🔬 How it was checked</h2>' +
+    '<ul><li><strong>The reference is pinned whole:</strong> the SHA-256 of the report PDF itself (4,336,307 bytes, 192 pages) and of the extraction from it (396 rows), and <strong>every one of the 396 cells was checked against the percentage NTP itself printed</strong>. The examples are re-derived from that extraction at every acceptance and compared byte for byte: an example edited by hand fails the build.</li>' +
+    '<li><strong>Two inconsistencies were found in the published report itself</strong> and are kept as printed rather than smoothed: a preputial-gland denominator of 30 where the group prints 31 (explained — 49 of 50 examined), and a uterus row printing 27 where every other site in that group prints 37 (unexplained). Two further NTP reports were extracted and their output <strong>discarded entirely</strong> rather than patched into shape.</li>' +
+    '<li><strong>Acceptance runs inside the image, offline:</strong> SHA-256 of the whole context, the pinned core started and made to reproduce cases the Lean kernel settled by <code>decide</code> — with a case settled <strong>negatively</strong> (exactly four fifths of survival is not yet an imbalance) checked to come back negative, and a tampered verdict checked to be caught, so a binary that always agreed would not pass.</li>' +
+    '<li><strong>62 controls</strong> — 23 input refusals, arithmetic shortcuts each shown to disagree with the definition <strong>on the real numbers of this study</strong>, a lying core caught, and end-to-end runs including the platform&rsquo;s own argument-less launch. And <strong>68 tests</strong> with no skips.</li>' +
+    '<li><strong>The staged context rehearses its own acceptance twice before the image is built</strong> — once under a foreign home directory and once with a <code>PATH</code> holding <code>python3</code> and <code>bash</code> alone: the image has no <code>git</code>, and a missing tool must not be read as permission to skip a check.</li>' +
+    '<li><strong>The capsule&rsquo;s own caveat was corrected by what a check found:</strong> it quoted the group with the largest floor <strong>count</strong> until it was changed to the largest unseen <strong>fraction</strong> — fifteen of fifty and fifteen of forty are not the same share.</li>' +
+    '<li><strong>The finished image was run twice with no network:</strong> <code>summary.json</code> matched byte for byte. Acceptance separately covers the quiet study (<strong>exit 0</strong> with every quantity printed, because &ldquo;no signal separated&rdquo; is a result and not a failure), three refusals at exit 2, and a <strong>hidden core</strong> (exit 3, <code>core_not_consulted</code>, with no quantity beside it).</li>' +
+    '<li><strong>RefCheck does not apply</strong>, and the capsule does not substitute its own checks for it: the input holds no FASTA, GFF, GenBank, CDS, coordinates or sequence markers — there is nothing here to check against a reference.</li></ul><hr>' +
+    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00143">CAPS-2026-00143</a>') + '<hr>' +
+    '<h2>⚖️ What the capsule does not do</h2>' +
+    '<p><strong>This is not a substitute for GLP toxicology, expert assessment or regulatory studies.</strong> The capsule measures nothing — it recounts what was already counted, under a declared rule.</p>' +
+    '<p>It computes no dose-response trend: the test is pairwise, and &ldquo;the series does not fall&rdquo; is an observation about the order of numbers, not a test of dose dependence. It makes no mortality and no multiplicity correction and does not claim them: the number of comparisons is printed so that it is visible how many times the coin was tossed. The one-sided test does not catch a decrease in incidence and should not. It knows nothing of what a lesion means — benign or malignant, reversible or not, substance-related or background: it counts animals, not biology. It converts no animal dose into a human exposure.</p>' +
+    '<p><strong>Model predictions are not admitted at all.</strong> The input is counted outcomes; a model&rsquo;s answer is kept in a separate capsule and is never mixed into this table.</p>' +
+    '<p>Provenance is copied through <strong>as declared</strong>: the capsule receives counts, not the study document, and has nothing to check the hashes against — the report says so in those words, &ldquo;declared, not checked&rdquo;. <strong>A hash binds bytes, not truth</strong>: the pinned PDF is the file as retrieved on 16 December 2026. The capsule has not been run on a real toxicology dossier submitted by a user. Research use only (RUO); the specialist decides.</p><hr>' +
+    '<h2>🔬 Key sources</h2>' +
+    '<ul><li>📄 <a href="https://ntp.niehs.nih.gov/sites/default/files/ntp/htdocs/lt_rpts/tr578_508.pdf">NTP TR 578 — Toxicology and Carcinogenesis Studies of Ginkgo biloba Extract (NIH Publication No. 13-5920)</a> — the pinned reference; a US Government work</li>' +
+    '<li>📄 <a href="https://ntp.niehs.nih.gov/">National Toxicology Program</a> — the programme that prints these reports, and the source of the per-sex, per-species conclusions the declared rule is held against</li>' +
+    '<li>📄 <a href="https://doi.org/10.2307/2531856">Bailer A. J., Portier C. J. <em>Biometrics</em> 1988;44:417&ndash;431</a> — the poly-3 adjustment the capsule does NOT make and does not claim</li>' +
+    '<li>📄 <a href="https://doi.org/10.2307/2340521">Fisher R. A. <em>J R Stat Soc</em> 1922;85:87&ndash;94</a> — the exact test, computed here in integers</li>' +
+    '<li>📄 <a href="https://www.nlm.nih.gov/databases/download/cpdb.html">Carcinogenic Potency Database</a> — the same studies with a DIFFERENT denominator, which is why the denominator is declared</li>' +
+    '<li>📄 <a href="/adme-profile/">OnSiteSeq adme.profile</a> — the sibling capsule: measured stability in liver microsomes</li>' +
+    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00143">Capsule card in the OnSiteSeq Caps registry</a></li></ul>';
+
+  /* ── clinical.design.continuous: sample size for a continuous endpoint (CAPS-2026-00144) ── */
+  EN['/clinical-design/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
+    '<img src="/assets/images/logo/icon_clinical_design.svg" alt="A power curve rising with group size; a dashed line across it is the declared power of 0.80 and the point where they meet is 64 per group; a pale point to its right is 72 after the dropout adjustment; below, the caption 64 to 72" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>Sample Size for a Continuous Endpoint</h1>' +
+    '<p style="font-size:1.2em;color:#555">The number follows from the assumptions, not from the disease</p></div><hr>' +
+    '<h2>🧭 Why it matters</h2>' +
+    '<p>&ldquo;We need 64 per group&rdquo; reads like a property of the disease. It is in fact a <strong>consequence of four numbers named before anyone was enrolled</strong>: the expected effect, the spread, the significance level and the power. Change any of them and the answer changes &mdash; and not by percentage points.</p>' +
+    '<p>Here is that same calculation on a run from the bundled set: an effect of 0.5 units at a spread of 1.0, two-sided alpha of 0.05, power 0.80, dropout 10%.</p>' +
+    '<table><thead><tr><th align="left">Quantity</th><th align="left">Value</th></tr></thead><tbody>' +
+    '<tr><td>Smallest integer n per group</td><td><strong>64</strong></td></tr>' +
+    '<tr><td>Total</td><td>128</td></tr>' +
+    '<tr><td>After the 10% dropout adjustment</td><td><strong>72</strong> per group (rounded <strong>up</strong>, never down)</td></tr>' +
+    '<tr><td>Power achieved at n = 64</td><td><strong>0.8014595579</strong> &mdash; not 0.80</td></tr>' +
+    '<tr><td>Power at n = 63</td><td>below the declared power: 64 is the smallest, not merely a suitable one</td></tr>' +
+    '<tr><td>Sensitivity scenarios</td><td>18 (three effects &times; three spreads &times; two powers)</td></tr>' +
+    '<tr><td>Repeated runs</td><td><strong>byte-identical</strong></td></tr>' +
+    '</tbody></table>' +
+    '<p>The row about achieved power is not pedantry. The declared power is <strong>0.80</strong>, the achieved power <strong>0.8015</strong>: a whole number of people cannot deliver exactly what was asked for, and the capsule prints what came out rather than what was requested. The same row shows why the dropout adjustment rounds up: 64 &divide; 0.9 = 71.1, and 71 people leave fewer than 64 after dropout.</p>' +
+    '<p><strong>The normal approximation is never passed off as the answer.</strong> It only seeds the search; power itself is evaluated exactly, by the noncentral t, and every printed number is <strong>independently checked against R <code>power.t.test</code></strong>.</p><hr>' +
+    '<h2>🧬 How the capsule works</h2>' +
+    '<ul>' +
+    '<li><strong>📥 Input:</strong> a directory holding one <code>plan.json</code> of schema <code>clinical-design-plan/1</code>. The document must declare the protocol version, the study identifier, <strong>human approval</strong> (<code>approved: true</code>), the design, the effect, the spread, alpha, power, the dropout fraction, an upper bound on group size and the sensitivity grid. Not declared is a refusal at exit 2, never a default.</li>' +
+    '<li><strong>The input is assumptions, and it is labelled as such.</strong> The field <code>measurement_kind</code> must read <code>design_assumption</code>; a document declaring the same numbers as <strong>measurements</strong> is refused. A calculation from a result already obtained is a retelling of the p-value, not planning.</li>' +
+    '<li><strong>📤 Output:</strong> a <code>summary.json</code> for an AI agent (the base calculation, 18 sensitivity scenarios, achieved power, the dropout adjustment, the assumptions, input hashes and the list of what the capsule does not do), a <code>sensitivity.csv</code> and a self-contained HTML report under <code>archive/</code>.</li>' +
+    '<li><strong>The upper bound is a scientific requirement, not a technical one.</strong> If the smallest n under the declared assumptions exceeds the declared maximum, the capsule <strong>prints no number</strong>: status <code>not_estimable</code>, flag <code>MAX_SAMPLE_SIZE_EXCEEDED</code> and <strong>exit 0</strong>. The calculation ran; under these assumptions there is no answer &mdash; that is a result, not a failure.</li>' +
+    '</ul><hr>' +
+    '<h2>🚪 A binary endpoint is the sibling capsule, and the refusal names its address</h2>' +
+    '<p>This capsule covers <strong>one</strong> design: two parallel arms, a continuous endpoint, superiority. A document with a binary endpoint is refused at exit 2, and the refusal names <strong>the sibling capsule and its repository</strong>: a binary endpoint is computed by <a href="/clinical-design-binary/">clinical.design.binary</a>, and time-to-event by neither.</p>' +
+    '<p>This is not a formality. Splitting into two capsules makes sense exactly as long as the refusal says <strong>where to go</strong>: &ldquo;unsupported&rdquo; without an address would turn one stop into two. Hence a dedicated <code>binary_endpoint</code> example, and an acceptance gate inside the image that checks the refusal names the sibling, its repository and the fate of time-to-event &mdash; <strong>and that no quantity is printed with it</strong>.</p><hr>' +
+    '<h2>🔬 How it was checked</h2>' +
+    '<ul>' +
+    '<li><strong>Acceptance runs inside the image, with no network:</strong> SHA-256 of the whole context, an independent calculation in R, <strong>24 tests</strong> with not one skipped (a skipped test does not count as acceptance &mdash; that is checked separately, from the junit report).</li>' +
+    '<li><strong>The independent reference is R, not a second copy of the same code.</strong> <code>tools/r_reference.R</code> computes the sizes and the achieved power with the stock <code>power.t.test</code>; a disagreement beyond 1e-9 (2e-6 for power) halts acceptance.</li>' +
+    '<li><strong>Refusals are demonstrated, not promised:</strong> eight deliberately wrong inputs (zero effect, zero spread, an unapproved plan, a dropout fraction of 1.0, power of 1.0, alpha of 0, a foreign schema, a duplicate in the grid) must each give <strong>exit 2</strong> and status <code>invalid</code>; a ninth, the binary endpoint, must additionally name the sibling capsule.</li>' +
+    '<li><strong>Repeated runs are compared byte for byte</strong> across <code>summary.json</code>, <code>sensitivity.csv</code> and the HTML.</li>' +
+    '<li><strong>A cloud run</strong> was performed separately from acceptance, launched by the platform: 64 per group, 128 in total, 72 after the adjustment, achieved power 0.8014595579, no flags. That is a check of the arithmetic on a declared example, not clinical validation.</li>' +
+    '<li><strong>The defects were found by runs, not by reading code.</strong> The example generator wiped each directory and thereby <strong>deleted the reference computed in R</strong> &mdash; acceptance would one day have checked itself against itself. And a failed build passed silently: <code>docker build</code> ran through a pipe without <code>pipefail</code>, so the checks went to the <strong>previous</strong> image carrying the same tag. Both are fixed; both were visible only on a real run.</li>' +
+    '</ul><hr>' +
+    '<h2>📊 Product availability</h2>' +
+    '<table><thead><tr><th align="left">Platform</th><th align="left">Availability</th></tr></thead><tbody>' +
+    '<tr><td><strong>OnSiteSeq Cockpit Edge</strong></td><td>🔴 Not planned</td></tr>' +
+    '<tr><td><strong>OnSiteSeq Cockpit Desktop</strong></td><td>🔴 Not planned</td></tr>' +
+    '<tr><td><strong>OnSiteSeq Cockpit Cloud</strong></td><td>🟢 <strong>Available</strong> &mdash; capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00144">CAPS-2026-00144</a></td></tr>' +
+    '</tbody></table><hr>' +
+    '<h2>⚖️ What the capsule does not do</h2>' +
+    '<p><strong>Effect, spread, dropout and power are assumptions, not estimates</strong>, and the sensitivity scenarios form neither a distribution nor a confidence interval. The capsule does not choose an endpoint, does not choose a model, issues no clinical conclusion and <strong>does not replace a protocol, ethics or regulatory approval</strong>. Only independent parallel groups, 1:1 allocation and a two-sided alpha are covered; non-inferiority, equivalence, cluster and stepped-wedge designs, repeated measures and interim analyses are out of profile. A binary endpoint is the sibling capsule; time-to-event is computed by neither. RefCheck does not apply: no FASTA, GFF, GenBank, CDS, coordinates or sequence markers are admitted at all. Research use only; the specialist decides.</p><hr>' +
+    '<h2>🔬 Key sources</h2>' +
+    '<ul>' +
+    '<li>📄 <a href="https://database.ich.org/sites/default/files/E9_Guideline.pdf">ICH E9. Statistical Principles for Clinical Trials, Step 4, 5 February 1998</a> &mdash; design, assumptions and sensitivity analysis</li>' +
+    '<li>📄 <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/power.t.test.html">R <code>power.t.test</code> (package stats)</a> &mdash; the independent reference every printed number is checked against</li>' +
+    '<li>📄 <a href="/clinical-design-binary/">OnSiteSeq clinical.design.binary</a> &mdash; the sibling capsule: a binary endpoint under a declared formula</li>' +
+    '<li>📄 <a href="/trial-estimand/">OnSiteSeq trial.estimand</a> &mdash; the sibling capsule: a treatment effect under a declared ICH E9(R1) estimand</li>' +
+    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00144">Capsule card in the OnSiteSeq Caps registry</a></li></ul>';
+
+  /* ── clinical.design.binary: sample size for a binary endpoint (CAPS-2026-00145) ── */
+  EN['/clinical-design-binary/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
+    '<img src="/assets/images/logo/icon_clinical_design_binary.svg" alt="Three bars carrying the numbers 125, 128 and 131 under one and the same declaration, and a fourth empty crossed-out frame with a question mark: a protocol that did not name the formula gets no number" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>Sample Size for a Binary Endpoint</h1>' +
+    '<p style="font-size:1.2em;color:#555">One declaration, three formulas, three different numbers</p></div><hr>' +
+    '<h2>🧭 Why it matters</h2>' +
+    '<p>A protocol states: &ldquo;at 45% against 65%, alpha 0.05 and power 90%, 128 subjects per group are required&rdquo;. That cannot be checked &mdash; not until it is said <strong>under which formula</strong>. The same four numbers give:</p>' +
+    '<table><thead><tr><th align="left">Formula variant</th><th align="left">What it is</th><th align="left">n per group</th></tr></thead><tbody>' +
+    '<tr><td><code>unpooled</code></td><td>separate variances</td><td><strong>125</strong></td></tr>' +
+    '<tr><td><code>pooled</code></td><td>pooled under the significance quantile, separate under power</td><td><strong>128</strong></td></tr>' +
+    '<tr><td><code>pooled_simple</code></td><td>pooled under both quantiles</td><td><strong>131</strong></td></tr>' +
+    '</tbody></table>' +
+    '<p>Six people per group apart, under <strong>identical</strong> assumptions. So a protocol that did not name the variant receives not a number but the status <strong><code>not_determined_by_the_declaration</code></strong> at <strong>exit 0</strong>: the calculation ran, and under this declaration there is no answer. One that did name it receives the number and a separate line on whether it matches what was printed.</p>' +
+    '<p>Checked against real publications: of <strong>15</strong> published calculations <strong>11 reproduce</strong> &mdash; but under <strong>three different</strong> formulas, which is to say there is no single &ldquo;formula for a binary endpoint&rdquo; in the literature. Four (<code>immunonutrition</code>, <code>lymbr</code>, <code>ticagrelor-end</code>, <code>uti-nudge</code>) reproduce under <strong>none</strong>, and that is left standing rather than tuned away.</p><hr>' +
+    '<h2>🧮 What is computed in integers, and why it matters</h2>' +
+    '<p>Everything the answer depends on is computed in <strong>exact integers</strong>, with no floating point: <code>0.05</code> in JSON is not one twentieth, and a sample size is the outcome of a comparison in which an error in the last place moves the integer by one.</p>' +
+    '<ul>' +
+    '<li><strong>Quantiles are not computed but taken from a pinned table &mdash; as a pair of bounds.</strong> The size is computed at <strong>both</strong> bounds and the number is named only if they agree. Beside it is printed whether rounding the quantile to three digits would have changed it.</li>' +
+    '<li><strong>A root is either taken exactly or not at all:</strong> each variant carries <code>root_was_exact</code>. For <code>pooled</code> on the example above it is <strong>not</strong> exact &mdash; and that is said, not hidden.</li>' +
+    '<li><strong>Dropout is applied under exactly one of two declared rules</strong>, and both are shown. On <code>cbm-alcohol</code>: the divide rule gives 151 per group, the multiply rule 148, and the published trial enrolled <strong>150</strong> &mdash; matching neither. The capsule prints that rather than smoothing it over.</li>' +
+    '</ul><hr>' +
+    '<h2>🔒 What exactly is proved</h2>' +
+    '<p>That n is the smallest integer under the declared proportions, quantiles, allocation ratio and declared formula is proved in Lean 4 &mdash; the <strong>DesignCore</strong> kernel: <strong>35 facts, every one of them on no axiom at all</strong>. The kernel takes no root and searches for no number: it <strong>checks the bound it is handed</strong>, answering three questions per variant &mdash; is n sufficient, is n &minus; 1 insufficient, and did n + 1 turn out &ldquo;sufficient but not minimal&rdquo;.</p>' +
+    '<p>On every run the capsule computes the answer itself, hands the same inputs to a binary built from the proved definitions, and compares <strong>integer against integer, with no tolerance</strong>. There is no mode that skips the check: a disagreement with the kernel, or an inability to consult it, gives <strong>exit 3</strong> and <strong>not one printed quantity</strong>.</p><hr>' +
+    '<h2>🚪 Fifteen stops, and each names itself</h2>' +
+    '<p>Fifteen input conditions are refused at <strong>exit 2</strong>, and each refusal opens with its own name in brackets &mdash; <code>[endpoint_out_of_profile]</code>, <code>[formula_variant_not_declared]</code>, <code>[effect_observed_in_this_trial]</code> and so on. Two of them are worth the rest of this page:</p>' +
+    '<ul>' +
+    '<li><strong><code>effect_observed_in_this_trial</code></strong> &mdash; a proportion declared as observed in <strong>this same</strong> trial is refused: power computed from the result obtained is a retelling of the p-value.</li>' +
+    '<li><strong><code>endpoint_out_of_profile</code></strong> &mdash; a continuous endpoint is refused <strong>with the sibling\'s address</strong>: it is computed by <a href="/clinical-design/">clinical.design.continuous</a>. A refusal without an address would leave the caller nowhere to go, so the acceptance inside the image checks for the address, not merely for the exit code.</li>' +
+    '</ul>' +
+    '<p>On any refusal the summary and the HTML report are written all the same: a run that left nothing behind cannot be examined.</p><hr>' +
+    '<h2>🔬 How it was checked</h2>' +
+    '<ul>' +
+    '<li><strong>Acceptance runs inside the image, with no network:</strong> SHA-256 of the whole context, the proved kernel binary pinned by SHA-256, the 19 protocols of the reference set, <strong>32 tests</strong> with none skipped.</li>' +
+    '<li><strong>The reproduction tally is recomputed on every build:</strong> 15 cases, 11 reproducing, exactly the four named reproducing under no formula, and the variants they reproduce under must be all three. Tuning towards a tidier tally would break acceptance.</li>' +
+    '<li><strong>An unconsulted kernel is a control of its own:</strong> a run against a non-existent binary must give <strong>exit 3</strong>, status <code>core_not_consulted</code> and no quantities.</li>' +
+    '<li><strong>Repeated runs are compared byte for byte</strong> across the summary and the report.</li>' +
+    '<li><strong>A cloud run</strong> was performed separately from acceptance: 125 / 128 / 131 by variant, the published 128 reproducing under <code>pooled</code>, the kernel agreeing on every question.</li>' +
+    '<li><strong>A defect was found by a run, not by reading code:</strong> the byte-identity check on repeats <strong>had never run at all</strong> &mdash; the loop variable expanded on the build machine, where it does not exist, and the step died right after a successful build. Fixed; the repeats are now genuinely compared.</li>' +
+    '</ul><hr>' +
+    '<h2>📊 Product availability</h2>' +
+    '<table><thead><tr><th align="left">Platform</th><th align="left">Availability</th></tr></thead><tbody>' +
+    '<tr><td><strong>OnSiteSeq Cockpit Edge</strong></td><td>🔴 Not planned</td></tr>' +
+    '<tr><td><strong>OnSiteSeq Cockpit Desktop</strong></td><td>🔴 Not planned</td></tr>' +
+    '<tr><td><strong>OnSiteSeq Cockpit Cloud</strong></td><td>🟢 <strong>Available</strong> &mdash; capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00145">CAPS-2026-00145</a></td></tr>' +
+    '</tbody></table><hr>' +
+    '<h2>⚖️ What the capsule does not do</h2>' +
+    '<p><strong>It issues no verdict that &ldquo;the power is adequate&rdquo; at all</strong> &mdash; the verdict field stays empty, and the reason is printed beside it: adequacy is a judgement about the clinical importance of the declared effect and about the feasibility of recruitment, not a property of arithmetic. Agreement with the number printed in a protocol says only that <strong>the arithmetic worked out under some formula</strong>: it confirms neither the assumptions nor the feasibility of the study. The proportions themselves are not checked &mdash; declared is not established, and a proportion taken from a pilot study systematically overstates the effect. The smallest detectable difference is a demand on nature at the chosen size, not an estimate of the effect and not &ldquo;power after the fact&rdquo;. The profile is one binary endpoint in two parallel groups, fixed size, superiority; non-inferiority, equivalence, cluster and stepped-wedge designs are out of profile. The arcsine transform, the continuity correction and size selection by simulation are refused by name: the proved kernel holds no certificate of minimality for them. A continuous endpoint is the sibling capsule; time-to-event is computed by neither. This is not a protocol, not a statistical analysis plan and not a substitute for ethics or regulatory approval. Research use only; the specialist decides.</p><hr>' +
+    '<h2>🔬 Key sources</h2>' +
+    '<ul>' +
+    '<li>📄 <a href="https://database.ich.org/sites/default/files/E9_Guideline.pdf">ICH E9. Statistical Principles for Clinical Trials, Step 4, 5 February 1998</a> &mdash; pre-planning and the role of declared assumptions</li>' +
+    '<li>📄 <a href="https://lean-lang.org/">Lean 4 &mdash; the language and proof system the DesignCore kernel is written in</a></li>' +
+    '<li>📄 <a href="/clinical-design/">OnSiteSeq clinical.design.continuous</a> &mdash; the sibling capsule: a continuous endpoint and the exact noncentral t</li>' +
+    '<li>📄 <a href="/trial-estimand/">OnSiteSeq trial.estimand</a> &mdash; the sibling capsule: a treatment effect under a declared ICH E9(R1) estimand</li>' +
+    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00145">Capsule card in the OnSiteSeq Caps registry</a></li></ul>';
+
   /* ── sar.explore: a potency series under its declared conventions (CAPS-2026-00137) ── */
   EN['/sar-explore/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
@@ -5869,6 +6054,189 @@
     '<li>📄 <a href="/sar-explore/">OnSiteSeq sar.explore</a>——邻近的胶囊：在所声明约定之下阅读的活性序列</li>' +
     '<li>📄 <a href="/compound-standardize/">OnSiteSeq compound.standardize</a>——分析之前化合物的化学身份</li>' +
     '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00135">OnSiteSeq Caps 注册表中的胶囊卡片</a></li></ul>';
+
+  /* ── 已计数的结局，以及这项实验看不见的东西 (CAPS-2026-00143) ── */
+  ZH['/tox-evidence/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
+    '<img src="/assets/images/logo/icon_tox_evidence.svg" alt="按剂量排列的四根发病率柱；柱子上方有一条虚线表示检出下限，最高的一根也够不到它；该柱与虚线之间的浅色方块是本会被漏掉的部分；顶部是一个被划掉的空框——这里并不存在的总体安全性结论" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>已计数的结局，以及这项实验看不见的东西</h1>' +
+    '<p style="font-size:1.2em;color:#555">«未见差异»是关于实验设计的陈述，而不是关于这种物质的陈述</p></div><hr>' +
+    '<h2>🧭 为什么重要</h2>' +
+    '<p>«未检出与对照的差异»听起来像是关于一种物质的结果。实际上它是关于<strong>组的大小与背景发生率</strong>的陈述：在一种背景下，这项实验会把五例称为差异；在另一种背景下要四十例；而在第三种背景下，它«任何»结果都不会称为差异——包括«全部都病了»。因此本胶囊不会单独印出那个沉默的回答：判定与<strong>检出下限</strong>处在同一行。</p>' +
+    '<p>在一项真实研究上这意味着什么。NTP TR 578——银杏提取物，为期两年的灌胃研究（NIH Publication No. 13-5920），雄性 F344/N 大鼠，剂量为每日 0、100、300 与 1000 mg/kg。</p>' +
+    '<table><thead><tr><th align="left">发现</th><th align="left">按剂量的计数</th><th align="left">在所声明的 5% 下的回答</th></tr></thead><tbody>' +
+    '<tr><td>甲状腺滤泡细胞腺瘤</td><td>2/50 &middot; 1/50 &middot; 3/49 &middot; <strong>5/45</strong></td><td>不可区分，<code>p</code> = <strong>0.176405</strong></td></tr>' +
+    '<tr><td>单核细胞白血病</td><td>9/50 &middot; 12/50 &middot; <strong>22/50</strong> &middot; <strong>21/50</strong></td><td>在 300 与 1000 处为<strong>信号</strong>（<code>p</code> = 0.004445 与 0.007808）</td></tr>' +
+    '<tr><td>甲状腺 C 细胞腺瘤</td><td>10/50 &middot; 9/50 &middot; 10/49 &middot; <strong>1/45</strong></td><td>是下降；<code>p</code> = 0.999522</td></tr>' +
+    '<tr><td>皮肤皮下组织纤维肉瘤</td><td>0/50 &middot; 0/50 &middot; 0/50 &middot; <strong>3/50</strong></td><td>不可区分，<code>p</code> = 4/33 &asymp; 0.121</td></tr>' +
+    '</tbody></table>' +
+    '<p>值得细读的是第一行。最高剂量给出的是<strong>恰好</strong> 129952493/736672313，与对照不可区分。但在对照为 50 例中 2 例、组内 45 只动物的条件下，该检验要<strong>从八例起</strong>才会称之为差异：高达 <strong>15.6%</strong> 的发病率本会被漏掉。四十五分之五是 11.1%——是对照的两倍多，却仍低于这项实验所能看见的。</p>' +
+    '<p><strong>本胶囊从不给出总体安全性结论。</strong>字段 <code>overall_safety_label</code> 永远是 <code>null</code>，其旁边印着原因。运行状态只有 <code>signals_present</code>、<code>no_signal_distinguished</code> 与 <code>nothing_this_study_could_see</code>；没有一个是关于安全性的用语。</p><hr>' +
+    '<h2>🔁 对照决定判定</h2>' +
+    '<p>对同一个发现，报告在脚注中印出了<strong>历史对照</strong>：在同一溶媒的研究中为 299 例中 6 例。把它替换掉同期对照，回答就反转：</p>' +
+    '<table><thead><tr><th align="left">对照</th><th align="left">在同样这五例上的回答</th></tr></thead><tbody>' +
+    '<tr><td>同期对照，50 例中 2 例</td><td>在 5% 下不可区分（<code>p</code> = 0.176）</td></tr>' +
+    '<tr><td>历史对照，299 例中 6 例</td><td><strong>即便在 1% 下也是信号</strong>（<code>p</code> &asymp; 0.0078）</td></tr>' +
+    '</tbody></table>' +
+    '<p>历史对照来自另一批动物、另一些年份，往往还来自另一个实验室。本胶囊<strong>只把它当作背景信息</strong>接受，并印在回答旁边；把它声明为比较用的对照会以退出码 2 被拒。该次运行作为<strong>故意错误的对照</strong>随胶囊一同提供——它是被演示出来的，而不是被描述出来的。</p><hr>' +
+    '<h2>➗ 分母改变数值</h2>' +
+    '<p>同一项研究，同样的分子。NTP 报告印出的是在该部位受检的动物数；Carcinogenic Potency Database 对同样这些研究印出的却是组内全部动物数：</p>' +
+    '<table><thead><tr><th align="left">分母</th><th align="left">最高剂量</th><th align="right"><code>p</code></th></tr></thead><tbody>' +
+    '<tr><td><code>examined_at_site</code></td><td>45 例中 5 例</td><td align="right">0.176405</td></tr>' +
+    '<tr><td><code>animals_in_group</code></td><td>50 例中 5 例</td><td align="right"><strong>0.218016</strong></td></tr>' +
+    '</tbody></table>' +
+    '<p>两个数据库都很权威，其中的数字都是真实的，而算出的数值却不同。因此分母必须<strong>被声明</strong>，决不默认；没有它的文档会被拒。</p><hr>' +
+    '<h2>👁 这项实验本来看不见什么</h2>' +
+    '<table><thead><tr><th align="left">对照中的背景</th><th align="right">组内动物数</th><th align="left">从多少例起才会称为差异</th></tr></thead><tbody>' +
+    '<tr><td>50 例中 0 例</td><td align="right">50</td><td>5 例</td></tr>' +
+    '<tr><td>50 例中 2 例</td><td align="right">45</td><td>8 例（高达 <strong>15.6%</strong> 被漏掉）</td></tr>' +
+    '<tr><td>50 例中 31 例</td><td align="right">50</td><td><strong>40 例</strong>——五只里有四只</td></tr>' +
+    '<tr><td>50 例中 31 例</td><td align="right">10</td><td><strong>十只全部</strong></td></tr>' +
+    '<tr><td>50 例中 31 例</td><td align="right">6</td><td><strong>任何结果都不会</strong></td></tr>' +
+    '</tbody></table>' +
+    '<p>最后一行是一个独立的状态 <code>nothing_this_study_could_see</code>。这样一项实验的阴性结果，谈的是实验设计本身，别的什么也没谈。</p>' +
+    '<p>每个回答旁边都印着<strong>生存率的失衡</strong>，因为所声明的规则不作死亡率校正：对照组 50 只大鼠中有 38 只活到计划处死，而最高剂量组是 45 只中的 <strong>16 只</strong>；小鼠则是 50 只中的 34 只对 50 只中的 21 只。这并不是两组被同等观察的动物。与 NTP 自己的 poly-3 不一致正是由此而来，而不是任何一方算错，其 p 值就与我们的并列放在输入文档中。</p>' +
+    '<p>在数据确有所言之处，回答不会被软化：雄性小鼠的肝母细胞瘤 3/50 — 28/50 — 36/50 — 38/50 在每一组都是信号，与 NTP 的«clear evidence»一致；大鼠在 300 与 1000 mg/kg 的白血病也与它的 poly-3 一致（P = 0.004 与 0.003）。</p><hr>' +
+    '<h2>🧮 证明了什么</h2>' +
+    '<p>已证明的内核 <strong>ToxCore</strong> 写在 Lean 4 中（v4.36.0，不用 mathlib，只用 <code>decide</code>，禁用 <code>native_decide</code>）：<strong>36 条定理</strong>，其中 <strong>9 条不依赖任何公理</strong>，没有一条依赖 <code>Classical.choice</code>。发现与分组以<strong>序号而非名称</strong>标识：语言内核中的字符串相等会带进选择公理，而关于已计数动物的结论不应依赖于它。</p>' +
+    '<p>Lean 内核中没有 <code>Nat.choose</code>，朴素递归在内核里又跑不动，因此二项式系数由帕斯卡三角的逐行构造得出，并另行与教科书对接：帕斯卡法则、行的两端、行的和与范德蒙卷积，全部由 <code>decide</code> 证明。</p>' +
+    '<p>已证明的有：以整数实现的精确单侧检验；检出下限确实是<strong>下限</strong>，而不是碰巧第一个通过的数；<code>p</code> 的单调性——没有它就不许把«最小的 k»称作下限；按剂量的序列次序；发现所出现的剂量是否被从上方界定；生存率的失衡；以及«没有检查过任何个体»不是零，而«患病数多于受检数»不是一个计数。</p>' +
+    '<p>每次运行，胶囊自己算出答案，把同样的输入交给由同一批定义构建的二进制程序，并比较<strong>数值而非写法</strong>：内核把 <code>p</code> 印成未约分的整数对，胶囊印成约分后的分数，在这里比较数对就成了比较写法。没有跳过这项核对的模式。与内核不一致，或根本问不到内核，都会中止运行，并且<strong>不印出任何数值</strong>。</p><hr>' +
+    '<h2>🔬 如何验证</h2>' +
+    '<ul><li><strong>参考资料被整体锁定：</strong>报告 PDF 本身（4 336 307 字节、192 页）与由它抽取出的表格（396 行）都按 SHA-256 锁定，并且 <strong>396 个单元格中的每一个都与 NTP 自己印出的百分比核对过</strong>。每次验收都从该抽取表重新生成示例并逐字节比对：手工改过的示例会让构建失败。</li>' +
+    '<li><strong>在已发表的报告本身中发现了两处不一致</strong>，按原样保留而不加抹平：包皮腺的分母为 30，而该组印的是 31（可解释——50 只中受检 49 只）；子宫那一行印的是 27，而该组其他所有部位印的都是 37（无从解释）。另有两份 NTP 报告被抽取过，其输出被<strong>整体弃用</strong>，而不是硬改成样子。</li>' +
+    '<li><strong>验收在镜像内部离线进行：</strong>核对整个上下文的 SHA-256，启动被锁定的内核并要求它重现 Lean 内核以 <code>decide</code> 判定过的案例——其中一个被判定为<strong>否</strong>的案例（生存率恰好相差五分之四还算不上失衡）被检查必须仍然返回否，而一个被篡改的判定必须被抓出，因此一个总是点头的二进制程序通不过验收。</li>' +
+    '<li><strong>62 项对照</strong>——23 项输入拒绝、若干算术捷径（每一项都<strong>在这项研究的真实数字上</strong>被证明与定义不符）、一个被抓出的说谎内核，以及包括平台自身«不传任何路径参数»启动在内的端到端运行。另有 <strong>68 项测试</strong>，无一跳过。</li>' +
+    '<li><strong>在构建镜像之前，铺开的上下文会把自己的验收预演两遍</strong>——一次在陌生的主目录下，一次在只有 <code>python3</code> 与 <code>bash</code> 的 <code>PATH</code> 下：镜像里没有 <code>git</code>，而工具缺失不得被读作可以跳过检查的许可。</li>' +
+    '<li><strong>胶囊自己的那条提示语正是被一项检查纠正的：</strong>它原先引用的是下限<strong>例数</strong>最大的那一组，后来改成了被漏掉的<strong>比例</strong>最大的那一组——五十分之十五与四十分之十五并不是同一个比例。</li>' +
+    '<li><strong>成品镜像在无网络下运行了两次：</strong><code>summary.json</code> 逐字节一致。验收另外覆盖了沉默的实验（<strong>退出码 0</strong> 并印出全部数值，因为«没有信号被区分出来»是结果而不是失败）、三类退出码 2 的拒绝，以及<strong>被藏起来的内核</strong>（退出码 3，<code>core_not_consulted</code>，旁边不带任何数值）。</li>' +
+    '<li><strong>RefCheck 在此不适用</strong>，而胶囊也不拿自家检查去顶替它：输入中没有 FASTA、GFF、GenBank、CDS、坐标或序列标记——这里没有任何需要与参考序列核对的东西。</li></ul><hr>' +
+    av('🔴 不在计划内', '🔴 不在计划内', '🟢 <strong>可用</strong>——胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00143">CAPS-2026-00143</a>') + '<hr>' +
+    '<h2>⚖️ 胶囊不做什么</h2>' +
+    '<p><strong>这不能替代 GLP 毒理学、专家评估与法规研究。</strong>胶囊什么也不测量——它只是在所声明的规则下，把已经数过的东西重新算一遍。</p>' +
+    '<p>它不计算剂量—反应趋势：检验是两两进行的，而«序列没有下降»只是关于数字次序的观察，不是剂量依赖性的检验。它不作死亡率校正，也不作多重比较校正，并且不声称自己作过：比较次数会被印出，好让人看见硬币被抛了多少次。单侧检验抓不到发病率的下降，也不应该抓到。它对所发现的病变意味着什么一无所知——良性还是恶性、可逆还是不可逆、与受试物相关还是背景性的：它数的是动物，不是生物学。它也不把动物剂量换算成人的暴露量。</p>' +
+    '<p><strong>模型预测根本不被接受为输入。</strong>输入只有已计数的实验结局；模型给出的答案由另一个胶囊保管，决不混入这张表。</p>' +
+    '<p>来源信息是<strong>按所声明的样子</strong>照抄的：胶囊收到的是计数，不是研究文档，没有东西可以用来核对那些哈希——报告里就是这么写的，«已声明，未核对»。<strong>哈希约束的是字节，不是真相</strong>：被锁定的 PDF 只是 2026 年 12 月 16 日取得时的那个文件。胶囊尚未在用户提交的真实毒理学资料上运行过。仅供研究使用（RUO），由专业人员作决定。</p><hr>' +
+    '<h2>🔬 主要来源</h2>' +
+    '<ul><li>📄 <a href="https://ntp.niehs.nih.gov/sites/default/files/ntp/htdocs/lt_rpts/tr578_508.pdf">NTP TR 578——银杏提取物的毒理学与致癌性研究（NIH Publication No. 13-5920）</a>——被锁定的参考资料；美国政府作品</li>' +
+    '<li>📄 <a href="https://ntp.niehs.nih.gov/">美国国家毒理学项目（NTP）</a>——印出这些报告的项目，也是所声明规则所要对照的分性别、分物种结论的来源</li>' +
+    '<li>📄 <a href="https://doi.org/10.2307/2531856">Bailer A. J., Portier C. J. <em>Biometrics</em> 1988;44:417&ndash;431</a>——胶囊«不»作、也不声称作过的 poly-3 校正</li>' +
+    '<li>📄 <a href="https://doi.org/10.2307/2340521">Fisher R. A. <em>J R Stat Soc</em> 1922;85:87&ndash;94</a>——此处以整数计算的精确检验</li>' +
+    '<li>📄 <a href="https://www.nlm.nih.gov/databases/download/cpdb.html">Carcinogenic Potency Database</a>——同样这些研究，却用了«另一个»分母，这正是分母必须声明的原因</li>' +
+    '<li>📄 <a href="/adme-profile/">OnSiteSeq adme.profile</a>——邻近的胶囊：肝微粒体中已测定的稳定性</li>' +
+    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00143">OnSiteSeq Caps 注册表中的胶囊卡片</a></li></ul>';
+
+  /* ── clinical.design.continuous：连续型结局的样本量 (CAPS-2026-00144) ── */
+  ZH['/clinical-design/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
+    '<img src="/assets/images/logo/icon_clinical_design.svg" alt="随组样本量上升的效能曲线；横贯其上的虚线是所声明的效能 0.80，两者相交之处为每组 64 例；其右侧较淡的点是按脱落校正后的 72；下方标注 64 到 72" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>连续型结局的样本量</h1>' +
+    '<p style="font-size:1.2em;color:#555">这个数字出自所作的假定，而不是出自疾病</p></div><hr>' +
+    '<h2>🧭 为什么重要</h2>' +
+    '<p>«每组需要 64 人»听起来像是疾病的属性。实际上，它是<strong>在任何人入组之前就已说出的四个数字</strong>的推论：预期效应、离散程度、显著性水平与效能。改动其中任何一个，答案都会变——而且变动并非以百分点计。</p>' +
+    '<p>下面是随附示例集中同一项计算：效应 0.5 个单位，离散 1.0，双侧 α = 0.05，效能 0.80，脱落 10%。</p>' +
+    '<table><thead><tr><th align="left">数值</th><th align="left">结果</th></tr></thead><tbody>' +
+    '<tr><td>每组最小整数 n</td><td><strong>64</strong></td></tr>' +
+    '<tr><td>合计</td><td>128</td></tr>' +
+    '<tr><td>按 10% 脱落校正后</td><td>每组 <strong>72</strong>（向<strong>上</strong>取整，绝不向下）</td></tr>' +
+    '<tr><td>n = 64 时实际达到的效能</td><td><strong>0.8014595579</strong>，而不是 0.80</td></tr>' +
+    '<tr><td>n = 63 时的效能</td><td>低于所声明的效能：64 是最小值，而不只是«合适»的值</td></tr>' +
+    '<tr><td>敏感性情景</td><td>18 个（三种效应 × 三种离散 × 两种效能）</td></tr>' +
+    '<tr><td>重复运行</td><td><strong>逐字节一致</strong></td></tr>' +
+    '</tbody></table>' +
+    '<p>关于实际效能的那一行并非吹毛求疵。所声明的效能是 <strong>0.80</strong>，实际达到的是 <strong>0.8015</strong>：整数个人无法恰好给出所要求的效能，而胶囊印出的是得到的结果，而不是所要求的。同一行也说明了脱落校正为何向上取整：64 ÷ 0.9 = 71.1，而 71 人在脱落之后剩下的不足 64 人。</p>' +
+    '<p><strong>正态近似绝不被当作答案。</strong>它只用作搜索的起点；效能本身由非中心 t 精确求出，且每一个印出的数字都<strong>独立地与 R <code>power.t.test</code> 核对</strong>。</p><hr>' +
+    '<h2>🧬 胶囊如何工作</h2>' +
+    '<ul>' +
+    '<li><strong>📥 输入：</strong>一个目录，内含一份 <code>clinical-design-plan/1</code> 模式的 <code>plan.json</code>。该文件必须声明方案版本、研究标识、<strong>人的批准</strong>（<code>approved: true</code>）、设计、效应、离散、α、效能、脱落比例、每组样本量上限以及敏感性网格。未声明即以退出码 2 拒绝，而不是取默认值。</li>' +
+    '<li><strong>输入是假定，并且被如此标注。</strong>字段 <code>measurement_kind</code> 必须为 <code>design_assumption</code>；把同样这些数字声明为<strong>测量值</strong>的文件会被拒绝。依据已经得到的结果所作的计算，是对 p 值的复述，而不是计划。</li>' +
+    '<li><strong>📤 输出：</strong>供 AI 智能体使用的 <code>summary.json</code>（基础计算、18 个敏感性情景、实际效能、脱落校正、各项假定、输入哈希，以及胶囊不做之事的清单）、<code>sensitivity.csv</code>，以及 <code>archive/</code> 下自成一体的 HTML 报告。</li>' +
+    '<li><strong>上限是科学要求，而非技术要求。</strong>若在所声明的假定之下最小 n 超出所声明的上限，胶囊<strong>不印出数字</strong>：状态 <code>not_estimable</code>、标志 <code>MAX_SAMPLE_SIZE_EXCEEDED</code>，退出码 <strong>0</strong>。计算已经完成，在这些假定之下没有答案——这是结果，不是故障。</li>' +
+    '</ul><hr>' +
+    '<h2>🚪 二分类结局属于邻近胶囊，拒绝之中会给出它的地址</h2>' +
+    '<p>本胶囊的适用范围只有<strong>一种</strong>设计：两个平行组、连续型结局、优效性。含二分类结局的文件以退出码 2 被拒，并且拒绝信息中写明<strong>邻近胶囊的名称及其代码仓库</strong>：二分类结局由 <a href="/clinical-design-binary/">clinical.design.binary</a> 计算，而生存时间两者都不计算。</p>' +
+    '<p>这并非形式。拆成两个胶囊之所以成立，恰恰在于拒绝会说明<strong>该去哪里</strong>：没有地址的«不支持»会把一次停下变成两次。因此示例中专设 <code>binary_endpoint</code> 一例，镜像内的验收会检查拒绝是否指名了邻近胶囊、其代码仓库以及生存时间的归属——<strong>并且其中没有印出任何一个数值</strong>。</p><hr>' +
+    '<h2>🔬 如何检验</h2>' +
+    '<ul>' +
+    '<li><strong>验收在镜像内、无网络条件下进行：</strong>对整个构建上下文校验 SHA-256、在 R 中独立计算、<strong>24 项测试</strong>且无一跳过（被跳过的测试不算验收——这一点另行按 junit 报告检查）。</li>' +
+    '<li><strong>独立参照是 R，而不是同一段代码的第二份副本。</strong><code>tools/r_reference.R</code> 用标准的 <code>power.t.test</code> 计算样本量与实际效能；差异超过 1e-9（效能为 2e-6）即中止验收。</li>' +
+    '<li><strong>拒绝是被演示出来的，而不是被许诺的：</strong>八个故意出错的输入（零效应、零离散、未批准的方案、脱落比例 1.0、效能 1.0、α = 0、外来模式、网格中的重复项）都必须给出<strong>退出码 2</strong> 与状态 <code>invalid</code>；第九个——二分类结局——还必须指名邻近胶囊。</li>' +
+    '<li><strong>重复运行按字节比对</strong><code>summary.json</code>、<code>sensitivity.csv</code> 与 HTML。</li>' +
+    '<li><strong>云端运行</strong>与验收分开进行，由平台发起：每组 64、合计 128、校正后 72、实际效能 0.8014595579、无标志。这是在所声明示例上对算术的检验，而不是临床验证。</li>' +
+    '<li><strong>缺陷是由运行发现的，而不是由读代码发现的。</strong>示例生成器会清空整个目录，因而<strong>抹掉了在 R 中算出的参照</strong>——验收终有一天会变成自己与自己核对。另外，失败的构建曾悄无声息地通过：<code>docker build</code> 经由管道执行而未设 <code>pipefail</code>，于是各项检查落到了带同一标签的<strong>上一个</strong>镜像上。两者均已修正；两者都只有在真实运行中才看得见。</li>' +
+    '</ul><hr>' +
+    '<h2>📊 产品可用性</h2>' +
+    '<table><thead><tr><th align="left">平台</th><th align="left">可用状态</th></tr></thead><tbody>' +
+    '<tr><td><strong>OnSiteSeq Cockpit Edge</strong></td><td>🔴 未计划</td></tr>' +
+    '<tr><td><strong>OnSiteSeq Cockpit Desktop</strong></td><td>🔴 未计划</td></tr>' +
+    '<tr><td><strong>OnSiteSeq Cockpit Cloud</strong></td><td>🟢 <strong>可用</strong>——胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00144">CAPS-2026-00144</a></td></tr>' +
+    '</tbody></table><hr>' +
+    '<h2>⚖️ 胶囊不做什么</h2>' +
+    '<p><strong>效应、离散、脱落与效能都是假定，而不是估计</strong>，各敏感性情景既不构成分布，也不构成置信区间。胶囊不挑选结局指标，不挑选模型，不作临床结论，<strong>也不替代研究方案、伦理或监管批准</strong>。所涵盖的只有相互独立的平行组、1:1 分配与双侧 α；非劣效、等效、整群与阶梯楔形设计、重复测量与期中分析均不在适用范围内。二分类结局属于邻近胶囊，生存时间两者都不计算。RefCheck 不适用：输入中根本不接受 FASTA、GFF、GenBank、CDS、坐标或序列标记。仅供研究使用，决定由专业人员作出。</p><hr>' +
+    '<h2>🔬 主要来源</h2>' +
+    '<ul>' +
+    '<li>📄 <a href="https://database.ich.org/sites/default/files/E9_Guideline.pdf">ICH E9《临床试验的统计学原则》，第 4 阶段，1998 年 2 月 5 日</a>——设计、假定与敏感性分析</li>' +
+    '<li>📄 <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/power.t.test.html">R <code>power.t.test</code>（stats 包）</a>——每一个印出的数字都要与之核对的独立参照</li>' +
+    '<li>📄 <a href="/clinical-design-binary/">OnSiteSeq clinical.design.binary</a>——邻近胶囊：所声明公式之下的二分类结局</li>' +
+    '<li>📄 <a href="/trial-estimand/">OnSiteSeq trial.estimand</a>——邻近胶囊：所声明 ICH E9(R1) 估计目标之下的治疗效应</li>' +
+    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00144">OnSiteSeq Caps 登记册中的胶囊卡片</a></li></ul>';
+
+  /* ── clinical.design.binary：二分类结局的样本量 (CAPS-2026-00145) ── */
+  ZH['/clinical-design-binary/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
+    '<img src="/assets/images/logo/icon_clinical_design_binary.svg" alt="在同一份声明之下带有 125、128 与 131 三个数字的三根柱子，以及第四个空的、被划掉的带问号的框：没有指明公式的方案得不到数字" style="max-height:120px;margin-bottom:1rem">' +
+    '<h1>二分类结局的样本量</h1>' +
+    '<p style="font-size:1.2em;color:#555">一份声明，三种公式，三个不同的数字</p></div><hr>' +
+    '<h2>🧭 为什么重要</h2>' +
+    '<p>方案写道：«在 45% 对 65%、α = 0.05、效能 90% 之下，每组需要 128 人»。这是无法核对的——除非说明<strong>依据哪一种公式</strong>。同样这四个数字给出的是：</p>' +
+    '<table><thead><tr><th align="left">公式变体</th><th align="left">含义</th><th align="left">每组 n</th></tr></thead><tbody>' +
+    '<tr><td><code>unpooled</code></td><td>分别方差</td><td><strong>125</strong></td></tr>' +
+    '<tr><td><code>pooled</code></td><td>显著性分位数下合并、效能下分别</td><td><strong>128</strong></td></tr>' +
+    '<tr><td><code>pooled_simple</code></td><td>两个分位数下均合并</td><td><strong>131</strong></td></tr>' +
+    '</tbody></table>' +
+    '<p>在<strong>完全相同</strong>的假定之下，相差每组六个人。因此，没有指明变体的方案得到的不是数字，而是状态 <strong><code>not_determined_by_the_declaration</code></strong> 与退出码 <strong>0</strong>：计算已经完成，在这份声明之下没有答案。指明了的，则得到数字，并另有一行说明它是否与所印出的数字相符。</p>' +
+    '<p>在真实发表的计算上检验：<strong>15</strong> 项已发表的计算中有 <strong>11 项可以重现</strong>——但分别依据<strong>三种不同</strong>的公式，也就是说文献中并不存在单一的«二分类结局公式»。四项（<code>immunonutrition</code>、<code>lymbr</code>、<code>ticagrelor-end</code>、<code>uti-nudge</code>）在<strong>任何一种</strong>公式下都无法重现，这一点被原样保留，而不是调整掉。</p><hr>' +
+    '<h2>🧮 哪些以整数计算，以及为何重要</h2>' +
+    '<p>凡是答案所依赖的一切，都以<strong>精确整数</strong>计算，不用浮点：JSON 中的 <code>0.05</code> 并不是二十分之一，而样本量是一次比较的结果，末位的误差会把整数挪动一位。</p>' +
+    '<ul>' +
+    '<li><strong>分位数不是算出来的，而是取自锁定的表——而且取的是一对边界。</strong>样本量在<strong>两个</strong>边界上分别计算，只有两者一致时才说出该数字。旁边还印着：把分位数四舍五入到三位小数是否会改变它。</li>' +
+    '<li><strong>平方根要么精确可取，要么根本不取：</strong>每个变体都带有 <code>root_was_exact</code>。对上例中的 <code>pooled</code>，它<strong>并不</strong>精确——这一点被说出，而不是被隐去。</li>' +
+    '<li><strong>脱落恰按所声明两条规则中的一条处理</strong>，并且两条都会展示。在 <code>cbm-alcohol</code> 上：除法规则给出每组 151，乘法规则给出 148，而已发表的试验实际入组 <strong>150</strong>——与两者都不相符。胶囊把这一点印出来，而不是抹平。</li>' +
+    '</ul><hr>' +
+    '<h2>🔒 究竟证明了什么</h2>' +
+    '<p>在所声明的比例、分位数、分组比例与所声明公式之下，n 为最小整数这一点已在 Lean 4 中得到证明——即 <strong>DesignCore</strong> 内核：<strong>35 条事实，每一条都不依赖任何公理</strong>。内核不取平方根，也不搜索数字：它<strong>核验交给它的那个界</strong>，对每个变体回答三个问题——n 是否足够、n − 1 是否不足、n + 1 是否成了«足够但并非最小»。</p>' +
+    '<p>每次运行时，胶囊自行算出答案，再把同样的输入交给由已证明定义构建的二进制程序，并<strong>逐整数、零容差</strong>地比对。没有跳过这一核验的模式：与内核不一致，或无法询问内核，都会给出<strong>退出码 3</strong>，并且<strong>不印出任何一个数值</strong>。</p><hr>' +
+    '<h2>🚪 十五个停止点，每一个都报出自己的名字</h2>' +
+    '<p>十五种输入条件会以<strong>退出码 2</strong> 被拒，每条拒绝信息都以方括号中的自身名称开头——<code>[endpoint_out_of_profile]</code>、<code>[formula_variant_not_declared]</code>、<code>[effect_observed_in_this_trial]</code> 等等。其中有两个值得专门一读：</p>' +
+    '<ul>' +
+    '<li><strong><code>effect_observed_in_this_trial</code></strong>——声明为在<strong>本试验之中</strong>观察到的比例会被拒绝：依据已得结果算出的效能，是对 p 值的复述。</li>' +
+    '<li><strong><code>endpoint_out_of_profile</code></strong>——连续型结局会被拒绝，并<strong>附上邻近胶囊的地址</strong>：它由 <a href="/clinical-design/">clinical.design.continuous</a> 计算。没有地址的拒绝会让调用者无处可去，因此镜像内的验收检查的是地址是否在场，而不只是退出码。</li>' +
+    '</ul>' +
+    '<p>任何一次拒绝都照样写出摘要与 HTML 报告：什么都没有留下的运行无法被审查。</p><hr>' +
+    '<h2>🔬 如何检验</h2>' +
+    '<ul>' +
+    '<li><strong>验收在镜像内、无网络条件下进行：</strong>对整个构建上下文校验 SHA-256、按 SHA-256 锁定的已证明内核二进制程序、参照集中的 19 份方案、<strong>32 项测试</strong>且无一跳过。</li>' +
+    '<li><strong>重现计数在每次构建时重新算过：</strong>15 例、11 例可重现、恰好是被点名的那四例在任何公式下都不可重现，而且它们所依据的变体必须是全部三种。朝着«更好看»的计数去调整，会让验收失败。</li>' +
+    '<li><strong>未被询问的内核是一项独立对照：</strong>对着一个不存在的二进制程序运行，必须给出<strong>退出码 3</strong>、状态 <code>core_not_consulted</code>，且不含任何数值。</li>' +
+    '<li><strong>重复运行按字节比对</strong>摘要与报告。</li>' +
+    '<li><strong>云端运行</strong>与验收分开进行：各变体 125 / 128 / 131，已发表的 128 在 <code>pooled</code> 之下重现，内核在每个问题上都表示一致。</li>' +
+    '<li><strong>一处缺陷是由运行发现的，而不是由读代码发现的：</strong>对重复运行逐字节一致性的检查<strong>从未执行过</strong>——循环变量是在构建机上展开的，而那里并没有这个变量，于是该步骤在构建成功之后立刻失败。已修正；重复运行如今是真的在比对。</li>' +
+    '</ul><hr>' +
+    '<h2>📊 产品可用性</h2>' +
+    '<table><thead><tr><th align="left">平台</th><th align="left">可用状态</th></tr></thead><tbody>' +
+    '<tr><td><strong>OnSiteSeq Cockpit Edge</strong></td><td>🔴 未计划</td></tr>' +
+    '<tr><td><strong>OnSiteSeq Cockpit Desktop</strong></td><td>🔴 未计划</td></tr>' +
+    '<tr><td><strong>OnSiteSeq Cockpit Cloud</strong></td><td>🟢 <strong>可用</strong>——胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00145">CAPS-2026-00145</a></td></tr>' +
+    '</tbody></table><hr>' +
+    '<h2>⚖️ 胶囊不做什么</h2>' +
+    '<p><strong>它根本不给出«效能足够»这样的结论</strong>——结论字段始终为空，旁边印着原因：是否足够，是关于所声明效应的临床重要性以及入组可行性的判断，而不是算术的属性。与方案中所印数字相符，只说明<strong>在某一种公式之下算术对上了</strong>：它既不确认那些假定，也不确认研究的可行性。各项比例本身不被核验——声明过不等于已确立，取自预试验的比例会系统性地夸大效应。最小可检出差值是在既定样本量下对自然界提出的要求，既不是效应的估计，也不是«事后效能»。适用范围是两个平行组中的一个二分类结局、固定样本量、优效性；非劣效、等效、整群与阶梯楔形设计不在其内。反正弦变换、连续性校正与用模拟来选定样本量都按名称拒绝：已证明的内核对它们没有最小整数的证书。连续型结局属于邻近胶囊，生存时间两者都不计算。这不是研究方案，不是统计分析计划，也不替代伦理或监管批准。仅供研究使用，决定由专业人员作出。</p><hr>' +
+    '<h2>🔬 主要来源</h2>' +
+    '<ul>' +
+    '<li>📄 <a href="https://database.ich.org/sites/default/files/E9_Guideline.pdf">ICH E9《临床试验的统计学原则》，第 4 阶段，1998 年 2 月 5 日</a>——事先计划与所声明假定的作用</li>' +
+    '<li>📄 <a href="https://lean-lang.org/">Lean 4——书写 DesignCore 内核所用的语言与证明系统</a></li>' +
+    '<li>📄 <a href="/clinical-design/">OnSiteSeq clinical.design.continuous</a>——邻近胶囊：连续型结局与精确的非中心 t</li>' +
+    '<li>📄 <a href="/trial-estimand/">OnSiteSeq trial.estimand</a>——邻近胶囊：所声明 ICH E9(R1) 估计目标之下的治疗效应</li>' +
+    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00145">OnSiteSeq Caps 登记册中的胶囊卡片</a></li></ul>';
 
   /* ── 在所声明的约定之下阅读的活性序列 (CAPS-2026-00137) ── */
   ZH['/sar-explore/'] =
@@ -11038,6 +11406,9 @@
       'docking-screen': ['A Docking Run under Its Declared Conventions (docking.screen)', 'A docking run on pinned, already prepared structures, reported under the conventions it was given rather than the ones a reader would supply. A docking result never reduces to a pose and a number: three things are settled before anyone looks at the coordinates, and not one of them is in them \u2014 which pose atom answers which crystal atom (a statement of chemistry: the two nitrogens of an amidine group are exchangeable), whether an atom exactly on the face of the search box counts as inside, and the precision at which two scores are called different. The benzamidine of PDB 3PTB redocked into its own receptor with AutoDock Vina 1.2.7 passes at the 2.0 A threshold under BOTH conventions (1.132 A with the atoms as written, 0.377 A under the declared exchange of the nitrogens), while at a 0.5 A threshold those two conventions give OPPOSITE verdicts on the same pose \u2014 so a pass is reported as PASS UNDER THE IDENTITY CORRESPONDENCE. The same run declines to name a best pose: modes 1 and 2 differ by 0.002 kcal/mol at a declared precision of 0.1, and indistinguishability at a declared precision is not transitive, so the best pose is a class of equals and not the first line of a file. Repeat runs are compared byte for byte, because a declared version and seed do not make a run reproducible. A site residue position is declared, not recomputed by an offset: on 3PTB the offset takes three values, and the entry\u2019s own alignment misses the current P00760 release by three positions, putting the catalytic histidine where a serine stands. The score is not an affinity, the pose is not a binding mode, and structure preparation is deliberately outside the capsule. The redocking verdict, the box containment and the class of best modes are proved in Lean 4 and re-derived by a binary built from the same definitions, integer for integer with no tolerance. RUO. Capsule CAPS-2026-00134.'],
       'sar-explore': ['A Potency Series under Its Declared Conventions (sar.explore)', 'A pinned series of measured potency read under the conventions it was given rather than the ones a reader would supply. Three questions are answered and no more: which compound is more potent than which at the declared fold, how far a nearest-neighbour prediction falls from the measurement, and whether the split really keeps the test compounds away from the training ones. On 36 measured IC50 values for EGFR T790M from ChEMBL 37 only 14 compounds can score a model at all: 19 are training, 2 are censored, and one has TWO equally near training neighbours (both 59 bits of 75) which are themselves distinguishable two-fold \u2014 \u201cthe nearest neighbour\u201d is not a function of the data here. The model beats the structure-free baseline by strictly between 1.227x and 1.228x per compound against a declared two-fold assay resolution, five times less than what the assay itself resolves; hence needs_decision, not \u201cthe model is better\u201d. The scaffold split is not leak-free: the closest pair across it is 0.913, and splitting by rows puts a test compound at a similarity of 1.0 from a training one, where the model stops beating the baseline entirely. The main result is shown as a run rather than told: rewriting the two \u201c> 5000 nM\u201d values as \u201c= 5000 nM\u201d raises the mean fold error from 3.128x to 6.856x for the baseline and from 2.548x to 5.895x for the model, while the findings in the report become FEWER \u2014 nine against seven. The table that lies reads cleaner than the honest one. A mutation position is declared together with the offset to the reference numbering and the reason for that offset: T790M is position 766 in mature numbering, and a claim of \u201cT766M\u201d with no offset is refuted by the pinned RefCheck at exit 0, while the familiar mutant-residue check would have confirmed it \u2014 both are printed. The order of compounds, the tie between neighbours, the median and the products of folds are proved in Lean 4 (30 theorems, propext alone, 17 on no axiom; compounds are identified by index and never by name, because String equality in the language core pulls in Classical.choice) and re-derived by a binary built from the same definitions, integer for integer with no tolerance. IC50 is not an affinity and not activity in an organism. RUO. Capsule CAPS-2026-00137.'],
       'adme-profile': ['Measured Stability in Liver Microsomes (adme.profile)', 'An analysis of MEASURED metabolic stability in liver microsomes by loss of parent compound: a one-phase log-linear model, the half-life and the apparent CLint = k/P. This is not an ADME prediction and not an extrapolation to humans. A t1/2 on its own does not say what happened in the tube, and three things are settled before anyone looks at the curve: which points entered the regression, whether the compound falls apart without the enzyme, and what counts as agreement between two independent runs. The shipped package puts numbers on this. The cases controlled and control_failure differ in the no-cofactor control ALONE: the same two runs (43.297 and 38.489 min at R2 0.99996 and 0.99997), the same geometric mean of 40.822 min, the same CLint of 0.03396 \u2014 but in the second one 69.88% of the compound goes away without cofactor, and the excellent fit says nothing whatever about metabolism. The capsule raises NON_ENZYMATIC_INSTABILITY and withdraws the criteria decision instead of printing the number. A single run yields a plausible 43.297 min and the flag INSUFFICIENT_INDEPENDENT_RUNS; runs 2.4-fold apart at a declared threshold of 2.0 give BETWEEN_RUN_DISCORDANCE; and failing the approved criteria comes back at exit 0, because that is a result of the analysis. The plan is approved BEFORE the results are read, a positive control cannot be the subject of the decision, predictions are refused at exit 2, below_lloq and missing stay gaps with no numbers substituted, and regression points are not picked by hand. The only real published series in the capsule is Table 9 of Acker 2013, and an independent recomputation over all its points DID NOT AGREE with the publication (15.78 against 13 min, 310.65 against \u201c> 60\u201d, 49.45 against 35; R2 0.249 for the second compound): the paper does not say which points entered the regression, and the discrepancy is kept rather than fitted away. An independent computation in base R repeats the normalisation and the regression without importing the capsule\u2019s engine. RUO. Capsule CAPS-2026-00135.'],
+      'tox-evidence': ['Counted Outcomes and What the Study Could Not See (tox.evidence)', 'Counted preclinical outcomes under DECLARED rules and with NO overall safety label: the field overall_safety_label is always null, and the reason stands beside it \u2014 one study, one species, one sex, at the doses tested, does not contain that statement. \u201cNot distinguished\u201d is a statement about the design of the study, not about the substance, and the capsule cannot print it apart from the detection floor: both quantities live in the same row. On the real numbers of NTP TR 578 (Ginkgo biloba extract, a two-year gavage study) the thyroid follicular cell adenoma in male rats, 2/50 \u2014 1/50 \u2014 3/49 \u2014 5/45, gives EXACTLY 129952493/736672313 at the top dose and does not separate from the control \u2014 yet the test would have called a difference only from EIGHT cases of forty-five: an incidence of up to 15.6% would have gone unseen. The control decides the verdict: the same five cases against the historical control of 6/299 are a signal even at 1%, which is why a historical control is accepted as context only and declaring it the control of comparison is refused at exit 2. The denominator decides the quantity: 5 of 45 examined at the site give 0.176405 while 5 of 50 animals in the group give 0.218016, and both databases, NTP and the Carcinogenic Potency Database, print real numbers. Background decides what is findable at all: against 31 of 50 the floor rises to forty cases of fifty, and a group of six could not have shown a difference at ANY outcome, \u201call of them fell ill\u201d included \u2014 a status of its own, nothing_this_study_could_see. Where the data do speak, the answer is not softened: the leukemia at 300 and 1000 mg/kg is a signal agreeing with NTP\u2019s own poly-3, and hepatoblastoma in male mice is a signal in every group. Survival imbalance is printed beside every answer because the rule makes no mortality adjustment: 38 of 50 against 16 of 45. The reference is pinned by SHA-256 together with the PDF, and every one of the 396 cells of the extraction was checked against the percentage NTP itself printed; two inconsistencies in the published report are kept as printed. The test, the detection floor, the monotonicity of p, the order of the series and the imbalance are proved in Lean 4 (36 theorems, 9 on no axiom at all; findings are identified by number and never by name) and re-derived by a binary built from the same definitions, integer for integer with no tolerance. Not a substitute for GLP toxicology; model predictions are not admitted at all. RUO. Capsule CAPS-2026-00143.'],
+      'clinical-design': ['Sample Size for a Continuous Endpoint (clinical.design.continuous)', 'Sample size for a two-arm continuous superiority design: \u201cwe need 64 per group\u201d is a consequence of four declared numbers, not a property of the disease. Power is evaluated exactly by the noncentral t, the normal approximation only seeds the search, and every printed number is independently checked against R power.t.test. The capsule prints the power achieved rather than the power declared: at n = 64 that is 0.8014595579, because a whole number of people cannot deliver exactly 0.80; the dropout adjustment rounds UP (64 / 0.9 = 71.1 to 72), since otherwise fewer than needed remain after dropout. The input is labelled as assumptions: measurement_kind must read design_assumption, a document declaring the same numbers as MEASUREMENTS is refused, and the 18 sensitivity scenarios form neither a distribution nor a confidence interval. If the smallest n under the declared assumptions exceeds the declared bound, NO number is printed: status not_estimable, flag MAX_SAMPLE_SIZE_EXCEEDED and exit 0 \u2014 the calculation ran, and under these assumptions there is no answer. The profile is one: two parallel arms, 1:1 allocation, a two-sided alpha. A binary endpoint is refused at exit 2 with the sibling capsule clinical.design.binary and its repository NAMED, and time-to-event is computed by neither \u2014 checked by a test and by a gate inside the image, not merely written down. Eight deliberately wrong inputs must give exit 2 and status invalid, repeats are byte-identical, 24 tests with none skipped. RUO; replaces neither protocol nor ethics nor regulatory approval. Capsule CAPS-2026-00144.'],
+      'clinical-design-binary': ['Sample Size for a Binary Endpoint (clinical.design.binary)', 'Sample size for a two-arm binary-endpoint superiority design under a DECLARED formula. One and the same declaration \u2014 45% against 65%, alpha 0.05, power 90% \u2014 gives 125, 128 or 131 per group depending on the formula variant (separate variances; pooled under the significance quantile; pooled under both), so a protocol that did not name the variant receives not a number but the status not_determined_by_the_declaration at exit 0. Of 15 published calculations 11 reproduce \u2014 but under THREE different formulas, which is to say no single formula exists in the literature; four (immunonutrition, lymbr, ticagrelor-end, uti-nudge) reproduce under none, and that is left standing. All arithmetic is in exact integers, with no floating point: quantiles are taken from a pinned table as a PAIR of bounds and the number is named only if both agree, the exactness of the root is printed explicitly (for pooled on this example it is NOT exact), and dropout is shown under both declared rules \u2014 151 and 148 where the published trial enrolled 150, matching neither. That n is the smallest integer is proved in Lean 4 (the DesignCore kernel, 35 facts, EVERY one on no axiom at all): the kernel checks the bound it is handed through three questions \u2014 is n sufficient, is n-1 insufficient, did n+1 turn out sufficient but not minimal; a disagreement with the kernel, or an inability to consult it, gives exit 3 and no quantities. Fifteen input stops are refused at exit 2, each naming itself: a proportion declared as observed in THIS SAME trial is refused (that is a retelling of the p-value), and a continuous endpoint is refused with the address of the sibling capsule clinical.design.continuous. No verdict that the power is adequate is issued at all, and the reason is printed. RUO. Capsule CAPS-2026-00145.'],
       'mechanism-chain': ['A Mechanistic Claim, Link by Link', 'A mechanistic claim appraised link by link rather than whole: a chain is no stronger than its weakest link, necessity and sufficiency are incomparable, and a mixture of them supports association only. A separate loop profile decides the sign by the parity of inhibiting steps and demands evidence of amplification in its own right. A chain can also be held to the campaign protocol review.plan locked before any evidence was read: any disagreement refuses the input. A link is not shown both ways by two different systems: a removal in human cells and a supply in a mouse carry association, not the top label. The algebra is proved in Lean 4 and the engine is cross-checked against the proved core. Capsule CAPS-2026-00132.'],
       'compound-standardize': ['Chemical Identity and Structure Normalisation', 'A standard form, formula, charge, InChI, InChIKey and exact monoisotopic mass for a catalogue of structures. Salt stripping, charge, tautomer, stereochemistry and isotopic labels are declared, not inferred: a key computed under other rules is a different identifier, not an approximation to this one. Labelled compounds, R-groups, polymers and metal complexes are refused by name. The mass arithmetic is proved in Lean 4. Capsule CAPS-2026-00094.'],
       'he-costeffect': ['Cost-Effectiveness of Competing Strategies', 'Total costs and effects of strategies in a cohort state-transition model, the frontier of undominated options, and an ICER only where the move is a genuine trade-off. The cycle and discounting conventions are declared, not inferred: on one reference, eight plausible combinations give ICERs from 6,134 to 6,640. The willingness-to-pay threshold is the human\'s to declare; without it net benefit is not computed. The comparison arithmetic is proved in Lean 4. Capsule CAPS-2026-00097.'],
@@ -11089,7 +11460,7 @@
       'syphilis':     ['Syphilis (T. pallidum)', 'Macrolide resistance determination and genotyping of Treponema pallidum'],
       'acinetobacter': ['Acinetobacter baumannii (CRAB)', 'Complete AMR profile and carbapenemase detection (OXA-23, NDM, VIM) — WHO priority "critical" pathogen, the main ICU threat. In the cloud, per isolate — capsule CAPS-2026-00026, ISAba1 promoter insertions not covered.'],
       'pseudomonas':  ['Pseudomonas aeruginosa (CRPA)', 'Complete AMR profile, MBL (VIM, NDM) and efflux pump (MexAB) detection — a master of adaptation, key pathogen of ICUs and cystic fibrosis. In the cloud: per isolate — capsule CAPS-2026-00026, per assembly — CAPS-2026-00142 (oprD, efflux, AmpC: loss of function and IS insertions).'],
-      'ecoli':        ['Escherichia coli', 'Pangenomic resistance-mechanism profile of a single isolate: chromosomal variants, acquired genes and plasmid context verified against reads. Capsule in development (RUO); no automatic S/I/R calls.'],
+      'ecoli':        ['Escherichia coli', 'RUO development capsule for Edge: four loci (gyrA/gyrB/parC/parE) in one isolate, verified against reads. The full pangenomic profile is in development; no independent accuracy claim or automatic S/I/R calls.'],
       'chlamydia':    ['Chlamydia (C. trachomatis)', 'Serovar (A–L) genotyping and macrolide/fluoroquinolone resistance determination — the most common bacterial STI in the world'],
       'albicans':     ['Candida albicans', 'Azole (ERG11, TAC1, efflux) and echinocandin (FKS1) resistance + aneuploidies (isochromosome 5L) — SNV, CNV and structural variants in a single long-read run'],
       'auris':        ['Candida auris Superbug', 'Molecular identification (phenotyping gets it wrong), clade I–VI determination, MDR profile and SNP tracking of nosocomial outbreaks'],
@@ -11216,6 +11587,9 @@
       'docking-screen': ['在所声明的约定之下运行的对接 (docking.screen)', '在锁定且已准备好的结构上运行对接，并在它所获得的约定之下报告，而不是在读者自行补上的约定之下报告。对接结果从不只是一个构象加一个数字：有三件事在任何人看坐标之前就已定下，而它们没有一个写在坐标里——构象中的哪个原子对应晶体中的哪个原子（这是化学上的主张：脒基的两个氮原子可以互换）、恰好落在搜索盒面上的原子算不算在盒内，以及两个打分在多大精度下才算不同。PDB 3PTB 的脒基苯用 AutoDock Vina 1.2.7 重新对接回它自己的受体：在 2.0 Å 阈值下，两种约定都通过（原子按文件所写为 1.132 Å，按所声明的氮原子互换为 0.377 Å）；而在 0.5 Å 阈值下，这两种约定对同一个构象给出\u00ab相反\u00bb的结论——因此通过被报告为\u00ab在恒等对应之下通过\u00bb。同一次运行拒绝指出最佳构象：模式 1 与模式 2 相差 0.002 kcal/mol，而所声明的精度是 0.1，且在所声明精度下的不可区分性不具传递性，所以最佳构象是一个等价类，而不是文件的第一行。重复运行逐字节比较，因为声明了版本与种子并不等于可重复。位点残基的位置是被声明的，而不是用偏移量算出来的：在 3PTB 上偏移量取三个不同的值，而该记录自身的比对与 P00760 的现行版本相差三个位置，使催化组氨酸落到丝氨酸所在之处。打分不是亲和力，构象不是结合方式，结构的准备工作被刻意置于胶囊之外。重对接结论、搜索盒的包含关系以及最佳模式的等价类已在 Lean 4 中证明，并由同一批定义构建的二进制程序逐个整数、零容差地重新推导。仅供研究使用。胶囊 CAPS-2026-00134。'],
       'sar-explore': ['在所声明的约定之下阅读的活性序列 (sar.explore)', '一组被锁定的已测活性序列，在它所获得的约定之下阅读，而不是在读者自行补上的约定之下阅读。它只回答三个问题，不多一个：在所声明的倍数之下谁比谁更有活性、最近邻预测离测量值有多远，以及划分是否真的把测试化合物挡在训练化合物之外。在来自 ChEMBL 37 的 36 个针对 EGFR T790M 的已测 IC50 上，根本只有 14 个化合物能够为模型评分：19 个属训练集，2 个被删失，还有一个拥有\u00ab两个\u00bb同样接近的训练近邻（都是 75 位中的 59 位），而这两者彼此相差两倍、是可区分的——在这里，\u00ab最近邻\u00bb并不是数据的函数。在所声明的两倍实验分辨率之下，模型对不依赖结构的基线的优势严格介于每个化合物 1.227 倍与 1.228 倍之间，比实验本身所能分辨的还小五倍；因此状态是 needs_decision，而不是\u00ab模型更好\u00bb。按骨架的划分并非没有泄漏：跨越它的最近一对为 0.913；若改为按行划分，一个测试化合物与训练化合物的相似度达到 1.0，而那时模型根本胜不过基线。最重要的结果是以一次运行、而非一段文字呈现的：把两个\u00ab> 5000 nM\u00bb改写为\u00ab= 5000 nM\u00bb之后，基线的平均倍数误差从 3.128 倍升到 6.856 倍，模型从 2.548 倍升到 5.895 倍，而报告中的发现反而\u00ab更少\u00bb——九项对七项。说谎的表格读起来比诚实的表格更干净。突变位置要连同到参考编号的偏移量及该偏移量的理由一起声明：T790M 在成熟蛋白编号中是第 766 位，而声明\u00abT766M\u00bb却不给偏移量，会被锁定的 RefCheck 以退出码 0 驳回，但人们习以为常的突变型残基检查反而会确认它——两者都会印出。化合物的次序、近邻之间的平局、中位数与倍数乘积已在 Lean 4 中证明（30 条定理，只依赖 propext，其中 17 条不依赖任何公理；化合物以序号而非名称标识，因为语言内核中的字符串相等会带进 Classical.choice），并由同一批定义构建的二进制程序逐个整数、零容差地重新推导。IC50 不是亲和力，也不是体内活性。仅供研究使用。胶囊 CAPS-2026-00137。'],
       'adme-profile': ['肝微粒体中已测定的稳定性 (adme.profile)', '对肝微粒体中\u00ab已测定\u00bb的代谢稳定性按母体化合物消除所作的分析：单相对数线性模型、半衰期与表观 CLint = k/P。这不是 ADME 预测，也不是向人类的外推。t1/2 这个数字本身并不说明试管里发生了什么，而有三件事在任何人看曲线之前就已定下：哪些时间点进入了回归、化合物在没有酶时是否分解，以及两次独立运行相差多少才算一致。随附的样例包用数字说明了这一点：controlled 与 control_failure 两个案例\u00ab仅仅\u00bb在不含辅因子的对照上不同——同样的两次运行（43.297 与 38.489 分钟，R2 为 0.99996 与 0.99997）、同样的几何平均 40.822 分钟、同样的 CLint 0.03396——但在后者中，不含辅因子时有 69.88% 的化合物消失，而那极好的拟合关于代谢什么也没说。胶囊会给出 NON_ENZYMATIC_INSTABILITY 并撤回按标准作出的判定，而不是把数字印出来。单次运行给出看似合理的 43.297 分钟与标记 INSUFFICIENT_INDEPENDENT_RUNS；运行间相差 2.4 倍而所声明的阈值为 2.0，则给出 BETWEEN_RUN_DISCORDANCE；未达到既定标准以退出码 0 返回，因为那是分析的结果。方案在读取结果\u00ab之前\u00bb就已获批，阳性对照不能同时是判定对象，预测值以退出码 2 被拒，below_lloq 与 missing 仍是缺失、不以数字顶替，回归点也不靠人工挑选。胶囊中唯一真实的已发表序列是 Acker 2013 的表 9，而按其全部时间点所作的独立重算与论文\u00ab并不一致\u00bb（15.78 对 13 分钟、310.65 对\u00ab> 60\u00bb、49.45 对 35；第二个化合物的 R2 为 0.249）：论文没有说明哪些点进入了回归，因此这一分歧被保留，而不是被凑合掉。用 base R 所作的独立计算在完全不导入胶囊引擎的情况下重做了归一化与回归。仅供研究使用。胶囊 CAPS-2026-00135。'],
+      'tox-evidence': ['已计数的结局，以及这项实验看不见的东西 (tox.evidence)', '在\u00ab所声明\u00bb的规则之下阅读已计数的临床前结局，并且\u00ab不给\u00bb总体安全性结论：字段 overall_safety_label 永远是 null，其旁边印着原因——一项研究、一个物种、一种性别、所试过的那些剂量，并不包含那样的论断。\u00ab未见差异\u00bb是关于实验设计的陈述，而不是关于这种物质的陈述，因此胶囊不会把它与检出下限分开印出：两个数值处在同一行。在 NTP TR 578（银杏提取物，为期两年的灌胃研究）的真实数字上，雄性大鼠甲状腺滤泡细胞腺瘤 2/50 — 1/50 — 3/49 — 5/45 在最高剂量处给出的是\u00ab恰好\u00bb 129952493/736672313，与对照不可区分；然而该检验要从四十五例中的\u00ab八例\u00bb起才会称之为差异：高达 15.6% 的发病率本会被漏掉。对照决定判定：同样这五例，若对照换成历史对照 6/299，即便在 1% 下也是信号——因此历史对照只被当作背景信息接受，把它声明为比较用的对照会以退出码 2 被拒。分母决定数值：该部位受检的 45 例中 5 例给出 0.176405，而组内 50 只动物中 5 例给出 0.218016，NTP 与 Carcinogenic Potency Database 两个数据库印的都是真实数字。背景发生率决定究竟能发现什么：在 50 例中 31 例的背景下，下限升到五十例中的四十例；而一组六只动物在\u00ab任何\u00bb结果下都显示不出差异，包括\u00ab全部都病了\u00bb——这是一个独立的状态 nothing_this_study_could_see。在数据确有所言之处，回答不会被软化：300 与 1000 mg/kg 的白血病是信号，与 NTP 自己的 poly-3 一致；雄性小鼠的肝母细胞瘤在每一组都是信号。每个回答旁边都印着生存率的失衡，因为该规则不作死亡率校正：50 只中 38 只对 45 只中 16 只。参考资料连同 PDF 一起按 SHA-256 锁定，抽取表 396 个单元格中的每一个都与 NTP 自己印出的百分比核对过；已发表报告中的两处不一致按原样保留。检验、检出下限、p 的单调性、序列次序与失衡均已在 Lean 4 中证明（36 条定理，其中 9 条不依赖任何公理；发现以序号而非名称标识），并由同一批定义构建的二进制程序逐个整数、零容差地重新推导。这不能替代 GLP 毒理学；模型预测根本不被接受为输入。仅供研究使用。胶囊 CAPS-2026-00143。'],
+      'clinical-design': ['连续型结局的样本量 (clinical.design.continuous)', '两组平行、连续型结局、优效性设计的样本量：«每组需要 64 人»是四个已声明数字的推论，而不是疾病的属性。效能由非中心 t 精确求出，正态近似只作搜索起点，每一个印出的数字都独立地与 R power.t.test 核对。胶囊印出的是实际达到的效能而非所声明的效能：n = 64 时为 0.8014595579，因为整数个人无法恰好给出 0.80；脱落校正向«上»取整（64 ÷ 0.9 = 71.1 → 72），否则脱落之后剩下的人数将不足。输入被标注为假定：measurement_kind 必须为 design_assumption，把同样数字声明为«测量值»的文件会被拒绝，而 18 个敏感性情景既不构成分布，也不构成置信区间。若在所声明假定之下最小 n 超出所声明的上限，则«不»印出数字：状态 not_estimable、标志 MAX_SAMPLE_SIZE_EXCEEDED、退出码 0——计算已完成，在这些假定之下没有答案。适用范围只有一种：两个平行组、1:1 分配、双侧 α。二分类结局以退出码 2 被拒，并«指名»邻近胶囊 clinical.design.binary 及其代码仓库，生存时间两者都不计算——这一点由测试和镜像内的验收关卡检查，而不只是写在文档里。八个故意出错的输入必须给出退出码 2 与状态 invalid，重复运行逐字节一致，24 项测试无一跳过。仅供研究使用；不替代研究方案、伦理或监管批准。胶囊 CAPS-2026-00144。'],
+      'clinical-design-binary': ['二分类结局的样本量 (clinical.design.binary)', '在«所声明»公式之下，两组平行、二分类结局、优效性设计的样本量。同一份声明——45% 对 65%、α = 0.05、效能 90%——依公式变体不同给出每组 125、128 或 131（分别方差；显著性分位数下合并；两个分位数下均合并），因此没有指明变体的方案得到的不是数字，而是状态 not_determined_by_the_declaration 与退出码 0。15 项已发表的计算中有 11 项可重现——但分别依据«三种»不同公式，也就是说文献中并不存在单一公式；四项（immunonutrition、lymbr、ticagrelor-end、uti-nudge）在任何一种公式下都无法重现，这一点被原样保留。全部算术以精确整数完成，不用浮点：分位数取自锁定表中的一«对»边界，只有两者一致时才说出该数字；平方根是否精确被明确印出（本例中 pooled «并不»精确）；脱落按两条已声明规则分别展示——151 与 148，而已发表试验实际入组 150，与两者都不相符。n 为最小整数这一点已在 Lean 4 中证明（DesignCore 内核，35 条事实，«每一条»都不依赖任何公理）：内核通过三个问题核验交给它的界——n 是否足够、n−1 是否不足、n+1 是否足够但并非最小；与内核不一致或无法询问内核，都会给出退出码 3 且不含任何数值。十五种输入停止点以退出码 2 被拒，每一个都报出自己的名字：声明为在«本试验之中»观察到的比例会被拒绝（那是对 p 值的复述），连续型结局会被拒绝并附上邻近胶囊 clinical.design.continuous 的地址。胶囊根本不给出«效能足够»的结论，并印出原因。仅供研究使用。胶囊 CAPS-2026-00145。'],
       'mechanism-chain': ['逐环节拆解机制主张', '机制主张被逐环拆解而非整体接受：链条的强度等于最弱一环，必要性与充分性不可比较，两者混合只能支持关联。独立的闭环模式按抑制步骤的奇偶性判定符号，并要求放大本身具备证据。还可把链约束到 review.plan 在读到任何证据之前就已锁定的活动方案上：任何不一致都在输入处被拒绝。两个不同体系合不出"双向成立"：人源细胞中的去除与小鼠中的供给只给出关联，而非最高标签。代数已在 Lean 4 中证明，引擎与已证明的内核逐一核对。胶囊 CAPS-2026-00132。'],
       'compound-standardize': ['化学结构的身份与规范化', '为结构目录给出标准形式、分子式、电荷、InChI、InChIKey 与精确单同位素质量。脱盐、电荷、互变异构体、立体化学与同位素标记均须声明而非推断：按其他规则算出的键是另一个标识符，而不是对这一个的近似。标记化合物、R 基团、聚合物与金属配合物按名称被拒绝。质量算术已在 Lean 4 中证明。胶囊 CAPS-2026-00094。'],
       'he-costeffect': ['竞争策略的成本效果', '给出队列状态转移模型中各策略的总成本与总效果、非劣势策略构成的前沿，并且只在该变动确属真实权衡时给出 ICER。周期与贴现的约定须声明而非推断：在同一基准上，八种同样合理的组合给出的 ICER 从 6,134 到 6,640。支付意愿阈值由人声明；没有它就不计算净效益。比较所用的算术已在 Lean 4 中证明。胶囊 CAPS-2026-00097。'],
@@ -11246,7 +11620,7 @@
       'syphilis': ['梅毒 (梅毒螺旋体)', '梅毒螺旋体大环内酯类耐药性检测与基因分型'],
       'acinetobacter': ['鲍曼不动杆菌 (CRAB)', '完整 AMR 谱与碳青霉烯酶检测 (OXA-23、NDM、VIM) — WHO"危急"级别重点病原体,ICU 的首要威胁。云端按菌株分析:胶囊 CAPS-2026-00026,不含 ISAba1 启动子插入。'],
       'pseudomonas': ['铜绿假单胞菌 (CRPA)', '完整 AMR 谱、金属 β-内酰胺酶 (VIM、NDM) 与外排泵 (MexAB) 检测 — 适应性大师,ICU 与囊性纤维化的关键病原体。云端:按菌株 — 胶囊 CAPS-2026-00026,按组装序列 — CAPS-2026-00142(oprD、外排泵、AmpC:功能丧失与 IS 插入)。'],
-      'ecoli': ['大肠杆菌 (E. coli)', '单个分离株的泛基因组耐药机制谱：染色体变异、获得性耐药基因及质粒背景，并以读段核验。胶囊开发中（RUO），不自动给出 S/I/R。'],
+      'ecoli': ['大肠杆菌 (E. coli)', 'Edge 的 RUO 开发胶囊：单个分离株的四个位点 gyrA/gyrB/parC/parE，并以读段核验。完整泛基因组谱仍在开发；不作独立准确性声明，不自动给出 S/I/R。'],
       'chlamydia': ['衣原体感染 (沙眼衣原体)', '血清型 (A–L) 基因分型与大环内酯类/氟喹诺酮类耐药性检测 — 全球最常见的细菌性传播感染'],
       'albicans': ['白色念珠菌', '唑类(ERG11、TAC1、外排泵)与棘白菌素类(FKS1)耐药 + 非整倍体(5L 等臂染色体)— 长读长单次运行完成 SNV、CNV 与结构变异分析'],
       'auris': ['超级真菌耳念珠菌', '分子鉴定(表型易误判)、进化分支 I–VI 判定、MDR 谱与院内暴发的 SNP 追踪'],

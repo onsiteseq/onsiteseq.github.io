@@ -47,7 +47,7 @@
   <meta name="theme-color" content="#ffffff">
   <!-- Favicon -->
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=1797418567" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797455589" />
   
     <script type="text/javascript">
   /* Тема: localStorage может быть недоступен (запрет данных сайта) и бросает
@@ -165,7 +165,7 @@ window.addEventListener('load', function() {
 
 <h2 id="статус-разработки">Статус разработки</h2>
 
-<p>Проект находится <strong>в разработке</strong>. Выполнены архитектурная разведка и аудит открытых данных; определены восемь основных и пять исследовательских модулей профиля. Собственный пангеномный пакет <em>E. coli</em>, новая схема Арбитра, контейнерный образ и независимая валидация ещё не готовы.</p>
+<p>Проект находится <strong>в разработке</strong>. Первая капсула <code class="language-plaintext highlighter-rouge">0.1.0-ruo-dev</code> ограничена четырьмя хромосомными локусами <code class="language-plaintext highlighter-rouge">gyrA/gyrB/parC/parE</code> и каталогными вариантами механизмов устойчивости к хинолонам. Полный профиль из восьми основных и пяти исследовательских модулей остаётся проектным. Независимая оценка точности не выполнена (<code class="language-plaintext highlighter-rouge">B5 NOT_MET</code>).</p>
 
 <table>
   <thead>
@@ -177,7 +177,7 @@ window.addEventListener('load', function() {
   <tbody>
     <tr>
       <td style="text-align: left"><strong>OnSiteSeq Cockpit Edge</strong></td>
-      <td style="text-align: left">Специализированная капсула не опубликована</td>
+      <td style="text-align: left">ARM64 RUO development-капсула опубликована для Jetson; нативные offline-контроли и сравнение с x86 пройдены</td>
     </tr>
     <tr>
       <td style="text-align: left"><strong>OnSiteSeq Cockpit Desktop</strong></td>
@@ -185,10 +185,12 @@ window.addEventListener('load', function() {
     </tr>
     <tr>
       <td style="text-align: left"><strong>OnSiteSeq Cockpit Cloud</strong></td>
-      <td style="text-align: left">Специализированная капсула не опубликована; широкий поиск по изоляту доступен как переиспользуемый движок А <a href="https://caps.onsiteseq.io/CAPS-2026-00066">CAPS-2026-00066</a></td>
+      <td style="text-align: left">amd64 development-образ опубликован в Harbor; широкий поиск по изоляту также доступен как переиспользуемый движок А <a href="https://caps.onsiteseq.io/CAPS-2026-00066">CAPS-2026-00066</a></td>
     </tr>
   </tbody>
 </table>
+
+<p>Капсула доступна в каталоге OnSiteSeq Cockpit Edge. На вход нужны один <code class="language-plaintext highlighter-rouge">FASTQ.gz</code> и <code class="language-plaintext highlighter-rouge">run_config.json</code> с явно заявленными параметрами домена: ONT R10.4.1, химия e8.2/kit 14, режим <code class="language-plaintext highlighter-rouge">sup</code>, один изолят. HAC и незаявленные параметры получают исследовательский отказ. Результат не содержит отрицательных вызовов, МПК, S/I/R или рекомендаций по терапии.</p>
 
 <p>Поддержка <em>E. coli</em> в общем движке А означает наличие референса MG1655, схемы Achtman MLST и организма <code class="language-plaintext highlighter-rouge">Escherichia</code> для AMRFinderPlus. Это не самостоятельная валидация видового профиля и не предсказание антибиотикограммы.</p>
 
@@ -201,7 +203,7 @@ window.addEventListener('load', function() {
   <li><strong>Арбитр с профилем <em>E. coli</em>.</strong> Согласование доказательств, отказ при конфликте, ссылки на исходные вызовы и воспроизводимый журнал. Согласие движков на общей базе знаний не считается независимой истиной.</li>
 </ol>
 
-<p>Переиспользуются проверенные компоненты: движок А 0.6.0 (<a href="https://caps.onsiteseq.io/CAPS-2026-00066">CAPS-2026-00066</a>), графовое ядро Б 0.4.1 (<a href="https://caps.onsiteseq.io/CAPS-2026-00027">CAPS-2026-00027</a>) и Арбитр 0.2.1 (<a href="https://caps.onsiteseq.io/CAPS-2026-00028">CAPS-2026-00028</a>). Опубликованная панель Б предназначена для <em>Klebsiella pneumoniae</em>: её нельзя выдать за панель <em>E. coli</em> простой заменой референса.</p>
+<p>Переиспользуются проверенные компоненты: движок А 0.6.0 (<a href="https://caps.onsiteseq.io/CAPS-2026-00066">CAPS-2026-00066</a>), графовое ядро Б 0.4.1 (<a href="https://caps.onsiteseq.io/CAPS-2026-00027">CAPS-2026-00027</a>) и Арбитр 0.2.1 (<a href="https://caps.onsiteseq.io/CAPS-2026-00028">CAPS-2026-00028</a>). В текущей development-капсуле v0.1 отдельно заморожен движок А 0.5.0. Опубликованная панель Б предназначена для <em>Klebsiella pneumoniae</em>: её нельзя выдать за панель <em>E. coli</em> простой заменой референса.</p>
 
 <h2 id="проектируемый-профиль">Проектируемый профиль</h2>
 
@@ -276,7 +278,7 @@ window.addEventListener('load', function() {
 
 <p>На этапе аудита метаданных получены точные поизолятные связки для <strong>1 016 кандидатов разработки</strong> из открытого Nanopore-набора Hong Kong 2025 и <strong>192 кандидатов резерва</strong> из набора ESC 2024. Во втором наборе 188 изолятов имеют гибридные сборки Unicycler, четыре — сборки Flye только по длинным прочтениям.</p>
 
-<p>Это пока <strong>заморозка только метаданных</strong>, а не допущенный независимый резерв. Перед построением графов необходимы проверка самих последовательностей и сборок, независимая разметка истины, исключение общих и близких клонов между разработкой и резервом, а также расширение резерва. Целевой объём — не менее 250 независимых изолятов после фильтров для предрегистрированного критерия ошибки; нынешние 188 гибридных сборок недостаточны.</p>
+<p>Независимая проверка точности остаётся незавершённой (<code class="language-plaintext highlighter-rouge">B5 NOT_MET</code>). Development-капсула не делает заявления о точности на независимом резерве. Целевой объём для предрегистрированного критерия ошибки — не менее 250 независимых изолятов после фильтров; перечисленные выше кандидаты не являются доказательством достижения этого критерия.</p>
 
 <h2 id="источники">Источники</h2>
 
@@ -291,8 +293,8 @@ window.addEventListener('load', function() {
 <p><strong>Только для научных исследований (RUO). Не для диагностики.</strong> Генетический профиль не заменяет фенотипическую антибиотикограмму, МПК и клиническое заключение.</p>
 
 </div>
-<script src="/assets/js/i18n.js?v=1797418567"></script>
-<script src="/assets/js/content-tables.js?v=1797418567"></script>
+<script src="/assets/js/i18n.js?v=1797455589"></script>
+<script src="/assets/js/content-tables.js?v=1797455589"></script>
 
         
           <button title="Toggle Theme" class="theme-toggle">
