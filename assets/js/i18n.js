@@ -844,6 +844,9 @@
     '<img src="/assets/images/logo/icon_fusarium_oxysporum.svg" alt="Fusarium oxysporum" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>Fusarium Wilt — <em>Fusarium oxysporum</em></h1>' +
     '<p style="font-size:1.2em;color:#555">Research SIX profile for FOSC isolate DNA with auxiliary SIX4</p></div><hr>' +
+    '<h2>The disease and research goal</h2>' +
+    '<p>Fusarium wilt is a vascular plant disease: the pathogen enters through roots and colonises the xylem, disrupting water transport. Leaves yellow and wilt, growth declines and plants may die. This page focuses on <em>F. oxysporum</em> f. sp. <em>lycopersici</em>, the cause of Fusarium wilt of tomato.</p>' +
+    '<p><strong>The long-term research goal is to support informed fungicide selection</strong> by characterising the pathogen and, in future, linking it to validated resistance markers. The current version reports a research SIX profile only and contains no fungicide-resistance markers, so it does not provide a treatment recommendation.</p>' +
     '<h2>Prototype description</h2>' +
     '<p><em>Fusarium oxysporum</em> species complex (FOSC) includes many formae speciales. Secreted in Xylem (SIX) effectors are informative for research on FOL, but their combination alone does not prove a forma specialis, race or ability to cause tomato wilt.</p>' +
     '<p>The separate RUO prototype 0.1.1 in <code>onsiteseq_agro</code> uses Fol4287 <code>GCF_000149955.1</code> and independent SIX4 <code>AM234064.2</code>.</p>' +
@@ -891,6 +894,9 @@
     '<img src="/assets/images/logo/icon_fusarium_graminearum.svg" alt="Fusarium graminearum" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>Fusarium Head Blight — <em>Fusarium graminearum</em></h1>' +
     '<p style="font-size:1.2em;color:#555">Research TUB2/CYP51B markers, species barcodes and TRI haplotypes</p></div><hr>' +
+    '<h2>The disease and research goal</h2>' +
+    '<p>Fusarium head blight affects wheat, barley and other cereals. Infected spikelets bleach and dry prematurely, grain becomes shrivelled, and yield and quality decline. The pathogens can also produce mycotoxins such as DON and NIV; this prototype does not measure toxin concentrations.</p>' +
+    '<p><strong>The long-term research goal is to support informed fungicide selection</strong> by detecting alleles associated with carbendazim resistance or reduced sensitivity to individual azoles. These results can inform the choice of active ingredient, but do not replace phenotypic sensitivity testing, registered-product requirements or field assessment.</p>' +
     '<h2>Prototype</h2>' +
     '<p>The separate RUO workflow in <code>onsiteseq_agro</code> uses PH-1 <code>GCF_000240135.3</code> and multiple FGSC/TRI references. Input is <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>; output includes separate species, genetic chemotype and resistance-allele statuses in JSON and HTML in <code>results/archive/</code>.</p>' +
     '<p><strong>RUO. Not for diagnosis, fungicide selection or grain-lot clearance.</strong> It does not measure DON/NIV/zearalenone, contamination prevalence or phenotypic resistance. Real ONT reads, plant mNGS and sample preparation are not validated.</p>' +
@@ -925,6 +931,9 @@
     '<img src="/assets/images/logo/icon_alternaria_solani.svg" alt="Alternaria solani" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>Early Blight — Alternaria solani</h1>' +
     '<p style="font-size:1.2em;color:#555">Research panel of SdhB/SdhC/SdhD/cytb and three species barcodes</p></div><hr>' +
+    '<h2>The disease and research goal</h2>' +
+    '<p>Early blight mainly affects tomato and potato. Necrotic leaf lesions, often with concentric rings, cause yellowing and premature defoliation; stem, tomato-fruit and tuber lesions further reduce yield and market quality.</p>' +
+    '<p><strong>The long-term research goal is to support informed fungicide selection</strong> by using SDH and cytb markers to assess the risk of resistance to SDHI and QoI groups when choosing or rotating active ingredients. This requires phenotypic confirmation and consideration of products registered for the crop; a genotype alone does not prescribe treatment.</p>' +
     '<h2>Prototype description</h2>' +
     '<p><em>Alternaria solani</em> causes early blight of potato and tomato. Resistance monitoring requires alleles established for this species: cytb G143A from <em>A. alternata</em> literature must not be transferred by analogy, and an association alone is not a phenotype.</p>' +
     '<p>A separate RUO prototype is implemented in <code>onsiteseq_agro</code>: <code>FASTQ → minimap2 → bcftools → amino-acid calls → JSON + HTML</code>. Exons and both strands are handled, codon changes are combined before translation, and mitochondrial cytb uses translation table 4.</p>' +
@@ -1020,6 +1029,9 @@
     '<img src="/assets/images/logo/icon_pythium.svg" alt="Pythium/Globisporangium" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>Pythium Root Rots and Damping-Off</h1>' +
     '<p style="font-size:1.2em;color:#555">Three Pythium/Globisporangium targets with RefCheck and real positive controls</p></div><hr>' +
+    '<h2>The disease and research goal</h2>' +
+    '<p>Pythium/Globisporangium are oomycetes, commonly managed alongside fungal plant pathogens. They cause seed, root and lower-stem rots and damping-off: seedlings collapse at the substrate surface and die. Wet soils and substrates favour these diseases in vegetables and nursery plants.</p>' +
+    '<p><strong>The long-term research goal is to support informed selection of fungicides active against oomycetes</strong> by distinguishing the target organisms and, in future, incorporating validated sensitivity markers. The current panel provides research species support, but does not assess mefenoxam resistance or recommend treatment.</p>' +
     '<h2>Prototype description</h2>' +
     '<p>This is not a universal Pythium spp. test. It is a research panel for Pythium aphanidermatum, Globisporangium irregulare (Pythium irregulare) and Globisporangium ultimum (Pythium ultimum). Each read selects one best locus before group voting. No race, clade, mefenoxam-resistance, field-phenotype or fungicide call is made.</p>' +
     '<img src="/assets/images/diagrams/pythium_flow.svg" alt="FASTQ, one best locus per read, RefCheck, votes, one target and final JSON/HTML" style="display:block;max-width:100%;height:auto;margin:1.5rem auto">' +
@@ -1111,6 +1123,9 @@
     '<img src="/assets/images/logo/icon_peronospora.svg" alt="Sunflower and onion downy mildew" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>Sunflower and Onion Downy Mildew</h1>' +
     '<p style="font-size:1.2em;color:#555">Two independent RUO packs: Plasmopara halstedii and Peronospora destructor</p></div><hr>' +
+    '<h2>The diseases and research goal</h2>' +
+    '<p>Downy mildews are caused by oomycetes. In sunflower, <em>Plasmopara halstedii</em> causes leaf yellowing and lesions, growth inhibition and potentially severe systemic disease and yield losses. In onion, <em>Peronospora destructor</em> damages leaves and seed stalks, causing pale lesions, sporulation and tissue death that reduce bulb development and quality. Cool, wet conditions favour these diseases.</p>' +
+    '<p><strong>The long-term research goal is to support informed selection of fungicides active against oomycetes</strong> by distinguishing the pathogens of the two crops and, in future, incorporating resistance markers. The current packs assess research species identity, but do not determine phenylamide resistance or automatically prescribe treatment.</p>' +
     '<h2>Prototype description</h2>' +
     '<p>This is implemented as two separate packs, not a generic Peronospora spp. test. Sunflower downy mildew uses Plasmopara halstedii; onion downy mildew uses Peronospora destructor. Each has its own target references, required loci, host control and final status.</p>' +
     '<img src="/assets/images/diagrams/peronospora_flow.svg" alt="Two separate packs with RefCheck, four required loci, NO-CALL and JSON/HTML" style="display:block;max-width:100%;height:auto;margin:1.5rem auto">' +
@@ -3129,6 +3144,9 @@
     '<img src="/assets/images/logo/icon_hlb.svg" alt="Citrus Huanglongbing (HLB)" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>Citrus Huanglongbing — CLas / CLaf / CLam</h1>' +
     '<p style="font-size:1.2em;color:#555">Research four-locus panel for three Liberibacter species with RefCheck</p></div><hr>' +
+    '<h2>The disease and research goal</h2>' +
+    '<p>Huanglongbing (HLB), or citrus greening, is a severe bacterial disease associated with <em>Candidatus</em> Liberibacter and transmitted by citrus psyllids. The bacteria affect the phloem. Trees develop yellowing and asymmetric leaf mottling, shoot dieback and small, deformed, prematurely dropping fruit, followed by progressive decline.</p>' +
+    '<p><strong>Fungicide selection is not the goal for HLB: fungicides do not act on its bacterial pathogens.</strong> The research aim is to distinguish CLas, CLaf and CLam more reliably as a basis for subsequent phytosanitary work and control of pathogen and vector spread. The RUO result is neither a phytosanitary diagnosis nor a treatment prescription.</p>' +
     '<h2>Prototype description</h2>' +
     '<p>This is a research molecular panel for <em>Candidatus</em> Liberibacter asiaticus (CLas), Ca. L. africanus (CLaf) and Ca. L. americanus (CLam), not a universal Liberibacter spp. test.</p>' +
     '<p>Each read selects one best locus and then votes for a group. dnaA, dnaE, murC and lysS must all support exactly one target. CLso, Liberibacter crescens, mixtures and locus conflicts do not become PASS.</p>' +
@@ -7139,6 +7157,9 @@
     '<img src="/assets/images/logo/icon_hlb.svg" alt="柑橘黄龙病 (HLB)" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>柑橘黄龙病 — CLas / CLaf / CLam</h1>' +
     '<p style="font-size:1.2em;color:#555">基于四个位点和 RefCheck 的三种韧皮部杆菌研究性鉴别面板</p></div><hr>' +
+    '<h2>病害与研究目标</h2>' +
+    '<p>柑橘黄龙病（HLB）是一种严重的细菌病害，与 <em>Candidatus</em> Liberibacter 相关并由柑橘木虱传播。细菌危害韧皮部，导致叶片黄化和不对称斑驳、枝梢枯死、果实变小畸形并提前脱落，树体逐渐衰退。</p>' +
+    '<p><strong>HLB 的研究目标不是选择杀菌剂，因为杀菌剂不能作用于其细菌病原。</strong>本面板旨在更可靠地区分 CLas、CLaf 和 CLam，为后续植物检疫以及病原与媒介传播控制提供研究基础。RUO 结果既不是植物检疫诊断，也不是处理处方。</p>' +
     '<h2>原型说明</h2>' +
     '<p>本面板是用于 <em>Candidatus</em> Liberibacter asiaticus (CLas)、Ca. L. africanus (CLaf) 和 Ca. L. americanus (CLam) 的研究性分子鉴别面板,不是通用 Liberibacter spp. 检测。</p>' +
     '<p>每条读段先选择一个最佳位点,再对物种组投票。dnaA、dnaE、murC 和 lysS 必须一致支持唯一目标。CLso、Liberibacter crescens、混合样本和位点冲突不会得到 PASS。</p>' +
@@ -8531,6 +8552,9 @@
     '<img src="/assets/images/logo/icon_fusarium_oxysporum.svg" alt="尖孢镰刀菌 (Fusarium oxysporum)" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>镰刀菌枯萎病 — <em>Fusarium oxysporum</em></h1>' +
     '<p style="font-size:1.2em;color:#555">用于 FOSC 分离株 DNA 的研究性 SIX 谱及辅助 SIX4</p></div><hr>' +
+    '<h2>病害与研究目标</h2>' +
+    '<p>镰刀菌枯萎病是一种植物维管束病害：病原从根部侵入并定殖于木质部，阻碍水分运输，导致叶片黄化和萎蔫、生长受阻，严重时植株死亡。本页重点关注番茄枯萎病病原 <em>F. oxysporum</em> f. sp. <em>lycopersici</em>。</p>' +
+    '<p><strong>长期研究目标是为合理选择杀菌剂提供支持：</strong>准确表征病原，并在未来结合经过验证的抗性标志物，为有效成分选择提供依据。当前版本仅报告研究性 SIX 谱，不含杀菌剂抗性标志物，因此不构成处理建议。</p>' +
     '<h2>原型说明</h2>' +
     '<p>尖孢镰刀菌复合种（FOSC）包含多个专化型。木质部分泌（SIX）效应子对番茄枯萎病病原 FOL 的研究有参考价值，但其组合本身不能证明专化型、生理小种或引起番茄枯萎的能力。</p>' +
     '<p><code>onsiteseq_agro</code> 中独立的 RUO 原型 0.1.0 使用 Fol4287 <code>GCF_000149955.1</code> 和独立的 SIX4 <code>AM234064.2</code>。</p>' +
@@ -8577,6 +8601,9 @@
     '<img src="/assets/images/logo/icon_fusarium_graminearum.svg" alt="禾谷镰刀菌 (Fusarium graminearum)" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>小麦赤霉病 — <em>Fusarium graminearum</em></h1>' +
     '<p style="font-size:1.2em;color:#555">研究用 TUB2/CYP51B 标志物、菌种条形码和 TRI 单倍型</p></div><hr>' +
+    '<h2>病害与研究目标</h2>' +
+    '<p>赤霉病危害小麦、大麦及其他禾谷类作物。受感染的小穗过早漂白和干枯，籽粒皱缩，产量与品质下降。病原还可产生 DON、NIV 等霉菌毒素；本原型不测定毒素含量。</p>' +
+    '<p><strong>长期研究目标是为合理选择杀菌剂提供支持：</strong>检测与多菌灵抗性或个别唑类敏感性降低相关的等位基因，辅助选择有效成分。遗传标志物不能替代表型敏感性试验、登记药剂要求和田间效果评价。</p>' +
     '<h2>原型说明</h2>' +
     '<p><code>onsiteseq_agro</code> 中独立的 RUO 流程采用 PH-1 <code>GCF_000240135.3</code> 及多个 FGSC/TRI 参考序列。输入为 <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>;输出在 JSON 中分别给出菌种、遗传化学型和抗性等位基因状态,并在 <code>results/archive/</code> 生成 HTML。</p>' +
     '<p><strong>仅供研究使用 (RUO)。不用于诊断、杀菌剂选择或粮批放行。</strong>本流程不测量 DON/NIV/玉米赤霉烯酮、粮批污染率或表型抗性;真实 ONT、植物 mNGS 和样本前处理均未验证。</p>' +
@@ -8611,6 +8638,9 @@
     '<img src="/assets/images/logo/icon_alternaria_solani.svg" alt="茄链格孢 (Alternaria solani)" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>早疫病 — 茄链格孢 Alternaria solani</h1>' +
     '<p style="font-size:1.2em;color:#555">SdhB/SdhC/SdhD/cytb 与三个菌种条形码的科研面板</p></div><hr>' +
+    '<h2>病害与研究目标</h2>' +
+    '<p>早疫病主要危害番茄和马铃薯。叶片坏死病斑常具同心轮纹，严重时叶片黄化并过早脱落；茎、番茄果实和马铃薯块茎受害会进一步降低产量和商品品质。</p>' +
+    '<p><strong>长期研究目标是为合理选择杀菌剂提供支持：</strong>利用 SDH 和 cytb 标志物评估 SDHI 与 QoI 类药剂的抗性风险，辅助选择或轮换有效成分。结论需要表型确认并结合该作物的登记药剂，不能仅凭基因型自动制定处理方案。</p>' +
     '<h2>原型说明</h2>' +
     '<p>茄链格孢(<em>Alternaria solani</em>)是马铃薯和番茄早疫病的病原。抗性监测必须使用在本物种中得到证实的等位基因:不能照搬互链格孢文献中的 cytb G143A,也不能把单纯的相关性当作表型。</p>' +
     '<p>独立的 RUO 原型已在 <code>onsiteseq_agro</code> 中实现:<code>FASTQ → minimap2 → bcftools → 氨基酸变异 → JSON + HTML</code>。翻译时考虑外显子和两条链,合并同一密码子内的变化;线粒体 cytb 使用第 4 套遗传密码。</p>' +
@@ -8705,6 +8735,9 @@
     '<img src="/assets/images/logo/icon_pythium.svg" alt="Pythium/Globisporangium" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>腐霉根腐病与猝倒病</h1>' +
     '<p style="font-size:1.2em;color:#555">三个 Pythium/Globisporangium 目标，含 RefCheck 和真实阳性对照</p></div><hr>' +
+    '<h2>病害与研究目标</h2>' +
+    '<p>Pythium/Globisporangium 属于卵菌，在农业上通常与真菌性病原一并防治。它们引起种子、根部和茎基部腐烂以及猝倒病：幼苗在基质表面附近倒伏并死亡。潮湿土壤和基质有利于蔬菜及育苗植物发病。</p>' +
+    '<p><strong>长期研究目标是为合理选择对卵菌有效的杀菌剂提供支持：</strong>区分目标病原，并在未来纳入经过验证的敏感性标志物。当前面板提供研究性物种支持，不评估甲霜灵类抗性，也不给出处理建议。</p>' +
     '<h2>原型说明</h2>' +
     '<p>这不是通用 Pythium spp. 检测，而是针对 Pythium aphanidermatum、Globisporangium irregulare（Pythium irregulare）和 Globisporangium ultimum（Pythium ultimum）的研究面板。每条 read 先选择一个最佳位点，再进行物种组投票。不判定生理小种、进化枝、苯基酰胺抗性、田间表型或杀菌剂建议。</p>' +
     '<img src="/assets/images/diagrams/pythium_flow.svg" alt="FASTQ、每条 read 一个最佳位点、RefCheck、投票、一个目标和最终 JSON/HTML" style="display:block;max-width:100%;height:auto;margin:1.5rem auto">' +
@@ -8796,6 +8829,9 @@
     '<img src="/assets/images/logo/icon_peronospora.svg" alt="向日葵和洋葱霜霉病" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>向日葵和洋葱霜霉病</h1>' +
     '<p style="font-size:1.2em;color:#555">两个独立的 RUO 包：Plasmopara halstedii 和 Peronospora destructor</p></div><hr>' +
+    '<h2>病害与研究目标</h2>' +
+    '<p>霜霉病由卵菌引起。向日葵上的 <em>Plasmopara halstedii</em> 导致叶片黄化和病斑、生长受抑，系统侵染时可造成严重减产；洋葱上的 <em>Peronospora destructor</em> 危害叶片和花薹，形成浅色病斑和孢子层，组织死亡会降低鳞茎发育和品质。凉爽潮湿条件有利于发病。</p>' +
+    '<p><strong>长期研究目标是为合理选择对卵菌有效的杀菌剂提供支持：</strong>区分两种作物的病原，并在未来结合抗性标志物辅助选择有效成分。当前两个包仅评估研究性物种身份，不测定苯基酰胺抗性，也不自动制定处理方案。</p>' +
     '<h2>原型说明</h2>' +
     '<p>本流程实现为两个独立包，而不是笼统的 Peronospora spp. 检测。向日葵霜霉病使用 Plasmopara halstedii，洋葱霜霉病使用 Peronospora destructor。每个包都有独立的目标参考序列、必需位点、宿主对照和最终状态。</p>' +
     '<img src="/assets/images/diagrams/peronospora_flow.svg" alt="两个独立包，含 RefCheck、四个必需位点、NO-CALL 和 JSON/HTML" style="display:block;max-width:100%;height:auto;margin:1.5rem auto">' +
