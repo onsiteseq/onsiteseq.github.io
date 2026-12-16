@@ -11568,7 +11568,7 @@
     'Certificate of state registration of computer software No.&nbsp;2026680748.<br>' +
     'The project was started at <a href="/mfti">MIPT</a> and is continued within the PhD programme at <a href="https://rsmu.ru" target="_blank" rel="noopener">Pirogov RNIMU</a>.<br>' +
     'Licensing and validation in progress. Current status — RUO. For research use only. Not for use in diagnostic procedures.<br>' +
-    'The project is a participant of the <a href="https://sociocenter.info/1000stratups" target="_blank" rel="noopener">Top-1000 University Startups</a>.';
+    'The project is a participant of the <a href="https://sociocenter.info/1000stratups" target="_blank" rel="noopener">Top-1000 University Startups</a> (<a href="/assets/pdf/rating.pdf" target="_blank" rel="noopener">ranking</a>) and the <a href="https://rsmu.ru/research/mcnt/proekty/budushchee-mediciny/akseleracionnaja-programma-budushchee-mediciny" target="_blank" rel="noopener">Future of Medicine Acceleration Programme</a> (<a href="/assets/pdf/sertif.pdf" target="_blank" rel="noopener">participant certificate</a>).';
 
   var CREDITS_ZH = '&copy;&nbsp;2026&nbsp;罗曼·戈尔边科 (Roman Gorbenko), OnSiteSeq<br>' +
     '用于管理容器化生物信息学分析流程的 AI 医疗科技平台。<br>' +
@@ -11576,7 +11576,7 @@
     '计算机软件国家登记证书 №&nbsp;2026680748。<br>' +
     '项目始于<a href="/mfti">莫斯科物理技术学院</a>,在<a href="https://rsmu.ru" target="_blank" rel="noopener">俄罗斯国立皮罗戈夫研究型医科大学</a>博士研究生院继续推进。<br>' +
     '许可与注册验证进行中。当前状态 — RUO。仅供科学研究使用,不可用于诊断。<br>' +
-    '项目入选<a href="https://sociocenter.info/1000stratups" target="_blank" rel="noopener">"千所大学生创业计划"百强</a>。';
+    '项目入选<a href="https://sociocenter.info/1000stratups" target="_blank" rel="noopener">"千所大学生创业计划"百强</a>（<a href="/assets/pdf/rating.pdf" target="_blank" rel="noopener">排名</a>），并参加<a href="https://rsmu.ru/research/mcnt/proekty/budushchee-mediciny/akseleracionnaja-programma-budushchee-mediciny" target="_blank" rel="noopener">“医学的未来”加速计划</a>（<a href="/assets/pdf/sertif.pdf" target="_blank" rel="noopener">参与证书</a>）。';
 
   function applyHomeLang(lang) {
     var H = lang === 'zh'
