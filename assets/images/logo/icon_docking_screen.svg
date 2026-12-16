@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<!-- docking.screen (CAPS-2026-00134): одна поза против кристалла — и два соответствия
+     атомов, из которых только одно тождественное. Синие кружки с заливкой — атомы
+     кристалла, полые серые — атомы найденной позы; тонкие серые линии показывают
+     тождественное соответствие, две оранжевые ПЕРЕКРЕСТНЫЕ — объявленную перестановку
+     двух азотов амидиновой группы, от которой вердикт при пороге 0,5 А переворачивается,
+     хотя координаты те же. Пунктирная рамка — поисковая рамка; кружок, стоящий ровно
+     на её грани, — то самое соглашение, по которому грань считается внутренней.
+     Без подложки: её даёт карточка. -->
+<rect x="12" y="18" width="76" height="52" rx="3" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="4 3"/>
+<circle cx="12" cy="44" r="3.4" fill="#ffffff" stroke="#475569" stroke-width="1.6"/>
+
+<!-- тождественное соответствие: три пары атом-в-атом, отклонение мало и ни о чём не спорит -->
+<line x1="30" y1="34" x2="36" y2="38" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="30" y1="54" x2="36" y2="57" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="46" y1="28" x2="51" y2="31" stroke="#94a3b8" stroke-width="1.2"/>
+
+<!-- объявленная перестановка двух азотов: линии ПЕРЕСЕКАЮТСЯ -->
+<line x1="68" y1="32" x2="76" y2="52" stroke="#ea580c" stroke-width="1.8"/>
+<line x1="68" y1="56" x2="76" y2="36" stroke="#ea580c" stroke-width="1.8"/>
+
+<!-- кристалл: кольцо и амидин, атомы с заливкой -->
+<polyline points="30,34 46,28 62,36 62,52 46,58 30,54 30,34" fill="none" stroke="#0369a1" stroke-width="2" stroke-linejoin="round"/>
+<line x1="62" y1="44" x2="68" y2="32" stroke="#0369a1" stroke-width="2"/>
+<line x1="62" y1="44" x2="68" y2="56" stroke="#0369a1" stroke-width="2"/>
+<circle cx="30" cy="34" r="3.2" fill="#0369a1"/>
+<circle cx="46" cy="28" r="3.2" fill="#0369a1"/>
+<circle cx="30" cy="54" r="3.2" fill="#0369a1"/>
+<circle cx="68" cy="32" r="3.6" fill="#ea580c"/>
+<circle cx="68" cy="56" r="3.6" fill="#ea580c"/>
+
+<!-- найденная поза: та же молекула, сдвинутая, атомы полые -->
+<polyline points="36,38 51,31 67,39 67,55 51,61 36,57 36,38" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<line x1="67" y1="47" x2="76" y2="36" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5 3"/>
+<line x1="67" y1="47" x2="76" y2="52" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5 3"/>
+<circle cx="36" cy="38" r="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<circle cx="51" cy="31" r="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<circle cx="36" cy="57" r="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+<circle cx="76" cy="36" r="3.4" fill="#ffffff" stroke="#ea580c" stroke-width="1.8"/>
+<circle cx="76" cy="52" r="3.4" fill="#ffffff" stroke="#ea580c" stroke-width="1.8"/>
+
+<!-- два вердикта об одной и той же позе при одном и том же пороге -->
+<text x="26" y="86" font-family="Georgia, serif" font-size="12" fill="#0369a1">0,377</text>
+<text x="58" y="86" font-family="Georgia, serif" font-size="12" fill="#94a3b8">1,132</text>
+<text x="50" y="86" font-family="Georgia, serif" font-size="12" fill="#475569" text-anchor="middle">/</text>
+</svg>
