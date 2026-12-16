@@ -47,7 +47,7 @@
   <meta name="theme-color" content="#ffffff">
   <!-- Favicon -->
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=1797199887" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797418567" />
   
     <script type="text/javascript">
   /* Тема: localStorage может быть недоступен (запрет данных сайта) и бросает
@@ -145,7 +145,7 @@ window.addEventListener('load', function() {
 <div id="i18n-content">
 <h1 id="матрица-свидетельств-по-лекарственной-мишени">Матрица свидетельств по лекарственной мишени</h1>
 
-<p><strong>target.evidence 0.1.1</strong> собирает вручную курируемые утверждения для одной пары «мишень — заболевание» в матрицу с источниками и контекстом. Капсула предназначена только для исследовательского применения (<strong>RUO</strong>).</p>
+<p><strong>target.evidence 0.1.2</strong> собирает вручную курируемые утверждения для одной пары «мишень — заболевание» в матрицу с источниками и контекстом. Капсула предназначена только для исследовательского применения (<strong>RUO</strong>).</p>
 
 <h2 id="что-проверяется">Что проверяется</h2>
 
@@ -162,6 +162,14 @@ window.addEventListener('load', function() {
   <li>Капсула не подтверждает валидность мишени и не доказывает эффективность или безопасность препарата; не предназначена для выбора лечения.</li>
 </ul>
 
+<h2 id="когда-вход-не-принят">Когда вход не принят</h2>
+
+<p>Отказ по входу остаётся <strong>упавшим прогоном</strong>: анализ не выполнен, и показывать его как сделанную работу нельзя. Но причина отказа с версии 0.1.2 лежит там, где смотрят результаты, — в <code class="language-plaintext highlighter-rouge">summary.json</code> со <code class="language-plaintext highlighter-rouge">status: "invalid"</code>, полем <code class="language-plaintext highlighter-rouge">error</code> и отчётом в <code class="language-plaintext highlighter-rouge">archive/</code>; <code class="language-plaintext highlighter-rouge">matrix.json</code> не создаётся, потому что отказ не является частичным анализом.</p>
+
+<p>Так было не всегда. На 0.1.1 отказ не оставлял ни строчки: платформа показывала упавший прогон с пустым журналом, и причину приходилось искать в исходниках капсулы. Разгадка оказалась в двух местах сразу — скрипт ничего не писал, а Snakemake <strong>удаляет объявленные выходы упавшего задания</strong>, так что сводка не дожила бы до платформы, даже если бы её написали. Поэтому <code class="language-plaintext highlighter-rouge">summary.json</code> больше не объявлен выходом правила, а отсутствующий или битый <code class="language-plaintext highlighter-rouge">evidence.json</code> теперь доходит до скрипта вместо обрыва DAG.</p>
+
+<p>Отказ сообщает ровно одно: вход не прошёл объявленные проверки. <strong>О самой мишени он не говорит ничего</strong> — отсутствие результата не является отрицательным результатом.</p>
+
 <h2 id="доступность-и-проверки">Доступность и проверки</h2>
 
 <table>
@@ -174,7 +182,7 @@ window.addEventListener('load', function() {
   <tbody>
     <tr>
       <td>OnSiteSeq Cloud</td>
-      <td><a href="https://caps.onsiteseq.io/CAPS-2026-00082">CAPS-2026-00082</a>, версия <strong>0.1.1</strong>, cloud-amd64; офлайн-проверка и Cloud smoke пройдены</td>
+      <td><a href="https://caps.onsiteseq.io/CAPS-2026-00133">CAPS-2026-00133</a>, версия <strong>0.1.2</strong>, cloud-amd64; офлайн-проверка и облачные прогоны пройдены</td>
     </tr>
     <tr>
       <td>Edge / отдельная Desktop-сборка</td>
@@ -183,13 +191,13 @@ window.addEventListener('load', function() {
   </tbody>
 </table>
 
-<p>Проверки включают 33 теста, отрицательные контроли, запуск Snakemake и воспроизведение на примере одной опубликованной работы по EGFR. Это <strong>вычислительная приёмка, не биологическая или клиническая валидация</strong>. Версия 0.1.0 заменена после ошибки настройки ресурсов Cloud; неудачный запуск сохранён в реестре.</p>
+<p>Проверки включают 39 тестов, отрицательные контроли, запуск Snakemake и воспроизведение на примере одной опубликованной работы по EGFR. С 0.1.2 два контроля проходят весь путь через Snakemake внутри готового образа: недопустимая категория свидетельства и отсутствующий <code class="language-plaintext highlighter-rouge">evidence.json</code> обязаны оставить сводку с причиной — на коде 0.1.1 оба падают. В облаке тот самый вход, на котором 0.1.1 упала молча, теперь возвращает причину. Это <strong>вычислительная приёмка, не биологическая или клиническая валидация</strong>. Версия 0.1.0 заменена после ошибки настройки ресурсов Cloud; неудачный запуск сохранён в реестре.</p>
 
-<p><a href="https://caps.onsiteseq.io/CAPS-2026-00082">Карточка капсулы и формат входа</a> · <a href="https://cloud.onsiteseq.io/pipelines">OnSiteSeq Cloud</a>.</p>
+<p><a href="https://caps.onsiteseq.io/CAPS-2026-00133">Карточка капсулы и формат входа</a> · <a href="https://cloud.onsiteseq.io/pipelines">OnSiteSeq Cloud</a>.</p>
 
 </div>
-<script src="/assets/js/i18n.js?v=1797199887"></script>
-<script src="/assets/js/content-tables.js?v=1797199887"></script>
+<script src="/assets/js/i18n.js?v=1797418567"></script>
+<script src="/assets/js/content-tables.js?v=1797418567"></script>
 
         
           <button title="Toggle Theme" class="theme-toggle">

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en" class="html" data-theme="dark"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>
+    
+      OnSiteSeq pkpd.exposure_response — экспозиция и исход под объявленными границами страт
+    
+  </title>
+
+  <!-- Begin Jekyll SEO tag v2.7.3 -->
+<meta name="generator" content="Jekyll v4.2.2" />
+<meta property="og:title" content="OnSiteSeq pkpd.exposure_response — экспозиция и исход под объявленными границами страт" />
+<meta name="author" content="Roman Gorbenko" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Мы верим, что в скором времени методы секвенирования на месте взятия образца станут такими же рутинными инструментальными методами, какими сейчас являются измерение температуры (термометр), измерение давления (тонометр), измерение сатурации крови (пульсоксиметр) или измерение уровня сахара (глюкометр). Чтобы этот момент наступил как можно скорее, мы разрабатываем программно-аппаратный комплекс OnSiteSeq, объединяющий в себе инновации нанопорового секвенирования, искусственного интеллекта и GPU-вычислений. Сегодня OnSiteSeq — исследовательская платформа (RUO): продукт не является медицинским изделием и не предназначен для диагностики. Также мы верим, что в дальнейшем секвенирование и анализ данных на месте окажут незаменимую помощь фермерам, криминалистам и будут применяться ещё во множестве других сфер. Есть идеи, в каких? OnSiteSeq — это открытая платформа, работающая по принципу биоинформатического маркетплейса. Добавить своё решение помогут руководство пользователя и руководство разработчика." />
+<meta property="og:description" content="Мы верим, что в скором времени методы секвенирования на месте взятия образца станут такими же рутинными инструментальными методами, какими сейчас являются измерение температуры (термометр), измерение давления (тонометр), измерение сатурации крови (пульсоксиметр) или измерение уровня сахара (глюкометр). Чтобы этот момент наступил как можно скорее, мы разрабатываем программно-аппаратный комплекс OnSiteSeq, объединяющий в себе инновации нанопорового секвенирования, искусственного интеллекта и GPU-вычислений. Сегодня OnSiteSeq — исследовательская платформа (RUO): продукт не является медицинским изделием и не предназначен для диагностики. Также мы верим, что в дальнейшем секвенирование и анализ данных на месте окажут незаменимую помощь фермерам, криминалистам и будут применяться ещё во множестве других сфер. Есть идеи, в каких? OnSiteSeq — это открытая платформа, работающая по принципу биоинформатического маркетплейса. Добавить своё решение помогут руководство пользователя и руководство разработчика." />
+<link rel="canonical" href="https://onsiteseq.io/pkpd-exposure-response/" />
+<meta property="og:url" content="https://onsiteseq.io/pkpd-exposure-response/" />
+<meta property="og:site_name" content="OnSiteSeq" />
+<meta property="og:image" content="https://soopr.xyz/images/card?url=https://onsiteseq.io/pkpd-exposure-response/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="og:image" content="https://soopr.xyz/images/card?url=https://onsiteseq.io/pkpd-exposure-response/" />
+<meta property="twitter:title" content="OnSiteSeq pkpd.exposure_response — экспозиция и исход под объявленными границами страт" />
+<meta name="twitter:site" content="@gorbenkoteh" />
+<meta name="twitter:creator" content="@Roman Gorbenko" />
+<script type="application/ld+json">
+{"url":"https://onsiteseq.io/pkpd-exposure-response/","author":{"@type":"Person","name":"Roman Gorbenko"},"description":"Мы верим, что в скором времени методы секвенирования на месте взятия образца станут такими же рутинными инструментальными методами, какими сейчас являются измерение температуры (термометр), измерение давления (тонометр), измерение сатурации крови (пульсоксиметр) или измерение уровня сахара (глюкометр). Чтобы этот момент наступил как можно скорее, мы разрабатываем программно-аппаратный комплекс OnSiteSeq, объединяющий в себе инновации нанопорового секвенирования, искусственного интеллекта и GPU-вычислений. Сегодня OnSiteSeq — исследовательская платформа (RUO): продукт не является медицинским изделием и не предназначен для диагностики. Также мы верим, что в дальнейшем секвенирование и анализ данных на месте окажут незаменимую помощь фермерам, криминалистам и будут применяться ещё во множестве других сфер. Есть идеи, в каких? OnSiteSeq — это открытая платформа, работающая по принципу биоинформатического маркетплейса. Добавить своё решение помогут руководство пользователя и руководство разработчика.","@type":"WebPage","headline":"OnSiteSeq pkpd.exposure_response — экспозиция и исход под объявленными границами страт","@context":"https://schema.org"}</script>
+<script async defer data-soopr-token="" src="https://sdk.soopr.co/soopr.js"  ></script>
+<!-- End Jekyll SEO tag -->
+
+  <link type="application/atom+xml" rel="alternate" href="https://onsiteseq.io/feed.xml" title="OnSiteSeq" />
+
+  <!-- Favicon -->
+  <!-- Маяк OnSiteSeq: SVG и 16–32 px — упрощённый силуэт, 48+ px — детальный -->
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon/favicon-16x16.png">
+  <link rel="manifest" href="/assets/images/favicon/site.webmanifest">
+  <link rel="mask-icon" href="/assets/images/favicon/safari-pinned-tab.svg" color="#14445c">
+  <link rel="shortcut icon" href="/assets/images/favicon/favicon.ico">
+  <meta name="msapplication-TileColor" content="#14445c">
+  <meta name="msapplication-config" content="/assets/images/favicon/browserconfig.xml">
+  <meta name="theme-color" content="#ffffff">
+  <!-- Favicon -->
+
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797418567" />
+  
+    <script type="text/javascript">
+  /* Тема: localStorage может быть недоступен (запрет данных сайта) и бросает
+     исключение — переключение тогда работает без запоминания. Кнопка
+     привязывается по готовности DOM, а не по load (тот ждёт все картинки). */
+  (function () {
+    function readTheme() { try { return localStorage.getItem('theme'); } catch (e) { return null; } }
+    function saveTheme(t) { try { localStorage.setItem('theme', t); } catch (e) { /* без запоминания */ } }
+
+    var saved = readTheme();
+    if (saved) document.documentElement.setAttribute('data-theme', saved);
+
+    function transition() {
+      document.documentElement.classList.add('transition');
+      window.setTimeout(function () { document.documentElement.classList.remove('transition'); }, 1000);
+    }
+
+    function bind() {
+      var button = document.querySelector('.theme-toggle');
+      if (!button) return;
+      button.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        transition();
+        document.documentElement.setAttribute('data-theme', next);
+        saveTheme(next);
+      });
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+    else bind();
+  })();
+</script>
+
+  
+
+<script type="text/javascript">
+function updateLogo() {
+  const logo = document.getElementById('theme-logo');
+  const currentTheme = document.documentElement.getAttribute('data-theme');
+  
+  if (currentTheme === 'dark') {
+    logo.src = '/assets/images/logo/logo_main_dark.gif';
+  } else {
+    logo.src = '/assets/images/logo/logo_main_white.gif';
+  }
+}
+
+// Обновляем логотип при загрузке страницы
+window.addEventListener('load', function() {
+  updateLogo();
+  
+  // Слушаем изменения темы
+  const observer = new MutationObserver(function(mutations) {
+    mutations.forEach(function(mutation) {
+      if (mutation.type === 'attributes' && mutation.attributeName === 'data-theme') {
+        updateLogo();
+      }
+    });
+  });
+  
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme']
+  });
+});
+</script>
+</head>
+<body>
+    <main class="page-content" aria-label="Content">
+      <div class="w">
+        <header class="site-header">
+  <nav class="site-nav site-nav--inner" style="display:flex; align-items:center; gap:0.7em;">
+    <a href="/" style="display:flex; align-items:center; flex-shrink:0; text-decoration:none;">
+      <img id="theme-logo" src="/assets/images/logo/logo_main_white.gif" alt="OnSiteSeq Logo" height="60" style="height:60px; width:auto; display:block;">
+    </a>
+    <ul class="horizontal-list">
+      <li><a href="/">Главная</a>&nbsp;&nbsp;</li>
+      <li><a href="/aboutonsiteseq">О платформе</a>&nbsp;&nbsp;</li>
+      <li><a href="/contact/">Контакты</a>&nbsp;&nbsp;</li>
+      <li><a href="https://cloud.onsiteseq.io" target="_blank" rel="noopener">Вход в Облако</a>&nbsp;&nbsp;</li>
+      <li><a href="https://caps.onsiteseq.io/" target="_blank" rel="noopener">Реестр капсул</a>&nbsp;&nbsp;</li>
+    </ul>
+    <button id="lang-toggle" title="Switch language / Переключить язык"
+      style="background:none;border:1px solid currentColor;border-radius:5px;cursor:pointer;font-size:0.78em;font-weight:700;letter-spacing:0.04em;padding:3px 9px;color:inherit;opacity:0.75;margin-left:0.3em;vertical-align:middle;white-space:nowrap;">
+      🌐 EN
+    </button>
+  </nav>
+  <div class="dashed"></div>
+</header>
+
+<div class="ruo-notice" id="i18n-ruo" role="note" style="margin:0 0 1.5rem;padding:0.6em 1em;border-left:4px solid #e0a100;background:rgba(224,161,0,0.12);border-radius:6px;font-size:0.9em;line-height:1.45;">
+  ⚠️ <strong>RUO — только для научных исследований.</strong> Не является медицинским изделием; не предназначено для диагностики, профилактики или выбора лечения.
+</div>
+
+<div id="i18n-content">
+<div class="product-header" style="text-align: center; margin-bottom: 2rem;">
+  <img src="/assets/images/logo/icon_pkpd_exposure_response.svg" alt="Одна ось экспозиции и две ступенчатые линии, идущие в разные стороны: зелёная падает с ростом концентрации, красная растёт; между двумя пунктирными вертикалями — окно, где низки обе" style="max-height: 120px; margin-bottom: 1rem;" />
+  <h1>Экспозиция и исход под объявленными границами страт</h1>
+  <p style="font-size: 1.2em; color: #555;">Одна когорта, два исхода, противоположные направления — и граница, подобранная по данным, завышает эффект в полтора раза</p>
+</div>
+
+<hr />
+
+<h2 id="-зачем-это-нужно">🧭 Зачем это нужно</h2>
+
+<p>Связь «экспозиция — исход» — это <strong>не свойство данных</strong>. Это свойство данных <strong>вместе с решениями</strong>: какая мера экспозиции, в каких единицах и на какой шкале, где проходят границы страт, <strong>откуда взялась сама граница</strong>, что делать с испытуемым ровно на границе, в какую сторону ожидается связь и какой порог считается значимым. Смена любого из них даёт <strong>другую величину</strong>, а не лучшую оценку той же самой.</p>
+
+<p>Вот что это значит на практике. 104 пациента после трансплантации печени на вориконазоле, 832 измерения остаточной концентрации (Hashemizadeh и соавт., <em>Antimicrob Agents Chemother</em> 2017). В <strong>одной и той же</strong> когорте, на одном и том же препарате, два исхода идут в разные стороны:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Исход</th>
+      <th style="text-align: left">Направление</th>
+      <th style="text-align: left">Отношение шансов в объявленном направлении</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Смертность, граница 1,3 мкг/мл</td>
+      <td style="text-align: left">🟢 <strong>падает</strong> с ростом концентрации</td>
+      <td style="text-align: left">768/132 = 5,818182</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Гепатотоксичность, граница 5,3 мкг/мл</td>
+      <td style="text-align: left">🔴 <strong>растёт</strong> с ростом концентрации</td>
+      <td style="text-align: left">760/56 = 13,571429</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Это терапевтическое окно, и никакое единое «больше — лучше» здесь не работает: для одного из двух исходов оно просто неверно. Поэтому направление <strong>объявляется</strong>, а капсула его не выбирает — и говорит отдельно, согласуется ли объявленное направление с данными.</p>
+
+<p>Вторая ловушка опаснее первой. Обе отсечки в статье подобраны ROC-анализом <strong>этих же</strong> пациентов. Граница, найденная перебором по тем же данным, к которым её потом применяют, завышена <strong>по построению</strong>. Насколько — видно на этих же числах: лучшая из четырёх границ-кандидатов даёт эффект 798/1975 против 636/2380 на объявленной, то есть в <strong>полтора раза</strong> больше на тех же пациентах. Документ, который объявляет такое происхождение границы честно, капсула <strong>отвергает по имени</strong>; где кандидаты объявлены как перебор — она считает и печатает, сколько перебор добавил бы.</p>
+
+<hr />
+
+<h2 id="-как-работает-капсула">🧬 Как работает капсула</h2>
+
+<ul>
+  <li><strong>📥 На входе:</strong> один документ JSON — мера экспозиции с единицами и целой шкалой, границы страт с <strong>происхождением</strong>, правило для испытуемого ровно на границе, ожидаемое направление, порог и построчные данные испытуемых (идентификатор, экспозиция, было ли событие).</li>
+  <li><strong>Слой входа.</strong> Ничего не выводится из данных. Дробная экспозиция на целой шкале — отказ: вся арифметика точна, а десятичный литерал не говорит, какое число имелось в виду. Доза, предложенная вместо измеренной экспозиции, — отказ: доза не есть экспозиция. Непрерывный исход, время до события, медианное деление — отказ <strong>по имени</strong>. Неизвестный ключ отвергается как вероятная опечатка в нужном. Порог без умолчания: либо дробь двух целых, либо явный <code class="language-plaintext highlighter-rouge">null</code>.</li>
+  <li><strong>Правило для границы объявляется, а не угадывается.</strong> На этом же эталоне страты смертности — «&lt;1,3» и «≥1,3», а гепатотоксичности — «≤5,3» и «&gt;5,3»: одно исследование, один вид границы, <strong>две противоположные конвенции</strong>. Поэтому капсула в каждом прогоне печатает страты <strong>и под другим правилом тоже</strong> — читатель, не знающий, что группировка была выбором, не знает результата.</li>
+  <li><strong>Происхождение границы — часть входа.</strong> <code class="language-plaintext highlighter-rouge">another_study</code>, <code class="language-plaintext highlighter-rouge">guideline</code>, <code class="language-plaintext highlighter-rouge">preregistered</code> принимаются; «подобрана по этим данным» отвергается по имени, потому что такая граница завышена по построению, а не приблизительно.</li>
+  <li><strong>Кривая не подгоняется.</strong> Подгонка Emax, логистической или линейной модели — итеративная оптимизация над вещественными числами: её ответ не есть отношение двух целых и не мог бы быть сверен с доказанным ядром целое в целое. Поэтому ключ <code class="language-plaintext highlighter-rouge">model</code> отвергается, а не отвечается тихо.</li>
+  <li><strong>📤 На выходе:</strong> <code class="language-plaintext highlighter-rouge">summary.json</code> для ИИ-агента (вердикт, объявленные соглашения словами, страты, разность долей и отношение шансов в <strong>несокращённом</strong> виде, каким их печатает ядро, страты под другим правилом рядом, диагностика подобранной границы, блок сверки, флаги и одиннадцать ограничений) и отчёт HTML.</li>
+</ul>
+
+<p><strong>Профиль этой версии объявлен:</strong> бинарный исход и целая шкала экспозиции, сведённые к разности долей между стратами. Связь — <strong>ассоциация, не причинность</strong>, и это сказано на каждом прогоне.</p>
+
+<hr />
+
+<h2 id="-что-капсула-всегда-говорит-вслух">🧱 Что капсула всегда говорит вслух</h2>
+
+<ul>
+  <li><strong>Непройденный порог — это успешный прогон.</strong> «Порог не достигнут», «связь не падает и не растёт», «порог не объявлен» возвращаются кодом 0. Платформа читает любой ненулевой код как сбой, а разочаровывающий вердикт — это результат, а не отказ.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">TIE_RULE_CHANGES_THE_STRATA</code></strong> — правило для границы действительно переставило испытуемых между стратами. На эталоне этот флаг стоит на обоих исходах.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">BOUNDARY_FROM_ANOTHER_STUDY</code></strong> — граница пришла из другого исследования: честное применение, но не проверка на этих данных.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">SUBJECT_ON_A_BOUNDARY</code></strong> — кто-то стоит ровно на границе, то есть правило решает, где он окажется.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">ASSOCIATION_NOT_CAUSATION</code></strong> — стоит всегда. Эти страты наблюдательные, и ни одно число здесь не говорит, что́ случится при изменении дозы.</li>
+  <li><strong>Код 3 — наш дефект, а не ваши данные.</strong> Расхождение с доказанным ядром или ядро, которое не удалось опросить (<code class="language-plaintext highlighter-rouge">core_not_consulted</code>), останавливают прогон, и <strong>ни одна величина не печатается</strong>.</li>
+</ul>
+
+<hr />
+
+<h2 id="-как-проверена">🔁 Как проверена</h2>
+
+<ul>
+  <li><strong>Доказательство.</strong> Пакет <code class="language-plaintext highlighter-rouge">ercore</code> на Lean 4 (без mathlib, <code class="language-plaintext highlighter-rouge">decide</code> вместо <code class="language-plaintext highlighter-rouge">native_decide</code>, аудит аксиом при сборке ограничен <code class="language-plaintext highlighter-rouge">propext</code> и <code class="language-plaintext highlighter-rouge">Quot.sound</code>, 11 теорем из 41 не зависят ни от одной аксиомы, ни одной <code class="language-plaintext highlighter-rouge">sorry</code>): страты, разность долей, отношение шансов, сравнение с порогом, оба вердикта о монотонности и <strong>свидетель</strong> нарушения — пара страт, на которой связь ломается.</li>
+  <li><strong>Второе правило для границы вообще проверяемо только благодаря теореме.</strong> Доказанный разбиватель не принимает правила равенства; <code class="language-plaintext highlighter-rouge">binnedTieDown_eq_binned_shiftUp</code> показывает, что нижнее правило на границе даёт ровно то же, что верхнее на границе плюс единица, — и капсула отправляет в ядро <strong>сдвинутую</strong> границу. Рядом лежит отрицательный контроль <code class="language-plaintext highlighter-rouge">shift_is_necessary</code>: без сдвига страты получаются другие.</li>
+  <li><strong>Аудит аксиом — не формальность.</strong> <code class="language-plaintext highlighter-rouge">omega</code> затаскивает <code class="language-plaintext highlighter-rouge">Classical.choice</code>, поэтому целочисленные леммы под сдвигом границы выписаны руками, а сборка падает, если аудит показывает что-то сверх <code class="language-plaintext highlighter-rouge">propext</code> и <code class="language-plaintext highlighter-rouge">Quot.sound</code>.</li>
+  <li><strong>Сверка без всякого допуска.</strong> Каждая напечатанная величина — отношение двух целых, и сверка идёт <strong>целое в целое</strong> по несокращённой паре, которую печатает само ядро: сокращённая пара — то же число и <strong>не та</strong> пара. На 115 случайных документах, которых ядро не видело (63 из них — под сдвинутым правилом), точная арифметика и доказанные бинари сошлись.</li>
+  <li><strong>Приёмка нашла четыре дефекта, которых чтение кода не нашло.</strong> Что проверка подобранной границы смотрела только верхнюю оценку, так что <strong>завышенный</strong> заявленный максимум прошёл бы. Что доказательства сверки печатались по-русски внутри английского отчёта — это нашло чтение готовой страницы, а не тест. Что отсутствующее ядро возвращало код расхождения, хотя это дефект упаковки, а не спор с ядром. И сам образ нашёл на шаге 7 своей приёмки, что скрипт сборки не клал в контекст два собственных файла, которые тесты читают: 299 тестов прошло, 14 упало — <strong>приёмка в образе оказалась короче приёмки в репозитории</strong>, ровно тот дефект, против которого весь этот слой и сделан.</li>
+  <li><strong>Внешний эталон пересчитывается независимо</strong> из одних только опубликованных счётчиков, скриптом, который капсулу не импортирует, прямо внутри образа. Две из трёх опубликованных строк пересчитываются; третья утверждена как <strong>расходящаяся</strong>: 8 из 34 против 2 из 70 дают 136/13 ≈ 10,46, а напечатано 6,8 — счётчики и отношение в этой строке не могут быть верны одновременно. Строка <strong>оставлена и закреплена</strong>, а не выброшена: набор эталонов, тихо убравший то, что не сошлось, был бы набором, подобранным ради согласия.</li>
+  <li><strong>Намеренно неверные контроли.</strong> Тридцать: десять положительных и выводимых руками, семнадцать входов, каждый из которых обязан быть отвергнут по имени, и три подменённых ядра, обязанных дать код 3. Подменённые ядра — <strong>обёртки</strong> вокруг настоящих бинарников, меняющие одно целое: контроль не может пройти оттого, что ядра просто нет.</li>
+  <li><strong>Приёмка образа без сети:</strong> сверка SHA-256 всех 37 файлов контекста, 17 случаев, установленных ядром Lean, 115 случайных документов, пересчёт эталона, 30 из 30 контролей, намеренно перевёрнутое ожидание (обязано дать ровно один FAIL) и 315 тестов <strong>без единого пропуска</strong>. Готовый образ прогнан дважды без сети с побайтово одинаковым <code class="language-plaintext highlighter-rouge">summary.json</code>.</li>
+  <li><strong>Сквозные прогоны в облаке</strong> из закреплённого образа: оба исхода эталона в противоположных направлениях, непройденный порог кодом 0 и отказ на границе, подобранной по этим же данным, — кодом 2, с причиной в отчёте и <strong>без единой рассчитанной величины</strong>. Вход — опубликованный эталон, поэтому это проверка упаковки и воспроизводимости, а не научная валидация.</li>
+</ul>
+
+<hr />
+
+<h2 id="-доступность-продукта">📊 Доступность продукта</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">Платформа</th>
+      <th style="text-align: left">Статус доступности</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><strong>OnSiteSeq Cockpit Edge</strong></td>
+      <td style="text-align: left">🔴 Не предусмотрено</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>OnSiteSeq Cockpit Desktop</strong></td>
+      <td style="text-align: left">🔴 Не предусмотрено</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>OnSiteSeq Cockpit Cloud</strong></td>
+      <td style="text-align: left">🟢 <strong>Доступно</strong> — капсула <a href="https://caps.onsiteseq.io/CAPS-2026-00105">CAPS-2026-00105</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h2 id="️-чего-капсула-не-делает">⚖️ Чего капсула не делает</h2>
+
+<p>Доказана <strong>арифметика</strong>, а не исследование: страты, разность долей, отношение шансов, сравнение с порогом и вердикты о монотонности со свидетелем. Что мера экспозиции выбрана верно, что границы удачны, что исход установлен правильно и что связь <strong>причинная</strong>, <code class="language-plaintext highlighter-rouge">ERCore</code> не говорит — эти страты наблюдательные. Статистического вывода здесь <strong>нет</strong>: ни доверительного интервала, ни стандартной ошибки, ни p-значения. Кривая не подгоняется. За пределы наблюдённого диапазона капсула не экстраполирует. Это не рекомендация по дозированию и не регуляторная подача. Исследовательский инструмент (RUO).</p>
+
+<p><strong>Одна оговорка об эталоне, и она записана в реестре.</strong> Счётчики по стратам из таблицы 2 держатся на <strong>одной выгрузке</strong> одного источника: два независимых пути пробованы и не получены (PMC отдаёт автоматическим клиентам CAPTCHA, издатель и зеркала отвечают 403, REST полного текста — 500/503, efetch возвращает только начальные сведения, а цитирующие обзоры счётчики этого исследования не табулируют). Личность статьи, 104 пациента, 832 измерения и <strong>обе отсечки подтверждены независимо</strong>; счётчики — нет, и скрипт пересчёта печатает это в журнал приёмки. Там же видно, что аннотация записывает вторую отсечку как «&lt;5,3», а таблица группирует по «≤5,3»: капсула это противоречие не разрешает и не обязана — она печатает оба прочтения, а расходятся они здесь на <strong>одного испытуемого, не несущего события</strong>.</p>
+
+<hr />
+
+<h2 id="-ключевые-источники">🔬 Ключевые источники</h2>
+
+<ul>
+  <li>📄 <a href="https://doi.org/10.1128/AAC.01211-17">Hashemizadeh Z. et al. Observational study of associations between voriconazole therapeutic drug monitoring, toxicity, and outcome in liver transplant patients. <em>Antimicrob Agents Chemother</em> 2017;61(12):e01211-17</a> — внешний эталон: 104 пациента, 832 измерения, обе отсечки</li>
+  <li>📄 <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/exposure-response-relationships-study-design-data-analysis-and-regulatory-applications">FDA: Exposure-Response Relationships — Study Design, Data Analysis, and Regulatory Applications</a> — почему связь «экспозиция — исход» не есть свойство одних данных</li>
+  <li>📄 <a href="https://doi.org/10.1136/bmj.332.7549.1080">Altman D. G., Royston P. The cost of dichotomising continuous variables. <em>BMJ</em> 2006;332:1080</a> — цена деления непрерывной величины на страты и почему медианное деление отвергается</li>
+  <li>📄 <a href="https://lean-lang.org/">Lean 4 — язык и система доказательств, на которой записано ядро ERCore</a></li>
+  <li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00105">Карточка капсулы в реестре OnSiteSeq Caps</a></li>
+  <li>📄 <a href="/pk-nca/">Некомпартментный фармакокинетический анализ</a> — соседняя капсула, которая производит ту самую меру экспозиции, по стратам которой считает эта</li>
+</ul>
+
+</div>
+<script src="/assets/js/i18n.js?v=1797418567"></script>
+<script src="/assets/js/content-tables.js?v=1797418567"></script>
+
+        
+          <button title="Toggle Theme" class="theme-toggle">
+  <svg viewBox="0 0 32 32" width="24" height="24" fill="currentcolor">
+    <circle cx="16" cy="16" r="14" fill="none" stroke="currentcolor" stroke-width="4"></circle>
+    <path d="
+             M 16 0
+             A 16 16 0 0 0 16 32
+             z">
+    </path>
+  </svg>
+</button>
+
+        
+        <div class="credits" id="i18n-credits">
+          &copy;&nbsp;2026&nbsp;Роман Горбенко, OnSiteSeq<br>
+          AI medtech платформа для управления контейнеризованными биоинформатическими пайплайнами.<br>
+          Edge-платформа. Рабочее место. Облачные вычисления.<br>
+          Свидетельство о государственной регистрации программы для ЭВМ №&nbsp;2026680748.<br>
+          Проект начат в <a href="/mfti">МФТИ</a>, продолжен в аспирантуре <a href="/rnimu/">РНИМУ им. Н.И. Пирогова</a>.<br>
+          Получение разрешений и валидация в процессе. Текущий статус — RUO. Только для научных исследований. Не для диагностики.<br>
+          Проект — участник <a href="https://sociocenter.info/1000stratups" target="_blank" rel="noopener">топ-1000 университетских стартапов</a> и <a href="https://rsmu.ru/research/mcnt/proekty/budushchee-mediciny/akseleracionnaja-programma-budushchee-mediciny" target="_blank" rel="noopener">Акселерационной программы «Будущее медицины»</a>.
+        </div>
+      </div>
+    </main><script async defer src="https://sdk.soopr.co/soopr.js"></script></body>
+</html>

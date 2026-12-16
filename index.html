@@ -47,7 +47,7 @@
   <meta name="theme-color" content="#ffffff">
   <!-- Favicon -->
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=1797199887" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797418567" />
   
     <script type="text/javascript">
   /* Тема: localStorage может быть недоступен (запрет данных сайта) и бросает
@@ -393,12 +393,12 @@ window.addEventListener('load', function() {
         <img class="" src="/assets/images/logo/icon_itc.svg" alt="" loading="lazy">
       </span>
       <span class="hcard__body">
-        <span class="header">Протокол систематического обзора (review.plan)</span>
-        <p class="body">PICO/PICOS, критерии отбора, исходы и PubMed-стратегия: структурная проверка, затем утверждение человека и hash-bound lock. Изменение плана после approval обнаруживается. Поиск и клиническая правильность не автоматизируются. Капсула CAPS-2026-00074.</p>
+        <span class="header">Протокол обзора и кампании (review.plan)</span>
+        <p class="body">Два профиля: обзор вмешательства (PICO/PICOS, критерии отбора, исходы, PubMed) и кампания по механизму (заявление, маршрут, направление каждого звена, допустимые свидетельства, критерий опровержения). Структурная проверка, затем утверждение человека и hash-bound lock, поэтому изменение плана после approval обнаруживается. Поиск, клиническая правильность и вердикт по причинной цепочке не автоматизируются. Капсула CAPS-2026-00126.</p>
       </span>
     </a>
     <span class="hcard__badges">
-      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00074" title="OnSiteSeq Caps · CAPS-2026-00074">CAPS-2026-00074</a>
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00126" title="OnSiteSeq Caps · CAPS-2026-00126">CAPS-2026-00126</a>
     </span>
   </li>
   <li class="hcard is-caps" style="--accent: #0f766e">
@@ -506,11 +506,11 @@ window.addEventListener('load', function() {
       </span>
       <span class="hcard__body">
         <span class="header">Матрица свидетельств по лекарственной мишени</span>
-        <p class="body">Ручная матрица свидетельств по одной паре мишень — заболевание: проверка структуры, ID, источников и SHA-256, ограниченные проверки выходов соседних капсул. Не подтверждает подлинность или научную корректность источников, эффективность препарата и валидность мишени. RUO. Капсула CAPS-2026-00082.</p>
+        <p class="body">Ручная матрица свидетельств по одной паре мишень — заболевание: проверка структуры, ID, источников и SHA-256, ограниченные проверки выходов соседних капсул. Не подтверждает подлинность или научную корректность источников, эффективность препарата и валидность мишени. Отказ по входу остаётся упавшим прогоном, но причина лежит в summary.json, а не только в журнале. RUO. Капсула CAPS-2026-00133.</p>
       </span>
     </a>
     <span class="hcard__badges">
-      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00082" title="OnSiteSeq Caps · CAPS-2026-00082">CAPS-2026-00082</a>
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00133" title="OnSiteSeq Caps · CAPS-2026-00133">CAPS-2026-00133</a>
     </span>
   </li>
   <li class="hcard is-caps" style="--accent: #4338ca">
@@ -541,6 +541,34 @@ window.addEventListener('load', function() {
       <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00099" title="OnSiteSeq Caps · CAPS-2026-00099">CAPS-2026-00099</a>
     </span>
   </li>
+  <li class="hcard is-caps" style="--accent: #b45309">
+    <a class="hcard__link" href="trial-estimand">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_trial_estimand.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Эффект лечения под объявленным эстимандом (trial.estimand)</span>
+        <p class="body">Разность долей в клиническом исследовании под эстимандом ICH E9(R1): популяция, переменная, стратегия для каждого интеркуррентного события, сводная мера и порог объявляются, а не выводятся. На исследовании стрептомицина 1948 года те же 107 пациентов дают противоположные вердикты под двумя стратегиями для смерти — 1041/2860 порог в одну треть проходит, 577/1938 не проходит, — поэтому альтернативная стратегия всегда печатается рядом. Где исход не наблюдался, точечной оценки нет: приходят границы и точка перелома. Арифметика доказана в Lean 4 и сверяется целое в целое без допуска. Капсула CAPS-2026-00102.</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00102" title="OnSiteSeq Caps · CAPS-2026-00102">CAPS-2026-00102</a>
+    </span>
+  </li>
+  <li class="hcard is-caps" style="--accent: #0e7490">
+    <a class="hcard__link" href="pkpd-exposure-response">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_pkpd_exposure_response.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Экспозиция и исход под объявленными границами страт (pkpd.exposure_response)</span>
+        <p class="body">Связь между объявленной мерой экспозиции и бинарным исходом по стратам, границы которых ОБЪЯВЛЕНЫ, а не выведены: мера, единицы, границы, ОТКУДА ВЗЯЛАСЬ ГРАНИЦА, правило для испытуемого ровно на границе, направление и порог приходят документом или вход отвергается. На эталоне из 104 пациентов на вориконазоле видно терапевтическое окно: смертность ПАДАЕТ с ростом остаточной концентрации (отношение шансов 768/132), а гепатотоксичность РАСТЁТ (760/56) — в одной когорте, так что единое «больше — лучше» неверно для одного из двух исходов. Граница, подобранная по этим же данным, отвергается по имени: на тех же пациентах лучшая из четырёх кандидатов завышает эффект в полтора раза, 798/1975 против 636/2380. Правило для границы печатается в обоих вариантах: страты смертности — «<1,3», гепатотоксичности — «≤5,3», одно исследование и две конвенции. Кривая не подгоняется. Арифметика доказана в Lean 4 и сверяется целое в целое по несокращённой паре без допуска. Ассоциация, не причинность. Капсула CAPS-2026-00105.</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00105" title="OnSiteSeq Caps · CAPS-2026-00105">CAPS-2026-00105</a>
+    </span>
+  </li>
   <li class="hcard is-caps" style="--accent: #9333ea">
     <a class="hcard__link" href="mechanism-chain">
       <span class="hcard__art">
@@ -548,11 +576,67 @@ window.addEventListener('load', function() {
       </span>
       <span class="hcard__body">
         <span class="header">Разбор механизма по звеньям (mechanism.chain)</span>
-        <p class="body">Механистическое утверждение разбирается по звеньям, а не целиком: сила цепочки равна слабейшему звену, необходимость и достаточность несравнимы, и их смесь даёт только ассоциацию. Отдельный профиль петли проверяет знак по чётности торможений и требует собственного свидетельства об усилении. Алгебра доказана в Lean 4, движок сверяется с доказанным ядром. Капсула CAPS-2026-00086.</p>
+        <p class="body">Механистическое утверждение разбирается по звеньям, а не целиком: сила цепочки равна слабейшему звену, необходимость и достаточность несравнимы, и их смесь даёт только ассоциацию. Отдельный профиль петли проверяет знак по чётности торможений и требует собственного свидетельства об усилении. Цепочку можно держать к протоколу кампании, утверждённому в review.plan ДО чтения первого свидетельства: маршрут, виды узлов, состав и направления звеньев, допустимость каждой записи свидетельства и составное направление — любое расхождение отвергается по входу, а не помечается флагом. Соответствие устанавливает, что это утверждённая цепочка, а НЕ когда её свидетельства были прочитаны. Звено не получает верхнюю метку от ДВУХ РАЗНЫХ систем: удаление у человека и подача у мыши дают ассоциацию, потому что ни один опыт ничего не говорит о системе другого; при этом одна система, показавшая обе перестановки, метку сохраняет, а нулевой результат в другой системе не опровержение. Где система не объявлена, капсула не угадывает, а говорит, что вопрос не задан. Алгебра доказана в Lean 4, движок сверяется с доказанным ядром звено за звеном. Капсула CAPS-2026-00132.</p>
       </span>
     </a>
     <span class="hcard__badges">
-      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00086" title="OnSiteSeq Caps · CAPS-2026-00086">CAPS-2026-00086</a>
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00132" title="OnSiteSeq Caps · CAPS-2026-00132">CAPS-2026-00132</a>
+    </span>
+  </li>
+  <li class="hcard is-caps" style="--accent: #5b21b6">
+    <a class="hcard__link" href="target-structure">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_target_structure.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Заявленная позиция остатка против депонированной структуры (target.structure)</span>
+        <p class="body">Утверждение вида «мутация G12D в структуре 7RPZ» сверяется с тем, что депонент записал сам: позиция объявляется ВМЕСТЕ С НУМЕРАЦИЕЙ (полимерная, авторская, референсная), иначе вход отвергается. На 7RPZ за THR 1 идёт GLU 3 — дыры в авторской нумерации означают, что никакого одного смещения не существует, и позиция, пересчитанная смещением, попала бы в другой остаток. Число расхождений с референсом — свойство выбора изоформы, а не структуры: те же атомы 7RPZ дают 4 расхождения против объявленной записью изоформы 2B и 10 против канонической, и совпадение в позиции 12 об этом не говорит ничего, потому что изоформы идентичны по позицию 150. Четыре вердикта вместо двух: «остатка нет в этой нумерации» и «остаток объявлен, но не смоделирован» — разные ответы. Соответствие полимера референсу берётся из записи депонента, выравнивание не считается, координаты не читаются вовсе. Утверждения депонента о референсе уходят в закреплённый RefCheck: если спросить 8AZV против изоформы 2B, два утверждения самой записи не выполняются — её «инженерные замены» R151G и E153D оказываются различием между изоформами 2A и 2B, а не изменением в конструкции. Это находка, а не сбой: код 0, статус needs_decision, опровергнутые утверждения названы поимённо. Вердикты и список расхождений доказаны в Lean 4 и сверяются с доказанным ядром элемент в элемент. RUO. Капсула CAPS-2026-00130.</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00130" title="OnSiteSeq Caps · CAPS-2026-00130">CAPS-2026-00130</a>
+    </span>
+  </li>
+  <li class="hcard is-caps" style="--accent: #0369a1">
+    <a class="hcard__link" href="docking-screen">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_docking_screen.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Стыковка под объявленными соглашениями (docking.screen)</span>
+        <p class="body">Прогон стыковки на закреплённых уже подготовленных структурах, доложенный под ОБЪЯВЛЕННЫМИ соглашениями, а не под теми, которые читатель подставит сам. Результат стыковки никогда не сводится к позе и числу: три вещи решаются до того, как на координаты посмотрели, и ни одной из них в координатах нет — какой атом позы отвечает какому атому кристалла (утверждение химии: два азота амидиновой группы переставимы), считается ли атом ровно на грани поисковой рамки внутри неё, и с какой точностью две оценки различимы. Бензамидин записи 3PTB, перестыкованный в её же рецептор AutoDock Vina 1.2.7, при пороге 2,0 А сходится при обоих соглашениях (1,132 А как атомы записаны, 0,377 А при объявленной перестановке азотов), а при пороге 0,5 А эти два соглашения дают ПРОТИВОПОЛОЖНЫЕ вердикты на одной и той же позе — поэтому PASS сообщается как PASS ПРИ ТОЖДЕСТВЕННОМ СООТВЕТСТВИИ. Тот же прогон отказывается назвать лучшую позу: моды 1 и 2 различаются на 0,002 ккал/моль при объявленной точности 0,1, а неразличимость при объявленной точности не транзитивна, поэтому лучшая поза — класс равных, а не первая строка файла. Повторы сравниваются побайтно: объявленные версия и зерно воспроизводимости не дают. Позиция остатка сайта объявляется, а не пересчитывается смещением: на 3PTB смещение принимает три значения, а выравнивание самой записи промахивается по нынешней редакции P00760 на три позиции — каталитический гистидин попадает туда, где стоит серин. Оценка не аффинность, поза не способ связывания, подготовка структур нарочно вне капсулы. Вердикт перестыковки, содержание рамки и класс лучших мод доказаны в Lean 4 и пересчитываются бинарником из тех же определений целое в целое без допуска. RUO. Капсула CAPS-2026-00134.</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00134" title="OnSiteSeq Caps · CAPS-2026-00134">CAPS-2026-00134</a>
+    </span>
+  </li>
+  <li class="hcard is-caps" style="--accent: #7c3aed">
+    <a class="hcard__link" href="sar-explore">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_sar_explore.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Ряд активности под объявленными соглашениями (sar.explore)</span>
+        <p class="body">Закреплённый ряд измеренной активности, прочитанный под ОБЪЯВЛЕННЫМИ соглашениями, а не под теми, которые читатель подставит сам. Отвечает на три вопроса и ни на один сверх них: кто активнее кого при объявленной кратности, насколько далеко от измерения падает предсказание по ближайшему соседу и держит ли разбиение испытательные соединения в стороне от обучающих. На 36 измеренных IC50 по EGFR T790M из ChEMBL 37 оценить модель можно лишь на 14 соединениях: 19 обучающих, 2 цензурированных, а у одного ДВА ровно одинаково похожих обучающих соседа (оба 59 битов из 75), которые между собой различимы вдвое, — «ближайший сосед» здесь не функция от данных. Преимущество модели над предсказателем без структуры лежит строго между 1,227× и 1,228× на соединение при объявленном двукратном разрешении опыта, то есть впятеро меньше того, что различает сам опыт; поэтому статус needs_decision, а не «модель лучше». Разбиение по каркасам не свободно от утечки: ближайшая пара через него — 0,913, а разбиение по строкам ставит испытательное соединение на сходстве 1,0 от обучающего, и там модель не превосходит базу вовсе. Главный результат предъявлен прогоном, а не словами: если переписать два «> 5000 нМ» как «= 5000 нМ», средняя кратность ошибки растёт с 3,128× до 6,856× у базы и с 2,548× до 5,895× у модели, а находок в отчёте становится МЕНЬШЕ — девять против семи. Таблица, которая лжёт, читается чище честной. Позиция замены объявляется вместе со смещением к нумерации референса и причиной смещения: T790M в нумерации зрелого белка — позиция 766, и объявление «T766M» без смещения закреплённый RefCheck опровергает кодом 0, тогда как привычная проверка на мутантный остаток его подтвердила бы — печатаются обе. Порядок соединений, ничья соседей, медиана и произведения кратностей доказаны в Lean 4 (30 теорем, только propext, 17 вовсе без аксиом; соединения опознаются номером, а не именем, потому что строковое равенство в ядре языка тянет Classical.choice) и пересчитываются бинарником из тех же определений целое в целое без допуска. IC50 — не аффинность и не активность в организме. RUO. Капсула CAPS-2026-00137.</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00137" title="OnSiteSeq Caps · CAPS-2026-00137">CAPS-2026-00137</a>
+    </span>
+  </li>
+  <li class="hcard is-caps" style="--accent: #15803d">
+    <a class="hcard__link" href="adme-profile">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_adme_profile.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Измеренная стабильность в печёночных микросомах (adme.profile)</span>
+        <p class="body">Разбор ИЗМЕРЕННОЙ метаболической стабильности в печёночных микросомах по убыли исходного вещества: однофазная log-линейная модель, период полуубыли и кажущийся CLint = k/P. Это не предсказание ADME и не перенос на человека. Число t1/2 само по себе не говорит, что произошло в пробирке, и три вещи решаются до того, как на кривую посмотрели: какие точки вошли в регрессию, разрушается ли вещество без фермента и что считать совпадением двух независимых повторов. Приложенный набор показывает это числами. Случаи controlled и control_failure различаются ТОЛЬКО контролем без кофактора: те же два прогона (43,297 и 38,489 мин при R² 0,99996 и 0,99997), то же среднее геометрическое 40,822 мин, тот же CLint 0,03396 — но во втором без кофактора уходит 69,88 % вещества, и прекрасная подгонка не говорит о метаболизме ничего. Капсула ставит NON_ENZYMATIC_INSTABILITY и снимает решение по критериям, а не печатает число. Один прогон даёт правдоподобные 43,297 мин и флаг INSUFFICIENT_INDEPENDENT_RUNS; разброс прогонов в 2,4 раза при объявленном пороге 2,0 — BETWEEN_RUN_DISCORDANCE; невыполнение утверждённых критериев приходит кодом 0, потому что это результат разбора. План утверждается ДО чтения результатов, положительный контроль не может быть предметом решения, предсказания отвергаются кодом 2, below_lloq и missing остаются пропусками без подстановки чисел, а точки регрессии не выбираются вручную. Единственный настоящий опубликованный ряд в капсуле — таблица 9 из Acker 2013, и независимый пересчёт по всем её точкам с публикацией НЕ СОШЁЛСЯ (15,78 против 13 мин, 310,65 против «> 60», 49,45 против 35; R² 0,249 у второго соединения): в статье не сказано, какие точки вошли в регрессию, и расхождение сохранено, а не подогнано. Независимый расчёт на base R повторяет нормализацию и регрессию, не импортируя движок капсулы. RUO. Капсула CAPS-2026-00135.</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00135" title="OnSiteSeq Caps · CAPS-2026-00135">CAPS-2026-00135</a>
     </span>
   </li>
 </ul>
@@ -655,11 +739,11 @@ window.addEventListener('load', function() {
       </span>
       <span class="hcard__body">
         <span class="header">RefCheck — сверка каталога с референсом</span>
-        <p class="body">Явные утверждения, точные последовательности и аннотация: нумерация, основания, кодоны, остатки и целостность снимка. Строгий охват, пропуски не дают PASS; выбранное ядро доказано в Lean 4. Не определяет фенотип. Капсула CAPS-2026-00055.</p>
+        <p class="body">Явные утверждения, точные последовательности и аннотация: нумерация, основания, кодоны, остатки и целостность снимка. Строгий охват, пропуски не дают PASS; выбранное ядро доказано в Lean 4. С 0.3.1 причина, по которой ген не найден, читается отдельно от самого факта. Не определяет фенотип. Капсула CAPS-2026-00108.</p>
       </span>
     </a>
     <span class="hcard__badges">
-      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00055" title="OnSiteSeq Caps · CAPS-2026-00055">CAPS-2026-00055</a>
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00108" title="OnSiteSeq Caps · CAPS-2026-00108">CAPS-2026-00108</a>
     </span>
   </li>
   <li class="hcard is-caps" style="--accent: #0f766e">
@@ -733,6 +817,20 @@ window.addEventListener('load', function() {
       <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00090" title="OnSiteSeq Caps · CAPS-2026-00090">CAPS-2026-00090</a>
     </span>
   </li>
+  <li class="hcard is-caps" style="--accent: #4338ca">
+    <a class="hcard__link" href="tracing-specificity">
+      <span class="hcard__art">
+        <img class="" src="/assets/images/logo/icon_tracing_specificity.svg" alt="" loading="lazy">
+      </span>
+      <span class="hcard__body">
+        <span class="header">Специфичность мультисинаптической трассировки (tracing.specificity)</span>
+        <p class="body">«Вирус дошёл до третьего синапса» разбирается на три разных вывода: анатомическая специфичность, оценка порядка по времени и функциональная связь, которая анатомической меткой не устанавливается. Число синапсов напрямую не наблюдается никогда. Три гейта под своими именами: референс конструкции через RefCheck, закрепление файла онтологии областей по хешу и генетический доступ, где идентичность записи линии и измеренная чистота популяции — разные ответы. Метка в дочерней структуре видна и в родительской, поэтому вложенные области не считаются лишним синапсом, а трансген с неустановленным местом интеграции приостанавливает оценку. Капсула CAPS-2026-00104.</p>
+      </span>
+    </a>
+    <span class="hcard__badges">
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00104" title="OnSiteSeq Caps · CAPS-2026-00104">CAPS-2026-00104</a>
+    </span>
+  </li>
 </ul>
 
   </section>
@@ -800,11 +898,11 @@ window.addEventListener('load', function() {
       </span>
       <span class="hcard__body">
         <span class="header">Pseudomonas aeruginosa (CRPA)</span>
-        <p class="body">Полный AMR-профиль, детекция МБЛ (VIM, NDM) и насосов эффлюкса (MexAB) — мастер адаптации, ключевой патоген ОРИТ и муковисцидоза. В облаке по изоляту — капсула CAPS-2026-00026, по сборке — CAPS-2026-00044 (oprD, эффлюкс, AmpC: потеря функции и вставки IS).</p>
+        <p class="body">Полный AMR-профиль, детекция МБЛ (VIM, NDM) и насосов эффлюкса (MexAB) — мастер адаптации, ключевой патоген ОРИТ и муковисцидоза. В облаке по изоляту — капсула CAPS-2026-00026, по сборке — CAPS-2026-00142 (oprD, эффлюкс, AmpC: потеря функции и вставки IS).</p>
       </span>
     </a>
     <span class="hcard__badges">
-      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00044" title="OnSiteSeq Caps · CAPS-2026-00044">CAPS-2026-00044</a>
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00142" title="OnSiteSeq Caps · CAPS-2026-00142">CAPS-2026-00142</a>
       <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00026" title="OnSiteSeq Caps · CAPS-2026-00026">CAPS-2026-00026</a>
     </span>
   </li>
@@ -1439,7 +1537,7 @@ window.addEventListener('load', function() {
       </span>
     </a>
     <span class="hcard__badges">
-      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00063" title="OnSiteSeq Caps · CAPS-2026-00063">CAPS-2026-00063</a>
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00115" title="OnSiteSeq Caps · CAPS-2026-00115">CAPS-2026-00115</a>
     </span>
   </li>
   <li class="hcard is-caps" style="--accent: #c2185b">
@@ -1453,7 +1551,7 @@ window.addEventListener('load', function() {
       </span>
     </a>
     <span class="hcard__badges">
-      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00060" title="OnSiteSeq Caps · CAPS-2026-00060">CAPS-2026-00060</a>
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00114" title="OnSiteSeq Caps · CAPS-2026-00114">CAPS-2026-00114</a>
     </span>
   </li>
   <li class="hcard is-caps" style="--accent: #e0607e">
@@ -1505,11 +1603,11 @@ window.addEventListener('load', function() {
       </span>
       <span class="hcard__body">
         <span class="header">Питиум (Pythium/Globisporangium)</span>
-        <p class="body">Три целевых вида с RefCheck и реальными положительными контролями — AMD64-капсула CAPS-2026-00069, active и cloud-amd64 verified; Jetson ARM64 впереди</p>
+        <p class="body">Три целевых вида с RefCheck и реальными положительными контролями — AMD64-капсула CAPS-2026-00113, active и cloud-amd64 verified; Jetson ARM64 впереди</p>
       </span>
     </a>
     <span class="hcard__badges">
-      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00069" title="OnSiteSeq Caps · CAPS-2026-00069">CAPS-2026-00069</a>
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00113" title="OnSiteSeq Caps · CAPS-2026-00113">CAPS-2026-00113</a>
     </span>
   </li>
   <li class="hcard is-caps" style="--accent: #7b3fa0">
@@ -1519,11 +1617,11 @@ window.addEventListener('load', function() {
       </span>
       <span class="hcard__body">
         <span class="header">Милдью винограда (Plasmopara viticola)</span>
-        <p class="body">Видовая панель, cytb QoI/QiI/QoSI и CesA3 CAA с RefCheck — AMD64-капсула CAPS-2026-00065, active и cloud-amd64 verified; Jetson ARM64 впереди</p>
+        <p class="body">Видовая панель, cytb QoI/QiI/QoSI и CesA3 CAA с RefCheck — AMD64-капсула CAPS-2026-00116, active и cloud-amd64 verified; Jetson ARM64 впереди</p>
       </span>
     </a>
     <span class="hcard__badges">
-      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00065" title="OnSiteSeq Caps · CAPS-2026-00065">CAPS-2026-00065</a>
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00116" title="OnSiteSeq Caps · CAPS-2026-00116">CAPS-2026-00116</a>
     </span>
   </li>
   <li class="hcard is-caps is-multi" style="--accent: #e0a100">
@@ -1533,12 +1631,12 @@ window.addEventListener('load', function() {
       </span>
       <span class="hcard__body">
         <span class="header">Ложная мучнистая роса подсолнечника и лука</span>
-        <p class="body">Две независимые RUO-капсулы CAPS-2026-00071/00072 с RefCheck и консервативными реальными контролями; Cloud AMD64 verified, независимые таргетированные положительные контроли и ARM64 впереди</p>
+        <p class="body">Две независимые RUO-капсулы CAPS-2026-00117/00072 с RefCheck и консервативными реальными контролями; Cloud AMD64 verified, независимые таргетированные положительные контроли и ARM64 впереди</p>
       </span>
     </a>
     <span class="hcard__badges">
-      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00071" title="OnSiteSeq Caps · CAPS-2026-00071">CAPS-2026-00071</a>
-      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00072" title="OnSiteSeq Caps · CAPS-2026-00072">CAPS-2026-00072</a>
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00117" title="OnSiteSeq Caps · CAPS-2026-00117">CAPS-2026-00117</a>
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00119" title="OnSiteSeq Caps · CAPS-2026-00119">CAPS-2026-00119</a>
     </span>
   </li>
   <li class="hcard is-caps" style="--accent: #f57c00">
@@ -1552,7 +1650,7 @@ window.addEventListener('load', function() {
       </span>
     </a>
     <span class="hcard__badges">
-      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00073" title="OnSiteSeq Caps · CAPS-2026-00073">CAPS-2026-00073</a>
+      <a class="hbadge hbadge--caps" href="https://caps.onsiteseq.io/CAPS-2026-00122" title="OnSiteSeq Caps · CAPS-2026-00122">CAPS-2026-00122</a>
     </span>
   </li>
 </ul>
@@ -1690,7 +1788,7 @@ window.addEventListener('load', function() {
   </footer>
 
 
-<script src="/assets/js/i18n.js?v=1797199887"></script>
+<script src="/assets/js/i18n.js?v=1797418567"></script>
 
         
           <button title="Toggle Theme" class="theme-toggle">
