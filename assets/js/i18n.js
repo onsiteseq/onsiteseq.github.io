@@ -414,7 +414,7 @@
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', 'Dedicated capsule not published'],
       ['<strong>OnSiteSeq Cockpit Cloud</strong>', 'amd64 development image published in Harbor; broad per-isolate search is also available as reusable Engine A, <a href="https://caps.onsiteseq.io/CAPS-2026-00066">CAPS-2026-00066</a>']
     ]) +
-    '<p>For Edge, the image is <code>harbor.onsiteseq.io/onsiteseq_pipelines/onsiteseq_ecoli:0.1.0-ruo-dev-edge</code>. Input requires one <code>FASTQ.gz</code> and a <code>run_config.json</code> declaring ONT R10.4.1, e8.2/kit 14 chemistry, <code>sup</code> basecalling and a single isolate. HAC or undeclared parameters produce a research refusal. Results contain no negative calls, MIC, S/I/R or treatment recommendations.</p>' +
+    '<p>The capsule is available in the OnSiteSeq Cockpit Edge catalog. Input requires one <code>FASTQ.gz</code> and a <code>run_config.json</code> declaring ONT R10.4.1, e8.2/kit 14 chemistry, <code>sup</code> basecalling and a single isolate. HAC or undeclared parameters produce a research refusal. Results contain no negative calls, MIC, S/I/R or treatment recommendations.</p>' +
     '<p><em>E. coli</em> support in general Engine A means an MG1655 reference, Achtman MLST scheme and the AMRFinderPlus <code>Escherichia</code> organism setting. It is neither independent validation of a species-specific profile nor an antibiogram prediction.</p><hr>' +
     '<h2>One Capsule, Three Internal Workflows</h2>' +
     '<ol><li><strong>Input control:</strong> read integrity, data fitness and species checks. Differentiation between <em>E. coli</em> and closely related <em>Shigella</em> requires explicit assessment.</li>' +
@@ -468,7 +468,7 @@
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '专用胶囊尚未发布'],
       ['<strong>OnSiteSeq Cockpit Cloud</strong>', 'amd64 开发镜像已发布到 Harbor；可复用引擎 A <a href="https://caps.onsiteseq.io/CAPS-2026-00066">CAPS-2026-00066</a> 也提供分离株广泛搜索']
     ]) +
-    '<p>Edge 镜像为 <code>harbor.onsiteseq.io/onsiteseq_pipelines/onsiteseq_ecoli:0.1.0-ruo-dev-edge</code>。输入需要一个 <code>FASTQ.gz</code> 和明确声明 ONT R10.4.1、e8.2/kit 14 化学、<code>sup</code> 碱基识别及单一分离株的 <code>run_config.json</code>。HAC 或未声明参数会得到研究性拒绝。结果不含阴性判定、MIC、S/I/R 或治疗建议。</p>' +
+    '<p>胶囊已在 OnSiteSeq Cockpit Edge 目录中提供。输入需要一个 <code>FASTQ.gz</code> 和明确声明 ONT R10.4.1、e8.2/kit 14 化学、<code>sup</code> 碱基识别及单一分离株的 <code>run_config.json</code>。HAC 或未声明参数会得到研究性拒绝。结果不含阴性判定、MIC、S/I/R 或治疗建议。</p>' +
     '<p>通用引擎 A 对大肠杆菌的支持包括 MG1655 参考、Achtman MLST 方案和 AMRFinderPlus 的 <code>Escherichia</code> 设置。这不等同于物种专用 profile 的独立验证，也不是抗生素敏感性预测。</p><hr>' +
     '<h2>一个胶囊，三条内部流程</h2>' +
     '<ol><li><strong>输入检查：</strong>读段完整性、数据适用性和菌种核验；大肠杆菌与近缘志贺菌的区分需要单独评估。</li>' +
