@@ -41,19 +41,19 @@ component_entries:
     image: /assets/images/logo/icon_cloud.svg
 
 project_entries:
-  - title: ВИЧ
+  - title: Лекарственная устойчивость ВИЧ-1
     url: hiv
     accent: "#7e57c2"
     caps: [CAPS-2026-00033, CAPS-2026-00034]
-    desc: "Определение лекарственной устойчивости и субтипа ВИЧ-1. Капсулы CAPS-2026-00033 (ONT) и CAPS-2026-00034 (Sanger)."
-    image: /assets/images/logo/icon_hiv.svg
+    desc: "Импортозамещение иностранных биоинформатических сервисов."
+    image: /assets/images/logo/icon_import_substitution.svg
 
-  - title: Туберкулёз
+  - title: Лекарственная устойчивость туберкулёза
     url: tuberculosis
     accent: "#b08d57"
     caps: [CAPS-2026-00005]
-    desc: "Определение лекарственной устойчивости и линий Mycobacterium tuberculosis. Капсула CAPS-2026-00005."
-    image: /assets/images/logo/tub.png
+    desc: "Импортозамещение иностранных биоинформатических сервисов."
+    image: /assets/images/logo/icon_import_substitution.svg
 
   - title: Пирикуляриоз риса (Magnaporthe oryzae)
     url: magnaporthe
