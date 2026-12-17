@@ -66,17 +66,6 @@
     '<p>Our algorithm delivers a complete sequencing data processing cycle for identifying drug resistance mutations and accurately determining the HIV-1 subtype.</p>' +
     '<ul><li><strong>📥 Input</strong> — two pipelines for two sequencing platforms:<ul><li><strong>ONT (nanopore sequencing)</strong> — raw <code>FASTQ</code> after Dorado base-calling (POD5/FAST5 → FASTQ). Pipeline <strong>OnSiteSeq HIV</strong>, subtype by the <em>env</em> gene.</li><li><strong>Sanger (capillary sequencing)</strong> — <code>.ab1</code> chromatograms (forward and reverse reads of the <em>pol</em> PR-RT amplicon) or a ready <code>FASTA</code> consensus. Pipeline <strong>OnSiteSeq HIV Sanger</strong>, subtype by the <em>pol</em> gene.</li></ul></li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report and an extended report for the bioinformatician.</li></ul><hr>' +
-    '<h2>🧭 Baltimore Class: VI — (+)ssRNA-RT (retroviruses)</h2>' +
-    '<p>Class VI unites the retroviruses: their genome is positive-sense single-stranded RNA, yet it does not serve directly as mRNA — first the viral <strong>reverse transcriptase</strong> (RT, <em>pol</em> gene) copies the RNA into DNA, and <strong>integrase</strong> inserts this DNA copy into the host genome, forming a <strong>provirus</strong>. HIV-1 is the canonical member of the class: the provirus becomes a permanent part of the cell and a lifelong source of new virions — which is exactly why modern therapy cannot eliminate the infection. Reverse transcriptase lacks proofreading (3\'→5\' exonuclease) activity, so copying errors accumulate orders of magnitude faster than with cellular DNA polymerases — hence the quasispecies diversity of HIV in every patient and the rapid selection of resistant variants under drug pressure. That is why HIV drug resistance means mutations in the <em>pol</em> gene (reverse transcriptase, protease, integrase) — the very ones our pipeline reads against Stanford HIVdb rules.</p>' +
-    tbl(['Class', 'Genome', 'Replication Strategy', 'Examples'], [
-      ['I', 'dsDNA', 'DNA → mRNA (like the host cell)', 'Herpesviruses, adenoviruses, smallpox, ASFV'],
-      ['II', 'ssDNA (+)', 'Via a dsDNA intermediate', 'Parvoviruses'],
-      ['III', 'dsRNA', 'RdRp transcribes from dsRNA', 'Rotaviruses'],
-      ['IV', '(+)ssRNA', 'Genome = mRNA, immediate translation', 'SARS-CoV-2, hepatitis C'],
-      ['V', '(−)ssRNA', 'First the (+)strand is synthesised (RdRp)', 'Influenza, SFTS, rabies'],
-      ['<strong>VI</strong>', '<strong>(+)ssRNA-RT</strong>', '<strong>Reverse transcriptase: RNA → DNA</strong>', '<strong>HIV, retroviruses</strong>'],
-      ['VII', 'dsDNA-RT', 'Reverse transcription via an RNA intermediate', 'Hepatitis B']
-    ]) + '<hr>' +
     '<h2>📊 Product Availability</h2>' +
     tbl(['Platform', 'HIV-1 (ONT)', 'HIV-1 Sanger'], [
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟢 <strong>Available</strong>', '🔴 Not available'],
@@ -329,17 +318,6 @@
     '<p>The second pillar — the "high-performance HPV test" — is the niche where sequencing delivers what classic qPCR screening cannot. This is where OnSiteSeq kicks the door into oncology.</p>' +
     '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — HPV genotype(s), integration status, methylation triage with risk category (low / moderate / high CIN2+ risk); QC report for the bioinformatician.</li></ul><hr>' +
-    '<h2>🧭 Baltimore Class: I — dsDNA</h2>' +
-    '<p>Class I comprises double-stranded DNA viruses: their genome is transcribed into mRNA by cellular RNA polymerase II, following the same logic as the host cell\'s own genes. HPV carries a small circular dsDNA genome (~8 kb) that is usually maintained in epithelial cells as an <strong>episome</strong> — an autonomous circular molecule in the nucleus, without integration into chromosomes. The clinical turning point comes with <strong>integration</strong>: the circular viral DNA breaks (most often near the <em>E2</em> gene) and inserts into the host genome — losing E2 control releases the brake on the <em>E6/E7</em> oncogenes and launches carcinogenesis. It is precisely this episome → integration transition that our pipeline detects from chimeric "virus–human" reads (see the "What the Pipeline Determines" section below), while the dsDNA nature of the genome allows native DNA to be read directly by the nanopore — including direct methylation calling without bisulfite conversion.</p>' +
-    tbl(['Class', 'Genome', 'Replication Strategy', 'Examples'], [
-      ['<strong>I</strong>', '<strong>dsDNA</strong>', '<strong>DNA → mRNA (like the host cell)</strong>', '<strong>Herpesviruses, adenoviruses, smallpox, ASFV</strong>'],
-      ['II', 'ssDNA (+)', 'Via a dsDNA intermediate', 'Parvoviruses'],
-      ['III', 'dsRNA', 'RdRp transcribes from dsRNA', 'Rotaviruses'],
-      ['IV', '(+)ssRNA', 'Genome = mRNA, immediate translation', 'SARS-CoV-2, hepatitis C'],
-      ['V', '(−)ssRNA', 'First the (+)strand is synthesised (RdRp)', 'Influenza, SFTS, rabies'],
-      ['VI', '(+)ssRNA-RT', 'Reverse transcriptase: RNA → DNA', 'HIV, retroviruses'],
-      ['VII', 'dsDNA-RT', 'Reverse transcription via an RNA intermediate', 'Hepatitis B']
-    ]) + '<hr>' +
     '<h2>🎯 What the Pipeline Determines: Three Levels of Analysis</h2>' +
     '<p>Unlike qPCR panels that only give a "yes/no" for a few genotypes, nanopore sequencing solves three tasks of differing clinical weight in a single run.</p>' +
     tbl(['Level', 'Task', 'Clinical Significance'], [
@@ -7734,17 +7712,6 @@
     '<p>第二支柱——"高性能 HPV 检测"——正是测序能够提供经典 qPCR 筛查所无法企及之处的领域。OnSiteSeq 由此叩开肿瘤学的大门。</p>' +
     '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1) 后的原始 <code>FASTQ</code> 数据。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — HPV 基因型、整合状态、甲基化分流及风险类别(CIN2+ 风险:低 / 中 / 高);面向生物信息分析师的 QC 报告。</li></ul><hr>' +
-    '<h2>🧭 巴尔的摩分类:I — 双链DNA</h2>' +
-    '<p>I 类为双链DNA病毒:其基因组由细胞 RNA 聚合酶 II 转录为 mRNA,逻辑与宿主自身基因相同。HPV 携带小型环状双链DNA基因组(约 8 kb),在上皮细胞中通常以<strong>游离体</strong>形式维持 —— 即细胞核内自主的环状分子,不整合入染色体。临床转折点出现在<strong>整合</strong>之时:环状病毒 DNA 断裂(多在 <em>E2</em> 基因附近)并插入宿主基因组 —— 失去 E2 调控会解除对 <em>E6/E7</em> 癌基因的抑制,启动癌变。我们的流程正是通过"病毒–人源"嵌合读长检测这一"游离体 → 整合"转变(见下文"流程检测内容"部分),而基因组的 dsDNA 属性使纳米孔可直接读取天然 DNA —— 包括无需亚硫酸氢盐转化即可直接检测甲基化。</p>' +
-    tbl(['类别', '基因组', '复制策略', '示例'], [
-      ['<strong>I</strong>', '<strong>双链DNA</strong>', '<strong>DNA → mRNA(与宿主细胞相同)</strong>', '<strong>疱疹病毒、腺病毒、天花、非洲猪瘟</strong>'],
-      ['II', '单链DNA(+)', '经双链DNA中间体', '细小病毒'],
-      ['III', '双链RNA', 'RdRp 从双链RNA转录', '轮状病毒'],
-      ['IV', '正链ssRNA', '基因组即 mRNA,直接翻译', 'SARS-CoV-2、丙型肝炎'],
-      ['V', '负链ssRNA', '先合成(+)链(RdRp)', '流感、SFTS、狂犬病'],
-      ['VI', '正链ssRNA-逆转录', '逆转录酶:RNA → DNA', 'HIV、逆转录病毒'],
-      ['VII', '双链DNA-逆转录', '经RNA中间体逆转录', '乙型肝炎']
-    ]) + '<hr>' +
     '<h2>🎯 流程检测内容:三个分析层级</h2>' +
     '<p>与仅对少数基因型给出"是/否"答案的 qPCR 试剂盒不同,纳米孔测序在一次运行中解决三项临床权重不同的任务。</p>' +
     tbl(['层级', '任务', '临床意义'], [
@@ -7815,17 +7782,6 @@
     '<p>我们的算法提供完整的测序数据处理流程,用于识别耐药突变并准确鉴定 HIV-1 亚型。</p>' +
     '<ul><li><strong>📥 输入</strong> — 两条流程对应两种测序平台:<ul><li><strong>ONT(纳米孔测序)</strong> — Dorado 碱基识别后的原始 <code>FASTQ</code>(POD5/FAST5 → FASTQ)。流程 <strong>OnSiteSeq HIV</strong>,按 <em>env</em> 基因判定亚型。</li><li><strong>Sanger(毛细管测序)</strong> — <code>.ab1</code> 色谱图(<em>pol</em> PR-RT 扩增子的正向与反向读段)或现成的 <code>FASTA</code> 共识序列。流程 <strong>OnSiteSeq HIV Sanger</strong>,按 <em>pol</em> 基因判定亚型。</li></ul></li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告和面向生物信息分析师的扩展报告。</li></ul><hr>' +
-    '<h2>🧭 巴尔的摩分类:VI — 正链ssRNA-逆转录(逆转录病毒)</h2>' +
-    '<p>VI 类涵盖逆转录病毒:其基因组为正链单链RNA,但不能直接充当 mRNA —— 首先由病毒<strong>逆转录酶</strong>(RT,<em>pol</em> 基因)将 RNA 逆转录为 DNA,再由<strong>整合酶</strong>将该 DNA 拷贝插入宿主基因组,形成<strong>前病毒</strong>。HIV-1 是该类的典型代表:前病毒成为细胞的永久组成部分和终生产生新病毒颗粒的源头,这正是现代疗法无法根除感染的原因。逆转录酶缺乏校正(3\'→5\' 外切核酸酶)活性,复制错误积累速度比细胞 DNA 聚合酶快几个数量级 —— 因此每位患者体内的 HIV 都呈准种多样性,耐药变异在药物压力下被迅速选择。正因如此,HIV 的耐药性就是 <em>pol</em> 基因(逆转录酶、蛋白酶、整合酶)中的突变,我们的流程依据 Stanford HIVdb 规则对其进行解读。</p>' +
-    tbl(['类别', '基因组', '复制策略', '示例'], [
-      ['I', '双链DNA', 'DNA → mRNA(与宿主细胞相同)', '疱疹病毒、腺病毒、天花、非洲猪瘟'],
-      ['II', '单链DNA(+)', '经双链DNA中间体', '细小病毒'],
-      ['III', '双链RNA', 'RdRp 从双链RNA转录', '轮状病毒'],
-      ['IV', '正链ssRNA', '基因组即 mRNA,直接翻译', 'SARS-CoV-2、丙型肝炎'],
-      ['V', '负链ssRNA', '先合成(+)链(RdRp)', '流感、SFTS、狂犬病'],
-      ['<strong>VI</strong>', '<strong>正链ssRNA-逆转录</strong>', '<strong>逆转录酶:RNA → DNA</strong>', '<strong>HIV、逆转录病毒</strong>'],
-      ['VII', '双链DNA-逆转录', '经RNA中间体逆转录', '乙型肝炎']
-    ]) + '<hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', 'HIV-1 (ONT)', 'HIV-1 Sanger'], [
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟢 <strong>可用</strong>', '🔴 不可用'],
