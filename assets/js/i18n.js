@@ -11305,7 +11305,7 @@
     '<h2>限制</h2><p><strong>没有扩增产物不代表基因缺失。</strong>缺少位点注释，或在含 N 的组装中找不到产物时，结果为未知。特异性仅在上传基因组范围内检查。仅支持线性 FASTA，不支持结合位点插入缺失、简并引物或环状跨起点搜索。最多 32 个目标/引物对、1000 个基因组、2 亿个基因组碱基。候选需实验审核，不声称诊断灵敏度或特异性，也不会缩短物理样本制备。仅供研究使用。</p>';
 
   var HOME = {
-    tagline: 'AI medtech platform for managing containerised bioinformatics pipelines. Research use only (RUO): drug-resistance markers, pathogen subtyping and more. Data integrity follows the <a href="/gxp">ALCOA+</a> principles.',
+    tagline: 'AI medtech platform for managing containerised bioinformatics pipelines. Research use only (RUO).',
     dzenText: 'News, videos, project blog on Dzen',
     sections: {
       'Описание компонентов': 'Platform Components',
@@ -11457,7 +11457,7 @@
      HOME PAGE TRANSLATIONS — CHINESE
   ════════════════════════════════════════════════════ */
   var ZH_HOME = {
-    tagline: 'AI 平台:管理容器化生物信息学分析流程,仅供研究使用 (RUO)。耐药标志物、病原体亚型鉴定等。数据完整性遵循 <a href="/gxp">ALCOA+</a> 原则。',
+    tagline: 'AI 平台:管理容器化生物信息学分析流程,仅供研究使用 (RUO)。',
     dzenText: '项目新闻、视频与博客(Dzen)',
     sections: {
       'Описание компонентов': '平台组件',
