@@ -11570,6 +11570,23 @@
     '许可与注册验证进行中。当前状态 — RUO。仅供科学研究使用,不可用于诊断。<br>' +
     '项目入选<a href="https://sociocenter.info/1000stratups" target="_blank" rel="noopener">"千所大学生创业计划"百强</a>（<a href="/assets/pdf/rating.pdf" target="_blank" rel="noopener">排名</a>），并参加<a href="https://rsmu.ru/research/mcnt/proekty/budushchee-mediciny/akseleracionnaja-programma-budushchee-mediciny" target="_blank" rel="noopener">“医学的未来”加速计划</a>（<a href="/assets/pdf/sertif.pdf" target="_blank" rel="noopener">参与证书</a>）。';
 
+  var CARD_DESC_LIMIT = 245;
+
+  function limitCardDescription(text) {
+    var value = (text || '').trim();
+    if (value.length <= CARD_DESC_LIMIT) return value;
+    var part = value.slice(0, CARD_DESC_LIMIT - 1);
+    var boundary = part.lastIndexOf(' ');
+    if (boundary >= CARD_DESC_LIMIT - 41) part = part.slice(0, boundary);
+    return part.replace(/\s+$/, '') + '…';
+  }
+
+  function limitHomeCardDescriptions() {
+    document.querySelectorAll('.hcard p.body[data-full-desc]').forEach(function (body) {
+      body.textContent = limitCardDescription(body.getAttribute('data-full-desc'));
+    });
+  }
+
   function applyHomeLang(lang) {
     var H = lang === 'zh'
       ? { tagline: ZH_HOME.tagline, dzenText: ZH_HOME.dzenText,
@@ -11611,7 +11628,7 @@
       var header = li.querySelector('.header');
       if (header) header.textContent = info[0];
       var body = li.querySelector('p.body') || li.querySelector('p');
-      if (body) body.textContent = info[1];
+      if (body) body.textContent = limitCardDescription(info[1]);
     });
 
     /* Footer entries */
@@ -11700,6 +11717,7 @@
       btn.title = titles[l] || titles.ru;
       btn.onclick = toggle;
     }
+    if (window.location.pathname === '/' || window.location.pathname === '') limitHomeCardDescriptions();
     if (l === 'en' || l === 'zh') applyLang(l);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

@@ -19,7 +19,7 @@
       <span class="hcard__body">
         <span class="header">{{ item.title }}{% if item.highlight %} <mark>{{ item.highlight }}</mark>{% endif %}</span>
         {%- if item.desc != false %}
-        <p class="body">{{ item.desc }}</p>
+        <p class="body" data-full-desc="{{ item.desc | escape }}">{{ item.desc | truncate: 245, '…' }}</p>
         {%- endif %}
       </span>
     </a>
