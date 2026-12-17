@@ -315,7 +315,7 @@
     '<ul><li><strong>90%</strong> of girls fully vaccinated against HPV by age 15;</li>' +
     '<li><strong>70%</strong> of women screened with a high-performance HPV test (by ages 35 and 45);</li>' +
     '<li><strong>90%</strong> of women with identified disease receive treatment.</li></ul>' +
-    '<p>The second pillar — the "high-performance HPV test" — is the niche where sequencing delivers what classic qPCR screening cannot. This is where OnSiteSeq kicks the door into oncology.</p>' +
+    '<p>The second pillar — the "high-performance HPV test" — is the niche where sequencing delivers what classic qPCR screening cannot.</p>' +
     '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — HPV genotype(s), integration status, methylation triage with risk category (low / moderate / high CIN2+ risk); QC report for the bioinformatician.</li></ul><hr>' +
     '<h2>🎯 What the Pipeline Determines: Three Levels of Analysis</h2>' +
@@ -362,7 +362,7 @@
     '<li><strong>Russia</strong> — thousands of new cases annually; incidence is rising in women under 45, where screening coverage is lowest.</li></ul>' +
     '<p>The main barrier to the 90–70–90 strategy is <strong>coverage</strong> (the "70%" pillar). Centralised qPCR laboratories are unavailable in remote regions, and women do not always reach colposcopy.</p>' +
     '<p>This is where the OnSiteSeq <strong>Edge</strong> architecture works:</p>' +
-    '<ul><li><strong>Self-sampling</strong> + on-site analysis — WHO recommends self-collection to increase screening coverage;</li>' +
+    '<ul>' +
     '<li><strong>Far North regions and mobile teams</strong> — same-day result, no cold chain to a central laboratory;</li>' +
     '<li><strong>Data sovereignty</strong> — the patient\'s genomic data never leaves the medical facility perimeter.</li></ul>' +
     '<ul><li><strong>WHO, 2020</strong> — <a href="https://www.who.int/publications/i/item/9789240014107">Global strategy to eliminate cervical cancer</a>.</li>' +
@@ -7709,7 +7709,7 @@
     '<ul><li><strong>90%</strong> 的女孩在 15 岁前完成 HPV 疫苗全程接种;</li>' +
     '<li><strong>70%</strong> 的女性接受高性能 HPV 检测筛查(35 岁和 45 岁时);</li>' +
     '<li><strong>90%</strong> 确诊疾病的女性获得治疗。</li></ul>' +
-    '<p>第二支柱——"高性能 HPV 检测"——正是测序能够提供经典 qPCR 筛查所无法企及之处的领域。OnSiteSeq 由此叩开肿瘤学的大门。</p>' +
+    '<p>第二支柱——"高性能 HPV 检测"——正是测序能够提供经典 qPCR 筛查所无法企及之处的领域。</p>' +
     '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1) 后的原始 <code>FASTQ</code> 数据。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — HPV 基因型、整合状态、甲基化分流及风险类别(CIN2+ 风险:低 / 中 / 高);面向生物信息分析师的 QC 报告。</li></ul><hr>' +
     '<h2>🎯 流程检测内容:三个分析层级</h2>' +
@@ -7761,7 +7761,7 @@
     '<li><strong>俄罗斯</strong> — 每年数千新发病例;45 岁以下女性发病率正在上升,而该人群筛查覆盖率最低。</li></ul>' +
     '<p>90–70–90 战略的主要障碍是<strong>覆盖率</strong>("70%" 支柱)。偏远地区没有中心化的 qPCR 实验室,女性也未必能去做阴道镜检查。</p>' +
     '<p>这正是 OnSiteSeq <strong>Edge</strong> 架构发挥作用的地方:</p>' +
-    '<ul><li><strong>自取样</strong> + 现场分析 — WHO 推荐自行采样以提高筛查覆盖率;</li>' +
+    '<ul>' +
     '<li><strong>极北地区与流动医疗队</strong> — 当天出结果,无需冷链运往中心实验室;</li>' +
     '<li><strong>数据主权</strong> — 患者的基因组数据绝不离开医疗机构边界。</li></ul>' +
     '<ul><li><strong>WHO,2020</strong> — <a href="https://www.who.int/publications/i/item/9789240014107">消除宫颈癌全球战略</a>。</li>' +
