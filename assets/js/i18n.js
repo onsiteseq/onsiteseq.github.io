@@ -4276,14 +4276,15 @@
     '<p>The tool checks a declared residue in a deposited PDB entry using the chain, reference sequence and isoform. It distinguishes polymer, author and reference-sequence numbering.</p>' +
     '<p>It does not assess coordinates, geometry, function or binding. The result applies only to the declared position and record (RUO).</p>' +
     '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00130">CAPS-2026-00130</a></p>';
-  /* ── docking.screen: a docking run under its declared conventions (CAPS-2026-00134) ── */
+  /* ── docking.screen: a docking run under its declared conventions (CAPS-2026-00146) ── */
   EN['/docking-screen/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_docking_screen.svg" alt="A Docking Run under Its Declared Conventions" style="max-height:120px;margin-bottom:1rem"><h1>A Docking Run under Its Declared Conventions</h1>' +
     '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
     '<h2>What the tool does</h2>' +
     '<p>The tool runs repeated docking calculations on pinned, prepared structures. It reports poses, scores, redocking controls and reproducibility under the declared settings.</p>' +
+    '<p>Whether the pocket is empty is checked separately: if the receptor overlaps the crystal ligand of the control and no overlap was declared, the run is refused before the engine starts, naming the distance and the number of contacts. A declared overlap — covalent docking, a fragment kept on purpose — goes through with a flag.</p>' +
     '<p>A docking score is not affinity and a pose does not prove a binding mode. Research use only (RUO).</p>' +
-    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00134">CAPS-2026-00134</a></p>';
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00146">CAPS-2026-00146</a></p>';
   /* ── adme.profile: measured microsomal parent depletion (CAPS-2026-00135) ── */
   EN['/adme-profile/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_adme_profile.svg" alt="Measured Stability in Liver Microsomes" style="max-height:120px;margin-bottom:1rem"><h1>Measured Stability in Liver Microsomes</h1>' +
@@ -4661,14 +4662,15 @@
     '<p>该工具根据链、参考序列和同工型核对 PDB 记录中的声明残基，区分聚合物编号、作者编号和参考序列编号。</p>' +
     '<p>不评估坐标、几何、功能或结合。结果仅适用于声明的位置和记录（RUO）。</p>' +
     '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00130">CAPS-2026-00130</a></p>';
-  /* ── 在所声明的约定之下运行的对接 (CAPS-2026-00134) ── */
+  /* ── 在所声明的约定之下运行的对接 (CAPS-2026-00146) ── */
   ZH['/docking-screen/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_docking_screen.svg" alt="在所声明的约定之下运行的对接" style="max-height:120px;margin-bottom:1rem"><h1>在所声明的约定之下运行的对接</h1>' +
     '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
     '<h2>工具功能</h2>' +
     '<p>该工具在固定的已准备结构上重复运行对接，报告姿态、评分、重对接对照和声明设置下的可重复性。</p>' +
+    '<p>口袋是否为空单独检查：若受体与对照的晶体配体重叠而未加声明，运行在引擎启动前即被拒绝，并给出最短距离与接触对数。已声明的重叠（共价对接、有意保留的片段）则带标记通过。</p>' +
     '<p>对接评分不等于亲和力，姿态也不能证明结合方式。仅供科研使用（RUO）。</p>' +
-    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00134">CAPS-2026-00134</a></p>';
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00146">CAPS-2026-00146</a></p>';
   /* ── 肝微粒体中已测定的母体化合物消除 (CAPS-2026-00135) ── */
   ZH['/adme-profile/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_adme_profile.svg" alt="肝微粒体中已测定的稳定性" style="max-height:120px;margin-bottom:1rem"><h1>肝微粒体中已测定的稳定性</h1>' +
@@ -9392,7 +9394,7 @@
     },
     cards: {
       'target-structure': ['A Declared Residue Position Against the Deposited Structure', "The tool checks a declared residue in a deposited PDB entry using the chain, reference sequence and isoform. It distinguishes polymer, author and reference-sequence numbering. RUO. CAPS-2026-00130."],
-      'docking-screen': ['A Docking Run under Its Declared Conventions (docking.screen)', "The tool runs repeated docking calculations on pinned, prepared structures. It reports poses, scores, redocking controls and reproducibility under the declared settings. RUO. CAPS-2026-00134."],
+      'docking-screen': ['A Docking Run under Its Declared Conventions (docking.screen)', "The tool runs repeated docking calculations on pinned, prepared structures. It reports poses, scores, redocking controls and reproducibility under the declared settings. It also checks whether the pocket is empty: an undeclared overlap between the receptor and the crystal ligand is refused before the engine starts. RUO. CAPS-2026-00146."],
       'sar-explore': ['A Potency Series under Its Declared Conventions (sar.explore)', "The tool analyses a measured potency series: compound comparisons, nearest-neighbour prediction error and scaffold-split checks. Fold, censoring and split conventions are declared in advance. RUO. CAPS-2026-00137."],
       'adme-profile': ['Measured Stability in Liver Microsomes (adme.profile)', "The tool assesses metabolic stability from parent-compound depletion in liver microsomes. Independent runs receive separate log-linear fits and half-life and apparent CLint estimates. RUO. CAPS-2026-00135."],
       'tox-evidence': ['Counted Outcomes and What the Study Could Not See (tox.evidence)', "The tool analyses counted preclinical outcomes by dose group: incidence, an exact comparison with the concurrent control and the smallest number of cases the study could detect. RUO. CAPS-2026-00143."],
@@ -9570,7 +9572,7 @@
       'rwe-iptw': ['与外部对照组的比较 (RWE-ATT)', "该工具利用个体数据、倾向评分、ATT IPTW 权重、人群重叠、ESS 和协变量平衡，比较单臂研究与外部对照组，再计算预设结局。 RUO. CAPS-2026-00096."],
       'itc': ['荟萃分析与间接比较 (ITC)', "该工具基于已发表汇总数据执行成对荟萃分析、Bucher 间接比较和网状荟萃分析，核对来源、重复、HR 方向、网络连通性和一致性。 RUO. CAPS-2026-00076."],
       'target-structure': ['所声明的残基位置与已存入结构的核对', "该工具根据链、参考序列和同工型核对 PDB 记录中的声明残基，区分聚合物编号、作者编号和参考序列编号。 RUO. CAPS-2026-00130."],
-      'docking-screen': ['在所声明的约定之下运行的对接 (docking.screen)', "该工具在固定的已准备结构上重复运行对接，报告姿态、评分、重对接对照和声明设置下的可重复性。 RUO. CAPS-2026-00134."],
+      'docking-screen': ['在所声明的约定之下运行的对接 (docking.screen)', "该工具在固定的已准备结构上重复运行对接，报告姿态、评分、重对接对照和声明设置下的可重复性。并单独检查口袋是否为空：未加声明的受体与晶体配体重叠在引擎启动前即被拒绝。 RUO. CAPS-2026-00146."],
       'sar-explore': ['在所声明的约定之下阅读的活性序列 (sar.explore)', "该工具分析实测活性序列，包括化合物比较、最近邻预测误差和骨架划分检查。倍数、删失和划分规则预先声明。 RUO. CAPS-2026-00137."],
       'adme-profile': ['肝微粒体中已测定的稳定性 (adme.profile)', "该工具根据肝微粒体中原型化合物的减少评估代谢稳定性，对独立运行分别进行对数线性拟合，估计半衰期和表观 CLint。 RUO. CAPS-2026-00135."],
       'tox-evidence': ['已计数的结局，以及这项实验看不见的东西 (tox.evidence)', "该工具按剂量组分析已计数的临床前结局，包括发生率、与同期对照的精确比较，以及研究能够检出的最少病例数。 RUO. CAPS-2026-00143."],
