@@ -4133,1174 +4133,236 @@
 
   /* ── review.plan: review and campaign protocol (CAPS-2026-00126) ── */
   EN['/review-plan/'] =
-    '<h1>Review and campaign protocol (review.plan)</h1>' +
-    '<p><strong>Is what will be appraised fixed before the first piece of evidence is read?</strong></p>' +
-    '<p>The <strong>review.plan 0.2.0</strong> utility capsule works in two profiles, chosen by the plan\'s <code>review_type</code>. <code>intervention</code> validates PICO/PICOS, eligibility criteria, outcomes, timepoints and an explicit PubMed strategy. <code>mechanism</code> validates the protocol of a mechanism campaign: the claim under test, the refutation criterion, one causal route, the direction of every link and the evidence admissible on it. Both run the same two stages: <strong>check → human approval → lock</strong>.</p>' +
-    '<p>It makes neither the clinical nor the biological judgement. It does not search or screen publications, extract outcomes, assess RoB 2/GRADE, run meta-analysis or deliver a verdict on a causal chain. <code>locked</code> means structural validation and hash-bound approval, not scientific validation or a digital signature. Research use only.</p><hr>' +
-    '<h2>What is checked in both profiles</h2>' +
-    '<ul><li>Required fields, unique identifiers and strict JSON types;</li>' +
-    '<li>One or more explicit PubMed queries, including balanced quotes and parentheses;</li>' +
-    '<li>Relative paths without traversal or symlinks; the Cockpit override must be empty.</li></ul>' +
-    '<p>Balanced query syntax does not prove search sensitivity, specificity or completeness.</p>' +
-    '<h3>Profile <code>intervention</code></h3>' +
-    '<ul><li>At least one include criterion, one exclusion and one primary outcome;</li>' +
-    '<li>Only <code>randomized_parallel_trial</code>;</li>' +
-    '<li>Outcome measures, timepoints, dates and source references.</li></ul>' +
-    '<p>The researcher remains responsible for the clinical question and eligibility criteria.</p>' +
-    '<h3>Profile <code>mechanism</code></h3>' +
-    '<ul><li>A route of 2 to 64 nodes without repeats, and exactly one link per step;</li>' +
-    '<li>The species and model behind every node;</li>' +
-    '<li>Admissible evidence pairs drawn only from the vocabulary <a href="https://caps.onsiteseq.io/CAPS-2026-00132">mechanism.chain</a> accepts;</li>' +
-    '<li><strong>Species change.</strong> A step that changes species must be declared as a cross-species transfer, and a link declared as one must actually change species. The requirement cannot be switched off;</li>' +
-    '<li><strong>The predicted composition.</strong> mechanism.chain composes a chain by the <em>parity</em> of inhibitory steps, not by their majority: one decreasing step flips the whole composition. The capsule recomputes it from the declared directions and refuses when it disagrees with the prediction.</li></ul>' +
-    '<p>Both gates come from a campaign we ran ourselves: a route that stepped from human cell lines to mouse with no transfer link, and per-link directions chosen <em>after</em> the abstracts had been read. A campaign that declares no directions has predicted nothing.</p>' +
-    '<p>A locked route is a declaration of what will be appraised, <strong>not evidence that biology takes that path</strong>. The verdict on the chain belongs to mechanism.chain, not here.</p><hr>' +
-    '<h2>Check and lock</h2>' +
-    '<p><strong>Check</strong> produces the normalized plan, an HTML report and <code>approval_candidate.json</code>; the tables depend on the profile — PICO/eligibility/outcomes, or the route and its links. Its status is <code>needs_decision</code>; no review lock exists.</p>' +
-    '<p><strong>Lock</strong> requires human approval bound to the exact canonical plan fingerprint, with written resolutions for every warning. Any substantive change to PICO, criteria, outcomes, the query, the route or a link direction changes the fingerprint and invalidates the old approval. The capsule never substitutes a new key automatically.</p>' +
-    '<p>In the <code>mechanism</code> profile the lock also carries a route fingerprint and the contract a later mechanism.chain input has to reproduce. The capsule <strong>declares</strong> that contract but does not enforce it on the other capsule, and it cannot establish <strong>when</strong> the evidence was actually read.</p><hr>' +
-    '<h2>Availability and verification</h2>' +
-    '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00126">CAPS-2026-00126</a>, version <strong>0.2.0</strong>, cloud-amd64 verified. Edge and Desktop builds are not published.</p>' +
-    '<p><strong>37 required tests without skips</strong>, real CLI calls and final-image verification on A4H with <code>--network none</code>. Check and lock each ran twice in both profiles with byte-identical stable outputs; an independent oracle recomputed both hashes. Negative controls returned invalid/exit 2 as expected: stale approval, an unbalanced PubMed query, a human-to-mouse step with no transfer link, a route node with no declared system, and a single inhibitory link against a reinforcing prediction.</p>' +
-    '<p>Real Cloud runs also completed check → lock, and the actual route of the campaign above was refused before it could run, with the reason visible in the cloud rather than only in the source.</p>' +
-    '<p>This is computational change control, not clinical or biological validation. RefCheck is not applicable because the capsule contains no FASTA/GFF/GenBank, CDS or biological markers.</p>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_itc.svg" alt="Review and campaign protocol (review.plan)" style="max-height:120px;margin-bottom:1rem"><h1>Review and campaign protocol (review.plan)</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool checks a systematic-review protocol with PICO/PICOS and a PubMed strategy, or a mechanism campaign with a route and refutation criterion. Human approval creates a hash-bound lock.</p>' +
+    '<p>It does not perform searches, screening or clinical validation and does not judge the mechanism chain. Research use only (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00126">CAPS-2026-00126</a></p>';
   ZH['/review-plan/'] =
-    '<h1>综述与机制方案（review.plan）</h1>' +
-    '<p><strong>在读取第一份证据之前，将要评价的内容是否已被固定？</strong></p>' +
-    '<p>工具胶囊 <strong>review.plan 0.2.0</strong> 有两种模式，由方案的 <code>review_type</code> 决定。<code>intervention</code> 检查 PICO/PICOS、纳入与排除标准、结局、时间点和 PubMed 检索策略。<code>mechanism</code> 检查机制研究计划的方案：待检验的论断、反驳标准、一条因果路径、每条连边的方向及其可接受的证据类型。两者流程相同：<strong>check → 人工批准 → lock</strong>。</p>' +
-    '<p><strong>胶囊既不作临床判断，也不作生物学判断。</strong>它不检索或筛选文献，不提取结局，不评估 RoB 2/GRADE，不进行荟萃分析，也不对因果链作出裁决。<code>locked</code> 表示通过结构校验并获得哈希绑定的人工批准，而非科学验证或数字签名。仅供研究使用 (RUO)。</p><hr>' +
-    '<h2>两种模式共同的检查内容</h2>' +
-    '<ul><li>必填字段、唯一 ID 和严格的 JSON 类型；</li>' +
-    '<li>一个或多个明确的 PubMed 检索式，包括引号与括号配对；</li>' +
-    '<li>相对路径不得包含 <code>..</code> 或符号链接；Cockpit config 仅允许 <code>{}</code>。</li></ul>' +
-    '<p>检索式的引号和括号配对<strong>并不能证明</strong>其敏感性、特异性或完整性。</p>' +
-    '<h3>模式 <code>intervention</code></h3>' +
-    '<ul><li>至少一项纳入标准、一项排除标准和一个主要结局；</li>' +
-    '<li>仅支持 <code>randomized_parallel_trial</code> 设计；</li>' +
-    '<li>结局指标、时间点、日期和来源链接。</li></ul>' +
-    '<p>PICO、药物和标准的临床正确性由研究人员负责评估。</p>' +
-    '<h3>模式 <code>mechanism</code></h3>' +
-    '<ul><li>由 2 至 64 个不重复节点组成的路径，每一步恰好一条连边；</li>' +
-    '<li>每个节点背后的物种与模型；</li>' +
-    '<li>可接受的证据类型只能取自 <a href="https://caps.onsiteseq.io/CAPS-2026-00132">mechanism.chain</a> 所接受的词表；</li>' +
-    '<li><strong>物种变化。</strong>改变物种的那一步必须被声明为跨物种外推，而被如此声明的连边必须确实改变物种。该要求无法关闭；</li>' +
-    '<li><strong>所预测的合成方向。</strong>mechanism.chain 按抑制性步骤的<em>奇偶性</em>而非多数来合成整条链：一个「降低」的步骤就会翻转整个合成结果。胶囊会依据所声明的方向重新计算，并在与预测不一致时拒绝。</li></ul>' +
-    '<p>这两道闸门都来自我们自己跑过的一次研究：路径从人源细胞系跨到小鼠却没有外推连边，而每条连边的方向是在读过摘要<em>之后</em>才填上的。没有声明方向的研究计划，等于什么也没有预测。</p>' +
-    '<p>被锁定的路径是对「将要评价什么」的声明，<strong>而不是生物学确实走这条路的证据</strong>。对链条的裁决属于 mechanism.chain，不属于这里。</p><hr>' +
-    '<h2>两个阶段</h2>' +
-    '<h3>1. Check</h3>' +
-    '<p>胶囊生成规范化方案、HTML 报告和 <code>approval_candidate.json</code>；表格取决于模式——PICO/eligibility/outcomes，或路径与连边。状态为 <code>needs_decision</code>，此时不存在 <code>review_lock</code>。</p>' +
-    '<p><code>plan_fingerprint</code> 是方案规范化 JSON 的 SHA-256。若未附来源，必须明确确认并允许 <code>SOURCES_NOT_ATTACHED</code> 警告。</p>' +
-    '<h3>2. Lock</h3>' +
-    '<p>负责人提交与准确 fingerprint 绑定的批准，并填写姓名、时间以及所有警告的处理理由。检查成功后生成 <code>approval.json</code> 和 <code>review_plan.lock.json</code>。</p>' +
-    '<p>对 PICO、标准、结局、检索式、路径或某条连边方向的任何实质更改都会改变 fingerprint。旧批准将被拒绝：胶囊不会自动代入新密钥。</p>' +
-    '<p>在 <code>mechanism</code> 模式下，锁文件还带有路径指纹，以及后续 mechanism.chain 输入必须复现的约定。胶囊<strong>声明</strong>该约定，但并不强制另一个胶囊遵守，也无法确定证据<strong>实际是何时</strong>被读取的。</p><hr>' +
-    '<h2>可用性</h2>' +
-    tbl(['平台', '状态'], [
-      ['<strong>OnSiteSeq Cloud</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00126">CAPS-2026-00126</a>，版本 <strong>0.2.0</strong>，cloud-amd64 已验证'],
-      ['Edge / Desktop', '尚未发布']
-    ]) +
-    '<p><a href="https://cloud.onsiteseq.io/pipelines">在 Cloud 运行</a> · <a href="https://gitverse.ru/onsiteseq/onsiteseq_review_plan">完整输入约定</a></p><hr>' +
-    '<h2>验证情况</h2>' +
-    '<p><strong>37 项必需测试无跳过</strong>，并调用真实 CLI。最终镜像在 A4H 上使用 <code>--network none</code>，在两种模式下分别执行两次 <code>check</code> 和 <code>lock</code>：稳定输出逐字节一致，独立校验程序重新计算了两个哈希。以下反向对照均按预期返回 <code>invalid</code>/退出码 2：批准后修改 PICO、未闭合的 PubMed 括号、人到小鼠却无外推连边、路径节点未声明系统，以及在「增强」预测下出现单个抑制性连边。</p>' +
-    '<p>此外完成了真实 Cloud 运行：check → <code>needs_decision</code>，lock → <code>locked</code>；上述研究的真实路径在运行之前即被拒绝，且拒绝原因在云端可见，而不只存在于源码里。这是方案的计算性检查，<strong>不是临床或生物学验证</strong>。</p>' +
-    '<p>RefCheck 不适用：胶囊不含 FASTA/GFF/GenBank、CDS 或生物学标志物。</p>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_itc.svg" alt="综述与机制方案（review.plan）" style="max-height:120px;margin-bottom:1rem"><h1>综述与机制方案（review.plan）</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具检查带 PICO/PICOS 和 PubMed 策略的系统综述方案，或带路径和反驳标准的机制研究计划。人工批准后生成哈希绑定锁。</p>' +
+    '<p>不执行检索、筛选或临床验证，也不判定机制链。仅供科研使用（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00126">CAPS-2026-00126</a></p>';
   /* ── pubmed.search: reproducible PubMed snapshot (CAPS-2026-00079) ── */
   EN['/pubmed-search/'] =
-    '<h1>PubMed search and reproducible snapshot (pubmed.search)</h1>' +
-    '<p><strong>How can you retain the query, the exact PubMed responses, the complete PMID set and an offline replay instead of repeating a search against a changing database?</strong></p>' +
-    '<p>The <strong>pubmed.search 0.1.1</strong> utility capsule runs NCBI ESearch with history followed by complete paginated EFetch. It preserves raw JSON/XML with SHA-256, exports PMID/CSV/JSON and creates a snapshot for offline replay.</p>' +
-    '<p>A query can be entered directly or selected from an approved <a href="/review-plan/">review.plan</a> (CAPS-2026-00126). The capsule recomputes the plan fingerprint and review lock before using the selected PubMed <code>search_id</code>.</p>' +
-    '<p>It does not establish clinical search completeness, screen publications, retrieve full texts, extract outcomes, assess RoB/GRADE or run meta-analysis. Live PubMed changes; reproducibility applies to the saved server responses, not a future live count. Research use only.</p><hr>' +
-    '<h2>Complete export and verified replay</h2>' +
-    '<ul><li>Original query, filters, NCBI QueryTranslation, request parameters and timestamps;</li>' +
-    '<li>Every EFetch XML page and its SHA-256, plus the full PMID set, publication metadata, DOI and structured abstract;</li>' +
-    '<li><code>summary.json</code>, <code>query.json</code>, <code>pubmed.csv</code>, <code>records.json</code> and an HTML report.</li></ul>' +
-    '<p><code>page_size</code> is the EFetch page size, not a total result cap. Missing or duplicate PMIDs, XML errors, unsupported records and count mismatches produce an invalid result rather than a partial success.</p>' +
-    '<p>Replay requires <code>expected_snapshot_sha256</code> from the original summary. It checks the index, every raw hash, query consistency, complete contiguous pagination and the absence of extra files before normalizing again without network calls. Normalized PMID/CSV/records/query outputs match the originals. A hash detects file changes; it is not an NCBI signature or proof of record truth.</p><hr>' +
-    '<h2>Availability and verification</h2>' +
-    '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00079">CAPS-2026-00079</a>, version <strong>0.1.1</strong>, cloud-amd64 verified. Edge and Desktop builds are not published. <a href="https://cloud.onsiteseq.io/pipelines">Run in Cloud</a>.</p>' +
-    '<p><strong>11 required tests without skips</strong>, real CLI calls and loopback E-utilities cover two EFetch pages, a 500 retry, replay, API-key redaction and tamper/lock/count/XML/path controls. The final A4H image completed two byte-identical offline replays with <code>--network none</code> and rejected altered XML.</p>' +
-    '<p>Version 0.1.1 also reads PubMed book records (NCBI Bookshelf); 0.1.0 (CAPS-2026-00075) stopped the whole search because of them. The next review step is <a href="/review-screen/">review.screen</a>.</p>' +
-    '<p>With version 0.1.0, a real Cloud search for <code>10.1038/s41408-025-01413-7[doi]</code> returned PMID <code>41353340</code>. Cloud replay reported <code>network_used=false</code> and byte-identical normalized outputs. This is an integration check, not an assessment of search completeness or clinical validation. RefCheck is not applicable.</p>';
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_itc.svg" alt="PubMed search and reproducible snapshot (pubmed.search)" style="max-height:120px;margin-bottom:1rem"><h1>PubMed search and reproducible snapshot (pubmed.search)</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool runs PubMed ESearch with history and complete paginated EFetch. It saves PMIDs, CSV, raw XML/JSON and SHA-256 hashes for offline replay of the snapshot.</p>' +
+    '<p>Queries are entered manually or taken from an approved review.plan. Screening and clinical search completeness are not guaranteed. Research use only (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00079">CAPS-2026-00079</a></p>';
   ZH['/pubmed-search/'] =
-    '<h1>PubMed 检索与可复现快照（pubmed.search）</h1>' +
-    '<p><strong>如何不仅保存检索式，还保存 PubMed 的准确响应、完整 PMID 集合，并无需再次访问不断变化的数据库即可重复规范化？</strong></p>' +
-    '<p><strong>pubmed.search 0.1.1</strong> 通过 NCBI ESearch 历史记录和完整的分页 EFetch，保存带 SHA-256 的原始 JSON/XML，导出 PMID/CSV/JSON，并创建可离线 replay 的快照。</p>' +
-    '<p>检索式可直接输入，也可从已批准的 <a href="/review-plan/">review.plan</a>（CAPS-2026-00126）中选择。胶囊会重新计算方案指纹和 review lock，然后使用所选 PubMed <code>search_id</code>。</p>' +
-    '<p>胶囊不保证临床检索完整性，不执行文献筛选、全文获取、结局提取、RoB/GRADE 或荟萃分析。实时 PubMed 会变化；可复现性仅针对已保存的服务器响应，不保证未来实时计数不变。仅供研究使用。</p><hr>' +
-    '<h2>完整导出与可验证 replay</h2>' +
-    '<ul><li>原始检索式、过滤器、NCBI QueryTranslation、请求参数和时间；</li>' +
-    '<li>所有 EFetch XML 页面及其 SHA-256，以及完整 PMID、出版信息、DOI 和结构化摘要；</li>' +
-    '<li><code>summary.json</code>、<code>query.json</code>、<code>pubmed.csv</code>、<code>records.json</code> 和 HTML 报告。</li></ul>' +
-    '<p><code>page_size</code> 是 EFetch 分页大小，不是结果总数上限。PMID 缺失或重复、XML 错误、不支持的记录或计数不匹配均返回 invalid，而不是部分成功。</p>' +
-    '<p>Replay 需要原始 summary 中的 <code>expected_snapshot_sha256</code>。它检查索引、每个原始文件哈希、检索式一致性、完整连续分页以及无多余文件，然后无需网络调用即可重新规范化。PMID/CSV/records/query 输出与原始结果一致。哈希可发现文件变化，但不是 NCBI 签名，也不证明记录内容真实。</p><hr>' +
-    '<h2>可用性与验证</h2>' +
-    '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00079">CAPS-2026-00079</a>，版本 <strong>0.1.1</strong>，cloud-amd64 已验证。尚未发布 Edge/Desktop 构建。<a href="https://cloud.onsiteseq.io/pipelines">在 Cloud 运行</a>。</p>' +
-    '<p><strong>11 项必需测试无跳过</strong>，通过真实 CLI 和 loopback E-utilities 检查两页 EFetch、500 重试、replay、API key 脱敏及篡改/lock/count/XML/路径控制。最终 A4H 镜像在 <code>--network none</code> 下完成两次逐字节一致的离线 replay，并拒绝修改后的 XML。</p>' +
-    '<p>0.1.1 版还能读取 PubMed 中的图书记录（NCBI Bookshelf）；0.1.0（CAPS-2026-00075）会因此停止整个检索。综述的下一步是 <a href="/review-screen/">review.screen</a>。</p>' +
-    '<p>使用 0.1.0 版时，真实 Cloud 检索 <code>10.1038/s41408-025-01413-7[doi]</code> 返回 PMID <code>41353340</code>。Cloud replay 报告 <code>network_used=false</code>，规范化输出逐字节一致。这是集成检查，不是检索完整性评估或临床验证。RefCheck 不适用。</p>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_itc.svg" alt="PubMed 检索与可复现快照（pubmed.search）" style="max-height:120px;margin-bottom:1rem"><h1>PubMed 检索与可复现快照（pubmed.search）</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具执行带 history 的 PubMed ESearch 和完整分页 EFetch，保存 PMID、CSV、原始 XML/JSON 及 SHA-256，以便离线重放快照。</p>' +
+    '<p>查询可手动输入或来自已批准的 review.plan。不保证筛选或临床检索完整性。仅供科研使用（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00079">CAPS-2026-00079</a></p>';
   /* ── review.screen: dual screening and PRISMA (CAPS-2026-00095) ── */
   EN['/review-screen/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_review_screen.svg" alt="A stack of search records with two reviewers\' decisions below it; excluded records go aside, included ones are secured with a lock" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>Dual Screening and the PRISMA Flow Diagram</h1>' +
-    '<p style="font-size:1.2em;opacity:.75">Two reviewers select the publications; the capsule makes sure no search record is lost</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>Readers of a systematic review need to see how many publications were found, how many were excluded and why. These numbers are usually collected by hand from spreadsheets, where mistakes are easy: a record is missed, a reason for exclusion is invented afterwards, the totals in the flow diagram do not add up.</p>' +
-    '<p><strong>review.screen</strong> builds the PRISMA 2020 flow diagram from the reviewers\' decisions themselves. A number cannot be typed in: if even one record has no decision, there is no diagram.</p>' +
-    '<p><strong>The capsule does not select publications.</strong> It does not read papers, suggest decisions or choose a reason for exclusion.</p><hr>' +
-    '<h2>🧬 How the work goes</h2>' +
-    '<ol><li><strong>Input.</strong> An approved protocol from <a href="/review-plan/">review.plan</a> and search snapshots from <a href="/pubmed-search/">pubmed.search</a>.</li>' +
-    '<li><strong>Titles and abstracts.</strong> Two reviewers decide independently. The capsule computes agreement (Cohen\'s kappa) and lists the disagreements.</li>' +
-    '<li><strong>Full texts.</strong> The same two reviewers; every exclusion has a reason, which is a criterion from the protocol.</li>' +
-    '<li><strong>People resolve disagreements:</strong> together or through an arbiter, with the reason recorded.</li>' +
-    '<li><strong>Studies.</strong> Publications about the same study are linked, so that patients are not counted twice.</li>' +
-    '<li><strong>Approval.</strong> A human answers every warning in writing, and the selection is fixed with a <code>screen_lock</code> key.</li></ol>' +
-    '<p>The output is the PRISMA 2020 flow diagram, lists of included and excluded publications with reasons, and a template for <a href="/rct-extract/">data extraction</a>.</p><hr>' +
-    '<h2>🧱 When the capsule stops</h2>' +
-    '<ul><li>A search record has no decision from one of the reviewers.</li>' +
-    '<li>The reason for exclusion is missing or does not come from the protocol.</li>' +
-    '<li>A reviewer changed a decision after seeing the disagreements: agreement is computed on the original decisions only.</li>' +
-    '<li>A decision was suggested by software but not confirmed by a human.</li>' +
-    '<li>The protocol, a search snapshot or the approved selection has changed.</li></ul>' +
-    '<p>The capsule also warns when a publication was excluded because it does not report the outcome of interest: this is a common source of bias in reviews.</p><hr>' +
-    '<h2>🔁 How it was checked</h2>' +
-    '<ul><li>44 tests, including a pass through the whole chain from the protocol to the extraction plan.</li>' +
-    '<li>A synthetic training set with numbers worked out by hand: 38 records found, 35 screened, 8 publications on 7 studies included.</li>' +
-    '<li>The Cloud run produced the same selection key as the local one. A set with one missing decision was stopped.</li></ul>' +
-    '<p><strong>The capsule has not been tested on a published systematic review.</strong></p><hr>' +
-    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00095">CAPS-2026-00095</a>') +
-    '<hr><h2>⚖️ What the capsule does not do</h2>' +
-    '<p>Kappa shows how much the reviewers agree, not whether they are right. The keys detect file changes but do not confirm who the reviewers are or that they worked independently. Only PubMed records from the protocol\'s searches are counted; registers, reference lists and other databases are not part of the diagram. The capsule does not retrieve full texts or assess risk of bias; <a href="/rob2/">rob2</a> does that. Research use only.</p><hr>' +
-    '<h2>🔬 Sources</h2>' +
-    '<ul><li>📄 <a href="https://www.prisma-statement.org/prisma-2020-flow-diagram">PRISMA 2020 — official site and flow diagrams</a></li>' +
-    '<li>📄 <a href="https://doi.org/10.1136/bmj.n71">Page MJ et al. The PRISMA 2020 statement. BMJ 2021;372:n71</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00095">Capsule card in the OnSiteSeq Caps registry</a></li></ul>';
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_review_screen.svg" alt="Dual Screening and the PRISMA Flow Diagram" style="max-height:120px;margin-bottom:1rem"><h1>Dual Screening and the PRISMA Flow Diagram</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool records two reviewers’ decisions for systematic-review publications, exclusion reasons and human consensus. It calculates Cohen’s kappa and builds a PRISMA 2020 flow diagram from the decisions.</p>' +
+    '<p>It does not screen publications on behalf of reviewers. Every exclusion must use an approved protocol criterion. Research use only (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00095">CAPS-2026-00095</a></p>';
   ZH['/review-screen/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_review_screen.svg" alt="一叠检索记录，下方是两位评审者的决定；被排除的记录移到一侧，纳入的记录用锁固定" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>双人筛选与 PRISMA 流程图</h1>' +
-    '<p style="font-size:1.2em;opacity:.75">文献由两位评审者筛选，胶囊确保没有任何一条检索记录遗漏</p></div><hr>' +
-    '<h2>🧭 为什么需要它</h2>' +
-    '<p>系统综述的读者需要看到检索到多少文献、排除了多少以及原因。这些数字通常由人工从表格中汇总，很容易出错：漏掉一条记录、事后补编排除理由、流程图中的合计对不上。</p>' +
-    '<p><strong>review.screen</strong> 直接由评审者的决定生成 PRISMA 2020 流程图。数字不能手工填写：只要有一条记录没有决定，就不会生成流程图。</p>' +
-    '<p><strong>胶囊本身不筛选文献。</strong>它不阅读论文，不建议决定，也不选择排除理由。</p><hr>' +
-    '<h2>🧬 工作流程</h2>' +
-    '<ol><li><strong>输入。</strong>来自 <a href="/review-plan/">review.plan</a> 的已批准方案，以及来自 <a href="/pubmed-search/">pubmed.search</a> 的检索快照。</li>' +
-    '<li><strong>标题和摘要。</strong>两位评审者独立作出决定。胶囊计算一致性（Cohen kappa）并列出分歧。</li>' +
-    '<li><strong>全文。</strong>仍由这两位评审者筛选；每次排除都有理由，即方案中的一条标准。</li>' +
-    '<li><strong>分歧由人解决：</strong>两人协商或由仲裁者决定，并记录理由。</li>' +
-    '<li><strong>研究。</strong>将同一研究的多篇文献关联起来，避免重复计算患者。</li>' +
-    '<li><strong>批准。</strong>由人对每条警告作出书面答复，筛选结果用 <code>screen_lock</code> 密钥固定。</li></ol>' +
-    '<p>输出包括 PRISMA 2020 流程图、附理由的纳入与排除文献清单，以及用于<a href="/rct-extract/">数据提取</a>的模板。</p><hr>' +
-    '<h2>🧱 何时停止</h2>' +
-    '<ul><li>某条检索记录缺少其中一位评审者的决定。</li>' +
-    '<li>排除理由缺失，或不属于方案中的标准。</li>' +
-    '<li>评审者在看到分歧后修改了自己的决定：一致性只按最初的决定计算。</li>' +
-    '<li>决定由软件建议，但未经人确认。</li>' +
-    '<li>方案、检索快照或已批准的筛选结果发生了变化。</li></ul>' +
-    '<p>如果某篇文献因未报告所需结局而被排除，胶囊会另行警告：这是综述偏倚的常见来源。</p><hr>' +
-    '<h2>🔁 如何检验</h2>' +
-    '<ul><li>44 项测试，包括从方案到数据提取计划的完整链条。</li>' +
-    '<li>数字由人工算出的合成示例：检索到 38 条记录，筛选 35 条，纳入关于 7 项研究的 8 篇文献。</li>' +
-    '<li>Cloud 运行得到的筛选密钥与本地运行相同。缺少一个决定的数据集被停止。</li></ul>' +
-    '<p><strong>尚未在已发表的系统综述上检验。</strong></p><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    tbl(['平台', '可用状态'], [['<strong>OnSiteSeq Cockpit Edge</strong>', '🔴 未计划'], ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🔴 未计划'], ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00095">CAPS-2026-00095</a>']]) +
-    '<hr><h2>⚖️ 胶囊不做什么</h2>' +
-    '<p>Kappa 反映评审者之间的一致程度，而不是决定是否正确。密钥能发现文件变化，但不能证明评审者的身份或独立性。只统计按方案检索到的 PubMed 记录；注册库、参考文献列表和其他数据库不计入流程图。胶囊不获取全文，也不评估偏倚风险，后者由 <a href="/rob2/">rob2</a> 完成。仅供研究使用。</p><hr>' +
-    '<h2>🔬 来源</h2>' +
-    '<ul><li>📄 <a href="https://www.prisma-statement.org/prisma-2020-flow-diagram">PRISMA 2020 官方网站与流程图</a></li>' +
-    '<li>📄 <a href="https://doi.org/10.1136/bmj.n71">Page MJ 等。The PRISMA 2020 statement. BMJ 2021;372:n71</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00095">OnSiteSeq Caps 注册表中的胶囊卡片</a></li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_review_screen.svg" alt="双人筛选与 PRISMA 流程图" style="max-height:120px;margin-bottom:1rem"><h1>双人筛选与 PRISMA 流程图</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具记录两名评审者对系统综述文献的决定、排除原因和人工共识，计算 Cohen kappa，并根据决定生成 PRISMA 2020 流程图。</p>' +
+    '<p>不代替评审者筛选文献。每项排除必须依据已批准方案的标准。仅供科研使用（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00095">CAPS-2026-00095</a></p>';
   /* ── maic: matching-adjusted indirect comparison (CAPS-2026-00100) ── */
   EN['/maic/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_maic.svg" alt="Circles of different sizes, patients with different weights, and an arrow to an article page with a chart" style="max-height:120px;margin-bottom:1rem"><h1>Matching-Adjusted Indirect Comparison (MAIC)</h1>' +
-    '<p style="font-size:1.2em;opacity:.75">Your own drug with patient data against another one known only from an article</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>Health technology assessment often has to compare two drugs that were never tested together. For your own drug there are patient data, for the other one only a publication, and the patients in the two studies differ: older, more severely ill, treated differently before.</p>' +
-    '<p><strong>maic</strong> weights your patients so that their characteristics match the published ones and compares outcomes under these weights. The method is described in NICE guidance (TSD 18).</p>' +
-    '<p><strong>The answer holds for the population of the other study.</strong> If the populations hardly overlap, the capsule refuses to calculate instead of returning a wide interval.</p><hr>' +
-    '<h2>🧬 How the work goes</h2>' +
-    '<ol><li><strong>Design.</strong> The plan, the characteristics of your patients and the published characteristics. There are no outcomes yet: if they are supplied, the capsule stops.</li><li><strong>Check.</strong> The capsule finds the weights and shows the balance and the effective sample size, that is, how many patients really stand behind the comparison.</li><li><strong>Approval.</strong> A human answers every warning in writing. The design is fixed with a <code>design_lock</code> key.</li><li><strong>Calculation.</strong> Outcomes and the published result are added. The adjusted estimate is always shown next to the unadjusted one.</li></ol>' +
-    '<p>If patient data exist on both sides, use the <a href="/rwe-iptw/">comparison with an external control arm</a>; if there are only publications, use <a href="/itc/">indirect comparisons</a>. <a href="/km-reconstruct/">km.reconstruct</a> recovers a survival curve from the other article.</p><hr>' +
-    '<h2>🧱 When the capsule refuses</h2>' +
-    '<ul><li>No mixture of your patients gives the published characteristics.</li><li>The effective size of an arm is below 30 or below a tenth of the original size.</li><li>One patient carries more than 10% of the weight of an arm.</li><li>A common comparator exists, but the comparison is declared without it.</li><li>The plan, the patients or the publication changed after approval.</li></ul><hr>' +
-    '<h2>🔁 How it was checked</h2>' +
-    '<ul><li>The worked example from the NICE guidance matched to every printed digit; the results of the open maicplus package matched too.</li><li>81 tests, including attempts to get around the checks.</li><li>A simulation with 36 scenarios and 2,000 replicates each: with the recommended standard error, the 95% interval covered the truth in 93.4–98.6% of cases.</li><li>Cloud runs matched the local ones.</li></ul>' +
-    '<p><strong>All reference data are simulated. The capsule has not been tested on real patient data.</strong></p><hr>' +
-    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00100">CAPS-2026-00100</a>') +
-    '<hr><h2>⚖️ What the capsule does not do</h2>' +
-    '<p>The adjustment removes only the differences that are named in the plan and reported in the publication. Without a common comparator the conclusion rests on the assumption that every prognostic factor is included, and this cannot be verified. The result does not transfer by itself to another country: a human decides how similar the populations are. Continuous outcomes are not supported. The capsule does not recommend treatment or decide on reimbursement. Research use only.</p><hr>' +
-    '<h2>🔬 Sources</h2>' +
-    '<ul><li>📄 Phillippo D. M. et al. NICE DSU Technical Support Document 18: Methods for population-adjusted indirect comparisons in submissions to NICE. 2016</li><li>📄 <a href="https://doi.org/10.2165/11538370-000000000-00000">Signorovitch J. E. et al. Comparative effectiveness without head-to-head trials. PharmacoEconomics 2010;28:935–945</a></li><li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00100">Capsule card in the OnSiteSeq Caps registry</a></li></ul>';
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_maic.svg" alt="Matching-Adjusted Indirect Comparison (MAIC)" style="max-height:120px;margin-bottom:1rem"><h1>Matching-Adjusted Indirect Comparison (MAIC)</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>MAIC weights individual patient data to match a published comparator population for indirect comparison. It supports anchored and unanchored designs and checks overlap and effective sample size.</p>' +
+    '<p>The design is approved before outcomes are viewed. Results apply to the published study population and are not treatment recommendations (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00100">CAPS-2026-00100</a></p>';
   ZH['/maic/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_maic.svg" alt="大小不同的圆圈代表权重不同的患者，箭头指向带图表的论文页面" style="max-height:120px;margin-bottom:1rem"><h1>匹配调整间接比较（MAIC）</h1>' +
-    '<p style="font-size:1.2em;opacity:.75">自己的药物有患者数据，另一种药物只有论文</p></div><hr>' +
-    '<h2>🧭 为什么需要它</h2>' +
-    '<p>卫生技术评估常常需要比较两种从未在同一试验中对照过的药物。自己的药物有患者数据，另一种药物只有论文，而两项研究的患者并不相同：年龄更大、病情更重，或既往治疗不同。</p>' +
-    '<p><strong>maic</strong> 对自己的患者加权，使其特征与已发表的特征一致，再在这些权重下比较结局。该方法见 NICE 指南（TSD 18）。</p>' +
-    '<p><strong>结论只适用于对方研究的人群。</strong>如果两个人群几乎不重叠，胶囊会拒绝计算，而不是给出很宽的区间。</p><hr>' +
-    '<h2>🧬 工作流程</h2>' +
-    '<ol><li><strong>设计。</strong>计划、自己患者的特征和已发表的特征。此时还没有结局数据；如果提供，胶囊会停止。</li><li><strong>检查。</strong>胶囊求出权重，显示均衡情况和有效样本量，即这一比较实际相当于多少患者。</li><li><strong>批准。</strong>由人对每条警告作出书面答复。设计用 <code>design_lock</code> 密钥固定。</li><li><strong>计算。</strong>加入结局和已发表的结果。调整后的估计值始终与未调整的估计值并列显示。</li></ol>' +
-    '<p>如果双方都有患者数据，请使用<a href="/rwe-iptw/">与外部对照组的比较</a>；如果只有论文，请使用<a href="/itc/">间接比较</a>。<a href="/km-reconstruct/">km.reconstruct</a> 可从对方论文中重建生存曲线。</p><hr>' +
-    '<h2>🧱 何时拒绝</h2>' +
-    '<ul><li>自己的患者无论怎样组合，都得不到已发表的特征。</li><li>某一组的有效样本量低于 30，或低于原样本量的十分之一。</li><li>一名患者占某一组权重的 10% 以上。</li><li>存在共同对照，却声明为无共同对照的比较。</li><li>批准之后，计划、患者数据或已发表数据发生了变化。</li></ul><hr>' +
-    '<h2>🔁 如何检验</h2>' +
-    '<ul><li>NICE 指南中的示例与印刷的每一位数字一致；开源软件包 maicplus 的结果也一致。</li><li>81 项测试，包括绕过检查的尝试。</li><li>模拟研究包含 36 种情形，每种重复 2000 次：使用推荐的标准误时，95% 区间在 93.4–98.6% 的情况下覆盖真值。</li><li>Cloud 运行与本地运行一致。</li></ul>' +
-    '<p><strong>所有参考数据均为模拟数据。尚未在真实患者数据上检验。</strong></p><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    tbl(['平台', '可用状态'], [['<strong>OnSiteSeq Cockpit Edge</strong>', '🔴 未计划'], ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🔴 未计划'], ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00100">CAPS-2026-00100</a>']]) +
-    '<hr><h2>⚖️ 胶囊不做什么</h2>' +
-    '<p>调整只能消除计划中列出并且论文中报告的差异。没有共同对照时，结论依赖于“已纳入所有预后因素”这一假设，而该假设无法验证。结果不会自动适用于其他国家的患者：人群是否相似由人判断。不支持连续型结局。胶囊不推荐治疗方案，也不作报销决定。仅供研究使用。</p><hr>' +
-    '<h2>🔬 来源</h2>' +
-    '<ul><li>📄 Phillippo D. M. et al. NICE DSU Technical Support Document 18: Methods for population-adjusted indirect comparisons in submissions to NICE. 2016</li><li>📄 <a href="https://doi.org/10.2165/11538370-000000000-00000">Signorovitch J. E. et al. Comparative effectiveness without head-to-head trials. PharmacoEconomics 2010;28:935–945</a></li><li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00100">OnSiteSeq Caps 注册表中的胶囊卡片</a></li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_maic.svg" alt="匹配调整间接比较（MAIC）" style="max-height:120px;margin-bottom:1rem"><h1>匹配调整间接比较（MAIC）</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>MAIC 对个体患者数据加权，使其匹配已发表对照人群，以进行间接比较。支持有共同对照和无共同对照的设计，并检查人群重叠和有效样本量。</p>' +
+    '<p>设计在查看结局前获批。结果适用于已发表研究人群，不构成治疗建议（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00100">CAPS-2026-00100</a></p>';
   /* ── evidence.grade: certainty of evidence (CAPS-2026-00098) ── */
   EN['/evidence-grade/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_evidence_grade.svg" alt="A forest plot with a threshold line; below it four certainty circles, three counted and one empty" style="max-height:120px;margin-bottom:1rem"><h1>Certainty of Evidence (Core GRADE)</h1>' +
-    '<p style="font-size:1.2em;opacity:.75">How far a meta-analysis result can be trusted: the capsule does the calculation, two raters set the level</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>A meta-analysis gives a number and a confidence interval, but not how far that number can be trusted. The studies may have been flawed, disagree with one another, enrol the wrong patients or be too small. The GRADE approach turns these reasons into one of four levels: high, moderate, low or very low certainty.</p>' +
-    '<p>The level is often set by eye, and the threshold of clinical importance is chosen when the result is already known. <strong>evidence.grade</strong> fixes the thresholds before the results and shows which conclusion follows from the published Core GRADE 2025 rules.</p>' +
-    '<p><strong>The capsule does not set the level.</strong> The authors of the approach warn against applying the rules mechanically. Two raters decide; if they depart from the rules, the report shows it and a written explanation is required.</p><hr>' +
-    '<h2>🧬 How the work goes</h2>' +
-    '<ol><li><strong>Plan.</strong> Outcomes, the minimal important difference and the baseline risk, with sources. The plan is fixed with a <code>plan_lock</code> key while there are no results yet.</li><li><strong>Results.</strong> The outputs of <a href="/rob2/">rob2</a> and <a href="/itc/">itc</a> are added with their keys. The capsule recomputes the pooled estimate from the individual studies and compares it with <code>itc</code>.</li><li><strong>Signals.</strong> For five reasons (risk of bias, inconsistency, indirectness, imprecision and publication bias) it shows what follows from the rules and why.</li><li><strong>Judgements.</strong> Two raters set the levels independently and write justifications. People resolve disagreements: together or through an arbiter.</li><li><strong>Approval.</strong> A human answers every warning in writing, and the profile is fixed with a <code>grade_lock</code> key.</li></ol>' +
-    '<p>The level belongs to an outcome and a group of patients, not to a drug. In the training example the drug lowers the risk of death by the same ratio (RR 0.72). At a baseline risk of 100 per 1000 that is 28 deaths prevented and high certainty of an important benefit; at 30 per 1000 it is 8 deaths, below the threshold, and low certainty that there is little to no effect.</p><hr>' +
-    '<h2>🧱 When the capsule stops</h2>' +
-    '<ul><li>A threshold or the baseline risk is missing or was changed after the plan was fixed.</li><li>The comparison exists only as an indirect or network estimate.</li><li>The pooled estimate recomputed from the studies does not match <code>itc</code>.</li><li>The risk of bias assessment is missing or was changed.</li><li>A rater changed a judgement after seeing the disagreements, or gave no justification.</li></ul><hr>' +
-    '<h2>🔁 How it was checked</h2>' +
-    '<ul><li>98 tests, including attempts to get around the checks.</li><li>The recalculation matched two real <code>itc</code> runs. The study data in them are synthetic.</li><li>For the worked examples in the Core GRADE articles the conclusion matched the authors\' in all cases but one, which is discussed on the capsule card.</li><li>The Cloud run produced the same profile key as the local one. A set with an edited estimate was stopped.</li></ul>' +
-    '<p><strong>The capsule has not been tested on a complete published review.</strong></p><hr>' +
-    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00098">CAPS-2026-00098</a>') +
-    '<hr><h2>⚖️ What the capsule does not do</h2>' +
-    '<p>It gives no recommendations. High certainty does not mean that there is an effect: one can also be certain that there is almost none. Only direct comparisons from randomized trials are supported; network estimates, non-randomized studies and diagnostic test accuracy are not rated. The keys detect file changes but do not prove that the raters were independent, and they cannot tell an honestly chosen threshold from one picked to fit the result. Research use only.</p><hr>' +
-    '<h2>🔬 Sources</h2>' +
-    '<ul><li>📄 <a href="https://doi.org/10.1136/bmj-2024-081903">Guyatt G. et al. Core GRADE 1: overview of the Core GRADE approach. BMJ 2025;389:e081903</a></li><li>📄 <a href="https://doi.org/10.1136/bmj-2024-081904">Guyatt G. et al. Core GRADE 2: target of certainty rating and imprecision. BMJ 2025;389:e081904</a></li><li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00098">Capsule card in the OnSiteSeq Caps registry</a></li></ul>';
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_evidence_grade.svg" alt="Certainty of Evidence (Core GRADE)" style="max-height:120px;margin-bottom:1rem"><h1>Certainty of Evidence (Core GRADE)</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool assesses certainty of evidence with Core GRADE using pinned ITC and RoB 2 results. It covers five reasons for rating down and checks two experts’ judgments against prespecified rules.</p>' +
+    '<p>People assign the final certainty level. No treatment recommendations are produced. Research use only (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00098">CAPS-2026-00098</a></p>';
   ZH['/evidence-grade/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_evidence_grade.svg" alt="带阈值线的森林图，下方是四个确定性圆圈：三个计入，一个为空" style="max-height:120px;margin-bottom:1rem"><h1>证据确定性（Core GRADE）</h1>' +
-    '<p style="font-size:1.2em;opacity:.75">荟萃分析的结果有多可信：计算由胶囊完成，等级由两位评价者确定</p></div><hr>' +
-    '<h2>🧭 为什么需要它</h2>' +
-    '<p>荟萃分析给出一个数值和置信区间，但不说明这个数值有多可信。研究可能存在缺陷、彼此不一致、纳入的患者不合适，或者规模太小。GRADE 方法把这些原因归结为四个等级之一：高、中、低或极低确定性。</p>' +
-    '<p>等级常常凭感觉确定，而临床重要性的阈值往往在结果已知之后才选择。<strong>evidence.grade</strong> 在得到结果之前固定阈值，并显示按照已发表的 Core GRADE 2025 规则应得出什么结论。</p>' +
-    '<p><strong>胶囊本身不确定等级。</strong>该方法的作者提醒不要机械地套用规则。等级由两位评价者决定；如果他们偏离规则，报告会显示出来，并要求书面说明。</p><hr>' +
-    '<h2>🧬 工作流程</h2>' +
-    '<ol><li><strong>计划。</strong>结局、最小重要差异和基线风险，并注明来源。在尚无结果时，用 <code>plan_lock</code> 密钥固定计划。</li><li><strong>结果。</strong>加入 <a href="/rob2/">rob2</a> 和 <a href="/itc/">itc</a> 的输出及其密钥。胶囊根据各项研究重新计算合并估计值，并与 <code>itc</code> 核对。</li><li><strong>信号。</strong>针对五个原因（偏倚风险、不一致性、间接性、不精确性、发表偏倚），显示按规则应得出什么以及为什么。</li><li><strong>判断。</strong>两位评价者独立确定等级并写明理由。分歧由人解决：两人协商或由仲裁者决定。</li><li><strong>批准。</strong>由人对每条警告作出书面答复，证据概要用 <code>grade_lock</code> 密钥固定。</li></ol>' +
-    '<p>等级针对的是某个结局和某一类患者，而不是药物。在教学示例中，药物以相同的比例降低死亡风险（RR 0.72）。基线风险为每 1000 人 100 例时，可避免 28 例死亡，重要获益的确定性为“高”；基线风险为每 1000 人 30 例时，可避免 8 例，低于阈值，“几乎没有效应”这一结论的确定性为“低”。</p><hr>' +
-    '<h2>🧱 何时停止</h2>' +
-    '<ul><li>阈值或基线风险缺失，或在计划固定后被修改。</li><li>该比较只有间接或网络估计值。</li><li>根据各项研究重新计算的合并估计值与 <code>itc</code> 不一致。</li><li>偏倚风险评估缺失或被修改。</li><li>评价者在看到分歧后修改了自己的判断，或没有写明理由。</li></ul><hr>' +
-    '<h2>🔁 如何检验</h2>' +
-    '<ul><li>98 项测试，包括绕过检查的尝试。</li><li>重新计算的结果与两次真实的 <code>itc</code> 运行一致，其中的研究数据是合成的。</li><li>对于 Core GRADE 文章中的示例，除一例外，结论均与作者一致；该例在胶囊卡片中有说明。</li><li>Cloud 运行得到的概要密钥与本地运行相同。估计值被修改的数据集被停止。</li></ul>' +
-    '<p><strong>尚未在完整的已发表综述上检验。</strong></p><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    tbl(['平台', '可用状态'], [['<strong>OnSiteSeq Cockpit Edge</strong>', '🔴 未计划'], ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🔴 未计划'], ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00098">CAPS-2026-00098</a>']]) +
-    '<hr><h2>⚖️ 胶囊不做什么</h2>' +
-    '<p>不给出推荐意见。确定性高并不意味着存在效应：也可以确信几乎没有效应。只支持随机试验的直接比较；不评价网络估计值、非随机研究和诊断试验准确性。密钥能发现文件变化，但不能证明评价者相互独立，也无法区分如实选择的阈值与迎合结果的阈值。仅供研究使用。</p><hr>' +
-    '<h2>🔬 来源</h2>' +
-    '<ul><li>📄 <a href="https://doi.org/10.1136/bmj-2024-081903">Guyatt G. et al. Core GRADE 1: overview of the Core GRADE approach. BMJ 2025;389:e081903</a></li><li>📄 <a href="https://doi.org/10.1136/bmj-2024-081904">Guyatt G. et al. Core GRADE 2: target of certainty rating and imprecision. BMJ 2025;389:e081904</a></li><li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00098">OnSiteSeq Caps 注册表中的胶囊卡片</a></li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_evidence_grade.svg" alt="证据确定性（Core GRADE）" style="max-height:120px;margin-bottom:1rem"><h1>证据确定性（Core GRADE）</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具基于固定的 ITC 和 RoB 2 结果，使用 Core GRADE 评估证据确定性，涵盖五类降级原因，并按预设规则核对两名专家的判断。</p>' +
+    '<p>最终确定性等级由人确定，不生成治疗建议。仅供科研使用（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00098">CAPS-2026-00098</a></p>';
   /* ── rob2: verifiable risk of bias (CAPS-2026-00077) ── */
   EN['/rob2/'] =
-    '<h1>RoB 2 — verifiable risk-of-bias assessment</h1>' +
-    '<p><strong>rob2 0.1.0</strong> checks two assessors’ answers for a specific randomized-trial result, applies the 2019-08-22 IRPG algorithm, reports disagreements and weighted kappa, and locks human consensus.</p>' +
-    '<p>It does not read papers, answer signalling questions, verify quote truth, assign GRADE or decide review inclusion. Only individually randomized parallel-group trials are supported; nonrandomized, cluster and crossover designs are rejected. Research use only.</p><hr>' +
-    '<h2>Evidence and two stages</h2>' +
-    '<ul><li>Result-specific outcome, timepoint, comparison and analysis, with assignment or adherence as the effect of interest;</li>' +
-    '<li>Confirmed Y/PY/PN/N/NI/NA answers, conditional logic, source/locator/rationale and justified expert overrides;</li>' +
-    '<li>D1–D5 and overall rule traces, agreement and linearly weighted kappa.</li></ul>' +
-    '<p><strong>Check</strong> produces assessor/algorithm tables and an HTML traffic light, but no final export. <strong>Consensus</strong> requires resolved_by/resolution and produces <code>rob_for_itc.csv</code> and <code>rob_lock.json</code>. Multiple some-concerns domains require explicit justified overall reasoning; automatic escalation is forbidden.</p>' +
-    '<p><a href="/itc/">ITC 0.3.0</a> accepts the export only with an expected rob_lock and a result-to-row crosswalk covering study/trial, outcome, timepoint, comparison and estimand. A lock detects changes; it is not a signature or proof that assessments were not changed after synthesis.</p><hr>' +
-    '<h2>Availability and verification</h2>' +
-    '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00077">CAPS-2026-00077</a>, version <strong>0.1.0</strong>, cloud-amd64 verified. <strong>14/14 tests</strong> and <strong>48,946 configurations</strong> passed; the final A4H image passed repeated offline check/consensus and lock-mismatch rejection. A real Cloud check → consensus produced a valid lock.</p>' +
-    '<p>The CC BY 4.0 Zenodo 10590681 profile matched 9/9 evaluable domains and 1/1 valid overall judgement. One published input issue was preserved rather than silently repaired. Six CapsBench cases and the strict grader passed; real agent runs, independent clinical validation and VBA comparison were not performed.</p>';
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_itc.svg" alt="RoB 2 — verifiable risk-of-bias assessment" style="max-height:120px;margin-bottom:1rem"><h1>RoB 2 — verifiable risk-of-bias assessment</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool applies the RoB 2 algorithm to two experts’ answers for individually randomized parallel RCTs. It reports domains, agreement, weighted kappa and the result after human consensus.</p>' +
+    '<p>It does not answer on behalf of experts or assess GRADE. Research use only (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00077">CAPS-2026-00077</a></p>';
   ZH['/rob2/'] =
-    '<h1>RoB 2：可验证的偏倚风险评估</h1>' +
-    '<p><strong>rob2 0.1.0</strong> 检查两名评估者针对随机试验具体结果的回答，应用 2019-08-22 IRPG 算法，报告分歧和加权 kappa，并锁定人工共识。</p>' +
-    '<p>胶囊不阅读论文、不回答信号问题、不验证引文真实性、不评估 GRADE，也不决定纳入。仅支持个体随机平行对照试验；拒绝非随机、整群和交叉设计。仅供研究使用。</p><hr>' +
-    '<h2>证据与两个阶段</h2>' +
-    '<ul><li>按结果、时间点、比较和分析评估，明确 assignment 或 adherence；</li>' +
-    '<li>确认的 Y/PY/PN/N/NI/NA 回答、条件逻辑、来源/定位/理由以及有依据的评估者覆盖；</li>' +
-    '<li>D1–D5 和 overall 规则轨迹、一致性及线性加权 kappa。</li></ul>' +
-    '<p><strong>Check</strong> 输出评估者/算法表和 HTML 灯号，不输出最终导出。<strong>Consensus</strong> 要求 resolved_by/resolution，并生成 <code>rob_for_itc.csv</code> 和 <code>rob_lock.json</code>。多个 some_concerns 需要明确且有理由的 overall 判断，不自动升级。</p>' +
-    '<p><a href="/itc/">ITC 0.3.0</a> 仅在提供预期 rob_lock 和逐行结果映射时接受导出，并核对 study/trial、结局、时间、比较和 estimand。锁用于发现变化，不是签名，也不证明合成后未修改评估。</p><hr>' +
-    '<h2>可用性与验证</h2>' +
-    '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00077">CAPS-2026-00077</a>，版本 <strong>0.1.0</strong>，cloud-amd64 已验证。<strong>14/14 测试</strong>和<strong>48,946 种配置</strong>通过；最终 A4H 镜像通过重复离线 check/consensus 和 lock 不匹配拒绝。真实 Cloud check → consensus 生成有效锁。</p>' +
-    '<p>CC BY 4.0 Zenodo 10590681 配置匹配 9/9 可评估域和 1/1 有效 overall。一个已发表输入问题被保留而非静默修复。六个 CapsBench 案例和严格评分器通过；未进行真实代理运行、独立临床验证或 VBA 比较。</p>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_itc.svg" alt="RoB 2：可验证的偏倚风险评估" style="max-height:120px;margin-bottom:1rem"><h1>RoB 2：可验证的偏倚风险评估</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具将 RoB 2 算法应用于两名专家对个体随机平行 RCT 的回答，报告各领域、一致性、加权 kappa 和人工共识后的结果。</p>' +
+    '<p>不代替专家作答，也不评估 GRADE。仅供科研使用（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00077">CAPS-2026-00077</a></p>';
   /* ── rct.extract: verifiable RCT extraction (CAPS-2026-00078) ── */
   EN['/rct-extract/'] =
-    '<h1>rct.extract — verifiable RCT data extraction</h1>' +
-    '<p><strong>rct.extract 0.1.0</strong> compares two independent extractors, checks source-backed aggregate RCT values and, after human consensus, exports ITC 0.3.0 files and result mappings for RoB 2.</p>' +
-    '<p>It does not automatically parse PDFs, screen publications, assess RoB/GRADE, verify quote truth or pool effects. Only confirmed randomized parallel-trial rows enter assessment. Research use only.</p><hr>' +
-    '<h2>Checks and lock</h2><ul><li>Contrast HR/OR/RR/IRR/MD/RD/SMD and binary/continuous arm data;</li>' +
-    '<li>CI arithmetic on log/linear scales, HR direction, events/n, mean/SD, multiarm completeness and duplicate populations;</li>' +
-    '<li>Two-extractor differences, complete resolved_by/resolution consensus and extract_lock.</li></ul>' +
-    '<p>Consensus exports <code>studies.csv</code>, <code>study_characteristics.csv</code>, <code>data_dictionary.yaml</code> and <code>result_map.csv</code>. ITC still requires its own analysis plan and human data approval. A lock detects changes, not clinical correctness or post-synthesis revision.</p>' +
-    '<h2>Availability and verification</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00078">CAPS-2026-00078</a>, version <strong>0.1.0</strong>, cloud-amd64 verified. 12 tests, repeated offline runs and 8/8 published Souto Filho PFS/OS rows passed. This is not independent clinical validation of extraction.</p>';
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_itc.svg" alt="rct.extract — verifiable RCT data extraction" style="max-height:120px;margin-bottom:1rem"><h1>rct.extract — verifiable RCT data extraction</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool compares two independent extractions of RCT results and checks confidence intervals, HRs, events, group sizes and multi-arm studies. Human consensus produces ITC files and a result map.</p>' +
+    '<p>It does not parse PDFs or perform screening, RoB/GRADE assessment or meta-analysis. Research use only (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00078">CAPS-2026-00078</a></p>';
   ZH['/rct-extract/'] =
-    '<h1>rct.extract：可验证的随机试验数据提取</h1>' +
-    '<p><strong>rct.extract 0.1.0</strong> 比较两名独立提取者，检查带来源的随机试验汇总值，并在人工共识后导出 ITC 0.3.0 文件及 RoB 2 结果映射。</p>' +
-    '<p>不自动解析 PDF，不筛选文献、不评估 RoB/GRADE、不验证引文真实性，也不合并效应。仅人工确认的随机平行试验记录进入评估。仅供研究使用。</p><hr>' +
-    '<h2>检查与锁定</h2><ul><li>比较型 HR/OR/RR/IRR/MD/RD/SMD 及二分类/连续型组数据；</li>' +
-    '<li>对数/线性尺度 CI、HR 方向、events/n、mean/SD、多臂完整性和重复人群；</li>' +
-    '<li>两名提取者差异、完整 resolved_by/resolution 共识和 extract_lock。</li></ul>' +
-    '<p>共识导出 studies.csv、study_characteristics.csv、data_dictionary.yaml 和 result_map.csv。ITC 仍需自己的分析计划和人工数据批准。锁用于发现变化，不证明临床正确性或合成后未修改。</p>' +
-    '<h2>可用性与验证</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00078">CAPS-2026-00078</a>，版本 <strong>0.1.0</strong>，cloud-amd64 已验证。12 项测试、重复离线运行及 8/8 已发表 Souto Filho PFS/OS 行通过。这不是独立临床提取验证。</p>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_itc.svg" alt="rct.extract：可验证的随机试验数据提取" style="max-height:120px;margin-bottom:1rem"><h1>rct.extract：可验证的随机试验数据提取</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具比较两名研究者独立提取的 RCT 结果，核对置信区间、HR、事件数、组样本量和多臂研究，并在人工共识后生成 ITC 文件和结果映射。</p>' +
+    '<p>不自动解析 PDF，也不执行筛选、RoB/GRADE 评估或荟萃分析。仅供科研使用（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00078">CAPS-2026-00078</a></p>';
   /* ── RWE-ATT: external control arm (CAPS-2026-00096) ── */
   EN['/rwe-iptw/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_rwe.svg" alt="External control arm, IPTW-ATT" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>Comparison with an External Control Arm (RWE-ATT)</h1>' +
-    '<p style="font-size:1.2em;color:#555">A single-arm trial versus real-world therapy on individual patient data — with the design checked before anyone sees the outcomes</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>New drugs are increasingly approved on single-arm trials and compared with an external control arm: real-world patients treated with physician\'s choice of therapy. Moreau et al. (Adv Ther, 2024) did exactly this, comparing teclistamab from MajesTEC-1 with the LocoMMotion and MoMMent cohorts in triple-class exposed multiple myeloma.</p>' +
-    '<p>The method is inverse probability of treatment weighting (IPTW) with the ATT estimand: the external control is reweighted so that its measured baseline characteristics resemble the treated patients. Its weak point is researcher freedom: covariates, eligibility criteria and weight trimming are easy to tune once outcomes are visible. The capsule closes that freedom.</p><hr>' +
-    '<h2>🧬 How the capsule works</h2>' +
-    '<ul><li><strong>📥 Input:</strong> <code>ipd.csv</code> — one row per patient (baseline characteristics, eligibility criteria, dates, response, PFS, OS, DOR), a data dictionary and, optionally, a custom analysis plan.</li>' +
-    '<li><strong>Stage 1 — design.</strong> Eligibility per the protocol, propensity score, ATT weights, effective sample size of the control, overlap and covariate balance (SMD before and after weighting). <strong>Outcomes are not compared at this stage and do not appear in the results</strong>; the capsule only checks their integrity. The design is approved by a human, not by the agent.</li>' +
-    '<li><strong>Stage 2 — outcomes</strong>, only with the key of the approved design: response rates (RR, OR), weighted Kaplan–Meier curves, medians, HR, proportional-hazards check. If data or plan changed after approval, the key does not match and outcomes are not computed.</li>' +
-    '<li><strong>📤 Output:</strong> <code>summary.json</code> for the AI agent (flags, questions for the human, estimates) and a research-use-only (RUO) HTML report: propensity score histograms, balance plot, survival curves. The results contain no patient IDs.</li></ul><hr>' +
-    '<h2>🛑 When the capsule stops</h2>' +
-    tbl(['Situation', 'Flag'], [
-      ['Only published aggregates, no individual patient data', '<code>IPD_REQUIRED</code>'],
-      ['Some treated patients have no similar patients in the external control', '<code>NO_OVERLAP</code>'],
-      ['One control patient carries more than 10% of the total weight', '<code>EXTREME_WEIGHTS</code>'],
-      ['Effective size of the control is too small', '<code>ESS_TOO_LOW</code>'],
-      ['|SMD| &gt; 0.2 remains after weighting', '<code>BALANCE_NOT_ACHIEVED</code>'],
-      ['Missing data, ambiguous eligibility, broken date order', '<code>MISSINGNESS_HIGH</code>, <code>COHORT_DEFINITION_AMBIGUOUS</code>, <code>INDEX_DATE_INVALID</code>']
-    ]) +
-    '<p>Warnings do not stop the analysis but mark the estimate. For example, an RR above 100 for complete response with single events in the control is reported as an unstable estimate, not as a measured effect.</p><hr>' +
-    '<h2>🔁 Reproducibility</h2>' +
-    '<ul><li>The method is validated on synthetic data with known truth: on a dataset 8 times larger than the paper, the bias of the ATT estimate does not exceed 0.066 on the log scale, versus 0.08–0.21 for the unweighted comparison. Each of seven planted problems raises its own flag.</li>' +
-    '<li>The Moreau et al. 2024 protocol profile is pinned in the capsule together with the published values. Comparison with them is enabled when the original individual trial data are supplied; without them the capsule states plainly that the paper is not reproduced.</li>' +
-    '<li>The image is pinned by digest. A repeated offline run gives a byte-identical result, including on another machine.</li>' +
-    '<li>The current version is 0.1.1. In 0.1.0 (CAPS-2026-00046) outcomes and patient IDs ended up in a service folder of the results; the calculations are the same in both versions, but a design approved in 0.1.0 must be approved again.</li></ul><hr>' +
-    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00096">CAPS-2026-00096</a>') + '<hr>' +
-    '<h2>⚖️ What the capsule does not prove</h2>' +
-    '<p>Weighting balances only measured characteristics. Unmeasured confounding, differences in response assessment (independent trial committee versus real-world committee) and different observation periods remain. Successful reproduction does not make the comparison randomised. The capsule is a research-use-only (RUO) tool and gives no treatment recommendations.</p><hr>' +
-    '<h2>🔬 Key sources</h2>' +
-    '<ul><li>📄 <a href="https://doi.org/10.1007/s12325-023-02738-0">Moreau P et al. Comparative Effectiveness of Teclistamab Versus Real-World Physician\'s Choice of Therapy in LocoMMotion and MoMMent. Adv Ther. 2024;41(2):696–715</a></li>' +
-    '<li>📄 <a href="https://doi.org/10.1080/00273171.2011.568786">Austin PC. An Introduction to Propensity Score Methods for Reducing the Effects of Confounding in Observational Studies. Multivariate Behav Res. 2011</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00096">Capsule card in the OnSiteSeq Caps registry</a></li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_rwe.svg" alt="Comparison with an External Control Arm (RWE-ATT)" style="max-height:120px;margin-bottom:1rem"><h1>Comparison with an External Control Arm (RWE-ATT)</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool compares a single-arm study with an external control group using individual data, propensity scores, ATT IPTW weights, overlap, ESS and covariate balance before calculating prespecified outcomes.</p>' +
+    '<p>A person approves the design before outcomes are viewed. Poor overlap, low ESS or imbalance stops the analysis. This is not a treatment recommendation (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00096">CAPS-2026-00096</a></p>';
   /* ── ITC: meta-analysis and indirect comparisons (CAPS-2026-00076) ── */
   EN['/itc/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_itc.svg" alt="Evidence network: indirect comparison through a common comparator" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>Meta-Analysis and Indirect Comparisons (ITC)</h1>' +
-    '<p style="font-size:1.2em;color:#555">Evidence synthesis from published data for health technology assessment — the data set is approved before the pooled estimate is visible</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>A new drug rarely has a head-to-head comparison with its competitor. Dossiers for reimbursement lists and clinical guidelines build the comparison differently: trials are pooled by meta-analysis, and the missing comparison is obtained through a common comparator (the Bucher method) or through a network of trials (network meta-analysis). The weak point is the data set: which trials, which time point, which population. It is easy to tune once the result is visible. The capsule fixes the data set before pooling.</p><hr>' +
-    '<h2>🧬 How the capsule works</h2>' +
-    '<ul><li><strong>📥 Input:</strong> a table of trials from publications — by arm (events, sample size, means) or by comparison (HR, OR with CI). <strong>Every row carries a reference to its place in the paper.</strong> Plus trial characteristics and an analysis plan.</li>' +
-    '<li><strong>Stage 1 — data check.</strong> A source for every row, arithmetic, one trial in two publications, a flipped HR, medians instead of means, network connectivity, transitivity across declared effect modifiers. No pooling. The data set is approved by a human.</li>' +
-    '<li><strong>Stage 2 — pooling</strong>, only with the key of the approved data: pairwise meta-analysis (REML, Hartung–Knapp–Sidik–Jonkman, prediction interval), Bucher and network meta-analysis (t-distribution CIs, inconsistency checks, P-scores).</li>' +
-    '<li><strong>📤 Output:</strong> <code>summary.json</code> for the AI agent and a research-use-only (RUO) HTML report: network graph, transitivity, estimates, rankings.</li></ul>' +
-    '<p>If direct and indirect estimates contradict each other, the capsule does not present the network estimate as the answer: it shows both separately and asks the human.</p><hr>' +
-    '<h2>🔁 How it is validated</h2>' +
-    '<ul><li><strong>Primary source:</strong> published estimates and P-scores of the Senn2013 (diabetes) and Linde2015 (depression) networks from Rücker and Schwarzer 2015 — 38 matches out of 38.</li>' +
-    '<li><strong>Independent implementation:</strong> the pairwise meta-analysis matches the metafor package to 1e-4.</li>' +
-    '<li><strong>Synthetic data with known truth:</strong> 12 planted data errors each raise their own flag. Across 600 networks the network meta-analysis CIs cover the truth in 94–98% of cases at a nominal 95%: for this the capsule builds them on the t-distribution — classical intervals covered only 90%.</li></ul><hr>' +
-    '<h2>Published-study profiles — 0.2.0</h2>' +
-    '<p>Profiles <code>souto-filho-2025-pfs</code> and <code>souto-filho-2025-os</code> reproduce the aggregate network analysis in Souto Filho et al., Blood Cancer Journal 2025;15:212. League-table and P-score checks: <strong>PFS 15/15 within tolerance; OS 12/15 plus three explicitly explained discrepancies between the paper’s tables.</strong> The profiles use classical CIs to match the publication; t-distribution CIs remain the default for custom analyses.</p>' +
-    '<p>Numerical reproduction does not prove transitivity or reproduce the paper’s reconstructed patient-level analysis. Seven CapsBench episodes are prepared; actual agent runs have not yet been performed. Different controls, including mixed DPd/PVd, are not automatically merged: disconnected comparisons are not estimated.</p><hr>' +
-    '<h2>RoB 2 lock and crosswalk — 0.3.0</h2><p>ITC accepts <code>rob_for_itc.csv</code> only with the expected rob_lock and a result-to-row crosswalk. It recomputes the lock and export hash and checks study/trial, outcome, timepoint, comparison and estimand. Changed or incomplete mappings block pooling. Prespecified <code>low_rob_only</code> retains confirmed low-risk studies; this does not prove the underlying expert answers.</p><hr>' +
-    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00076">CAPS-2026-00076</a>') + '<hr>' +
-    '<h2>⚖️ What the capsule does not do</h2>' +
-    '<p>It does not search for or select trials, does not assess risk of bias or certainty of evidence, and does not run Bayesian network meta-analysis. The capsule shows transitivity but does not prove it. A ranking does not mean superiority. Research use only (RUO), not a treatment recommendation.</p><hr>' +
-    '<h2>🔬 Key sources</h2>' +
-    '<ul><li>📄 <a href="https://doi.org/10.1186/s12874-015-0060-8">Rücker G, Schwarzer G. Ranking treatments in frequentist network meta-analysis works without resampling methods. BMC Med Res Methodol. 2015;15:58</a></li>' +
-    '<li>📄 <a href="https://doi.org/10.1016/s0895-4356(97)00049-8">Bucher HC et al. The results of direct and indirect treatment comparisons in meta-analysis of randomized controlled trials. J Clin Epidemiol. 1997;50(6):683–691</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00076">Capsule card in the OnSiteSeq Caps registry</a></li>' +
-    '<li>📄 <a href="/rwe-iptw/">Comparison with an external control arm (RWE-ATT) — sibling capsule in this section</a></li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_itc.svg" alt="Meta-Analysis and Indirect Comparisons (ITC)" style="max-height:120px;margin-bottom:1rem"><h1>Meta-Analysis and Indirect Comparisons (ITC)</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool performs pairwise meta-analysis, Bucher indirect comparison and network meta-analysis using published aggregates. It checks sources, duplicates, HR direction, network connectivity and consistency.</p>' +
+    '<p>A person approves the dataset before pooling. Transitivity and inconsistency remain explicit limitations. Research use only (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00076">CAPS-2026-00076</a></p>';
   /* ── Diagnostic test accuracy meta-analysis (CAPS-2026-00080) ── */
   EN['/diagnostic-accuracy/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_diagnostic_accuracy.svg" alt="ROC space: studies, the HSROC curve and the summary point with its confidence region" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>Diagnostic Test Accuracy Meta-Analysis</h1>' +
-    '<p style="font-size:1.2em;color:#555">Pooled sensitivity and specificity from 2×2 tables of several studies — the plan is approved before any accuracy estimate is visible</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>Decisions to adopt a test and health technology assessments rely on pooled accuracy from a systematic review. What gets tuned most often in such reviews is the threshold, the set of studies and the model. Different thresholds are pooled into one point, “inconvenient” studies with zero cells are dropped, the model is simplified when the prediction region looks too wide. PPV is computed from the share of diseased participants in case–control studies, although the design fixed that share. The capsule fixes the plan before computing and does not let it change after the results.</p><hr>' +
-    '<h2>🧬 How the capsule works</h2>' +
-    '<ul><li><strong>📥 Input:</strong> 2×2 tables from studies of one index test against one reference standard (TP, FP, FN, TN, threshold, design, QUADAS-2 rating), a data dictionary defining each cell, and an analysis plan: a summary point for a common threshold or a curve for differing ones, the model simplification ladder, prevalence scenarios with a source.</li>' +
-    '<li><strong>Stage 1 — check.</strong> Input, plan and dictionary; the evidence base: thresholds, designs, zero cells, risk of bias. No accuracy estimates. A human approves the plan and data.</li>' +
-    '<li><strong>Stage 2 — computation</strong>, only with the key of the approved data: the Reitsma / Chu–Cole bivariate model (lme4), a prespecified simplification ladder, a summary point with confidence and prediction regions or an HSROC curve, LR+, LR−, DOR. PPV/NPV only for prevalences from the plan.</li>' +
-    '<li><strong>📤 Output:</strong> <code>summary.json</code> for the AI agent, per-study accuracy with Clopper–Pearson intervals, and a research-use-only (RUO) HTML report.</li></ul>' +
-    '<p>Different thresholds are never pooled into one point. Studies with zero cells are not removed. A wide prediction region is a finding, not a reason to change the model. If the dictionary describes FP and FN the other way round, the analysis stops before any estimate.</p><hr>' +
-    '<h2>🔁 How it is validated</h2>' +
-    '<ul><li><strong>Independent implementation:</strong> exact marginal likelihood with adaptive Gauss–Hermite quadrature (Python) — 266 of 266 checks of a protocol fixed before the comparison.</li>' +
-    '<li><strong>Published meta-analyses:</strong> four open data sets (lymphangiography, MRI and CT in cervical cancer; telomerase in bladder cancer) against the published GLMM — 58 of 60 checks. Pooled Se/Sp match the published values. Two log-likelihood maxima differ by 0.007–0.009 with a tolerance of 0.006; the tolerance was not changed.</li>' +
-    '<li><strong>Simulation under a protocol fixed in advance:</strong> 56,000 replicates, 14 conditions, 4 to 20 studies. Confidence intervals with the Hartung–Knapp adjustment passed 27 of 28 checks (coverage 94.1–99.5%). The only failure is high heterogeneity with 20 studies, specificity 94.1%. So with 20 studies or fewer the intervals keep the <code>SMALL_K_CI_UNDERCOVERAGE</code> warning. The first version with ordinary Wald intervals failed the criterion (85.5–93.4%) and was not published.</li></ul><hr>' +
-    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00080">CAPS-2026-00080</a>') + '<hr>' +
-    '<h2>⚖️ What the capsule does not do</h2>' +
-    '<p>It does not extract 2×2 tables from papers or assess risk of bias — a human does that. It does not compare tests, run meta-regression, handle several thresholds from one study or an imperfect reference standard, or test for publication bias. It never picks a threshold, model or set of studies from the results and never substitutes a “typical” prevalence. Synthesis does not correct bias in primary studies. Research use only (RUO), not a recommendation to use the test and not a substitute for clinical judgement.</p><hr>' +
-    '<h2>🔬 Key sources</h2>' +
-    '<ul><li>📄 <a href="https://doi.org/10.1016/j.jclinepi.2005.02.022">Reitsma JB et al. Bivariate analysis of sensitivity and specificity produces informative summary measures in diagnostic reviews. J Clin Epidemiol. 2005;58:982–990</a></li>' +
-    '<li>📄 <a href="https://doi.org/10.1016/j.jclinepi.2006.06.011">Chu H, Cole SR. Bivariate meta-analysis of sensitivity and specificity with sparse data: a generalized linear mixed model approach. J Clin Epidemiol. 2006;59:1331–1332</a></li>' +
-    '<li>📄 <a href="https://doi.org/10.1093/biostatistics/kxl004">Harbord RM et al. A unification of models for meta-analysis of diagnostic accuracy studies. Biostatistics. 2007;8:239–251</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00080">Capsule card in the OnSiteSeq Caps registry</a></li>' +
-    '<li>📄 <a href="/itc/">Meta-analysis and indirect comparisons (ITC)</a> — sibling capsule in this section</li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_diagnostic_accuracy.svg" alt="Diagnostic Test Accuracy Meta-Analysis" style="max-height:120px;margin-bottom:1rem"><h1>Diagnostic Test Accuracy Meta-Analysis</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool combines 2×2 tables from studies of one diagnostic test in a bivariate model. It reports pooled sensitivity and specificity or HSROC, prediction intervals, likelihood ratios and DOR.</p>' +
+    '<p>The plan and data are approved before estimation. PPV and NPV require a declared prevalence. Results do not replace clinical decisions (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00080">CAPS-2026-00080</a></p>';
   /* ── mechanism.chain: a mechanistic claim, link by link (CAPS-2026-00132) ── */
   EN['/mechanism-chain/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_mechanism_chain.svg" alt="A chain of three nodes in which the second link is drawn thin and broken — the weakest link sets the strength of the whole chain; a dashed arc returns to the first node, closing a loop" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>A Mechanistic Claim, Link by Link</h1>' +
-    '<p style="font-size:1.2em;color:#555">A chain is no stronger than its weakest link; necessity and sufficiency are incomparable, and a mixture of them supports association only</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>A mechanistic claim is almost always a chain: A acts on B, B on C, C on D. Each link rests on its own experiment of its own strength — yet in a retelling, a review or a grant application the chain collapses into a single arrow, &laquo;A causes D&raquo;. The capsule does not let it collapse: it appraises the claim link by link and names the one that carries the whole construction.</p>' +
-    '<p><strong>The governing rule: necessity and sufficiency are not two heights on one scale.</strong> Showing that removing the cause abolishes the effect, and showing that supplying the cause produces it, are different findings, and neither follows from the other. A chain whose A→B link was shown only by knockout and whose B→C link only by stimulation therefore supports neither &laquo;A is necessary for C&raquo; nor &laquo;A is sufficient for C&raquo;: along its whole length it carries <strong>association</strong> only, however impeccable both experiments are.</p><hr>' +
-    '<h2>🧬 How the capsule works</h2>' +
-    '<ul><li><strong>📥 Input:</strong> <code>chain.json</code> — nodes with their species and model, links with a direction (<code>increases</code> or <code>decreases</code>) and a list of experiments. Two profiles: an open chain (<code>mechanism-chain-input/1</code>, or <code>mechanism-chain-input/2</code>, in which every experiment declares its own system) and a loop (<code>mechanism-loop-input/1</code>). An approved campaign protocol, <code>review_plan.lock.json</code>, may be placed alongside.</li>' +
-    '<li><strong>The route is declared, not inferred.</strong> When more than one relation leaves a node, a step of the mechanism cannot be told apart from a claim that jumps over it — and guessing would settle the very question the capsule exists for.</li>' +
-    '<li><strong>An experiment is described as a pair</strong> of what was done and what came out: removal of the cause with the effect abolished gives <code>necessary</code>, supply of the cause with the effect produced gives <code>sufficient</code>, observation gives <code>associated</code>. A mismatched pair is rejected: &laquo;we removed the cause and the effect appeared&raquo; is not an outcome of removal.</li>' +
-    '<li><strong>📤 Output:</strong> <code>summary.json</code> for the AI agent (profile, chain strength, composition of directions, weakest links, species gaps, flags and limitations), <code>links.json</code> with the appraisal of every link and, separately, of claims that jump across the chain, and an HTML report.</li></ul>' +
-    '<p>A direction is mandatory in both profiles: a chain of proved steps that ends in inhibition does not support what its first step hints at.</p><hr>' +
-    '<h2>🔁 A loop: three questions, not one</h2>' +
-    '<ol><li><strong>Does each link hold.</strong> The same appraisal as for a chain.</li>' +
-    '<li><strong>Which way the loop adds up.</strong> It is decided by the <strong>parity</strong> of inhibiting steps, not by the majority: one inhibiting step flips the whole loop from self-reinforcing to self-limiting, however many reinforcing steps surround it; two cancel each other.</li>' +
-    '<li><strong>Whether it actually amplifies — and that does not follow from the first two.</strong> A loop whose every link is proved both ways and whose sign adds up to reinforcement still settles at a finite level if the gain around the circle is below one. That is a quantitative claim and needs evidence of its own: interrupting the loop, restoring it, or estimating the gain.</li></ol>' +
-    '<p>The third refusal is what the profile exists for. Every link proved, the sign reinforcing, no evidence of amplification — the verdict is <code>self_reinforcing_established: false</code> with the reason stated.</p><hr>' +
-    '<h2>🧫 One link, several systems</h2>' +
-    '<p>A link is not always shown by experiments from one place. A removal may have been done in human cell lines and a supply in a mouse. Pool them and the link is handed the top label of the lattice — the very collapse the capsule was written to stop, one level below the chain: neither experiment speaks about the other\u2019s system, and between them they establish no arrow in either.</p>' +
-    '<p>The rule has two steps, and the second is the point. <strong>Within</strong> a system the join is taken: two perturbations in one system do show the link both ways. <strong>Across</strong> systems the join is taken only when a single system already reaches it; otherwise the systems are held to what they agree on.</p>' +
-    '<table><thead><tr><th>What is declared</th><th>What the link carries</th></tr></thead><tbody>' +
-    '<tr><td>Removal in human cells, supply in a mouse</td><td>Association, with the reason named</td></tr>' +
-    '<tr><td>Both perturbations in human cells, an observation in a mouse</td><td>The top label: one system reached it on its own</td></tr>' +
-    '<tr><td>Removal in human cells, a null result in a mouse</td><td>Necessity: a failed experiment elsewhere is not a refutation</td></tr>' +
-    '<tr><td>No system declared at all</td><td>The label is still given, but the run says the question was never asked and waits for a decision</td></tr>' +
-    '</tbody></table>' +
-    '<p>That last row is what the capsule will not do: <strong>guess</strong>. Where the input does not carry the system of each experiment, it does not answer the question silently on the user\u2019s behalf. The same rule governs the evidence of amplification in the loop profile: interrupting a loop in one organism and reconstituting it in another are no more a pair.</p>' +
-    '<p>This was found by <strong>a run on real literature, not by reading the code</strong>: one link carried necessity from human cell lines and sufficiency from a mouse, and the capsule gave it the top label with not a single flag.</p><hr>' +
-    '<h2>📜 Is this the chain that was approved</h2>' +
-    '<p>Appraising a chain link by link is not enough when the route and the admissible evidence were chosen by someone who had already read the papers. The capsule can therefore hold a chain to the <strong>campaign protocol</strong> that <a href="/review-plan/">review.plan</a> fixes by hash <strong>before the first piece of evidence is read</strong>. The lock file goes into the same input directory, and the capsule checks that this is that very construction: the route fingerprint recomputed from the block, the claim, the route, the nodes and their species, the identity of every link together with its ends, relation, direction and kind, every evidence record against the pairs its own link admits, necessity and sufficiency from one system where the protocol demands it, and the composed direction against the one the campaign predicted.</p>' +
-    '<p><strong>Any disagreement refuses the input rather than annotating a verdict.</strong> A chain that is not the approved one has not been appraised under any protocol, and a verdict with a note attached would still read as a protocol-bound verdict. With no protocol the appraisal runs, but it is flagged <code>NO_APPROVED_PROTOCOL</code> and asks a human to decide.</p>' +
-    '<p><strong>What this does not give.</strong> Conformance establishes that this is the approved chain, <strong>not when its evidence was read</strong>. A protocol written after the abstracts, approved, and then matched by a conforming chain passes every check here; neither the order of the runs nor the timestamps in the lock refute that. The loop profile cannot be held to a protocol at all: review.plan declares an open route, not a cycle.</p><hr>' +
-    '<h2>🧱 What the capsule refuses to do</h2>' +
-    '<ul><li><strong>Build a chain out of its ends.</strong> A relation that jumps over nodes is reported as a <strong>separate</strong> claim and does not lift the strength of the chain — not even when proved both ways.</li>' +
-    '<li><strong>Cross between species for free.</strong> A change of species inside the route without an explicit cross-species transfer link stops the appraisal and asks a human to decide.</li>' +
-    '<li><strong>Repair a chain by strengthening strong links.</strong> Checked by a test: bringing every other link to the maximum does not change the verdict.</li>' +
-    '<li><strong>Shorten the route quietly.</strong> A missing step, two relations for one step, a relation against the direction and a relation outside the route are all rejected.</li>' +
-    '<li><strong>Take a chain nobody approved for one checked against a protocol.</strong> Without the lock file the appraisal runs, but it is flagged <code>NO_APPROVED_PROTOCOL</code>: the route and the admissible evidence were chosen by whoever assembled the input, possibly after reading it.</li>' +
-    '<li><strong>Treat an empty chain as a complete one.</strong> The lattice would give the top element for an empty minimum; here &laquo;unsupported&raquo; was chosen deliberately.</li></ul><hr>' +
-    '<h2>🔬 How it is validated</h2>' +
-    '<ul><li><strong>The algebra is proved</strong>, not asserted: the <code>chaincore</code> package in Lean 4 (no mathlib, axioms audited at build time, not one <code>sorry</code>). Link strength is a partial order; necessity and sufficiency are incomparable both ways; their meet is exactly association; a chain is no stronger than any of its links; the sign of a loop is the parity of its inhibiting steps.</li>' +
-    '<li><strong>The engine does not take the algebra on trust:</strong> it passes the labels to a binary built from the proved definition and <strong>refuses on any disagreement</strong>. The cross-check is exhaustive — 156 chains up to length 3, 127 loops up to length 6 and 937 links — every set of experiments one system can report and every combination up to four systems — not a handful of examples.</li>' +
-    '<li><strong>Acceptance inside the image, without network:</strong> SHA-256 of the whole context re-checked, the proved binary started, the exhaustive cross-check and 80 tests with no skips; the finished image was run twice with a byte-identical <code>summary.json</code>. Both halves of the protocol check are exercised in the finished image as well: a conforming chain passes and records the protocol, while the same chain with its last route step removed — internally sound on its own — is refused.</li>' +
-    '<li><strong>An end-to-end cloud run</strong> was performed separately from acceptance and verified from <code>summary.json</code>. It checks a synthetic example, not the science of any mechanism.</li>' +
-    '<li><strong>There is no external numeric reference and there cannot be one:</strong> nobody publishes &laquo;chain strength&raquo;. The validation consists of the proof of the algebra, the exhaustive cross-check of the engine against the proved core, and deliberately wrong controls.</li></ul><hr>' +
-    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00132">CAPS-2026-00132</a>') + '<hr>' +
-    '<h2>⚖️ What the capsule does not do</h2>' +
-    '<p>The verdict applies to the <strong>declared labels</strong>. How well the experiment was done, how honest the label is, whether the analysis is right and whether the source is trustworthy are all outside the capsule: it does not replace expert appraisal of the work. A supported chain <strong>does not prove that the declared route is the path biology takes</strong> — the effect may travel a parallel road, and transitive composition assumes the declared route without excluding others. The capsule does not read papers or extract links from text: a human assembles the input. The loop profile appraises one cycle; a chord across the loop is reported separately. It draws no conclusion about treatment, dose, efficacy or safety, and it does not analyse sequences, coordinates, CDS or markers, so it is no substitute for RefCheck. Research use only (RUO).</p><hr>' +
-    '<h2>🔬 Key sources</h2>' +
-    '<ul><li>📄 <a href="https://lean-lang.org/">Lean 4 — the language and proof assistant the <code>chaincore</code> kernel is written in</a></li>' +
-    '<li>📄 <a href="https://doi.org/10.1177/003591576505800503">Hill AB. The environment and disease: association or causation? Proc R Soc Med. 1965;58:295–300</a> — the classic statement of the question</li>' +
-    '<li>📄 <a href="https://doi.org/10.1126/science.aed1271">Yang X et al. Science. 2026;394(6829)</a> — the published claim whose shape the demonstration example follows (we have not read the text; the labels are illustrative)</li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00132">Capsule card in the OnSiteSeq Caps registry</a></li>' +
-    '<li>📄 <a href="/target-evidence/">Drug-target evidence matrix</a> and <a href="/pk-nca/">non-compartmental pharmacokinetic analysis</a> — sibling capsules in this section</li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_mechanism_chain.svg" alt="A Mechanistic Claim, Link by Link" style="max-height:120px;margin-bottom:1rem"><h1>A Mechanistic Claim, Link by Link</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool appraises a mechanistic claim link by link and system by system. It tracks the weakest link, separates necessity from sufficiency and assesses loop direction and amplification evidence separately.</p>' +
+    '<p>The claim algebra does not verify experimental quality or the true biological route. Research use only (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00132">CAPS-2026-00132</a></p>';
   /* ── target.structure: a declared residue position against the deposited structure (CAPS-2026-00130) ── */
   EN['/target-structure/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_target_structure.svg" alt="A chain of five residues with three rows of numbers beneath it: polymer 1-5; author -1, 0, 1, 3, 4 with the two missing; reference dash, 1, 2, 3, 4; the two leftmost residues hollow — declared and not modelled" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>A Declared Residue Position Against the Deposited Structure</h1>' +
-    '<p style="font-size:1.2em;color:#555">The same atoms, a different declared reference — and the differences go from four to ten</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>&laquo;Mutation G12D in structure 7RPZ&raquo; sounds like a checkable claim. But <strong>a residue position is not one number</strong>. A PDB entry carries three at once: the position in the polymer sequence, the author numbering the depositors chose, and the position in the reference sequence they tied their construct to. On real entries the three disagree.</p>' +
-    '<p>Here are two KRAS entries describing almost the same construct incompatibly:</p>' +
-    tbl(['', '7RPZ (KRAS G12D + MRTX-1133)', '8AZV (KRAS + BI-2865)'], [
-      ['Author number 1', 'threonine', 'methionine'],
-      ['Author number 2', '<strong>does not exist</strong>: THR 1 is followed by GLU 3', 'threonine'],
-      ['Declared reference', '<code>P01116-2</code> (isoform 2B)', '<code>P01116</code> (canonical 2A)'],
-      ['Deliberate cysteine substitutions', 'called <code>conflict</code>', 'C118S called <code>engineered mutation</code>'],
-      ['Not modelled', 'the tag and the initial methionine', 'the last two residues']
-    ]) +
-    '<p>The consequences are unpleasant. A position recomputed &laquo;by an offset&raquo; lands on <strong>the wrong residue</strong> in 7RPZ: the hole in the author numbering means no single offset exists — that is a theorem here, not an observation. And the number of differences from the reference turns out to be a property not of the structure but of <strong>the choice of isoform</strong>:</p>' +
-    tbl(['Structure', 'Against isoform 2B (<code>P01116-2</code>)', 'Against isoform 2A (<code>P01116-1</code>, canonical)'], [
-      ['7RPZ (declares 2B)', '<strong>4</strong> differences', '<strong>10</strong> differences'],
-      ['8AZV (declares 2A)', '<strong>1</strong> difference', '<strong>3</strong> differences']
-    ]) +
-    '<p>Nobody declared the six extra differences of 7RPZ. They appear from one change of reference, <strong>without a single coordinate changing</strong>. And agreement at the &laquo;key&raquo; position cannot catch it: isoforms 2A and 2B are identical through position 150, so agreement at position 12 says nothing about whether the right reference was taken.</p><hr>' +
-    '<h2>🧬 How the capsule works</h2>' +
-    '<ul><li><strong>📥 Input:</strong> one JSON document, an mmCIF structure file and a FASTA reference. The document declares the PDB entry and the chain, the reference accession <strong>together with its isoform suffix</strong>, the SHA-256 of both files, and — for every claim — <strong>which numbering</strong> the position is written in. Not declared means refusal, not a guess.</li>' +
-    '<li><strong>The correspondence is the depositor&rsquo;s, not computed.</strong> The capsule reads <code>_struct_ref</code>, <code>_struct_ref_seq</code>, <code>_struct_ref_seq_dif</code> and <code>_pdbx_poly_seq_scheme</code> and builds the chain from those alone. No alignment is computed at all; rows the deposition assigned to no reference position are listed separately rather than attributed to one by guesswork.</li>' +
-    '<li><strong>Four verdicts instead of two.</strong> <code>SUPPORTED</code> — confirmed by the deposition and modelled. <code>CONTRADICTED</code> — the deposition says otherwise. <code>UNMODELLED</code> — the residue is declared and has no coordinates: exactly true of the initial methionine of 7RPZ. <code>UNCOVERED</code> — no such position exists in that numbering; &laquo;not checked&raquo; and &laquo;no such residue&raquo; have to be different answers.</li>' +
-    '<li><strong>The scheme says HOW the position is written, not whose residue is claimed.</strong> In 7RPZ position 51 in author numbering is <code>SUPPORTED</code> and the same position in reference numbering is <code>CONTRADICTED</code>. It is one and the same place: serine in the construct, cysteine in the reference. The reference residue is printed beside it in its own column instead of replacing the verdict.</li>' +
-    '<li><strong>The depositor&rsquo;s claims about the reference are checked by a proved core.</strong> They go to pinned <a href="/refcheck/">RefCheck</a> 0.3.1 — and if 8AZV is asked against isoform 2B, <strong>two claims of the entry itself do not hold</strong>. The entry calls the substitutions <code>R151G</code> and <code>E153D</code> engineered mutations, which asserts that the reference carries <code>ARG</code> at 151 and <code>GLU</code> at 153; isoform 2B carries exactly <code>GLY</code> and <code>ASP</code> there — the very residues the construct has. The &laquo;engineered mutation&raquo; turns out to be the difference between isoforms 2A and 2B rather than a change made to the construct, and against 2A the same claims pass. The capsule says so and <strong>does not undertake to decide who erred</strong>: the run returns exit code 0, status <code>needs_decision</code>, and names the refuted claims one by one. A substituted reference like that cannot be caught by agreement at position 12 — and the depositor&rsquo;s own claims about positions past 150 do catch it.</li>' +
-    '<li><strong>📤 Output:</strong> <code>summary.json</code> for the AI agent (the verdict of every claim, the deposition&rsquo;s residue and the reference&rsquo;s residue side by side, the list of differences, the rows with no declared correspondence, the cross-check against the proved core, flags and limitations) and a self-contained HTML report.</li></ul><hr>' +
-    '<h2>🧱 What the capsule always says out loud</h2>' +
-    '<ul><li><strong><code>STRUCTURE_IS_NOT_FUNCTION</code></strong> stands on <strong>every</strong> run: the coordinates were never read, and there is not one claim here about function, binding, a pocket or geometry. A test checks that, rather than a promise: no module of the capsule touches <code>_atom_site</code>.</li>' +
-    '<li><strong><code>AUTHOR_NUMBERING_NOT_ONE_OFFSET</code></strong> — the author numbering of this entry is not given by any single offset. A position recomputed by an offset would land on a different residue.</li>' +
-    '<li><strong><code>ACCESSION_STRING_DIFFERS_FROM_THE_DEPOSITION</code></strong> — the caller declared one reference, the deposition declares another. The capsule does not resolve accessions and does not know which isoform an accession without a suffix denotes; it compares strings and says so plainly.</li>' +
-    '<li><strong><code>REFCHECK_MISMATCH</code></strong> — a depositor&rsquo;s claim about the reference does not hold against the attached sequence.</li>' +
-    '<li><strong><code>UNMODELLED_RESIDUES_PRESENT</code>, <code>UNALIGNED_RESIDUES_PRESENT</code></strong> — the entry holds declared residues without coordinates and rows with no declared correspondence to the reference.</li></ul><hr>' +
-    '<h2>🔒 What exactly is proved</h2>' +
-    '<p>The verdicts, the list of differences and the count of rows without a declared correspondence are proved in Lean 4 — the <code>StructCore</code> kernel, no mathlib, settled by the kernel through <code>decide</code>. <strong>Every fact about the real depositions depends on <code>propext</code> alone</strong>: integer comparison and the sign test are written out by hand for that reason, because <code>BEq Int</code> from the language core pulls in <code>Classical.choice</code> and the build fails if it appears under a fact. <code>native_decide</code> is forbidden by a check of its own: it would trust the compiler instead of the kernel.</p>' +
-    '<p>On every run the capsule computes the answer itself, asks the same answer of a binary built from the proved definitions, and compares <strong>element by element with no tolerance</strong>. A disagreement with the core, or an inability to consult it, stops the run and prints not a single value: a report that cannot vouch for its answer does not print it.</p>' +
-    '<p>Four deliberately wrong implementations are shown to disagree on the real entries — among them the one that recomputes a position by a single offset, and the one that answers yes/no instead of four verdicts.</p><hr>' +
-    '<h2>🔬 How it is validated</h2>' +
-    '<ul><li><strong>Acceptance runs inside the image, without network:</strong> SHA-256 of the whole context re-checked, the proved binary and pinned RefCheck started, the capsule&rsquo;s arithmetic cross-checked against the core on 567 claims over 60 unseen documents covering all four verdicts, 22 controls and 223 tests with no skips. The finished image was run twice with a byte-identical <code>summary.json</code>.</li>' +
-    '<li><strong>The controls exhibit the refusals instead of promising them:</strong> seven positive cases, ten refused inputs (wrong hash, the other isoform attached, a chain not in the entry, a predicted model, residue <code>X</code>, an insertion code under polymer numbering) and five broken cores, including a hidden RefCheck and a core that refutes a claim we computed ourselves. The control runner itself is falsified: one flipped expectation gives exactly one FAIL.</li>' +
-    '<li><strong>The image found a real defect in itself:</strong> on the first remote build the acceptance inside the image turned out to be shorter than in the repository (two tests skipped quietly, one failing because <code>git</code> was absent) — and the build failed. That is the point of running acceptance from inside.</li>' +
-    '<li><strong>Four end-to-end cloud runs</strong> were performed separately from acceptance: 7RPZ against 2A gave 10 differences, 7RPZ against 2B gave 4, 8AZV against 2B gave one difference and <code>REFCHECK_MISMATCH</code>, and a document attaching isoform 2A under the declared accession <code>P01116-2</code> was refused at the input. They run on real PDB entries, but they are not scientific validation of anybody&rsquo;s claim about a target.</li></ul><hr>' +
-    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00130">CAPS-2026-00130</a>') + '<hr>' +
-    '<h2>⚖️ What the capsule does not do</h2>' +
-    '<p>This is <strong>not</strong> a claim about function, binding, a pocket, geometry or &laquo;druggability&raquo;: the coordinates are not read. The correspondence of polymer positions to reference positions is <strong>the depositor&rsquo;s record</strong>, not the result of an alignment; where the deposition declared none, the rows are listed separately and attributed to no position. The class of a difference (<code>engineered mutation</code>, <code>conflict</code>, <code>expression tag</code>) is the depositor&rsquo;s text: it is recorded and influences no conclusion. The capsule does not resolve accessions and does not decide which isoform an accession without a suffix meant. <strong>A hash binds bytes, not truth</strong>: the PDB archive re-releases entries and UniProt changes sequences between releases. Predicted models are refused by name, as are nucleic acids, comparison of several entries, structural variants and residue <code>X</code>. Where the capsule finds a depositor&rsquo;s claim unmet, it says so and <strong>does not undertake to decide who erred</strong>. Research use only (RUO); the specialist decides.</p><hr>' +
-    '<h2>🔬 Key sources</h2>' +
-    '<ul><li>📄 <a href="https://www.rcsb.org/structure/7RPZ">PDB 7RPZ — KRAS G12D in complex with MRTX-1133</a> — the first reference entry; PDB data under CC0 1.0</li>' +
-    '<li>📄 <a href="https://www.rcsb.org/structure/8AZV">PDB 8AZV — KRAS in complex with BI-2865</a> — the second reference entry</li>' +
-    '<li>📄 <a href="https://www.uniprot.org/uniprotkb/P01116/entry">UniProt P01116 (RASK_HUMAN)</a> — isoforms 2A and 2B, identical through position 150; UniProt data under CC BY 4.0</li>' +
-    '<li>📄 <a href="https://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Categories/struct_ref_seq_dif.html">PDBx/mmCIF dictionary: <code>struct_ref_seq_dif</code></a> — the category in which the depositor names the reference residue</li>' +
-    '<li>📄 <a href="/refcheck/">RefCheck — a proved core for checking claims against a reference</a> — the tool the sequence claims are sent to</li>' +
-    '<li>📄 <a href="https://lean-lang.org/">Lean 4 — the language and proof assistant the StructCore kernel is written in</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00130">Capsule card in the OnSiteSeq Caps registry</a></li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_target_structure.svg" alt="A Declared Residue Position Against the Deposited Structure" style="max-height:120px;margin-bottom:1rem"><h1>A Declared Residue Position Against the Deposited Structure</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool checks a declared residue in a deposited PDB entry using the chain, reference sequence and isoform. It distinguishes polymer, author and reference-sequence numbering.</p>' +
+    '<p>It does not assess coordinates, geometry, function or binding. The result applies only to the declared position and record (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00130">CAPS-2026-00130</a></p>';
   /* ── docking.screen: a docking run under its declared conventions (CAPS-2026-00134) ── */
   EN['/docking-screen/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_docking_screen.svg" alt="A dashed search box; inside it the crystal ligand and the found pose joined by thin lines; two lines at the amidine group cross — the declared exchange of the two nitrogens; beneath, two numbers, 0.377 and 1.132" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>A Docking Run under Its Declared Conventions</h1>' +
-    '<p style="font-size:1.2em;color:#555">One pose, one crystal, one threshold — and two opposite verdicts</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>&laquo;Redocking passed, RMSD 0.38 A&raquo; sounds like a measurement. In a docking result there is what follows from the coordinates and what follows from <strong>conventions settled before anyone looked at them</strong>. There are three such conventions, and not one of them is in the coordinates:</p>' +
-    '<ul><li><strong>which pose atom answers which crystal atom.</strong> That is a statement of chemistry, not an output of the program: the two nitrogens of an amidine group are exchangeable, and which one was written second and which third was decided by whoever prepared the file;</li>' +
-    '<li><strong>whether an atom lying exactly on the face of the search box counts as inside it.</strong> A convention usually hidden inside a comparison sign;</li>' +
-    '<li><strong>the precision at which two scores are called different.</strong> It decides whether the run has <strong>one</strong> best answer.</li></ul>' +
-    '<p>Here is what that means on a real run. The benzamidine of PDB entry <strong>3PTB</strong> redocked into its own receptor with AutoDock Vina 1.2.7 (seed 42, exhaustiveness 8, one core, a 20 A box):</p>' +
-    tbl(['Quantity', 'Value'], [
-      ['Sum of squared deviation, atoms as written', '11,532,822 (thousandths of A)<sup>2</sup> — that is <strong>1.132 A</strong> over nine heavy atoms'],
-      ['Sum of squares, the two amidine nitrogens exchanged', '1,282,236 — that is <strong>0.377 A</strong>'],
-      ['The 2.0 A threshold the literature calls success', '<strong>both</strong> conventions agree'],
-      ['<strong>A 0.5 A threshold</strong>', 'identity — <strong>no</strong>, declared symmetry — <strong>yes</strong>'],
-      ['Best mode at the declared precision of 0.1 kcal/mol', '<strong>two</strong>: <code>mode1</code> and <code>mode2</code>'],
-      ['Best mode at the full precision of the file', 'one: <code>mode1</code>'],
-      ['Repeat runs', 'byte-identical']
-    ]) +
-    '<p>Between the first row and the second, <strong>only which atom is held to be which</strong> differs. So the capsule reports not &laquo;redocking succeeded&raquo; but <strong><code>PASS UNDER THE IDENTITY CORRESPONDENCE</code></strong> — and names the convention in the headline of the report whenever the verdict depends on it.</p>' +
-    '<p>And this run <strong>declines</strong> to name a best pose. Modes 1 and 2 differ by 0.002 kcal/mol at a declared precision of 0.1. Printing <code>mode1</code> would report a difference the run&rsquo;s own declared precision cannot see. Worse, indistinguishability at a declared precision is <strong>not transitive</strong>: &minus;6.200 and &minus;6.198 are indistinguishable, &minus;6.198 and &minus;6.100 are indistinguishable, and the outer two are not. A chain of pairwise comparisons would produce an order that is not in the numbers, so the best pose is a <strong>class of equals</strong> rather than the first line of a file.</p><hr>' +
-    '<h2>🧬 How the capsule works</h2>' +
-    '<ul><li><strong>📥 Input:</strong> a directory with a JSON document and the files it declares — the prepared receptor and ligands as PDBQT and the receptor&rsquo;s reference sequence as FASTA. The document must declare the engine and its version, the seed, exhaustiveness, the number of modes and threads, the score precision, the search box and the margin to its face, the atom correspondences for the redocking control <strong>together with the chemical reason</strong>, the site residues by author number <strong>and</strong> by reference position, the SHA-256 of every file, and at least two repeat runs. Not declared means refusal, not a default.</li>' +
-    '<li><strong>Every number the verdict depends on arrives as a string.</strong> <code>"0.377"</code>, not <code>0.377</code>: <code>0.1</code> in JSON is not one tenth, and a capsule comparing scores at that precision would answer differently depending on the order of addition. Inside, everything is <strong>exact integers in thousandths</strong>, and no square root is taken when RMSD is compared with a threshold: <code>&Sigma;d&sup2; &le; n&middot;t&sup2;</code> is the same inequality, in integers.</li>' +
-    '<li><strong>The capsule does not search for a correspondence.</strong> Fitting one yields a deviation that is always small; so the exchange is declared by a chemist, must come with its reason, and the identity correspondence is <strong>always</strong> added to the declared ones — the best of them cannot come out worse than it.</li>' +
-    '<li><strong>Repeat runs are compared byte for byte.</strong> A declared version and seed <strong>do not</strong> make a run reproducible: with several threads the order of reduction depends on which thread finished first. If they diverge, the report names the first differing line.</li>' +
-    '<li><strong>The site is checked twice, and the two checks are different claims:</strong> the author residue number against the receptor file itself, and the reference position by pinned <a href="/refcheck/">RefCheck</a> 0.3.1. Neither is derived from the other.</li>' +
-    '<li><strong>📤 Output:</strong> <code>summary.json</code> for the AI agent (poses and scores, the sum of squares under every declared correspondence, the verdict with the convention named, the class of best modes, the record of the repeat comparison, the site residue table under both checks, the cross-check against the proved core and a list of what the core does <strong>not</strong> check) and a self-contained HTML report.</li></ul><hr>' +
-    '<h2>🧱 What needs a human decision</h2>' +
-    '<p>Nine flags put the run into status <code>needs_decision</code> — and leave it at <strong>exit code 0</strong>: a run that named no winner is still a result.</p>' +
-    '<ul><li><strong><code>REDOCKING_PASSES_ONLY_UNDER_DECLARED_SYMMETRY</code></strong> — the control fails under the identity correspondence and passes under the declared exchange. Exactly true of 3PTB at a 0.5 A threshold.</li>' +
-    '<li><strong><code>BEST_POSE_NOT_UNIQUE_AT_DECLARED_PRECISION</code></strong> — there is more than one best pose at the precision that was declared.</li>' +
-    '<li><strong><code>RUN_NOT_REPRODUCIBLE</code></strong> — the repeats diverged byte for byte.</li>' +
-    '<li><strong><code>DECLARED_CORRESPONDENCE_COVERS_NOTHING</code></strong> — a declared correspondence covers no atom at all, so a declared symmetry does nothing.</li>' +
-    '<li><strong><code>REDOCKING_CONTROL_FAILED</code></strong>, <strong><code>SCREEN_RANKING_TIED_AT_DECLARED_PRECISION</code></strong>, <strong><code>SITE_RESIDUE_NOT_IN_RECEPTOR</code></strong>, <strong><code>SITE_RESIDUE_NAME_DIFFERS</code></strong>, <strong><code>REFCHECK_MISMATCH</code></strong>.</li></ul><hr>' +
-    '<h2>🧪 A site residue position is declared, not computed</h2>' +
-    '<p>3PTB shows why the author number and the reference position cannot be derived from each other.</p>' +
-    '<ol><li><strong>The offset between them is not constant.</strong> This entry uses chymotrypsinogen numbering; across the six site residues the offset takes <strong>three</strong> values: 57 to 63, 102 to 107, 216 to 217. A position recomputed by any single offset would land on the wrong residue.</li>' +
-    '<li><strong>The alignment the entry itself declares misses the current release of the reference by three positions.</strong> The entry declares <code>_struct_ref_seq.db_align_beg = 21</code> at <code>seq_align_beg = 1</code>, while the mature chain IVGG begins at position 24 of P00760. Under the declared offset <strong>the catalytic histidine lands at position 60, where a serine stands</strong>.</li></ol>' +
-    '<p>So one of the examples carries the positions from the deposition&rsquo;s own alignment: pinned RefCheck refutes <strong>all six</strong>, the run comes back with <strong>exit code 0</strong> and status <code>needs_decision</code>, and the capsule&rsquo;s own reading of the same string agrees. The distinction is obligatory: a MISMATCH on the document&rsquo;s claim is a finding; a MISMATCH on what the capsule read itself is <strong>its own error</strong>, and that is exit code 3.</p><hr>' +
-    '<h2>🔒 What exactly is proved</h2>' +
-    '<p>The redocking verdict, the box containment, the uncovered correspondences and the class of best modes are proved in Lean 4 — the <strong>DockCore</strong> kernel, no mathlib, kernel-checked by <code>decide</code>. <strong>36 theorems</strong>, depending on <code>propext</code> and <code>Quot.sound</code> alone, six on no axiom at all, and not one on <code>Classical.choice</code>. That last point is not hypothetical: the language core&rsquo;s own <code>BEq Int</code> pulls <code>Classical.choice</code> in, so the score comparison is written out by hand and proved equivalent, and <code>omega</code> pulls it in on a six-conjunct goal, so the box proof splits the conjunction first. <code>native_decide</code> is forbidden by a separate check: it would trust the compiler instead of the kernel.</p>' +
-    '<p>Proved, among other things, that <strong>no answer is not agreement</strong>: an uncovered atom, an empty reference, an empty site and a run with no poses do not yield a PASS. And that the best of the declared correspondences <strong>deviates no more than the identity one</strong> when the identity one is among them.</p>' +
-    '<p>On every run the capsule computes its answer itself, hands the same inputs to a binary built from the proved definitions, and compares <strong>integer for integer, with no tolerance</strong>. There is no mode that skips the cross-check. A disagreement with the core, or a core that cannot be consulted, stops the run and prints <strong>no quantity at all</strong>.</p><hr>' +
-    '<h2>🔬 How it was checked</h2>' +
-    '<ul><li><strong>Acceptance runs inside the image, offline:</strong> the SHA-256 of the whole context re-checked, three pinned binaries started, the integers the Lean kernel settled by <code>decide</code> reproduced (with a case the kernel settled <strong>negatively</strong> checked to come back negative — a binary that always agreed would fail), the site table re-derived from the pinned mmCIF and FASTA, the RefCheck gate, twenty-two controls, all four examples <strong>end to end with the engine actually running</strong>, a deliberately tampered sum of squares the core must catch, and ninety-seven tests with no skips.</li>' +
-    '<li><strong>The controls exhibit the refusals rather than promising them:</strong> sixteen refused inputs and six obvious shortcuts, each shown to disagree with the definition <strong>on the real numbers of this run</strong> — comparing roots instead of sums of squares, a strict box face, the first line of the file as the best pose, a chain of comparisons instead of a class of equals.</li>' +
-    '<li><strong>The RefCheck gate pins the tool version and the build SHA-256</strong> and runs four cases, including the deposition&rsquo;s own offset and deliberately wrong shifts in <strong>both directions</strong>. They discriminate here: every one of the six site residues has a different neighbour on each side.</li>' +
-    '<li><strong>Two defects were found by runs rather than by reading the code.</strong> First: a PDB line is <strong>not</strong> told apart from a PDBQT line by the atom-type column — the element symbol of plain PDB sits in exactly the same place, and the &laquo;feed it a PDB&raquo; control was passing falsely; the reader now requires the partial charge in columns 71 to 76. Second: a declared correspondence covering nothing was silently skipped when the core took the best — so a declared symmetry that did nothing would have been invisible; the core now names it by its index in the caller&rsquo;s own list.</li>' +
-    '<li><strong>Four end-to-end runs in the cloud</strong> were done separately from the acceptance, launched by the platform with no path arguments at all: <code>PASS_UNDER_IDENTITY</code> with the non-unique best pose flagged; the same pose at a 0.5 A threshold — <code>PASS_ONLY_UNDER_DECLARED_SYMMETRY</code>; the positions from the deposition&rsquo;s alignment — <code>refcheck=MISMATCH</code> at exit 0; and a box off the site — <strong>refused before the engine was ever started</strong>, which the platform shows as <code>failed</code>, with the reason in the report and no quantity beside it. The integers were reproduced exactly. That is a check on a real PDB entry, not a scientific validation of any docking conclusion.</li></ul><hr>' +
-    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00134">CAPS-2026-00134</a>') + '<hr>' +
-    '<h2>⚖️ What the capsule does not do</h2>' +
-    '<p><strong>The score is not an affinity and the pose is not a binding mode.</strong> The capsule prints what the engine returned and says nothing about a binding constant, about activity, or about whether the compound binds. <strong>Structure preparation is deliberately outside it</strong>: which atoms are rotatable, where the proton sits, which tautomer and which charge are statements of whoever prepared the PDBQT, and they are not in the coordinates. It does not appraise the scoring function, does not screen libraries, does not rescore and does not compute free energies — those are refused by name rather than approximated. It does not claim that the declared residues really form a binding site, and it does not carry agreement on one entry over to another target. <strong>A hash binds bytes, not truth</strong>: the PDB reissues entries and UniProt changes sequences between releases. Byte-identical repeats were observed <strong>with one thread on one machine</strong> — evidence about this configuration, not a general claim about the engine. Research use only (RUO); the specialist decides.</p><hr>' +
-    '<h2>🔬 Key sources</h2>' +
-    '<ul><li>📄 <a href="https://www.rcsb.org/structure/3PTB">PDB 3PTB — beta-trypsin with benzamidine</a> — the reference entry for redocking; PDB data under CC0 1.0</li>' +
-    '<li>📄 <a href="https://www.uniprot.org/uniprotkb/P00760/entry">UniProt P00760 (TRY1_BOVIN)</a> — the reference sequence; UniProt data under CC BY 4.0</li>' +
-    '<li>📄 <a href="https://doi.org/10.1021/acs.jcim.1c00203">Eberhardt J. et al. AutoDock Vina 1.2.0. <em>J Chem Inf Model</em> 2021;61:3891&ndash;3898</a> — the engine, pinned by version and SHA-256</li>' +
-    '<li>📄 <a href="/refcheck/">RefCheck — a proved core for checking claims against a reference</a> — the tool the position claims are sent to</li>' +
-    '<li>📄 <a href="/target-structure/">OnSiteSeq target.structure</a> — the sibling capsule: a claim about the target structure itself</li>' +
-    '<li>📄 <a href="https://lean-lang.org/">Lean 4 — the language and proof assistant the DockCore kernel is written in</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00134">Capsule card in the OnSiteSeq Caps registry</a></li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_docking_screen.svg" alt="A Docking Run under Its Declared Conventions" style="max-height:120px;margin-bottom:1rem"><h1>A Docking Run under Its Declared Conventions</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool runs repeated docking calculations on pinned, prepared structures. It reports poses, scores, redocking controls and reproducibility under the declared settings.</p>' +
+    '<p>A docking score is not affinity and a pose does not prove a binding mode. Research use only (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00134">CAPS-2026-00134</a></p>';
   /* ── adme.profile: measured microsomal parent depletion (CAPS-2026-00135) ── */
   EN['/adme-profile/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_adme_profile.svg" alt="Two nearly coincident depletion curves: a solid one for the incubation with cofactor and a dashed one for the same experiment without it; hollow circles at the lower right are records below the limit of quantification; beneath, the number 40.822" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>Measured Stability in Liver Microsomes</h1>' +
-    '<p style="font-size:1.2em;color:#555">A perfect curve, an excellent fit — and the compound falls apart without the enzyme</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>&ldquo;Half-life 41 minutes, R&sup2; 0.9999&rdquo; sounds like a measurement of metabolic stability. But <code>t1/2</code> on its own does not say what happened in the tube. Three things are settled before anyone looks at the curve, and not one of them is in it:</p>' +
-    '<ul><li><strong>which points entered the regression.</strong> That is the analyst&rsquo;s decision, and published work usually does not record it;</li>' +
-    '<li><strong>whether the compound falls apart without the enzyme.</strong> Without a no-cofactor control on the same incubation, the loss of parent compound does not demonstrate metabolism;</li>' +
-    '<li><strong>what counts as agreement between two independent runs.</strong> With no declared fold, two runs always &ldquo;agree&rdquo;.</li></ul>' +
-    '<p>Here is what that means on the shipped package. Two cases differ <strong>in the no-cofactor control alone</strong> — in nothing else:</p>' +
-    '<table><thead><tr><th align="left">Quantity</th><th align="right"><code>controlled</code></th><th align="right"><code>control_failure</code></th></tr></thead><tbody>' +
-    '<tr><td>Run R1</td><td align="right">43.297 min (R&sup2; 0.99996)</td><td align="right">43.297 min (R&sup2; 0.99996)</td></tr>' +
-    '<tr><td>Run R2</td><td align="right">38.489 min (R&sup2; 0.99997)</td><td align="right">38.489 min (R&sup2; 0.99997)</td></tr>' +
-    '<tr><td>Geometric mean</td><td align="right"><strong>40.822 min</strong></td><td align="right"><strong>40.822 min</strong></td></tr>' +
-    '<tr><td>Apparent CLint</td><td align="right">0.03396 mL/min/mg</td><td align="right">0.03396 mL/min/mg</td></tr>' +
-    '<tr><td><strong>Change without cofactor</strong></td><td align="right"><strong>&minus;1.78%</strong></td><td align="right"><strong>&minus;69.88%</strong></td></tr>' +
-    '<tr><td>What the capsule concludes</td><td align="right">criteria met</td><td align="right"><code>NON_ENZYMATIC_INSTABILITY</code>, decision withdrawn</td></tr>' +
-    '</tbody></table>' +
-    '<p>The curve is perfect, the fit is excellent, the number is identical — and in the second column it says <strong>nothing about metabolism</strong>, because nearly seventy per cent of the compound goes away without the enzyme. The capsule raises the flag and withdraws the criteria decision instead of printing 40.822 min as a result.</p>' +
-    '<p>The same logic runs through the rest of the package: a single run yields a plausible 43.297 min and the flag <code>INSUFFICIENT_INDEPENDENT_RUNS</code>, because one run says nothing about reproducibility; two runs 2.4-fold apart at a declared threshold of 2.0 give <code>BETWEEN_RUN_DISCORDANCE</code>; and a <code>t1/2</code> of 8.4 minutes with <code>criteria_met=false</code> comes back at <strong>exit 0</strong> — failing the criteria is a result of the analysis.</p><hr>' +
-    '<h2>🧪 The external series: the discrepancy is kept, not fixed</h2>' +
-    '<p>The only real published data in the capsule are the numerical series of Table 9 in Acker et al. (2013). Recomputing the regression independently <strong>over all the published points</strong> does not give what the paper prints:</p>' +
-    '<table><thead><tr><th align="left">Compound</th><th align="right">From the full series</th><th align="right">Published</th><th align="right">R&sup2; of the full series</th></tr></thead><tbody>' +
-    '<tr><td>DQP-64</td><td align="right">15.78 min</td><td align="right">13 min</td><td align="right">0.98765</td></tr>' +
-    '<tr><td>DQP-26</td><td align="right">310.65 min</td><td align="right">&gt; 60 min</td><td align="right"><strong>0.24905</strong></td></tr>' +
-    '<tr><td>DQP-68</td><td align="right">49.45 min</td><td align="right">35 min</td><td align="right">0.78377</td></tr>' +
-    '</tbody></table>' +
-    '<p>This is a <strong>check on ambiguity</strong>, not a biological validation. The paper has no replicates and does not say which points entered the regression — which is exactly why the numbers differ. The discrepancy can only be &ldquo;fixed&rdquo; by choosing points, that is, by the very decision this capsule requires to be declared in advance. And an R&sup2; of 0.249 for DQP-26 says a one-phase model does not fit that series at all.</p>' +
-    '<p>The discrepancy is left in the repository as it stands.</p><hr>' +
-    '<h2>🧬 How the capsule works</h2>' +
-    '<ul><li><strong>📥 Input:</strong> a directory with two files — <code>plan.json</code> under the <code>adme-profile-plan/1</code> schema and <code>measurements.csv</code> with exactly the columns <code>compound_id,run_id,replicate,time,time_unit,value,value_unit,quantification,species,system,matrix,protocol_id,cofactor</code>. The SHA-256 of both is recorded in the result.</li>' +
-    '<li><strong>The plan is approved BEFORE the results are read.</strong> Without <code>approved=true</code> the capsule refuses to read the measurements. The criteria — minimum <code>t1/2</code>, maximum CLint, minimum R&sup2;, maximum fold spread between runs and the admissible change without cofactor — are declared there, not chosen once the numbers are in.</li>' +
-    '<li><strong>A positive control cannot be the subject of the decision.</strong> A compound named in both <code>positive_controls</code> and <code>decision_compounds</code> is refused: a control that is itself under decision controls nothing.</li>' +
-    '<li><strong>Predictions are outside the capsule.</strong> <code>measurement_kind</code> must be <code>measured</code>; predicted values are refused at exit 2 and are not brought alongside measurements &ldquo;for comparison&rdquo;.</li>' +
-    '<li><strong>Units are converted only within one dimension.</strong> <code>min</code>/<code>h</code> to minutes, <code>nM</code>/<code>uM</code> or <code>ng/mL</code>/<code>ug/mL</code> to the declared unit. Mixing mass and molar units in one series is a refusal: converting between them needs a molecular weight the capsule does not have.</li>' +
-    '<li><strong>Gaps stay gaps.</strong> <code>below_lloq</code>, <code>above_uloq</code> and <code>missing</code> land in <code>normalized.csv</code> with the reason for exclusion; numbers are never substituted for them. In the <code>censored</code> case two such records move <code>t1/2</code> from 40.822 to 40.849 min — and both are named.</li>' +
-    '<li><strong>Regression points are not picked.</strong> Every time point with <strong>at least two</strong> measured replicates is used; time zero is required and at least three non-zero points. Everything else goes into the table with its reason, not out of the computation in silence.</li>' +
-    '<li><strong>📤 Output:</strong> <code>summary.json</code> (each run&rsquo;s analysis, the regression points, <code>k</code>, <code>t1/2</code>, R&sup2;, CLint, the ranges, the no-cofactor controls, the criteria decisions, flags, provenance, versions and hashes), <code>normalized.csv</code> with original and normalised values side by side, and a self-contained report in <code>archive/adme-profile.html</code>.</li></ul><hr>' +
-    '<h2>🧱 What needs a human decision</h2>' +
-    '<p>Eleven flags move a run to status <code>needs_decision</code> — and keep <strong>exit 0</strong>: <code>MISSING_TIME_ZERO</code>, <code>INSUFFICIENT_NONZERO_TIMEPOINTS</code>, <code>NON_DEPLETING_CURVE</code>, <code>LOW_LOG_LINEAR_R2</code>, <code>INSUFFICIENT_INDEPENDENT_RUNS</code>, <code>INCOMPATIBLE_TIME_GRID</code>, <code>BETWEEN_RUN_DISCORDANCE</code>, <code>MISSING_NO_COFACTOR_CONTROL</code>, <code>NON_ENZYMATIC_INSTABILITY</code>, <code>NO_COFACTOR_CONTROL_NOT_ESTIMABLE</code>, <code>POSITIVE_CONTROL_OUT_OF_RANGE</code>.</p>' +
-    '<p><strong>Failing the approved criteria is exit 0 as well.</strong> <code>criteria_met=false</code> is a result of the analysis, not a failure of it: the run happened, and the compound did not meet what was approved for it in advance.</p>' +
-    '<p>A poor one-phase fit is a finding, not a reason to change the model or drop a point. The capsule does not fit a model to the data.</p><hr>' +
-    '<h2>🔬 How it was checked</h2>' +
-    '<ul><li><strong>An independent computation in base R</strong> (<code>tools/r_reference.R</code>) repeats the nM &rarr; uM normalisation, the regression and both quantities <strong>without importing the capsule&rsquo;s engine</strong>. The reference is pinned in the repository, so the acceptance itself no longer needs R.</li>' +
-    '<li><strong>An external replay</strong> of the Acker 2013 numerical series — and the discrepancy with the publication described above, kept.</li>' +
-    '<li><strong>30 tests</strong> with no skips, including the positive and the deliberately wrong controls at exit 2.</li>' +
-    '<li><strong>Acceptance runs inside the image, offline:</strong> all 30 tests and both references repeated there, five scientific gates and three refused inputs passed, two <code>controlled</code> runs matched <strong>byte for byte</strong> on <code>summary.json</code>, <code>normalized.csv</code> and the HTML, and an executor-style launch with platform mounts preserved <code>_cockpit/</code> and <code>archive/</code>.</li>' +
-    '<li><strong>Four end-to-end runs in the cloud</strong> from the pinned image <code>caps-2026-00135</code>: <code>controlled</code> (<code>criteria_met=true</code>, 40.822469034763834 min), <code>censored</code> (both below-limit records kept), <code>threshold_failure</code> (<code>done</code>, <code>criteria_met=false</code>) and a deliberately wrong <code>species_mismatch</code> (<strong>exit 2</strong>, <code>invalid</code>). All 11 <code>summary</code>/<code>normalized</code>/HTML files matched A4H byte for byte.</li>' +
-    '<li><strong>RefCheck does not apply</strong>, and the capsule does not substitute its own checks for it: the input holds no FASTA, GFF, GenBank, CDS, coordinates or sequence markers — there is nothing here to check against a reference.</li></ul><hr>' +
-    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00135">CAPS-2026-00135</a>') + '<hr>' +
-    '<h2>⚖️ What the capsule does not do</h2>' +
-    '<p><strong>It does not predict ADME</strong> and does not compare a prediction with a measurement: predictions are refused at exit 2. <strong>It does not carry a result between species, systems, matrices or protocols, and it does not extrapolate to humans.</strong> It does not correct for unbound fraction, does not scale in vitro to in vivo, does not identify metabolites and says nothing about mechanism. It claims no confidence interval: two independent runs are combined by a geometric mean, and the result field says so. It draws no conclusion about the compound: <code>criteria_met</code> is a comparison with what a human approved, and nothing beyond.</p>' +
-    '<p>The positive package of the shipped examples is <strong>synthetic</strong>, and the plan itself says so; the only real published series in the capsule is the external one, and it <strong>did not agree</strong> with the publication. A hash binds bytes, not truth. The <code>full-analysis</code> mark is not set: the capsule has not run on a real user ADME study. Research use only (RUO); the specialist decides.</p><hr>' +
-    '<h2>🔬 Key sources</h2>' +
-    '<ul><li>📄 <a href="https://doi.org/10.1021/jm400652r">Acker M. G. et al. <em>J Med Chem</em> 2013;56:6764&ndash;6781</a> — the external Table 9 series the independent recomputation was run on</li>' +
-    '<li>📄 <a href="https://www.ich.org/page/multidisciplinary-guidelines">ICH M3(R2) — nonclinical safety studies</a> — the context in which microsomal stability is measured</li>' +
-    '<li>📄 <a href="/sar-explore/">OnSiteSeq sar.explore</a> — the sibling capsule: a potency series under its declared conventions</li>' +
-    '<li>📄 <a href="/compound-standardize/">OnSiteSeq compound.standardize</a> — chemical identity of the compounds before the analysis</li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00135">Capsule card in the OnSiteSeq Caps registry</a></li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_adme_profile.svg" alt="Measured Stability in Liver Microsomes" style="max-height:120px;margin-bottom:1rem"><h1>Measured Stability in Liver Microsomes</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool assesses metabolic stability from parent-compound depletion in liver microsomes. Independent runs receive separate log-linear fits and half-life and apparent CLint estimates.</p>' +
+    '<p>Controls and run concordance are checked separately. No in-vivo or human scaling or metabolite identification is performed (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00135">CAPS-2026-00135</a></p>';
   /* ── tox.evidence: counted outcomes and what the study could not see (CAPS-2026-00143) ── */
   EN['/tox-evidence/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_tox_evidence.svg" alt="Four incidence bars across dose groups; a dashed line of the detection floor runs above them and the tallest bar does not reach it; a pale block above that bar is what would have gone unseen; at the top an empty crossed-out frame — the overall safety label that is not there" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>Counted Outcomes and What the Study Could Not See</h1>' +
-    '<p style="font-size:1.2em;color:#555">&ldquo;Not distinguished&rdquo; is a statement about the design of the study, not about the substance</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>&ldquo;No differences from control were detected&rdquo; sounds like a result about a substance. It is in fact a statement about <strong>group sizes and background</strong>: against one background the study would have called five cases a difference, against another forty, and against a third it would have called <strong>nothing</strong> a difference, &ldquo;all of them fell ill&rdquo; included. That is why this capsule cannot print the quiet answer on its own: the verdict and the <strong>detection floor</strong> live in the same row.</p>' +
-    '<p>Here is what that means on a real study. NTP TR 578 — Ginkgo biloba extract, a two-year gavage study (NIH Publication No. 13-5920), male F344/N rats, doses of 0, 100, 300 and 1000 mg/kg per day.</p>' +
-    '<table><thead><tr><th align="left">Finding</th><th align="left">Counts by dose</th><th align="left">Answer at the declared 5%</th></tr></thead><tbody>' +
-    '<tr><td>Thyroid gland, follicular cell adenoma</td><td>2/50 &middot; 1/50 &middot; 3/49 &middot; <strong>5/45</strong></td><td>not distinguished, <code>p</code> = <strong>0.176405</strong></td></tr>' +
-    '<tr><td>Mononuclear cell leukemia</td><td>9/50 &middot; 12/50 &middot; <strong>22/50</strong> &middot; <strong>21/50</strong></td><td><strong>signal</strong> at 300 and 1000 (<code>p</code> = 0.004445 and 0.007808)</td></tr>' +
-    '<tr><td>Thyroid gland, C-cell adenoma</td><td>10/50 &middot; 9/50 &middot; 10/49 &middot; <strong>1/45</strong></td><td>a decrease; <code>p</code> = 0.999522</td></tr>' +
-    '<tr><td>Skin, subcutaneous tissue fibrosarcoma</td><td>0/50 &middot; 0/50 &middot; 0/50 &middot; <strong>3/50</strong></td><td>not distinguished, <code>p</code> = 4/33 &asymp; 0.121</td></tr>' +
-    '</tbody></table>' +
-    '<p>The first row is the one worth reading. The top dose gives <strong>exactly</strong> 129952493/736672313 and does not separate from the control. But with a control of 2 of 50 and a group of 45 animals, the test would have called a difference only <strong>from eight cases</strong>: an incidence of up to <strong>15.6%</strong> would have gone unseen. Five of forty-five is 11.1% — more than twice the control, and still below what this study is able to see.</p>' +
-    '<p><strong>The capsule never issues an overall safety label.</strong> The field <code>overall_safety_label</code> is always <code>null</code> and the reason stands beside it. The run statuses are <code>signals_present</code>, <code>no_signal_distinguished</code> and <code>nothing_this_study_could_see</code>; none of them is a word about safety.</p><hr>' +
-    '<h2>🔁 The control decides the verdict</h2>' +
-    '<p>For that same finding the report prints a <strong>historical control</strong> in a footnote: 6 of 299 in studies with the same vehicle. Substitute it for the concurrent control and the answer inverts:</p>' +
-    '<table><thead><tr><th align="left">Control</th><th align="left">Answer on the same five cases</th></tr></thead><tbody>' +
-    '<tr><td>Concurrent, 2 of 50</td><td>not distinguished at 5% (<code>p</code> = 0.176)</td></tr>' +
-    '<tr><td>Historical, 6 of 299</td><td><strong>a signal even at 1%</strong> (<code>p</code> &asymp; 0.0078)</td></tr>' +
-    '</tbody></table>' +
-    '<p>A historical control was collected on other animals, in other years and often in another laboratory. The capsule accepts it <strong>as context only</strong> and prints it beside the answer; declaring it the control of comparison is refused at exit 2. That run ships with the capsule as a <strong>deliberately wrong control</strong> — it is demonstrated, not described.</p><hr>' +
-    '<h2>➗ The denominator changes the quantity</h2>' +
-    '<p>The same study, the same numerators. The NTP report prints animals examined at the site; the Carcinogenic Potency Database, for the same studies, prints all animals in the group:</p>' +
-    '<table><thead><tr><th align="left">Denominator</th><th align="left">Top dose</th><th align="right"><code>p</code></th></tr></thead><tbody>' +
-    '<tr><td><code>examined_at_site</code></td><td>5 of 45</td><td align="right">0.176405</td></tr>' +
-    '<tr><td><code>animals_in_group</code></td><td>5 of 50</td><td align="right"><strong>0.218016</strong></td></tr>' +
-    '</tbody></table>' +
-    '<p>Both databases are reputable, the numbers are real in both, and the quantity comes out different. So the denominator is <strong>declared</strong>, never implied; a document without it is refused.</p><hr>' +
-    '<h2>👁 What the study could not have seen</h2>' +
-    '<table><thead><tr><th align="left">Background in control</th><th align="right">Animals in group</th><th align="left">A difference would be called from</th></tr></thead><tbody>' +
-    '<tr><td>0 of 50</td><td align="right">50</td><td>5 cases</td></tr>' +
-    '<tr><td>2 of 50</td><td align="right">45</td><td>8 cases (up to <strong>15.6%</strong> unseen)</td></tr>' +
-    '<tr><td>31 of 50</td><td align="right">50</td><td><strong>40 cases</strong> — four animals in five</td></tr>' +
-    '<tr><td>31 of 50</td><td align="right">10</td><td><strong>all ten of them</strong></td></tr>' +
-    '<tr><td>31 of 50</td><td align="right">6</td><td><strong>no outcome whatever</strong></td></tr>' +
-    '</tbody></table>' +
-    '<p>The last row is a status of its own, <code>nothing_this_study_could_see</code>. A negative result from such a study speaks about the design of the study and about nothing else.</p>' +
-    '<p><strong>Survival imbalance</strong> is printed beside every answer, because the declared rule makes no mortality adjustment: 38 of 50 control rats reached the terminal kill against <strong>16 of 45</strong> at the top dose, and in mice 34 of 50 against 21 of 50. These are not two equally observed groups. Disagreement with NTP&rsquo;s own poly-3 follows from that rather than from an error on either side, and its p-values travel in the input document beside ours.</p>' +
-    '<p>Where the data do speak, the answer is not softened: in male mice hepatoblastoma 3/50 — 28/50 — 36/50 — 38/50 is a signal in every group, matching NTP&rsquo;s &ldquo;clear evidence&rdquo;, and the rat leukemia at 300 and 1000 mg/kg agrees with its poly-3 (P = 0.004 and 0.003).</p><hr>' +
-    '<h2>🧮 What is proved</h2>' +
-    '<p>The proved core <strong>ToxCore</strong> in Lean 4 (v4.36.0, no mathlib, <code>decide</code> only, <code>native_decide</code> forbidden): <strong>36 theorems</strong>, <strong>9 on no axiom whatsoever</strong>, none on <code>Classical.choice</code>. Findings and groups are identified <strong>by number and never by name</strong>: String equality in the language core pulls in the axiom of choice, and a conclusion about counted animals should not rest on it.</p>' +
-    '<p><code>Nat.choose</code> is not in core Lean and naive recursion is infeasible in the kernel, so the binomial coefficients are built from Pascal rows and the construction is tied back to the textbook separately: Pascal&rsquo;s rule, the row edges, the row sums and Vandermonde&rsquo;s identity, all by <code>decide</code>.</p>' +
-    '<p>Proved: the exact one-sided test in integers; the detection floor as a <strong>floor</strong> rather than the first number that happened to pass; the monotonicity of <code>p</code>, without which &ldquo;the smallest k&rdquo; may not be called a floor at all; the order of the dose series; whether the dose at which a finding appears is bounded above; survival imbalance; and that &ldquo;nobody was examined&rdquo; is not a zero while &ldquo;more affected than examined&rdquo; is not a count.</p>' +
-    '<p>On every run the capsule computes its own answer, hands the same inputs to a binary built from the same definitions and compares <strong>numbers, not records</strong>: the core prints <code>p</code> as an unreduced pair of integers and the capsule as a reduced fraction, and equality of pairs here would be equality of notation. There is no mode that skips the check. A disagreement with the core, or a core that cannot be consulted, stops the run and prints <strong>no quantity at all</strong>.</p><hr>' +
-    '<h2>🔬 How it was checked</h2>' +
-    '<ul><li><strong>The reference is pinned whole:</strong> the SHA-256 of the report PDF itself (4,336,307 bytes, 192 pages) and of the extraction from it (396 rows), and <strong>every one of the 396 cells was checked against the percentage NTP itself printed</strong>. The examples are re-derived from that extraction at every acceptance and compared byte for byte: an example edited by hand fails the build.</li>' +
-    '<li><strong>Two inconsistencies were found in the published report itself</strong> and are kept as printed rather than smoothed: a preputial-gland denominator of 30 where the group prints 31 (explained — 49 of 50 examined), and a uterus row printing 27 where every other site in that group prints 37 (unexplained). Two further NTP reports were extracted and their output <strong>discarded entirely</strong> rather than patched into shape.</li>' +
-    '<li><strong>Acceptance runs inside the image, offline:</strong> SHA-256 of the whole context, the pinned core started and made to reproduce cases the Lean kernel settled by <code>decide</code> — with a case settled <strong>negatively</strong> (exactly four fifths of survival is not yet an imbalance) checked to come back negative, and a tampered verdict checked to be caught, so a binary that always agreed would not pass.</li>' +
-    '<li><strong>62 controls</strong> — 23 input refusals, arithmetic shortcuts each shown to disagree with the definition <strong>on the real numbers of this study</strong>, a lying core caught, and end-to-end runs including the platform&rsquo;s own argument-less launch. And <strong>68 tests</strong> with no skips.</li>' +
-    '<li><strong>The staged context rehearses its own acceptance twice before the image is built</strong> — once under a foreign home directory and once with a <code>PATH</code> holding <code>python3</code> and <code>bash</code> alone: the image has no <code>git</code>, and a missing tool must not be read as permission to skip a check.</li>' +
-    '<li><strong>The capsule&rsquo;s own caveat was corrected by what a check found:</strong> it quoted the group with the largest floor <strong>count</strong> until it was changed to the largest unseen <strong>fraction</strong> — fifteen of fifty and fifteen of forty are not the same share.</li>' +
-    '<li><strong>The finished image was run twice with no network:</strong> <code>summary.json</code> matched byte for byte. Acceptance separately covers the quiet study (<strong>exit 0</strong> with every quantity printed, because &ldquo;no signal separated&rdquo; is a result and not a failure), three refusals at exit 2, and a <strong>hidden core</strong> (exit 3, <code>core_not_consulted</code>, with no quantity beside it).</li>' +
-    '<li><strong>RefCheck does not apply</strong>, and the capsule does not substitute its own checks for it: the input holds no FASTA, GFF, GenBank, CDS, coordinates or sequence markers — there is nothing here to check against a reference.</li></ul><hr>' +
-    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00143">CAPS-2026-00143</a>') + '<hr>' +
-    '<h2>⚖️ What the capsule does not do</h2>' +
-    '<p><strong>This is not a substitute for GLP toxicology, expert assessment or regulatory studies.</strong> The capsule measures nothing — it recounts what was already counted, under a declared rule.</p>' +
-    '<p>It computes no dose-response trend: the test is pairwise, and &ldquo;the series does not fall&rdquo; is an observation about the order of numbers, not a test of dose dependence. It makes no mortality and no multiplicity correction and does not claim them: the number of comparisons is printed so that it is visible how many times the coin was tossed. The one-sided test does not catch a decrease in incidence and should not. It knows nothing of what a lesion means — benign or malignant, reversible or not, substance-related or background: it counts animals, not biology. It converts no animal dose into a human exposure.</p>' +
-    '<p><strong>Model predictions are not admitted at all.</strong> The input is counted outcomes; a model&rsquo;s answer is kept in a separate capsule and is never mixed into this table.</p>' +
-    '<p>Provenance is copied through <strong>as declared</strong>: the capsule receives counts, not the study document, and has nothing to check the hashes against — the report says so in those words, &ldquo;declared, not checked&rdquo;. <strong>A hash binds bytes, not truth</strong>: the pinned PDF is the file as retrieved on 16 December 2026. The capsule has not been run on a real toxicology dossier submitted by a user. Research use only (RUO); the specialist decides.</p><hr>' +
-    '<h2>🔬 Key sources</h2>' +
-    '<ul><li>📄 <a href="https://ntp.niehs.nih.gov/sites/default/files/ntp/htdocs/lt_rpts/tr578_508.pdf">NTP TR 578 — Toxicology and Carcinogenesis Studies of Ginkgo biloba Extract (NIH Publication No. 13-5920)</a> — the pinned reference; a US Government work</li>' +
-    '<li>📄 <a href="https://ntp.niehs.nih.gov/">National Toxicology Program</a> — the programme that prints these reports, and the source of the per-sex, per-species conclusions the declared rule is held against</li>' +
-    '<li>📄 <a href="https://doi.org/10.2307/2531856">Bailer A. J., Portier C. J. <em>Biometrics</em> 1988;44:417&ndash;431</a> — the poly-3 adjustment the capsule does NOT make and does not claim</li>' +
-    '<li>📄 <a href="https://doi.org/10.2307/2340521">Fisher R. A. <em>J R Stat Soc</em> 1922;85:87&ndash;94</a> — the exact test, computed here in integers</li>' +
-    '<li>📄 <a href="https://www.nlm.nih.gov/databases/download/cpdb.html">Carcinogenic Potency Database</a> — the same studies with a DIFFERENT denominator, which is why the denominator is declared</li>' +
-    '<li>📄 <a href="/adme-profile/">OnSiteSeq adme.profile</a> — the sibling capsule: measured stability in liver microsomes</li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00143">Capsule card in the OnSiteSeq Caps registry</a></li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_tox_evidence.svg" alt="Counted Outcomes and What the Study Could Not See" style="max-height:120px;margin-bottom:1rem"><h1>Counted Outcomes and What the Study Could Not See</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool analyses counted preclinical outcomes by dose group: incidence, an exact comparison with the concurrent control and the smallest number of cases the study could detect.</p>' +
+    '<p>Survival imbalance is reported separately. No overall conclusion about safety, harm or human translation is produced (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00143">CAPS-2026-00143</a></p>';
   /* ── clinical.design.continuous: sample size for a continuous endpoint (CAPS-2026-00144) ── */
   EN['/clinical-design/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_clinical_design.svg" alt="A power curve rising with group size; a dashed line across it is the declared power of 0.80 and the point where they meet is 64 per group; a pale point to its right is 72 after the dropout adjustment; below, the caption 64 to 72" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>Sample Size for a Continuous Endpoint</h1>' +
-    '<p style="font-size:1.2em;color:#555">The number follows from the assumptions, not from the disease</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>&ldquo;We need 64 per group&rdquo; reads like a property of the disease. It is in fact a <strong>consequence of four numbers named before anyone was enrolled</strong>: the expected effect, the spread, the significance level and the power. Change any of them and the answer changes &mdash; and not by percentage points.</p>' +
-    '<p>Here is that same calculation on a run from the bundled set: an effect of 0.5 units at a spread of 1.0, two-sided alpha of 0.05, power 0.80, dropout 10%.</p>' +
-    '<table><thead><tr><th align="left">Quantity</th><th align="left">Value</th></tr></thead><tbody>' +
-    '<tr><td>Smallest integer n per group</td><td><strong>64</strong></td></tr>' +
-    '<tr><td>Total</td><td>128</td></tr>' +
-    '<tr><td>After the 10% dropout adjustment</td><td><strong>72</strong> per group (rounded <strong>up</strong>, never down)</td></tr>' +
-    '<tr><td>Power achieved at n = 64</td><td><strong>0.8014595579</strong> &mdash; not 0.80</td></tr>' +
-    '<tr><td>Power at n = 63</td><td>below the declared power: 64 is the smallest, not merely a suitable one</td></tr>' +
-    '<tr><td>Sensitivity scenarios</td><td>18 (three effects &times; three spreads &times; two powers)</td></tr>' +
-    '<tr><td>Repeated runs</td><td><strong>byte-identical</strong></td></tr>' +
-    '</tbody></table>' +
-    '<p>The row about achieved power is not pedantry. The declared power is <strong>0.80</strong>, the achieved power <strong>0.8015</strong>: a whole number of people cannot deliver exactly what was asked for, and the capsule prints what came out rather than what was requested. The same row shows why the dropout adjustment rounds up: 64 &divide; 0.9 = 71.1, and 71 people leave fewer than 64 after dropout.</p>' +
-    '<p><strong>The normal approximation is never passed off as the answer.</strong> It only seeds the search; power itself is evaluated exactly, by the noncentral t, and every printed number is <strong>independently checked against R <code>power.t.test</code></strong>.</p><hr>' +
-    '<h2>🧬 How the capsule works</h2>' +
-    '<ul>' +
-    '<li><strong>📥 Input:</strong> a directory holding one <code>plan.json</code> of schema <code>clinical-design-plan/1</code>. The document must declare the protocol version, the study identifier, <strong>human approval</strong> (<code>approved: true</code>), the design, the effect, the spread, alpha, power, the dropout fraction, an upper bound on group size and the sensitivity grid. Not declared is a refusal at exit 2, never a default.</li>' +
-    '<li><strong>The input is assumptions, and it is labelled as such.</strong> The field <code>measurement_kind</code> must read <code>design_assumption</code>; a document declaring the same numbers as <strong>measurements</strong> is refused. A calculation from a result already obtained is a retelling of the p-value, not planning.</li>' +
-    '<li><strong>📤 Output:</strong> a <code>summary.json</code> for an AI agent (the base calculation, 18 sensitivity scenarios, achieved power, the dropout adjustment, the assumptions, input hashes and the list of what the capsule does not do), a <code>sensitivity.csv</code> and a self-contained HTML report under <code>archive/</code>.</li>' +
-    '<li><strong>The upper bound is a scientific requirement, not a technical one.</strong> If the smallest n under the declared assumptions exceeds the declared maximum, the capsule <strong>prints no number</strong>: status <code>not_estimable</code>, flag <code>MAX_SAMPLE_SIZE_EXCEEDED</code> and <strong>exit 0</strong>. The calculation ran; under these assumptions there is no answer &mdash; that is a result, not a failure.</li>' +
-    '</ul><hr>' +
-    '<h2>🚪 A binary endpoint is the sibling capsule, and the refusal names its address</h2>' +
-    '<p>This capsule covers <strong>one</strong> design: two parallel arms, a continuous endpoint, superiority. A document with a binary endpoint is refused at exit 2, and the refusal names <strong>the sibling capsule and its repository</strong>: a binary endpoint is computed by <a href="/clinical-design-binary/">clinical.design.binary</a>, and time-to-event by neither.</p>' +
-    '<p>This is not a formality. Splitting into two capsules makes sense exactly as long as the refusal says <strong>where to go</strong>: &ldquo;unsupported&rdquo; without an address would turn one stop into two. Hence a dedicated <code>binary_endpoint</code> example, and an acceptance gate inside the image that checks the refusal names the sibling, its repository and the fate of time-to-event &mdash; <strong>and that no quantity is printed with it</strong>.</p><hr>' +
-    '<h2>🔬 How it was checked</h2>' +
-    '<ul>' +
-    '<li><strong>Acceptance runs inside the image, with no network:</strong> SHA-256 of the whole context, an independent calculation in R, <strong>24 tests</strong> with not one skipped (a skipped test does not count as acceptance &mdash; that is checked separately, from the junit report).</li>' +
-    '<li><strong>The independent reference is R, not a second copy of the same code.</strong> <code>tools/r_reference.R</code> computes the sizes and the achieved power with the stock <code>power.t.test</code>; a disagreement beyond 1e-9 (2e-6 for power) halts acceptance.</li>' +
-    '<li><strong>Refusals are demonstrated, not promised:</strong> eight deliberately wrong inputs (zero effect, zero spread, an unapproved plan, a dropout fraction of 1.0, power of 1.0, alpha of 0, a foreign schema, a duplicate in the grid) must each give <strong>exit 2</strong> and status <code>invalid</code>; a ninth, the binary endpoint, must additionally name the sibling capsule.</li>' +
-    '<li><strong>Repeated runs are compared byte for byte</strong> across <code>summary.json</code>, <code>sensitivity.csv</code> and the HTML.</li>' +
-    '<li><strong>A cloud run</strong> was performed separately from acceptance, launched by the platform: 64 per group, 128 in total, 72 after the adjustment, achieved power 0.8014595579, no flags. That is a check of the arithmetic on a declared example, not clinical validation.</li>' +
-    '<li><strong>The defects were found by runs, not by reading code.</strong> The example generator wiped each directory and thereby <strong>deleted the reference computed in R</strong> &mdash; acceptance would one day have checked itself against itself. And a failed build passed silently: <code>docker build</code> ran through a pipe without <code>pipefail</code>, so the checks went to the <strong>previous</strong> image carrying the same tag. Both are fixed; both were visible only on a real run.</li>' +
-    '</ul><hr>' +
-    '<h2>📊 Product availability</h2>' +
-    '<table><thead><tr><th align="left">Platform</th><th align="left">Availability</th></tr></thead><tbody>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Edge</strong></td><td>🔴 Not planned</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Desktop</strong></td><td>🔴 Not planned</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Cloud</strong></td><td>🟢 <strong>Available</strong> &mdash; capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00144">CAPS-2026-00144</a></td></tr>' +
-    '</tbody></table><hr>' +
-    '<h2>⚖️ What the capsule does not do</h2>' +
-    '<p><strong>Effect, spread, dropout and power are assumptions, not estimates</strong>, and the sensitivity scenarios form neither a distribution nor a confidence interval. The capsule does not choose an endpoint, does not choose a model, issues no clinical conclusion and <strong>does not replace a protocol, ethics or regulatory approval</strong>. Only independent parallel groups, 1:1 allocation and a two-sided alpha are covered; non-inferiority, equivalence, cluster and stepped-wedge designs, repeated measures and interim analyses are out of profile. A binary endpoint is the sibling capsule; time-to-event is computed by neither. RefCheck does not apply: no FASTA, GFF, GenBank, CDS, coordinates or sequence markers are admitted at all. Research use only; the specialist decides.</p><hr>' +
-    '<h2>🔬 Key sources</h2>' +
-    '<ul>' +
-    '<li>📄 <a href="https://database.ich.org/sites/default/files/E9_Guideline.pdf">ICH E9. Statistical Principles for Clinical Trials, Step 4, 5 February 1998</a> &mdash; design, assumptions and sensitivity analysis</li>' +
-    '<li>📄 <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/power.t.test.html">R <code>power.t.test</code> (package stats)</a> &mdash; the independent reference every printed number is checked against</li>' +
-    '<li>📄 <a href="/clinical-design-binary/">OnSiteSeq clinical.design.binary</a> &mdash; the sibling capsule: a binary endpoint under a declared formula</li>' +
-    '<li>📄 <a href="/trial-estimand/">OnSiteSeq trial.estimand</a> &mdash; the sibling capsule: a treatment effect under a declared ICH E9(R1) estimand</li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00144">Capsule card in the OnSiteSeq Caps registry</a></li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_clinical_design.svg" alt="Sample Size for a Continuous Endpoint" style="max-height:120px;margin-bottom:1rem"><h1>Sample Size for a Continuous Endpoint</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool calculates sample size for two-arm superiority with a continuous outcome using the exact noncentral t distribution. It reports achieved power, dropout adjustment and sensitivity analyses.</p>' +
+    '<p>Calculations are cross-checked with R power.t.test. Binary and time-to-event outcomes are outside this profile (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00144">CAPS-2026-00144</a></p>';
   /* ── clinical.design.binary: sample size for a binary endpoint (CAPS-2026-00145) ── */
   EN['/clinical-design-binary/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_clinical_design_binary.svg" alt="Three bars carrying the numbers 125, 128 and 131 under one and the same declaration, and a fourth empty crossed-out frame with a question mark: a protocol that did not name the formula gets no number" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>Sample Size for a Binary Endpoint</h1>' +
-    '<p style="font-size:1.2em;color:#555">One declaration, three formulas, three different numbers</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>A protocol states: &ldquo;at 45% against 65%, alpha 0.05 and power 90%, 128 subjects per group are required&rdquo;. That cannot be checked &mdash; not until it is said <strong>under which formula</strong>. The same four numbers give:</p>' +
-    '<table><thead><tr><th align="left">Formula variant</th><th align="left">What it is</th><th align="left">n per group</th></tr></thead><tbody>' +
-    '<tr><td><code>unpooled</code></td><td>separate variances</td><td><strong>125</strong></td></tr>' +
-    '<tr><td><code>pooled</code></td><td>pooled under the significance quantile, separate under power</td><td><strong>128</strong></td></tr>' +
-    '<tr><td><code>pooled_simple</code></td><td>pooled under both quantiles</td><td><strong>131</strong></td></tr>' +
-    '</tbody></table>' +
-    '<p>Six people per group apart, under <strong>identical</strong> assumptions. So a protocol that did not name the variant receives not a number but the status <strong><code>not_determined_by_the_declaration</code></strong> at <strong>exit 0</strong>: the calculation ran, and under this declaration there is no answer. One that did name it receives the number and a separate line on whether it matches what was printed.</p>' +
-    '<p>Checked against real publications: of <strong>15</strong> published calculations <strong>11 reproduce</strong> &mdash; but under <strong>three different</strong> formulas, which is to say there is no single &ldquo;formula for a binary endpoint&rdquo; in the literature. Four (<code>immunonutrition</code>, <code>lymbr</code>, <code>ticagrelor-end</code>, <code>uti-nudge</code>) reproduce under <strong>none</strong>, and that is left standing rather than tuned away.</p><hr>' +
-    '<h2>🧮 What is computed in integers, and why it matters</h2>' +
-    '<p>Everything the answer depends on is computed in <strong>exact integers</strong>, with no floating point: <code>0.05</code> in JSON is not one twentieth, and a sample size is the outcome of a comparison in which an error in the last place moves the integer by one.</p>' +
-    '<ul>' +
-    '<li><strong>Quantiles are not computed but taken from a pinned table &mdash; as a pair of bounds.</strong> The size is computed at <strong>both</strong> bounds and the number is named only if they agree. Beside it is printed whether rounding the quantile to three digits would have changed it.</li>' +
-    '<li><strong>A root is either taken exactly or not at all:</strong> each variant carries <code>root_was_exact</code>. For <code>pooled</code> on the example above it is <strong>not</strong> exact &mdash; and that is said, not hidden.</li>' +
-    '<li><strong>Dropout is applied under exactly one of two declared rules</strong>, and both are shown. On <code>cbm-alcohol</code>: the divide rule gives 151 per group, the multiply rule 148, and the published trial enrolled <strong>150</strong> &mdash; matching neither. The capsule prints that rather than smoothing it over.</li>' +
-    '</ul><hr>' +
-    '<h2>🔒 What exactly is proved</h2>' +
-    '<p>That n is the smallest integer under the declared proportions, quantiles, allocation ratio and declared formula is proved in Lean 4 &mdash; the <strong>DesignCore</strong> kernel: <strong>35 facts, every one of them on no axiom at all</strong>. The kernel takes no root and searches for no number: it <strong>checks the bound it is handed</strong>, answering three questions per variant &mdash; is n sufficient, is n &minus; 1 insufficient, and did n + 1 turn out &ldquo;sufficient but not minimal&rdquo;.</p>' +
-    '<p>On every run the capsule computes the answer itself, hands the same inputs to a binary built from the proved definitions, and compares <strong>integer against integer, with no tolerance</strong>. There is no mode that skips the check: a disagreement with the kernel, or an inability to consult it, gives <strong>exit 3</strong> and <strong>not one printed quantity</strong>.</p><hr>' +
-    '<h2>🚪 Fifteen stops, and each names itself</h2>' +
-    '<p>Fifteen input conditions are refused at <strong>exit 2</strong>, and each refusal opens with its own name in brackets &mdash; <code>[endpoint_out_of_profile]</code>, <code>[formula_variant_not_declared]</code>, <code>[effect_observed_in_this_trial]</code> and so on. Two of them are worth the rest of this page:</p>' +
-    '<ul>' +
-    '<li><strong><code>effect_observed_in_this_trial</code></strong> &mdash; a proportion declared as observed in <strong>this same</strong> trial is refused: power computed from the result obtained is a retelling of the p-value.</li>' +
-    '<li><strong><code>endpoint_out_of_profile</code></strong> &mdash; a continuous endpoint is refused <strong>with the sibling\'s address</strong>: it is computed by <a href="/clinical-design/">clinical.design.continuous</a>. A refusal without an address would leave the caller nowhere to go, so the acceptance inside the image checks for the address, not merely for the exit code.</li>' +
-    '</ul>' +
-    '<p>On any refusal the summary and the HTML report are written all the same: a run that left nothing behind cannot be examined.</p><hr>' +
-    '<h2>🔬 How it was checked</h2>' +
-    '<ul>' +
-    '<li><strong>Acceptance runs inside the image, with no network:</strong> SHA-256 of the whole context, the proved kernel binary pinned by SHA-256, the 19 protocols of the reference set, <strong>32 tests</strong> with none skipped.</li>' +
-    '<li><strong>The reproduction tally is recomputed on every build:</strong> 15 cases, 11 reproducing, exactly the four named reproducing under no formula, and the variants they reproduce under must be all three. Tuning towards a tidier tally would break acceptance.</li>' +
-    '<li><strong>An unconsulted kernel is a control of its own:</strong> a run against a non-existent binary must give <strong>exit 3</strong>, status <code>core_not_consulted</code> and no quantities.</li>' +
-    '<li><strong>Repeated runs are compared byte for byte</strong> across the summary and the report.</li>' +
-    '<li><strong>A cloud run</strong> was performed separately from acceptance: 125 / 128 / 131 by variant, the published 128 reproducing under <code>pooled</code>, the kernel agreeing on every question.</li>' +
-    '<li><strong>A defect was found by a run, not by reading code:</strong> the byte-identity check on repeats <strong>had never run at all</strong> &mdash; the loop variable expanded on the build machine, where it does not exist, and the step died right after a successful build. Fixed; the repeats are now genuinely compared.</li>' +
-    '</ul><hr>' +
-    '<h2>📊 Product availability</h2>' +
-    '<table><thead><tr><th align="left">Platform</th><th align="left">Availability</th></tr></thead><tbody>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Edge</strong></td><td>🔴 Not planned</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Desktop</strong></td><td>🔴 Not planned</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Cloud</strong></td><td>🟢 <strong>Available</strong> &mdash; capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00145">CAPS-2026-00145</a></td></tr>' +
-    '</tbody></table><hr>' +
-    '<h2>⚖️ What the capsule does not do</h2>' +
-    '<p><strong>It issues no verdict that &ldquo;the power is adequate&rdquo; at all</strong> &mdash; the verdict field stays empty, and the reason is printed beside it: adequacy is a judgement about the clinical importance of the declared effect and about the feasibility of recruitment, not a property of arithmetic. Agreement with the number printed in a protocol says only that <strong>the arithmetic worked out under some formula</strong>: it confirms neither the assumptions nor the feasibility of the study. The proportions themselves are not checked &mdash; declared is not established, and a proportion taken from a pilot study systematically overstates the effect. The smallest detectable difference is a demand on nature at the chosen size, not an estimate of the effect and not &ldquo;power after the fact&rdquo;. The profile is one binary endpoint in two parallel groups, fixed size, superiority; non-inferiority, equivalence, cluster and stepped-wedge designs are out of profile. The arcsine transform, the continuity correction and size selection by simulation are refused by name: the proved kernel holds no certificate of minimality for them. A continuous endpoint is the sibling capsule; time-to-event is computed by neither. This is not a protocol, not a statistical analysis plan and not a substitute for ethics or regulatory approval. Research use only; the specialist decides.</p><hr>' +
-    '<h2>🔬 Key sources</h2>' +
-    '<ul>' +
-    '<li>📄 <a href="https://database.ich.org/sites/default/files/E9_Guideline.pdf">ICH E9. Statistical Principles for Clinical Trials, Step 4, 5 February 1998</a> &mdash; pre-planning and the role of declared assumptions</li>' +
-    '<li>📄 <a href="https://lean-lang.org/">Lean 4 &mdash; the language and proof system the DesignCore kernel is written in</a></li>' +
-    '<li>📄 <a href="/clinical-design/">OnSiteSeq clinical.design.continuous</a> &mdash; the sibling capsule: a continuous endpoint and the exact noncentral t</li>' +
-    '<li>📄 <a href="/trial-estimand/">OnSiteSeq trial.estimand</a> &mdash; the sibling capsule: a treatment effect under a declared ICH E9(R1) estimand</li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00145">Capsule card in the OnSiteSeq Caps registry</a></li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_clinical_design_binary.svg" alt="Sample Size for a Binary Endpoint" style="max-height:120px;margin-bottom:1rem"><h1>Sample Size for a Binary Endpoint</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool calculates sample size for two-arm superiority with a binary outcome under an explicitly declared formula. Integer arithmetic is used and DesignCore confirms the smallest n.</p>' +
+    '<p>The formula variant is mandatory; without it no number is returned. Continuous and time-to-event outcomes are outside this profile (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00145">CAPS-2026-00145</a></p>';
   /* ── sar.explore: a potency series under its declared conventions (CAPS-2026-00137) ── */
   EN['/sar-explore/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_sar_explore.svg" alt="A row of points ordered by potency; two of them are joined to one hollow point above by lines of equal length — two equally near neighbours; to the right an arrow with a cut end, a censored measurement" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>A Potency Series under Its Declared Conventions</h1>' +
-    '<p style="font-size:1.2em;color:#555">The table that lies reads cleaner than the honest one</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>&ldquo;The model predicts potency 2.5-fold better than the baseline&rdquo; sounds like a measurement. In a series of measured potencies there is what follows from the numbers and what follows from <strong>conventions adopted before anyone looked at them</strong>. There are three, and not one of them is in the numbers:</p>' +
-    '<ul><li><strong>the fold at which two values are called different.</strong> It decides whether the series has <strong>one</strong> top;</li>' +
-    '<li><strong>whether a censored value (&ldquo;&gt; 5000 nM&rdquo;) may be read as a number.</strong> It decides how many compounds can be scored at all;</li>' +
-    '<li><strong>whether a compound has exactly one nearest neighbour.</strong> The data may grant none, and may grant two.</li></ul>' +
-    '<p>Here is what that means on a real series: 36 measured IC50 values for <strong>EGFR T790M</strong>, pinned from ChEMBL 37 assay <code>CHEMBL3882126</code>; Morgan fingerprints (radius 2, 2048 bits), a declared assay resolution of two-fold, a Bemis&ndash;Murcko scaffold split of 19 training and 17 test compounds.</p>' +
-    '<table><thead><tr><th align="left">Quantity</th><th align="left">Value</th></tr></thead><tbody>' +
-    '<tr><td>Compounds that can score a model <strong>at all</strong></td><td><strong>14 of 36</strong></td></tr>' +
-    '<tr><td>Why the rest cannot</td><td>19 training, 2 censored, 1 with no unique neighbour</td></tr>' +
-    '<tr><td>Mean fold error of the structure-free baseline</td><td><strong>3.128&times;</strong> (exactly 18,844,650,000 / 2,197)</td></tr>' +
-    '<tr><td>The same for the nearest-neighbour model</td><td><strong>2.548&times;</strong> (214,143,750,000,000 / 441,265,253)</td></tr>' +
-    '<tr><td>The model&rsquo;s advantage per compound</td><td>strictly between <strong>1.227&times; and 1.228&times;</strong></td></tr>' +
-    '<tr><td><strong>Assay resolution, as the client declared it</strong></td><td><strong>2&times;</strong></td></tr>' +
-    '<tr><td>Closest pair <em>across</em> the split</td><td>63 bits of 69 (<strong>&asymp; 0.913</strong>)</td></tr>' +
-    '<tr><td>Top of the series at two-fold resolution</td><td><strong>a class of 8 compounds</strong></td></tr>' +
-    '</tbody></table>' +
-    '<p>The advantage is <strong>five times smaller</strong> than what the assay itself resolves. So the capsule reports not &ldquo;the model beats the baseline&rdquo; but status <code>needs_decision</code> with the flag <code>ADVANTAGE_BELOW_RESOLUTION</code> — and prints both quantities as exact fractions, before any root is taken.</p>' +
-    '<p>And compound <code>CHEMBL3904966</code> (8.0 nM) poses a question the data do not answer: it has <strong>two equally near</strong> training neighbours — <code>CHEMBL3545154</code> (4.4 nM) and <code>CHEMBL3970231</code> (1.9 nM), both 59 bits of 75. At the declared two-fold those two are <strong>distinguishable from each other</strong>: 1.8&times; against 4.2&times; of error. &ldquo;The nearest neighbour&rdquo; is not a function of the data here. Taking whichever came first in the file would report 15 compounds and a different advantage — 1.242&times;.</p><hr>' +
-    '<h2>🩸 A bound written as a number</h2>' +
-    '<p>Two compounds of the series — gefitinib and lapatinib, <strong>both approved drugs</strong> — are measured as <code>&gt; 5000 nM</code>. Those are intervals: they have no fold error. The commonest kind of &ldquo;tidying the data&rdquo; is to write them as 5000 nM. The capsule ships that run rather than describing it:</p>' +
-    '<table><thead><tr><th align="left"></th><th align="left">the honest table</th><th align="left">the bound as a number</th></tr></thead><tbody>' +
-    '<tr><td>Scorable compounds</td><td>14</td><td>16</td></tr>' +
-    '<tr><td>Mean fold error, baseline</td><td>3.128&times;</td><td><strong>6.856&times;</strong></td></tr>' +
-    '<tr><td>The same, model</td><td>2.548&times;</td><td><strong>5.895&times;</strong></td></tr>' +
-    '<tr><td><strong>Findings in the report</strong></td><td><strong>9</strong></td><td><strong>7</strong></td></tr>' +
-    '</tbody></table>' +
-    '<p>The numbers got <strong>twice as bad</strong>, and the findings got <strong>fewer</strong>. The table that lies reads cleaner than the honest one: exactly the flags that spoke of censoring are the ones that vanished. That is the capsule&rsquo;s main result, and it is presented as a run.</p><hr>' +
-    '<h2>🧬 How the capsule works</h2>' +
-    '<ul><li><strong>📥 Input:</strong> a directory holding a JSON document and the files it declares — a measurement table in CSV (<code>compound_id,smiles,relation,value</code>) and the target&rsquo;s reference sequence in FASTA. The document must declare the assay resolution fold, the fingerprint toolkit and its version, the radius and the number of bits, the split by name, the baseline and the model, the SHA-256 of every file, the target accession, and <strong>the offset to the reference numbering together with the reason it is that number</strong>. Undeclared is a refusal, not a default.</li>' +
-    '<li><strong>Every potency arrives as a string.</strong> <code>"0.7"</code>, not <code>0.7</code>: <code>0.1</code> in JSON is not one tenth, and a capsule deciding &ldquo;do these two differ two-fold&rdquo; in floating point would answer differently depending on the order of multiplication. Inside, everything is <strong>exact integers in thousandths of a nanomolar</strong>, and folds are compared by cross-multiplying integers.</li>' +
-    '<li><strong>A censored value does not become a number.</strong> An interval has no fold error; it enters neither the median nor the model&rsquo;s score, and the compound stays in the report with the reason named rather than disappearing from the denominator in silence.</li>' +
-    '<li><strong>The client declares the split; the capsule checks whether it holds.</strong> The scaffolds are disjoint — and still the closest pair across the split stands at 0.913, so <strong>there is leakage</strong>. Splitting by rows instead puts a test compound at a Tanimoto of <strong>1.0 (72 bits of 72)</strong> from a training one, and there the model does not beat the baseline at all.</li>' +
-    '<li><strong>A compound named on neither side of the split is a refusal.</strong> Excluding a compound is a declaration, not a default: that is precisely how inconvenient measurements leave a denominator quietly.</li>' +
-    '<li><strong>📤 Output:</strong> <code>summary.json</code> for an AI agent (the order of compounds, the top class, the neighbour table with its classes of equals, both folds as exact fractions, the list of unscorable compounds with reasons, the shortcuts printed beside the definition, the block of agreement with the proved core and the list of what the core does <strong>not</strong> check) and a self-contained HTML report.</li></ul><hr>' +
-    '<h2>🧱 What needs a human decision</h2>' +
-    '<p>Eighteen flags move a run to status <code>needs_decision</code> — and keep <strong>exit 0</strong>: a run that named no winner is still a result.</p>' +
-    '<ul><li><strong><code>NEAREST_NEIGHBOUR_NOT_UNIQUE</code></strong> — a test compound has several exactly equally similar training neighbours: the prediction is not one.</li>' +
-    '<li><strong><code>ADVANTAGE_BELOW_RESOLUTION</code></strong> — the model&rsquo;s advantage does not reach what the assay itself resolves. <strong><code>NO_ADVANTAGE</code></strong> — it does not beat the baseline at all.</li>' +
-    '<li><strong><code>SPLIT_LEAKS_AT_THRESHOLD</code></strong> — compounds the declared similarity calls the same thing stand on opposite sides of the split.</li>' +
-    '<li><strong><code>BASELINE_BETTER_ON_WHOLE_SERIES</code></strong> — a structure-free baseline recomputed over the whole series looks better than the model; the quantities rest on different numbers of compounds and are <strong>not comparable</strong>. On this series that is the case: 2.424&times; against 2.548&times;, and the shortcut flatters the <strong>baseline</strong>.</li>' +
-    '<li><strong><code>TOP_NOT_UNIQUE</code></strong>, <strong><code>INDISTINGUISHABILITY_NOT_TRANSITIVE</code></strong> — the top of the series is a class of equals; chaining comparisons down the sorted list merges <strong>34 of the 36</strong> compounds into one class spanning 0.7 to 54 nM, a 77-fold spread.</li>' +
-    '<li><strong><code>CENSORED_IN_TEST</code></strong>, <strong><code>UNSCORABLE_TEST_COMPOUNDS</code></strong>, <strong><code>DUPLICATE_STRUCTURES</code></strong>, <strong><code>REFCHECK_MISMATCH</code></strong>, <strong><code>WRONG_NUMBERING_WOULD_BE_CONFIRMED</code></strong>.</li></ul><hr>' +
-    '<h2>🧪 A mutation position is declared, not computed</h2>' +
-    '<p>The substitution <strong>T790M</strong> is written in the numbering of the UniProt P00533 precursor, counted from the initiator methionine. In mature-protein numbering the same substitution is <strong>position 766</strong>: the difference of 24 residues is the signal peptide. Both are found in the literature, and neither is &ldquo;the correct one&rdquo;.</p>' +
-    '<p>So one of the examples declares <code>T766M</code> <strong>with no offset</strong>. The pinned <a href="/refcheck/">RefCheck</a> 0.3.1 refutes the claim: position 766 of the attached sequence carries <strong>M</strong>, not T. The run comes back at <strong>exit 0</strong> with status <code>needs_decision</code> and every quantity in place — a finding about the document, not a failure of the capsule.</p>' +
-    '<p>And beside it stands the second flag, which is why that case exists: a check of whether position 766 carries the <strong>mutant</strong> residue M <strong>would have confirmed</strong> the claim. The familiar mutant check would have agreed with the wrong numbering here — so the capsule prints both and says which is which.</p>' +
-    '<p>The distinction is obligatory: a MISMATCH on the document&rsquo;s claim is a finding; a MISMATCH on what the capsule itself read is <strong>its own error</strong>, and that is exit 3.</p>' +
-    '<p>The assay record also contradicts itself: <code>assay_type</code> = <code>B</code> (&ldquo;Binding&rdquo;) against <code>bao_label</code> = &ldquo;cell-based format&rdquo;, while the description is a biochemical FP assay on recombinant protein. The contradiction is printed, not resolved.</p><hr>' +
-    '<h2>🔒 What exactly is proved</h2>' +
-    '<p>The order of compounds, the tie between neighbours, the median and the products of fold errors are proved in Lean 4 — the <strong>SarCore</strong> kernel, no mathlib, kernel-checked by <code>decide</code>. <strong>30 theorems</strong>, depending on <code>propext</code> alone, <strong>17 on no axiom at all</strong>, not one on <code>Classical.choice</code>. That last point is not hypothetical: String equality and <code>String.toList</code> in the language core both pull the axiom of choice in — which is why <strong>compounds and scaffolds are identified by index and never by name</strong>, so that a conclusion about real measurements does not rest on choice. <code>native_decide</code> is forbidden by a separate check: it would trust the compiler instead of the kernel.</p>' +
-    '<p>Proved, in particular, that <strong>the absence of an answer is not agreement</strong>: a censored value, an empty union of bits and an empty series yield no prediction. That the uniqueness of the nearest neighbour is <strong>a verdict of its own</strong> beside the class of equals. And that indistinguishability at a declared resolution <strong>is not transitive</strong>, so the top of the series is a class and not the first line of a sorted table.</p>' +
-    '<p>On every run the capsule computes its own answer, hands the same inputs to a binary built from the proved definitions, and compares <strong>integer for integer, with no tolerance</strong> — 1310 comparisons on the main run, all 630 pairs among them. There is no mode that skips the check. A disagreement with the core, or an inability to consult it, stops the run and prints <strong>not one</strong> quantity.</p><hr>' +
-    '<h2>🔬 How it was checked</h2>' +
-    '<ul><li><strong>Acceptance runs inside the image, offline:</strong> the SHA-256 of the whole context re-checked, both pinned binaries started, the integers the Lean kernel settled by <code>decide</code> reproduced (with a case the kernel settled <strong>negatively</strong> checked to come back negative, and a product tampered to 999/1000 required to be caught — a binary that always agreed would not pass), the RefCheck gate, 28 controls, all six examples <strong>end to end with RDKit actually running</strong>, and 36 tests with no skips.</li>' +
-    '<li><strong>The controls exhibit refusals rather than promising them:</strong> twelve rejected documents, three rejected tables and seven obvious shortcuts, each shown to disagree with the definition <strong>on the real numbers of this series</strong> — the bound as a value, the first line as the nearest neighbour, a chain of comparisons instead of a class of equals, the median of the whole series instead of the training part.</li>' +
-    '<li><strong>The RefCheck gate pins the tool version and the build&rsquo;s SHA-256</strong> and runs five cases, including the mature numbering with no offset (MISMATCH expected) and deliberately wrong shifts <strong>in both directions</strong>. They discriminate here: positions 789 and 791 of P00533 carry residues different from 790.</li>' +
-    '<li><strong>The acceptance of the staged context is rehearsed twice before the image is built</strong> — once under a foreign home directory, so a test that quietly finds a tool in the developer&rsquo;s home fails here instead of skipping inside the image, and once with a <code>PATH</code> holding only <code>python3</code> and <code>bash</code>: the image has no <code>git</code>, and a missing tool must not read as permission to skip a check. The first rehearsal caught exactly that — a <code>git diff</code> in the acceptance, which inside the image would always have answered &ldquo;changed&rdquo;; the table is now compared by SHA-256.</li>' +
-    '<li><strong>The split of this series had to be recomputed.</strong> The earlier record of &ldquo;19 training and 15 test&rdquo; is wrong: over all 36 compounds it is 19 and <strong>17</strong>, because the two censored drugs carry scaffolds of their own. Every product of folds was recomputed from that.</li>' +
-    '<li><strong>The finished image was run twice with no network:</strong> <code>summary.json</code> matched byte for byte. Acceptance separately covers the platform&rsquo;s own invocation <strong>with no path arguments at all</strong> (exit 0, the report in <code>archive/</code>, <code>_cockpit</code> files preserved), the refusal of a split that drops two measured compounds (exit 2 before any chemistry is read, with nothing in <code>summary.json</code> but the schema, version, status, reason and limitations), and a <strong>hidden core</strong> (exit 3, <code>core_not_consulted</code>, no quantity beside it).</li></ul><hr>' +
-    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00137">CAPS-2026-00137</a>') + '<hr>' +
-    '<h2>⚖️ What the capsule does not do</h2>' +
-    '<p><strong>IC50 is not an affinity and not activity in an organism.</strong> The capsule prints the numbers the source printed and says nothing about a binding constant, about an effect on a cell, or about how a compound behaves in a patient. It proposes no new compounds and does not explain why one is more potent than another. It trains no model beyond one nearest neighbour, computes no free energy, looks at no structure and predicts neither ADME nor toxicity. It does not check whether the declared resolution fold matches the real spread of repeats: that is the client&rsquo;s claim. It cannot detect that two assays have been merged under one name: it has nothing but the declaration.</p>' +
-    '<p><strong>Similarity is a property of the declared fingerprint generator</strong>, its radius and its length, not a property of the molecules: change the radius and the same two molecules change their similarity. <strong>A Bemis&ndash;Murcko scaffold is a definition, not a truth</strong>: two compounds differing by one atom in a ring fall into different scaffolds. A number about predictability is a claim about <strong>the split</strong>, not about the series. <strong>A hash binds bytes, not truth</strong>: ChEMBL reissues values between releases and UniProt changes sequences; the files pinned here are the files as retrieved on 16 December 2026. The advantage measured here is the advantage of one nearest-neighbour rule on one series of 36 compounds from one assay: evidence about <strong>this series</strong>, not about the method. Research use only (RUO); the specialist decides.</p><hr>' +
-    '<h2>🔬 Key sources</h2>' +
-    '<ul><li>📄 <a href="https://www.ebi.ac.uk/chembl/">ChEMBL — a database of measured activity</a> — the source of the pinned series; data under CC BY-SA 3.0</li>' +
-    '<li>📄 <a href="https://www.uniprot.org/uniprotkb/P00533/entry">UniProt P00533 (EGFR_HUMAN)</a> — the target&rsquo;s reference sequence; UniProt data under CC BY 4.0</li>' +
-    '<li>📄 <a href="https://doi.org/10.1021/jm9602928">Bemis G. W., Murcko M. A. The properties of known drugs. 1. Molecular frameworks. <em>J Med Chem</em> 1996;39:2887&ndash;2893</a> — the scaffold definition the split rests on</li>' +
-    '<li>📄 <a href="https://doi.org/10.1021/ci100050t">Rogers D., Hahn M. Extended-connectivity fingerprints. <em>J Chem Inf Model</em> 2010;50:742&ndash;754</a> — the Morgan fingerprints, pinned by radius and length</li>' +
-    '<li>📄 <a href="https://www.rdkit.org/">RDKit — the fingerprint toolkit, pinned by version and SHA-256</a></li>' +
-    '<li>📄 <a href="/refcheck/">RefCheck — a proved core for checking claims against a reference</a> — the tool the position claims are sent to</li>' +
-    '<li>📄 <a href="/docking-screen/">OnSiteSeq docking.screen</a> — the sibling capsule: a docking run under its declared conventions</li>' +
-    '<li>📄 <a href="https://lean-lang.org/">Lean 4 — the language and proof assistant the SarCore kernel is written in</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00137">Capsule card in the OnSiteSeq Caps registry</a></li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_sar_explore.svg" alt="A Potency Series under Its Declared Conventions" style="max-height:120px;margin-bottom:1rem"><h1>A Potency Series under Its Declared Conventions</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool analyses a measured potency series: compound comparisons, nearest-neighbour prediction error and scaffold-split checks. Fold, censoring and split conventions are declared in advance.</p>' +
+    '<p>IC50 is not affinity or in-vivo activity. No clinical conclusions are produced. Research use only (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00137">CAPS-2026-00137</a></p>';
   /* ── pk.nca: non-compartmental pharmacokinetic analysis (CAPS-2026-00093) ── */
   EN['/he-costeffect/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_he_costeffect.svg" alt="A cost-effectiveness plane: strategies as points, a polyline joining the undominated ones, a crossed-out grey point above the line marked as dominated, a hollow point above the dashed chord marked as extendedly dominated, and the increment of one segment drawn as a cost-effect step" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>Cost-Effectiveness of Competing Strategies</h1>' +
-    '<p style="font-size:1.2em;color:#555">The cycle length, the occupancy charged, the half-cycle correction and the discount rates are declared, not inferred — otherwise the input is refused</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>An ICER calculation <strong>always returns a number</strong>. Charge costs on start-of-cycle occupancy instead of end-of-cycle, use a discount exponent of t instead of t+1, count the initial row of the cohort, leave the half-cycle correction off — and the output is not a refusal but a tidy, plausible ratio that looks exactly like a correct one.</p>' +
-    '<p>How far this is from a quibble about presentation shows on the very reference the capsule reproduces. Eight equally plausible combinations of those conventions give, on one and the same model, total costs from £44,663 to £49,592 — a spread of 11% — and an ICER <strong>from 6,134 to 6,640</strong>. Exactly one of the eight reproduces the published figures. A ratio computed under a different convention is therefore <strong>a different quantity, not an approximation</strong> of this one, and the two cannot be compared. The capsule requires the conventions to be declared and carries them alongside the numbers.</p>' +
-    '<p>There is a second trap, and it is in the arithmetic rather than the conventions. <strong>A ratio loses the sign of the increment.</strong> A move that is cheaper and better and a move that is dearer and worse can yield <strong>the same number</strong>: £5 per life year gained and £5 per life year lost are indistinguishable once the increment has been divided. This is not an artefact of the implementation but a proved property of the ratio, so increments travel inside the engine as a (cost, effect) pair and are never divided, and an <code>icer</code> field appears only where the move is a genuine trade-off.</p><hr>' +
-    '<h2>🧬 How the capsule works</h2>' +
-    '<ul><li><strong>📥 Input:</strong> one JSON document — states with their costs and utilities, strategies with their transition matrices by phase, the horizon in cycles, and the <strong>declared conventions</strong>: the cycle unit and length, occupancy charged at the start or the end of the cycle, the half-cycle correction (none, effects, both), two discount rates and the exponent they use, the effect measure, the perspective. A willingness-to-pay threshold is optional.</li>' +
-    '<li><strong>The input layer.</strong> Nothing is inferred from the data: an unknown field, a duplicate JSON key, <code>NaN</code>, a matrix row that sums to anything but exactly one, an absorbing state with a way out, phases that do not cover the horizon — refusal with a named reason. Numbers are read as exact decimals; rounding happens <strong>once, on output</strong>.</li>' +
-    '<li><strong>Two row forms and no others.</strong> A row is accepted as probabilities summing exactly to one, or as non-negative counts to be normalised. Rates, odds and censored counts are refused <strong>by name</strong>: converting between them is a modelling decision for a human.</li>' +
-    '<li><strong>A frontier, not pairwise comparisons.</strong> Dominated and extendedly dominated strategies are named and removed in that order, as two separate steps: an extendedly dominated option <strong>may be dominated by nobody</strong>, and a dominance filter will never catch it.</li>' +
-    '<li><strong>Checked against the proof.</strong> On every run each cycle of each strategy and the whole frontier are recomputed by binaries built from definitions proved in Lean 4 — in integers, bit for bit, <strong>with no tolerance</strong> — and only then is the same quantity computed in floating point.</li>' +
-    '<li><strong>📤 Output:</strong> <code>summary.json</code> for an AI agent (the declared conventions, discounted and undiscounted costs and effects, the share of the cohort absorbed, the frontier, two separate lists of what was removed, increments with a verdict and exact fractions, flags with their meanings, 11 limitations, the differential-check block) and an HTML report.</li></ul><hr>' +
-    '<h2>🧱 Where it refuses and where it computes</h2>' +
-    '<ul><li><strong>Refusal when a convention is not declared.</strong> No discount rate for effects — the input is refused rather than treated as &laquo;zero by default&raquo;. Substituting the usual choice for a human is not the capsule\'s to make: the half-cycle correction moves the reference ICER from 6,264 to 6,295, so the choice here is not cosmetic.</li>' +
-    '<li><strong>Refusal on a description that contradicts itself:</strong> a matrix row summing to 0.999, an absorbing state with a non-zero way out, QALYs without utilities, a pairwise comparison against a common baseline with four options, a model form outside the single supported one.</li>' +
-    '<li><strong>Refusal instead of choosing for a human.</strong> Two strategies with identical cost and identical effect are refused: which of them is &laquo;the same one&raquo; is a human\'s call.</li>' +
-    '<li><strong>Withholding instead of approximating.</strong> Without a declared willingness-to-pay threshold, net benefit is <strong>not computed at all</strong>, and no accept-or-reject verdict appears in any form. The <code>icer</code> field is absent for the <code>dominant</code>, <code>dominated</code> and <code>same_effect</code> verdicts — not because it is hard to compute, but because there it misleads.</li>' +
-    '<li><strong>A flag rather than a refusal</strong> where the model is accepted but must be read with care: the cohort is not fully absorbed at the horizon, the two discount rates differ, effects are undiscounted, utilities are unity in every living state, an absorbing state carries non-zero costs, there are more than two options (whose arithmetic no external reference confirms).</li></ul><hr>' +
-    '<h2>🔁 How it is verified</h2>' +
-    '<ul><li><strong>The proof.</strong> The <code>cecore</code> package in Lean 4.36.0 (no mathlib, <code>decide</code> rather than <code>native_decide</code>, an axiom audit at build time, not one <code>sorry</code>): fourteen theorems in integer arithmetic. It is proved that the ratio loses the sign of the increment; that extended dominance is equivalent to decreasing sequential ICERs; that an extendedly dominated option may be dominated by nobody; that the frontier is exactly the set of undominated options; that cohort mass is conserved exactly. The build <strong>fails</strong> if the axiom audit shows anything beyond <code>propext</code> and <code>Quot.sound</code>.</li>' +
-    '<li><strong>A differential check on every run.</strong> The proved binaries <code>ce_trace</code> and <code>ce_frontier</code> → an exact mirror in rationals (bit-identical integers, <strong>no tolerance</strong>) → floating point with a tolerance <strong>derived</strong> from the size of the problem rather than taken as a constant. A disagreement <strong>stops the run</strong> and prints nothing: it is a defect in the code, not a bad input.</li>' +
-    '<li><strong>Deliberately wrong controls.</strong> Six positive controls derivable by hand without this code, and eight wrong ones, each of which must fail in a named way — including a substituted proved core.</li>' +
-    '<li><strong>The check itself tested by mutation.</strong> Five faults were introduced: a transposed matrix, the occupancy weighting dropped, strictness removed from dominance, the sign flipped in extended dominance, and the occupancy convention ignored. The first four were caught by a proved binary, the fifth by the floating-point layer: a gap of 2,121.81 against a derived tolerance of 2·10⁻⁸.</li>' +
-    '<li><strong>Offline image acceptance:</strong> 14 of 14 controls and 67 tests with <strong>no skips at all</strong> inside the image, two runs with a byte-identical <code>summary.json</code>, and separate checks of the platform\'s own invocation, of a directory holding several documents, and of a refused input.</li>' +
-    '<li><strong>End-to-end run in the cloud:</strong> monotherapy £44,663.45 and 7.991207 years, combination £50,602.56 and 8.937389, ICER 6,276.92 — to the last digit as in the offline acceptance; the check against the proved core ran there too. The run\'s <code>summary.json</code> was <strong>byte-identical</strong> to a run of the same document on a different machine against separately built binaries. That is a check of packaging and reproducibility, not a scientific validation.</li></ul><hr>' +
-    '<h2>🔎 What was found in the reference itself</h2>' +
-    '<p>The reference is the Chancellor 1997 HIV model as it travels through the vignette of the <code>rdecision</code> package and the Briggs textbook. <strong>All eleven</strong> figures published by the vignette are reproduced to the last printed digit, the half-cycle correction included.</p>' +
-    '<p>In doing so a defect surfaced in the vignette\'s own source: the A→C transition is divided by the total of <strong>another</strong> row (<code>nC</code> instead of <code>nA</code>). It is invisible in every published figure — both denominators give 0.034 at three decimal places, and the vignette\'s own test compares against a tolerance of 0.01. The vignette explains the gap between its ICER of 6,264 and the 6,276 printed by Briggs as &laquo;a rounding error&raquo;; correcting that one denominator gives <strong>6,276.9</strong>, which is the textbook\'s figure.</p>' +
-    '<p>The capsule pins <strong>both</strong> anchors with two examples differing in exactly one matrix row: 6,264.00 as published and 6,276.92 with the denominator corrected. This is deliberate: reproducing someone\'s work and that work being right are different claims, and they must not be mixed.</p><hr>' +
-    '<h2>📊 Availability</h2>' +
-    '<table><thead><tr><th>Platform</th><th>Availability</th></tr></thead><tbody>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Edge</strong></td><td>🔴 Not planned</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Desktop</strong></td><td>🔴 Not planned</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Cloud</strong></td><td>🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00097">CAPS-2026-00097</a></td></tr>' +
-    '</tbody></table><hr>' +
-    '<h2>⚖️ What the capsule does not do</h2>' +
-    '<p>The proofs cover <strong>selected functions of the core</strong> — dominance, the extraction of the undominated, the criterion for extended dominance, the conservation of cohort mass — and the differential check covers the implementation\'s agreement with them. Parsing the input, sorting, the loop that removes extendedly dominated options, discounting and the half-cycle correction are <strong>not proved</strong>.</p>' +
-    '<p>Transition probabilities, costs and utilities are taken <strong>as declared</strong>: their provenance, currency and applicability to your population are not checked, and a mixture of utilities and costs from different populations cannot be detected — they arrive in the input document already as numbers. The capsule does <strong>not</strong> choose a willingness-to-pay threshold and does <strong>not</strong> decide questions of reimbursement, price or listing. Version 0.1.0 has no probabilistic sensitivity analysis, no confidence intervals around the ICER and no acceptability curves: the model is deterministic. Extrapolation beyond the horizon is not performed. The arithmetic of more than two options is not confirmed by an external reference with published numbers: no such reference could be found. Utilities are not confirmed by an external reference either: in the available reference they are unity in every living state. Research use only (RUO).</p><hr>' +
-    '<h2>🔬 Key sources</h2>' +
-    '<ul><li>📄 Chancellor JV, Hill AM, Sacristán JA, Dewilde S, Fleurette F. Modelling the cost effectiveness of lamivudine/zidovudine combination therapy in HIV infection. <em>PharmacoEconomics</em> 1997;12(1):54–66 — the original model</li>' +
-    '<li>📄 Briggs A, Sculpher M, Claxton K. <em>Decision Modelling for Health Economic Evaluation</em>. Oxford University Press, 2006, Exercise 2.5 — the printed figure of 6,276</li>' +
-    '<li>📄 <a href="https://cran.r-project.org/package=rdecision">The rdecision package on CRAN</a> — the vignette with eleven published figures and the defect in the A→C denominator</li>' +
-    '<li>📄 <a href="https://cran.r-project.org/package=heemod">The heemod package on CRAN</a> — a second open implementation of the same model</li>' +
-    '<li>📄 <a href="https://lean-lang.org/">Lean 4 — the language and proof system the CECore kernel is written in</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00097">The capsule\'s entry in the OnSiteSeq Caps registry</a></li>' +
-    '<li>📄 <a href="/itc/">Meta-analysis and indirect comparisons</a> — sibling capsule in this section</li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_he_costeffect.svg" alt="Cost-Effectiveness of Competing Strategies" style="max-height:120px;margin-bottom:1rem"><h1>Cost-Effectiveness of Competing Strategies</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The Markov cohort model compares strategies by costs and effects with declared cycles, discounting and half-cycle correction. It removes dominated strategies and reports incremental pairs and ICERs.</p>' +
+    '<p>All model conventions are declared in the input. Economic results do not replace clinical or regulatory decisions. Research use only (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00097">CAPS-2026-00097</a></p>';
   EN['/pk-nca/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_pk_nca.svg" alt="A concentration-time curve after a single oral dose, the area beneath it cut into trapezoids, the peak marked with a point, and the terminal part enclosed by the declared window with a straight fitted line" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>Non-Compartmental Pharmacokinetic Analysis</h1>' +
-    '<p style="font-size:1.2em;color:#555">The units, the rule for values below the limit of quantification and the rule that selects the terminal window are declared, not inferred — otherwise the input is refused</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>An NCA calculation <strong>always returns a number</strong>. Swap the order of the samples, drop the pre-dose point, quietly substitute zero for &laquo;below the limit of quantification&raquo;, take the wrong terminal window — and the output is not a refusal but a tidy, plausible AUC that looks exactly like a correct one.</p>' +
-    '<p>This is not a quibble about presentation. A published NCA table can be reproduced only under the rule that produced it: Phoenix WinNonlin first takes consecutive declining sets and then the best adjusted R², while PKNCA and Pumas do it the other way round. Comparing lambda_z, half-life, AUCinf, clearance or volume of distribution computed under different rules is therefore <strong>invalid rather than approximate</strong>. The capsule requires the rules to be declared and carries them alongside the numbers.</p><hr>' +
-    '<h2>🧬 How the capsule works</h2>' +
-    '<ul><li><strong>📥 Input:</strong> one JSON document — administration, matrix, analyte role, time and concentration units, dose (mg/kg requires a declared weight), the rule for values below the limit of quantification, the rule for the terminal window, and the time-concentration pairs of each subject.</li>' +
-    '<li><strong>The input layer.</strong> Nothing is inferred from the data: an unknown field, a duplicate JSON key, a duplicate sampling time, a value outside the declared list — refusal with a named reason. Time is <strong>not converted</strong>; concentration is brought to mg/L exactly, every factor being a power of ten.</li>' +
-    '<li><strong>Exact integers.</strong> Times and concentrations are read as exact decimals and scaled to integers: the area is computed without division, in doubled form.</li>' +
-    '<li><strong>Checked against the proof.</strong> On every run the same area is computed by a binary built from the definition proved in Lean 4, then in exact rationals, and only then in double precision.</li>' +
-    '<li><strong>📤 Output:</strong> <code>summary.json</code> for the AI agent (declared units and rules, parameters, the terminal window with its adjusted R², withheld parameters with reasons, flags, limitations, the differential-check block) and an HTML report.</li></ul>' +
-    '<p><strong>The profile of this version is narrow and declared:</strong> a single extravascular dose, plasma, parent analyte. Intravenous routes, multiple dosing, steady state, urine, tissue matrices, metabolites and several analytes are refused <strong>by name</strong> — so that the caller learns the case exists and is not covered.</p><hr>' +
-    '<h2>🧱 Where it refuses, and where it computes</h2>' +
-    '<ul><li><strong>Refusal on data that contradicts the declared route.</strong> A single oral dose has an absorption phase, so the maximum cannot sit at the pre-dose point: that is either an intravenous profile with someone else\'s label or a dose that was never given. A naive calculation returns an area, a half-life and a clearance for such an input.</li>' +
-    '<li><strong>Refusal when every concentration is zero.</strong> The exact area is zero and every proved property holds for it — the arithmetic itself will not object, and there is nothing to appraise.</li>' +
-    '<li><strong>Withholding instead of approximation.</strong> A terminal phase shorter than three points, or a non-declining tail that has no half-life — the slope-dependent parameters are withheld with a stated reason. On a non-declining tail a naive implementation prints a <strong>negative</strong> half-life.</li>' +
-    '<li><strong>A flag rather than a refusal</strong> where the data are accepted but must be read with care: a pre-dose sample with a non-zero concentration (it enters the first trapezoid and is not zeroed), a peak at the earliest sample taken (Tmax is censored by the schedule, Cmax is a lower bound), a window taken from the document, a dose derived from body weight.</li></ul><hr>' +
-    '<h2>🔁 How it is validated</h2>' +
-    '<ul><li><strong>The proof.</strong> The <code>pkcore</code> package in Lean 4 (no mathlib, axioms audited at build time, not one <code>sorry</code>): five theorems about the exact trapezoid area. The <code>pk_twice_auc</code> binary is built from the very definition the theorems are about.</li>' +
-    '<li><strong>A differential check on every run.</strong> The proved binary → an exact mirror in integers and fractions (bit-identical integers, <strong>no tolerance</strong>) → double precision (tolerance 1e-12, justified: with 200 terms the accumulated error is about 2.2e-14). A disagreement <strong>stops the run</strong> and prints nothing: that is a defect in our code, not a bad input.</li>' +
-    '<li><strong>Deliberately wrong controls.</strong> One positive control derivable by hand without this code, and thirteen wrong ones, each of which must fail in a named way — including a replaced proved core. The controls were run against six mutations of the capsule; each was caught by the control meant for it.</li>' +
-    '<li><strong>Offline image acceptance:</strong> 14 of 14 controls and 138 tests inside the image, two runs with a byte-identical <code>summary.json</code>, and separate checks of the platform\'s own invocation and of a refused input.</li>' +
-    '<li><strong>An end-to-end cloud run:</strong> AUClast 56.1 and a half-life of 6.26096815038089 h — identical to the offline acceptance to the last digit; the check against the proved core ran there too. The input is synthetic, so this confirms packaging and reproducibility, not scientific validity.</li>' +
-    '<li><strong>An external reference from another vendor.</strong> Separately from acceptance, a comparison with a <strong>Phoenix WinNonlin 6.3/7.0</strong> export (shipped in the NonCompart package, 2018) is pinned for the Theoph dataset: eight parameters of subject 1, worst relative difference 7.1e-10, which is the rounding of the published values. That comparison <strong>needs the network</strong> and is not part of the offline image acceptance. Agreement means agreement <strong>with the Phoenix rule</strong>, not correctness as such, and nobody has re-run it on 8.x.</li></ul><hr>' +
-    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00093">CAPS-2026-00093</a>') + '<hr>' +
-    '<h2>⚖️ What the capsule does not do</h2>' +
-    '<p>The proofs are about the <strong>exact</strong> trapezoid arithmetic, and the check is about the implementation agreeing with that arithmetic. Neither says that the measurements are right, that the units were declared correctly, that the sampling schedule was adequate, that the terminal-window rule suits these data, or that extrapolation to infinity is admissible. No conclusion about exposure, efficacy, safety or dose follows from an area, and the capsule computes no dosing recommendation. Bioequivalence, group-level statistics, modelling and simulation are outside it. For rules that substitute something for values below the limit of quantification there is no external reference at all — neither Theoph nor Indometh contains a single such value, and the capsule says so with a flag. Research use only (RUO).</p><hr>' +
-    '<h2>🔬 Key sources</h2>' +
-    '<ul><li>📄 <a href="https://raw.githubusercontent.com/wch/r-source/trunk/src/library/datasets/data/Theoph.R">The Theoph dataset (oral theophylline, 12 subjects) in the R sources</a> — the concentrations; provenance: Boeckmann, Sheiner &amp; Beal, <em>NONMEM Users Guide Part V</em> (1994), study by R. Upton</li>' +
-    '<li>📄 <a href="https://cran.r-project.org/package=NonCompart">The NonCompart package on CRAN</a> — the published parameter values, a Phoenix WinNonlin 6.3/7.0 export (Certara, 2018)</li>' +
-    '<li>📄 <a href="https://cran.r-project.org/package=PKNCA">The PKNCA package on CRAN</a> — a different terminal-window rule: best fit first, then the declining filter</li>' +
-    '<li>📄 <a href="https://lean-lang.org/">Lean 4 — the language and proof assistant the PKCore kernel is written in</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00093">Capsule card in the OnSiteSeq Caps registry</a></li>' +
-    '<li>📄 <a href="/target-evidence/">Drug-target evidence matrix</a> — sibling capsule in this section</li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_pk_nca.svg" alt="Non-Compartmental Pharmacokinetic Analysis" style="max-height:120px;margin-bottom:1rem"><h1>Non-Compartmental Pharmacokinetic Analysis</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>Non-compartmental analysis calculates AUC, terminal phase, half-life and related parameters from concentration–time data. Unit, BLQ and terminal-window rules are declared in advance.</p>' +
+    '<p>Unsupported parameters are withheld with a reason. Results are not dosing recommendations (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00093">CAPS-2026-00093</a></p>';
   /* ── pk.bioequivalence: average bioequivalence under declared conventions (CAPS-2026-00099) ── */
   EN['/pk-bioequivalence/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_pk_bioequivalence.svg" alt="A geometric mean ratio and a 90% confidence interval against the 0.80-1.25 acceptance range: the lower bound inside the limits, the upper bound outside, the tail of the interval drawn in red" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>Average Bioequivalence under Declared Conventions</h1>' +
-    '<p style="font-size:1.2em;color:#555">The model is the human\'s choice: over the same data two declared models give opposite conclusions, and one interaction term is all that separates them</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>A bioequivalence conclusion is <strong>not a property of the data</strong>. It is a property of the pair &laquo;data + declared model&raquo;, and the second half decides no less than the first.</p>' +
-    '<p>Here is what that means in practice. In the open-access paper of Bae &amp; Kang (2017) a single crossover study — 91 observations, 47 subjects, Cmax — is analysed twelve ways. Two models running over <strong>the same observations</strong> give:</p>' +
-    '<table><thead><tr><th>Model</th><th>Ratio</th><th>90% CI</th><th>Conclusion at 0.80-1.25</th></tr></thead><tbody>' +
-    '<tr><td>3A</td><td>1.15711</td><td>0.99480 – 1.34591</td><td>🔴 <strong>not equivalent</strong></td></tr>' +
-    '<tr><td>3B</td><td>1.01507</td><td>0.91159 – 1.13029</td><td>🟢 equivalent</td></tr></tbody></table>' +
-    '<p>What separates them is <strong>one interaction term</strong>, insignificant by the paper\'s own test (p = 0.1387). From the number alone the two analyses are indistinguishable: both look equally careful, both come with a confidence interval, both can be presented as the result.</p>' +
-    '<p>And there is a second trap, deeper than the first. Both models pass the <strong>one-sided</strong> test: in model 3A the lower bound of 0.99480 lies inside the limit of 0.80. A report carrying only that would read as proof of equivalence — in both cases. The capsule names the one-sided conclusion in a <strong>separate block</strong> and never reports it as equivalence, because its weakness is not a convention but a proved fact.</p><hr>' +
-    '<h2>🧬 How the capsule works</h2>' +
-    '<ul><li><strong>📥 Input:</strong> one JSON document — the endpoint, the logarithmic transform, the acceptance limits, the significance level, the fixed-effects model, the factors the least-squares mean is averaged over, the rule for subjects who missed a period, and the observations with sequence, period, treatment and value.</li>' +
-    '<li><strong>The input layer.</strong> Nothing is inferred from the data. No model named — refusal. No averaging rule declared where treatment is crossed with a covariate — refusal: the treatment coefficient and the treatment least-squares mean are then <strong>different quantities</strong>. The limits have no default: 0.80-1.25 is not substituted, it is a regulatory decision. An unknown key is refused as a likely typo in a needed one.</li>' +
-    '<li><strong>Measurements are integers</strong> with a declared scale. A decimal literal is refused: the exact arithmetic the output is checked against needs an exact input, and a literal does not say how many digits were measured.</li>' +
-    '<li><strong>Estimability is settled by refutation.</strong> Where the treatment difference is not estimable the capsule does not report that it &laquo;does not differ from zero&raquo; — it <strong>exhibits a null-space vector of the design</strong> that the contrast is not orthogonal to. That is stronger than &laquo;no way was found&raquo;: it means no weights estimate the contrast under any common denominator.</li>' +
-    '<li><strong>📤 Output:</strong> <code>summary.json</code> for the AI agent (the conclusion, the ratio, the interval, the limits, the degrees of freedom, the one-sided conclusion separately, a design summary, every declared rule, the differential-check block, flags and ten limitations) and an HTML report.</li></ul>' +
-    '<p><strong>The profile of this version is declared:</strong> a crossover or parallel design, fixed effects. <strong>Replicate</strong> designs, reference-scaled limits (RSABE), mixed models with a subject-by-formulation term and variance components through REML are refused <strong>by name</strong> — a fixed-effects calculation on such a design answers a different question while looking like an answer to this one.</p><hr>' +
-    '<h2>🧱 Where it refuses, and where it computes</h2>' +
-    '<ul><li><strong>Refusal when the difference is not estimable.</strong> One arm instead of two; a crossover design where every subject sits in one sequence while the model carries a period term (treatment is aliased with period); an empty treatment column. On every such input a naive calculation returns a plausible interval.</li>' +
-    '<li><strong>Refusal on reversed limits</strong> — with no computation at all: it is proved that under such limits there is no conclusion for any data whatsoever.</li>' +
-    '<li><strong>Refusal on zeros and values below the limit of quantification:</strong> the logarithm does not exist, and a substitution rule is a decision with literature behind it, which the capsule does not take.</li>' +
-    '<li><strong>A flag rather than a refusal</strong> where a number does come out but must be read with care: a single sequence without a period term (the number carries the whole period effect inside it), zero residual variance (an interval of zero width — a property of the fit, not evidence about the formulations), limits that are not mutually reciprocal such as 80-120% (on the log scale they are asymmetric), a bound exactly on an acceptance limit, the declared handling of incomplete subjects.</li>' +
-    '<li><strong>A dedicated flag for the main trap:</strong> <code>ONE_SIDED_CONCLUSION_WOULD_PASS</code> — the one-sided test passes where there is no bioequivalence.</li></ul><hr>' +
-    '<h2>🔁 How it is validated</h2>' +
-    '<ul><li><strong>The proof.</strong> The <code>becore</code> package in Lean 4 (no mathlib, <code>decide</code> rather than <code>native_decide</code>, the axiom audit at build time limited to <code>propext</code> and <code>Quot.sound</code>, twelve of the 28 theorems depending on no axiom at all, not one <code>sorry</code>): the confidence-interval conclusion and the two-one-sided-tests conclusion are <strong>one statement</strong> for any data and any scale; the one-sided conclusion is strictly weaker, and a witness is exhibited; under reversed limits there is never a conclusion; invariance of the estimate to the unit of measurement is <strong>equivalent</strong> to the contrast weights summing to zero; an estimable contrast is orthogonal to the null space of the design.</li>' +
-    '<li><strong>Three layers on every run.</strong> The proved binaries → a sixty-digit recomputation (exact fractions, <strong>no tolerance</strong>) → double precision. The tolerance is <strong>derived</strong>, not taken as a constant: terms × machine epsilon × the <strong>measured</strong> condition number of the sum. The estimate is a sum whose terms almost entirely cancel, so a fixed tolerance would either pass everything or reject honest data. A disagreement <strong>stops the run</strong> and prints no quantity at all.</li>' +
-    '<li><strong>Deliberately wrong controls.</strong> Twenty of them: one positive control derivable by hand without this code, fourteen refusals, two disagreements with a replaced proved core. The key pair is <strong>the same data</strong> against 80-125% and against 80-120%: the conclusion flips, the measurements do not change.</li>' +
-    '<li><strong>An independent recomputation of the reference.</strong> Written before the capsule, sharing not a line with it, standard library only, needing no network — which is why it is part of the acceptance <strong>inside the image</strong> and pins four published intervals to the last printed digit, including two models that do not appear in the capsule\'s examples.</li>' +
-    '<li><strong>Offline image acceptance:</strong> 20 of 20 controls and 69 tests inside the image, two runs with a byte-identical <code>summary.json</code>, and separate checks of the platform\'s own invocation and of a refused input.</li>' +
-    '<li><strong>An end-to-end cloud run:</strong> model 3A, <code>not_equivalent</code>, 1.15711 at 0.99480-1.34591 with 38 degrees of freedom — and the cloud run\'s <code>summary.json</code> came out <strong>byte-identical</strong> to a local run of the same document on another machine. The input is the published reference, so this confirms packaging and reproducibility, not scientific validity.</li>' +
-    '<li><strong>A trap in the reference itself.</strong> The first transcription of Table 1 did not agree with the <code>sasLM::BEdata</code> dataset: subject 43 is printed in the TR column although its row reads as a continuation of the RT column. It was found by a row-by-row comparison; after the fix all 91 observations matched.</li></ul><hr>' +
-    '<h2>📊 Availability</h2>' +
-    '<table><thead><tr><th>Platform</th><th>Availability</th></tr></thead><tbody>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Edge</strong></td><td>🔴 Not planned</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Desktop</strong></td><td>🔴 Not planned</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Cloud</strong></td><td>🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00099">CAPS-2026-00099</a></td></tr>' +
-    '</tbody></table><hr>' +
-    '<h2>⚖️ What the capsule does not do</h2>' +
-    '<p>The <strong>selected</strong> functions of the kernel are proved: the interval conclusion coinciding with the two one-sided tests, the strict weakness of the one-sided conclusion, the refusal under reversed limits, invariance of the estimate to the unit of measurement, the divergence of the arithmetic and geometric summaries, and the estimability criterion. Input parsing, floating point, the choice of model and endpoint, randomisation, power and the exclusion of subjects are <strong>not proved</strong>. The capsule does not choose the acceptance limits: a narrow-therapeutic-index drug usually requires a narrower range, and the capsule knows nothing about that. The degrees of freedom and the Student quantile follow from the declared model, and the proved kernel does not check that they were chosen correctly. A conclusion about an endpoint is a conclusion about <strong>that</strong> endpoint: bioequivalence in Cmax says nothing about AUC, and neither says anything about a clinical outcome or therapeutic interchangeability. The capsule has not been exercised on a real study submitted by a user. Not a regulatory submission and not a registration decision. Research use only (RUO).</p><hr>' +
-    '<h2>🔬 Key sources</h2>' +
-    '<ul><li>📄 <a href="https://doi.org/10.12793/tcp.2017.25.2.93">Bae K., Kang S.-H. Bioequivalence data analysis for the case of separate hospitalization. <em>Transl Clin Pharmacol</em> 2017;25(2):93-100</a> — Table 1 and twelve models over the same data</li>' +
-    '<li>📄 <a href="https://cran.r-project.org/package=sasLM">The sasLM package on CRAN</a> — the same observations as the <code>BEdata</code> dataset (GPL-3), against which the transcription was checked</li>' +
-    '<li>📄 <a href="https://lean-lang.org/">Lean 4 — the language and proof assistant the BECore kernel is written in</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00099">Capsule card in the OnSiteSeq Caps registry</a></li>' +
-    '<li>📄 <a href="/pk-nca/">Non-compartmental pharmacokinetic analysis</a> — the sibling capsule that produces the Cmax and AUC this one compares</li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_pk_bioequivalence.svg" alt="Average Bioequivalence under Declared Conventions" style="max-height:120px;margin-bottom:1rem"><h1>Average Bioequivalence under Declared Conventions</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool assesses average bioequivalence using a declared log-linear model. It calculates the geometric-mean ratio and 90% confidence interval for comparison with the acceptance range.</p>' +
+    '<p>Model, range and data-handling rules are fixed in advance. A separate one-sided test does not replace the equivalence conclusion (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00099">CAPS-2026-00099</a></p>';
   /* ── trial.estimand: the treatment effect under a declared ICH E9(R1) estimand (CAPS-2026-00102) ── */
   EN['/trial-estimand/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_trial_estimand.svg" alt="The same set of patients and two estimates on opposite sides of a dashed threshold: the upper one green to the right of it, the lower one red to the left" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>The Treatment Effect under a Declared Estimand</h1>' +
-    '<p style="font-size:1.2em;color:#555">The same 107 patients, the same comparison, two strategies for death — and opposite verdicts</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>A treatment effect is <strong>not a property of the data</strong>. It is a property of the data <strong>together with five choices</strong>: the population, the variable, the strategy for each intercurrent event, the population-level summary and the threshold of clinical relevance. Change any one of them and you have <strong>a different quantity</strong>, not a better estimate of the same one.</p>' +
-    '<p>Here is what that means in practice. The streptomycin trial in pulmonary tuberculosis — Medical Research Council, 1948, the first randomised clinical trial. 107 patients, radiological assessment at six months. Within those six months 4 patients died in the streptomycin arm and 14 in the control arm. Death is an intercurrent event: there is no six-month radiograph for a patient who died, and there never will be. What to do about them is not in the data; it is a decision, and it changes the answer:</p>' +
-    '<table><thead><tr><th>Strategy for death</th><th>Difference of proportions</th><th>Verdict at a threshold of one third</th></tr></thead><tbody>' +
-    '<tr><td>Composite — death counted as a failure</td><td>1041/2860 = 0.363986</td><td>🟢 <strong>threshold reached</strong></td></tr>' +
-    '<tr><td>While-free — the dead removed from the denominator</td><td>577/1938 = 0.297730</td><td>🔴 threshold not reached</td></tr></tbody></table>' +
-    '<p>Six and a half percentage points over <strong>the same</strong> patients, the same variable and the same threshold. From the number alone the two analyses are indistinguishable: both are careful, both can be presented as the result.</p>' +
-    '<p>And there is a second trap, deeper than the first. Here excluding the dead <strong>understates</strong> the benefit — but that is a fact about <strong>these</strong> data, not a property of the strategies. The proved core contains a witness theorem: swap the events between the arms and excluding the dead begins to <strong>overstate</strong> the benefit instead. No correction of fixed sign exists, so the only honest course is to print both strategies side by side. A reader told &laquo;the threshold is reached&raquo; but not told under which strategy <strong>has not been told the result</strong>.</p><hr>' +
-    '<h2>🧬 How the capsule works</h2>' +
-    '<ul><li><strong>📥 Input:</strong> one JSON document — the five attributes of the estimand as ICH E9(R1) names them, and subject-level rows: identifier, arm, status (completed / intercurrent event / outcome unobserved), outcome and the name of the event.</li>' +
-    '<li><strong>The input layer.</strong> Nothing is inferred from the data. An event in the data with no declared strategy is a refusal. The threshold has no default: either a fraction of two integers or an explicit <code>null</code>; an omitted key is a refusal, because the absence of a threshold is <strong>declared</strong>, not assumed. A decimal threshold is refused: all the arithmetic here is exact, and a literal does not say which number was meant. An unknown key is refused as a likely typo in a key that matters.</li>' +
-    '<li><strong>An analysis set is not a strategy.</strong> <code>per_protocol</code>, <code>completers_only</code>, <code>observed_cases</code>, <code>LOCF</code> and <code>as_treated</code> are refused <strong>by name</strong>: each says what was done to the data rather than which effect was meant. That is not a string check but a theorem — <code>per_protocol</code> is not a member of the set of ICH E9(R1) strategies.</li>' +
-    '<li><strong>An event and a missing outcome are different things.</strong> Strategies answer for intercurrent events, the tipping point answers for missingness. A document that files one as the other is refused rather than reinterpreted.</li>' +
-    '<li><strong>Where an outcome is unobserved there is no point estimate at all.</strong> Resolving a missing outcome is an assumption, not arithmetic. The capsule prints <strong>a pair of bounds</strong> over every resolution and a <strong>tipping point</strong>: how many successes among the unobserved it would take for the conclusion to hold, with the reference arm held at its least favourable configuration throughout. A verdict appears only when both bounds fall on the same side of the threshold.</li>' +
-    '<li><strong>📤 Output:</strong> a <code>summary.json</code> for an AI agent (the verdict, the declared estimand in words, the rates and their difference both unreduced and in lowest terms, the alternative strategy beside them, the bounds, the tipping point, the differential-check block, flags and eleven limitations) and an HTML report.</li></ul>' +
-    '<p><strong>The profile of this version is declared:</strong> a binary outcome assessed once per subject, summarised as a difference of proportions. Continuous outcomes, repeated assessments, time-to-event endpoints, risk ratios and odds ratios are refused <strong>by name</strong>, not approximated: the proved core compares a difference of rates and nothing else, so a ratio verdict would be checked by nothing. The <code>hypothetical</code> and <code>principal_stratum</code> strategies of ICH E9(R1) are likewise refused by name as unimplemented — both require an assumption about what would have happened, and this capsule makes none.</p><hr>' +
-    '<h2>🧱 What the capsule always says out loud</h2>' +
-    '<ul><li><strong><code>not_settled_by_the_data</code> is a successful run.</strong> The bounds fall on opposite sides of the threshold, there is no point estimate, and what is missing for a conclusion comes with the answer: the tipping point. The platform reads any non-zero code as a crash, so this outcome is returned as exit 0 — otherwise the most useful thing the capsule can say would be hidden.</li>' +
-    '<li><strong><code>STRATEGY_DECIDES_THE_VERDICT</code></strong> — the alternative strategy reaches the opposite verdict. This is the flag the reference trial carries.</li>' +
-    '<li><strong><code>STRATEGIES_AGREE_ON_THE_VERDICT_NOT_ON_THE_ESTIMATE</code></strong> — the verdict held and the estimate did not: at another threshold it might not have held.</li>' +
-    '<li><strong><code>CORE_CHECK_NARROWED_TO_THE_REPORTED_RATES</code></strong> — under <code>treatment_policy</code> or a mixed estimand the proved core checked the reported rates, their difference and the verdict, but not the relation between the strategies. ICH E9(R1) expressly permits mixed estimands and the capsule computes them — while saying exactly what was checked.</li>' +
-    '<li><strong>The tipping point is not a forecast.</strong> It is the smallest number of successes among the <strong>unobserved</strong> for which the conclusion holds, not a statement about what happened to those subjects.</li></ul><hr>' +
-    '<h2>🔁 How it is validated</h2>' +
-    '<ul><li><strong>The proof.</strong> The <code>estcore</code> package in Lean 4 (no mathlib, <code>decide</code> rather than <code>native_decide</code>, the axiom audit at build time limited to <code>propext</code> and <code>Quot.sound</code>, 25 of the 37 theorems depending on no axiom at all, not one <code>sorry</code>): the comparison of rates is invariant to scaling; the composite strategy is always at most the while-free one for a sound arm; both agree when no event occurred; the conclusion is monotone in the number of favourable resolutions of a missing outcome, whence the correctness of the tipping point; the sign of the discrepancy between strategies is <strong>not determined</strong> — a theorem with a witness; and &laquo;per protocol&raquo; is not a strategy.</li>' +
-    '<li><strong>The axiom audit caught a real defect.</strong> The <code>BEq String</code> instance pulled <code>Classical.choice</code> into six theorems about the coverage of events. The build fails if the audit shows anything beyond <code>propext</code> and <code>Quot.sound</code>, so a theorem that silently acquired choice could not ship.</li>' +
-    '<li><strong>No tolerance anywhere.</strong> Every reported quantity is a ratio of two integers, and the check against the proved core is <strong>integer for integer</strong> on the unreduced pair the core itself prints. Over 300 randomly generated trials the core had not seen, the exact arithmetic and the proved binaries agreed — and that same randomised check found a semantic error in the check itself: the top of the tipping-point ladder was being compared against the upper bound, which are different questions.</li>' +
-    '<li><strong>Two external anchors, deliberately held to different claims.</strong> Elmunzer et al. (NEJM 2012): an independent recomputation from subject-level rows reproduces the published 27 of 295 against 52 of 307. The 1948 streptomycin trial: the <code>medicaldata</code> package reconstructs that dataset from the published table, so reproducing the table would be circular — the set serves as a <strong>structural</strong> demonstration of the verdict flip, not as independent numeric validation.</li>' +
-    '<li><strong>The recomputation earned its place immediately.</strong> It caught the declared variable being narrowed to one radiological category instead of two: both strategies then gave the same number and the verdict flip disappeared.</li>' +
-    '<li><strong>Deliberately wrong controls.</strong> Eighteen of them: six positives derivable by hand, ten inputs each of which must be refused by name, and two replaced cores each of which must exit 3. One control was rewritten by what it found: &laquo;run without the proved core&raquo; was silently running <strong>with</strong> it, because the acceptance script exports the binary paths into the environment.</li>' +
-    '<li><strong>Offline image acceptance:</strong> SHA-256 of all 39 staged files re-checked, seven cases settled by the Lean kernel, both anchors, 18 of 18 controls, a deliberately flipped expectation that must produce exactly one FAIL, and 147 tests with <strong>no skips at all</strong>. The no-skips rule caught that all seven tests consulting the real core were skipping inside the image, because they looked for the binaries only in a sibling Lean package. Without that rule the image would have shipped with its differential check never once exercised.</li>' +
-    '<li><strong>Four end-to-end cloud runs</strong> from the pinned image: the verdict flip on the same patients, <code>not_settled_by_the_data</code> with its bounds and tipping point, and the refusal on <code>per_protocol</code> — exit 2, with the reason in the report and <strong>not one computed quantity</strong>. All eight result files came out <strong>byte-identical</strong> to a local run of the same documents on another machine. The inputs are published references, so this confirms packaging and reproducibility, not scientific validity.</li></ul><hr>' +
-    '<h2>📊 Availability</h2>' +
-    '<table><thead><tr><th>Platform</th><th>Availability</th></tr></thead><tbody>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Edge</strong></td><td>🔴 Not planned</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Desktop</strong></td><td>🔴 Not planned</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Cloud</strong></td><td>🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00102">CAPS-2026-00102</a></td></tr>' +
-    '</tbody></table><hr>' +
-    '<h2>⚖️ What the capsule does not do</h2>' +
-    '<p>What is proved is the <strong>arithmetic</strong>, not the trial: the rates, their difference, the comparison against the threshold and the tipping point. Whether the estimand was well chosen, whether the subjects were randomised, whether the outcome was measured correctly and whether the trial was powered, <code>ESTCore</code> does not say. There is <strong>no statistical inference</strong> here: no confidence interval, no standard error and no test — &laquo;the threshold is reached&raquo; means the point difference of two proportions reaches a number the caller declared, and says nothing about sampling variability or statistical significance. The threshold of clinical relevance comes from the caller, and nothing here checks that it is appropriate for the condition, the comparator or the population. The <code>hypothetical</code> and <code>principal_stratum</code> strategies are not implemented. Continuous and repeated outcomes, time-to-event endpoints, risk ratios and odds ratios are refused by name. The capsule has not been exercised on a real trial submitted by a user. Not a regulatory submission and not a clinical recommendation. Research use only (RUO).</p><hr>' +
-    '<h2>🔬 Key sources</h2>' +
-    '<ul><li>📄 <a href="https://database.ich.org/sites/default/files/E9-R1_Step4_Guideline_2019_1203.pdf">ICH E9(R1): addendum on estimands and sensitivity analysis in clinical trials</a> — the five attributes and the five strategies for intercurrent events</li>' +
-    '<li>📄 <a href="https://doi.org/10.1136/bmj.2.4582.769">Medical Research Council. Streptomycin treatment of pulmonary tuberculosis. <em>BMJ</em> 1948;2(4582):769-782</a> — the first randomised clinical trial; the source of the reference table</li>' +
-    '<li>📄 <a href="https://cran.r-project.org/package=medicaldata">The medicaldata package on CRAN</a> — the <code>strep_tb</code> and <code>indo_rct</code> datasets, reconstructed from the publications</li>' +
-    '<li>📄 <a href="https://doi.org/10.1056/NEJMoa1111103">Elmunzer B. J. et al. A randomized trial of rectal indomethacin to prevent post-ERCP pancreatitis. <em>N Engl J Med</em> 2012;366:1414-1422</a> — the second anchor, reproduced by independent recomputation</li>' +
-    '<li>📄 <a href="https://lean-lang.org/">Lean 4 — the language and proof assistant the ESTCore kernel is written in</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00102">Capsule card in the OnSiteSeq Caps registry</a></li>' +
-    '<li>📄 <a href="/itc/">Indirect treatment comparison</a> — the sibling capsule this result feeds into next, but only together with the estimand it was computed under</li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_trial_estimand.svg" alt="The Treatment Effect under a Declared Estimand" style="max-height:120px;margin-bottom:1rem"><h1>The Treatment Effect under a Declared Estimand</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool estimates treatment effect under a declared ICH E9(R1) estimand: population, variable, intercurrent-event strategies, summary measure and relevance threshold.</p>' +
+    '<p>All strategies are declared before calculation and alternatives are reported separately. Results are not treatment recommendations (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00102">CAPS-2026-00102</a></p>';
   /* ── pkpd.exposure_response: exposure and outcome under declared stratum boundaries (CAPS-2026-00105) ── */
   EN['/pkpd-exposure-response/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_pkpd_exposure_response.svg" alt="One exposure axis and two step lines running opposite ways: the green one falls as the concentration rises, the red one rises; between two dashed verticals lies the window where both are low" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>Exposure and Outcome under Declared Stratum Boundaries</h1>' +
-    '<p style="font-size:1.2em;color:#555">One cohort, two outcomes, opposite directions &mdash; and a boundary chosen from the data inflates the effect half again</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>An exposure&ndash;response relation is <strong>not a property of the data</strong>. It is a property of the data <strong>together with a set of choices</strong>: which measure of exposure, in which units and on which scale, where the stratum boundaries fall, <strong>where the boundary itself came from</strong>, what to do with a subject sitting exactly on one, which direction is expected, and which threshold counts as relevant. Change any one of them and you have <strong>a different quantity</strong>, not a better estimate of the same one.</p>' +
-    '<p>Here is what that means in practice. 104 liver transplant recipients on voriconazole, 832 trough measurements (Hashemizadeh et al., <em>Antimicrob Agents Chemother</em> 2017). In <strong>one and the same</strong> cohort, on the same drug, two outcomes run in opposite directions:</p>' +
-    '<table><thead><tr><th>Outcome</th><th>Direction</th><th>Odds ratio in the declared direction</th></tr></thead><tbody>' +
-    '<tr><td>Mortality, boundary 1.3 &micro;g/ml</td><td>🟢 <strong>falls</strong> as the trough rises</td><td>768/132 = 5.818182</td></tr>' +
-    '<tr><td>Hepatotoxicity, boundary 5.3 &micro;g/ml</td><td>🔴 <strong>rises</strong> as the trough rises</td><td>760/56 = 13.571429</td></tr></tbody></table>' +
-    '<p>That is the therapeutic window, and no single &laquo;higher is better&raquo; reading survives it: for one of the two outcomes it is simply wrong. So the direction is <strong>declared</strong> and the capsule does not choose it &mdash; and it says separately whether the declared direction agrees with the data.</p>' +
-    '<p>The second trap is worse than the first. Both cut-offs in that paper were chosen by ROC analysis of <strong>those same</strong> patients. A boundary found by searching the data it is then applied to is upward-biased <strong>by construction</strong>. By how much is visible in these very numbers: the best of four candidate boundaries gives an effect of 798/1975 against 636/2380 at the declared one &mdash; <strong>half again as large</strong>, on the same patients. A document that honestly declares such an origin is <strong>refused by name</strong>; where candidates are declared as a search, the capsule computes and prints what the search would have added.</p><hr>' +
-    '<h2>🧬 How the capsule works</h2>' +
-    '<ul><li><strong>📥 Input:</strong> one JSON document &mdash; the exposure measure with its units and an integer scale, the stratum boundaries with their <strong>origin</strong>, the rule for a subject sitting exactly on a boundary, the expected direction, the threshold, and subject-level rows (identifier, exposure, whether the event occurred).</li>' +
-    '<li><strong>The input layer.</strong> Nothing is inferred from the data. A fractional exposure on an integer scale is a refusal: all the arithmetic here is exact, and a decimal literal does not say which number was meant. Dose offered in place of a measured exposure is a refusal: a dose is not an exposure. A continuous outcome, a time-to-event endpoint and a median split are refused <strong>by name</strong>. An unknown key is refused as a likely typo in a key that matters. The threshold has no default: either a fraction of two integers or an explicit <code>null</code>.</li>' +
-    '<li><strong>The tie rule is declared, not guessed.</strong> In this same reference the mortality strata are &laquo;&lt;1.3&raquo; and &laquo;&ge;1.3&raquo; while the hepatotoxicity strata are &laquo;&le;5.3&raquo; and &laquo;&gt;5.3&raquo;: one study, one kind of boundary, <strong>two opposite conventions</strong>. So every run also prints the strata <strong>under the other rule</strong> &mdash; a reader who does not know the grouping was a choice does not know the result.</li>' +
-    '<li><strong>The origin of the boundary is part of the input.</strong> <code>another_study</code>, <code>guideline</code> and <code>preregistered</code> are accepted; &laquo;chosen from these data&raquo; is refused by name, because such a boundary is biased by construction, not approximately.</li>' +
-    '<li><strong>No curve is fitted.</strong> An Emax, logistic or linear fit is an iterative optimisation over real numbers: its answer is not a ratio of two integers and could not be compared with the proved core integer for integer. So a <code>model</code> key is refused rather than quietly answered.</li>' +
-    '<li><strong>📤 Output:</strong> a <code>summary.json</code> for an AI agent (the verdict, the declared conventions in words, the strata, the difference of rates and the odds ratio in the <strong>unreduced</strong> form the core prints, the strata under the other rule beside them, the chosen-boundary diagnostic, the differential-check block, flags and eleven limitations) and an HTML report.</li></ul>' +
-    '<p><strong>The profile of this version is declared:</strong> a binary outcome and an integer exposure scale, summarised as a difference of rates between strata. The relation is <strong>association, not causation</strong>, and that is said on every run.</p><hr>' +
-    '<h2>🧱 What the capsule always says out loud</h2>' +
-    '<ul><li><strong>An unmet threshold is a successful run.</strong> &laquo;The threshold is not met&raquo;, &laquo;the relation neither falls nor rises&raquo; and &laquo;no threshold was declared&raquo; all return exit 0. The platform reads any non-zero code as a crash, and a disappointing verdict is a result, not a failure.</li>' +
-    '<li><strong><code>TIE_RULE_CHANGES_THE_STRATA</code></strong> &mdash; the rule for the boundary really did move subjects between strata. On the reference this flag stands on both outcomes.</li>' +
-    '<li><strong><code>BOUNDARY_FROM_ANOTHER_STUDY</code></strong> &mdash; the boundary came from a different study: an honest use, but not a check on these data.</li>' +
-    '<li><strong><code>SUBJECT_ON_A_BOUNDARY</code></strong> &mdash; somebody sits exactly on a boundary, so the rule decides where they land.</li>' +
-    '<li><strong><code>ASSOCIATION_NOT_CAUSATION</code></strong> &mdash; always present. These strata are observational, and no number here says what would happen if the dose changed.</li>' +
-    '<li><strong>Exit 3 is our defect, not your data.</strong> A disagreement with the proved core, or a core that could not be consulted at all (<code>core_not_consulted</code>), stops the run and <strong>not one quantity is printed</strong>.</li></ul><hr>' +
-    '<h2>🔁 How it is validated</h2>' +
-    '<ul><li><strong>The proof.</strong> The <code>ercore</code> package in Lean 4 (no mathlib, <code>decide</code> rather than <code>native_decide</code>, the axiom audit at build time limited to <code>propext</code> and <code>Quot.sound</code>, 11 of the 41 theorems depending on no axiom at all, not one <code>sorry</code>): the strata, the difference of rates, the odds ratio, the comparison against the threshold, both monotonicity verdicts and the <strong>witness</strong> for a violation &mdash; the pair of strata where the relation breaks.</li>' +
-    '<li><strong>The second tie rule is checkable at all only because of a theorem.</strong> The proved binner takes no tie argument; <code>binnedTieDown_eq_binned_shiftUp</code> shows that the lower rule on a boundary gives exactly what the upper rule gives on that boundary plus one &mdash; so the capsule sends the <strong>shifted</strong> boundary to the core. Beside it sits a negative control, <code>shift_is_necessary</code>: without the shift the strata come out different.</li>' +
-    '<li><strong>The axiom audit is not a formality.</strong> <code>omega</code> pulls <code>Classical.choice</code> in, so the integer lemmas behind the boundary shift are written out by hand, and the build fails if the audit shows anything beyond <code>propext</code> and <code>Quot.sound</code>.</li>' +
-    '<li><strong>No tolerance anywhere.</strong> Every reported quantity is a ratio of two integers, and the check runs <strong>integer for integer</strong> on the unreduced pair the core itself prints: a reduced pair is the same number and <strong>the wrong pair</strong>. Over 115 random documents the core had not seen (63 of them under the shifted rule), the exact arithmetic and the proved binaries agreed.</li>' +
-    '<li><strong>Acceptance found four defects that reading the code did not.</strong> That the chosen-boundary check only ever looked at an upper bound, so an <strong>overstated</strong> claimed maximum would have passed. That the differential-check evidence was written in Russian inside an English report &mdash; found by reading the rendered page, not by a test. That a missing core was returning the disagreement code, although that is a packaging defect and not an argument with the core. And the image itself found, at step 7 of its own acceptance, that the staging script was not putting two of its own files into the context even though the tests read them: 299 tests passed and 14 errored &mdash; <strong>the acceptance in the image was shorter than the acceptance in the repository</strong>, which is the one failure mode this whole arrangement exists to prevent.</li>' +
-    '<li><strong>The external anchor is recomputed independently</strong> from nothing but the published per-stratum counts, by a script that does not import the capsule, inside the image. Two of the three published rows recompute; the third is asserted to <strong>disagree</strong>: 8 of 34 against 2 of 70 give 136/13 &asymp; 10.46 where the paper prints 6.8 &mdash; the counts and the ratio in that row cannot both be right. The row is <strong>kept and pinned</strong> rather than dropped: a reference set that quietly discards what disagrees is a set selected for agreement.</li>' +
-    '<li><strong>Deliberately wrong controls.</strong> Thirty of them: ten positives derivable by hand, seventeen inputs each of which must be refused by name, and three replaced cores each of which must exit 3. The replacements are <strong>wrappers</strong> around the real binaries that change one integer, so a control cannot pass by the core simply being absent.</li>' +
-    '<li><strong>Offline image acceptance:</strong> SHA-256 of all 37 staged files re-checked, 17 cases settled by the Lean kernel, 115 random documents, the recomputation of the anchor, 30 of 30 controls, a deliberately flipped expectation that must produce exactly one FAIL, and 315 tests with <strong>no skips at all</strong>. The finished image was run twice with no network and produced a byte-identical <code>summary.json</code>.</li>' +
-    '<li><strong>End-to-end cloud runs</strong> from the pinned image: both outcomes of the reference in opposite directions, an unmet threshold as exit 0, and the refusal on a boundary chosen from these same data &mdash; exit 2, with the reason in the report and <strong>not one computed quantity</strong>. The input is a published reference, so this confirms packaging and reproducibility, not scientific validity.</li></ul><hr>' +
-    '<h2>📊 Availability</h2>' +
-    '<table><thead><tr><th>Platform</th><th>Availability</th></tr></thead><tbody>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Edge</strong></td><td>🔴 Not planned</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Desktop</strong></td><td>🔴 Not planned</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Cloud</strong></td><td>🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00105">CAPS-2026-00105</a></td></tr>' +
-    '</tbody></table><hr>' +
-    '<h2>⚖️ What the capsule does not do</h2>' +
-    '<p>What is proved is the <strong>arithmetic</strong>, not the study: the strata, the difference of rates, the odds ratio, the comparison against the threshold and the monotonicity verdicts with their witness. Whether the exposure measure was the right one, whether the boundaries were well chosen, whether the outcome was ascertained correctly and whether the relation is <strong>causal</strong>, <code>ERCore</code> does not say &mdash; these strata are observational. There is <strong>no statistical inference</strong> here: no confidence interval, no standard error and no p value. No curve is fitted. Nothing is extrapolated beyond the observed range. This is not a dosing recommendation and not a regulatory submission. Research use only (RUO).</p>' +
-    '<p><strong>One caveat about the anchor, and it is recorded in the registry.</strong> The per-stratum counts of Table 2 rest on a <strong>single fetch</strong> of one source: two independent routes were attempted and failed (PMC serves automated clients a CAPTCHA, the publisher and the mirrors answer 403, the full-text REST endpoint 500/503, efetch returns front matter only, and the citing reviews do not tabulate this study&rsquo;s counts). The paper&rsquo;s identity, the 104 patients, the 832 measurements and <strong>both cut-offs are independently confirmed</strong>; the counts are not, and the recomputation prints that into the acceptance log. The same route shows the abstract wording the second cut-off as &laquo;&lt;5.3&raquo; where the table groups at &laquo;&le;5.3&raquo;: the capsule does not resolve that contradiction and does not need to &mdash; it prints both readings, which here differ by <strong>one subject carrying no event</strong>.</p><hr>' +
-    '<h2>🔬 Key sources</h2>' +
-    '<ul><li>📄 <a href="https://doi.org/10.1128/AAC.01211-17">Hashemizadeh Z. et al. Observational study of associations between voriconazole therapeutic drug monitoring, toxicity, and outcome in liver transplant patients. <em>Antimicrob Agents Chemother</em> 2017;61(12):e01211-17</a> — the external anchor: 104 patients, 832 measurements, both cut-offs</li>' +
-    '<li>📄 <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/exposure-response-relationships-study-design-data-analysis-and-regulatory-applications">FDA: Exposure-Response Relationships — Study Design, Data Analysis, and Regulatory Applications</a> — why an exposure&ndash;response relation is not a property of the data alone</li>' +
-    '<li>📄 <a href="https://doi.org/10.1136/bmj.332.7549.1080">Altman D. G., Royston P. The cost of dichotomising continuous variables. <em>BMJ</em> 2006;332:1080</a> — the price of cutting a continuous variable into strata, and why a median split is refused</li>' +
-    '<li>📄 <a href="https://lean-lang.org/">Lean 4 — the language and proof assistant the ERCore kernel is written in</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00105">Capsule card in the OnSiteSeq Caps registry</a></li>' +
-    '<li>📄 <a href="/pk-nca/">Non-compartmental pharmacokinetic analysis</a> — the sibling capsule that produces the very exposure measure this one strata-fies</li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_pkpd_exposure_response.svg" alt="Exposure and Outcome under Declared Stratum Boundaries" style="max-height:120px;margin-bottom:1rem"><h1>Exposure and Outcome under Declared Stratum Boundaries</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool analyses the relation between a declared exposure measure and a binary outcome using prespecified strata. It records units, boundary provenance and the rule for values exactly on a boundary.</p>' +
+    '<p>Alternative grouping rules are reported separately. Results do not establish a therapeutic range or recommend treatment (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00105">CAPS-2026-00105</a></p>';
   /* ── tracing.specificity: controls of multisynaptic neural tracing (CAPS-2026-00104) ── */
   EN['/tracing-specificity/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_tracing_specificity.svg" alt="Multisynaptic tracing scheme" style="max-height:120px;margin-bottom:1rem"><h1>Specificity of Multisynaptic Tracing</h1>' +
@@ -5328,31 +4390,12 @@
     '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00089">CAPS-2026-00089</a> · <a href="https://caps.onsiteseq.io/CAPS-2026-00090">CAPS-2026-00090</a></p>';
   /* ── km.reconstruct: pseudo-IPD from Kaplan–Meier curves (CAPS-2026-00083) ── */
   EN['/km-reconstruct/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_km_reconstruct.svg" alt="Two step Kaplan–Meier curves, digitized points on one of them and a row of the numbers-at-risk table" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>Pseudo-IPD from Kaplan–Meier Curves</h1>' +
-    '<p style="font-size:1.2em;color:#555">Reconstructing (time, event) data from a published curve and its risk table — checked against published values within tolerances fixed before the run</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>Indirect comparisons, MAIC, survival extrapolation and checking other people\'s conclusions often need individual patient data, while the paper only has a Kaplan–Meier curve and a numbers-at-risk table. The Guyot 2012 algorithm reconstructs pseudo-IPD from them. A digitization error, swapped arm labels or tuned tolerances silently produce a “plausible” curve. The capsule checks the reconstruction against the published numbers and releases no data until a human approves the check.</p><hr>' +
-    '<h2>🧬 How the capsule works</h2>' +
-    '<ul><li><strong>📥 Input:</strong> digitized curve points (by one or two digitizers) with an explicit (0; 1) point, the numbers-at-risk table, published values (events, medians, landmark survival, HR with CI) with their location in the paper, and a plan: arms, numbers randomized, scale, time unit and tolerances.</li>' +
-    '<li><strong>Stage 1 — check.</strong> Guyot reconstruction, Kaplan–Meier curves, medians, Cox HR (Efron ties). Checks against published values: the curve where at least max(10; 10% n) remain at risk, the risk table, events, the median as the point (m; 0.5) on the curve, landmark survival, HR. Two digitizers are compared with each other. The HTML report overlays digitized and reconstructed curves. No pseudo-IPD are released.</li>' +
-    '<li><strong>Stage 2 — lock</strong>, only on human approval bound to the check fingerprint: <code>pseudo_ipd.csv</code> (columns <code>subject_id</code>, <code>group</code>, <code>time</code>, <code>event</code>, <code>source</code>), a data dictionary marked “reconstructed”, and <code>recon_lock</code>.</li>' +
-    '<li><strong>📤 Output:</strong> <code>summary.json</code> for the AI agent, <code>fidelity.csv</code> per target, and a research-use-only (RUO) report.</li></ul>' +
-    '<p>Digitization is never fixed silently: negative time, no (0; 1) point, a rise of the curve beyond tolerance, a risk-table interval without points, or n(0) different from the number randomized stops the run. A published HR is preferred to the reconstructed one: an ITC row is released only when no HR was published.</p><hr>' +
-    '<h2>🔁 How it is validated</h2>' +
-    '<ul><li><strong>Reference implementation:</strong> pseudo-IPD identical to IPDfromKM 0.1.10 in 53 of 53 synthetic curves, HR identical to R survival (|Δ log HR| < 10⁻⁸). The only difference: a −1 event from rounding is set to zero with a flag instead of being kept silently.</li>' +
-    '<li><strong>Simulation with known truth</strong> under protocols fixed before the runs (three versions, all results kept). Version three: with 200 or more patients per arm, false blocks 0–4%, swapped arms caught in 100%, an inflated HR in 100%, a substituted median in 98–100%. With 60 per arm the gate rejects up to half of correct reconstructions, so arms below 200 carry the <code>SMALL_ARM_GATE_UNCONFIRMED</code> flag.</li>' +
-    '<li><strong>Published trial:</strong> Bonner 2006 (NEJM, cetuximab plus radiotherapy, locoregional control). The raw digitization was stopped (negative time); after three corrections recorded in advance, HR 0.717 vs the published 0.68, medians 14.8 and 25.4 months vs 14.9 and 24.4 — all targets within tolerance.</li></ul><hr>' +
-    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00083">CAPS-2026-00083</a>') + '<hr>' +
-    '<h2>⚖️ What the capsule does not do</h2>' +
-    '<p>It does not digitize images or read PDFs — a human prepares the points and the risk table. It does not extend the curve beyond the last digitized point. Pseudo-IPD are a reconstruction, not patient data: there are no covariates, so stratified or adjusted analyses are impossible. It never replaces a published HR with a reconstructed one. Research use only (RUO), not a substitute for analysing the original individual data.</p><hr>' +
-    '<h2>🔬 Key sources</h2>' +
-    '<ul><li>📄 <a href="https://doi.org/10.1186/1471-2288-12-9">Guyot P, Ades AE, Ouwens MJNM, Welton NJ. Enhanced secondary analysis of survival data: reconstructing the data from published Kaplan–Meier survival curves. BMC Med Res Methodol. 2012;12:9</a></li>' +
-    '<li>📄 <a href="https://doi.org/10.1186/s12874-021-01308-8">Liu N, Zhou Y, Lee JJ. IPDfromKM: reconstruct individual patient data from published Kaplan–Meier survival curves. BMC Med Res Methodol. 2021;21:111</a></li>' +
-    '<li>📄 <a href="https://doi.org/10.1056/NEJMoa053422">Bonner JA et al. Radiotherapy plus cetuximab for squamous-cell carcinoma of the head and neck. N Engl J Med. 2006;354:567–578</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00083">Capsule card in the OnSiteSeq Caps registry</a></li>' +
-    '<li>📄 <a href="/itc/">Meta-analysis and indirect comparisons (ITC)</a> and <a href="/rct-extract/">RCT data extraction</a> — sibling capsules in this section</li></ul>';
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_km_reconstruct.svg" alt="Pseudo-IPD from Kaplan–Meier Curves" style="max-height:120px;margin-bottom:1rem"><h1>Pseudo-IPD from Kaplan–Meier Curves</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool reconstructs pseudo-individual data from a digitized Kaplan–Meier curve and risk table using the Guyot method. It checks the curve, medians, events and HR against published values.</p>' +
+    '<p>It does not digitize images. Review and approval create a lock; ITC export depends on the selected profile. Research use only (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00083">CAPS-2026-00083</a></p>';
   /* ── POST PAGES (layout: post — title handled by i18n-post-title) ── */
 
   /* ── ABOUT ── */
@@ -5588,827 +4631,123 @@
 
   /* ── ITC 荟萃分析与间接比较 (CAPS-2026-00076) ── */
   ZH['/itc/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_itc.svg" alt="证据网络:经共同对照的间接比较" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>荟萃分析与间接比较 (ITC)</h1>' +
-    '<p style="font-size:1.2em;color:#555">基于已发表数据的证据综合,用于卫生技术评估 — 在看到合并估计之前先批准数据集</p></div><hr>' +
-    '<h2>🧭 为什么需要</h2>' +
-    '<p>新药很少与竞品进行头对头比较。医保目录和临床指南的申报材料以另一种方式构建比较:用荟萃分析合并试验,并通过共同对照(Bucher 法)或试验网络(网络荟萃分析)获得缺失的比较。弱点在于数据集:选哪些试验、哪个时间点、哪类人群。一旦结果可见,很容易对其进行调整。胶囊在合并之前固定数据集。</p><hr>' +
-    '<h2>🧬 胶囊如何工作</h2>' +
-    '<ul><li><strong>📥 输入:</strong>来自文献的试验表 — 按组(事件数、样本量、均值)或按比较(HR、OR 及置信区间)。<strong>每一行都附有其在论文中位置的引用。</strong>另有试验特征与分析计划。</li>' +
-    '<li><strong>第一阶段 — 数据检查。</strong>每行的来源、算术、同一试验出现在两篇文献中、方向颠倒的 HR、用中位数代替均值、网络连通性、按已声明效应修饰因子的传递性。不进行合并。数据集由人批准。</li>' +
-    '<li><strong>第二阶段 — 合并</strong>,仅凭已批准数据的密钥:成对荟萃分析(REML、Hartung–Knapp–Sidik–Jonkman、预测区间)、Bucher 法与网络荟萃分析(基于 t 分布的置信区间、不一致性检验、P-score)。</li>' +
-    '<li><strong>📤 输出:</strong>供 AI 智能体使用的 <code>summary.json</code> 以及仅供研究使用 (RUO) 的 HTML 报告:网络图、传递性、估计值、排序。</li></ul>' +
-    '<p>若直接与间接估计相互矛盾,胶囊不会将网络估计作为答案:而是分别展示两者并询问人。</p><hr>' +
-    '<h2>🔁 如何验证</h2>' +
-    '<ul><li><strong>原始文献:</strong>Rücker 与 Schwarzer 2015 中 Senn2013(糖尿病)和 Linde2015(抑郁症)网络的已发表估计值与 P-score — 38 项中 38 项一致。</li>' +
-    '<li><strong>独立实现:</strong>成对荟萃分析与 metafor 软件包一致,误差小于 1e-4。</li>' +
-    '<li><strong>已知真值的合成数据:</strong>12 种预埋的数据错误各自触发相应标志。在 600 个网络上,网络荟萃分析置信区间在名义 95% 下覆盖真值的比例为 94–98%:为此胶囊基于 t 分布构建区间 — 经典区间仅覆盖 90%。</li></ul><hr>' +
-    '<h2>已发表研究配置 — 0.2.0</h2>' +
-    '<p><code>souto-filho-2025-pfs</code> 和 <code>souto-filho-2025-os</code> 配置复现 Souto Filho 等人在 Blood Cancer Journal 2025;15:212 中的汇总数据网络分析。联赛表与 P-score 核对结果：<strong>PFS 15/15 在容差内；OS 12/15 在容差内，另有三项论文表格之间的差异并明确说明原因。</strong>配置使用经典置信区间以匹配论文；自定义分析仍默认使用 t 分布区间。</p>' +
-    '<p>数值复现不证明传递性，也不复现论文中的个体患者数据重建分析。已准备七个 CapsBench 场景，但尚未开展实际智能体运行。不同对照，包括混合 DPd/PVd，不会自动合并：网络不连通时不估计相应比较。</p><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    tbl(['平台', '可用状态'], [
-      ['<strong>OnSiteSeq Cockpit Edge</strong>', '🔴 不提供'],
-      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🔴 不提供'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00076">CAPS-2026-00076</a>']
-    ]) + '<hr>' +
-    '<h2>⚖️ 胶囊不做什么</h2>' +
-    '<p>不检索或筛选试验,不评估偏倚风险与证据确定性,不进行贝叶斯网络荟萃分析。胶囊展示传递性,但不证明传递性。排序不代表优越性。仅供研究使用 (RUO),不提供治疗建议。</p><hr>' +
-    '<h2>🔬 主要来源</h2>' +
-    '<ul><li>📄 <a href="https://doi.org/10.1186/s12874-015-0060-8">Rücker G, Schwarzer G. Ranking treatments in frequentist network meta-analysis works without resampling methods. BMC Med Res Methodol. 2015;15:58</a></li>' +
-    '<li>📄 <a href="https://doi.org/10.1016/s0895-4356(97)00049-8">Bucher HC et al. The results of direct and indirect treatment comparisons in meta-analysis of randomized controlled trials. J Clin Epidemiol. 1997;50(6):683–691</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00076">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
-    '<li>📄 <a href="/rwe-iptw/">与外部对照组的比较 (RWE-ATT) — 本栏目中的相邻胶囊</a></li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_itc.svg" alt="荟萃分析与间接比较 (ITC)" style="max-height:120px;margin-bottom:1rem"><h1>荟萃分析与间接比较 (ITC)</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具基于已发表汇总数据执行成对荟萃分析、Bucher 间接比较和网状荟萃分析，核对来源、重复、HR 方向、网络连通性和一致性。</p>' +
+    '<p>合并前由人批准数据集。传递性和不一致性仍是明确限制。仅供科研使用（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00076">CAPS-2026-00076</a></p>';
   /* ── 诊断试验准确性 Meta 分析 (CAPS-2026-00080) ── */
   ZH['/diagnostic-accuracy/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_diagnostic_accuracy.svg" alt="ROC 空间：各项研究、HSROC 曲线及带置信区域的汇总点" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>诊断试验准确性 Meta 分析</h1>' +
-    '<p style="font-size:1.2em;color:#555">基于多项研究 2×2 表的合并灵敏度和特异度 — 在看到任何准确性估计之前先批准分析计划</p></div><hr>' +
-    '<h2>🧭 为什么需要</h2>' +
-    '<p>是否采用某项检测以及卫生技术评估，都依赖系统评价中的合并准确性。此类评价中最常被“调整”的是阈值、纳入研究和模型：把不同阈值合并为一个点，剔除含零单元格的“不方便”研究，在预测区域显得过宽时简化模型。还有人用病例对照研究中的患病比例计算 PPV，而这一比例是由设计决定的。本胶囊在计算之前固定计划，不允许根据结果更改。</p><hr>' +
-    '<h2>🧬 胶囊如何工作</h2>' +
-    '<ul><li><strong>📥 输入：</strong>同一指标试验相对同一参考标准的各研究 2×2 表（TP、FP、FN、TN、阈值、设计、QUADAS-2 评级），定义每个单元格的数据字典，以及分析计划：统一阈值时为汇总点，阈值不同时为曲线，模型简化阶梯，带来源的患病率情景。</li>' +
-    '<li><strong>第一阶段 — 检查。</strong>输入、计划与字典；证据基础：阈值、设计、零单元格、偏倚风险。不给出准确性估计。计划和数据由人批准。</li>' +
-    '<li><strong>第二阶段 — 计算</strong>，仅凭已批准数据的密钥：Reitsma / Chu–Cole 双变量模型（lme4）、预先设定的简化阶梯、带置信区域和预测区域的汇总点或 HSROC 曲线、LR+、LR−、DOR。PPV/NPV 仅针对计划中的患病率。</li>' +
-    '<li><strong>📤 输出：</strong>供 AI 智能体使用的 <code>summary.json</code>、带 Clopper–Pearson 区间的各研究准确性，以及仅供研究使用（RUO）的 HTML 报告。</li></ul>' +
-    '<p>不同阈值绝不合并为一个点。含零单元格的研究不会被剔除。预测区域宽是一个结果，而不是更换模型的理由。若字典中 FP 和 FN 的定义颠倒，分析会在任何估计之前停止。</p><hr>' +
-    '<h2>🔁 如何验证</h2>' +
-    '<ul><li><strong>独立实现：</strong>采用自适应 Gauss–Hermite 求积的精确边际似然（Python）— 在比较前固定的方案中通过 266 项检查中的 266 项。</li>' +
-    '<li><strong>已发表的 Meta 分析：</strong>四个公开数据集（宫颈癌的淋巴管造影、MRI 和 CT；膀胱癌的端粒酶）与已发表的 GLMM 比较 — 60 项检查通过 58 项。合并 Se/Sp 与已发表值一致。两个对数似然最大值相差 0.007–0.009，容差为 0.006；容差未作更改。</li>' +
-    '<li><strong>按预先固定方案的模拟：</strong>56,000 次重复、14 种条件、4 至 20 项研究。采用 Hartung–Knapp 校正的置信区间通过 28 项检查中的 27 项（覆盖率 94.1–99.5%）。唯一未通过的是 20 项研究、高异质性下的特异度 94.1%。因此研究数不超过 20 时，区间保留 <code>SMALL_K_CI_UNDERCOVERAGE</code> 警告。使用普通 Wald 区间的第一版未达到标准（85.5–93.4%），未发布。</li></ul><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    tbl(['平台', '可用状态'], [
-      ['<strong>OnSiteSeq Cockpit Edge</strong>', '🔴 不提供'],
-      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🔴 不提供'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00080">CAPS-2026-00080</a>']
-    ]) + '<hr>' +
-    '<h2>⚖️ 胶囊不做什么</h2>' +
-    '<p>不从文献中提取 2×2 表，也不评估偏倚风险 — 这由人完成。不比较不同检测，不做 Meta 回归，不处理同一研究的多个阈值或不完美参考标准，不检验发表偏倚。绝不根据结果选择阈值、模型或纳入研究，也不代入“典型”患病率。综合分析不能纠正原始研究的偏倚。仅供研究使用（RUO），不构成使用该检测的建议，也不能替代临床判断。</p><hr>' +
-    '<h2>🔬 主要来源</h2>' +
-    '<ul><li>📄 <a href="https://doi.org/10.1016/j.jclinepi.2005.02.022">Reitsma JB et al. Bivariate analysis of sensitivity and specificity produces informative summary measures in diagnostic reviews. J Clin Epidemiol. 2005;58:982–990</a></li>' +
-    '<li>📄 <a href="https://doi.org/10.1016/j.jclinepi.2006.06.011">Chu H, Cole SR. Bivariate meta-analysis of sensitivity and specificity with sparse data: a generalized linear mixed model approach. J Clin Epidemiol. 2006;59:1331–1332</a></li>' +
-    '<li>📄 <a href="https://doi.org/10.1093/biostatistics/kxl004">Harbord RM et al. A unification of models for meta-analysis of diagnostic accuracy studies. Biostatistics. 2007;8:239–251</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00080">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
-    '<li>📄 <a href="/itc/">荟萃分析与间接比较 (ITC)</a> — 本栏目中的相邻胶囊</li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_diagnostic_accuracy.svg" alt="诊断试验准确性 Meta 分析" style="max-height:120px;margin-bottom:1rem"><h1>诊断试验准确性 Meta 分析</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具使用双变量模型合并同一诊断试验研究的 2×2 表，报告合并敏感度和特异度或 HSROC、预测区间、似然比和 DOR。</p>' +
+    '<p>估计前批准计划和数据。PPV 和 NPV 需要声明患病率。结果不能替代临床决策（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00080">CAPS-2026-00080</a></p>';
   /* ── 逐环节拆解机制主张 (CAPS-2026-00132) ── */
   ZH['/mechanism-chain/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_mechanism_chain.svg" alt="由三个节点组成的链条，其中第二环以细虚线绘制——最弱的一环决定整条链的强度；虚线弧线返回第一个节点，形成闭环" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>逐环节拆解机制主张</h1>' +
-    '<p style="font-size:1.2em;color:#555">链条的强度等于最弱一环；必要性与充分性不可比较，两者混合只能支持关联</p></div><hr>' +
-    '<h2>🧭 为什么需要它</h2>' +
-    '<p>机制主张几乎总是一条链：A 作用于 B，B 作用于 C，C 作用于 D。每一环都依赖各自强度的实验——但在转述、综述或申请书中，整条链会塌缩为一支箭头&laquo;A 导致 D&raquo;。本胶囊不让它塌缩：它逐环拆解主张，并指出承载整个结构的那一环。</p>' +
-    '<p><strong>核心规则：必要性与充分性不是同一标尺上的两个高度。</strong>证明去除原因可消除效应，与证明给予原因可产生效应，是两种不同的发现，彼此互不蕴含。因此，若 A→B 仅由敲除证明、B→C 仅由刺激证明，这条链既不支持&laquo;A 对 C 是必要的&raquo;，也不支持&laquo;A 对 C 是充分的&raquo;：无论两项实验多么无可挑剔，全链只承载<strong>关联</strong>。</p><hr>' +
-    '<h2>🧬 胶囊如何工作</h2>' +
-    '<ul><li><strong>📥 输入：</strong><code>chain.json</code>——带物种与模型的节点，带方向（<code>increases</code> 或 <code>decreases</code>）和实验清单的环节。两种模式：开放链（<code>mechanism-chain-input/1</code>，或 <code>mechanism-chain-input/2</code>——每个实验各自声明所属体系）与闭环（<code>mechanism-loop-input/1</code>）。可在同一目录放入已批准的活动方案 <code>review_plan.lock.json</code>。</li>' +
-    '<li><strong>路径须声明，不由推断得出。</strong>当一个节点引出多条关系时，机制中的一步便无法与跨越该步的主张相区分——而猜测恰好会替人回答本胶囊存在的理由所在的那个问题。</li>' +
-    '<li><strong>实验以&laquo;做了什么&raquo;与&laquo;结果如何&raquo;成对描述：</strong>去除原因且效应消失给出 <code>necessary</code>，给予原因且效应产生给出 <code>sufficient</code>，观察给出 <code>associated</code>。不匹配的组合被拒绝：&laquo;去除原因而效应出现&raquo;不是去除实验的结果。</li>' +
-    '<li><strong>📤 输出：</strong>供 AI 智能体使用的 <code>summary.json</code>（模式、链强度、方向复合、最弱环节、物种断点、标志与局限）、含每一环评定及跨链主张单独评定的 <code>links.json</code>，以及 HTML 报告。</li></ul>' +
-    '<p>两种模式都必须给出方向：由已证明步骤构成、却以抑制结尾的链条，并不支持其第一步所暗示的结论。</p><hr>' +
-    '<h2>🔁 闭环：三个问题，而非一个</h2>' +
-    '<ol><li><strong>每一环是否成立。</strong>与链条相同的评定。</li>' +
-    '<li><strong>闭环朝哪个方向叠加。</strong>由抑制步骤的<strong>奇偶性</strong>决定，而非多数：一个抑制步骤就能把整个闭环从自我强化翻转为自我限制，无论周围有多少增强步骤；两个则相互抵消。</li>' +
-    '<li><strong>它是否真的放大——这一点并不能由前两点推出。</strong>即便每一环都被双向证明、符号叠加为增强，只要环路增益小于 1，闭环仍会稳定在有限水平。这是一个定量主张，需要自己的证据：打断闭环、重建闭环，或估计增益。</li></ol>' +
-    '<p>第三种拒绝正是该模式存在的理由。全部环节已证明、符号为增强、却没有放大的证据——结论即为 <code>self_reinforcing_established: false</code>，并给出原因。</p><hr>' +
-    '<h2>🧫 同一环节，多个体系</h2>' +
-    '<p>一个环节未必由同一处的实验给出：去除可能做在人源细胞系上，而供给做在小鼠上。把两者合并，环节就拿到了格中的最高标签——这正是本胶囊要阻止的那种坍缩，只是下沉了一层：两个实验都不谈论对方的体系，合在一起也没有在任何一方确立箭头。</p>' +
-    '<p>规则分两步，第二步才是要害。<strong>体系之内</strong>取并：同一体系里的两种扰动确实从两侧显示了该环节。<strong>跨体系</strong>只有在某一个体系已经独自达到该标签时才取并；否则各体系只被允许主张它们一致的部分。</p>' +
-    '<table><thead><tr><th>输入声明了什么</th><th>环节得到什么</th></tr></thead><tbody>' +
-    '<tr><td>在人源细胞中去除，在小鼠中供给</td><td>关联，并写明原因</td></tr>' +
-    '<tr><td>两种扰动都在人源细胞中，小鼠中只有观察</td><td>最高标签：有一个体系自己达到了</td></tr>' +
-    '<tr><td>在人源细胞中去除，在小鼠中为零结果</td><td>必要性：别处的失败实验不是反驳</td></tr>' +
-    '<tr><td>根本没有声明体系</td><td>标签照给，但运行会说明这个问题从未被提出，并等待人来决定</td></tr>' +
-    '</tbody></table>' +
-    '<p>最后一行正是胶囊不愿做的事：<strong>猜测</strong>。当输入不带每个实验的体系时，它不会替使用者默默作答。闭环模式中关于放大的证据同样适用此规则：在一个生物体中打断闭环、在另一个中重建它，同样不构成一对。</p>' +
-    '<p>这一点是<strong>在真实文献上跑出来的，而不是读代码读出来的</strong>：某个环节的必要性来自人源细胞系、充分性来自小鼠，而胶囊给了它最高标签，连一个标记都没有。</p><hr>' +
-    '<h2>📜 这是否就是当初批准的那条链</h2>' +
-    '<p>若路线与可采信的证据是由已经读过文献的人选定的，逐环拆解本身并不够。因此胶囊可以把一条链约束到<strong>活动方案</strong>上——<a href="/review-plan/">review.plan</a> 在<strong>读到第一条证据之前</strong>就以哈希固定了它。把锁定文件放进同一个输入目录，胶囊便会核对眼前的正是那套构造：由该区块重算的路线指纹、主张、路线、节点及其物种、每个环节的身份及其两端、关系、方向与类型、每条证据记录是否属于其所在环节所允许的配对、在方案要求同一体系时必要性与充分性是否来自同一体系，以及合成方向是否与活动当初的预测一致。</p>' +
-    '<p><strong>任何不一致都在输入处被拒绝，而不是给结论加一条附注。</strong>不是被批准的那条链，就没有在任何方案之下被拆解过；带附注的结论读起来仍然像是在方案约束下得出的结论。没有方案时拆解照常进行，但会标记 <code>NO_APPROVED_PROTOCOL</code> 并要求由人决定。</p>' +
-    '<p><strong>这一点并不提供什么。</strong>一致性确立的是眼前就是被批准的那条链，<strong>而非其证据是何时被读到的</strong>。先读摘要、再写方案、获批后由一条一致的链加以复现——在这里同样可以通过全部核对；无论运行顺序还是锁定文件中的时间戳，都驳不倒这一点。闭环模式根本无法约束到方案上：review.plan 声明的是开放路线，不是循环。</p><hr>' +
-    '<h2>🧱 胶囊拒绝做什么</h2>' +
-    '<ul><li><strong>用两端拼出一条链。</strong>跨越节点的关系作为<strong>单独</strong>主张报告，不提升链条强度——即使它被双向证明也不例外。</li>' +
-    '<li><strong>免费跨物种。</strong>路径内部更换物种而没有明确的跨物种转移环节时，评定会停止并交由人工决定。</li>' +
-    '<li><strong>靠加强强环来修补链条。</strong>已由测试验证：把其余所有环节都提到最高，结论也不改变。</li>' +
-    '<li><strong>悄悄缩短路径。</strong>缺步、一步对应两条关系、与方向相反的关系以及路径之外的关系，均被拒绝。</li>' +
-    '<li><strong>把无人批准的链当作已按方案核对过的链。</strong>没有锁定文件时拆解照常进行，但会标记 <code>NO_APPROVED_PROTOCOL</code>：路线与可采信的证据是由组装输入的人选定的，而且可能是在读过之后。</li>' +
-    '<li><strong>把空链视为完整。</strong>格结构会为空的下确界给出最高元素；此处特意选择&laquo;未获支持&raquo;。</li></ul><hr>' +
-    '<h2>🔬 如何验证</h2>' +
-    '<ul><li><strong>代数已被证明</strong>，而非口头声明：Lean 4 的 <code>chaincore</code> 包（不依赖 mathlib，构建时审计公理，无任何 <code>sorry</code>）。环节强度构成偏序；必要性与充分性双向不可比较；二者的交恰为关联；链条不强于其任何一环；闭环的符号即抑制步骤的奇偶性。</li>' +
-    '<li><strong>引擎不把代数当作信条：</strong>它把标签交给由已证明定义编译出的二进制程序，<strong>一旦不一致便拒绝</strong>。核对是穷尽式的——长度至 3 的 156 条链、长度至 6 的 127 个闭环，以及 937 个环节——一个体系所能报告的每一组实验，以及至多四个体系的每一种组合——而非若干示例。</li>' +
-    '<li><strong>镜像内离线验收：</strong>重新核对整个上下文的 SHA-256、启动已证明的二进制、穷尽式核对以及 80 项测试全部通过且无跳过；成品镜像运行两次得到逐字节相同的 <code>summary.json</code>。方案核对的两半也在成品镜像中验证过：一致的链通过并记录方案，而同一条链去掉路线最后一步——就其自身而言内部自洽——会被拒绝。</li>' +
-    '<li><strong>云端端到端运行</strong>在验收之外单独执行，并依据 <code>summary.json</code> 核验。它检验的是合成示例，而非任何机制的科学性。</li>' +
-    '<li><strong>不存在外部数值参照，也不可能存在：</strong>没有人发表&laquo;链强度&raquo;。验证由代数的证明、引擎与已证明内核的穷尽式核对，以及故意出错的对照组成。</li></ul><hr>' +
-    av('🔴 未计划', '🔴 未计划', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00132">CAPS-2026-00132</a>') + '<hr>' +
-    '<h2>⚖️ 胶囊不做什么</h2>' +
-    '<p>结论只针对<strong>所声明的标签</strong>。实验做得好不好、标签是否诚实、分析是否正确、来源是否可信，都不在胶囊范围内：它不能替代对研究工作的专家评审。一条获得支持的链<strong>并不证明所声明的路径就是生物学实际走的路</strong>——效应可能走平行通路，而传递性复合只假定所声明的路径，并不排除其他路径。胶囊不读论文，也不从文本中抽取环节：输入包由人工整理。闭环模式只评定一个循环；跨越闭环的弦单独报告。它不给出关于治疗、剂量、疗效或安全性的结论，也不分析序列、坐标、CDS 或标记，因此不能替代 RefCheck。仅供研究使用（RUO）。</p><hr>' +
-    '<h2>🔬 主要来源</h2>' +
-    '<ul><li>📄 <a href="https://lean-lang.org/">Lean 4——编写 <code>chaincore</code> 内核所用的语言与证明助手</a></li>' +
-    '<li>📄 <a href="https://doi.org/10.1177/003591576505800503">Hill AB. The environment and disease: association or causation? Proc R Soc Med. 1965;58:295–300</a>——&laquo;关联还是因果&raquo;这一问题的经典表述</li>' +
-    '<li>📄 <a href="https://doi.org/10.1126/science.aed1271">Yang X 等. Science. 2026;394(6829)</a>——演示示例所依照的已发表主张（我们未阅读正文，标签仅作示意）</li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00132">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
-    '<li>📄 <a href="/target-evidence/">药物靶点证据矩阵</a>与<a href="/pk-nca/">非房室药代动力学分析</a>——本栏目中的相邻胶囊</li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_mechanism_chain.svg" alt="逐环节拆解机制主张" style="max-height:120px;margin-bottom:1rem"><h1>逐环节拆解机制主张</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具按环节和实验系统评估机制论断，追踪最弱环节，区分必要性与充分性，并分别评估环路方向和增强证据。</p>' +
+    '<p>断言代数不验证实验质量或真实生物学路径。仅供科研使用（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00132">CAPS-2026-00132</a></p>';
   /* ── 所声明的残基位置与已存入结构的核对 (CAPS-2026-00130) ── */
   ZH['/target-structure/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_target_structure.svg" alt="由五个残基组成的链条，下方有三行编号：聚合物编号 1-5；作者编号 -1、0、1、3、4，其中缺少 2；参考序列编号为短横线、1、2、3、4；最左侧两个残基为空心——已声明但未建模" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>所声明的残基位置与已存入结构的核对</h1>' +
-    '<p style="font-size:1.2em;color:#555">同样的原子，换一个所声明的参考序列——差异便由四处变为十处</p></div><hr>' +
-    '<h2>🧭 为什么需要它</h2>' +
-    '<p>&laquo;结构 7RPZ 中的 G12D 突变&raquo;听上去是一个可核验的主张。但<strong>残基位置并不是一个数字</strong>。一条 PDB 记录同时携带三种编号：聚合物序列中的位置、存入者自行选定的作者编号，以及他们所依附的参考序列中的位置。在真实记录中，这三者互不一致。</p>' +
-    '<p>以下两条 KRAS 记录，描述的构建几乎相同，写法却互不兼容：</p>' +
-    tbl(['', '7RPZ (KRAS G12D + MRTX-1133)', '8AZV (KRAS + BI-2865)'], [
-      ['作者编号 1', '苏氨酸', '甲硫氨酸'],
-      ['作者编号 2', '<strong>并不存在</strong>：THR 1 之后直接是 GLU 3', '苏氨酸'],
-      ['所声明的参考序列', '<code>P01116-2</code>（异构体 2B）', '<code>P01116</code>（标准型 2A）'],
-      ['有意引入的半胱氨酸替换', '标为 <code>conflict</code>', 'C118S 标为 <code>engineered mutation</code>'],
-      ['未建模部分', '标签与起始甲硫氨酸', '最后两个残基']
-    ]) +
-    '<p>由此引出的后果并不轻微。在 7RPZ 中，用&laquo;偏移量&raquo;换算出的位置会落到<strong>另一个残基</strong>上：作者编号中的空缺意味着根本不存在任何单一偏移量——这在此处是一条定理，而非一项观察。而与参考序列之间的差异数目，原来不是结构的属性，而是<strong>异构体选择</strong>的属性：</p>' +
-    tbl(['结构', '与异构体 2B (<code>P01116-2</code>) 相比', '与异构体 2A (<code>P01116-1</code>，标准型) 相比'], [
-      ['7RPZ（声明 2B）', '<strong>4</strong> 处差异', '<strong>10</strong> 处差异'],
-      ['8AZV（声明 2A）', '<strong>1</strong> 处差异', '<strong>3</strong> 处差异']
-    ]) +
-    '<p>7RPZ 多出的六处差异无人声明。它们仅因更换参考序列而出现，<strong>没有任何一个坐标发生变化</strong>。而且，靠&laquo;关键&raquo;位置的一致也无法发现这一点：异构体 2A 与 2B 在第 150 位及以前完全相同，因此第 12 位的一致，对于&laquo;是否取对了参考序列&raquo;毫无说明力。</p><hr>' +
-    '<h2>🧬 胶囊如何工作</h2>' +
-    '<ul><li><strong>📥 输入：</strong>一份 JSON 文档、一个 mmCIF 结构文件和一个 FASTA 参考序列文件。文档须声明 PDB 记录与链、<strong>带异构体后缀的</strong>参考序列登录号、两个文件的 SHA-256，并为每一条主张声明<strong>位置采用哪一种编号</strong>。未声明即拒绝，而不是猜测。</li>' +
-    '<li><strong>对应关系取自存入者，不由计算得出。</strong>胶囊读取 <code>_struct_ref</code>、<code>_struct_ref_seq</code>、<code>_struct_ref_seq_dif</code> 与 <code>_pdbx_poly_seq_scheme</code>，并仅据此构建链条。此处完全不做序列比对；存入记录未归属到任何参考位置的行会单独列出，而不是凭猜测归入某一位置。</li>' +
-    '<li><strong>四种结论，而非两种。</strong><code>SUPPORTED</code>——存入记录确认且已建模。<code>CONTRADICTED</code>——存入记录另有其说。<code>UNMODELLED</code>——残基已声明却没有坐标：7RPZ 的起始甲硫氨酸正是如此。<code>UNCOVERED</code>——在该编号体系中不存在这个位置；&laquo;未核查&raquo;与&laquo;不存在该残基&raquo;必须是两个不同的回答。</li>' +
-    '<li><strong>编号体系说明的是位置&laquo;如何书写&raquo;，而不是主张的是谁的残基。</strong>在 7RPZ 中，作者编号的第 51 位为 <code>SUPPORTED</code>，而同一位置按参考编号则为 <code>CONTRADICTED</code>。这本是同一处：构建中为丝氨酸，参考序列中为半胱氨酸。参考序列的残基以单独一列并排打印，而不是取代结论。</li>' +
-    '<li><strong>存入者关于参考序列的主张交由已证明的内核核对。</strong>它们被送往锁定版本的 <a href="/refcheck/">RefCheck</a> 0.3.1——若以异构体 2B 去询问 8AZV，<strong>记录自身的两条主张并不成立</strong>。该记录把 <code>R151G</code> 与 <code>E153D</code> 称为工程化突变，这等于断言参考序列第 151 位是 <code>ARG</code>、第 153 位是 <code>GLU</code>；而异构体 2B 在这两处恰恰是 <code>GLY</code> 与 <code>ASP</code>——正是构建中所带的残基。此处的&laquo;工程化突变&raquo;原来是异构体 2A 与 2B 之间的差异，而不是对构建所做的改动；对照 2A，同样这两条主张则成立。胶囊如实说出这一点，并<strong>不承担判定谁出了错的责任</strong>：运行返回退出码 0、状态 <code>needs_decision</code>，并逐条点名被驳回的主张。这样的参考序列调换无法靠第 12 位的一致发现——而存入者自己关于第 150 位之后各位置的主张却能发现它。</li>' +
-    '<li><strong>📤 输出：</strong>供 AI 智能体使用的 <code>summary.json</code>（每条主张的结论、存入记录的残基与参考序列的残基并排列出、差异清单、没有声明对应关系的行、与已证明内核的核对结果、标志与局限），以及自包含的 HTML 报告。</li></ul><hr>' +
-    '<h2>🧱 胶囊每次都明说的内容</h2>' +
-    '<ul><li><strong><code>STRUCTURE_IS_NOT_FUNCTION</code></strong> 出现在<strong>每一次</strong>运行中：坐标根本没有被读取，这里没有任何关于功能、结合、口袋或几何的主张。这一点由测试核查，而非口头承诺：胶囊的任何模块都不触及 <code>_atom_site</code>。</li>' +
-    '<li><strong><code>AUTHOR_NUMBERING_NOT_ONE_OFFSET</code></strong>——该记录的作者编号无法由任何单一偏移量给出。用偏移量换算出的位置会落到另一个残基上。</li>' +
-    '<li><strong><code>ACCESSION_STRING_DIFFERS_FROM_THE_DEPOSITION</code></strong>——调用方声明了一个参考序列，存入记录声明的却是另一个。胶囊不解析登录号，也不知道不带后缀的登录号指的是哪个异构体；它比较字符串，并直说这一点。</li>' +
-    '<li><strong><code>REFCHECK_MISMATCH</code></strong>——存入者关于参考序列的某条主张，对照所附序列并不成立。</li>' +
-    '<li><strong><code>UNMODELLED_RESIDUES_PRESENT</code>、<code>UNALIGNED_RESIDUES_PRESENT</code></strong>——记录中存在已声明却无坐标的残基，以及没有声明与参考序列对应关系的行。</li></ul><hr>' +
-    '<h2>🔒 究竟证明了什么</h2>' +
-    '<p>结论、差异清单以及没有声明对应关系的行数，均在 Lean 4 中得到证明——<code>StructCore</code> 内核，不依赖 mathlib，由内核通过 <code>decide</code> 判定。<strong>关于真实存入记录的全部事实只依赖 <code>propext</code></strong>：为此，整数比较与符号判断都是手工写出的，因为语言内核中的 <code>BEq Int</code> 会引入 <code>Classical.choice</code>，而一旦它出现在某条事实之下，构建即告失败。<code>native_decide</code> 由专门的检查加以禁止：它会以信任编译器取代信任内核。</p>' +
-    '<p>每次运行时，胶囊自己算出答案，再向由已证明定义编译出的二进制程序索取同一答案，并<strong>逐元素、无容差地</strong>比较。与内核不一致，或无法向其求证，都会中止运行并且一个数值也不打印：无法为自己的答案负责的报告，就不打印这个答案。</p>' +
-    '<p>四种故意写错的实现已被证明在真实记录上给出不同答案——其中包括用单一偏移量换算位置的那一种，以及以&laquo;是/否&raquo;取代四种结论的那一种。</p><hr>' +
-    '<h2>🔬 如何验证</h2>' +
-    '<ul><li><strong>验收在镜像内部离线进行：</strong>重新核对整个上下文的 SHA-256、启动已证明的二进制与锁定版本的 RefCheck、在 60 份未曾见过的文档共 567 条主张（覆盖全部四种结论）上将胶囊的算术与内核逐一核对、22 项对照以及 223 项测试全部通过且无跳过。成品镜像运行两次，得到逐字节相同的 <code>summary.json</code>。</li>' +
-    '<li><strong>对照是把拒绝摆出来，而不是承诺拒绝：</strong>七个正例、十个被拒输入（哈希不符、附上了另一个异构体、链不属于该记录、预测模型、残基 <code>X</code>、在聚合物编号下给出插入码）以及五个被破坏的内核，其中包括被藏起来的 RefCheck，和一个驳回我们自己算出的主张的内核。对照运行器本身也经过证伪：翻转一处预期，恰好得到一个 FAIL。</li>' +
-    '<li><strong>镜像在自身中找出了一个真实缺陷：</strong>首次远程构建时，镜像内部的验收被发现比仓库中的更短（两项测试被悄悄跳过，一项因缺少 <code>git</code> 而失败）——构建随即失败。从内部运行验收，正是为此。</li>' +
-    '<li><strong>四次云端端到端运行</strong>在验收之外单独执行：7RPZ 对照 2A 得到 10 处差异，7RPZ 对照 2B 得到 4 处，8AZV 对照 2B 得到一处差异并给出 <code>REFCHECK_MISMATCH</code>，而在所声明的登录号 <code>P01116-2</code> 之下附上异构体 2A 的文档在输入处即被拒绝。它们运行在真实的 PDB 记录上，但并不构成对任何人关于靶点之主张的科学验证。</li></ul><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    tbl(['平台', '可用状态'], [['<strong>OnSiteSeq Cockpit Edge</strong>', '🔴 未计划'], ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🔴 未计划'], ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00130">CAPS-2026-00130</a>']]) +
-    '<hr><h2>⚖️ 胶囊不做什么</h2>' +
-    '<p>这<strong>不是</strong>关于功能、结合、口袋、几何或&laquo;成药性&raquo;的主张：坐标并未被读取。聚合物位置与参考序列位置之间的对应关系是<strong>存入者的记载</strong>，而非比对的结果；凡存入记录未作声明之处，相关行单独列出，不归属于任何位置。差异的类别（<code>engineered mutation</code>、<code>conflict</code>、<code>expression tag</code>）是存入者的文字：仅作记录，不影响任何结论。胶囊不解析登录号，也不判定不带后缀的登录号指的是哪个异构体。<strong>哈希约束的是字节，而不是真相</strong>：PDB 档案会重新发布记录，UniProt 也会在不同版本之间更改序列。预测模型按名称拒绝，核酸、多条记录之间的比较、结构变异以及残基 <code>X</code> 亦然。当胶囊发现存入者的某条主张不成立时，它如实说出，并<strong>不承担判定谁出了错的责任</strong>。仅供研究使用（RUO），由专业人员作出决定。</p><hr>' +
-    '<h2>🔬 主要来源</h2>' +
-    '<ul><li>📄 <a href="https://www.rcsb.org/structure/7RPZ">PDB 7RPZ——KRAS G12D 与 MRTX-1133 的复合物</a>——第一条参照记录；PDB 数据采用 CC0 1.0</li>' +
-    '<li>📄 <a href="https://www.rcsb.org/structure/8AZV">PDB 8AZV——KRAS 与 BI-2865 的复合物</a>——第二条参照记录</li>' +
-    '<li>📄 <a href="https://www.uniprot.org/uniprotkb/P01116/entry">UniProt P01116 (RASK_HUMAN)</a>——异构体 2A 与 2B 在第 150 位及以前完全相同；UniProt 数据采用 CC BY 4.0</li>' +
-    '<li>📄 <a href="https://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Categories/struct_ref_seq_dif.html">PDBx/mmCIF 词典：<code>struct_ref_seq_dif</code></a>——存入者在该类别中自行给出参考序列的残基</li>' +
-    '<li>📄 <a href="/refcheck/">RefCheck——用于与参考序列核对的已证明内核</a>——序列类主张被送往的工具</li>' +
-    '<li>📄 <a href="https://lean-lang.org/">Lean 4——编写 StructCore 内核所用的语言与证明助手</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00130">OnSiteSeq Caps 注册表中的胶囊卡片</a></li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_target_structure.svg" alt="所声明的残基位置与已存入结构的核对" style="max-height:120px;margin-bottom:1rem"><h1>所声明的残基位置与已存入结构的核对</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具根据链、参考序列和同工型核对 PDB 记录中的声明残基，区分聚合物编号、作者编号和参考序列编号。</p>' +
+    '<p>不评估坐标、几何、功能或结合。结果仅适用于声明的位置和记录（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00130">CAPS-2026-00130</a></p>';
   /* ── 在所声明的约定之下运行的对接 (CAPS-2026-00134) ── */
   ZH['/docking-screen/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_docking_screen.svg" alt="虚线搜索盒；盒内晶体配体与所得构象由细线相连；脒基处的两条线相互交叉——所声明的两个氮原子互换；下方是两个数字，0.377 与 1.132" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>在所声明的约定之下运行的对接</h1>' +
-    '<p style="font-size:1.2em;color:#555">同一个构象、同一个晶体、同一个阈值——却得到两个相反的结论</p></div><hr>' +
-    '<h2>🧭 为什么需要它</h2>' +
-    '<p>&laquo;重对接通过，RMSD 0.38 Å&raquo;听上去像一次测量。但对接结果里既有由坐标决定的部分，也有由<strong>看坐标之前就已定下的约定</strong>决定的部分。这样的约定有三个，没有一个写在坐标里：</p>' +
-    '<ul><li><strong>构象中的哪个原子对应晶体中的哪个原子。</strong>这是化学上的主张，而不是程序的输出：脒基的两个氮原子可以互换，哪一个被写成第二个、哪一个被写成第三个，是准备文件的人决定的；</li>' +
-    '<li><strong>恰好落在搜索盒面上的原子算不算在盒内。</strong>这个约定通常被藏在一个比较符号里；</li>' +
-    '<li><strong>两个打分在多大精度下才算不同。</strong>它决定这次运行是否只有<strong>一个</strong>最佳答案。</li></ul>' +
-    '<p>在真实运行中这意味着什么。PDB 记录 <strong>3PTB</strong> 的脒基苯，用 AutoDock Vina 1.2.7 重新对接回它自己的受体（随机种子 42、exhaustiveness 8、单核、20 Å 搜索盒）：</p>' +
-    tbl(['量', '取值'], [
-      ['偏差平方和，原子按文件所写', '11 532 822（千分之一 Å）<sup>2</sup>，即九个重原子上的 <strong>1.132 Å</strong>'],
-      ['平方和，脒基两个氮原子互换后', '1 282 236，即 <strong>0.377 Å</strong>'],
-      ['文献公认的 2.0 Å 阈值', '<strong>两种</strong>约定都通过'],
-      ['<strong>0.5 Å 阈值</strong>', '恒等对应——<strong>不通过</strong>；所声明的对称——<strong>通过</strong>'],
-      ['在所声明的 0.1 kcal/mol 精度下的最佳模式', '<strong>两个</strong>：<code>mode1</code> 与 <code>mode2</code>'],
-      ['在文件完整精度下的最佳模式', '一个：<code>mode1</code>'],
-      ['重复运行', '逐字节一致']
-    ]) +
-    '<p>第一行与第二行之间，<strong>只有「哪个原子算作哪个」不同</strong>。因此胶囊报告的不是&laquo;重对接成功&raquo;，而是<strong><code>在恒等对应之下通过</code></strong>——并在结论依赖该约定时，把约定直接写进报告标题。</p>' +
-    '<p>而这次运行<strong>拒绝</strong>指出最佳构象。模式 1 与模式 2 相差 0.002 kcal/mol，而所声明的精度是 0.1。打印 <code>mode1</code> 等于报告一个自己声明的精度根本看不见的差别。更要紧的是，在所声明精度下的不可区分性<strong>不具传递性</strong>：&minus;6.200 与 &minus;6.198 不可区分，&minus;6.198 与 &minus;6.100 不可区分，而两端却是可区分的。逐对比较的链条会给出数字中并不存在的次序，所以最佳构象由<strong>等价类</strong>给出，而不是文件的第一行。</p><hr>' +
-    '<h2>🧬 胶囊如何工作</h2>' +
-    '<ul><li><strong>📥 输入：</strong>一个目录，内含 JSON 文档及它所声明的文件——已准备好的受体与配体 PDBQT，以及受体参考序列的 FASTA。文档必须声明引擎及其版本、随机种子、exhaustiveness、模式数与线程数、打分精度、搜索盒与到盒面的余量、重对接对照所用的原子对应关系<strong>连同其化学理由</strong>、位点残基的作者编号<strong>与</strong>参考序列位置、每个文件的 SHA-256，以及不少于两次的重复运行。未声明即拒绝，而不是取默认值。</li>' +
-    '<li><strong>凡结论所依赖的数字一律以字符串传入。</strong><code>"0.377"</code> 而非 <code>0.377</code>：JSON 中的 <code>0.1</code> 并不是十分之一，以这种精度比较打分的胶囊，其答案会随相加次序而变。内部一切都按<strong>千分之一的精确整数</strong>计算；RMSD 与阈值比较时根本不开平方根：<code>&Sigma;d&sup2; &le; n&middot;t&sup2;</code> 是同一个不等式，只是整数形式。</li>' +
-    '<li><strong>胶囊不会自己去找对应关系。</strong>凑出来的对应总能得到很小的偏差；因此互换由化学家声明，必须给出理由，而恒等对应<strong>始终</strong>被加入所声明的集合——其中最好的那个不可能比它更差。</li>' +
-    '<li><strong>重复运行逐字节比较。</strong>声明了版本和种子<strong>并不等于</strong>可重复：多线程时规约次序取决于哪个线程先结束。一旦出现分歧，报告会指出第一处不同的行。</li>' +
-    '<li><strong>位点被检查两次，而这是两条不同的主张：</strong>残基的作者编号对照受体文件本身，参考序列位置由锁定版本的 <a href="/refcheck/">RefCheck</a> 0.3.1 核对。两者互不推导。</li>' +
-    '<li><strong>📤 输出：</strong>供 AI 智能体使用的 <code>summary.json</code>（构象与打分、每个所声明对应关系下的平方和、写明约定的结论、最佳模式的等价类、重复比较的记录、两次检查下的位点残基表、与已证明内核的核对，以及内核<strong>不</strong>检查之事的清单），以及一份自包含的 HTML 报告。</li></ul><hr>' +
-    '<h2>🧱 哪些情形需要人来决定</h2>' +
-    '<p>九个标记会把运行置为 <code>needs_decision</code> 状态——并且仍然是<strong>退出码 0</strong>：没有指出胜者的运行同样是结果。</p>' +
-    '<ul><li><strong><code>REDOCKING_PASSES_ONLY_UNDER_DECLARED_SYMMETRY</code></strong>——在恒等对应下对照不通过，在所声明的互换下通过。3PTB 在 0.5 Å 阈值下正是如此。</li>' +
-    '<li><strong><code>BEST_POSE_NOT_UNIQUE_AT_DECLARED_PRECISION</code></strong>——在自己所声明的精度下，最佳构象不止一个。</li>' +
-    '<li><strong><code>RUN_NOT_REPRODUCIBLE</code></strong>——重复运行逐字节出现分歧。</li>' +
-    '<li><strong><code>DECLARED_CORRESPONDENCE_COVERS_NOTHING</code></strong>——所声明的对应关系没有覆盖任何原子，即所声明的对称什么也没做。</li>' +
-    '<li><strong><code>REDOCKING_CONTROL_FAILED</code></strong>、<strong><code>SCREEN_RANKING_TIED_AT_DECLARED_PRECISION</code></strong>、<strong><code>SITE_RESIDUE_NOT_IN_RECEPTOR</code></strong>、<strong><code>SITE_RESIDUE_NAME_DIFFERS</code></strong>、<strong><code>REFCHECK_MISMATCH</code></strong>。</li></ul><hr>' +
-    '<h2>🧪 位点残基的位置是被声明的，不是算出来的</h2>' +
-    '<p>3PTB 说明了为什么作者编号与参考序列位置不能互相推导。</p>' +
-    '<ol><li><strong>两者之间的偏移量并不恒定。</strong>这条记录采用胰凝乳蛋白酶原编号；在六个位点残基上，偏移量取<strong>三个</strong>不同的值：57→63、102→107、216→217。用任何单一偏移量换算出的位置都会落到错误的残基上。</li>' +
-    '<li><strong>记录自身所声明的比对，与参考序列的现行版本相差三个位置。</strong>该记录声明 <code>_struct_ref_seq.db_align_beg = 21</code> 对应 <code>seq_align_beg = 1</code>，而成熟链 IVGG 实际起始于 P00760 的第 24 位。按所声明的偏移量，<strong>催化组氨酸落到第 60 位，而那里站着一个丝氨酸</strong>。</li></ol>' +
-    '<p>因此示例中专门有一例采用存入记录自身比对给出的位置：锁定版本的 RefCheck 推翻了<strong>全部六条</strong>，运行以<strong>退出码 0</strong>和 <code>needs_decision</code> 状态返回，而胶囊自己对同一字符串的读取则是一致的。这个区分是强制的：对文档主张的 MISMATCH 是发现；对胶囊自己读出之物的 MISMATCH 则是<strong>它自己的错误</strong>，那是退出码 3。</p><hr>' +
-    '<h2>🔒 究竟证明了什么</h2>' +
-    '<p>重对接结论、搜索盒的包含关系、未覆盖的对应关系以及最佳模式的等价类，都在 Lean 4 中得到证明——内核 <strong>DockCore</strong>，不依赖 mathlib，由 <code>decide</code> 交内核检验。<strong>36 条定理</strong>，依赖仅有 <code>propext</code> 与 <code>Quot.sound</code>，其中六条完全不依赖任何公理，没有一条依赖 <code>Classical.choice</code>。最后这一点并非空谈：语言内核自带的 <code>BEq Int</code> 会把 <code>Classical.choice</code> 带进来，所以打分比较是手写并证明等价的；而 <code>omega</code> 在六项合取的目标上也会带进它，所以关于搜索盒的证明先把合取拆开。<code>native_decide</code> 由一项单独检查禁止：它会用编译器取代内核来作为信任对象。</p>' +
-    '<p>其中还证明了<strong>没有答案不等于同意</strong>：未覆盖的原子、空的参考、空的位点以及没有构象的运行都不会给出通过。并证明了：当恒等对应在所声明的集合之中时，其中最好的那个<strong>偏差不会大于恒等对应</strong>。</p>' +
-    '<p>每次运行，胶囊自己算出答案，再把同样的输入交给由已证明定义构建的二进制程序，<strong>逐个整数、零容差</strong>地比较。不存在跳过这项核对的模式。与内核不一致，或者无法询问内核，都会中止运行，并且<strong>一个量也不打印</strong>。</p><hr>' +
-    '<h2>🔬 如何验证</h2>' +
-    '<ul><li><strong>验收在镜像内部、断网进行：</strong>重新核对整个上下文的 SHA-256，启动三个锁定的二进制程序，复现 Lean 内核用 <code>decide</code> 判定的那些整数（其中一例内核判定为<strong>否</strong>，并核对其确实返回否——一个总是点头的程序通不过这一步），从锁定的 mmCIF 与 FASTA 重新生成位点表，RefCheck 关卡，二十二项对照，四个示例<strong>全程真实运行引擎</strong>，一个被刻意篡改、内核必须抓出的平方和，以及九十七项测试且无一跳过。</li>' +
-    '<li><strong>对照是把拒绝摆出来，而不是口头承诺：</strong>十六个被拒绝的输入，以及六个显而易见的捷径，每一个都被证明<strong>在这次运行的真实数字上</strong>与定义不符——比较平方根而不是平方和、把盒面当作严格边界、把文件第一行当作最佳构象、用比较链代替等价类。</li>' +
-    '<li><strong>RefCheck 关卡锁定工具版本与构建的 SHA-256</strong>，并运行四个用例，其中包括存入记录自身的偏移量，以及<strong>两个方向上</strong>刻意错误的位移。它们在这里是有区分力的：六个位点残基在两侧的邻居各不相同。</li>' +
-    '<li><strong>有两个缺陷是被运行发现的，而不是读代码发现的。</strong>其一：PDB 行与 PDBQT 行<strong>无法</strong>凭原子类型列区分——普通 PDB 的元素符号恰好就在同一列，「喂给它一个 PDB」的对照曾经虚假通过；现在读取器要求第 71 至 76 列的部分电荷。其二：未覆盖任何原子的所声明对应关系，在内核取最优时被悄悄跳过——这意味着一个什么也没做的所声明对称将无从察觉；现在内核会按调用方自己列表中的序号指明它。</li>' +
-    '<li><strong>云端四次端到端运行</strong>与验收分开进行，由平台发起、不带任何路径参数：<code>PASS_UNDER_IDENTITY</code> 并标记最佳构象不唯一；同一构象在 0.5 Å 阈值下——<code>PASS_ONLY_UNDER_DECLARED_SYMMETRY</code>；取自存入比对的位置——<code>refcheck=MISMATCH</code>，退出码 0；搜索盒偏离位点——<strong>在引擎启动之前即被拒绝</strong>，平台将其显示为 <code>failed</code>，报告中写明理由且不含任何一个量。整数被精确复现。这是在真实 PDB 记录上的检查，而不是对任何对接结论的科学验证。</li></ul><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    tbl(['平台', '可用状态'], [['<strong>OnSiteSeq Cockpit Edge</strong>', '🔴 未计划'], ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🔴 未计划'], ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00134">CAPS-2026-00134</a>']]) +
-    '<hr><h2>⚖️ 胶囊不做什么</h2>' +
-    '<p><strong>打分不是亲和力，构象不是结合方式。</strong>胶囊只打印引擎返回的内容，对结合常数、活性，以及该化合物究竟是否结合，一概不作论断。<strong>结构的准备工作被刻意置于胶囊之外</strong>：哪些键可旋转、质子落在何处、取哪种互变异构体与何种电荷，都是准备 PDBQT 的人的主张，而这些并不写在坐标里。它不评价打分函数的优劣，不做库筛选，不做重打分，也不计算自由能——这些任务按名称拒绝，而不是近似处理。它不主张所声明的残基确实构成结合位点，也不把一条记录上的一致性外推到另一个靶点。<strong>哈希约束的是字节，而不是真相</strong>：PDB 档案会重新发布记录，UniProt 也会在不同版本之间更改序列。重复运行逐字节一致是<strong>在单线程、单机器</strong>上观察到的——这是关于该配置的证据，而不是关于引擎的普遍论断。仅供研究使用（RUO），由专业人员作出决定。</p><hr>' +
-    '<h2>🔬 主要来源</h2>' +
-    '<ul><li>📄 <a href="https://www.rcsb.org/structure/3PTB">PDB 3PTB——β-胰蛋白酶与脒基苯的复合物</a>——重对接的参照记录；PDB 数据采用 CC0 1.0</li>' +
-    '<li>📄 <a href="https://www.uniprot.org/uniprotkb/P00760/entry">UniProt P00760 (TRY1_BOVIN)</a>——参考序列；UniProt 数据采用 CC BY 4.0</li>' +
-    '<li>📄 <a href="https://doi.org/10.1021/acs.jcim.1c00203">Eberhardt J. 等. AutoDock Vina 1.2.0. <em>J Chem Inf Model</em> 2021;61:3891–3898</a>——按版本与 SHA-256 锁定的引擎</li>' +
-    '<li>📄 <a href="/refcheck/">RefCheck——用于与参考序列核对的已证明内核</a>——位置类主张被送往的工具</li>' +
-    '<li>📄 <a href="/target-structure/">OnSiteSeq target.structure</a>——邻近的胶囊：关于靶点结构本身的主张</li>' +
-    '<li>📄 <a href="https://lean-lang.org/">Lean 4——编写 DockCore 内核所用的语言与证明助手</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00134">OnSiteSeq Caps 注册表中的胶囊卡片</a></li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_docking_screen.svg" alt="在所声明的约定之下运行的对接" style="max-height:120px;margin-bottom:1rem"><h1>在所声明的约定之下运行的对接</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具在固定的已准备结构上重复运行对接，报告姿态、评分、重对接对照和声明设置下的可重复性。</p>' +
+    '<p>对接评分不等于亲和力，姿态也不能证明结合方式。仅供科研使用（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00134">CAPS-2026-00134</a></p>';
   /* ── 肝微粒体中已测定的母体化合物消除 (CAPS-2026-00135) ── */
   ZH['/adme-profile/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_adme_profile.svg" alt="两条几乎重合的母体消除曲线：实线为含辅因子的孵育，虚线为同一实验但不含辅因子；右下方的空心圆点是低于定量下限的记录；下方是数字 40.822" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>肝微粒体中已测定的稳定性</h1>' +
-    '<p style="font-size:1.2em;color:#555">完美的曲线、极好的拟合——而化合物在没有酶的情况下照样分解</p></div><hr>' +
-    '<h2>🧭 为什么需要它</h2>' +
-    '<p>&ldquo;半衰期 41 分钟，R&sup2; 0.9999&rdquo;听上去像是对代谢稳定性的一次测量。但 <code>t1/2</code> 这个数字本身并不说明试管里发生了什么。有三件事在任何人看曲线之前就已定下，而它们没有一件写在曲线里：</p>' +
-    '<ul><li><strong>哪些时间点进入了回归。</strong>这是分析者的决定，而已发表的工作通常并不记录它；</li>' +
-    '<li><strong>化合物在没有酶的情况下是否分解。</strong>若同一孵育没有不含辅因子的对照，母体化合物的减少并不能证明发生了代谢；</li>' +
-    '<li><strong>两次独立运行相差多少才算一致。</strong>没有所声明的倍数，两次运行永远«一致»。</li></ul>' +
-    '<p>在随附的样例包上这意味着什么。有两个案例，<strong>仅仅</strong>在不含辅因子的对照上不同，其余一模一样：</p>' +
-    '<table><thead><tr><th align="left">量</th><th align="right"><code>controlled</code></th><th align="right"><code>control_failure</code></th></tr></thead><tbody>' +
-    '<tr><td>运行 R1</td><td align="right">43.297 分钟（R&sup2; 0.99996）</td><td align="right">43.297 分钟（R&sup2; 0.99996）</td></tr>' +
-    '<tr><td>运行 R2</td><td align="right">38.489 分钟（R&sup2; 0.99997）</td><td align="right">38.489 分钟（R&sup2; 0.99997）</td></tr>' +
-    '<tr><td>几何平均</td><td align="right"><strong>40.822 分钟</strong></td><td align="right"><strong>40.822 分钟</strong></td></tr>' +
-    '<tr><td>表观 CLint</td><td align="right">0.03396 mL/min/mg</td><td align="right">0.03396 mL/min/mg</td></tr>' +
-    '<tr><td><strong>不含辅因子时的变化</strong></td><td align="right"><strong>&minus;1.78%</strong></td><td align="right"><strong>&minus;69.88%</strong></td></tr>' +
-    '<tr><td>胶囊给出的结论</td><td align="right">符合标准</td><td align="right"><code>NON_ENZYMATIC_INSTABILITY</code>，撤回判定</td></tr>' +
-    '</tbody></table>' +
-    '<p>曲线完美，拟合极好，数字一模一样——而在第二列里，它关于代谢<strong>什么也没说</strong>，因为将近七成的化合物在没有酶的情况下就消失了。胶囊会给出标记并撤回按标准作出的判定，而不是把 40.822 分钟当作结果印出来。</p>' +
-    '<p>样例包其余部分贯穿同一条逻辑：单次运行给出看似合理的 43.297 分钟，同时带上标记 <code>INSUFFICIENT_INDEPENDENT_RUNS</code>，因为一次运行关于可重复性什么也说明不了；两次运行相差 2.4 倍而所声明的阈值是 2.0，于是出现 <code>BETWEEN_RUN_DISCORDANCE</code>；而 <code>t1/2</code> 为 8.4 分钟、<code>criteria_met=false</code> 的结果以<strong>退出码 0</strong> 返回——没有达到标准，这是分析的结果。</p><hr>' +
-    '<h2>🧪 外部数据：保留分歧，而不是把它抹平</h2>' +
-    '<p>胶囊中唯一真实的已发表数据，是 Acker 等人（2013）论文表 9 的数值序列。<strong>按其全部已发表的时间点</strong>独立重做回归，得到的并不是论文印出的数字：</p>' +
-    '<table><thead><tr><th align="left">化合物</th><th align="right">按完整序列</th><th align="right">已发表</th><th align="right">完整序列的 R&sup2;</th></tr></thead><tbody>' +
-    '<tr><td>DQP-64</td><td align="right">15.78 分钟</td><td align="right">13 分钟</td><td align="right">0.98765</td></tr>' +
-    '<tr><td>DQP-26</td><td align="right">310.65 分钟</td><td align="right">&gt; 60 分钟</td><td align="right"><strong>0.24905</strong></td></tr>' +
-    '<tr><td>DQP-68</td><td align="right">49.45 分钟</td><td align="right">35 分钟</td><td align="right">0.78377</td></tr>' +
-    '</tbody></table>' +
-    '<p>这是对<strong>歧义</strong>的检验，而不是生物学验证。论文中没有重复，也没有说明哪些点进入了回归——这正是数字对不上的原因。要«抹平»这一分歧，只能靠挑选时间点，也就是靠这个胶囊要求事先声明的那个决定。而 DQP-26 的 R&sup2; 为 0.249，说明单相模型对那条序列根本不适用。</p>' +
-    '<p>这一分歧原样保留在代码库里。</p><hr>' +
-    '<h2>🧬 胶囊如何工作</h2>' +
-    '<ul><li><strong>📥 输入：</strong>一个含两个文件的目录——遵循 <code>adme-profile-plan/1</code> 模式的 <code>plan.json</code>，以及列必须恰好为 <code>compound_id,run_id,replicate,time,time_unit,value,value_unit,quantification,species,system,matrix,protocol_id,cofactor</code> 的 <code>measurements.csv</code>。两者的 SHA-256 都写入结果。</li>' +
-    '<li><strong>方案在读取结果之前就已获批。</strong>没有 <code>approved=true</code>，胶囊拒绝读取测量数据。各项标准——最小 <code>t1/2</code>、最大 CLint、最小 R&sup2;、运行间的最大倍数差异，以及不含辅因子时允许的变化——都在那里声明，而不是等数字出来之后再挑。</li>' +
-    '<li><strong>阳性对照不能同时是判定对象。</strong>同时出现在 <code>positive_controls</code> 与 <code>decision_compounds</code> 中的化合物会被拒绝：一个本身处于判定之中的对照，什么也控制不了。</li>' +
-    '<li><strong>预测值在胶囊之外。</strong><code>measurement_kind</code> 必须是 <code>measured</code>；预测值以退出码 2 被拒，并且不会被«拿来比较»地摆在测量值旁边。</li>' +
-    '<li><strong>单位只在同一量纲内换算。</strong><code>min</code>/<code>h</code> 换算为分钟，<code>nM</code>/<code>uM</code> 或 <code>ng/mL</code>/<code>ug/mL</code> 换算为所声明的单位。在同一序列中混用质量单位与摩尔单位将被拒绝：两者之间的换算需要胶囊所没有的分子量。</li>' +
-    '<li><strong>缺失仍然是缺失。</strong><code>below_lloq</code>、<code>above_uloq</code> 与 <code>missing</code> 会带着排除原因进入 <code>normalized.csv</code>；绝不会用数字去顶替它们。在 <code>censored</code> 案例中，两条这样的记录把 <code>t1/2</code> 从 40.822 挪到 40.849 分钟——两条都被逐一点名。</li>' +
-    '<li><strong>回归点不是挑出来的。</strong>凡是拥有<strong>至少两个</strong>实测重复的时间点都会被使用；零时点必需，非零时点不少于三个。其余的都带着原因进入表格，而不是悄无声息地离开计算。</li>' +
-    '<li><strong>📤 输出：</strong><code>summary.json</code>（每次运行的分析、回归点、<code>k</code>、<code>t1/2</code>、R&sup2;、CLint、各区间、不含辅因子的对照、按标准作出的判定、标记、来源、版本与哈希）、把原始值与归一化值并排给出的 <code>normalized.csv</code>，以及 <code>archive/adme-profile.html</code> 中一份自包含的报告。</li></ul><hr>' +
-    '<h2>🧱 哪些地方需要人来决定</h2>' +
-    '<p>十一个标记会把一次运行置于 <code>needs_decision</code> 状态——并且仍然是<strong>退出码 0</strong>：<code>MISSING_TIME_ZERO</code>、<code>INSUFFICIENT_NONZERO_TIMEPOINTS</code>、<code>NON_DEPLETING_CURVE</code>、<code>LOW_LOG_LINEAR_R2</code>、<code>INSUFFICIENT_INDEPENDENT_RUNS</code>、<code>INCOMPATIBLE_TIME_GRID</code>、<code>BETWEEN_RUN_DISCORDANCE</code>、<code>MISSING_NO_COFACTOR_CONTROL</code>、<code>NON_ENZYMATIC_INSTABILITY</code>、<code>NO_COFACTOR_CONTROL_NOT_ESTIMABLE</code>、<code>POSITIVE_CONTROL_OUT_OF_RANGE</code>。</p>' +
-    '<p><strong>未达到既定标准同样是退出码 0。</strong><code>criteria_met=false</code> 是分析的结果，而不是分析的失败：运行发生了，而该化合物没有达到事先为它批准的要求。</p>' +
-    '<p>单相拟合不佳是一项发现，而不是更换模型或丢弃某个点的理由。胶囊不去把模型往数据上凑。</p><hr>' +
-    '<h2>🔬 它是如何被检验的</h2>' +
-    '<ul><li><strong>用 base R 独立计算</strong>（<code>tools/r_reference.R</code>）重做 nM &rarr; uM 归一化、回归以及两个量，<strong>完全不导入胶囊的引擎</strong>。参照结果已锁定在代码库中，因此验收本身不再需要 R。</li>' +
-    '<li><strong>外部复算</strong>了 Acker 2013 的数值序列——以及上文所述、被保留下来的与论文的分歧。</li>' +
-    '<li><strong>30 项测试</strong>且无一跳过，包括阳性对照与以退出码 2 结束的刻意错误对照。</li>' +
-    '<li><strong>验收在镜像内部离线进行：</strong>30 项测试与两个参照在那里全部重做，五道科学关卡与三个被拒输入均通过，两次 <code>controlled</code> 运行在 <code>summary.json</code>、<code>normalized.csv</code> 与 HTML 上<strong>逐字节一致</strong>，而按执行器方式、使用平台挂载点的启动保留了 <code>_cockpit/</code> 与 <code>archive/</code>。</li>' +
-    '<li><strong>云端四次端到端运行</strong>，来自锁定镜像 <code>caps-2026-00135</code>：<code>controlled</code>（<code>criteria_met=true</code>，40.822469034763834 分钟）、<code>censored</code>（两条低于下限的记录均被保留）、<code>threshold_failure</code>（<code>done</code>，<code>criteria_met=false</code>），以及刻意写错的 <code>species_mismatch</code>（<strong>退出码 2</strong>，<code>invalid</code>）。全部 11 个 <code>summary</code>/<code>normalized</code>/HTML 文件与 A4H 逐字节一致。</li>' +
-    '<li><strong>RefCheck 在此不适用</strong>，而胶囊也不拿自己的检查去冒充它：输入中没有 FASTA、GFF、GenBank、CDS、坐标或序列标记——这里没有什么需要与参考序列核对。</li></ul><hr>' +
-    av('🔴 未纳入计划', '🔴 未纳入计划', '🟢 <strong>可用</strong>——胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00135">CAPS-2026-00135</a>') + '<hr>' +
-    '<h2>⚖️ 胶囊不做什么</h2>' +
-    '<p><strong>它不预测 ADME</strong>，也不把预测值与测量值相比较：预测值以退出码 2 被拒。<strong>它不在物种、系统、基质或方案之间搬运结果，也不向人类外推。</strong>它不对游离分数作校正，不做体外到体内的放大，不鉴定代谢物，对机制一言不发。它不声称置信区间：两次独立运行以几何平均合并，而结果字段里就是这么写的。它不对化合物下结论：<code>criteria_met</code> 只是与人所批准之物的比较，仅此而已。</p>' +
-    '<p>随附样例中的阳性样例包是<strong>合成的</strong>，方案本身就这样写明；胶囊中唯一真实的已发表序列是那份外部数据，而它与论文<strong>并不一致</strong>。哈希绑定的是字节，而不是真相。<code>full-analysis</code> 标记未设置：胶囊尚未在真实用户的 ADME 研究上运行过。仅供研究使用（RUO），由专业人员作决定。</p><hr>' +
-    '<h2>🔬 主要来源</h2>' +
-    '<ul><li>📄 <a href="https://doi.org/10.1021/jm400652r">Acker M. G. 等. <em>J Med Chem</em> 2013;56:6764–6781</a>——独立重算所依据的外部表 9 序列</li>' +
-    '<li>📄 <a href="https://www.ich.org/page/multidisciplinary-guidelines">ICH M3(R2)——非临床安全性研究</a>——测定微粒体稳定性的语境</li>' +
-    '<li>📄 <a href="/sar-explore/">OnSiteSeq sar.explore</a>——邻近的胶囊：在所声明约定之下阅读的活性序列</li>' +
-    '<li>📄 <a href="/compound-standardize/">OnSiteSeq compound.standardize</a>——分析之前化合物的化学身份</li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00135">OnSiteSeq Caps 注册表中的胶囊卡片</a></li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_adme_profile.svg" alt="肝微粒体中已测定的稳定性" style="max-height:120px;margin-bottom:1rem"><h1>肝微粒体中已测定的稳定性</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具根据肝微粒体中原型化合物的减少评估代谢稳定性，对独立运行分别进行对数线性拟合，估计半衰期和表观 CLint。</p>' +
+    '<p>单独检查对照和运行一致性。不进行体内或人体外推，也不鉴定代谢物（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00135">CAPS-2026-00135</a></p>';
   /* ── 已计数的结局，以及这项实验看不见的东西 (CAPS-2026-00143) ── */
   ZH['/tox-evidence/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_tox_evidence.svg" alt="按剂量排列的四根发病率柱；柱子上方有一条虚线表示检出下限，最高的一根也够不到它；该柱与虚线之间的浅色方块是本会被漏掉的部分；顶部是一个被划掉的空框——这里并不存在的总体安全性结论" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>已计数的结局，以及这项实验看不见的东西</h1>' +
-    '<p style="font-size:1.2em;color:#555">«未见差异»是关于实验设计的陈述，而不是关于这种物质的陈述</p></div><hr>' +
-    '<h2>🧭 为什么重要</h2>' +
-    '<p>«未检出与对照的差异»听起来像是关于一种物质的结果。实际上它是关于<strong>组的大小与背景发生率</strong>的陈述：在一种背景下，这项实验会把五例称为差异；在另一种背景下要四十例；而在第三种背景下，它«任何»结果都不会称为差异——包括«全部都病了»。因此本胶囊不会单独印出那个沉默的回答：判定与<strong>检出下限</strong>处在同一行。</p>' +
-    '<p>在一项真实研究上这意味着什么。NTP TR 578——银杏提取物，为期两年的灌胃研究（NIH Publication No. 13-5920），雄性 F344/N 大鼠，剂量为每日 0、100、300 与 1000 mg/kg。</p>' +
-    '<table><thead><tr><th align="left">发现</th><th align="left">按剂量的计数</th><th align="left">在所声明的 5% 下的回答</th></tr></thead><tbody>' +
-    '<tr><td>甲状腺滤泡细胞腺瘤</td><td>2/50 &middot; 1/50 &middot; 3/49 &middot; <strong>5/45</strong></td><td>不可区分，<code>p</code> = <strong>0.176405</strong></td></tr>' +
-    '<tr><td>单核细胞白血病</td><td>9/50 &middot; 12/50 &middot; <strong>22/50</strong> &middot; <strong>21/50</strong></td><td>在 300 与 1000 处为<strong>信号</strong>（<code>p</code> = 0.004445 与 0.007808）</td></tr>' +
-    '<tr><td>甲状腺 C 细胞腺瘤</td><td>10/50 &middot; 9/50 &middot; 10/49 &middot; <strong>1/45</strong></td><td>是下降；<code>p</code> = 0.999522</td></tr>' +
-    '<tr><td>皮肤皮下组织纤维肉瘤</td><td>0/50 &middot; 0/50 &middot; 0/50 &middot; <strong>3/50</strong></td><td>不可区分，<code>p</code> = 4/33 &asymp; 0.121</td></tr>' +
-    '</tbody></table>' +
-    '<p>值得细读的是第一行。最高剂量给出的是<strong>恰好</strong> 129952493/736672313，与对照不可区分。但在对照为 50 例中 2 例、组内 45 只动物的条件下，该检验要<strong>从八例起</strong>才会称之为差异：高达 <strong>15.6%</strong> 的发病率本会被漏掉。四十五分之五是 11.1%——是对照的两倍多，却仍低于这项实验所能看见的。</p>' +
-    '<p><strong>本胶囊从不给出总体安全性结论。</strong>字段 <code>overall_safety_label</code> 永远是 <code>null</code>，其旁边印着原因。运行状态只有 <code>signals_present</code>、<code>no_signal_distinguished</code> 与 <code>nothing_this_study_could_see</code>；没有一个是关于安全性的用语。</p><hr>' +
-    '<h2>🔁 对照决定判定</h2>' +
-    '<p>对同一个发现，报告在脚注中印出了<strong>历史对照</strong>：在同一溶媒的研究中为 299 例中 6 例。把它替换掉同期对照，回答就反转：</p>' +
-    '<table><thead><tr><th align="left">对照</th><th align="left">在同样这五例上的回答</th></tr></thead><tbody>' +
-    '<tr><td>同期对照，50 例中 2 例</td><td>在 5% 下不可区分（<code>p</code> = 0.176）</td></tr>' +
-    '<tr><td>历史对照，299 例中 6 例</td><td><strong>即便在 1% 下也是信号</strong>（<code>p</code> &asymp; 0.0078）</td></tr>' +
-    '</tbody></table>' +
-    '<p>历史对照来自另一批动物、另一些年份，往往还来自另一个实验室。本胶囊<strong>只把它当作背景信息</strong>接受，并印在回答旁边；把它声明为比较用的对照会以退出码 2 被拒。该次运行作为<strong>故意错误的对照</strong>随胶囊一同提供——它是被演示出来的，而不是被描述出来的。</p><hr>' +
-    '<h2>➗ 分母改变数值</h2>' +
-    '<p>同一项研究，同样的分子。NTP 报告印出的是在该部位受检的动物数；Carcinogenic Potency Database 对同样这些研究印出的却是组内全部动物数：</p>' +
-    '<table><thead><tr><th align="left">分母</th><th align="left">最高剂量</th><th align="right"><code>p</code></th></tr></thead><tbody>' +
-    '<tr><td><code>examined_at_site</code></td><td>45 例中 5 例</td><td align="right">0.176405</td></tr>' +
-    '<tr><td><code>animals_in_group</code></td><td>50 例中 5 例</td><td align="right"><strong>0.218016</strong></td></tr>' +
-    '</tbody></table>' +
-    '<p>两个数据库都很权威，其中的数字都是真实的，而算出的数值却不同。因此分母必须<strong>被声明</strong>，决不默认；没有它的文档会被拒。</p><hr>' +
-    '<h2>👁 这项实验本来看不见什么</h2>' +
-    '<table><thead><tr><th align="left">对照中的背景</th><th align="right">组内动物数</th><th align="left">从多少例起才会称为差异</th></tr></thead><tbody>' +
-    '<tr><td>50 例中 0 例</td><td align="right">50</td><td>5 例</td></tr>' +
-    '<tr><td>50 例中 2 例</td><td align="right">45</td><td>8 例（高达 <strong>15.6%</strong> 被漏掉）</td></tr>' +
-    '<tr><td>50 例中 31 例</td><td align="right">50</td><td><strong>40 例</strong>——五只里有四只</td></tr>' +
-    '<tr><td>50 例中 31 例</td><td align="right">10</td><td><strong>十只全部</strong></td></tr>' +
-    '<tr><td>50 例中 31 例</td><td align="right">6</td><td><strong>任何结果都不会</strong></td></tr>' +
-    '</tbody></table>' +
-    '<p>最后一行是一个独立的状态 <code>nothing_this_study_could_see</code>。这样一项实验的阴性结果，谈的是实验设计本身，别的什么也没谈。</p>' +
-    '<p>每个回答旁边都印着<strong>生存率的失衡</strong>，因为所声明的规则不作死亡率校正：对照组 50 只大鼠中有 38 只活到计划处死，而最高剂量组是 45 只中的 <strong>16 只</strong>；小鼠则是 50 只中的 34 只对 50 只中的 21 只。这并不是两组被同等观察的动物。与 NTP 自己的 poly-3 不一致正是由此而来，而不是任何一方算错，其 p 值就与我们的并列放在输入文档中。</p>' +
-    '<p>在数据确有所言之处，回答不会被软化：雄性小鼠的肝母细胞瘤 3/50 — 28/50 — 36/50 — 38/50 在每一组都是信号，与 NTP 的«clear evidence»一致；大鼠在 300 与 1000 mg/kg 的白血病也与它的 poly-3 一致（P = 0.004 与 0.003）。</p><hr>' +
-    '<h2>🧮 证明了什么</h2>' +
-    '<p>已证明的内核 <strong>ToxCore</strong> 写在 Lean 4 中（v4.36.0，不用 mathlib，只用 <code>decide</code>，禁用 <code>native_decide</code>）：<strong>36 条定理</strong>，其中 <strong>9 条不依赖任何公理</strong>，没有一条依赖 <code>Classical.choice</code>。发现与分组以<strong>序号而非名称</strong>标识：语言内核中的字符串相等会带进选择公理，而关于已计数动物的结论不应依赖于它。</p>' +
-    '<p>Lean 内核中没有 <code>Nat.choose</code>，朴素递归在内核里又跑不动，因此二项式系数由帕斯卡三角的逐行构造得出，并另行与教科书对接：帕斯卡法则、行的两端、行的和与范德蒙卷积，全部由 <code>decide</code> 证明。</p>' +
-    '<p>已证明的有：以整数实现的精确单侧检验；检出下限确实是<strong>下限</strong>，而不是碰巧第一个通过的数；<code>p</code> 的单调性——没有它就不许把«最小的 k»称作下限；按剂量的序列次序；发现所出现的剂量是否被从上方界定；生存率的失衡；以及«没有检查过任何个体»不是零，而«患病数多于受检数»不是一个计数。</p>' +
-    '<p>每次运行，胶囊自己算出答案，把同样的输入交给由同一批定义构建的二进制程序，并比较<strong>数值而非写法</strong>：内核把 <code>p</code> 印成未约分的整数对，胶囊印成约分后的分数，在这里比较数对就成了比较写法。没有跳过这项核对的模式。与内核不一致，或根本问不到内核，都会中止运行，并且<strong>不印出任何数值</strong>。</p><hr>' +
-    '<h2>🔬 如何验证</h2>' +
-    '<ul><li><strong>参考资料被整体锁定：</strong>报告 PDF 本身（4 336 307 字节、192 页）与由它抽取出的表格（396 行）都按 SHA-256 锁定，并且 <strong>396 个单元格中的每一个都与 NTP 自己印出的百分比核对过</strong>。每次验收都从该抽取表重新生成示例并逐字节比对：手工改过的示例会让构建失败。</li>' +
-    '<li><strong>在已发表的报告本身中发现了两处不一致</strong>，按原样保留而不加抹平：包皮腺的分母为 30，而该组印的是 31（可解释——50 只中受检 49 只）；子宫那一行印的是 27，而该组其他所有部位印的都是 37（无从解释）。另有两份 NTP 报告被抽取过，其输出被<strong>整体弃用</strong>，而不是硬改成样子。</li>' +
-    '<li><strong>验收在镜像内部离线进行：</strong>核对整个上下文的 SHA-256，启动被锁定的内核并要求它重现 Lean 内核以 <code>decide</code> 判定过的案例——其中一个被判定为<strong>否</strong>的案例（生存率恰好相差五分之四还算不上失衡）被检查必须仍然返回否，而一个被篡改的判定必须被抓出，因此一个总是点头的二进制程序通不过验收。</li>' +
-    '<li><strong>62 项对照</strong>——23 项输入拒绝、若干算术捷径（每一项都<strong>在这项研究的真实数字上</strong>被证明与定义不符）、一个被抓出的说谎内核，以及包括平台自身«不传任何路径参数»启动在内的端到端运行。另有 <strong>68 项测试</strong>，无一跳过。</li>' +
-    '<li><strong>在构建镜像之前，铺开的上下文会把自己的验收预演两遍</strong>——一次在陌生的主目录下，一次在只有 <code>python3</code> 与 <code>bash</code> 的 <code>PATH</code> 下：镜像里没有 <code>git</code>，而工具缺失不得被读作可以跳过检查的许可。</li>' +
-    '<li><strong>胶囊自己的那条提示语正是被一项检查纠正的：</strong>它原先引用的是下限<strong>例数</strong>最大的那一组，后来改成了被漏掉的<strong>比例</strong>最大的那一组——五十分之十五与四十分之十五并不是同一个比例。</li>' +
-    '<li><strong>成品镜像在无网络下运行了两次：</strong><code>summary.json</code> 逐字节一致。验收另外覆盖了沉默的实验（<strong>退出码 0</strong> 并印出全部数值，因为«没有信号被区分出来»是结果而不是失败）、三类退出码 2 的拒绝，以及<strong>被藏起来的内核</strong>（退出码 3，<code>core_not_consulted</code>，旁边不带任何数值）。</li>' +
-    '<li><strong>RefCheck 在此不适用</strong>，而胶囊也不拿自家检查去顶替它：输入中没有 FASTA、GFF、GenBank、CDS、坐标或序列标记——这里没有任何需要与参考序列核对的东西。</li></ul><hr>' +
-    av('🔴 不在计划内', '🔴 不在计划内', '🟢 <strong>可用</strong>——胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00143">CAPS-2026-00143</a>') + '<hr>' +
-    '<h2>⚖️ 胶囊不做什么</h2>' +
-    '<p><strong>这不能替代 GLP 毒理学、专家评估与法规研究。</strong>胶囊什么也不测量——它只是在所声明的规则下，把已经数过的东西重新算一遍。</p>' +
-    '<p>它不计算剂量—反应趋势：检验是两两进行的，而«序列没有下降»只是关于数字次序的观察，不是剂量依赖性的检验。它不作死亡率校正，也不作多重比较校正，并且不声称自己作过：比较次数会被印出，好让人看见硬币被抛了多少次。单侧检验抓不到发病率的下降，也不应该抓到。它对所发现的病变意味着什么一无所知——良性还是恶性、可逆还是不可逆、与受试物相关还是背景性的：它数的是动物，不是生物学。它也不把动物剂量换算成人的暴露量。</p>' +
-    '<p><strong>模型预测根本不被接受为输入。</strong>输入只有已计数的实验结局；模型给出的答案由另一个胶囊保管，决不混入这张表。</p>' +
-    '<p>来源信息是<strong>按所声明的样子</strong>照抄的：胶囊收到的是计数，不是研究文档，没有东西可以用来核对那些哈希——报告里就是这么写的，«已声明，未核对»。<strong>哈希约束的是字节，不是真相</strong>：被锁定的 PDF 只是 2026 年 12 月 16 日取得时的那个文件。胶囊尚未在用户提交的真实毒理学资料上运行过。仅供研究使用（RUO），由专业人员作决定。</p><hr>' +
-    '<h2>🔬 主要来源</h2>' +
-    '<ul><li>📄 <a href="https://ntp.niehs.nih.gov/sites/default/files/ntp/htdocs/lt_rpts/tr578_508.pdf">NTP TR 578——银杏提取物的毒理学与致癌性研究（NIH Publication No. 13-5920）</a>——被锁定的参考资料；美国政府作品</li>' +
-    '<li>📄 <a href="https://ntp.niehs.nih.gov/">美国国家毒理学项目（NTP）</a>——印出这些报告的项目，也是所声明规则所要对照的分性别、分物种结论的来源</li>' +
-    '<li>📄 <a href="https://doi.org/10.2307/2531856">Bailer A. J., Portier C. J. <em>Biometrics</em> 1988;44:417&ndash;431</a>——胶囊«不»作、也不声称作过的 poly-3 校正</li>' +
-    '<li>📄 <a href="https://doi.org/10.2307/2340521">Fisher R. A. <em>J R Stat Soc</em> 1922;85:87&ndash;94</a>——此处以整数计算的精确检验</li>' +
-    '<li>📄 <a href="https://www.nlm.nih.gov/databases/download/cpdb.html">Carcinogenic Potency Database</a>——同样这些研究，却用了«另一个»分母，这正是分母必须声明的原因</li>' +
-    '<li>📄 <a href="/adme-profile/">OnSiteSeq adme.profile</a>——邻近的胶囊：肝微粒体中已测定的稳定性</li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00143">OnSiteSeq Caps 注册表中的胶囊卡片</a></li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_tox_evidence.svg" alt="已计数的结局，以及这项实验看不见的东西" style="max-height:120px;margin-bottom:1rem"><h1>已计数的结局，以及这项实验看不见的东西</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具按剂量组分析已计数的临床前结局，包括发生率、与同期对照的精确比较，以及研究能够检出的最少病例数。</p>' +
+    '<p>生存不平衡单独报告。不生成关于安全性、危害或人体外推的总体结论（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00143">CAPS-2026-00143</a></p>';
   /* ── clinical.design.continuous：连续型结局的样本量 (CAPS-2026-00144) ── */
   ZH['/clinical-design/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_clinical_design.svg" alt="随组样本量上升的效能曲线；横贯其上的虚线是所声明的效能 0.80，两者相交之处为每组 64 例；其右侧较淡的点是按脱落校正后的 72；下方标注 64 到 72" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>连续型结局的样本量</h1>' +
-    '<p style="font-size:1.2em;color:#555">这个数字出自所作的假定，而不是出自疾病</p></div><hr>' +
-    '<h2>🧭 为什么重要</h2>' +
-    '<p>«每组需要 64 人»听起来像是疾病的属性。实际上，它是<strong>在任何人入组之前就已说出的四个数字</strong>的推论：预期效应、离散程度、显著性水平与效能。改动其中任何一个，答案都会变——而且变动并非以百分点计。</p>' +
-    '<p>下面是随附示例集中同一项计算：效应 0.5 个单位，离散 1.0，双侧 α = 0.05，效能 0.80，脱落 10%。</p>' +
-    '<table><thead><tr><th align="left">数值</th><th align="left">结果</th></tr></thead><tbody>' +
-    '<tr><td>每组最小整数 n</td><td><strong>64</strong></td></tr>' +
-    '<tr><td>合计</td><td>128</td></tr>' +
-    '<tr><td>按 10% 脱落校正后</td><td>每组 <strong>72</strong>（向<strong>上</strong>取整，绝不向下）</td></tr>' +
-    '<tr><td>n = 64 时实际达到的效能</td><td><strong>0.8014595579</strong>，而不是 0.80</td></tr>' +
-    '<tr><td>n = 63 时的效能</td><td>低于所声明的效能：64 是最小值，而不只是«合适»的值</td></tr>' +
-    '<tr><td>敏感性情景</td><td>18 个（三种效应 × 三种离散 × 两种效能）</td></tr>' +
-    '<tr><td>重复运行</td><td><strong>逐字节一致</strong></td></tr>' +
-    '</tbody></table>' +
-    '<p>关于实际效能的那一行并非吹毛求疵。所声明的效能是 <strong>0.80</strong>，实际达到的是 <strong>0.8015</strong>：整数个人无法恰好给出所要求的效能，而胶囊印出的是得到的结果，而不是所要求的。同一行也说明了脱落校正为何向上取整：64 ÷ 0.9 = 71.1，而 71 人在脱落之后剩下的不足 64 人。</p>' +
-    '<p><strong>正态近似绝不被当作答案。</strong>它只用作搜索的起点；效能本身由非中心 t 精确求出，且每一个印出的数字都<strong>独立地与 R <code>power.t.test</code> 核对</strong>。</p><hr>' +
-    '<h2>🧬 胶囊如何工作</h2>' +
-    '<ul>' +
-    '<li><strong>📥 输入：</strong>一个目录，内含一份 <code>clinical-design-plan/1</code> 模式的 <code>plan.json</code>。该文件必须声明方案版本、研究标识、<strong>人的批准</strong>（<code>approved: true</code>）、设计、效应、离散、α、效能、脱落比例、每组样本量上限以及敏感性网格。未声明即以退出码 2 拒绝，而不是取默认值。</li>' +
-    '<li><strong>输入是假定，并且被如此标注。</strong>字段 <code>measurement_kind</code> 必须为 <code>design_assumption</code>；把同样这些数字声明为<strong>测量值</strong>的文件会被拒绝。依据已经得到的结果所作的计算，是对 p 值的复述，而不是计划。</li>' +
-    '<li><strong>📤 输出：</strong>供 AI 智能体使用的 <code>summary.json</code>（基础计算、18 个敏感性情景、实际效能、脱落校正、各项假定、输入哈希，以及胶囊不做之事的清单）、<code>sensitivity.csv</code>，以及 <code>archive/</code> 下自成一体的 HTML 报告。</li>' +
-    '<li><strong>上限是科学要求，而非技术要求。</strong>若在所声明的假定之下最小 n 超出所声明的上限，胶囊<strong>不印出数字</strong>：状态 <code>not_estimable</code>、标志 <code>MAX_SAMPLE_SIZE_EXCEEDED</code>，退出码 <strong>0</strong>。计算已经完成，在这些假定之下没有答案——这是结果，不是故障。</li>' +
-    '</ul><hr>' +
-    '<h2>🚪 二分类结局属于邻近胶囊，拒绝之中会给出它的地址</h2>' +
-    '<p>本胶囊的适用范围只有<strong>一种</strong>设计：两个平行组、连续型结局、优效性。含二分类结局的文件以退出码 2 被拒，并且拒绝信息中写明<strong>邻近胶囊的名称及其代码仓库</strong>：二分类结局由 <a href="/clinical-design-binary/">clinical.design.binary</a> 计算，而生存时间两者都不计算。</p>' +
-    '<p>这并非形式。拆成两个胶囊之所以成立，恰恰在于拒绝会说明<strong>该去哪里</strong>：没有地址的«不支持»会把一次停下变成两次。因此示例中专设 <code>binary_endpoint</code> 一例，镜像内的验收会检查拒绝是否指名了邻近胶囊、其代码仓库以及生存时间的归属——<strong>并且其中没有印出任何一个数值</strong>。</p><hr>' +
-    '<h2>🔬 如何检验</h2>' +
-    '<ul>' +
-    '<li><strong>验收在镜像内、无网络条件下进行：</strong>对整个构建上下文校验 SHA-256、在 R 中独立计算、<strong>24 项测试</strong>且无一跳过（被跳过的测试不算验收——这一点另行按 junit 报告检查）。</li>' +
-    '<li><strong>独立参照是 R，而不是同一段代码的第二份副本。</strong><code>tools/r_reference.R</code> 用标准的 <code>power.t.test</code> 计算样本量与实际效能；差异超过 1e-9（效能为 2e-6）即中止验收。</li>' +
-    '<li><strong>拒绝是被演示出来的，而不是被许诺的：</strong>八个故意出错的输入（零效应、零离散、未批准的方案、脱落比例 1.0、效能 1.0、α = 0、外来模式、网格中的重复项）都必须给出<strong>退出码 2</strong> 与状态 <code>invalid</code>；第九个——二分类结局——还必须指名邻近胶囊。</li>' +
-    '<li><strong>重复运行按字节比对</strong><code>summary.json</code>、<code>sensitivity.csv</code> 与 HTML。</li>' +
-    '<li><strong>云端运行</strong>与验收分开进行，由平台发起：每组 64、合计 128、校正后 72、实际效能 0.8014595579、无标志。这是在所声明示例上对算术的检验，而不是临床验证。</li>' +
-    '<li><strong>缺陷是由运行发现的，而不是由读代码发现的。</strong>示例生成器会清空整个目录，因而<strong>抹掉了在 R 中算出的参照</strong>——验收终有一天会变成自己与自己核对。另外，失败的构建曾悄无声息地通过：<code>docker build</code> 经由管道执行而未设 <code>pipefail</code>，于是各项检查落到了带同一标签的<strong>上一个</strong>镜像上。两者均已修正；两者都只有在真实运行中才看得见。</li>' +
-    '</ul><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    '<table><thead><tr><th align="left">平台</th><th align="left">可用状态</th></tr></thead><tbody>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Edge</strong></td><td>🔴 未计划</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Desktop</strong></td><td>🔴 未计划</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Cloud</strong></td><td>🟢 <strong>可用</strong>——胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00144">CAPS-2026-00144</a></td></tr>' +
-    '</tbody></table><hr>' +
-    '<h2>⚖️ 胶囊不做什么</h2>' +
-    '<p><strong>效应、离散、脱落与效能都是假定，而不是估计</strong>，各敏感性情景既不构成分布，也不构成置信区间。胶囊不挑选结局指标，不挑选模型，不作临床结论，<strong>也不替代研究方案、伦理或监管批准</strong>。所涵盖的只有相互独立的平行组、1:1 分配与双侧 α；非劣效、等效、整群与阶梯楔形设计、重复测量与期中分析均不在适用范围内。二分类结局属于邻近胶囊，生存时间两者都不计算。RefCheck 不适用：输入中根本不接受 FASTA、GFF、GenBank、CDS、坐标或序列标记。仅供研究使用，决定由专业人员作出。</p><hr>' +
-    '<h2>🔬 主要来源</h2>' +
-    '<ul>' +
-    '<li>📄 <a href="https://database.ich.org/sites/default/files/E9_Guideline.pdf">ICH E9《临床试验的统计学原则》，第 4 阶段，1998 年 2 月 5 日</a>——设计、假定与敏感性分析</li>' +
-    '<li>📄 <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/power.t.test.html">R <code>power.t.test</code>（stats 包）</a>——每一个印出的数字都要与之核对的独立参照</li>' +
-    '<li>📄 <a href="/clinical-design-binary/">OnSiteSeq clinical.design.binary</a>——邻近胶囊：所声明公式之下的二分类结局</li>' +
-    '<li>📄 <a href="/trial-estimand/">OnSiteSeq trial.estimand</a>——邻近胶囊：所声明 ICH E9(R1) 估计目标之下的治疗效应</li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00144">OnSiteSeq Caps 登记册中的胶囊卡片</a></li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_clinical_design.svg" alt="连续型结局的样本量" style="max-height:120px;margin-bottom:1rem"><h1>连续型结局的样本量</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具使用精确非中心 t 分布，计算连续结局双臂优效研究的样本量，报告实际效能、脱落校正和敏感性分析。</p>' +
+    '<p>计算与 R power.t.test 核对。二分类和事件发生时间结局不在此配置范围内（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00144">CAPS-2026-00144</a></p>';
   /* ── clinical.design.binary：二分类结局的样本量 (CAPS-2026-00145) ── */
   ZH['/clinical-design-binary/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_clinical_design_binary.svg" alt="在同一份声明之下带有 125、128 与 131 三个数字的三根柱子，以及第四个空的、被划掉的带问号的框：没有指明公式的方案得不到数字" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>二分类结局的样本量</h1>' +
-    '<p style="font-size:1.2em;color:#555">一份声明，三种公式，三个不同的数字</p></div><hr>' +
-    '<h2>🧭 为什么重要</h2>' +
-    '<p>方案写道：«在 45% 对 65%、α = 0.05、效能 90% 之下，每组需要 128 人»。这是无法核对的——除非说明<strong>依据哪一种公式</strong>。同样这四个数字给出的是：</p>' +
-    '<table><thead><tr><th align="left">公式变体</th><th align="left">含义</th><th align="left">每组 n</th></tr></thead><tbody>' +
-    '<tr><td><code>unpooled</code></td><td>分别方差</td><td><strong>125</strong></td></tr>' +
-    '<tr><td><code>pooled</code></td><td>显著性分位数下合并、效能下分别</td><td><strong>128</strong></td></tr>' +
-    '<tr><td><code>pooled_simple</code></td><td>两个分位数下均合并</td><td><strong>131</strong></td></tr>' +
-    '</tbody></table>' +
-    '<p>在<strong>完全相同</strong>的假定之下，相差每组六个人。因此，没有指明变体的方案得到的不是数字，而是状态 <strong><code>not_determined_by_the_declaration</code></strong> 与退出码 <strong>0</strong>：计算已经完成，在这份声明之下没有答案。指明了的，则得到数字，并另有一行说明它是否与所印出的数字相符。</p>' +
-    '<p>在真实发表的计算上检验：<strong>15</strong> 项已发表的计算中有 <strong>11 项可以重现</strong>——但分别依据<strong>三种不同</strong>的公式，也就是说文献中并不存在单一的«二分类结局公式»。四项（<code>immunonutrition</code>、<code>lymbr</code>、<code>ticagrelor-end</code>、<code>uti-nudge</code>）在<strong>任何一种</strong>公式下都无法重现，这一点被原样保留，而不是调整掉。</p><hr>' +
-    '<h2>🧮 哪些以整数计算，以及为何重要</h2>' +
-    '<p>凡是答案所依赖的一切，都以<strong>精确整数</strong>计算，不用浮点：JSON 中的 <code>0.05</code> 并不是二十分之一，而样本量是一次比较的结果，末位的误差会把整数挪动一位。</p>' +
-    '<ul>' +
-    '<li><strong>分位数不是算出来的，而是取自锁定的表——而且取的是一对边界。</strong>样本量在<strong>两个</strong>边界上分别计算，只有两者一致时才说出该数字。旁边还印着：把分位数四舍五入到三位小数是否会改变它。</li>' +
-    '<li><strong>平方根要么精确可取，要么根本不取：</strong>每个变体都带有 <code>root_was_exact</code>。对上例中的 <code>pooled</code>，它<strong>并不</strong>精确——这一点被说出，而不是被隐去。</li>' +
-    '<li><strong>脱落恰按所声明两条规则中的一条处理</strong>，并且两条都会展示。在 <code>cbm-alcohol</code> 上：除法规则给出每组 151，乘法规则给出 148，而已发表的试验实际入组 <strong>150</strong>——与两者都不相符。胶囊把这一点印出来，而不是抹平。</li>' +
-    '</ul><hr>' +
-    '<h2>🔒 究竟证明了什么</h2>' +
-    '<p>在所声明的比例、分位数、分组比例与所声明公式之下，n 为最小整数这一点已在 Lean 4 中得到证明——即 <strong>DesignCore</strong> 内核：<strong>35 条事实，每一条都不依赖任何公理</strong>。内核不取平方根，也不搜索数字：它<strong>核验交给它的那个界</strong>，对每个变体回答三个问题——n 是否足够、n − 1 是否不足、n + 1 是否成了«足够但并非最小»。</p>' +
-    '<p>每次运行时，胶囊自行算出答案，再把同样的输入交给由已证明定义构建的二进制程序，并<strong>逐整数、零容差</strong>地比对。没有跳过这一核验的模式：与内核不一致，或无法询问内核，都会给出<strong>退出码 3</strong>，并且<strong>不印出任何一个数值</strong>。</p><hr>' +
-    '<h2>🚪 十五个停止点，每一个都报出自己的名字</h2>' +
-    '<p>十五种输入条件会以<strong>退出码 2</strong> 被拒，每条拒绝信息都以方括号中的自身名称开头——<code>[endpoint_out_of_profile]</code>、<code>[formula_variant_not_declared]</code>、<code>[effect_observed_in_this_trial]</code> 等等。其中有两个值得专门一读：</p>' +
-    '<ul>' +
-    '<li><strong><code>effect_observed_in_this_trial</code></strong>——声明为在<strong>本试验之中</strong>观察到的比例会被拒绝：依据已得结果算出的效能，是对 p 值的复述。</li>' +
-    '<li><strong><code>endpoint_out_of_profile</code></strong>——连续型结局会被拒绝，并<strong>附上邻近胶囊的地址</strong>：它由 <a href="/clinical-design/">clinical.design.continuous</a> 计算。没有地址的拒绝会让调用者无处可去，因此镜像内的验收检查的是地址是否在场，而不只是退出码。</li>' +
-    '</ul>' +
-    '<p>任何一次拒绝都照样写出摘要与 HTML 报告：什么都没有留下的运行无法被审查。</p><hr>' +
-    '<h2>🔬 如何检验</h2>' +
-    '<ul>' +
-    '<li><strong>验收在镜像内、无网络条件下进行：</strong>对整个构建上下文校验 SHA-256、按 SHA-256 锁定的已证明内核二进制程序、参照集中的 19 份方案、<strong>32 项测试</strong>且无一跳过。</li>' +
-    '<li><strong>重现计数在每次构建时重新算过：</strong>15 例、11 例可重现、恰好是被点名的那四例在任何公式下都不可重现，而且它们所依据的变体必须是全部三种。朝着«更好看»的计数去调整，会让验收失败。</li>' +
-    '<li><strong>未被询问的内核是一项独立对照：</strong>对着一个不存在的二进制程序运行，必须给出<strong>退出码 3</strong>、状态 <code>core_not_consulted</code>，且不含任何数值。</li>' +
-    '<li><strong>重复运行按字节比对</strong>摘要与报告。</li>' +
-    '<li><strong>云端运行</strong>与验收分开进行：各变体 125 / 128 / 131，已发表的 128 在 <code>pooled</code> 之下重现，内核在每个问题上都表示一致。</li>' +
-    '<li><strong>一处缺陷是由运行发现的，而不是由读代码发现的：</strong>对重复运行逐字节一致性的检查<strong>从未执行过</strong>——循环变量是在构建机上展开的，而那里并没有这个变量，于是该步骤在构建成功之后立刻失败。已修正；重复运行如今是真的在比对。</li>' +
-    '</ul><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    '<table><thead><tr><th align="left">平台</th><th align="left">可用状态</th></tr></thead><tbody>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Edge</strong></td><td>🔴 未计划</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Desktop</strong></td><td>🔴 未计划</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Cloud</strong></td><td>🟢 <strong>可用</strong>——胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00145">CAPS-2026-00145</a></td></tr>' +
-    '</tbody></table><hr>' +
-    '<h2>⚖️ 胶囊不做什么</h2>' +
-    '<p><strong>它根本不给出«效能足够»这样的结论</strong>——结论字段始终为空，旁边印着原因：是否足够，是关于所声明效应的临床重要性以及入组可行性的判断，而不是算术的属性。与方案中所印数字相符，只说明<strong>在某一种公式之下算术对上了</strong>：它既不确认那些假定，也不确认研究的可行性。各项比例本身不被核验——声明过不等于已确立，取自预试验的比例会系统性地夸大效应。最小可检出差值是在既定样本量下对自然界提出的要求，既不是效应的估计，也不是«事后效能»。适用范围是两个平行组中的一个二分类结局、固定样本量、优效性；非劣效、等效、整群与阶梯楔形设计不在其内。反正弦变换、连续性校正与用模拟来选定样本量都按名称拒绝：已证明的内核对它们没有最小整数的证书。连续型结局属于邻近胶囊，生存时间两者都不计算。这不是研究方案，不是统计分析计划，也不替代伦理或监管批准。仅供研究使用，决定由专业人员作出。</p><hr>' +
-    '<h2>🔬 主要来源</h2>' +
-    '<ul>' +
-    '<li>📄 <a href="https://database.ich.org/sites/default/files/E9_Guideline.pdf">ICH E9《临床试验的统计学原则》，第 4 阶段，1998 年 2 月 5 日</a>——事先计划与所声明假定的作用</li>' +
-    '<li>📄 <a href="https://lean-lang.org/">Lean 4——书写 DesignCore 内核所用的语言与证明系统</a></li>' +
-    '<li>📄 <a href="/clinical-design/">OnSiteSeq clinical.design.continuous</a>——邻近胶囊：连续型结局与精确的非中心 t</li>' +
-    '<li>📄 <a href="/trial-estimand/">OnSiteSeq trial.estimand</a>——邻近胶囊：所声明 ICH E9(R1) 估计目标之下的治疗效应</li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00145">OnSiteSeq Caps 登记册中的胶囊卡片</a></li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_clinical_design_binary.svg" alt="二分类结局的样本量" style="max-height:120px;margin-bottom:1rem"><h1>二分类结局的样本量</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具根据明确声明的公式，计算二分类结局双臂优效研究的样本量，采用整数算术，并由 DesignCore 确认最小 n。</p>' +
+    '<p>必须指定公式变体，否则不返回数值。连续和事件发生时间结局不在此配置范围内（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00145">CAPS-2026-00145</a></p>';
   /* ── 在所声明的约定之下阅读的活性序列 (CAPS-2026-00137) ── */
   ZH['/sar-explore/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_sar_explore.svg" alt="按活性排序的一排圆点；其中两个以等长的线连向上方一个空心圆点——两个同样接近的近邻；右侧是一支末端被截断的箭头，表示被删失的测量值" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>在所声明的约定之下阅读的活性序列</h1>' +
-    '<p style="font-size:1.2em;color:#555">说谎的表格，读起来比诚实的表格更干净</p></div><hr>' +
-    '<h2>🧭 为什么需要它</h2>' +
-    '<p>&ldquo;该模型预测活性比基线准 2.5 倍&rdquo;听上去像一次测量。但在一组已测活性里，既有从数字本身得出的东西，也有从<strong>在任何人看这些数字之前就已定下的约定</strong>得出的东西。这样的约定有三个，而它们没有一个写在数字里：</p>' +
-    '<ul><li><strong>两个数值相差多少倍才算不同。</strong>它决定这个序列是否只有<strong>一个</strong>顶点；</li>' +
-    '<li><strong>被删失的数值（&ldquo;&gt; 5000 nM&rdquo;）是否可以当作一个数来读。</strong>它决定究竟有多少化合物能够被评分；</li>' +
-    '<li><strong>一个化合物是否恰好有一个最近邻。</strong>数据可能一个也不给，也可能给出两个。</li></ul>' +
-    '<p>在真实序列上这意味着什么：36 个针对 <strong>EGFR T790M</strong> 的已测 IC50，锁定自 ChEMBL 37 的实验 <code>CHEMBL3882126</code>；Morgan 指纹（半径 2，2048 位），所声明的实验分辨率为两倍，按 Bemis&ndash;Murcko 骨架划分为 19 个训练化合物与 17 个测试化合物。</p>' +
-    '<table><thead><tr><th align="left">量</th><th align="left">值</th></tr></thead><tbody>' +
-    '<tr><td><strong>根本</strong>能够为模型评分的化合物</td><td><strong>36 个中的 14 个</strong></td></tr>' +
-    '<tr><td>其余为何不能</td><td>19 个属训练集，2 个被删失，1 个的最近邻不唯一</td></tr>' +
-    '<tr><td>不依赖结构的基线的平均倍数误差</td><td><strong>3.128&times;</strong>（精确分数 18,844,650,000 / 2,197）</td></tr>' +
-    '<tr><td>最近邻模型的同一量</td><td><strong>2.548&times;</strong>（214,143,750,000,000 / 441,265,253）</td></tr>' +
-    '<tr><td>模型在每个化合物上的优势</td><td>严格介于 <strong>1.227&times; 与 1.228&times;</strong> 之间</td></tr>' +
-    '<tr><td><strong>委托方所声明的实验分辨率</strong></td><td><strong>2&times;</strong></td></tr>' +
-    '<tr><td><em>跨越</em>划分的最近一对</td><td>69 位中的 63 位（<strong>&asymp; 0.913</strong>）</td></tr>' +
-    '<tr><td>在两倍分辨率下序列的顶点</td><td><strong>由 8 个化合物组成的等价类</strong></td></tr>' +
-    '</tbody></table>' +
-    '<p>这一优势比实验本身所能分辨的还要<strong>小五倍</strong>。因此胶囊报告的不是&ldquo;模型胜过基线&rdquo;，而是状态 <code>needs_decision</code> 并带上标记 <code>ADVANTAGE_BELOW_RESOLUTION</code>——并且在开方之前，就以精确分数印出这两个量。</p>' +
-    '<p>而化合物 <code>CHEMBL3904966</code>（8.0 nM）提出了一个数据无法回答的问题：它有<strong>两个同样接近的</strong>训练近邻——<code>CHEMBL3545154</code>（4.4 nM）与 <code>CHEMBL3970231</code>（1.9 nM），都是 75 位中的 59 位。而在所声明的两倍之下，这两者<strong>彼此之间是可区分的</strong>：误差 1.8&times; 对 4.2&times;。在这里，&ldquo;最近邻&rdquo;并不是数据的函数。取文件中靠前的那一个，就会按 15 个化合物作报告，并得到另一个优势——1.242&times;。</p><hr>' +
-    '<h2>🩸 把界限写成数值</h2>' +
-    '<p>序列中有两个化合物——吉非替尼与拉帕替尼，<strong>二者都是已获批药物</strong>——的测量值是 <code>&gt; 5000 nM</code>。这是区间：它们没有倍数误差。最常见的&ldquo;整理数据&rdquo;就是把它们写成 5000 nM。胶囊把这次运行一并交付，而不是用文字描述它：</p>' +
-    '<table><thead><tr><th align="left"></th><th align="left">诚实的表格</th><th align="left">界限当作数值</th></tr></thead><tbody>' +
-    '<tr><td>可评分的化合物</td><td>14</td><td>16</td></tr>' +
-    '<tr><td>基线的平均倍数误差</td><td>3.128&times;</td><td><strong>6.856&times;</strong></td></tr>' +
-    '<tr><td>模型的同一量</td><td>2.548&times;</td><td><strong>5.895&times;</strong></td></tr>' +
-    '<tr><td><strong>报告中的发现数</strong></td><td><strong>9</strong></td><td><strong>7</strong></td></tr>' +
-    '</tbody></table>' +
-    '<p>数字变差了<strong>一倍</strong>，发现却<strong>更少</strong>了：消失的恰恰是那些讲述删失的标记。说谎的表格读起来比诚实的表格更干净——这正是本胶囊最重要的结果，而它是以一次运行、而非一段文字呈现的。</p><hr>' +
-    '<h2>🧬 胶囊如何工作</h2>' +
-    '<ul><li><strong>📥 输入：</strong>一个目录，内含 JSON 文档以及它所声明的文件——CSV 格式的测量表（<code>compound_id,smiles,relation,value</code>）与 FASTA 格式的靶点参考序列。文档必须声明实验分辨率倍数、指纹工具及其版本、半径与位数、按名称列出的划分、基线与模型、每个文件的 SHA-256、靶点登录号，以及<strong>到参考编号的偏移量，并连同该偏移量为何是这个数的理由</strong>。未声明即拒绝，而不是取默认值。</li>' +
-    '<li><strong>每个活性数值都以字符串送入。</strong>是 <code>"0.7"</code> 而不是 <code>0.7</code>：JSON 中的 <code>0.1</code> 并不是十分之一，而一个在浮点数上判断&ldquo;这两个是否相差两倍&rdquo;的胶囊，其答案会随乘法顺序而变。内部一律按<strong>纳摩尔千分之一的精确整数</strong>计算，倍数比较用整数交叉相乘。</li>' +
-    '<li><strong>被删失的数值不会变成一个数。</strong>区间没有倍数误差；它既不进入中位数，也不参与模型评分，相应的化合物会带着写明的理由留在报告里，而不是从分母中悄悄消失。</li>' +
-    '<li><strong>划分由委托方声明，胶囊检查它是否成立。</strong>骨架互不相交——可跨越划分的最近一对仍然高达 0.913，也就是说<strong>存在泄漏</strong>。若改为按行划分，一个测试化合物与某个训练化合物的 Tanimoto 相似度达到 <strong>1.0（72 位中的 72 位）</strong>，而那时模型根本胜不过基线。</li>' +
-    '<li><strong>划分两侧都没有点到名的化合物，构成拒绝。</strong>把一个化合物排除在外是一项声明，而不是默认：不方便的测量正是这样悄悄离开分母的。</li>' +
-    '<li><strong>📤 输出：</strong>供 AI 代理使用的 <code>summary.json</code>（化合物的次序、顶点等价类、带等价类的近邻表、以精确分数给出的两个倍数、不可评分化合物及其理由的清单、与定义并列印出的各种捷径、与已证明内核的核对区块，以及内核<strong>未</strong>检查之事项的清单），以及一份自包含的 HTML 报告。</li></ul><hr>' +
-    '<h2>🧱 哪些地方需要人来决定</h2>' +
-    '<p>十八个标记会把一次运行置于 <code>needs_decision</code> 状态——并且仍然是<strong>退出码 0</strong>：没有指出赢家的运行，依然是一个结果。</p>' +
-    '<ul><li><strong><code>NEAREST_NEIGHBOUR_NOT_UNIQUE</code></strong>——某个测试化合物有若干个恰好同样相似的训练近邻：预测不止一个。</li>' +
-    '<li><strong><code>ADVANTAGE_BELOW_RESOLUTION</code></strong>——模型的优势达不到实验本身所能分辨的程度。<strong><code>NO_ADVANTAGE</code></strong>——根本没有胜过基线。</li>' +
-    '<li><strong><code>SPLIT_LEAKS_AT_THRESHOLD</code></strong>——被所声明的相似度判为同一事物的化合物，分处划分的两侧。</li>' +
-    '<li><strong><code>BASELINE_BETTER_ON_WHOLE_SERIES</code></strong>——在整个序列上重算的、不依赖结构的基线看起来胜过模型；两个量建立在数目不同的化合物之上，<strong>不可比较</strong>。在本序列上确实如此：2.424&times; 对 2.548&times;，而这条捷径讨好的是<strong>基线</strong>。</li>' +
-    '<li><strong><code>TOP_NOT_UNIQUE</code></strong>、<strong><code>INDISTINGUISHABILITY_NOT_TRANSITIVE</code></strong>——序列的顶点是一个等价类；沿排序后的列表逐对比较，会把 36 个化合物中的 <strong>34 个</strong>并成一个等价类，跨度从 0.7 到 54 nM，相差 77 倍。</li>' +
-    '<li><strong><code>CENSORED_IN_TEST</code></strong>、<strong><code>UNSCORABLE_TEST_COMPOUNDS</code></strong>、<strong><code>DUPLICATE_STRUCTURES</code></strong>、<strong><code>REFCHECK_MISMATCH</code></strong>、<strong><code>WRONG_NUMBERING_WOULD_BE_CONFIRMED</code></strong>。</li></ul><hr>' +
-    '<h2>🧪 突变位置是被声明的，而不是算出来的</h2>' +
-    '<p>替换 <strong>T790M</strong> 是按 UniProt P00533 前体的编号书写的，自起始甲硫氨酸起算。在成熟蛋白编号中，同一个替换是<strong>第 766 位</strong>：相差的 24 个残基就是信号肽。两种写法在文献中都有，而没有哪一种&ldquo;更正确&rdquo;。</p>' +
-    '<p>因此示例中专门有一个案例声明 <code>T766M</code> 而<strong>不声明偏移量</strong>。被锁定的 <a href="/refcheck/">RefCheck</a> 0.3.1 驳回了这一主张：所附序列的第 766 位是 <strong>M</strong>，不是 T。该次运行以<strong>退出码 0</strong> 返回，状态为 <code>needs_decision</code>，各项量一应俱全——这是关于文档的发现，而不是胶囊的故障。</p>' +
-    '<p>紧挨着它的是第二个标记，也正是这个案例存在的理由：检查第 766 位是否为<strong>突变型</strong>残基 M，反而<strong>会确认</strong>这项主张。在这里，那种人们习以为常的突变型检查会与错误的编号达成一致——所以胶囊把两者都印出来，并说明哪一个是什么。</p>' +
-    '<p>这一区分是强制性的：针对文档主张的 MISMATCH 是一项发现；针对胶囊自身读数的 MISMATCH 则是<strong>它自己的错误</strong>，那是退出码 3。</p>' +
-    '<p>实验记录本身还自相矛盾：<code>assay_type</code> = <code>B</code>（&ldquo;Binding&rdquo;）而 <code>bao_label</code> = &ldquo;cell-based format&rdquo;，但描述写的却是在重组蛋白上进行的生化 FP 实验。该矛盾被印出，而不是被消解。</p><hr>' +
-    '<h2>🔒 究竟证明了什么</h2>' +
-    '<p>化合物的次序、近邻之间的平局、中位数以及倍数误差的乘积，都已在 Lean 4 中证明——内核 <strong>SarCore</strong>，不用 mathlib，经 <code>decide</code> 由内核核验。<strong>30 条定理</strong>，只依赖 <code>propext</code>，其中 <strong>17 条完全不依赖任何公理</strong>，没有一条依赖 <code>Classical.choice</code>。最后一点并非空谈：语言内核中的字符串相等与 <code>String.toList</code> 都会把选择公理带进来——正因如此，<strong>化合物与骨架是以序号、而绝不以名称来标识的</strong>，使关于真实测量的结论不必依赖选择公理。<code>native_decide</code> 由一项单独的检查加以禁止：它会去信任编译器，而不是内核。</p>' +
-    '<p>特别地，已经证明：<strong>没有答案并不等于同意</strong>——被删失的数值、位的空并集以及空序列都不给出预测。最近邻的唯一性是等价类之外<strong>一个独立的结论</strong>。以及，在所声明分辨率下的不可区分性<strong>不具传递性</strong>，所以序列的顶点是一个等价类，而不是排序表的第一行。</p>' +
-    '<p>每一次运行，胶囊都自己算出答案，再把同样的输入交给由那些已证明定义构建的二进制程序，并<strong>逐个整数、零容差地</strong>加以比较——在主运行上这是 1310 次核对，其中包含全部 630 对。没有任何跳过核对的模式。与内核不一致，或无法询问内核，都会中止运行，并且<strong>一个</strong>量也不印。</p><hr>' +
-    '<h2>🔬 它是如何被检验的</h2>' +
-    '<ul><li><strong>验收在镜像内部离线进行：</strong>重新核对整个构建上下文的 SHA-256、启动两个被锁定的二进制程序、重现 Lean 内核经 <code>decide</code> 判定的那些整数（其中一个被判定为<strong>否定</strong>的案例必须回以否定，而一个被篡改为 999/1000 的乘积必须被抓住——一个总是点头称是的二进制程序通不过验收）、RefCheck 关卡、28 项对照、全部六个示例<strong>连同真正运行的 RDKit 从头到尾跑完</strong>，以及 36 项测试且无一跳过。</li>' +
-    '<li><strong>对照是把拒绝摆出来，而不是承诺会拒绝：</strong>十二份被驳回的文档、三张被驳回的表格，以及七条显而易见的捷径，每一条都<strong>在本序列的真实数字上</strong>被证明与定义不符——把界限当作数值、把文件第一行当作最近邻、用逐对比较的链条代替等价类、用整个序列的中位数代替训练部分的中位数。</li>' +
-    '<li><strong>RefCheck 关卡锁定工具版本与构建的 SHA-256</strong>，并运行五个案例，其中包括不带偏移量的成熟蛋白编号（预期 MISMATCH）以及<strong>两个方向上</strong>刻意写错的位移。它们在这里确实有分辨力：P00533 的第 789 与第 791 位所带残基与第 790 位不同。</li>' +
-    '<li><strong>在构建镜像之前，先对已铺开的上下文演练两遍验收</strong>——一遍换成陌生的主目录，使那种悄悄在开发者主目录里找到工具的测试在这里失败，而不是在镜像里被跳过；另一遍把 <code>PATH</code> 只留下 <code>python3</code> 与 <code>bash</code>：镜像里没有 <code>git</code>，而工具不存在不应被读作可以跳过检查的许可。第一遍演练抓到的正是这一点——验收里有一处 <code>git diff</code>，它在镜像内部永远会答&ldquo;已更改&rdquo;；现在那张表改为按 SHA-256 核对。</li>' +
-    '<li><strong>本序列的划分不得不重算。</strong>此前记下的&ldquo;19 个训练、15 个测试&rdquo;是错的：按全部 36 个化合物算是 19 与 <strong>17</strong>，因为两个被删失的药物各自带有自己的骨架。所有倍数乘积都据此重算。</li>' +
-    '<li><strong>成品镜像在无网络下运行了两次：</strong><code>summary.json</code> 逐字节一致。验收另外覆盖了平台自身的调用方式——<strong>完全不传任何路径参数</strong>（退出码 0，报告位于 <code>archive/</code>，<code>_cockpit</code> 中的文件未被覆盖）、丢失两个已测化合物的划分所引发的拒绝（在读取任何化学信息之前即退出码 2，<code>summary.json</code> 中只有 schema、版本、状态、原因与局限），以及<strong>被藏起来的内核</strong>（退出码 3，<code>core_not_consulted</code>，旁边一个量也没有）。</li></ul><hr>' +
-    av('🔴 未纳入计划', '🔴 未纳入计划', '🟢 <strong>可用</strong>——胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00137">CAPS-2026-00137</a>') + '<hr>' +
-    '<h2>⚖️ 胶囊不做什么</h2>' +
-    '<p><strong>IC50 不是亲和力，也不是体内活性。</strong>胶囊印出的是来源所印出的数字，对结合常数、对细胞上的作用、对化合物在患者体内的表现一概不作断言。它不提出新的化合物，也不解释为什么这一个比那一个更有活性。它不训练比单一最近邻更复杂的模型，不计算自由能，不看结构，也不预测 ADME 或毒性。它不检验所声明的分辨率倍数是否符合重复实验的真实离散程度：那是委托方的主张。它无法发现两个实验被并在同一个名字之下：它除了声明之外一无所有。</p>' +
-    '<p><strong>相似度是所声明指纹生成器</strong>及其半径与长度的性质，而不是分子的性质：改一下半径，同样的两个分子相似度就变了。<strong>Bemis&ndash;Murcko 骨架是一个定义，而不是真理</strong>：环上相差一个原子的两个化合物会落入不同的骨架。关于可预测性的数字是关于<strong>划分</strong>的主张，而不是关于序列的主张。<strong>哈希绑定的是字节，而不是真相</strong>：ChEMBL 会在版本之间重新发布数值，UniProt 会更改序列；此处锁定的文件，是 2026 年 12 月 16 日取得时的那个样子。此处测得的优势，是一条最近邻规则在一个实验的一组 36 个化合物上的优势：那是关于<strong>这组序列</strong>的证据，而不是关于该方法的证据。仅供研究使用（RUO），由专业人员作决定。</p><hr>' +
-    '<h2>🔬 主要来源</h2>' +
-    '<ul><li>📄 <a href="https://www.ebi.ac.uk/chembl/">ChEMBL——已测活性数据库</a>——被锁定序列的来源；数据采用 CC BY-SA 3.0</li>' +
-    '<li>📄 <a href="https://www.uniprot.org/uniprotkb/P00533/entry">UniProt P00533 (EGFR_HUMAN)</a>——靶点的参考序列；UniProt 数据采用 CC BY 4.0</li>' +
-    '<li>📄 <a href="https://doi.org/10.1021/jm9602928">Bemis G. W., Murcko M. A. The properties of known drugs. 1. Molecular frameworks. <em>J Med Chem</em> 1996;39:2887–2893</a>——划分所依据的骨架定义</li>' +
-    '<li>📄 <a href="https://doi.org/10.1021/ci100050t">Rogers D., Hahn M. Extended-connectivity fingerprints. <em>J Chem Inf Model</em> 2010;50:742–754</a>——按半径与长度锁定的 Morgan 指纹</li>' +
-    '<li>📄 <a href="https://www.rdkit.org/">RDKit——按版本与 SHA-256 锁定的指纹工具</a></li>' +
-    '<li>📄 <a href="/refcheck/">RefCheck——用于与参考序列核对的已证明内核</a>——位置类主张被送往的工具</li>' +
-    '<li>📄 <a href="/docking-screen/">OnSiteSeq docking.screen</a>——邻近的胶囊：在所声明约定之下运行的对接</li>' +
-    '<li>📄 <a href="https://lean-lang.org/">Lean 4——编写 SarCore 内核所用的语言与证明助手</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00137">OnSiteSeq Caps 注册表中的胶囊卡片</a></li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_sar_explore.svg" alt="在所声明的约定之下阅读的活性序列" style="max-height:120px;margin-bottom:1rem"><h1>在所声明的约定之下阅读的活性序列</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具分析实测活性序列，包括化合物比较、最近邻预测误差和骨架划分检查。倍数、删失和划分规则预先声明。</p>' +
+    '<p>IC50 不等于亲和力或体内活性，不生成临床结论。仅供科研使用（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00137">CAPS-2026-00137</a></p>';
   /* ── 非房室药代动力学分析 (CAPS-2026-00093) ── */
   ZH['/he-costeffect/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_he_costeffect.svg" alt="成本—效果平面：各策略为散点，折线连接非劣势策略，折线上方被划掉的灰点表示被绝对劣势排除，虚线弦上方的空心点表示被扩展劣势排除，其中一段的增量画成成本—效果台阶" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>竞争策略的成本效果</h1>' +
-    '<p style="font-size:1.2em;color:#555">周期长度、按何时的状态占比计费、半周期校正与贴现率均须声明而非推断，否则输入将被拒绝</p></div><hr>' +
-    '<h2>🧭 为什么重要</h2>' +
-    '<p>ICER 的计算<strong>总会给出一个数字</strong>。把成本按周期初而非周期末的占比计入、把贴现指数取 t 而非 t+1、把队列初始行计入、不施加半周期校正——输出的都不是拒绝，而是一个整齐、貌似合理、外观上与正确结果无从分辨的比值。</p>' +
-    '<p>这绝非格式上的吹毛求疵，在本胶囊所复现的基准上即可看清：这些约定的八种同样合理的组合，在同一个模型上给出的总成本从 44,663 英镑到 49,592 英镑（相差 11%），ICER <strong>从 6,134 到 6,640</strong>。八种之中恰好只有一种能复现已发表的数字。因此，在另一套约定下算出的比值是<strong>另一个量，而不是对本结果的近似</strong>，两者不可相互比较。胶囊要求把约定声明出来，并让它们随数字一同传递。</p>' +
-    '<p>还有第二个陷阱，它不在约定里，而在算术本身：<strong>比值会丢失增量的符号</strong>。更便宜且更有效的变动，与更昂贵且更无效的变动，可能给出<strong>同一个数字</strong>：每获得 1 生命年 5 英镑与每损失 1 生命年 5 英镑，一旦把增量相除便无从区分。这不是实现上的瑕疵，而是关于比值的已证明性质，所以在引擎内部增量以（成本，效果）成对传递、从不相除，而 <code>icer</code> 字段只在该变动确属真实权衡时才出现。</p><hr>' +
-    '<h2>🧬 胶囊如何工作</h2>' +
-    '<ul><li><strong>📥 输入：</strong>一份 JSON 文档——带成本与效用的状态、按阶段给出转移矩阵的各策略、以周期计的时间跨度，以及<strong>声明的约定</strong>：周期单位与长度、按周期初还是周期末的占比计费、半周期校正（无、仅效果、两者）、两个贴现率及其所用指数、效果指标、分析视角。支付意愿阈值可选。</li>' +
-    '<li><strong>输入层。</strong>绝不从数据中推断：未知字段、重复的 JSON 键、<code>NaN</code>、和不恰好为 1 的矩阵行、带有出路的吸收状态、未覆盖整个时间跨度的阶段——一律给出具名原因的拒绝。数字按精确小数读取；取整<strong>只在输出时发生一次</strong>。</li>' +
-    '<li><strong>只接受两种行形式。</strong>行可以是恰好求和为 1 的概率，也可以是随后归一化的非负计数。速率、比值比与含删失的计数一律<strong>按名称拒绝</strong>：它们之间的换算是人的建模决定。</li>' +
-    '<li><strong>给出前沿，而非两两比较。</strong>被绝对劣势和被扩展劣势排除的策略会被点名并按此顺序分两步剔除：被扩展劣势排除的方案<strong>可能不被任何方案绝对劣势排除</strong>，仅靠劣势筛选永远抓不到它。</li>' +
-    '<li><strong>与证明对照。</strong>每次运行都由从 Lean 4 已证明定义构建的二进制程序重算每个策略的每个周期以及整条前沿——在整数上逐位比对、<strong>不设容差</strong>——此后才用浮点计算同一数量。</li>' +
-    '<li><strong>📤 输出：</strong>供 AI 代理使用的 <code>summary.json</code>（声明的约定、贴现与未贴现的成本和效果、队列被吸收的比例、前沿、两份分列的剔除名单、带裁决与精确分数的增量、带释义的标志、11 条局限、差分核对块）以及一份 HTML 报告。</li></ul><hr>' +
-    '<h2>🧱 何时拒绝，何时计算</h2>' +
-    '<ul><li><strong>约定未声明即拒绝。</strong>未给出效果的贴现率，输入会被拒绝，而不是当作“默认为零”。替人作出惯常选择不属于胶囊的权限：半周期校正会把基准 ICER 从 6,264 挪到 6,295，可见此处的选择并非装饰性的。</li>' +
-    '<li><strong>对自相矛盾的描述予以拒绝：</strong>求和为 0.999 的矩阵行、出路不为零的吸收状态、没有效用却要 QALY、四个方案却要求与共同基线两两比较、所支持的唯一模型形式之外的形式。</li>' +
-    '<li><strong>宁可拒绝，也不替人选择。</strong>成本与效果完全相同的两个策略会被拒绝：哪一个才是“同一个”，由人决定。</li>' +
-    '<li><strong>宁可不给，也不近似。</strong>没有声明的支付意愿阈值，净效益<strong>根本不予计算</strong>，也不会以任何形式出现“可接受与否”的结论。<code>dominant</code>、<code>dominated</code> 与 <code>same_effect</code> 这三种裁决没有 <code>icer</code> 字段——不是因为难算，而是因为它在那里只会误导。</li>' +
-    '<li><strong>给标志而非拒绝</strong>：模型被接受但需谨慎阅读之处——时间跨度末队列未被完全吸收、两个贴现率不同、效果未贴现、所有存活状态的效用均为 1、吸收状态带有非零成本、方案多于两个（其算术尚无外部基准确认）。</li></ul><hr>' +
-    '<h2>🔁 如何验证</h2>' +
-    '<ul><li><strong>证明。</strong>Lean 4.36.0 的 <code>cecore</code> 包（不依赖 mathlib，用 <code>decide</code> 而非 <code>native_decide</code>，构建时审计公理，没有一处 <code>sorry</code>）：整数算术上的十四条定理。已证明：比值会丢失增量的符号；扩展劣势等价于序贯 ICER 递减；被扩展劣势排除的方案可能不被任何方案绝对劣势排除；前沿恰为非劣势方案之集；队列总量精确守恒。若公理审计出现 <code>propext</code> 与 <code>Quot.sound</code> 之外的内容，构建将<strong>失败</strong>。</li>' +
-    '<li><strong>每次运行的差分核对。</strong>已证明的 <code>ce_trace</code> 与 <code>ce_frontier</code> → 有理数上的精确镜像（整数逐位相同，<strong>不设容差</strong>）→ 浮点，其容差由问题规模<strong>推导</strong>而来，而非取作常数。一旦出现分歧便<strong>终止运行</strong>且不打印任何结果：那是代码的缺陷，而不是输入不好。</li>' +
-    '<li><strong>刻意做错的对照。</strong>六个无需本代码即可手算的阳性对照，以及八个错误对照，每一个都必须以指定的方式失败——包括被替换掉的已证明内核。</li>' +
-    '<li><strong>用变异检验核对本身。</strong>注入了五处错误：矩阵转置、去掉按占比的加权、去掉劣势判定中的严格性、翻转扩展劣势中的符号、忽略占比约定。前四处由已证明的二进制程序抓到，第五处由浮点层抓到：偏差 2,121.81，而推导出的容差为 2·10⁻⁸。</li>' +
-    '<li><strong>无网络的镜像验收：</strong>镜像内 14 个对照全部通过、67 个测试<strong>无一跳过</strong>，两次运行给出逐字节相同的 <code>summary.json</code>，并单独检验了平台自身的调用方式、含多份文档的目录以及被拒绝的输入。</li>' +
-    '<li><strong>云端端到端运行：</strong>单药 44,663.45 英镑与 7.991207 年，联合 50,602.56 英镑与 8.937389 年，ICER 6,276.92——与离线验收精确到最后一位；与已证明内核的核对在云端同样通过。该次运行的 <code>summary.json</code> 与在另一台机器上、针对分别构建的二进制程序运行同一文档的结果<strong>逐字节相同</strong>。这是对封装与可复现性的检验，而非科学验证。</li></ul><hr>' +
-    '<h2>🔎 在基准自身中发现了什么</h2>' +
-    '<p>基准是 Chancellor 1997 的 HIV 模型，经由 <code>rdecision</code> 包的 vignette 与 Briggs 的教科书流传至今。该 vignette 发表的<strong>全部十一个</strong>数值都被复现到最后一位印刷数字，半周期校正在内。</p>' +
-    '<p>与此同时，vignette 的源码中浮现出一处缺陷：A→C 的转移被除以了<strong>另一行</strong>的合计（用了 <code>nC</code> 而非 <code>nA</code>）。它在任何已发表的数字中都看不出来——两个分母保留三位小数都是 0.034，而 vignette 自己的测试以 0.01 的容差比对。vignette 把自己的 ICER 6,264 与 Briggs 印刷的 6,276 之间的差距解释为“舍入误差”；只要改正这一个分母，结果便是 <strong>6,276.9</strong>，正是教科书上的数字。</p>' +
-    '<p>胶囊以两个仅相差一行矩阵的示例钉住<strong>两个</strong>锚点：按已发表为 6,264.00，分母改正后为 6,276.92。这是有意为之：复现他人的工作与那项工作本身正确，是两种不同的主张，不可混为一谈。</p><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    '<table><thead><tr><th>平台</th><th>可用状态</th></tr></thead><tbody>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Edge</strong></td><td>🔴 不计划提供</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Desktop</strong></td><td>🔴 不计划提供</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Cloud</strong></td><td>🟢 <strong>可用</strong>——胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00097">CAPS-2026-00097</a></td></tr>' +
-    '</tbody></table><hr>' +
-    '<h2>⚖️ 胶囊不做什么</h2>' +
-    '<p>证明覆盖的是<strong>内核中选定的若干函数</strong>——劣势关系、非劣势集的提取、扩展劣势的判据、队列总量守恒——而差分核对覆盖的是实现与它们的一致性。输入解析、排序、剔除被扩展劣势排除方案的循环、贴现与半周期校正<strong>均未被证明</strong>。</p>' +
-    '<p>转移概率、成本与效用一律<strong>按声明接受</strong>：其来源、时效性以及对您所研究人群的适用性，胶囊不作核查；把不同人群的效用与成本混用也无从发现——它们进入输入文档时已经是数字。胶囊<strong>不</strong>选择支付意愿阈值，<strong>不</strong>就报销、定价与目录准入作出判断。0.1.0 版没有概率敏感性分析、没有围绕 ICER 的置信区间、也没有可接受性曲线：模型是确定性的。不执行超出时间跨度的外推。多于两个方案的算术未经带已发表数字的外部基准确认：未能找到这样的基准。效用同样未经外部基准确认：在可得的基准中，所有存活状态的效用均为 1。仅供研究使用（RUO）。</p><hr>' +
-    '<h2>🔬 主要来源</h2>' +
-    '<ul><li>📄 Chancellor JV, Hill AM, Sacristán JA, Dewilde S, Fleurette F. Modelling the cost effectiveness of lamivudine/zidovudine combination therapy in HIV infection. <em>PharmacoEconomics</em> 1997;12(1):54–66——原始模型</li>' +
-    '<li>📄 Briggs A, Sculpher M, Claxton K. <em>Decision Modelling for Health Economic Evaluation</em>. Oxford University Press, 2006, 习题 2.5——印刷数字 6,276</li>' +
-    '<li>📄 <a href="https://cran.r-project.org/package=rdecision">CRAN 上的 rdecision 包</a>——含十一个已发表数值的 vignette，以及 A→C 分母中的缺陷</li>' +
-    '<li>📄 <a href="https://cran.r-project.org/package=heemod">CRAN 上的 heemod 包</a>——同一模型的第二个开源实现</li>' +
-    '<li>📄 <a href="https://lean-lang.org/">Lean 4——书写 CECore 内核所用的语言与证明系统</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00097">胶囊在 OnSiteSeq Caps 注册表中的条目</a></li>' +
-    '<li>📄 <a href="/itc/">荟萃分析与间接比较</a>——本栏目中的相邻胶囊</li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_he_costeffect.svg" alt="竞争策略的成本效果" style="max-height:120px;margin-bottom:1rem"><h1>竞争策略的成本效果</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>马尔可夫队列模型按声明的周期、贴现和半周期校正比较策略成本与效果，排除被支配策略并报告增量结果和 ICER。</p>' +
+    '<p>所有模型约定均在输入中声明。经济结果不能替代临床或监管决策。仅供科研使用（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00097">CAPS-2026-00097</a></p>';
   ZH['/pk-nca/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_pk_nca.svg" alt="单次口服给药后的浓度-时间曲线，曲线下面积被切分为梯形，峰值以圆点标出，末端区段由声明的窗口框住并带有拟合直线" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>非房室药代动力学分析</h1>' +
-    '<p style="font-size:1.2em;color:#555">单位、低于定量下限值的处理规则以及末端窗口的选择规则均须声明，而非由数据推断；否则输入被拒绝</p></div><hr>' +
-    '<h2>🧭 为什么需要它</h2>' +
-    '<p>非房室分析<strong>总会给出一个数字</strong>。采样顺序颠倒、丢掉给药前的点、把&laquo;低于定量下限&raquo;悄悄替换为零、取错末端窗口——输出的不是拒绝，而是一个整齐可信、外观与正确结果无异的 AUC。</p>' +
-    '<p>这不是表述上的挑剔：已发表的非房室分析表只能在产生它的那条规则下复现。Phoenix WinNonlin 先取连续下降的点集，再选校正 R² 最优者；PKNCA 与 Pumas 的顺序相反。因此，用不同规则算出的 lambda_z、半衰期、AUCinf、清除率或分布容积相互比较是<strong>无效的，而不是近似的</strong>。本胶囊要求把规则声明出来，并让规则与数字一同输出。</p><hr>' +
-    '<h2>🧬 胶囊如何工作</h2>' +
-    '<ul><li><strong>📥 输入：</strong>一个 JSON 文档——给药途径、基质、分析物角色、时间与浓度单位、剂量（mg/kg 需声明体重）、低于定量下限值的处理规则、末端窗口规则，以及每位受试者的时间-浓度数据对。</li>' +
-    '<li><strong>输入层。</strong>不从数据推断任何内容：未知字段、重复的 JSON 键、重复的采样时间、超出声明列表的取值——均以明确原因拒绝。时间<strong>不做换算</strong>；浓度精确折算为 mg/L（所有因子均为十的幂）。</li>' +
-    '<li><strong>精确整数。</strong>时间与浓度按精确十进制读入并按比例化为整数：面积以加倍形式计算，完全不做除法。</li>' +
-    '<li><strong>与证明核对。</strong>每次运行都用由 Lean 4 中已证明定义编译出的二进制程序计算同一面积，再用精确有理数计算，最后才用双精度。</li>' +
-    '<li><strong>📤 输出：</strong>供 AI 智能体使用的 <code>summary.json</code>（声明的单位与规则、各项参数、末端窗口及其校正 R²、被扣留的参数及原因、标志、局限、差分核对区块）以及 HTML 报告。</li></ul>' +
-    '<p><strong>本版本的适用范围窄且明确：</strong>单次血管外（口服）给药、血浆、母体药物。静脉给药、多次给药、稳态、尿液、组织基质、代谢物与多分析物均<strong>按名称拒绝</strong>——以便调用方知道该情形存在且未被覆盖。</p><hr>' +
-    '<h2>🧱 何时拒绝，何时计算</h2>' +
-    '<ul><li><strong>数据与所声明给药途径矛盾时拒绝。</strong>单次口服存在吸收相，因此最大值不可能落在给药前的点上：那要么是贴错标签的静脉给药曲线，要么是根本没有给药。对这种输入，朴素算法照样会给出面积、半衰期和清除率。</li>' +
-    '<li><strong>所有浓度为零时拒绝。</strong>精确面积为零，所有已证明性质都成立——算术本身不会反对，但没有可评价的曲线。</li>' +
-    '<li><strong>扣留而非近似。</strong>峰后不足三个点，或末端不下降因而没有半衰期——依赖斜率的参数会被扣留并给出原因。对不下降的末端，朴素实现会打印<strong>负</strong>半衰期。</li>' +
-    '<li><strong>标志而非拒绝</strong>——数据被接受但须谨慎解读的情形：给药前浓度不为零的样本（它计入第一个梯形，不被归零）、峰值落在最早采样点（Tmax 被采样计划截断，Cmax 只是下界）、来自文档的窗口、由体重推导的剂量。</li></ul><hr>' +
-    '<h2>🔁 如何验证</h2>' +
-    '<ul><li><strong>证明。</strong>Lean 4 的 <code>pkcore</code> 包（不依赖 mathlib，构建时审计公理，无任何 <code>sorry</code>）：关于精确梯形面积的五条定理。<code>pk_twice_auc</code> 二进制程序正是由这些定理所针对的定义编译而成。</li>' +
-    '<li><strong>每次运行都做差分核对。</strong>已证明的二进制 → 整数与分数的精确镜像（逐位相同的整数，<strong>不设容差</strong>）→ 双精度（容差 1e-12，有据可依：200 个加项时累积误差约 2.2e-14）。一旦不一致便<strong>中止运行</strong>且不打印任何结果：这是我们代码的缺陷，而非输入的问题。</li>' +
-    '<li><strong>故意出错的对照。</strong>一个无需本代码即可手算的阳性对照，以及十三个错误对照，每个都必须以指定方式失败——其中包括被替换的已证明内核。对照已针对胶囊的六处变异运行；每一处都被对应的对照捕获。</li>' +
-    '<li><strong>离线镜像验收：</strong>镜像内 14 个对照全部通过、138 项测试全部通过，两次运行得到逐字节相同的 <code>summary.json</code>，并单独检验了平台自身的调用方式与被拒绝的输入。</li>' +
-    '<li><strong>云端端到端运行：</strong>AUClast 56.1、半衰期 6.26096815038089 小时——与离线验收完全一致到最后一位；与已证明内核的核对在云端同样执行。输入为合成数据，因此这验证的是封装与可复现性，而非科学正确性。</li>' +
-    '<li><strong>来自其他厂商的外部参照。</strong>在验收之外，还固定了与 <strong>Phoenix WinNonlin 6.3/7.0</strong> 导出结果（随 NonCompart 包发布，2018）在 Theoph 数据集上的比对：受试者 1 的八项参数，最大相对偏差 7.1e-10，即已发表数值的舍入。该比对<strong>需要联网</strong>，不属于离线镜像验收。一致意味着与<strong>Phoenix 规则</strong>一致，而非正确性本身；也无人在 8.x 版本上重跑过。</li></ul><hr>' +
-    av('🔴 未计划', '🔴 未计划', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00093">CAPS-2026-00093</a>') + '<hr>' +
-    '<h2>⚖️ 胶囊不做什么</h2>' +
-    '<p>证明针对的是<strong>精确</strong>梯形算术，核对针对的是实现与该算术的一致性。两者都不说明测量是否正确、单位是否声明无误、采样计划是否充分、末端窗口规则是否适合这些数据，以及向无穷外推是否可行。由面积推不出关于暴露、疗效、安全性或剂量的结论，胶囊也不给出给药建议。生物等效性、组间统计、建模与模拟均不在其内。对于以某值替代低于定量下限的各种规则，根本不存在外部参照——Theoph 与 Indometh 中都没有任何这类数值，胶囊会以标志说明这一点。仅供研究使用（RUO）。</p><hr>' +
-    '<h2>🔬 主要来源</h2>' +
-    '<ul><li>📄 <a href="https://raw.githubusercontent.com/wch/r-source/trunk/src/library/datasets/data/Theoph.R">R 源码中的 Theoph 数据集（口服茶碱，12 名受试者）</a>——浓度数据；来源：Boeckmann、Sheiner 与 Beal，<em>NONMEM Users Guide Part V</em>（1994），R. Upton 的研究</li>' +
-    '<li>📄 <a href="https://cran.r-project.org/package=NonCompart">CRAN 上的 NonCompart 包</a>——已发表的参数值，Phoenix WinNonlin 6.3/7.0 导出结果（Certara，2018）</li>' +
-    '<li>📄 <a href="https://cran.r-project.org/package=PKNCA">CRAN 上的 PKNCA 包</a>——不同的末端窗口规则：先取最优拟合，再按下降筛选</li>' +
-    '<li>📄 <a href="https://lean-lang.org/">Lean 4——编写 PKCore 内核所用的语言与证明助手</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00093">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
-    '<li>📄 <a href="/target-evidence/">药物靶点证据矩阵</a>——本栏目中的相邻胶囊</li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_pk_nca.svg" alt="非房室药代动力学分析" style="max-height:120px;margin-bottom:1rem"><h1>非房室药代动力学分析</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>非房室分析根据浓度–时间数据计算 AUC、终末相、半衰期及相关参数。单位、BLQ 和终末窗口规则预先声明。</p>' +
+    '<p>数据不支持的参数会说明原因并保留为空。结果不构成给药建议（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00093">CAPS-2026-00093</a></p>';
   /* ── pk.bioequivalence: average bioequivalence under declared conventions (CAPS-2026-00099) ── */
   ZH['/pk-bioequivalence/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_pk_bioequivalence.svg" alt="几何均值比与 90% 置信区间，与 0.80–1.25 的可接受范围对照：下限落在限值之内，上限落在限值之外，区间的尾部以红色绘出" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>声明规则下的平均生物等效性</h1>' +
-    '<p style="font-size:1.2em;color:#555">模型由人来选：同一批数据下，两个已声明的模型给出相反的结论，而区分它们的只有一个交互项</p></div><hr>' +
-    '<h2>🧭 为什么重要</h2>' +
-    '<p>生物等效性结论<strong>并不是数据的属性</strong>。它是「数据 + 已声明模型」这一组合的属性，而后半部分的决定作用不亚于前半部分。</p>' +
-    '<p>这在实践中意味着什么。在 Bae 与 Kang（2017）的开放获取论文中，同一项交叉研究——91 个观测、47 名受试者、Cmax——被用十二种方式分析。两个跑在<strong>同一批观测</strong>上的模型给出：</p>' +
-    '<table><thead><tr><th>模型</th><th>比值</th><th>90% 置信区间</th><th>在 0.80–1.25 下的结论</th></tr></thead><tbody>' +
-    '<tr><td>3A</td><td>1.15711</td><td>0.99480 – 1.34591</td><td>🔴 <strong>不等效</strong></td></tr>' +
-    '<tr><td>3B</td><td>1.01507</td><td>0.91159 – 1.13029</td><td>🟢 等效</td></tr></tbody></table>' +
-    '<p>区分二者的是<strong>一个交互项</strong>，按论文自己的检验并不显著（p = 0.1387）。单看数字，这两份分析无从分辨：两者看上去同样严谨，都带着置信区间，都可以作为结果呈上。</p>' +
-    '<p>还有第二个陷阱，比第一个更深。两个模型都通过了<strong>单侧</strong>检验：模型 3A 的下限 0.99480 落在限值 0.80 之内。只写单侧结论的报告，在两种情形下都会被读成等效性的证据。胶囊把单侧结论放在<strong>单独一块</strong>里说明，并且从不把它当作等效性提交，因为它的弱是已证明的事实，而不是一项约定。</p><hr>' +
-    '<h2>🧬 胶囊如何工作</h2>' +
-    '<ul><li><strong>📥 输入：</strong>一份 JSON 文档——终点、对数变换、可接受限值、显著性水平、固定效应模型、最小二乘均值所平均的因子、缺失周期受试者的处理规则，以及带序列、周期、制剂和数值的观测。</li>' +
-    '<li><strong>输入层。</strong>任何东西都不从数据里推断。未声明模型——拒绝。制剂与协变量交叉却未声明平均规则——拒绝：此时制剂系数与制剂最小二乘均值是<strong>不同的量</strong>。限值没有默认：0.80–1.25 不会被代入，那是监管决定。未知键按「很可能把需要的键写错了」处理而被拒绝。</li>' +
-    '<li><strong>测量值是整数</strong>，并带已声明的标度。十进制字面量会被拒绝：用来核对输出的精确算术需要精确的输入，而字面量说不出测了多少位。</li>' +
-    '<li><strong>可估性由反驳来判定。</strong>在制剂差异不可估的地方，胶囊不会说它「与零无差异」，而是<strong>给出设计矩阵零空间的一个向量</strong>，对比向量与之不正交。这比「没找到办法」更强：它意味着在任何公分母下都没有任何一组权重能估计该对比。</li>' +
-    '<li><strong>📤 输出：</strong>给 AI 智能体的 <code>summary.json</code>（结论、比值、区间、限值、自由度、单独成块的单侧结论、设计摘要、全部已声明规则、差分核对块、标志与十条限制）以及一份 HTML 报告。</li></ul>' +
-    '<p><strong>本版本的适用范围是声明过的：</strong>交叉或平行设计，固定效应。<strong>重复</strong>设计、按个体内变异缩放限值（RSABE）、带「受试者×制剂」项的混合模型以及通过 REML 估计方差分量，均<strong>按名称</strong>拒绝——在这类设计上做固定效应计算，回答的是另一个问题，看上去却像是在回答这一个。</p><hr>' +
-    '<h2>🧱 哪里拒绝，哪里计算</h2>' +
-    '<ul><li><strong>差异不可估时拒绝。</strong>只有一组而非两组；交叉设计里所有受试者都在同一序列而模型又带周期项（制剂与周期混杂）；制剂列为空。对每一种这样的输入，朴素的算法都会给出一个看着合理的区间。</li>' +
-    '<li><strong>限值颠倒时拒绝</strong>——而且完全不做计算：已证明在这样的限值下，对任何数据都不存在结论。</li>' +
-    '<li><strong>零值与低于定量下限的值一律拒绝：</strong>对数不存在，而代入规则是一项背后有文献的决定，胶囊不替人作这个决定。</li>' +
-    '<li><strong>标志而非拒绝</strong>——数字算得出来、但须谨慎阅读之处：只有一个序列且模型不含周期项（数字把整个周期效应吞在里面）、残差方差为零（宽度为零的区间是拟合的性质，不是关于制剂的证据）、像 80–120% 这样不互为倒数的限值（在对数尺度上并不对称）、边界恰好落在可接受限值上、已声明的不完整受试者处理方式。</li>' +
-    '<li><strong>为首要陷阱专设的标志：</strong><code>ONE_SIDED_CONCLUSION_WOULD_PASS</code>——在并无生物等效性之处，单侧检验照样通过。</li></ul><hr>' +
-    '<h2>🔁 如何验证</h2>' +
-    '<ul><li><strong>证明。</strong>Lean 4 中的 <code>becore</code> 包（不用 mathlib，用 <code>decide</code> 而非 <code>native_decide</code>，构建时的公理审计限定为 <code>propext</code> 与 <code>Quot.sound</code>，28 条定理中有十二条不依赖任何公理，没有一处 <code>sorry</code>）：对任何数据与任何标度，按置信区间下结论与按两个单侧检验下结论是<strong>同一个命题</strong>；单侧结论严格更弱，并给出了见证；限值颠倒时永远得不出结论；估计量与计量单位无关<strong>等价于</strong>对比权重之和为零；可估的对比与设计矩阵的零空间正交。</li>' +
-    '<li><strong>每次运行三层核对。</strong>已证明的二进制 → 六十位重算（精确分数，<strong>零容差</strong>）→ 双精度。容差是<strong>推导出来的</strong>，不是取个常数：项数 × 机器 epsilon × 该求和<strong>实测</strong>的条件数。估计量是一个各项几乎完全相消的和，因此固定容差要么放过一切，要么误判诚实的数据。不一致会<strong>中止运行</strong>，一个数值也不打印。</li>' +
-    '<li><strong>刻意做错的对照。</strong>共二十个：一个不用这份代码也能手算出来的阳性对照、十四个拒绝、两个把已证明内核换掉后的不一致。关键的一对是<strong>同一批数据</strong>分别对 80–125% 与 80–120%：结论翻转，测量值一个没变。</li>' +
-    '<li><strong>对参照研究的独立重算。</strong>写在胶囊之前，与它不共享一行代码，只用标准库，不需要网络——所以它是<strong>镜像内</strong>验收的一部分，并把四个已发表区间钉到最后一位印出的数字，其中两个模型并不出现在胶囊的示例里。</li>' +
-    '<li><strong>镜像离线验收：</strong>镜像内 20 个对照全数通过、69 项测试通过，两次运行得到逐字节相同的 <code>summary.json</code>，另有对平台原样调用方式与被拒输入的单独检查。</li>' +
-    '<li><strong>云端端到端运行：</strong>模型 3A，<code>not_equivalent</code>，1.15711，区间 0.99480–1.34591，自由度 38——而且云端运行的 <code>summary.json</code> 与另一台机器上对同一文档的本地运行<strong>逐字节相同</strong>。输入是已发表的参照研究，因此这确认的是封装与可复现性，而不是科学有效性。</li>' +
-    '<li><strong>参照研究本身的一个坑。</strong>表 1 的第一次转录与 <code>sasLM::BEdata</code> 数据集对不上：受试者 43 印在 TR 列，而他那一行看上去像是 RT 列的延续。这是逐行比对找出来的；改正之后 91 个观测全部吻合。</li></ul><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    '<table><thead><tr><th>平台</th><th>可用状态</th></tr></thead><tbody>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Edge</strong></td><td>🔴 不计划提供</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Desktop</strong></td><td>🔴 不计划提供</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Cloud</strong></td><td>🟢 <strong>可用</strong>——胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00099">CAPS-2026-00099</a></td></tr>' +
-    '</tbody></table><hr>' +
-    '<h2>⚖️ 胶囊不做什么</h2>' +
-    '<p>已证明的是内核中<strong>选定</strong>的那些功能：区间结论与两个单侧检验相吻合、单侧结论严格更弱、限值颠倒时拒绝、估计量与计量单位无关、算术汇总与几何汇总的分歧，以及可估性判据。输入解析、浮点运算、模型与终点的选择、随机化、把握度以及受试者的剔除<strong>均未证明</strong>。胶囊不选择可接受限值：治疗窗窄的药物通常需要更窄的范围，而这一点胶囊一无所知。自由度与 Student 分位数由已声明的模型推出，已证明的内核并不检查它们选得对不对。关于某个终点的结论就是关于<strong>那个</strong>终点的结论：Cmax 的生物等效性对 AUC 一无所言，而两者都不说明临床结局与治疗上的可互换性。胶囊尚未在用户提交的真实研究上跑过。不是监管申报，也不是注册决定。仅供研究使用（RUO）。</p><hr>' +
-    '<h2>🔬 主要来源</h2>' +
-    '<ul><li>📄 <a href="https://doi.org/10.12793/tcp.2017.25.2.93">Bae K., Kang S.-H. Bioequivalence data analysis for the case of separate hospitalization. <em>Transl Clin Pharmacol</em> 2017;25(2):93-100</a>——表 1 与同一批数据上的十二个模型</li>' +
-    '<li>📄 <a href="https://cran.r-project.org/package=sasLM">CRAN 上的 sasLM 包</a>——同一批观测作为 <code>BEdata</code> 数据集（GPL-3），转录即以它为准核对</li>' +
-    '<li>📄 <a href="https://lean-lang.org/">Lean 4——编写 BECore 内核所用的语言与证明助手</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00099">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
-    '<li>📄 <a href="/pk-nca/">非房室药代动力学分析</a>——相邻胶囊，它给出的 Cmax 与 AUC 正是这里所比较的</li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_pk_bioequivalence.svg" alt="声明规则下的平均生物等效性" style="max-height:120px;margin-bottom:1rem"><h1>声明规则下的平均生物等效性</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具使用声明的对数线性模型评估平均生物等效性，计算几何均值比和 90% 置信区间，并与接受范围比较。</p>' +
+    '<p>模型、范围和数据处理规则预先固定。单独的单侧检验不能替代等效性结论（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00099">CAPS-2026-00099</a></p>';
   /* ── trial.estimand: the treatment effect under a declared ICH E9(R1) estimand (CAPS-2026-00102) ── */
   ZH['/trial-estimand/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_trial_estimand.svg" alt="同一批患者的两个估计落在虚线阈值的两侧：上面一个为绿色、在阈值右侧，下面一个为红色、在阈值左侧" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>已声明估计目标下的治疗效应</h1>' +
-    '<p style="font-size:1.2em;color:#555">同样的 107 名患者、同样的比较、两种对死亡的处理策略——结论却相反</p></div><hr>' +
-    '<h2>🧭 为什么重要</h2>' +
-    '<p>治疗效应<strong>并不是数据的属性</strong>。它是数据<strong>连同五项决定</strong>的属性：人群、变量、对每一个伴发事件的处理策略、群体水平的汇总指标，以及临床相关性阈值。其中任何一项改变，得到的都是<strong>另一个量</strong>，而不是对同一个量更好的估计。</p>' +
-    '<p>这在实践中意味着什么。肺结核的链霉素试验——英国医学研究理事会，1948 年，第一项随机临床试验。107 名患者，第六个月的影像学评估。在这六个月里，链霉素组死亡 4 人，对照组死亡 14 人。死亡是一个伴发事件：已故患者没有第六个月的影像，将来也不会有。拿他们怎么办，数据里没有答案；这是一项决定，而它会改变结论：</p>' +
-    '<table><thead><tr><th>对死亡的处理策略</th><th>率差</th><th>在三分之一阈值下的结论</th></tr></thead><tbody>' +
-    '<tr><td>复合策略——死亡计为失败</td><td>1041/2860 = 0.363986</td><td>🟢 <strong>达到阈值</strong></td></tr>' +
-    '<tr><td>While-free——把死者从分母中去掉</td><td>577/1938 = 0.297730</td><td>🔴 未达到阈值</td></tr></tbody></table>' +
-    '<p>在<strong>同一批</strong>患者、同一个变量、同一个阈值上，相差六个半百分点。单看数字，这两份分析无从分辨：两者都很严谨，都可以作为结果呈上。</p>' +
-    '<p>还有第二个陷阱，比第一个更深。在这里，把死者排除在外会<strong>低估</strong>获益——但这是关于<strong>这批</strong>数据的事实，而不是策略的属性。已证明的内核里有一条见证定理：把事件在两组之间对调，排除死者反而会<strong>高估</strong>获益。不存在符号固定的修正，因此唯一诚实的做法是把两种策略并排打印出来。只被告知「达到阈值」、却没被告知是在哪种策略之下的读者，<strong>并没有得到结果</strong>。</p><hr>' +
-    '<h2>🧬 胶囊如何工作</h2>' +
-    '<ul><li><strong>📥 输入：</strong>一份 JSON 文档——ICH E9(R1) 所列的估计目标五要素，以及受试者层面的记录：标识、组别、状态（完成／伴发事件／结局未观测）、结局与事件名称。</li>' +
-    '<li><strong>输入层。</strong>任何东西都不从数据里推断。数据中出现了未声明处理策略的事件——拒绝。阈值没有默认：要么是两个整数之比，要么是显式的 <code>null</code>；缺少该键即拒绝，因为「没有阈值」是要<strong>声明</strong>的，不是默认的。十进制阈值会被拒绝：这里的算术全是精确的，而字面量说不出想表达的是哪个数。未知键按「很可能把需要的键写错了」处理而被拒绝。</li>' +
-    '<li><strong>分析集不是策略。</strong><code>per_protocol</code>、<code>completers_only</code>、<code>observed_cases</code>、<code>LOCF</code>、<code>as_treated</code> 一律<strong>按名称</strong>拒绝：它们说的是对数据做了什么，而不是想测的是哪个效应。这不是字符串检查，而是一条定理——<code>per_protocol</code> 不属于 ICH E9(R1) 的策略集合。</li>' +
-    '<li><strong>事件与结局缺失是两回事。</strong>策略回答伴发事件，转折点回答缺失。把其中一个当作另一个填报的文档会被拒绝，而不是被重新解释。</li>' +
-    '<li><strong>只要有结局未观测，就完全不给点估计。</strong>把缺失的结局「定下来」是一项假设，不是算术。胶囊给出覆盖全部可能取值的<strong>一对界</strong>以及一个<strong>转折点</strong>：在未观测者中需要多少例成功，结论才站得住，并且全程把参照组取在最不利的配置上。只有当两个界落在阈值同一侧时，才会给出结论。</li>' +
-    '<li><strong>📤 输出：</strong>给 AI 智能体的 <code>summary.json</code>（结论、用文字写出的已声明估计目标、未约分与最简两种形式的率及其差、并排的替代策略、界、转折点、差分核对块、标志与十一条限制）以及一份 HTML 报告。</li></ul>' +
-    '<p><strong>本版本的适用范围是声明过的：</strong>每名受试者评估一次的二分类结局，汇总为率差。连续结局、重复评估、至事件时间终点、风险比与比值比一律<strong>按名称</strong>拒绝，而不做近似：已证明的内核只比较率差，别的都不比，因此关于比值的结论将没有任何东西可供核对。ICH E9(R1) 的 <code>hypothetical</code> 与 <code>principal_stratum</code> 策略同样按名称作为未实现而拒绝——两者都需要对「本来会怎样」作出假设，而本胶囊一个都不作。</p><hr>' +
-    '<h2>🧱 胶囊始终明说的事</h2>' +
-    '<ul><li><strong><code>not_settled_by_the_data</code> 是一次成功的运行。</strong>两个界落在阈值两侧，没有点估计，而结论所缺的东西随答案一同给出：转折点。平台把任何非零返回码都读作崩溃，所以这一结果以退出码 0 返回——否则胶囊最有用的一句话反而会被藏起来。</li>' +
-    '<li><strong><code>STRATEGY_DECIDES_THE_VERDICT</code></strong>——替代策略给出相反的结论。参照试验带的正是这个标志。</li>' +
-    '<li><strong><code>STRATEGIES_AGREE_ON_THE_VERDICT_NOT_ON_THE_ESTIMATE</code></strong>——结论站住了，估计没有：换一个阈值也许就站不住。</li>' +
-    '<li><strong><code>CORE_CHECK_NARROWED_TO_THE_REPORTED_RATES</code></strong>——在 <code>treatment_policy</code> 或混合估计目标下，已证明的内核核对了所报告的率、它们的差与结论，但没有核对策略之间的关系。ICH E9(R1) 明确允许混合估计目标，胶囊也会计算——同时说清核对到了哪一步。</li>' +
-    '<li><strong>转折点不是预测。</strong>它是<strong>未观测者</strong>中使结论成立所需的最少成功例数，而不是关于那些受试者究竟发生了什么的陈述。</li></ul><hr>' +
-    '<h2>🔁 如何验证</h2>' +
-    '<ul><li><strong>证明。</strong>Lean 4 中的 <code>estcore</code> 包（不用 mathlib，用 <code>decide</code> 而非 <code>native_decide</code>，构建时的公理审计限定在 <code>propext</code> 与 <code>Quot.sound</code>，37 条定理中有 25 条不依赖任何公理，没有一处 <code>sorry</code>）：率的比较对缩放不变；对于合法的组，复合策略始终不大于 while-free；在没有发生事件时两者一致；结论关于缺失结局被有利地定下来的个数是单调的，由此得到转折点的正确性；策略之间差异的符号<strong>不确定</strong>——这是一条带见证的定理；以及「per protocol」不是策略。</li>' +
-    '<li><strong>公理审计抓到了真实缺陷。</strong><code>BEq String</code> 实例把 <code>Classical.choice</code> 带进了六条关于事件覆盖的定理。只要审计显示出 <code>propext</code> 与 <code>Quot.sound</code> 以外的东西，构建就会失败，因此悄悄沾上选择公理的定理出不了门。</li>' +
-    '<li><strong>任何地方都没有容差。</strong>所报告的每一个量都是两个整数之比，与已证明内核的核对是在内核自己打印的未约分数对上<strong>逐整数</strong>进行的。在内核从未见过的 300 个随机生成的试验上，精确算术与已证明的二进制程序一致——而正是这次随机核对找出了核对本身的一个语义错误：转折点阶梯的顶端被拿去与上界比较，而这是两个不同的问题。</li>' +
-    '<li><strong>两个外部基准，刻意采用不同的主张强度。</strong>Elmunzer 等（NEJM 2012）：从受试者层面记录出发的独立重算，重现了已发表的 295 例中 27 例对 307 例中 52 例。1948 年的链霉素试验：<code>medicaldata</code> 包是从已发表的表格重建该数据集的，因此重现这张表属于循环论证——该数据集用作结论反转的<strong>结构性</strong>演示，而不是独立的数值验证。</li>' +
-    '<li><strong>重算立刻证明了自己的价值。</strong>它抓到所声明的变量被收窄成了一个影像学类别而不是两个：那时两种策略给出同一个数字，结论反转也就消失了。</li>' +
-    '<li><strong>故意出错的对照。</strong>共十八个：六个可以手算出来的阳性对照、十个必须按名称被拒绝的输入，以及两个必须以返回码 3 退出的被替换内核。有一个对照是被它自己的发现改写的：「不带已证明内核运行」其实一直悄悄<strong>带着</strong>内核在跑，因为验收脚本把二进制程序的路径导出到了环境变量里。</li>' +
-    '<li><strong>离线镜像验收：</strong>重新核对全部 39 个构建文件的 SHA-256、由 Lean 内核判定的七个用例、两个基准、18 个对照全数通过、一个必须恰好产生一条 FAIL 的故意翻转的期望，以及 147 项测试<strong>一项都不跳过</strong>。正是「不许跳过」这条规则抓到：在镜像内部，七项要调用真实内核的测试全部被跳过了，因为它们只在相邻的 Lean 包里找二进制程序。没有这条规则，镜像出厂时它的差分核对将一次都没有真正执行过。</li>' +
-    '<li><strong>四次端到端云端运行</strong>，都来自被固定的镜像：同一批患者上的结论反转、带界与转折点的 <code>not_settled_by_the_data</code>，以及对 <code>per_protocol</code> 的拒绝——返回码 2，报告中写明原因且<strong>不含任何一个计算出来的量</strong>。全部八个结果文件与在另一台机器上对同样文档的本地运行<strong>逐字节一致</strong>。输入是已发表的基准，所以这确认的是封装与可重现性，而不是科学有效性。</li></ul><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    '<table><thead><tr><th>平台</th><th>可用性</th></tr></thead><tbody>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Edge</strong></td><td>🔴 不提供</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Desktop</strong></td><td>🔴 不提供</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Cloud</strong></td><td>🟢 <strong>可用</strong>——胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00102">CAPS-2026-00102</a></td></tr>' +
-    '</tbody></table><hr>' +
-    '<h2>⚖️ 胶囊不做什么</h2>' +
-    '<p>被证明的是<strong>算术</strong>，不是试验：率、率差、与阈值的比较，以及转折点。估计目标选得是否恰当、受试者是否被随机化、结局测量是否正确、把握度是否足够，<code>ESTCore</code> 都不作回答。这里<strong>没有统计推断</strong>：没有置信区间、没有标准误、没有检验——「达到阈值」的意思是两个率的点差达到了调用方声明的某个数，对抽样变异与统计显著性只字未言。临床相关性阈值来自调用方，这里没有任何东西会检查它对该疾病、该对照药或该人群是否恰当。<code>hypothetical</code> 与 <code>principal_stratum</code> 策略未实现。连续结局与重复结局、至事件时间终点、风险比与比值比按名称拒绝。本胶囊尚未在用户提交的真实试验上运行过。不是监管申报，也不是临床建议。仅供研究使用（RUO）。</p><hr>' +
-    '<h2>🔬 主要来源</h2>' +
-    '<ul><li>📄 <a href="https://database.ich.org/sites/default/files/E9-R1_Step4_Guideline_2019_1203.pdf">ICH E9(R1)：临床试验中估计目标与敏感性分析的增补文件</a>——五项要素与针对伴发事件的五种处理策略</li>' +
-    '<li>📄 <a href="https://doi.org/10.1136/bmj.2.4582.769">Medical Research Council. Streptomycin treatment of pulmonary tuberculosis. <em>BMJ</em> 1948;2(4582):769-782</a>——第一项随机临床试验；参照表格的来源</li>' +
-    '<li>📄 <a href="https://cran.r-project.org/package=medicaldata">CRAN 上的 medicaldata 包</a>——从各自的论文重建的 <code>strep_tb</code> 与 <code>indo_rct</code> 数据集</li>' +
-    '<li>📄 <a href="https://doi.org/10.1056/NEJMoa1111103">Elmunzer B. J. et al. A randomized trial of rectal indomethacin to prevent post-ERCP pancreatitis. <em>N Engl J Med</em> 2012;366:1414-1422</a>——由独立重算重现的第二个基准</li>' +
-    '<li>📄 <a href="https://lean-lang.org/">Lean 4——编写 ESTCore 内核所用的语言与证明助手</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00102">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
-    '<li>📄 <a href="/itc/">间接治疗比较</a>——本结果接下来进入的相邻胶囊，但必须连同它所依据的估计目标一起</li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_trial_estimand.svg" alt="已声明估计目标下的治疗效应" style="max-height:120px;margin-bottom:1rem"><h1>已声明估计目标下的治疗效应</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具根据声明的 ICH E9(R1) 估计目标评估治疗效果，包括人群、变量、伴发事件策略、汇总指标和相关性阈值。</p>' +
+    '<p>所有策略在计算前声明，并单独报告替代方案。结果不构成治疗建议（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00102">CAPS-2026-00102</a></p>';
   /* ── pkpd.exposure_response: exposure and outcome under declared stratum boundaries (CAPS-2026-00105) ── */
   ZH['/pkpd-exposure-response/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_pkpd_exposure_response.svg" alt="一条暴露轴与两条走向相反的阶梯线：绿色的随浓度升高而下降，红色的则上升；两条虚线之间便是两者都低的窗口" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>在已声明的分层界限之下的暴露与结局</h1>' +
-    '<p style="font-size:1.2em;color:#555">同一队列、两个结局、相反的方向——而用同一批数据搜索出来的界限会把效应夸大一半</p></div><hr>' +
-    '<h2>🧭 为什么需要它</h2>' +
-    '<p>暴露&ndash;反应关系<strong>并不是数据的属性</strong>。它是数据<strong>连同一组决定</strong>的属性：用哪一个暴露指标、用什么单位、在什么刻度上、分层的界限划在哪里、<strong>界限本身从何而来</strong>、恰好落在界限上的受试者如何归属、预期方向是什么、以及多大的阈值才算有意义。其中任何一项改变，得到的都是<strong>另一个量</strong>，而不是同一个量的更好估计。</p>' +
-    '<p>这在实践中意味着什么。104 名服用伏立康唑的肝移植受者，832 次谷浓度测定（Hashemizadeh 等，<em>Antimicrob Agents Chemother</em> 2017）。在<strong>同一个</strong>队列、同一种药物上，两个结局走向相反：</p>' +
-    '<table><thead><tr><th>结局</th><th>方向</th><th>已声明方向上的比值比</th></tr></thead><tbody>' +
-    '<tr><td>病死率，界限 1.3 &micro;g/ml</td><td>🟢 随谷浓度升高而<strong>下降</strong></td><td>768/132 = 5.818182</td></tr>' +
-    '<tr><td>肝毒性，界限 5.3 &micro;g/ml</td><td>🔴 随谷浓度升高而<strong>上升</strong></td><td>760/56 = 13.571429</td></tr></tbody></table>' +
-    '<p>这就是治疗窗口，任何统一的「越高越好」都无法在此成立：对两个结局中的一个而言，它根本就是错的。因此方向是<strong>声明</strong>的，胶囊不替人选择——并且会单独说明，已声明的方向是否与数据相符。</p>' +
-    '<p>第二个陷阱比第一个更糟。该文中的两个切点都是用<strong>同一批</strong>患者的 ROC 分析挑出来的。在随后要应用它的那批数据上搜索出来的界限，<strong>按构造</strong>就是偏高的。偏高多少，就在这些数字里：四个候选界限中最好的一个给出的效应是 798/1975，而已声明界限上是 636/2380——在同一批患者身上<strong>大了一半</strong>。如实声明了这种来源的文档会<strong>被按名拒绝</strong>；若候选界限是作为一次搜索被声明的，胶囊会算出并打印这次搜索本会增加多少。</p><hr>' +
-    '<h2>🧬 胶囊如何工作</h2>' +
-    '<ul><li><strong>📥 输入：</strong>一份 JSON 文档——带单位与整数刻度的暴露指标、带<strong>来源</strong>的分层界限、恰好落在界限上的受试者的归属规则、预期方向、阈值，以及逐行的受试者数据（标识、暴露值、是否发生事件）。</li>' +
-    '<li><strong>输入层。</strong>一切都不从数据中推断。整数刻度上的小数暴露值会被拒绝：此处全部算术都是精确的，而小数字面量并不说明所指的究竟是哪个数。以剂量代替实测暴露会被拒绝：剂量不是暴露。连续结局、时间至事件终点、按中位数切分都会<strong>按名拒绝</strong>。未知的键会被当作要紧键上的可能拼写错误而拒绝。阈值没有默认值：要么是两个整数之比，要么是显式的 <code>null</code>。</li>' +
-    '<li><strong>边界规则是声明的，不是猜的。</strong>就在这同一份参考文献中，病死率的分层是「&lt;1.3」与「&ge;1.3」，而肝毒性的分层是「&le;5.3」与「&gt;5.3」：同一项研究、同一类界限、<strong>两种相反的约定</strong>。所以每一次运行都会同时打印<strong>另一条规则之下</strong>的分层——不知道分组本身是一种选择的读者，并不知道结果。</li>' +
-    '<li><strong>界限的来源属于输入的一部分。</strong><code>another_study</code>、<code>guideline</code>、<code>preregistered</code> 会被接受；「从这批数据里挑出来的」则按名拒绝，因为这样的界限是按构造偏高，而不是近似偏高。</li>' +
-    '<li><strong>不拟合任何曲线。</strong>Emax、logistic 或线性拟合是在实数上的迭代优化：其答案不是两个整数之比，无法与已证明的内核逐整数核对。因此 <code>model</code> 键会被拒绝，而不是被悄悄作答。</li>' +
-    '<li><strong>📤 输出：</strong>供 AI 智能体使用的 <code>summary.json</code>（结论、用文字写出的已声明约定、分层、以内核打印的<strong>未约分</strong>形式给出的率差与比值比、并排的另一条规则下的分层、所选界限的诊断、核对区块、标志位与十一条局限）以及一份 HTML 报告。</li></ul>' +
-    '<p><strong>本版本的适用范围是声明的：</strong>二分类结局与整数暴露刻度，汇总为各层之间的率差。该关系是<strong>关联，而非因果</strong>，并且每一次运行都会这样写明。</p><hr>' +
-    '<h2>🧱 胶囊始终会明说的事</h2>' +
-    '<ul><li><strong>未达阈值是一次成功的运行。</strong>「未达阈值」「既不下降也不上升」「未声明阈值」都以退出码 0 返回。平台会把任何非零码读作崩溃，而令人失望的结论是结果，不是失败。</li>' +
-    '<li><strong><code>TIE_RULE_CHANGES_THE_STRATA</code></strong>——边界规则确实在各层之间移动了受试者。在参考数据上，两个结局都带着这个标志。</li>' +
-    '<li><strong><code>BOUNDARY_FROM_ANOTHER_STUDY</code></strong>——界限来自另一项研究：这是诚实的用法，但不是在这批数据上的检验。</li>' +
-    '<li><strong><code>SUBJECT_ON_A_BOUNDARY</code></strong>——有人恰好落在界限上，于是由规则决定他归到哪一层。</li>' +
-    '<li><strong><code>ASSOCIATION_NOT_CAUSATION</code></strong>——始终存在。这些分层是观察性的，此处没有任何一个数字在说改变剂量会发生什么。</li>' +
-    '<li><strong>退出码 3 是我们的缺陷，不是您的数据的问题。</strong>与已证明内核不一致，或根本无法请教内核（<code>core_not_consulted</code>），都会中止运行，并且<strong>一个量也不打印</strong>。</li></ul><hr>' +
-    '<h2>🔁 如何验证</h2>' +
-    '<ul><li><strong>证明。</strong>Lean 4 中的 <code>ercore</code> 包（不用 mathlib，用 <code>decide</code> 而非 <code>native_decide</code>，构建时的公理审计限于 <code>propext</code> 与 <code>Quot.sound</code>，41 条定理中有 11 条不依赖任何公理，没有一处 <code>sorry</code>）：分层、率差、比值比、与阈值的比较、两个单调性结论，以及违背时的<strong>见证</strong>——关系在其上破裂的那一对分层。</li>' +
-    '<li><strong>第二条边界规则之所以可核对，全靠一条定理。</strong>已证明的分箱器并不接受边界规则参数；<code>binnedTieDown_eq_binned_shiftUp</code> 表明：下归规则作用在某界限上，恰等于上归规则作用在该界限加一上——因此胶囊送进内核的是<strong>平移后</strong>的界限。旁边还有一个反向对照 <code>shift_is_necessary</code>：不作平移，分层就不一样。</li>' +
-    '<li><strong>公理审计并非形式。</strong><code>omega</code> 会把 <code>Classical.choice</code> 带进来，所以界限平移背后的整数引理是手写的；若审计显示出 <code>propext</code> 与 <code>Quot.sound</code> 之外的任何东西，构建就会失败。</li>' +
-    '<li><strong>任何地方都没有容差。</strong>每一个报告出来的量都是两个整数之比，核对按内核自己打印的未约分整数对<strong>逐整数</strong>进行：约分过的整数对是同一个数，却是<strong>错误的那一对</strong>。在内核未曾见过的 115 份随机文档上（其中 63 份走平移规则），精确算术与已证明的二进制程序完全一致。</li>' +
-    '<li><strong>验收找出了四个读代码没能找出的缺陷。</strong>所选界限的检查只看了上界，于是<strong>被夸大</strong>的所谓最大值本可蒙混过关。核对证据以俄文写在英文报告之中——这是读渲染后的页面发现的，不是靠测试。内核缺失时返回的是「不一致」的退出码，而那其实是打包缺陷，并非与内核争执。以及，映像自己在其验收的第 7 步发现：打包脚本没有把它自己的两个文件放进构建上下文，而测试却要读它们——299 个测试通过、14 个报错——<strong>映像里的验收比仓库里的验收更短</strong>，而这正是整套安排要防的那一种失效。</li>' +
-    '<li><strong>外部基准由独立重算核对</strong>：只取已发表的分层计数，由一个并不导入胶囊的脚本在映像内部完成。三行已发表数据中有两行可以重算出来；第三行则被断言为<strong>不一致</strong>：34 中的 8 对 70 中的 2，得 136/13 &asymp; 10.46，而文中印的是 6.8——该行的计数与比值不可能同时为真。这一行被<strong>保留并钉住</strong>，而不是删掉：悄悄丢掉不一致之处的基准集，是一个为了一致而挑出来的集合。</li>' +
-    '<li><strong>故意出错的对照。</strong>共三十个：十个可以手算的阳性对照、十七个必须被按名拒绝的输入，以及三个必须以退出码 3 结束的替换内核。替换件是真实二进制程序外面的<strong>包装</strong>，只改动一个整数，这样对照就不可能因为内核干脆不在而通过。</li>' +
-    '<li><strong>离线映像验收：</strong>重新核对全部 37 个上下文文件的 SHA-256、17 个由 Lean 内核判定的案例、115 份随机文档、基准的重算、30 个对照全部通过、一个必须恰好产生一次 FAIL 的故意翻转的期望，以及 315 个测试且<strong>没有任何跳过</strong>。成品映像在无网络下运行两次，<code>summary.json</code> 逐字节相同。</li>' +
-    '<li><strong>云端的端到端运行</strong>来自被钉住的映像：参考数据的两个结局方向相反、未达阈值以退出码 0 返回，以及对「从这批数据里挑出的界限」的拒绝——退出码 2，原因写在报告里，<strong>一个算出来的量也没有</strong>。输入是已发表的基准，所以这证实的是打包与可复现性，而不是科学上的有效性。</li></ul><hr>' +
-    '<h2>📊 可用性</h2>' +
-    '<table><thead><tr><th>平台</th><th>可用性</th></tr></thead><tbody>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Edge</strong></td><td>🔴 不在计划内</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Desktop</strong></td><td>🔴 不在计划内</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Cloud</strong></td><td>🟢 <strong>可用</strong>——胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00105">CAPS-2026-00105</a></td></tr>' +
-    '</tbody></table><hr>' +
-    '<h2>⚖️ 胶囊不做的事</h2>' +
-    '<p>被证明的是<strong>算术</strong>，不是这项研究：分层、率差、比值比、与阈值的比较，以及带见证的单调性结论。暴露指标选得对不对、界限划得好不好、结局判定得准不准，以及这一关系是否<strong>因果</strong>，<code>ERCore</code> 都不说——这些分层是观察性的。此处<strong>没有统计推断</strong>：没有置信区间、没有标准误、没有 p 值。不拟合曲线。不向观测范围之外外推。这不是给药建议，也不是监管申报。仅供研究使用（RUO）。</p>' +
-    '<p><strong>关于基准的一条告诫，已记入注册表。</strong>表 2 的分层计数只依赖对单一来源的<strong>一次抓取</strong>：两条独立路径都已尝试且均告失败（PMC 对自动客户端给出验证码，出版方与各镜像回 403，全文 REST 端点回 500/503，efetch 只返回前置信息，而引用该文的综述并不把这项研究的计数列成表）。该文的身份、104 名患者、832 次测定以及<strong>两个切点都已独立确认</strong>；计数则没有，重算脚本会把这条告诫打印进验收日志。同一路径还显示：摘要把第二个切点写作「&lt;5.3」，而表格按「&le;5.3」分组。这一矛盾胶囊不去裁定，也无须裁定——它把两种读法都打印出来，而在此处两者只相差<strong>一名未发生事件的受试者</strong>。</p><hr>' +
-    '<h2>🔬 主要来源</h2>' +
-    '<ul><li>📄 <a href="https://doi.org/10.1128/AAC.01211-17">Hashemizadeh Z. et al. Observational study of associations between voriconazole therapeutic drug monitoring, toxicity, and outcome in liver transplant patients. <em>Antimicrob Agents Chemother</em> 2017;61(12):e01211-17</a>——外部基准：104 名患者、832 次测定、两个切点</li>' +
-    '<li>📄 <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/exposure-response-relationships-study-design-data-analysis-and-regulatory-applications">FDA：暴露-反应关系——研究设计、数据分析与监管应用</a>——为什么暴露&ndash;反应关系不是数据本身的属性</li>' +
-    '<li>📄 <a href="https://doi.org/10.1136/bmj.332.7549.1080">Altman D. G., Royston P. The cost of dichotomising continuous variables. <em>BMJ</em> 2006;332:1080</a>——把连续变量切成分层的代价，以及为什么按中位数切分会被拒绝</li>' +
-    '<li>📄 <a href="https://lean-lang.org/">Lean 4——编写 ERCore 内核所用的语言与证明助手</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00105">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
-    '<li>📄 <a href="/pk-nca/">非房室药代动力学分析</a>——产出本胶囊据以分层的那一暴露指标的相邻胶囊</li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_pkpd_exposure_response.svg" alt="在已声明的分层界限之下的暴露与结局" style="max-height:120px;margin-bottom:1rem"><h1>在已声明的分层界限之下的暴露与结局</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具按预设分层分析声明的暴露指标与二分类结局的关系，记录单位、边界来源及边界值处理规则。</p>' +
+    '<p>替代分组规则单独报告。结果不确定治疗范围，也不推荐治疗方案（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00105">CAPS-2026-00105</a></p>';
   /* ── tracing.specificity: controls of multisynaptic neural tracing (CAPS-2026-00104) ── */
   ZH['/tracing-specificity/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_tracing_specificity.svg" alt="多突触示踪示意图" style="max-height:120px;margin-bottom:1rem"><h1>多突触示踪的特异性</h1>' +
@@ -6436,78 +4775,20 @@
     '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00089">CAPS-2026-00089</a> · <a href="https://caps.onsiteseq.io/CAPS-2026-00090">CAPS-2026-00090</a></p>';
   /* ── 基于 Kaplan–Meier 曲线的伪个体数据 (CAPS-2026-00083) ── */
   ZH['/km-reconstruct/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_km_reconstruct.svg" alt="两条阶梯状 Kaplan–Meier 曲线、其中一条上的数字化点以及一行风险人数表" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>基于 Kaplan–Meier 曲线的伪个体数据</h1>' +
-    '<p style="font-size:1.2em;color:#555">根据已发表曲线和风险人数表重建（时间、事件）数据 — 在运行前固定的容差内与已发表值核对</p></div><hr>' +
-    '<h2>🧭 为什么需要</h2>' +
-    '<p>间接比较、MAIC、生存外推以及核查他人结论常常需要个体患者数据，而文献中只有 Kaplan–Meier 曲线和风险人数表。Guyot 2012 算法可据此重建伪个体数据。但数字化错误、组别标签互换或被“调整”的容差会悄无声息地产生一条“看似合理”的曲线。本胶囊将重建结果与已发表数字核对，在人工批准检查之前不发布数据。</p><hr>' +
-    '<h2>🧬 胶囊如何工作</h2>' +
-    '<ul><li><strong>📥 输入：</strong>由一名或两名数字化人员得到的曲线点（含明确的 (0; 1) 点）、风险人数表、带文中位置的已发表值（事件数、中位数、时间点生存率、带 CI 的 HR），以及分析计划：组别、随机化人数、刻度、时间单位和容差。</li>' +
-    '<li><strong>第一阶段 — 检查。</strong>Guyot 重建、Kaplan–Meier 曲线、中位数、Cox HR（Efron 结处理）。与已发表值核对：风险人数不少于 max(10; 10% n) 区间内的曲线、风险表、事件数、作为曲线上点 (m; 0.5) 的中位数、时间点生存率、HR。两名数字化人员的结果相互比较。HTML 报告叠加数字化曲线与重建曲线。不发布伪个体数据。</li>' +
-    '<li><strong>第二阶段 — lock</strong>，仅在与检查指纹绑定的人工批准之后：<code>pseudo_ipd.csv</code>（列：<code>subject_id</code>、<code>group</code>、<code>time</code>、<code>event</code>、<code>source</code>）、标记为“重建”的数据字典以及 <code>recon_lock</code>。</li>' +
-    '<li><strong>📤 输出：</strong>供 AI 智能体使用的 <code>summary.json</code>、逐项目标的 <code>fidelity.csv</code>，以及仅供研究使用（RUO）的报告。</li></ul>' +
-    '<p>数字化结果绝不会被悄悄修正：负时间、缺少 (0; 1) 点、曲线上升超过容差、风险表区间内没有点，或 n(0) 与随机化人数不符，都会停止运行。优先采用已发表的 HR 而非重建 HR：仅当未发表 HR 时才发布 ITC 行。</p><hr>' +
-    '<h2>🔁 如何验证</h2>' +
-    '<ul><li><strong>参照实现：</strong>在 53 条合成曲线中 53 条的伪个体数据与 IPDfromKM 0.1.10 完全一致，HR 与 R survival 一致（|Δ log HR| < 10⁻⁸）。唯一差异：舍入产生的 −1 事件被置零并标记，而不是悄悄保留。</li>' +
-    '<li><strong>已知真值的模拟</strong>，按运行前固定的方案进行（三个版本，全部结果保留）。第三版：每组 200 人及以上时，误阻断 0–4%，组别互换 100% 被发现，夸大的 HR 100% 被发现，被替换的中位数 98–100% 被发现。每组 60 人时门控会拒绝多达一半的正确重建，因此每组少于 200 人时带有 <code>SMALL_ARM_GATE_UNCONFIRMED</code> 标记。</li>' +
-    '<li><strong>已发表试验：</strong>Bonner 2006（NEJM，西妥昔单抗联合放疗，局部区域控制）。原始数字化被停止（负时间）；经过三项预先记录的修正后，HR 0.717 对比已发表的 0.68，中位数 14.8 和 25.4 个月对比 14.9 和 24.4 — 所有目标均在容差内。</li></ul><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    tbl(['平台', '可用状态'], [
-      ['<strong>OnSiteSeq Cockpit Edge</strong>', '🔴 不提供'],
-      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🔴 不提供'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00083">CAPS-2026-00083</a>']
-    ]) + '<hr>' +
-    '<h2>⚖️ 胶囊不做什么</h2>' +
-    '<p>不对图像进行数字化，也不读取 PDF — 曲线点和风险表由人准备。不将曲线延伸到最后一个数字化点之后。伪个体数据是重建结果而非患者数据：没有协变量，因此无法进行分层或校正分析。绝不以重建 HR 替代已发表 HR。仅供研究使用（RUO），不能替代对原始个体数据的分析。</p><hr>' +
-    '<h2>🔬 主要来源</h2>' +
-    '<ul><li>📄 <a href="https://doi.org/10.1186/1471-2288-12-9">Guyot P, Ades AE, Ouwens MJNM, Welton NJ. Enhanced secondary analysis of survival data: reconstructing the data from published Kaplan–Meier survival curves. BMC Med Res Methodol. 2012;12:9</a></li>' +
-    '<li>📄 <a href="https://doi.org/10.1186/s12874-021-01308-8">Liu N, Zhou Y, Lee JJ. IPDfromKM: reconstruct individual patient data from published Kaplan–Meier survival curves. BMC Med Res Methodol. 2021;21:111</a></li>' +
-    '<li>📄 <a href="https://doi.org/10.1056/NEJMoa053422">Bonner JA et al. Radiotherapy plus cetuximab for squamous-cell carcinoma of the head and neck. N Engl J Med. 2006;354:567–578</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00083">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
-    '<li>📄 <a href="/itc/">荟萃分析与间接比较 (ITC)</a> 与 <a href="/rct-extract/">随机试验数据提取</a> — 本栏目中的相邻胶囊</li></ul>';
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_km_reconstruct.svg" alt="基于 Kaplan–Meier 曲线的伪个体数据" style="max-height:120px;margin-bottom:1rem"><h1>基于 Kaplan–Meier 曲线的伪个体数据</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具使用 Guyot 方法，根据数字化 Kaplan–Meier 曲线和风险表重建伪个体数据，并与已发表曲线、中位数、事件数和 HR 核对。</p>' +
+    '<p>不负责图像数字化。审核和批准后生成锁，ITC 导出取决于所选配置。仅供科研使用（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00083">CAPS-2026-00083</a></p>';
   /* ── RWE-ATT 外部对照组 (CAPS-2026-00096) ── */
   ZH['/rwe-iptw/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_rwe.svg" alt="外部对照组,IPTW-ATT" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>与外部对照组的比较 (RWE-ATT)</h1>' +
-    '<p style="font-size:1.2em;color:#555">基于个体患者数据,比较单臂试验与真实世界治疗 — 在任何人看到结局之前先检查研究设计</p></div><hr>' +
-    '<h2>🧭 为什么需要</h2>' +
-    '<p>新药越来越多地依据单臂试验获批,并与外部对照组比较:即接受医生选择治疗的真实世界患者。Moreau 等人 (Adv Ther, 2024) 正是这样做的:在三类药物暴露的多发性骨髓瘤中,将 MajesTEC-1 的特立妥单抗与 LocoMMotion 和 MoMMent 队列进行比较。</p>' +
-    '<p>方法为逆概率处理加权 (IPTW),估计目标为 ATT:对外部对照重新加权,使其已测量的基线特征与治疗组相似。其弱点在于研究者的自由度:一旦看到结局,协变量、入选标准和权重截断都很容易被调整。胶囊封堵了这种自由度。</p><hr>' +
-    '<h2>🧬 胶囊如何工作</h2>' +
-    '<ul><li><strong>📥 输入:</strong><code>ipd.csv</code> — 每位患者一行(基线特征、入选标准、日期、缓解、PFS、OS、DOR),数据字典,以及可选的自定义分析计划。</li>' +
-    '<li><strong>第一阶段 — 设计。</strong>按方案入选、倾向评分、ATT 权重、对照组有效样本量、重叠与协变量平衡(加权前后的 SMD)。<strong>此阶段不比较结局,结局也不会出现在结果中</strong>;胶囊只检查其完整性。设计由人批准,而非由智能体批准。</li>' +
-    '<li><strong>第二阶段 — 结局</strong>,仅凭已批准设计的密钥:缓解率 (RR、OR)、加权 Kaplan–Meier 曲线、中位数、HR、比例风险检验。若批准后数据或计划发生变化,密钥不匹配,结局不会被计算。</li>' +
-    '<li><strong>📤 输出:</strong>供 AI 智能体使用的 <code>summary.json</code>(标志、需要人决定的问题、估计值)以及仅供研究使用 (RUO) 的 HTML 报告:倾向评分直方图、平衡图、生存曲线。结果中不含患者 ID。</li></ul><hr>' +
-    '<h2>🛑 胶囊何时停止</h2>' +
-    tbl(['情形', '标志'], [
-      ['只有已发表的汇总数据,没有个体患者数据', '<code>IPD_REQUIRED</code>'],
-      ['部分治疗患者在外部对照中没有相似患者', '<code>NO_OVERLAP</code>'],
-      ['单个对照患者承担超过总权重的 10%', '<code>EXTREME_WEIGHTS</code>'],
-      ['对照组有效样本量过小', '<code>ESS_TOO_LOW</code>'],
-      ['加权后仍有 |SMD| &gt; 0.2', '<code>BALANCE_NOT_ACHIEVED</code>'],
-      ['缺失数据、入选标准不明确、日期顺序错误', '<code>MISSINGNESS_HIGH</code>、<code>COHORT_DEFINITION_AMBIGUOUS</code>、<code>INDEX_DATE_INVALID</code>']
-    ]) +
-    '<p>警告不会停止分析,但会标记估计值。例如,对照组完全缓解仅有个别事件时,RR 超过 100 被报告为不稳定的估计,而不是测得的效应。</p><hr>' +
-    '<h2>🔁 可重复性</h2>' +
-    '<ul><li>方法已在已知真值的合成数据上验证:在比论文大 8 倍的数据集上,ATT 估计在对数尺度上的偏倚不超过 0.066,而未加权比较为 0.08–0.21。七个预埋问题各自触发相应标志。</li>' +
-    '<li>Moreau 等人 2024 年的方案配置连同已发表数值固定在胶囊中。提交原始个体试验数据时启用与已发表数值的比对;没有这些数据,胶囊会明确说明论文未被复现。</li>' +
-    '<li>镜像按摘要 (digest) 固定。离线重复运行得到逐字节相同的结果,包括在另一台机器上。</li>' +
-    '<li>当前版本为 0.1.1。在 0.1.0(CAPS-2026-00046)中,结局和患者 ID 会进入结果的内部目录;两个版本的计算相同,但在 0.1.0 中批准的设计需要重新批准。</li></ul><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    tbl(['平台', '可用状态'], [
-      ['<strong>OnSiteSeq Cockpit Edge</strong>', '🔴 不提供'],
-      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🔴 不提供'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00096">CAPS-2026-00096</a>']
-    ]) + '<hr>' +
-    '<h2>⚖️ 胶囊不能证明什么</h2>' +
-    '<p>加权只平衡已测量的特征。未测量的混杂、缓解评估的差异(试验独立委员会与真实世界委员会)以及观察期的差异依然存在。成功复现并不能使比较成为随机化比较。胶囊是仅供研究使用 (RUO) 的工具,不提供治疗建议。</p><hr>' +
-    '<h2>🔬 主要来源</h2>' +
-    '<ul><li>📄 <a href="https://doi.org/10.1007/s12325-023-02738-0">Moreau P et al. Comparative Effectiveness of Teclistamab Versus Real-World Physician\'s Choice of Therapy in LocoMMotion and MoMMent. Adv Ther. 2024;41(2):696–715</a></li>' +
-    '<li>📄 <a href="https://doi.org/10.1080/00273171.2011.568786">Austin PC. An Introduction to Propensity Score Methods for Reducing the Effects of Confounding in Observational Studies. Multivariate Behav Res. 2011</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00096">OnSiteSeq Caps 注册表中的胶囊卡片</a></li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_rwe.svg" alt="与外部对照组的比较 (RWE-ATT)" style="max-height:120px;margin-bottom:1rem"><h1>与外部对照组的比较 (RWE-ATT)</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具利用个体数据、倾向评分、ATT IPTW 权重、人群重叠、ESS 和协变量平衡，比较单臂研究与外部对照组，再计算预设结局。</p>' +
+    '<p>查看结局前由人批准设计。重叠不足、ESS 过低或失衡会停止分析。不构成治疗建议（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00096">CAPS-2026-00096</a></p>';
   /* ── HBV 乙型肝炎 ── */
   ZH['/hbv/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
@@ -10960,18 +9241,19 @@
     '<p>N50 不代表组装正确，完整度也不能证明某个基因不存在。仅用于细菌分离株和科学研究（RUO）。</p>' +
     '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00064">CAPS-2026-00064</a></p>';
   EN['/target-evidence/'] =
-    '<h1>Drug-target Evidence Matrix</h1><p>target.evidence 0.1.2 assembles manually curated claims for one target–disease pair with sources and context. Research use only.</p>' +
-    '<h2>Checks</h2><p>The capsule checks input structure, consistency of declared HGNC and MONDO IDs, file SHA-256 and selected upstream schemas and statuses. For PubMed records it checks that the stated PMID exists. Sources and claims are curated by a person; files from separate runs must be assembled manually. Summary checks do not bind a claim to an RNA-seq or enrichment table row.</p>' +
-    '<h2>Limits</h2><p>A hash verifies bytes against a supplied hash, not the authenticity or scientific accuracy of a source. Identifiers and ontology relations are not independently resolved. Expression and enrichment are associations, not proof of mechanism or causality. The capsule does not validate a target, prove drug efficacy or safety, or recommend treatment.</p>' +
-    '<h2>When the input is not accepted</h2><p>A refused input stays a <b>failed run</b>: nothing was analysed, and the platform must not show it as finished work. Since 0.1.2 the reason is written where the results are looked for — <code>summary.json</code> with <code>status: "invalid"</code>, the reason in <code>error</code> and a report in <code>archive/</code>; no <code>matrix.json</code>, because a refusal is not a partial analysis. Under 0.1.1 a refusal left nothing at all: the platform showed a failed run with an empty log, and the reason had to be read out of the capsule source. Two causes at once — the script wrote nothing, and Snakemake <b>removes the declared outputs of a failed job</b>, so the summary would not have survived even if written. <code>summary.json</code> is therefore no longer a declared output, and a missing or malformed <code>evidence.json</code> now reaches the script instead of breaking the DAG. A refusal says one thing only: the input did not pass the declared checks. <b>It says nothing about the target</b> — no result is not a negative result.</p>' +
-    '<h2>Availability and checks</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00133">CAPS-2026-00133</a>, 0.1.2, cloud-amd64: offline tests and Cloud runs passed; 0.1.1 (CAPS-2026-00082) superseded. No Edge or separate Desktop build. Thirty-nine tests, negative controls, Snakemake and a published EGFR example provide computational acceptance, not biological or clinical validation. Since 0.1.2 two deliberately wrong controls run end to end through Snakemake inside the finished image — an unsupported evidence category and a missing <code>evidence.json</code> must both leave a summary with the reason; on the 0.1.1 code both fail. In the cloud the very input on which 0.1.1 failed silently now returns its reason. Version 0.1.0 was superseded after a Cloud resource-configuration failure, which remains recorded.</p>';
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_target_evidence.svg" alt="Drug-target Evidence Matrix" style="max-height:120px;margin-bottom:1rem"><h1>Drug-target Evidence Matrix</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool checks a curated evidence matrix for a target–disease pair: identifiers, source integrity and contracts for PubMed, RNA-seq and functional-enrichment results.</p>' +
+    '<p>Hashes do not prove source or claim validity. Automatic target validation and treatment recommendations are not provided (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00133">CAPS-2026-00133</a></p>';
   ZH['/target-evidence/'] =
-    '<h1>药物靶点证据矩阵</h1><p>target.evidence 0.1.2 为一个靶点—疾病组合汇总人工整理的断言、来源与上下文。仅供研究。</p>' +
-    '<h2>检查范围</h2><p>胶囊检查输入结构、声明的 HGNC 和 MONDO ID 一致性、文件 SHA-256 以及部分上游结果的格式和状态；对 PubMed 记录检查指定 PMID 是否存在。来源和断言由人工整理；不同运行的文件须手动汇集。summary 检查不建立断言与 RNA-seq 或富集结果表中某一行的对应关系。</p>' +
-    '<h2>限制</h2><p>哈希仅比较文件字节与所提供的哈希，不证明来源真实或科学解释正确。不独立核实标识符及本体关系。差异表达和富集是关联，不证明机制或因果性。胶囊不验证靶点，不证明药物有效或安全，也不推荐治疗。</p>' +
-    '<h2>输入未被接受时</h2><p>拒绝输入仍是<b>失败的运行</b>：分析没有执行，平台不应把它显示为已完成的工作。自 0.1.2 起，原因写在查看结果的地方——<code>summary.json</code> 中 <code>status: "invalid"</code> 与 <code>error</code> 字段，并在 <code>archive/</code> 留下报告；不生成 <code>matrix.json</code>，因为拒绝不是部分分析。在 0.1.1 下拒绝什么也不留：平台显示失败运行、日志为空，原因只能从胶囊源码里读。原因有两处：脚本没有写，而 Snakemake 会<b>删除失败任务已声明的输出</b>，所以即便写了也保不住。因此 <code>summary.json</code> 不再作为规则的声明输出，缺失或损坏的 <code>evidence.json</code> 现在也会到达脚本，而不是中断 DAG。拒绝只说明一件事：输入未通过已声明的检查。<b>它对靶点本身什么也没说</b>——没有结果不是阴性结果。</p>' +
-    '<h2>可用性与检查</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00133">CAPS-2026-00133</a>，0.1.2，cloud-amd64：离线测试与云端运行已通过；0.1.1（CAPS-2026-00082）已被替代。Edge 和独立 Desktop 版本未发布。39 项测试、负向对照、Snakemake 及一项已发表的 EGFR 示例属于计算验收，不是生物学或临床验证。自 0.1.2 起，两项故意错误的对照在成品镜像中经 Snakemake 全程运行：不支持的证据类别与缺失的 <code>evidence.json</code> 都必须留下带原因的 summary；在 0.1.1 的代码上两项均失败。在云端，当初让 0.1.1 静默失败的那个输入现在会给出原因。0.1.0 因 Cloud 资源配置失败而被替代；失败记录保留。</p>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_target_evidence.svg" alt="药物靶点证据矩阵" style="max-height:120px;margin-bottom:1rem"><h1>药物靶点证据矩阵</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具检查靶点–疾病对的人工证据矩阵，包括标识符、来源完整性以及 PubMed、RNA-seq 和功能富集结果的数据契约。</p>' +
+    '<p>哈希不能证明来源或断言正确。不自动验证靶点，也不提供治疗建议（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00133">CAPS-2026-00133</a></p>';
   EN['/functional-enrichment/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_cloud.svg" alt="Functional enrichment: ORA and GSEA" style="max-height:120px;margin-bottom:1rem"><h1>Functional enrichment: ORA and GSEA</h1>' +
     '<p style="font-size:1.2em;opacity:.75">ORA and ranked GSEA with an explicit background</p></div><hr>' +
@@ -11109,21 +9391,21 @@
       'Главная': 'Home'
     },
     cards: {
-      'target-structure': ['A Declared Residue Position Against the Deposited Structure', 'A claim of the form \u00abmutation G12D in structure 7RPZ\u00bb checked against what the depositor recorded: a position is declared TOGETHER WITH ITS NUMBERING (polymer, author, reference) or the input is refused. In 7RPZ, THR 1 is followed by GLU 3 \u2014 a hole in the author numbering means no single offset exists, and a position recomputed by an offset would land on a different residue. The number of differences from the reference is a property of the choice of isoform, not of the structure: the same atoms of 7RPZ give 4 differences against the isoform the entry declares and 10 against the canonical sequence, and agreement at position 12 says nothing about it, because the isoforms are identical through position 150. Four verdicts instead of two: \u00abno such position in this numbering\u00bb and \u00abdeclared but not modelled\u00bb are different answers. The polymer-to-reference correspondence is the depositor\u2019s record, no alignment is computed, and the coordinates are not read at all. The depositor\u2019s claims about the reference go to pinned RefCheck: asked against isoform 2B, two claims of 8AZV itself do not hold, because its \u00abengineered mutations\u00bb R151G and E153D are the difference between isoforms 2A and 2B \u2014 a finding, not a failure. The verdicts and the list of differences are proved in Lean 4 and cross-checked against the proved core element by element. RUO. Capsule CAPS-2026-00130.'],
-      'docking-screen': ['A Docking Run under Its Declared Conventions (docking.screen)', 'A docking run on pinned, already prepared structures, reported under the conventions it was given rather than the ones a reader would supply. A docking result never reduces to a pose and a number: three things are settled before anyone looks at the coordinates, and not one of them is in them \u2014 which pose atom answers which crystal atom (a statement of chemistry: the two nitrogens of an amidine group are exchangeable), whether an atom exactly on the face of the search box counts as inside, and the precision at which two scores are called different. The benzamidine of PDB 3PTB redocked into its own receptor with AutoDock Vina 1.2.7 passes at the 2.0 A threshold under BOTH conventions (1.132 A with the atoms as written, 0.377 A under the declared exchange of the nitrogens), while at a 0.5 A threshold those two conventions give OPPOSITE verdicts on the same pose \u2014 so a pass is reported as PASS UNDER THE IDENTITY CORRESPONDENCE. The same run declines to name a best pose: modes 1 and 2 differ by 0.002 kcal/mol at a declared precision of 0.1, and indistinguishability at a declared precision is not transitive, so the best pose is a class of equals and not the first line of a file. Repeat runs are compared byte for byte, because a declared version and seed do not make a run reproducible. A site residue position is declared, not recomputed by an offset: on 3PTB the offset takes three values, and the entry\u2019s own alignment misses the current P00760 release by three positions, putting the catalytic histidine where a serine stands. The score is not an affinity, the pose is not a binding mode, and structure preparation is deliberately outside the capsule. The redocking verdict, the box containment and the class of best modes are proved in Lean 4 and re-derived by a binary built from the same definitions, integer for integer with no tolerance. RUO. Capsule CAPS-2026-00134.'],
-      'sar-explore': ['A Potency Series under Its Declared Conventions (sar.explore)', 'A pinned series of measured potency read under the conventions it was given rather than the ones a reader would supply. Three questions are answered and no more: which compound is more potent than which at the declared fold, how far a nearest-neighbour prediction falls from the measurement, and whether the split really keeps the test compounds away from the training ones. On 36 measured IC50 values for EGFR T790M from ChEMBL 37 only 14 compounds can score a model at all: 19 are training, 2 are censored, and one has TWO equally near training neighbours (both 59 bits of 75) which are themselves distinguishable two-fold \u2014 \u201cthe nearest neighbour\u201d is not a function of the data here. The model beats the structure-free baseline by strictly between 1.227x and 1.228x per compound against a declared two-fold assay resolution, five times less than what the assay itself resolves; hence needs_decision, not \u201cthe model is better\u201d. The scaffold split is not leak-free: the closest pair across it is 0.913, and splitting by rows puts a test compound at a similarity of 1.0 from a training one, where the model stops beating the baseline entirely. The main result is shown as a run rather than told: rewriting the two \u201c> 5000 nM\u201d values as \u201c= 5000 nM\u201d raises the mean fold error from 3.128x to 6.856x for the baseline and from 2.548x to 5.895x for the model, while the findings in the report become FEWER \u2014 nine against seven. The table that lies reads cleaner than the honest one. A mutation position is declared together with the offset to the reference numbering and the reason for that offset: T790M is position 766 in mature numbering, and a claim of \u201cT766M\u201d with no offset is refuted by the pinned RefCheck at exit 0, while the familiar mutant-residue check would have confirmed it \u2014 both are printed. The order of compounds, the tie between neighbours, the median and the products of folds are proved in Lean 4 (30 theorems, propext alone, 17 on no axiom; compounds are identified by index and never by name, because String equality in the language core pulls in Classical.choice) and re-derived by a binary built from the same definitions, integer for integer with no tolerance. IC50 is not an affinity and not activity in an organism. RUO. Capsule CAPS-2026-00137.'],
-      'adme-profile': ['Measured Stability in Liver Microsomes (adme.profile)', 'An analysis of MEASURED metabolic stability in liver microsomes by loss of parent compound: a one-phase log-linear model, the half-life and the apparent CLint = k/P. This is not an ADME prediction and not an extrapolation to humans. A t1/2 on its own does not say what happened in the tube, and three things are settled before anyone looks at the curve: which points entered the regression, whether the compound falls apart without the enzyme, and what counts as agreement between two independent runs. The shipped package puts numbers on this. The cases controlled and control_failure differ in the no-cofactor control ALONE: the same two runs (43.297 and 38.489 min at R2 0.99996 and 0.99997), the same geometric mean of 40.822 min, the same CLint of 0.03396 \u2014 but in the second one 69.88% of the compound goes away without cofactor, and the excellent fit says nothing whatever about metabolism. The capsule raises NON_ENZYMATIC_INSTABILITY and withdraws the criteria decision instead of printing the number. A single run yields a plausible 43.297 min and the flag INSUFFICIENT_INDEPENDENT_RUNS; runs 2.4-fold apart at a declared threshold of 2.0 give BETWEEN_RUN_DISCORDANCE; and failing the approved criteria comes back at exit 0, because that is a result of the analysis. The plan is approved BEFORE the results are read, a positive control cannot be the subject of the decision, predictions are refused at exit 2, below_lloq and missing stay gaps with no numbers substituted, and regression points are not picked by hand. The only real published series in the capsule is Table 9 of Acker 2013, and an independent recomputation over all its points DID NOT AGREE with the publication (15.78 against 13 min, 310.65 against \u201c> 60\u201d, 49.45 against 35; R2 0.249 for the second compound): the paper does not say which points entered the regression, and the discrepancy is kept rather than fitted away. An independent computation in base R repeats the normalisation and the regression without importing the capsule\u2019s engine. RUO. Capsule CAPS-2026-00135.'],
-      'tox-evidence': ['Counted Outcomes and What the Study Could Not See (tox.evidence)', 'Counted preclinical outcomes under DECLARED rules and with NO overall safety label: the field overall_safety_label is always null, and the reason stands beside it \u2014 one study, one species, one sex, at the doses tested, does not contain that statement. \u201cNot distinguished\u201d is a statement about the design of the study, not about the substance, and the capsule cannot print it apart from the detection floor: both quantities live in the same row. On the real numbers of NTP TR 578 (Ginkgo biloba extract, a two-year gavage study) the thyroid follicular cell adenoma in male rats, 2/50 \u2014 1/50 \u2014 3/49 \u2014 5/45, gives EXACTLY 129952493/736672313 at the top dose and does not separate from the control \u2014 yet the test would have called a difference only from EIGHT cases of forty-five: an incidence of up to 15.6% would have gone unseen. The control decides the verdict: the same five cases against the historical control of 6/299 are a signal even at 1%, which is why a historical control is accepted as context only and declaring it the control of comparison is refused at exit 2. The denominator decides the quantity: 5 of 45 examined at the site give 0.176405 while 5 of 50 animals in the group give 0.218016, and both databases, NTP and the Carcinogenic Potency Database, print real numbers. Background decides what is findable at all: against 31 of 50 the floor rises to forty cases of fifty, and a group of six could not have shown a difference at ANY outcome, \u201call of them fell ill\u201d included \u2014 a status of its own, nothing_this_study_could_see. Where the data do speak, the answer is not softened: the leukemia at 300 and 1000 mg/kg is a signal agreeing with NTP\u2019s own poly-3, and hepatoblastoma in male mice is a signal in every group. Survival imbalance is printed beside every answer because the rule makes no mortality adjustment: 38 of 50 against 16 of 45. The reference is pinned by SHA-256 together with the PDF, and every one of the 396 cells of the extraction was checked against the percentage NTP itself printed; two inconsistencies in the published report are kept as printed. The test, the detection floor, the monotonicity of p, the order of the series and the imbalance are proved in Lean 4 (36 theorems, 9 on no axiom at all; findings are identified by number and never by name) and re-derived by a binary built from the same definitions, integer for integer with no tolerance. Not a substitute for GLP toxicology; model predictions are not admitted at all. RUO. Capsule CAPS-2026-00143.'],
-      'clinical-design': ['Sample Size for a Continuous Endpoint (clinical.design.continuous)', 'Sample size for a two-arm continuous superiority design: \u201cwe need 64 per group\u201d is a consequence of four declared numbers, not a property of the disease. Power is evaluated exactly by the noncentral t, the normal approximation only seeds the search, and every printed number is independently checked against R power.t.test. The capsule prints the power achieved rather than the power declared: at n = 64 that is 0.8014595579, because a whole number of people cannot deliver exactly 0.80; the dropout adjustment rounds UP (64 / 0.9 = 71.1 to 72), since otherwise fewer than needed remain after dropout. The input is labelled as assumptions: measurement_kind must read design_assumption, a document declaring the same numbers as MEASUREMENTS is refused, and the 18 sensitivity scenarios form neither a distribution nor a confidence interval. If the smallest n under the declared assumptions exceeds the declared bound, NO number is printed: status not_estimable, flag MAX_SAMPLE_SIZE_EXCEEDED and exit 0 \u2014 the calculation ran, and under these assumptions there is no answer. The profile is one: two parallel arms, 1:1 allocation, a two-sided alpha. A binary endpoint is refused at exit 2 with the sibling capsule clinical.design.binary and its repository NAMED, and time-to-event is computed by neither \u2014 checked by a test and by a gate inside the image, not merely written down. Eight deliberately wrong inputs must give exit 2 and status invalid, repeats are byte-identical, 24 tests with none skipped. RUO; replaces neither protocol nor ethics nor regulatory approval. Capsule CAPS-2026-00144.'],
-      'clinical-design-binary': ['Sample Size for a Binary Endpoint (clinical.design.binary)', 'Sample size for a two-arm binary-endpoint superiority design under a DECLARED formula. One and the same declaration \u2014 45% against 65%, alpha 0.05, power 90% \u2014 gives 125, 128 or 131 per group depending on the formula variant (separate variances; pooled under the significance quantile; pooled under both), so a protocol that did not name the variant receives not a number but the status not_determined_by_the_declaration at exit 0. Of 15 published calculations 11 reproduce \u2014 but under THREE different formulas, which is to say no single formula exists in the literature; four (immunonutrition, lymbr, ticagrelor-end, uti-nudge) reproduce under none, and that is left standing. All arithmetic is in exact integers, with no floating point: quantiles are taken from a pinned table as a PAIR of bounds and the number is named only if both agree, the exactness of the root is printed explicitly (for pooled on this example it is NOT exact), and dropout is shown under both declared rules \u2014 151 and 148 where the published trial enrolled 150, matching neither. That n is the smallest integer is proved in Lean 4 (the DesignCore kernel, 35 facts, EVERY one on no axiom at all): the kernel checks the bound it is handed through three questions \u2014 is n sufficient, is n-1 insufficient, did n+1 turn out sufficient but not minimal; a disagreement with the kernel, or an inability to consult it, gives exit 3 and no quantities. Fifteen input stops are refused at exit 2, each naming itself: a proportion declared as observed in THIS SAME trial is refused (that is a retelling of the p-value), and a continuous endpoint is refused with the address of the sibling capsule clinical.design.continuous. No verdict that the power is adequate is issued at all, and the reason is printed. RUO. Capsule CAPS-2026-00145.'],
-      'mechanism-chain': ['A Mechanistic Claim, Link by Link', 'A mechanistic claim appraised link by link rather than whole: a chain is no stronger than its weakest link, necessity and sufficiency are incomparable, and a mixture of them supports association only. A separate loop profile decides the sign by the parity of inhibiting steps and demands evidence of amplification in its own right. A chain can also be held to the campaign protocol review.plan locked before any evidence was read: any disagreement refuses the input. A link is not shown both ways by two different systems: a removal in human cells and a supply in a mouse carry association, not the top label. The algebra is proved in Lean 4 and the engine is cross-checked against the proved core. Capsule CAPS-2026-00132.'],
+      'target-structure': ['A Declared Residue Position Against the Deposited Structure', "The tool checks a declared residue in a deposited PDB entry using the chain, reference sequence and isoform. It distinguishes polymer, author and reference-sequence numbering. RUO. CAPS-2026-00130."],
+      'docking-screen': ['A Docking Run under Its Declared Conventions (docking.screen)', "The tool runs repeated docking calculations on pinned, prepared structures. It reports poses, scores, redocking controls and reproducibility under the declared settings. RUO. CAPS-2026-00134."],
+      'sar-explore': ['A Potency Series under Its Declared Conventions (sar.explore)', "The tool analyses a measured potency series: compound comparisons, nearest-neighbour prediction error and scaffold-split checks. Fold, censoring and split conventions are declared in advance. RUO. CAPS-2026-00137."],
+      'adme-profile': ['Measured Stability in Liver Microsomes (adme.profile)', "The tool assesses metabolic stability from parent-compound depletion in liver microsomes. Independent runs receive separate log-linear fits and half-life and apparent CLint estimates. RUO. CAPS-2026-00135."],
+      'tox-evidence': ['Counted Outcomes and What the Study Could Not See (tox.evidence)', "The tool analyses counted preclinical outcomes by dose group: incidence, an exact comparison with the concurrent control and the smallest number of cases the study could detect. RUO. CAPS-2026-00143."],
+      'clinical-design': ['Sample Size for a Continuous Endpoint (clinical.design.continuous)', "The tool calculates sample size for two-arm superiority with a continuous outcome using the exact noncentral t distribution. It reports achieved power, dropout adjustment and sensitivity analyses. RUO. CAPS-2026-00144."],
+      'clinical-design-binary': ['Sample Size for a Binary Endpoint (clinical.design.binary)', "The tool calculates sample size for two-arm superiority with a binary outcome under an explicitly declared formula. Integer arithmetic is used and DesignCore confirms the smallest n. RUO. CAPS-2026-00145."],
+      'mechanism-chain': ['A Mechanistic Claim, Link by Link', "The tool appraises a mechanistic claim link by link and system by system. It tracks the weakest link, separates necessity from sufficiency and assesses loop direction and amplification evidence separately. RUO. CAPS-2026-00132."],
       'compound-standardize': ["Chemical structure identity and normalization", "The tool normalizes chemical structures under declared RDKit and InChI rules for salts, charge, tautomers and stereochemistry. It returns a standard structure, InChIKey and exact mass. RUO. CAPS-2026-00094."],
-      'he-costeffect': ['Cost-Effectiveness of Competing Strategies', 'Total costs and effects of strategies in a cohort state-transition model, the frontier of undominated options, and an ICER only where the move is a genuine trade-off. The cycle and discounting conventions are declared, not inferred: on one reference, eight plausible combinations give ICERs from 6,134 to 6,640. The willingness-to-pay threshold is the human\'s to declare; without it net benefit is not computed. The comparison arithmetic is proved in Lean 4. Capsule CAPS-2026-00097.'],
-      'trial-estimand': ['The Treatment Effect under a Declared Estimand (trial.estimand)', 'A difference of proportions in a clinical trial under an ICH E9(R1) estimand: the population, the variable, the strategy for each intercurrent event, the summary measure and the threshold are DECLARED, not inferred. On the 1948 streptomycin trial the same 107 patients reach opposite verdicts under two strategies for death \u2014 1041/2860 reaches a threshold of one third, 577/1938 does not \u2014 which is why the alternative strategy is always printed beside the declared one. Where an outcome is unobserved there is no point estimate: bounds and a tipping point come instead. The arithmetic is proved in Lean 4 and checked integer for integer with no tolerance. Capsule CAPS-2026-00102.'],
-      'pkpd-exposure-response': ['Exposure and Outcome under Declared Stratum Boundaries (pkpd.exposure_response)', 'The relation between a declared exposure measure and a binary outcome across strata whose boundaries are DECLARED, not inferred: the measure, the units, the boundaries, WHERE THE BOUNDARY CAME FROM, the rule for a subject sitting exactly on one, the direction and the threshold arrive in the document or the input is refused. The reference cohort of 104 liver transplant recipients on voriconazole shows the therapeutic window in plain sight: mortality FALLS as the trough rises (odds ratio 768/132) while hepatotoxicity RISES (760/56) \u2014 in one cohort, so a single \u00abhigher is better\u00bb reading is wrong for one of the two outcomes. A boundary chosen by searching these same data is refused by name: on those patients the best of four candidates inflates the effect half again, 798/1975 against 636/2380. The tie rule is printed both ways: the mortality strata are \u00ab<1.3\u00bb and the hepatotoxicity strata \u00ab\u22645.3\u00bb \u2014 one study, two conventions. No curve is fitted. The arithmetic is proved in Lean 4 and checked integer for integer on the unreduced pair, with no tolerance. Association, not causation. Capsule CAPS-2026-00105.'],
-      'pk-bioequivalence': ['Average Bioequivalence (pk.bioequivalence)', 'The geometric mean ratio, the 90% confidence interval and the bioequivalence conclusion under a DECLARED model. In one published study two models over the same 91 observations give opposite conclusions, and both pass the one-sided test — which is why the model is declared and a one-sided conclusion is never reported as equivalence. Estimability of the difference is settled by refutation: instead of \u00abdoes not differ from zero\u00bb a null-space vector of the design is exhibited. The conclusion arithmetic and the estimability criterion are proved in Lean 4. Capsule CAPS-2026-00099.'],
-      'pk-nca': ['Non-Compartmental Pharmacokinetic Analysis', 'AUC, Cmax, Tmax, half-life, clearance and volume of distribution from a concentration-time curve after a single oral dose. The units, the rule for values below the limit of quantification and the rule for the terminal window are declared, not inferred: comparing numbers computed under different rules is invalid. The exact arithmetic is proved in Lean 4, and the implementation is checked against the proved core on every run. Capsule CAPS-2026-00093.'],
-      'target-evidence': ['Drug-target Evidence Matrix', 'Manually curated evidence for one target–disease pair: input structure, IDs, source hashes and limited upstream contract checks. Does not establish source authenticity, claim accuracy, target validation or drug efficacy. A refused input stays a failed run, but the reason is in summary.json, not only in the log. Research use only. Capsule CAPS-2026-00133.'],
+      'he-costeffect': ['Cost-Effectiveness of Competing Strategies', "The Markov cohort model compares strategies by costs and effects with declared cycles, discounting and half-cycle correction. It removes dominated strategies and reports incremental pairs and ICERs. RUO. CAPS-2026-00097."],
+      'trial-estimand': ['The Treatment Effect under a Declared Estimand (trial.estimand)', "The tool estimates treatment effect under a declared ICH E9(R1) estimand: population, variable, intercurrent-event strategies, summary measure and relevance threshold. RUO. CAPS-2026-00102."],
+      'pkpd-exposure-response': ['Exposure and Outcome under Declared Stratum Boundaries (pkpd.exposure_response)', "The tool analyses the relation between a declared exposure measure and a binary outcome using prespecified strata. It records units, boundary provenance and the rule for values exactly on a boundary. RUO. CAPS-2026-00105."],
+      'pk-bioequivalence': ['Average Bioequivalence (pk.bioequivalence)', "The tool assesses average bioequivalence using a declared log-linear model. It calculates the geometric-mean ratio and 90% confidence interval for comparison with the acceptance range. RUO. CAPS-2026-00099."],
+      'pk-nca': ['Non-Compartmental Pharmacokinetic Analysis', "Non-compartmental analysis calculates AUC, terminal phase, half-life and related parameters from concentration–time data. Unit, BLQ and terminal-window rules are declared in advance. RUO. CAPS-2026-00093."],
+      'target-evidence': ['Drug-target Evidence Matrix', "The tool checks a curated evidence matrix for a target–disease pair: identifiers, source integrity and contracts for PubMed, RNA-seq and functional-enrichment results. RUO. CAPS-2026-00133."],
       'taxa-screen': ["Taxonomic screening and mixture signals", "The tool classifies FASTQ or FASTA with Kraken2 and the pinned PlusPFP-8 database. It reports the expected taxon, other supported taxa, human reads, unclassified fraction and mixture signals. RUO. CAPS-2026-00053."],
       'longreads-qc': ["Long-read quality control", "The tool compares long reads before and after chopper filtering: read and base counts, lengths, N50 and nominal quality. NanoPlot generates the plots. RUO. CAPS-2026-00068."],
       'assembly-audit': ["Bacterial assembly audit", "The tool audits a bacterial FASTA assembly: fragmentation, QUAST metrics, completeness and model-based contamination with CheckM2. Read support is assessed when reads are supplied. RUO. CAPS-2026-00064."],
@@ -11142,17 +9424,17 @@
       'cloud':        ['OnSiteSeq Cloud', 'Cockpit version for cloud providers. Available at cloud.onsiteseq.io. x86 architecture.'],
       'hiv':          ['HIV-1 Drug Resistance', 'A domestic alternative to foreign bioinformatics services.'],
       'tuberculosis': ['Tuberculosis Drug Resistance', 'A domestic alternative to foreign bioinformatics services.'],
-      'rct-extract': ['Verifiable RCT Data Extraction', 'Two extractors, sources and human consensus: CI/HR/events/n/multiarm/duplicates, extract_lock and direct ITC 0.3.0 export plus RoB 2 result map. No automatic PDF parsing. Capsule CAPS-2026-00078.'],
-      'rob2': ['RoB 2 — Risk of Bias in Randomized Trials', 'Result-specific RoB 2: two assessors, evidence-backed answers, IRPG algorithm, weighted kappa, consensus and rob_lock. Explicit ITC 0.3.0 crosswalk. No automatic answers or GRADE. Capsule CAPS-2026-00077.'],
-      'maic': ['Matching-Adjusted Indirect Comparison (maic)', 'Your own drug with patient data against another one known only from a publication. Patients are weighted to match the published characteristics, a human approves the design before outcomes, and the capsule refuses if the populations do not overlap. The result holds for the population of the other study. Capsule CAPS-2026-00100.'],
-      'evidence-grade': ['Certainty of Evidence, Core GRADE (evidence.grade)', 'How far a meta-analysis of randomized trials can be trusted for each outcome. Thresholds are fixed before the results, the capsule recomputes the estimate from rob2 and itc and shows what follows from the Core GRADE 2025 rules, and two raters set the level. No recommendations. Capsule CAPS-2026-00098.'],
-      'review-screen': ['Dual Screening and the PRISMA Flow Diagram (review.screen)', 'Publication selection for a systematic review: two reviewers decide, reasons for exclusion come from the protocol, agreement is measured with Cohen\'s kappa, and a human resolves disagreements. The PRISMA 2020 flow diagram is built from the decisions. The capsule does not select papers itself. Capsule CAPS-2026-00095.'],
-      'pubmed-search': ['PubMed Search and Reproducible Snapshot', 'NCBI ESearch history and complete paginated EFetch: PMID/CSV/records, raw JSON/XML with SHA-256 and verified offline replay. Use a custom query or an approved review.plan. No screening or guarantee of clinical search completeness. Capsule CAPS-2026-00079.'],
-      'review-plan': ['Review and Campaign Protocol (review.plan)', 'Two profiles: an intervention review (PICO/PICOS, eligibility, outcomes, PubMed) and a mechanism campaign (claim, route, per-link direction, admissible evidence, refutation criterion). Structural checks, then human approval and a hash-bound lock, so changes after approval are detected. Literature search, clinical correctness and the verdict on a causal chain are not automated. Capsule CAPS-2026-00126.'],
-      'rwe-iptw':     ['Comparison with an External Control Arm (RWE-ATT)', 'A single-arm trial versus real-world therapy on individual patient data: IPTW-ATT, stop flags for the AI agent, outcomes only after a human approves the design. Moreau et al. 2024 profile (teclistamab). Capsule CAPS-2026-00096.'],
-      'itc':          ['Meta-Analysis and Indirect Comparisons (ITC)', 'Evidence synthesis for HTA with human-approved data, verified rob_lock + crosswalk and low_rob_only sensitivity analysis. Capsule CAPS-2026-00076.'],
-      'diagnostic-accuracy': ['Diagnostic Test Accuracy Meta-Analysis', '2×2 tables from several studies → pooled sensitivity and specificity (Reitsma model), HSROC, prediction regions, LR and DOR. The plan comes before computation, different thresholds are never pooled, PPV only from a prevalence set in the plan. Capsule CAPS-2026-00080.'],
-      'km-reconstruct': ['Pseudo-IPD from Kaplan–Meier Curves (km.reconstruct)', 'A published KM curve and risk table → pseudo individual data (Guyot 2012), checked against published medians, events, landmark survival and HR within tolerances from the plan. Data only after human approval; images are not digitized. Capsule CAPS-2026-00083.'],
+      'rct-extract': ['Verifiable RCT Data Extraction', "The tool compares two independent extractions of RCT results and checks confidence intervals, HRs, events, group sizes and multi-arm studies. Human consensus produces ITC files and a result map. RUO. CAPS-2026-00078."],
+      'rob2': ['RoB 2 — Risk of Bias in Randomized Trials', "The tool applies the RoB 2 algorithm to two experts’ answers for individually randomized parallel RCTs. It reports domains, agreement, weighted kappa and the result after human consensus. RUO. CAPS-2026-00077."],
+      'maic': ['Matching-Adjusted Indirect Comparison (maic)', "MAIC weights individual patient data to match a published comparator population for indirect comparison. It supports anchored and unanchored designs and checks overlap and effective sample size. RUO. CAPS-2026-00100."],
+      'evidence-grade': ['Certainty of Evidence, Core GRADE (evidence.grade)', "The tool assesses certainty of evidence with Core GRADE using pinned ITC and RoB 2 results. It covers five reasons for rating down and checks two experts’ judgments against prespecified rules. RUO. CAPS-2026-00098."],
+      'review-screen': ['Dual Screening and the PRISMA Flow Diagram (review.screen)', "The tool records two reviewers’ decisions for systematic-review publications, exclusion reasons and human consensus. It calculates Cohen’s kappa and builds a PRISMA 2020 flow diagram from the decisions. RUO. CAPS-2026-00095."],
+      'pubmed-search': ['PubMed Search and Reproducible Snapshot', "The tool runs PubMed ESearch with history and complete paginated EFetch. It saves PMIDs, CSV, raw XML/JSON and SHA-256 hashes for offline replay of the snapshot. RUO. CAPS-2026-00079."],
+      'review-plan': ['Review and Campaign Protocol (review.plan)', "The tool checks a systematic-review protocol with PICO/PICOS and a PubMed strategy, or a mechanism campaign with a route and refutation criterion. Human approval creates a hash-bound lock. RUO. CAPS-2026-00126."],
+      'rwe-iptw':     ['Comparison with an External Control Arm (RWE-ATT)', "The tool compares a single-arm study with an external control group using individual data, propensity scores, ATT IPTW weights, overlap, ESS and covariate balance before calculating prespecified outcomes. RUO. CAPS-2026-00096."],
+      'itc':          ['Meta-Analysis and Indirect Comparisons (ITC)', "The tool performs pairwise meta-analysis, Bucher indirect comparison and network meta-analysis using published aggregates. It checks sources, duplicates, HR direction, network connectivity and consistency. RUO. CAPS-2026-00076."],
+      'diagnostic-accuracy': ['Diagnostic Test Accuracy Meta-Analysis', "The tool combines 2×2 tables from studies of one diagnostic test in a bivariate model. It reports pooled sensitivity and specificity or HSROC, prediction intervals, likelihood ratios and DOR. RUO. CAPS-2026-00080."],
+      'km-reconstruct': ['Pseudo-IPD from Kaplan–Meier Curves (km.reconstruct)', "The tool reconstructs pseudo-individual data from a digitized Kaplan–Meier curve and risk table using the Guyot method. It checks the curve, medians, events and HR against published values. RUO. CAPS-2026-00083."],
       'hpv':          ['Human Papillomavirus (HPV)', 'High-risk HPV genotyping, host-genome integration status and methylation triage for cervical cancer prevention — from the root cause to the key element of prevention'],
       'cdifficile':   ['C. difficile (Clostridia)', 'Drug resistance and toxigenicity determination of Clostridioides difficile — causative agent of antibiotic-associated colitis. In the cloud, per isolate — capsule CAPS-2026-00026, toxinotype not covered.'],
       'perfringens':  ['Gas Gangrene (C. perfringens)', 'Engine A 0.6.0: nanopore reads or a ready FASTA assembly, species by ANI, MLST and AMR. Toxinotype A–G requires reads; otherwise NO-CALL. Cloud capsule CAPS-2026-00066; RUO, gene absence not proven.'],
@@ -11278,32 +9560,32 @@
       'plasmodium': ['疟疾', '恶性疟原虫 (P. falciparum) 耐药谱（青蒿素及 ACT 联合疗法中的配套药物）、物种鉴定和 hrp2/hrp3 缺失检测 — 输入性病例核验'],
       'influenza': ['流感', '亚型鉴定、基因组节段重配（抗原转变）及抗病毒药物耐药性 — 流感毒株监测'],
       'sarscov2': ['新型冠状病毒 SARS-CoV-2', '变异株(亚型)鉴定与抗病毒药物耐药性检测'],
-      'rct-extract': ['可验证的随机试验数据提取', '两名提取者、来源和人工共识：CI/HR/events/n/multiarm/重复人群、extract_lock、直接 ITC 0.3.0 导出及 RoB 2 结果映射。不自动解析 PDF。胶囊 CAPS-2026-00078。'],
-      'rob2': ['RoB 2：随机试验偏倚风险', '按具体结果评估 RoB 2：两名评估者、带证据的回答、IRPG 算法、加权 kappa、共识和 rob_lock。与 ITC 0.3.0 明确映射。不自动回答，不评估 GRADE。胶囊 CAPS-2026-00077。'],
-      'maic': ['匹配调整间接比较 (maic)', '自己的药物有患者数据，另一种药物只有论文。对患者加权，使其与已发表的特征一致；设计在查看结局之前由人批准；如果人群不重叠，胶囊拒绝计算。结论只适用于对方研究的人群。胶囊 CAPS-2026-00100。'],
-      'evidence-grade': ['证据确定性 Core GRADE (evidence.grade)', '随机试验荟萃分析的每个结局有多可信。阈值在得到结果之前固定；胶囊根据 rob2 和 itc 重新计算估计值，并显示按 Core GRADE 2025 规则应得出什么；等级由两位评价者确定。不给出推荐意见。胶囊 CAPS-2026-00098。'],
-      'review-screen': ['双人筛选与 PRISMA 流程图 (review.screen)', '系统综述的文献筛选：由两位评审者决定，排除理由取自方案，用 Cohen kappa 衡量一致性，分歧由人解决。PRISMA 2020 流程图由这些决定生成。胶囊本身不筛选文献。胶囊 CAPS-2026-00095。'],
-      'pubmed-search': ['PubMed 检索与可复现快照', 'NCBI ESearch 历史记录和完整分页 EFetch：PMID/CSV/records、带 SHA-256 的原始 JSON/XML 以及可验证的离线 replay。支持自定义检索式或已批准的 review.plan。不执行筛选，也不保证临床检索完整性。胶囊 CAPS-2026-00079。'],
-      'review-plan': ['综述与机制方案 (review.plan)', '两种模式：干预综述（PICO/PICOS、纳入排除标准、结局、PubMed）与机制研究计划（论断、路径、每条连边的方向、可接受的证据、反驳标准）。先进行结构检查，再由人工批准并生成哈希绑定锁，因此批准后的更改可被发现。不自动执行文献检索，不自动核验临床正确性，也不对因果链作出裁决。胶囊 CAPS-2026-00126。'],
-      'rwe-iptw': ['与外部对照组的比较 (RWE-ATT)', '基于个体患者数据比较单臂试验与真实世界治疗:IPTW-ATT、供 AI 智能体使用的停止标志,结局仅在人批准设计后计算。Moreau 等人 2024 年方案配置(特立妥单抗)。胶囊 CAPS-2026-00096。'],
-      'itc': ['荟萃分析与间接比较 (ITC)', '用于卫生技术评估的证据综合：人工批准数据、可验证的 rob_lock + 交叉映射和 low_rob_only 敏感性分析。胶囊 CAPS-2026-00076。'],
-      'target-structure': ['所声明的残基位置与已存入结构的核对', '\u00ab结构 7RPZ 中的 G12D 突变\u00bb一类主张，与存入者自己记载的内容逐一核对：位置必须连同编号体系一并声明（聚合物、作者、参考序列），否则输入即被拒绝。在 7RPZ 中，THR 1 之后直接是 GLU 3——作者编号中的空缺意味着根本不存在单一偏移量，用偏移量换算出的位置会落到另一个残基上。与参考序列之间的差异数目是异构体选择的属性，而非结构的属性：7RPZ 同样的原子，对照记录自身所声明的异构体为 4 处差异，对照标准型则为 10 处，而第 12 位的一致对此毫无说明力，因为两个异构体在第 150 位及以前完全相同。四种结论而非两种：\u00ab该编号体系中不存在这个位置\u00bb与\u00ab已声明但未建模\u00bb是不同的回答。聚合物与参考序列的对应关系取自存入者的记载，不做序列比对，坐标根本不被读取。存入者关于参考序列的主张被送往锁定版本的 RefCheck：若以异构体 2B 去询问，8AZV 自身的两条主张并不成立，因为它所称的\u00ab工程化突变\u00bbR151G 与 E153D 其实是异构体 2A 与 2B 之间的差异——这是发现，而不是故障。结论与差异清单已在 Lean 4 中证明，并与已证明的内核逐元素核对。仅供研究使用。胶囊 CAPS-2026-00130。'],
-      'docking-screen': ['在所声明的约定之下运行的对接 (docking.screen)', '在锁定且已准备好的结构上运行对接，并在它所获得的约定之下报告，而不是在读者自行补上的约定之下报告。对接结果从不只是一个构象加一个数字：有三件事在任何人看坐标之前就已定下，而它们没有一个写在坐标里——构象中的哪个原子对应晶体中的哪个原子（这是化学上的主张：脒基的两个氮原子可以互换）、恰好落在搜索盒面上的原子算不算在盒内，以及两个打分在多大精度下才算不同。PDB 3PTB 的脒基苯用 AutoDock Vina 1.2.7 重新对接回它自己的受体：在 2.0 Å 阈值下，两种约定都通过（原子按文件所写为 1.132 Å，按所声明的氮原子互换为 0.377 Å）；而在 0.5 Å 阈值下，这两种约定对同一个构象给出\u00ab相反\u00bb的结论——因此通过被报告为\u00ab在恒等对应之下通过\u00bb。同一次运行拒绝指出最佳构象：模式 1 与模式 2 相差 0.002 kcal/mol，而所声明的精度是 0.1，且在所声明精度下的不可区分性不具传递性，所以最佳构象是一个等价类，而不是文件的第一行。重复运行逐字节比较，因为声明了版本与种子并不等于可重复。位点残基的位置是被声明的，而不是用偏移量算出来的：在 3PTB 上偏移量取三个不同的值，而该记录自身的比对与 P00760 的现行版本相差三个位置，使催化组氨酸落到丝氨酸所在之处。打分不是亲和力，构象不是结合方式，结构的准备工作被刻意置于胶囊之外。重对接结论、搜索盒的包含关系以及最佳模式的等价类已在 Lean 4 中证明，并由同一批定义构建的二进制程序逐个整数、零容差地重新推导。仅供研究使用。胶囊 CAPS-2026-00134。'],
-      'sar-explore': ['在所声明的约定之下阅读的活性序列 (sar.explore)', '一组被锁定的已测活性序列，在它所获得的约定之下阅读，而不是在读者自行补上的约定之下阅读。它只回答三个问题，不多一个：在所声明的倍数之下谁比谁更有活性、最近邻预测离测量值有多远，以及划分是否真的把测试化合物挡在训练化合物之外。在来自 ChEMBL 37 的 36 个针对 EGFR T790M 的已测 IC50 上，根本只有 14 个化合物能够为模型评分：19 个属训练集，2 个被删失，还有一个拥有\u00ab两个\u00bb同样接近的训练近邻（都是 75 位中的 59 位），而这两者彼此相差两倍、是可区分的——在这里，\u00ab最近邻\u00bb并不是数据的函数。在所声明的两倍实验分辨率之下，模型对不依赖结构的基线的优势严格介于每个化合物 1.227 倍与 1.228 倍之间，比实验本身所能分辨的还小五倍；因此状态是 needs_decision，而不是\u00ab模型更好\u00bb。按骨架的划分并非没有泄漏：跨越它的最近一对为 0.913；若改为按行划分，一个测试化合物与训练化合物的相似度达到 1.0，而那时模型根本胜不过基线。最重要的结果是以一次运行、而非一段文字呈现的：把两个\u00ab> 5000 nM\u00bb改写为\u00ab= 5000 nM\u00bb之后，基线的平均倍数误差从 3.128 倍升到 6.856 倍，模型从 2.548 倍升到 5.895 倍，而报告中的发现反而\u00ab更少\u00bb——九项对七项。说谎的表格读起来比诚实的表格更干净。突变位置要连同到参考编号的偏移量及该偏移量的理由一起声明：T790M 在成熟蛋白编号中是第 766 位，而声明\u00abT766M\u00bb却不给偏移量，会被锁定的 RefCheck 以退出码 0 驳回，但人们习以为常的突变型残基检查反而会确认它——两者都会印出。化合物的次序、近邻之间的平局、中位数与倍数乘积已在 Lean 4 中证明（30 条定理，只依赖 propext，其中 17 条不依赖任何公理；化合物以序号而非名称标识，因为语言内核中的字符串相等会带进 Classical.choice），并由同一批定义构建的二进制程序逐个整数、零容差地重新推导。IC50 不是亲和力，也不是体内活性。仅供研究使用。胶囊 CAPS-2026-00137。'],
-      'adme-profile': ['肝微粒体中已测定的稳定性 (adme.profile)', '对肝微粒体中\u00ab已测定\u00bb的代谢稳定性按母体化合物消除所作的分析：单相对数线性模型、半衰期与表观 CLint = k/P。这不是 ADME 预测，也不是向人类的外推。t1/2 这个数字本身并不说明试管里发生了什么，而有三件事在任何人看曲线之前就已定下：哪些时间点进入了回归、化合物在没有酶时是否分解，以及两次独立运行相差多少才算一致。随附的样例包用数字说明了这一点：controlled 与 control_failure 两个案例\u00ab仅仅\u00bb在不含辅因子的对照上不同——同样的两次运行（43.297 与 38.489 分钟，R2 为 0.99996 与 0.99997）、同样的几何平均 40.822 分钟、同样的 CLint 0.03396——但在后者中，不含辅因子时有 69.88% 的化合物消失，而那极好的拟合关于代谢什么也没说。胶囊会给出 NON_ENZYMATIC_INSTABILITY 并撤回按标准作出的判定，而不是把数字印出来。单次运行给出看似合理的 43.297 分钟与标记 INSUFFICIENT_INDEPENDENT_RUNS；运行间相差 2.4 倍而所声明的阈值为 2.0，则给出 BETWEEN_RUN_DISCORDANCE；未达到既定标准以退出码 0 返回，因为那是分析的结果。方案在读取结果\u00ab之前\u00bb就已获批，阳性对照不能同时是判定对象，预测值以退出码 2 被拒，below_lloq 与 missing 仍是缺失、不以数字顶替，回归点也不靠人工挑选。胶囊中唯一真实的已发表序列是 Acker 2013 的表 9，而按其全部时间点所作的独立重算与论文\u00ab并不一致\u00bb（15.78 对 13 分钟、310.65 对\u00ab> 60\u00bb、49.45 对 35；第二个化合物的 R2 为 0.249）：论文没有说明哪些点进入了回归，因此这一分歧被保留，而不是被凑合掉。用 base R 所作的独立计算在完全不导入胶囊引擎的情况下重做了归一化与回归。仅供研究使用。胶囊 CAPS-2026-00135。'],
-      'tox-evidence': ['已计数的结局，以及这项实验看不见的东西 (tox.evidence)', '在\u00ab所声明\u00bb的规则之下阅读已计数的临床前结局，并且\u00ab不给\u00bb总体安全性结论：字段 overall_safety_label 永远是 null，其旁边印着原因——一项研究、一个物种、一种性别、所试过的那些剂量，并不包含那样的论断。\u00ab未见差异\u00bb是关于实验设计的陈述，而不是关于这种物质的陈述，因此胶囊不会把它与检出下限分开印出：两个数值处在同一行。在 NTP TR 578（银杏提取物，为期两年的灌胃研究）的真实数字上，雄性大鼠甲状腺滤泡细胞腺瘤 2/50 — 1/50 — 3/49 — 5/45 在最高剂量处给出的是\u00ab恰好\u00bb 129952493/736672313，与对照不可区分；然而该检验要从四十五例中的\u00ab八例\u00bb起才会称之为差异：高达 15.6% 的发病率本会被漏掉。对照决定判定：同样这五例，若对照换成历史对照 6/299，即便在 1% 下也是信号——因此历史对照只被当作背景信息接受，把它声明为比较用的对照会以退出码 2 被拒。分母决定数值：该部位受检的 45 例中 5 例给出 0.176405，而组内 50 只动物中 5 例给出 0.218016，NTP 与 Carcinogenic Potency Database 两个数据库印的都是真实数字。背景发生率决定究竟能发现什么：在 50 例中 31 例的背景下，下限升到五十例中的四十例；而一组六只动物在\u00ab任何\u00bb结果下都显示不出差异，包括\u00ab全部都病了\u00bb——这是一个独立的状态 nothing_this_study_could_see。在数据确有所言之处，回答不会被软化：300 与 1000 mg/kg 的白血病是信号，与 NTP 自己的 poly-3 一致；雄性小鼠的肝母细胞瘤在每一组都是信号。每个回答旁边都印着生存率的失衡，因为该规则不作死亡率校正：50 只中 38 只对 45 只中 16 只。参考资料连同 PDF 一起按 SHA-256 锁定，抽取表 396 个单元格中的每一个都与 NTP 自己印出的百分比核对过；已发表报告中的两处不一致按原样保留。检验、检出下限、p 的单调性、序列次序与失衡均已在 Lean 4 中证明（36 条定理，其中 9 条不依赖任何公理；发现以序号而非名称标识），并由同一批定义构建的二进制程序逐个整数、零容差地重新推导。这不能替代 GLP 毒理学；模型预测根本不被接受为输入。仅供研究使用。胶囊 CAPS-2026-00143。'],
-      'clinical-design': ['连续型结局的样本量 (clinical.design.continuous)', '两组平行、连续型结局、优效性设计的样本量：«每组需要 64 人»是四个已声明数字的推论，而不是疾病的属性。效能由非中心 t 精确求出，正态近似只作搜索起点，每一个印出的数字都独立地与 R power.t.test 核对。胶囊印出的是实际达到的效能而非所声明的效能：n = 64 时为 0.8014595579，因为整数个人无法恰好给出 0.80；脱落校正向«上»取整（64 ÷ 0.9 = 71.1 → 72），否则脱落之后剩下的人数将不足。输入被标注为假定：measurement_kind 必须为 design_assumption，把同样数字声明为«测量值»的文件会被拒绝，而 18 个敏感性情景既不构成分布，也不构成置信区间。若在所声明假定之下最小 n 超出所声明的上限，则«不»印出数字：状态 not_estimable、标志 MAX_SAMPLE_SIZE_EXCEEDED、退出码 0——计算已完成，在这些假定之下没有答案。适用范围只有一种：两个平行组、1:1 分配、双侧 α。二分类结局以退出码 2 被拒，并«指名»邻近胶囊 clinical.design.binary 及其代码仓库，生存时间两者都不计算——这一点由测试和镜像内的验收关卡检查，而不只是写在文档里。八个故意出错的输入必须给出退出码 2 与状态 invalid，重复运行逐字节一致，24 项测试无一跳过。仅供研究使用；不替代研究方案、伦理或监管批准。胶囊 CAPS-2026-00144。'],
-      'clinical-design-binary': ['二分类结局的样本量 (clinical.design.binary)', '在«所声明»公式之下，两组平行、二分类结局、优效性设计的样本量。同一份声明——45% 对 65%、α = 0.05、效能 90%——依公式变体不同给出每组 125、128 或 131（分别方差；显著性分位数下合并；两个分位数下均合并），因此没有指明变体的方案得到的不是数字，而是状态 not_determined_by_the_declaration 与退出码 0。15 项已发表的计算中有 11 项可重现——但分别依据«三种»不同公式，也就是说文献中并不存在单一公式；四项（immunonutrition、lymbr、ticagrelor-end、uti-nudge）在任何一种公式下都无法重现，这一点被原样保留。全部算术以精确整数完成，不用浮点：分位数取自锁定表中的一«对»边界，只有两者一致时才说出该数字；平方根是否精确被明确印出（本例中 pooled «并不»精确）；脱落按两条已声明规则分别展示——151 与 148，而已发表试验实际入组 150，与两者都不相符。n 为最小整数这一点已在 Lean 4 中证明（DesignCore 内核，35 条事实，«每一条»都不依赖任何公理）：内核通过三个问题核验交给它的界——n 是否足够、n−1 是否不足、n+1 是否足够但并非最小；与内核不一致或无法询问内核，都会给出退出码 3 且不含任何数值。十五种输入停止点以退出码 2 被拒，每一个都报出自己的名字：声明为在«本试验之中»观察到的比例会被拒绝（那是对 p 值的复述），连续型结局会被拒绝并附上邻近胶囊 clinical.design.continuous 的地址。胶囊根本不给出«效能足够»的结论，并印出原因。仅供研究使用。胶囊 CAPS-2026-00145。'],
-      'mechanism-chain': ['逐环节拆解机制主张', '机制主张被逐环拆解而非整体接受：链条的强度等于最弱一环，必要性与充分性不可比较，两者混合只能支持关联。独立的闭环模式按抑制步骤的奇偶性判定符号，并要求放大本身具备证据。还可把链约束到 review.plan 在读到任何证据之前就已锁定的活动方案上：任何不一致都在输入处被拒绝。两个不同体系合不出"双向成立"：人源细胞中的去除与小鼠中的供给只给出关联，而非最高标签。代数已在 Lean 4 中证明，引擎与已证明的内核逐一核对。胶囊 CAPS-2026-00132。'],
+      'rct-extract': ['可验证的随机试验数据提取', "该工具比较两名研究者独立提取的 RCT 结果，核对置信区间、HR、事件数、组样本量和多臂研究，并在人工共识后生成 ITC 文件和结果映射。 RUO. CAPS-2026-00078."],
+      'rob2': ['RoB 2：随机试验偏倚风险', "该工具将 RoB 2 算法应用于两名专家对个体随机平行 RCT 的回答，报告各领域、一致性、加权 kappa 和人工共识后的结果。 RUO. CAPS-2026-00077."],
+      'maic': ['匹配调整间接比较 (maic)', "MAIC 对个体患者数据加权，使其匹配已发表对照人群，以进行间接比较。支持有共同对照和无共同对照的设计，并检查人群重叠和有效样本量。 RUO. CAPS-2026-00100."],
+      'evidence-grade': ['证据确定性 Core GRADE (evidence.grade)', "该工具基于固定的 ITC 和 RoB 2 结果，使用 Core GRADE 评估证据确定性，涵盖五类降级原因，并按预设规则核对两名专家的判断。 RUO. CAPS-2026-00098."],
+      'review-screen': ['双人筛选与 PRISMA 流程图 (review.screen)', "该工具记录两名评审者对系统综述文献的决定、排除原因和人工共识，计算 Cohen kappa，并根据决定生成 PRISMA 2020 流程图。 RUO. CAPS-2026-00095."],
+      'pubmed-search': ['PubMed 检索与可复现快照', "该工具执行带 history 的 PubMed ESearch 和完整分页 EFetch，保存 PMID、CSV、原始 XML/JSON 及 SHA-256，以便离线重放快照。 RUO. CAPS-2026-00079."],
+      'review-plan': ['综述与机制方案 (review.plan)', "该工具检查带 PICO/PICOS 和 PubMed 策略的系统综述方案，或带路径和反驳标准的机制研究计划。人工批准后生成哈希绑定锁。 RUO. CAPS-2026-00126."],
+      'rwe-iptw': ['与外部对照组的比较 (RWE-ATT)', "该工具利用个体数据、倾向评分、ATT IPTW 权重、人群重叠、ESS 和协变量平衡，比较单臂研究与外部对照组，再计算预设结局。 RUO. CAPS-2026-00096."],
+      'itc': ['荟萃分析与间接比较 (ITC)', "该工具基于已发表汇总数据执行成对荟萃分析、Bucher 间接比较和网状荟萃分析，核对来源、重复、HR 方向、网络连通性和一致性。 RUO. CAPS-2026-00076."],
+      'target-structure': ['所声明的残基位置与已存入结构的核对', "该工具根据链、参考序列和同工型核对 PDB 记录中的声明残基，区分聚合物编号、作者编号和参考序列编号。 RUO. CAPS-2026-00130."],
+      'docking-screen': ['在所声明的约定之下运行的对接 (docking.screen)', "该工具在固定的已准备结构上重复运行对接，报告姿态、评分、重对接对照和声明设置下的可重复性。 RUO. CAPS-2026-00134."],
+      'sar-explore': ['在所声明的约定之下阅读的活性序列 (sar.explore)', "该工具分析实测活性序列，包括化合物比较、最近邻预测误差和骨架划分检查。倍数、删失和划分规则预先声明。 RUO. CAPS-2026-00137."],
+      'adme-profile': ['肝微粒体中已测定的稳定性 (adme.profile)', "该工具根据肝微粒体中原型化合物的减少评估代谢稳定性，对独立运行分别进行对数线性拟合，估计半衰期和表观 CLint。 RUO. CAPS-2026-00135."],
+      'tox-evidence': ['已计数的结局，以及这项实验看不见的东西 (tox.evidence)', "该工具按剂量组分析已计数的临床前结局，包括发生率、与同期对照的精确比较，以及研究能够检出的最少病例数。 RUO. CAPS-2026-00143."],
+      'clinical-design': ['连续型结局的样本量 (clinical.design.continuous)', "该工具使用精确非中心 t 分布，计算连续结局双臂优效研究的样本量，报告实际效能、脱落校正和敏感性分析。 RUO. CAPS-2026-00144."],
+      'clinical-design-binary': ['二分类结局的样本量 (clinical.design.binary)', "该工具根据明确声明的公式，计算二分类结局双臂优效研究的样本量，采用整数算术，并由 DesignCore 确认最小 n。 RUO. CAPS-2026-00145."],
+      'mechanism-chain': ['逐环节拆解机制主张', "该工具按环节和实验系统评估机制论断，追踪最弱环节，区分必要性与充分性，并分别评估环路方向和增强证据。 RUO. CAPS-2026-00132."],
       'compound-standardize': ["化学结构身份与规范化", "该工具按照声明的 RDKit 和 InChI 规则规范化化学结构，包括盐、电荷、互变异构体和立体化学，返回标准结构、InChIKey 和精确质量。 RUO. CAPS-2026-00094."],
-      'he-costeffect': ['竞争策略的成本效果', '给出队列状态转移模型中各策略的总成本与总效果、非劣势策略构成的前沿，并且只在该变动确属真实权衡时给出 ICER。周期与贴现的约定须声明而非推断：在同一基准上，八种同样合理的组合给出的 ICER 从 6,134 到 6,640。支付意愿阈值由人声明；没有它就不计算净效益。比较所用的算术已在 Lean 4 中证明。胶囊 CAPS-2026-00097。'],
-      'trial-estimand': ['已声明估计目标下的治疗效应（trial.estimand）', '在 ICH E9(R1) 的估计目标之下给出临床试验的率差：人群、变量、对每一个伴发事件的处理策略、汇总指标与阈值都是「声明」的，而不是推断出来的。在 1948 年的链霉素试验上，同样的 107 名患者在两种对死亡的处理策略下得到相反的结论——1041/2860 达到三分之一的阈值，577/1938 则没有——正因如此，替代策略始终与已声明的策略并排打印。只要有结局未观测，就不给点估计：取而代之的是一对界与一个转折点。算术已在 Lean 4 中证明，并逐整数、无任何容差地加以核对。胶囊 CAPS-2026-00102。'],
-      'pkpd-exposure-response': ['\u5728\u5df2\u58f0\u660e\u7684\u5206\u5c42\u754c\u9650\u4e4b\u4e0b\u7684\u66b4\u9732\u4e0e\u7ed3\u5c40\uff08pkpd.exposure_response\uff09', '\u7ed9\u51fa\u5df2\u58f0\u660e\u7684\u66b4\u9732\u6307\u6807\u4e0e\u4e8c\u5206\u7c7b\u7ed3\u5c40\u4e4b\u95f4\u7684\u5173\u7cfb\uff0c\u800c\u5206\u5c42\u7684\u754c\u9650\u662f\u300c\u58f0\u660e\u300d\u7684\uff0c\u800c\u4e0d\u662f\u63a8\u65ad\u51fa\u6765\u7684\uff1a\u6307\u6807\u3001\u5355\u4f4d\u3001\u754c\u9650\u3001\u754c\u9650\u7684\u6765\u6e90\u3001\u6070\u597d\u843d\u5728\u754c\u9650\u4e0a\u7684\u53d7\u8bd5\u8005\u5982\u4f55\u5f52\u5c5e\u3001\u9884\u671f\u65b9\u5411\u4e0e\u9608\u503c\uff0c\u90fd\u968f\u6587\u6863\u800c\u6765\uff0c\u5426\u5219\u8f93\u5165\u88ab\u62d2\u7edd\u3002\u5728 104 \u540d\u670d\u7528\u4f0f\u7acb\u5eb7\u5511\u7684\u809d\u79fb\u690d\u53d7\u8005\u7684\u57fa\u51c6\u961f\u5217\u4e0a\uff0c\u6cbb\u7597\u7a97\u53e3\u4e00\u76ee\u4e86\u7136\uff1a\u968f\u8c37\u6d53\u5ea6\u5347\u9ad8\uff0c\u75c5\u6b7b\u7387\u3010\u4e0b\u964d\u3011\uff08\u6bd4\u503c\u6bd4 768/132\uff09\uff0c\u800c\u809d\u6bd2\u6027\u3010\u4e0a\u5347\u3011\uff08760/56\uff09\u2014\u2014\u540c\u4e00\u961f\u5217\uff0c\u56e0\u6b64\u7edf\u4e00\u7684\u300c\u8d8a\u9ad8\u8d8a\u597d\u300d\u5bf9\u5176\u4e2d\u4e00\u4e2a\u7ed3\u5c40\u662f\u9519\u7684\u3002\u7528\u540c\u4e00\u6279\u6570\u636e\u641c\u7d22\u51fa\u6765\u7684\u754c\u9650\u4f1a\u6309\u540d\u88ab\u62d2\u7edd\uff1a\u5728\u8fd9\u6279\u60a3\u8005\u4e0a\uff0c\u56db\u4e2a\u5019\u9009\u4e2d\u6700\u597d\u7684\u4e00\u4e2a\u5c06\u6548\u5e94\u62ec\u5927\u4e00\u534a\uff0c798/1975 \u5bf9 636/2380\u3002\u8fb9\u754c\u89c4\u5219\u4e24\u79cd\u8bfb\u6cd5\u90fd\u4f1a\u6253\u5370\uff1a\u75c5\u6b7b\u7387\u7684\u5206\u5c42\u662f\u300c<1.3\u300d\uff0c\u809d\u6bd2\u6027\u7684\u662f\u300c\u22645.3\u300d\u2014\u2014\u540c\u4e00\u9879\u7814\u7a76\uff0c\u4e24\u79cd\u7ea6\u5b9a\u3002\u4e0d\u62df\u5408\u4efb\u4f55\u66f2\u7ebf\u3002\u7b97\u672f\u5df2\u5728 Lean 4 \u4e2d\u8bc1\u660e\uff0c\u5e76\u6309\u672a\u7ea6\u5206\u7684\u6574\u6570\u5bf9\u9010\u6574\u6570\u3001\u65e0\u4efb\u4f55\u5bb9\u5dee\u5730\u6838\u5bf9\u3002\u662f\u5173\u8054\uff0c\u4e0d\u662f\u56e0\u679c\u3002\u80f6\u56ca CAPS-2026-00105\u3002'],
-      'pk-bioequivalence': ['平均生物等效性（pk.bioequivalence）', '在已声明的模型下给出几何均值比、90% 置信区间与生物等效性结论。在同一项已发表研究中，两个模型跑在同样的 91 个观测上却给出相反的结论，而且两者都通过单侧检验——正因如此，模型必须声明，单侧结论也绝不作为等效性提交。差异的可估性由反驳判定：不说「与零无差异」，而是给出设计矩阵零空间的一个向量。结论算术与可估性判据已在 Lean 4 中证明。胶囊 CAPS-2026-00099。'],
-      'pk-nca': ['非房室药代动力学分析', '由单次口服给药的浓度-时间曲线给出 AUC、Cmax、Tmax、半衰期、清除率与分布容积。单位、低于定量下限值的处理规则与末端窗口规则均须声明而非推断：用不同规则算出的数字相互比较是无效的。精确算术已在 Lean 4 中证明，实现每次运行都与已证明的内核核对。胶囊 CAPS-2026-00093。'],
-      'target-evidence': ['药物靶点证据矩阵', '人工整理的单个靶点—疾病组合证据：检查输入结构、ID、来源哈希及部分上游格式。不证明来源真实、断言正确、靶点有效或药物疗效。拒绝输入仍是失败的运行，但原因写在 summary.json 中，而不仅在日志里。仅供研究。胶囊 CAPS-2026-00133。'],
-      'diagnostic-accuracy': ['诊断试验准确性 Meta 分析', '多项研究的 2×2 表 → 合并灵敏度和特异度（Reitsma 模型）、HSROC、预测区域、LR 和 DOR。先定计划再计算，不同阈值绝不合并，PPV 仅基于计划设定的患病率。胶囊 CAPS-2026-00080。'],
-      'km-reconstruct': ['基于 Kaplan–Meier 曲线的伪个体数据 (km.reconstruct)', '已发表的 KM 曲线和风险表 → 伪个体数据（Guyot 2012），在计划容差内与已发表的中位数、事件数、时间点生存率和 HR 核对。仅在人工批准后发布数据；不对图像进行数字化。胶囊 CAPS-2026-00083。'],
+      'he-costeffect': ['竞争策略的成本效果', "马尔可夫队列模型按声明的周期、贴现和半周期校正比较策略成本与效果，排除被支配策略并报告增量结果和 ICER。 RUO. CAPS-2026-00097."],
+      'trial-estimand': ['已声明估计目标下的治疗效应（trial.estimand）', "该工具根据声明的 ICH E9(R1) 估计目标评估治疗效果，包括人群、变量、伴发事件策略、汇总指标和相关性阈值。 RUO. CAPS-2026-00102."],
+      'pkpd-exposure-response': ['\u5728\u5df2\u58f0\u660e\u7684\u5206\u5c42\u754c\u9650\u4e4b\u4e0b\u7684\u66b4\u9732\u4e0e\u7ed3\u5c40\uff08pkpd.exposure_response\uff09', "该工具按预设分层分析声明的暴露指标与二分类结局的关系，记录单位、边界来源及边界值处理规则。 RUO. CAPS-2026-00105."],
+      'pk-bioequivalence': ['平均生物等效性（pk.bioequivalence）', "该工具使用声明的对数线性模型评估平均生物等效性，计算几何均值比和 90% 置信区间，并与接受范围比较。 RUO. CAPS-2026-00099."],
+      'pk-nca': ['非房室药代动力学分析', "非房室分析根据浓度–时间数据计算 AUC、终末相、半衰期及相关参数。单位、BLQ 和终末窗口规则预先声明。 RUO. CAPS-2026-00093."],
+      'target-evidence': ['药物靶点证据矩阵', "该工具检查靶点–疾病对的人工证据矩阵，包括标识符、来源完整性以及 PubMed、RNA-seq 和功能富集结果的数据契约。 RUO. CAPS-2026-00133."],
+      'diagnostic-accuracy': ['诊断试验准确性 Meta 分析', "该工具使用双变量模型合并同一诊断试验研究的 2×2 表，报告合并敏感度和特异度或 HSROC、预测区间、似然比和 DOR。 RUO. CAPS-2026-00080."],
+      'km-reconstruct': ['基于 Kaplan–Meier 曲线的伪个体数据 (km.reconstruct)', "该工具使用 Guyot 方法，根据数字化 Kaplan–Meier 曲线和风险表重建伪个体数据，并与已发表曲线、中位数、事件数和 HR 核对。 RUO. CAPS-2026-00083."],
       'taxa-screen': ["物种筛查与混合信号", "该工具使用 Kraken2 和固定的 PlusPFP-8 数据库分类 FASTQ 或 FASTA，报告预期物种、其他支持物种、人源读长、未分类比例和混合信号。 RUO. CAPS-2026-00053."],
       'longreads-qc': ["长读长质量控制", "该工具比较 chopper 过滤前后的长读长，包括读长与碱基数量、长度、N50 和标称质量，并由 NanoPlot 绘图。 RUO. CAPS-2026-00068."],
       'assembly-audit': ["细菌基因组组装审计", "该工具评估细菌 FASTA 组装，包括碎片化程度、QUAST 指标、CheckM2 完整度和模型污染估计；提供读长时还评估其对组装的支持。 RUO. CAPS-2026-00064."],
