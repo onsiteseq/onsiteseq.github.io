@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<!-- assay.qc (CAPS-2026-00127): выброс помечается и остаётся на пластине.
+     Сетка — лунки планшета, светлые по краю: краевой эффект считается отдельно.
+     Тёмная лунка с кольцом — выброс по robust MAD. Стрелка наружу перечёркнута:
+     капсула НИЧЕГО не удаляет и не нормализует, она только помечает. Нижняя
+     строка — та же мысль в числах: когда MAD обращается в ноль, оценки
+     modified Z нет, и это печатается прочерком, а не нулём, — но флаг стоит.
+     Без подложки: её даёт карточка. -->
+
+<!-- лунки по краю: считаются отдельно -->
+<circle cx="16" cy="14" r="3.2" fill="#0369a1" fill-opacity="0.22"/>
+<circle cx="28" cy="14" r="3.2" fill="#0369a1" fill-opacity="0.22"/>
+<circle cx="40" cy="14" r="3.2" fill="#0369a1" fill-opacity="0.22"/>
+<circle cx="52" cy="14" r="3.2" fill="#0369a1" fill-opacity="0.22"/>
+<circle cx="64" cy="14" r="3.2" fill="#0369a1" fill-opacity="0.22"/>
+<circle cx="16" cy="26" r="3.2" fill="#0369a1" fill-opacity="0.22"/>
+<circle cx="64" cy="26" r="3.2" fill="#0369a1" fill-opacity="0.22"/>
+<circle cx="16" cy="38" r="3.2" fill="#0369a1" fill-opacity="0.22"/>
+<circle cx="64" cy="38" r="3.2" fill="#0369a1" fill-opacity="0.22"/>
+<circle cx="16" cy="50" r="3.2" fill="#0369a1" fill-opacity="0.22"/>
+<circle cx="28" cy="50" r="3.2" fill="#0369a1" fill-opacity="0.22"/>
+<circle cx="40" cy="50" r="3.2" fill="#0369a1" fill-opacity="0.22"/>
+<circle cx="52" cy="50" r="3.2" fill="#0369a1" fill-opacity="0.22"/>
+<circle cx="64" cy="50" r="3.2" fill="#0369a1" fill-opacity="0.22"/>
+
+<!-- внутренние лунки -->
+<circle cx="28" cy="26" r="3.2" fill="#0369a1"/>
+<circle cx="40" cy="26" r="3.2" fill="#0369a1"/>
+<circle cx="28" cy="38" r="3.2" fill="#0369a1"/>
+<circle cx="40" cy="38" r="3.2" fill="#0369a1"/>
+<circle cx="52" cy="38" r="3.2" fill="#0369a1"/>
+
+<!-- выброс: помечен кольцом и остаётся на месте -->
+<circle cx="52" cy="26" r="3.2" fill="#b45309"/>
+<circle cx="52" cy="26" r="6.4" fill="none" stroke="#b45309" stroke-width="1.4"/>
+
+<!-- удаления нет -->
+<line x1="62" y1="26" x2="84" y2="26" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3"/>
+<line x1="86" y1="22" x2="78" y2="30" stroke="#94a3b8" stroke-width="1.8"/>
+<line x1="78" y1="22" x2="86" y2="30" stroke="#94a3b8" stroke-width="1.8"/>
+
+<!-- когда оценки нет, печатается прочерк, а не ноль, — флаг всё равно стоит -->
+<text x="50" y="72" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#475569">MAD = 0</text>
+<text x="50" y="88" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#b45309">Z* = &#8212;, флаг стоит</text>
+</svg>

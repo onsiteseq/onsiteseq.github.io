@@ -4374,6 +4374,50 @@
     '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00104">Tool card CAPS-2026-00104</a></p>';
 
   /* ── compound.standardize: chemical identity under declared rules (CAPS-2026-00147) ── */
+  /* ── assay.qc: plate-level screening QC (CAPS-2026-00127) ── */
+  EN['/assay-qc/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_assay_qc.svg" alt="Screening plate quality control" style="max-height:120px;margin-bottom:1rem"><h1>Screening plate quality control</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Controls, Z-prime, edge effects, drift and outliers under a fixed profile</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool checks whether a screening plate is fit to call hits on, before anyone calls them. Positive and negative controls are evaluated separately from samples: a Z-prime factor on sample SDs, the CV of each control role, the shift of the edge median against the interior, column drift through a Spearman rank correlation with ties handled correctly, and outliers through a robust modified Z on the MAD.</p>' +
+    '<p>The thresholds are fixed and cannot be relaxed through the input: at least 4 controls per role and 2 at the edge and in the interior, Z-prime at least 0.5, CV at most 20%, relative edge shift at most 0.2, absolute rho at most 0.5, and an outlier at modified Z above 3.5. Any flag removes the plate from hit calling, and the batch with it.</p>' +
+    '<p><strong>The tool removes nothing and normalizes nothing.</strong> An outlier stays on the plate with its well coordinates and a flag: what caused the artefact is for the experimenter to decide, not the program. For the same reason a missing estimate is printed as a dash rather than a zero. When the MAD collapses to zero the deviating value does not vanish - it is flagged with <code>modified_z=null</code>; a constant control series yields <code>rho=null</code> and <code>drift_estimable=false</code> rather than an invented zero correlation that would read as "no drift".</p>' +
+    '<p>On the reference plate Z-prime is 0.9466 with an edge shift of 0.01. Every value is cross-checked on every run against an independent computation that does not import the capsule engine.</p>' +
+    '<p>This is experimental QC, not analytical method validation. A plate that passes proves nothing about the identity, purity or biological activity of a compound. Research use only (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00127">CAPS-2026-00127</a></p>';
+  /* ── hit.confirm: independent-run confirmation (CAPS-2026-00129) ── */
+  EN['/hit-confirm/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_hit_confirm.svg" alt="Candidate confirmation across independent runs" style="max-height:120px;margin-bottom:1rem"><h1>Candidate confirmation across independent runs</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Hill 4PL fitted per run, with a mandatory chemistry receipt</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool confirms predeclared candidates across independent dose series. Technical replicates within a run are median-combined, and the Hill 4PL model is then fitted to each run <strong>separately</strong> - which is precisely why disagreement between runs stays visible instead of dissolving into one joint fit. At least two independent runs and six concentrations per run are required.</p>' +
+    '<p>Confirmation requires several things to agree at once: a potency fold max(EC50)/min(EC50) of at most 3, a between-run CV of at most 20% at every shared concentration, identical concentration grids, a relative RMSE of at most 0.05, and no non-convergence, parameters on a boundary or EC50 outside the measured range. On the reference set two runs give EC50 1.0 and 1.1 - a fold of 1.1 against a threshold of 3.</p>' +
+    '<p><strong>Goodness of fit does not answer the question about direction.</strong> An inverted relationship sits on the same points no worse than the right one, passing through a negative Hill coefficient, so direction is checked by the joint sign of the asymptote difference and the log-Hill rather than by how well the curve landed. A singular covariance is not hidden either: the confidence interval is simply absent instead of being filled in.</p>' +
+    '<p>A candidate with no chemistry receipt is not considered: <code>ms.identity</code> and <code>chrom.purity</code> must return <code>decision=consistent</code> - a beautiful curve on the wrong compound is still a beautiful curve. The numerical fit of every run is cross-checked against an independent implementation of the same model in R.</p>' +
+    '<p>Confirmation is not biological proof, does not establish a mechanism and does not replace an orthogonal experiment. Choosing hits after looking at the data, and switching models, are excluded by construction. Research use only (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00129">CAPS-2026-00129</a></p>';
+  /* ── pharmacovigilance.signal: spontaneous-report screening (CAPS-2026-00138) ── */
+  EN['/pharmacovigilance-signal/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_pharmacovigilance_signal.svg" alt="Signal screening in spontaneous reports" style="max-height:120px;margin-bottom:1rem"><h1>Signal screening in spontaneous reports</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">PRR, Yates chi-square and Benjamini-Hochberg over a pinned snapshot</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool performs research-use disproportionality screening of spontaneous reports under a preapproved plan. Every drug-event pair gets a 2x2 table, a proportional reporting ratio with a 95% interval on the log scale, a Yates-corrected chi-square, and a Benjamini-Hochberg adjustment across <strong>all</strong> evaluable pairs in the snapshot. The default criteria are a at least 3, PRR at least 2, chi-square at least 4 and q at most 0.05.</p>' +
+    '<p><strong>Disproportionality is a statement about the background of reports, not about patients.</strong> A screen-positive result means no causality, no frequency of a reaction, no risk and no proof of safety; expert case review is mandatory. That limit is not a disclaimer but the construction: the same 2x2 table cannot yield a denominator that spontaneous reports do not have.</p>' +
+    '<p>So the background is pinned and declared. Source, query, scope, retrieval time, schema and license are mandatory, and SHA-256 is checked for the plan, the snapshot, the report table and every raw source page. A snapshot obtained through a query subset cannot generate signals - it is marked as a non-representative background. Only the latest version of each case is kept, and one record per selected drug role. A required pair that is absent is reported as no data, not as a zero PRR and not as negative evidence; zero cells stay not estimable, and no 0.5 is added to manufacture a number.</p>' +
+    '<p>The package includes an open openFDA FAERS snapshot for 2 January 2024 (CC0): 4053 cases, nine pinned raw pages, and 20,339 pairs after removing 40,494 rows of other roles and 45,987 duplicates. An independent openFDA query confirms DUPIXENT | PRURITUS at a = 53. This is one day of background, not an estimate of population frequency. Every calculation - PRR, intervals, Yates statistics and the BH adjustment - is independently reproduced in base R.</p>' +
+    '<p>The tool does not replace a pharmacovigilance system or a regulatory workflow. Research use only (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00138">CAPS-2026-00138</a></p>';
+  /* ── cmc.quality: batch stability and specification checks (CAPS-2026-00136) ── */
+  EN['/cmc-quality/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_cmc_quality.svg" alt="Batch stability and specification checks" style="max-height:120px;margin-bottom:1rem"><h1>Batch stability and specification checks</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Measured results against preapproved limits</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool checks measured results of a batch stability study: assay and specified degradation products in one dosage form, under one matrix, one protocol and one storage condition. The method must be declared validated and stability indicating. The profile requires at least three batches, three timepoints including zero, and two replicates per cell; both individual replicates and means are compared.</p>' +
+    '<p><strong>The verdict is settled by the declared rule, not by the raw number.</strong> A specified degradation product measures 0.124% w/w against a limit of 0.12 - above the limit if the digits are read as they stand. But the criterion is declared to two decimals, and half-up rounding to the decimals of the criterion gives 0.12: the result conforms. The unit is declared the same way: 1.24 mg/g normalizes to exactly the same 0.124% w/w, and dimensions are never mixed. Both quantities - the number of decision decimals and the unit - arrive in the approved plan, because left undeclared they silently flip the verdict.</p>' +
+    '<p>What is not in the data is not filled in. Values below the lower and above the upper limit of quantification, and missing values, stay explicit: they receive neither a number nor a conformity verdict. An out-of-specification result, a change from the initial timepoint beyond the approved limit, discordance between batches, too few replicates or batches, and an inestimable trend all return the result for specialist review. Slopes and R-squared are printed as descriptive quantities only - with no shelf-life prediction, no extrapolation beyond the observed interval and no pooling of batches.</p>' +
+    '<p>A status of "compatible with preapproved checks" <strong>does not release a batch</strong>. Every cell, trend and between-batch range is independently recomputed in base R.</p>' +
+    '<p>Dissolution, appearance, microbiology, residual solvents, unspecified impurities, impurity qualification, GMP assessment and the regulatory dossier are out of scope. Research use only (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00136">CAPS-2026-00136</a></p>';
   /* ── trial.safety: descriptive adverse-event summaries (CAPS-2026-00148) ── */
   EN['/trial-safety/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_trial_safety.svg" alt="Descriptive adverse-event summaries" style="max-height:120px;margin-bottom:1rem"><h1>Descriptive adverse-event summaries</h1>' +
@@ -4772,6 +4816,50 @@
     '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00104">工具卡片 CAPS-2026-00104</a></p>';
 
   /* ── compound.standardize: chemical identity under declared rules (CAPS-2026-00147) ── */
+  /* ── assay.qc: plate-level screening QC (CAPS-2026-00127) ── */
+  ZH['/assay-qc/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_assay_qc.svg" alt="筛选板质量控制" style="max-height:120px;margin-bottom:1rem"><h1>筛选板质量控制</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">在固定方案下检查对照、Z′、边缘效应、漂移与离群值</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具在任何人开始挑选活性化合物之前，先判断这块筛选板是否可用。阳性与阴性对照与样品分开评估：按样本标准差计算 Z′ 因子、各对照角色的变异系数、边缘中位数相对于内部的偏移、按列号的 Spearman 秩相关漂移（正确处理并列秩），以及基于 MAD 的稳健 modified Z 离群值。</p>' +
+    '<p>阈值是固定的，不能通过输入放宽：每个角色至少 4 个对照，边缘与内部各至少 2 个，Z′ ≥ 0.5，变异系数 ≤ 20%，相对边缘偏移 ≤ 0.2，|rho| ≤ 0.5，modified Z > 3.5 判为离群值。任何一个标记都会取消该板乃至整批的活性判定资格。</p>' +
+    '<p><strong>该工具不删除任何数据，也不做归一化。</strong>发现的离群值连同孔位坐标与标记一起留在板上：伪影的成因由实验者判断，而不是由程序判断。出于同样的道理，无法估计时打印的是短横线而不是零。当 MAD 退化为零时，偏离值并不会消失——它带着 <code>modified_z=null</code> 被标记；恒定的对照序列给出 <code>rho=null</code> 与 <code>drift_estimable=false</code>，而不是一个会被读作「没有漂移」的虚构零相关。</p>' +
+    '<p>参考板的 Z′ 为 0.9466，边缘偏移为 0.01。每次运行的全部数值都与一份不导入胶囊引擎的独立计算进行比对。</p>' +
+    '<p>这是实验质量控制，而不是分析方法学验证。一块通过的板不能证明化合物的身份、纯度或生物活性。仅供科研使用（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00127">CAPS-2026-00127</a></p>';
+  /* ── hit.confirm: independent-run confirmation (CAPS-2026-00129) ── */
+  ZH['/hit-confirm/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_hit_confirm.svg" alt="跨独立运行的候选物确认" style="max-height:120px;margin-bottom:1rem"><h1>跨独立运行的候选物确认</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">按运行分别拟合 Hill 4PL，并强制要求化学凭据</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具在多个独立剂量序列上确认预先声明的候选物。运行内的技术重复先取中位数合并，随后对每次运行<strong>分别</strong>拟合 Hill 4PL 模型——正因如此，运行之间的分歧才会显现，而不会溶解在一次联合拟合里。每次分析至少需要两次独立运行、每次运行至少六个浓度点。</p>' +
+    '<p>确认要求多项条件同时成立：效价比 max(EC50)/min(EC50) ≤ 3，各共享浓度点上运行间变异系数 ≤ 20%，浓度网格一致，相对 RMSE ≤ 0.05，且不存在不收敛、参数落在边界或 EC50 超出实测范围的情况。在参考数据集中两次运行给出 EC50 1.0 与 1.1，即在阈值 3 之下的 1.1 倍差异。</p>' +
+    '<p><strong>拟合优度回答不了方向这个问题。</strong>方向相反的曲线通过一个负的 Hill 系数，能同样好地落在这些点上，因此方向由渐近线之差与 log-Hill 的联合符号判定，而不是由曲线贴合得多好判定。协方差奇异同样不被掩盖：置信区间就是没有，而不是被填上一个数。</p>' +
+    '<p>没有化学凭据的候选物不予考虑：<code>ms.identity</code> 与 <code>chrom.purity</code> 必须返回 <code>decision=consistent</code>——错误化合物上的漂亮曲线仍然只是一条漂亮曲线。每次运行的数值拟合都与 R 中同一模型的独立实现比对。</p>' +
+    '<p>确认不是生物学证据，不确立作用机制，也不能替代正交实验。看过数据之后再挑选活性化合物、以及更换模型，都在设计上被排除。仅供科研使用（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00129">CAPS-2026-00129</a></p>';
+  /* ── pharmacovigilance.signal: spontaneous-report screening (CAPS-2026-00138) ── */
+  ZH['/pharmacovigilance-signal/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_pharmacovigilance_signal.svg" alt="自发报告中的信号筛查" style="max-height:120px;margin-bottom:1rem"><h1>自发报告中的信号筛查</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">在锁定快照上计算 PRR、Yates 卡方与 Benjamini–Hochberg</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具按预先批准的方案，对自发报告做科研用途的不成比例性筛查。每一个「药物—事件」对都会得到一张 2×2 表、对数尺度上带 95% 区间的报告比值比（PRR）、带 Yates 校正的卡方，以及在快照内<strong>所有</strong>可评估对上施加的 Benjamini–Hochberg 校正。默认判据为 a ≥ 3、PRR ≥ 2、卡方 ≥ 4、q ≤ 0.05。</p>' +
+    '<p><strong>不成比例性是关于报告背景的陈述，而不是关于患者的陈述。</strong>筛查阳性既不意味着因果关系，也不意味着反应发生率、风险或安全性证明；专家病例复核必不可少。这一限制不是免责声明，而是构造本身：同一张 2×2 表给不出自发报告中并不存在的分母。</p>' +
+    '<p>因此背景被锁定并被声明。来源、查询、范围、获取时间、模式与许可均为必填，方案、快照、报告表以及每一个原始来源页面都要核对 SHA-256。通过子查询获得的快照不能产生信号——它被标记为非代表性背景。每个病例只保留最新版本，所选药物角色只保留一条记录。所要求的配对若不存在，报告为「无数据」，而不是 PRR 为零，也不是阴性证据；零单元格保持为不可估计，不会为了凑出一个数而加 0.5。</p>' +
+    '<p>工具包内含 2024 年 1 月 2 日的 openFDA FAERS 开放快照（CC0）：4053 例病例、九个锁定的原始页面，在剔除 40,494 条其他角色记录与 45,987 条重复记录后得到 20,339 个配对。一次独立的 openFDA 查询确认 DUPIXENT | PRURITUS 的 a = 53。这是一天的背景，而不是人群发生率的估计。PRR、区间、Yates 统计量与 BH 校正等全部计算都在 base R 中独立复现。</p>' +
+    '<p>该工具不替代药物警戒体系或监管流程。仅供科研使用（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00138">CAPS-2026-00138</a></p>';
+  /* ── cmc.quality: batch stability and specification checks (CAPS-2026-00136) ── */
+  ZH['/cmc-quality/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_cmc_quality.svg" alt="批次稳定性与质量标准检查" style="max-height:120px;margin-bottom:1rem"><h1>批次稳定性与质量标准检查</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">实测结果对照预先批准的限度</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具检查批次稳定性研究的实测结果：同一剂型、同一基质、同一方案与同一贮存条件下的含量测定与特定降解产物。方法必须被声明为已验证且具稳定性指示能力。该方案要求至少三个批次、包含零时间点在内的三个时间点，以及每个单元两个重复；逐个重复值与均值都要比较。</p>' +
+    '<p><strong>判定由声明的规则决定，而不是由原始数字决定。</strong>某个特定降解产物实测为 0.124% w/w，限度为 0.12——若按字面读数字，它高于限度。但判据声明到小数点后两位，按四舍五入进位到判据位数得到 0.12：结果符合规定。单位同样是声明出来的：1.24 mg/g 归一化后恰好就是这 0.124% w/w，量纲绝不混用。判定位数与单位这两项都来自获批方案，因为不加声明时它们会悄悄改变结论。</p>' +
+    '<p>数据里没有的东西不会被补上。低于定量下限、高于定量上限以及缺失的数值保持显式：它们既不被赋予数字，也不被判为符合。超出质量标准、相对初始时间点的变化超过批准限度、批间不一致、重复数或批次数不足，以及趋势无法估计，都会把结果交回专家复核。斜率与 R² 仅作为描述性量打印——不预测有效期，不外推到观测区间之外，也不合并批次。</p>' +
+    '<p>「与预先批准的检查相符」这一状态<strong>不放行批次</strong>。每个单元、趋势与批间极差都在 base R 中独立重算。</p>' +
+    '<p>溶出度、性状、微生物、残留溶剂、未指定杂质、杂质确认、GMP 评估与注册申报资料均不在范围内。仅供科研使用（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00136">CAPS-2026-00136</a></p>';
   /* ── trial.safety: descriptive adverse-event summaries (CAPS-2026-00148) ── */
   ZH['/trial-safety/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_trial_safety.svg" alt="不良事件描述性汇总" style="max-height:120px;margin-bottom:1rem"><h1>不良事件描述性汇总</h1>' +
@@ -9425,6 +9513,10 @@
       'clinical-design': ['Sample Size for a Continuous Endpoint (clinical.design.continuous)', "The tool calculates sample size for two-arm superiority with a continuous outcome using the exact noncentral t distribution. It reports achieved power, dropout adjustment and sensitivity analyses. RUO. CAPS-2026-00144."],
       'clinical-design-binary': ['Sample Size for a Binary Endpoint (clinical.design.binary)', "The tool calculates sample size for two-arm superiority with a binary outcome under an explicitly declared formula. Integer arithmetic is used and DesignCore confirms the smallest n. RUO. CAPS-2026-00145."],
       'mechanism-chain': ['A Mechanistic Claim, Link by Link', "The tool appraises a mechanistic claim link by link and system by system. It tracks the weakest link, separates necessity from sufficiency and assesses loop direction and amplification evidence separately. RUO. CAPS-2026-00132."],
+      'assay-qc': ["Screening plate quality control", "The tool checks whether a screening plate is fit to call hits on: Z-prime, control CV, edge effects, column drift and robust outliers under fixed thresholds. It removes nothing and normalizes nothing - an outlier stays flagged, and a missing estimate is printed as a dash rather than a zero. RUO. CAPS-2026-00127."],
+      'hit-confirm': ["Candidate confirmation across independent runs", "The tool confirms predeclared candidates across independent dose series, fitting Hill 4PL to each run separately: EC50 1.0 and 1.1 against a potency-fold threshold of 3. Goodness of fit does not answer the question about direction, and a candidate with no chemistry receipt is not considered. RUO. CAPS-2026-00129."],
+      'pharmacovigilance-signal': ["Signal screening in spontaneous reports", "The tool screens spontaneous reports for disproportionality: PRR with an interval, Yates chi-square and a Benjamini-Hochberg adjustment over the whole pinned snapshot. Disproportionality is a statement about the background of reports, not about frequency, risk or cause. An open FAERS snapshot of 4053 cases is included. RUO. CAPS-2026-00138."],
+      'cmc-quality': ["Batch stability and specification checks", "The tool checks measured stability results against preapproved limits. The verdict is settled by the declared rule: 0.124% w/w against a limit of 0.12 conforms, because the criterion is declared to two decimals, and 1.24 mg/g is the same number. Censored values are never filled in. RUO. CAPS-2026-00136."],
       'trial-safety': ["Descriptive adverse-event summaries", "The tool summarizes adverse events by arm and MedDRA preferred term with exact Clopper-Pearson and Poisson intervals. A proportion and a rate answer different questions: both arms of the reference set reach 182.625 per 100 person-years while their proportions are 0.750 and 0.667. Missing exposure is not zero, and an event outside the window is not lost. RUO. CAPS-2026-00148."],
       'compound-standardize': ["Chemical structure identity and normalization", "The tool normalizes chemical structures under declared RDKit and InChI rules for salts, charge, tautomers and stereochemistry. It returns a standard structure, InChIKey and exact mass. A declared mass is checked against both the printed precision and the gap between two published element tables. RUO. CAPS-2026-00147."],
       'he-costeffect': ['Cost-Effectiveness of Competing Strategies', "The Markov cohort model compares strategies by costs and effects with declared cycles, discounting and half-cycle correction. It removes dominated strategies and reports incremental pairs and ICERs. RUO. CAPS-2026-00097."],
@@ -9604,6 +9696,10 @@
       'clinical-design': ['连续型结局的样本量 (clinical.design.continuous)', "该工具使用精确非中心 t 分布，计算连续结局双臂优效研究的样本量，报告实际效能、脱落校正和敏感性分析。 RUO. CAPS-2026-00144."],
       'clinical-design-binary': ['二分类结局的样本量 (clinical.design.binary)', "该工具根据明确声明的公式，计算二分类结局双臂优效研究的样本量，采用整数算术，并由 DesignCore 确认最小 n。 RUO. CAPS-2026-00145."],
       'mechanism-chain': ['逐环节拆解机制主张', "该工具按环节和实验系统评估机制论断，追踪最弱环节，区分必要性与充分性，并分别评估环路方向和增强证据。 RUO. CAPS-2026-00132."],
+      'assay-qc': ["筛选板质量控制", "该工具在挑选活性化合物之前判断筛选板是否可用：在固定阈值下检查 Z′、对照变异系数、边缘效应、按列漂移与稳健离群值。它不删除数据也不做归一化——离群值带标记留在板上，无法估计时打印短横线而不是零。 RUO. CAPS-2026-00127."],
+      'hit-confirm': ["跨独立运行的候选物确认", "该工具在多个独立剂量序列上确认预先声明的候选物，对每次运行分别拟合 Hill 4PL：EC50 为 1.0 与 1.1，效价比阈值为 3。拟合优度回答不了方向问题，没有化学凭据的候选物不予考虑。 RUO. CAPS-2026-00129."],
+      'pharmacovigilance-signal': ["自发报告中的信号筛查", "该工具筛查自发报告中的不成比例性：PRR 及其区间、Yates 卡方，以及在整个锁定快照上的 Benjamini–Hochberg 校正。不成比例性是关于报告背景的陈述，而非关于发生率、风险或因果。内含 4053 例病例的 FAERS 开放快照。 RUO. CAPS-2026-00138."],
+      'cmc-quality': ["批次稳定性与质量标准检查", "该工具将实测稳定性结果对照预先批准的限度进行检查。判定由声明的规则决定：限度 0.12 时 0.124% w/w 判为符合，因为判据声明到两位小数，而 1.24 mg/g 是同一个数。受限数据绝不被补值。 RUO. CAPS-2026-00136."],
       'trial-safety': ["不良事件描述性汇总", "该工具按组别和 MedDRA 首选术语汇总不良事件，给出精确的 Clopper-Pearson 与 Poisson 区间。比例与发生率回答不同的问题：参考数据集的两组同为 182.625 例/100 人年，而比例为 0.750 与 0.667。缺失暴露不等于零，窗口之外的事件也不会丢失。 RUO. CAPS-2026-00148."],
       'compound-standardize': ["化学结构身份与规范化", "该工具按照声明的 RDKit 和 InChI 规则规范化化学结构，包括盐、电荷、互变异构体和立体化学，返回标准结构、InChIKey 和精确质量。所声明的质量同时按打印精度与两份已发布元素质量表之间的差值比对。 RUO. CAPS-2026-00147."],
       'he-costeffect': ['竞争策略的成本效果', "马尔可夫队列模型按声明的周期、贴现和半周期校正比较策略成本与效果，排除被支配策略并报告增量结果和 ICER。 RUO. CAPS-2026-00097."],
