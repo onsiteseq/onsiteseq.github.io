@@ -4373,14 +4373,15 @@
     '<p>The result separately reports anatomical specificity, estimated synaptic order and functional connectivity. One timepoint cannot establish order, and an anatomical label does not prove function. Research use only (RUO).</p>' +
     '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00104">Tool card CAPS-2026-00104</a></p>';
 
-  /* ── compound.standardize: chemical identity under declared rules (CAPS-2026-00094) ── */
+  /* ── compound.standardize: chemical identity under declared rules (CAPS-2026-00147) ── */
   EN['/compound-standardize/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_compound_standardize.svg" alt="Chemical structure identity and normalization" style="max-height:120px;margin-bottom:1rem"><h1>Chemical structure identity and normalization</h1>' +
     '<p style="font-size:1.2em;opacity:.75">RDKit and InChI under explicitly declared rules</p></div><hr>' +
     '<h2>What the tool does</h2>' +
     '<p>The tool normalizes chemical structures under declared RDKit and InChI rules for salts, charge, tautomers and stereochemistry. It returns a standard structure, InChIKey and exact mass.</p>' +
+    '<p>A mass declared by a catalogue is compared across two independent things at once: the printed precision of the declaration, and the measured gap between two published element tables. Allowing for only the first would refuse correct records of catalogues that print eight decimals. Every comparison is reported in full — the difference, both terms, and which of them admitted the value.</p>' +
     '<p>The rules travel with the results. The tool does not assess purity, sample contents or regulatory identity. Research use only (RUO).</p>' +
-    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00094">CAPS-2026-00094</a></p>';
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00147">CAPS-2026-00147</a></p>';
   /* ── instrument emulators (CAPS-2026-00089, CAPS-2026-00090) ── */
   EN['/instrument-emulators/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_instrument_emulators.svg" alt="HPLC and mass spectrometer emulators" style="max-height:120px;margin-bottom:1rem"><h1>HPLC and mass spectrometer emulators</h1>' +
@@ -4759,14 +4760,15 @@
     '<p>结果分别报告解剖学特异性、估计的突触级数和功能连接。单一时间点不能确定级数，解剖标记也不能证明功能。仅供科研使用（RUO）。</p>' +
     '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00104">工具卡片 CAPS-2026-00104</a></p>';
 
-  /* ── compound.standardize: chemical identity under declared rules (CAPS-2026-00094) ── */
+  /* ── compound.standardize: chemical identity under declared rules (CAPS-2026-00147) ── */
   ZH['/compound-standardize/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_compound_standardize.svg" alt="化学结构身份与规范化" style="max-height:120px;margin-bottom:1rem"><h1>化学结构身份与规范化</h1>' +
     '<p style="font-size:1.2em;opacity:.75">按照明确规则运行 RDKit 和 InChI</p></div><hr>' +
     '<h2>工具功能</h2>' +
     '<p>该工具按照声明的 RDKit 和 InChI 规则规范化化学结构，包括盐、电荷、互变异构体和立体化学，返回标准结构、InChIKey 和精确质量。</p>' +
+    '<p>目录所声明的质量同时按两项独立量比对：声明本身的打印精度，以及两份已发布元素质量表之间经测量的差值。只计前者会拒绝打印到八位小数的正确记录。每次比对都完整报告——差值、两项量，以及其中哪一项使该值得以通过。</p>' +
     '<p>规则随结果保存。该工具不评估纯度、样品内容或监管身份。仅供科研使用（RUO）。</p>' +
-    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00094">CAPS-2026-00094</a></p>';
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00147">CAPS-2026-00147</a></p>';
   /* ── instrument emulators (CAPS-2026-00089, CAPS-2026-00090) ── */
   ZH['/instrument-emulators/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_instrument_emulators.svg" alt="液相色谱与质谱模拟器" style="max-height:120px;margin-bottom:1rem"><h1>液相色谱与质谱模拟器</h1>' +
@@ -9401,7 +9403,7 @@
       'clinical-design': ['Sample Size for a Continuous Endpoint (clinical.design.continuous)', "The tool calculates sample size for two-arm superiority with a continuous outcome using the exact noncentral t distribution. It reports achieved power, dropout adjustment and sensitivity analyses. RUO. CAPS-2026-00144."],
       'clinical-design-binary': ['Sample Size for a Binary Endpoint (clinical.design.binary)', "The tool calculates sample size for two-arm superiority with a binary outcome under an explicitly declared formula. Integer arithmetic is used and DesignCore confirms the smallest n. RUO. CAPS-2026-00145."],
       'mechanism-chain': ['A Mechanistic Claim, Link by Link', "The tool appraises a mechanistic claim link by link and system by system. It tracks the weakest link, separates necessity from sufficiency and assesses loop direction and amplification evidence separately. RUO. CAPS-2026-00132."],
-      'compound-standardize': ["Chemical structure identity and normalization", "The tool normalizes chemical structures under declared RDKit and InChI rules for salts, charge, tautomers and stereochemistry. It returns a standard structure, InChIKey and exact mass. RUO. CAPS-2026-00094."],
+      'compound-standardize': ["Chemical structure identity and normalization", "The tool normalizes chemical structures under declared RDKit and InChI rules for salts, charge, tautomers and stereochemistry. It returns a standard structure, InChIKey and exact mass. A declared mass is checked against both the printed precision and the gap between two published element tables. RUO. CAPS-2026-00147."],
       'he-costeffect': ['Cost-Effectiveness of Competing Strategies', "The Markov cohort model compares strategies by costs and effects with declared cycles, discounting and half-cycle correction. It removes dominated strategies and reports incremental pairs and ICERs. RUO. CAPS-2026-00097."],
       'trial-estimand': ['The Treatment Effect under a Declared Estimand (trial.estimand)', "The tool estimates treatment effect under a declared ICH E9(R1) estimand: population, variable, intercurrent-event strategies, summary measure and relevance threshold. RUO. CAPS-2026-00102."],
       'pkpd-exposure-response': ['Exposure and Outcome under Declared Stratum Boundaries (pkpd.exposure_response)', "The tool analyses the relation between a declared exposure measure and a binary outcome using prespecified strata. It records units, boundary provenance and the rule for values exactly on a boundary. RUO. CAPS-2026-00105."],
@@ -9579,7 +9581,7 @@
       'clinical-design': ['连续型结局的样本量 (clinical.design.continuous)', "该工具使用精确非中心 t 分布，计算连续结局双臂优效研究的样本量，报告实际效能、脱落校正和敏感性分析。 RUO. CAPS-2026-00144."],
       'clinical-design-binary': ['二分类结局的样本量 (clinical.design.binary)', "该工具根据明确声明的公式，计算二分类结局双臂优效研究的样本量，采用整数算术，并由 DesignCore 确认最小 n。 RUO. CAPS-2026-00145."],
       'mechanism-chain': ['逐环节拆解机制主张', "该工具按环节和实验系统评估机制论断，追踪最弱环节，区分必要性与充分性，并分别评估环路方向和增强证据。 RUO. CAPS-2026-00132."],
-      'compound-standardize': ["化学结构身份与规范化", "该工具按照声明的 RDKit 和 InChI 规则规范化化学结构，包括盐、电荷、互变异构体和立体化学，返回标准结构、InChIKey 和精确质量。 RUO. CAPS-2026-00094."],
+      'compound-standardize': ["化学结构身份与规范化", "该工具按照声明的 RDKit 和 InChI 规则规范化化学结构，包括盐、电荷、互变异构体和立体化学，返回标准结构、InChIKey 和精确质量。所声明的质量同时按打印精度与两份已发布元素质量表之间的差值比对。 RUO. CAPS-2026-00147."],
       'he-costeffect': ['竞争策略的成本效果', "马尔可夫队列模型按声明的周期、贴现和半周期校正比较策略成本与效果，排除被支配策略并报告增量结果和 ICER。 RUO. CAPS-2026-00097."],
       'trial-estimand': ['已声明估计目标下的治疗效应（trial.estimand）', "该工具根据声明的 ICH E9(R1) 估计目标评估治疗效果，包括人群、变量、伴发事件策略、汇总指标和相关性阈值。 RUO. CAPS-2026-00102."],
       'pkpd-exposure-response': ['\u5728\u5df2\u58f0\u660e\u7684\u5206\u5c42\u754c\u9650\u4e4b\u4e0b\u7684\u66b4\u9732\u4e0e\u7ed3\u5c40\uff08pkpd.exposure_response\uff09', "该工具按预设分层分析声明的暴露指标与二分类结局的关系，记录单位、边界来源及边界值处理规则。 RUO. CAPS-2026-00105."],
