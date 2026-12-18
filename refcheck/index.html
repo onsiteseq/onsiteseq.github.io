@@ -47,7 +47,7 @@
   <meta name="theme-color" content="#ffffff">
   <!-- Favicon -->
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=1797457900" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797616456" />
   
     <script type="text/javascript">
   /* Тема: localStorage может быть недоступен (запрет данных сайта) и бросает
@@ -143,109 +143,25 @@ window.addEventListener('load', function() {
 </div>
 
 <div id="i18n-content">
-<h1 id="refcheck--сверка-каталога-с-референсом">RefCheck — сверка каталога с референсом</h1>
+<div class="product-header" style="text-align: center; margin-bottom: 2rem;">
+  <img src="/assets/images/logo/icon_cloud.svg" alt="RefCheck — сверка каталога с референсом" style="max-height: 120px; margin-bottom: 1rem;" />
+  <h1>RefCheck — сверка каталога с референсом</h1>
+  <p style="font-size: 1.2em; opacity: .75;">Проверка утверждений каталога по FASTA и аннотации</p>
+</div>
 
-<p><strong>Запись каталога действительно согласована с тем референсом, который использует ваш пайплайн?</strong></p>
+<hr />
 
-<p>RefCheck 0.3.1 проверяет явные утверждения о нумерации, основаниях, кодонах и остатках по точным последовательностям и аннотации. Выбранные функции сравнения доказаны в Lean 4. Это не определение устойчивости и не доказательство биологической истинности каталога.</p>
+<h2 id="что-делает-инструмент">Что делает инструмент</h2>
 
-<h2 id="почему-нужна-отдельная-проверка">Почему нужна отдельная проверка</h2>
+<p>RefCheck сравнивает явные утверждения каталога с референсом: маркеры, геномные основания, белковые остатки и целостность файлов выпуска. Для каждой проверки возвращается строгий результат и причина несовпадения или пропуска.</p>
 
-<ul>
-  <li><strong>Alternaria:</strong> H277 в одном референсе соответствует литературному H278. Перенос названия без координат даёт расхождение.</li>
-  <li><strong>Botrytis:</strong> B05.10 сам несёт Ala198 в β-тубулине. Совпадение с референсом не означает дикий тип.</li>
-  <li><strong>Phytophthora:</strong> изменение на плюс-цепи генома и запись в кодирующей ориентации на минус-цепи выглядят по-разному. Соглашения нужно задавать явно.</li>
-</ul>
+<p>Отсутствие записи гена не доказывает его биологическое отсутствие. Инструмент не оценивает фенотип или клиническую точность. Только для научных исследований (RUO).</p>
 
-<h2 id="шесть-режимов">Шесть режимов</h2>
-
-<table>
-  <thead>
-    <tr>
-      <th>Режим</th>
-      <th>Что проверяет</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>markers</td>
-      <td>FASTA/GFF3/TSV: CDS, фазы, номер, кодоны и однобазовое изменение</td>
-    </tr>
-    <tr>
-      <td>genome</td>
-      <td>Основания по явным координатам одного контига; необязательно остатки через GenBank</td>
-    </tr>
-    <tr>
-      <td>who</td>
-      <td>Поддерживаемые утверждения WHO HGVS/VCF, не произвольный VCF</td>
-    </tr>
-    <tr>
-      <td>protein</td>
-      <td>Остатки по явной версии и хешу белковой последовательности</td>
-    </tr>
-    <tr>
-      <td>integrity</td>
-      <td>Байты снимка по манифесту, не биологические утверждения</td>
-    </tr>
-    <tr>
-      <td>demo</td>
-      <td>Три встроенных случая Alternaria с ожидаемыми PASS/MISMATCH/INCOMPLETE</td>
-    </tr>
-  </tbody>
-</table>
-
-<h2 id="что-добавила-версия-031">Что добавила версия 0.3.1</h2>
-
-<p>«Названного гена нет в аннотации», «в аннотации нет ни одного <code class="language-plaintext highlighter-rouge">/gene=</code>» и «аннотация не передана» — разные утверждения, а раньше все три давали один <code class="language-plaintext highlighter-rouge">not_found</code> с текстом про отсутствие гена, из-за чего нехватка квалификатора читалась как отсутствие гена. Теперь каждая находка несёт колонку <code class="language-plaintext highlighter-rouge">reason</code>, а <code class="language-plaintext highlighter-rouge">summary.json</code> — число названных CDS (<code class="language-plaintext highlighter-rouge">n_named_cds</code>). Поиск по <code class="language-plaintext highlighter-rouge">/product=</code> остаётся выключенным: имя продукта — не имя гена, и при явном <code class="language-plaintext highlighter-rouge">--match-product</code> совпадение помечается <code class="language-plaintext highlighter-rouge">matched_by_product</code>.</p>
-
-<p><strong>Вердикты от этого не изменились</strong> ни в одном контроле и примере: причина объясняет <code class="language-plaintext highlighter-rouge">not_found</code>, а не превращает его в PASS. Отсутствие записи о гене по-прежнему ничего не говорит об организме.</p>
-
-<h2 id="вход-и-результат">Вход и результат</h2>
-
-<p>В корне отдельного каталога — <code class="language-plaintext highlighter-rouge">refcheck.json</code>: режим, происхождение, соглашения и перечисленные файлы с SHA-256. Симлинки, лишние файлы, выход за корень и изменённые хеши отвергаются. Пустой обычный вход не включает demo.</p>
-
-<p>Выход: HTML в <code class="language-plaintext highlighter-rouge">archive/refcheck.html</code>, <code class="language-plaintext highlighter-rouge">summary.json</code>, исходные отчёты, команды, перечень переданных утверждений и хеши свидетельств. Строгий <strong>PASS</strong> относится только к переданному непустому поддерживаемому охвату; пропуски и неподдерживаемые проверки дают <strong>INCOMPLETE</strong>, противоречие — <strong>MISMATCH</strong>. Ошибки формата и исполнения выделены отдельно. Исходный CLI может вернуть PASS при unsupported: его отчёт сохраняется, но не заменяет строгий результат обёртки.</p>
-
-<h2 id="доступность">Доступность</h2>
-
-<table>
-  <thead>
-    <tr>
-      <th>Среда</th>
-      <th>Статус</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>OnSiteSeq Cloud</strong></td>
-      <td><a href="https://caps.onsiteseq.io/CAPS-2026-00108">CAPS-2026-00108</a>, версия <strong>0.3.1</strong>, cloud-amd64, приёмка без сети и сквозные прогоны пройдены</td>
-    </tr>
-    <tr>
-      <td>Edge / отдельная Desktop-сборка</td>
-      <td>Не опубликованы</td>
-    </tr>
-  </tbody>
-</table>
-
-<p>Предыдущая <a href="https://caps.onsiteseq.io/CAPS-2026-00055">CAPS-2026-00055</a> / 0.3.0 помечена в реестре как заменённая, но доступна: именно её описывают архив на Zenodo и поданная статья. Пакеты возбудителей переходят на 0.3.1 по мере перевыпуска — восемь капсул <code class="language-plaintext highlighter-rouge">onsiteseq_agro</code> (ASFV, HLB, Pythium, Fusarium oxysporum, Phytophthora sojae, Plasmopara viticola, P. halstedii, Peronospora destructor) 15.12.2026 перевыпущены как 0.1.1 и берут модуль из 00108; остальные пока берут его из 00055, и там, где в описании пакета стоит «RefCheck 0.3.0», это соответствует его образу. Перевыпуск не изменил ни одного вердикта: 0.3.1 добавила только колонку <code class="language-plaintext highlighter-rouge">reason</code> и счётчик <code class="language-plaintext highlighter-rouge">n_named_cds</code> в отчёте.</p>
-
-<p><a href="https://caps.onsiteseq.io/CAPS-2026-00108">Полная инструкция и контракт входа</a> · <a href="https://cloud.onsiteseq.io/pipelines">Запустить в Cloud</a></p>
-
-<p>Cloud-профиль: 2 vCPU, 4 ГБ RAM, 10 ГБ диска. Это решение куратора с учётом ограничений провайдера, не замер производительности. Старый CAPS-2026-00039 — другой replay CIViC/BRCA/MAVISp, не этот проверяющий модуль.</p>
-
-<h2 id="проверено-и-не-доказано">Проверено и не доказано</h2>
-
-<p>80 локальных Python-тестов и аудит Lean; в образе два полных запуска с отключённой сетью: по 25 сценариев обёртки и 8 сценариев причин поиска гена на упакованном бинаре, затем девять пар повторов режимов и контролей, стабильные артефакты побайтно совпали.</p>
-
-<p>Шесть сквозных прогонов в Cloud от закреплённого образа: маркерный положительный — PASS 9/9; тот же каталог со сдвигом H277Y→H278Y — MISMATCH на номере маркера; два геномных случая — <code class="language-plaintext highlighter-rouge">INCOMPLETE</code> с причинами <code class="language-plaintext highlighter-rouge">gene_absent_from_annotation</code> (<code class="language-plaintext highlighter-rouge">n_named_cds</code> 1) и <code class="language-plaintext highlighter-rouge">annotation_lacks_gene_qualifier</code> (<code class="language-plaintext highlighter-rouge">n_named_cds</code> 0); <code class="language-plaintext highlighter-rouge">demo</code> — PASS с тремя ожидаемыми исходами; запрос параметра <code class="language-plaintext highlighter-rouge">demo</code> над непустым входом — <code class="language-plaintext highlighter-rouge">INVALID_INPUT</code>, демонстрация не подменяет пользовательские файлы. Все научные выходы побайтово совпали с локальными прогонами тех же входов на другой машине; расходится только блок происхождения в <code class="language-plaintext highlighter-rouge">evidence.json</code> и то, что его встраивает. Оба геномных случая идут на синтетическом референсе длиной девять оснований — они проверяют поиск, а не организм.</p>
-
-<p>Это техническая приёмка, не независимая фенотипическая или клиническая валидация.</p>
-
-<p>Не доказаны целиком парсеры, обёртка, агрегирование, аннотация, выравнивание или skill. Отсутствие CDS в аннотации не доказывает отсутствие гена. Проверка не устанавливает фенотип, лечение, истинность литературы или полноту каталога за пределами переданных утверждений. SHA-256 фиксирует байты, не подлинность источника. <strong>Только для исследовательского применения (RUO).</strong></p>
+<p>Карточка инструмента: <a href="https://caps.onsiteseq.io/CAPS-2026-00108">CAPS-2026-00108</a></p>
 
 </div>
-<script src="/assets/js/i18n.js?v=1797457900"></script>
-<script src="/assets/js/content-tables.js?v=1797457900"></script>
+<script src="/assets/js/i18n.js?v=1797616456"></script>
+<script src="/assets/js/content-tables.js?v=1797616456"></script>
 
         
           <button title="Toggle Theme" class="theme-toggle">
@@ -267,7 +183,7 @@ window.addEventListener('load', function() {
           Свидетельство о государственной регистрации программы для ЭВМ №&nbsp;2026680748.<br>
           Проект начат в <a href="/mfti">МФТИ</a>, продолжен в аспирантуре <a href="/rnimu/">РНИМУ им. Н.И. Пирогова</a>.<br>
           Получение разрешений и валидация в процессе. Текущий статус — RUO. Только для научных исследований. Не для диагностики.<br>
-          Проект — участник <a href="https://sociocenter.info/1000stratups" target="_blank" rel="noopener">топ-1000 университетских стартапов</a> и <a href="https://rsmu.ru/research/mcnt/proekty/budushchee-mediciny/akseleracionnaja-programma-budushchee-mediciny" target="_blank" rel="noopener">Акселерационной программы «Будущее медицины»</a>.
+          Проект — участник <a href="https://sociocenter.info/1000stratups" target="_blank" rel="noopener">топ-1000 университетских стартапов</a> (<a href="/assets/pdf/rating.pdf" target="_blank" rel="noopener">место в рейтинге</a>) и <a href="https://rsmu.ru/research/mcnt/proekty/budushchee-mediciny/akseleracionnaja-programma-budushchee-mediciny" target="_blank" rel="noopener">Акселерационной программы «Будущее медицины»</a> (<a href="/assets/pdf/sertif.pdf" target="_blank" rel="noopener">сертификат участника</a>).
         </div>
       </div>
     </main><script async defer src="https://sdk.soopr.co/soopr.js"></script></body>

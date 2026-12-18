@@ -47,7 +47,7 @@
   <meta name="theme-color" content="#ffffff">
   <!-- Favicon -->
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=1797457900" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797616456" />
   
     <script type="text/javascript">
   /* Тема: localStorage может быть недоступен (запрет данных сайта) и бросает
@@ -144,142 +144,24 @@ window.addEventListener('load', function() {
 
 <div id="i18n-content">
 <div class="product-header" style="text-align: center; margin-bottom: 2rem;">
-  <img src="/assets/images/logo/icon_clinical_design_binary.svg" alt="Три столбика с числами 125, 128 и 131 при одном и том же объявлении и четвёртая пустая перечёркнутая рамка со знаком вопроса — протокол, не назвавший формулу, числа не получает" style="max-height: 120px; margin-bottom: 1rem;" />
+  <img src="/assets/images/logo/icon_clinical_design_binary.svg" alt="Размер выборки при двоичном исходе" style="max-height: 120px; margin-bottom: 1rem;" />
   <h1>Размер выборки при двоичном исходе</h1>
-  <p style="font-size: 1.2em; color: #555;">Одно объявление, три формулы, три разных числа</p>
+  <p style="font-size: 1.2em; opacity: .75;">Назначение и главное ограничение инструмента</p>
 </div>
 
 <hr />
 
-<h2 id="-зачем-это-нужно">🧭 Зачем это нужно</h2>
+<h2 id="что-делает-инструмент">Что делает инструмент</h2>
 
-<p>Протокол пишет: «при 45 % против 65 %, α = 0,05 и мощности 90 % требуется 128 человек в группе». Проверить это нельзя — пока не сказано, <strong>по какой формуле</strong>. Те же четыре числа дают:</p>
+<p>Инструмент рассчитывает размер выборки для двухрукого превосходства по двоичному исходу под явно объявленной формулой. Используется целочисленная арифметика, наименьшее n подтверждается ядром DesignCore.</p>
 
-<table>
-  <thead>
-    <tr>
-      <th style="text-align: left">Вариант формулы</th>
-      <th style="text-align: left">Что это</th>
-      <th style="text-align: left">n на группу</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">unpooled</code></td>
-      <td style="text-align: left">раздельная дисперсия</td>
-      <td style="text-align: left"><strong>125</strong></td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">pooled</code></td>
-      <td style="text-align: left">объединённая под квантилем значимости, раздельная под мощностью</td>
-      <td style="text-align: left"><strong>128</strong></td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">pooled_simple</code></td>
-      <td style="text-align: left">объединённая под обоими квантилями</td>
-      <td style="text-align: left"><strong>131</strong></td>
-    </tr>
-  </tbody>
-</table>
+<p>Вариант формулы обязателен: без него число не выдаётся. Непрерывный исход и время до события не входят в этот профиль (RUO).</p>
 
-<p>Разброс — шесть человек на группу при <strong>одинаковых</strong> предположениях. Поэтому протокол, не назвавший вариант, получает не число, а статус <strong><code class="language-plaintext highlighter-rouge">not_determined_by_the_declaration</code></strong> и <strong>код 0</strong>: расчёт выполнен, ответа при этом объявлении нет. Назвавший — получает число и отдельную строку о том, совпало ли оно с напечатанным.</p>
-
-<p>Проверка на настоящих публикациях: из <strong>15</strong> опубликованных расчётов <strong>11 воспроизводятся</strong> — но под <strong>тремя разными</strong> формулами, то есть единой «формулы для двоичного исхода» в литературе нет. Четыре (<code class="language-plaintext highlighter-rouge">immunonutrition</code>, <code class="language-plaintext highlighter-rouge">lymbr</code>, <code class="language-plaintext highlighter-rouge">ticagrelor-end</code>, <code class="language-plaintext highlighter-rouge">uti-nudge</code>) не воспроизводятся <strong>ни под одной</strong>, и это оставлено как есть, а не подогнано.</p>
-
-<hr />
-
-<h2 id="-что-считается-целыми-и-почему-это-важно">🧮 Что считается целыми, и почему это важно</h2>
-
-<p>Всё, от чего зависит ответ, считается <strong>точными целыми</strong>, без плавающей точки: <code class="language-plaintext highlighter-rouge">0.05</code> в JSON — не одна двадцатая, а размер выборки — результат сравнения, в котором ошибка последнего разряда сдвигает целое на единицу.</p>
-
-<ul>
-  <li><strong>Квантили не вычисляются, а берутся закреплённой таблицей — парой границ.</strong> Размер считается на <strong>обеих</strong> границах, и число называется только если они совпали. Рядом печатается, изменилось бы оно от округления квантиля до трёх знаков.</li>
-  <li><strong>Корень извлекается точно или не извлекается вовсе:</strong> в отчёте каждого варианта стоит <code class="language-plaintext highlighter-rouge">root_was_exact</code>. Для <code class="language-plaintext highlighter-rouge">pooled</code> на примере выше он <strong>не точен</strong> — и это сказано, а не скрыто.</li>
-  <li><strong>Выбывание учитывается ровно одним из двух объявленных правил</strong>, и показаны оба. На примере <code class="language-plaintext highlighter-rouge">cbm-alcohol</code>: правило «делить» даёт 151 на группу, «умножать» — 148, а опубликованный набор составил <strong>150</strong>, то есть не отвечает ни одному из двух. Капсула это печатает, а не сглаживает.</li>
-</ul>
-
-<hr />
-
-<h2 id="-что-именно-доказано">🔒 Что именно доказано</h2>
-
-<p>Наименьшее целое n при объявленных долях, квантилях, соотношении групп и объявленной формуле доказано в Lean 4 — ядро <strong>DesignCore</strong>: <strong>35 фактов, все без единой аксиомы</strong>. Ядро не извлекает корень и не подбирает число: оно <strong>проверяет присланную границу</strong> и отвечает на три вопроса по каждому варианту — достаточно ли n, недостаточно ли n − 1, и не оказалось ли n + 1 «достаточным, но не наименьшим».</p>
-
-<p>На каждом прогоне капсула считает ответ сама, отдаёт те же входы бинарнику, собранному из доказанных определений, и сравнивает <strong>целое в целое, без допуска</strong>. Режима, пропускающего сверку, нет: расхождение с ядром или невозможность его спросить дают <strong>код 3</strong> и <strong>ни одной напечатанной величины</strong>.</p>
-
-<hr />
-
-<h2 id="-пятнадцать-стопов-и-каждый-называет-себя">🚪 Пятнадцать стопов, и каждый называет себя</h2>
-
-<p>Пятнадцать входных условий отвергаются <strong>кодом 2</strong>, и каждый отказ начинается с собственного имени в квадратных скобках — <code class="language-plaintext highlighter-rouge">[endpoint_out_of_profile]</code>, <code class="language-plaintext highlighter-rouge">[formula_variant_not_declared]</code>, <code class="language-plaintext highlighter-rouge">[effect_observed_in_this_trial]</code> и так далее. Среди них есть два, ради которых стоит прочитать остальное:</p>
-
-<ul>
-  <li><strong><code class="language-plaintext highlighter-rouge">effect_observed_in_this_trial</code></strong> — доля, объявленная как наблюдённая в <strong>этом же</strong> испытании, отвергается: мощность, посчитанная по полученному результату, — пересказ p-значения.</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">endpoint_out_of_profile</code></strong> — непрерывный исход отвергается с <strong>адресом соседки</strong>: его считает <a href="/clinical-design/">clinical.design.continuous</a>. Отказ без адреса оставил бы вызывающего в тупике, поэтому приёмка внутри образа проверяет именно наличие адреса, а не только код возврата.</li>
-</ul>
-
-<p>При любом отказе сводка и отчёт HTML всё равно пишутся: прогон, который ничего не оставил, нельзя разобрать.</p>
-
-<hr />
-
-<h2 id="-как-проверялась">🔬 Как проверялась</h2>
-
-<ul>
-  <li><strong>Приёмка идёт внутри образа, без сети:</strong> сверка SHA-256 всего контекста, закреплённый по SHA-256 бинарник доказанного ядра, 19 протоколов эталонного набора, <strong>32 теста</strong> без пропусков.</li>
-  <li><strong>Счёт воспроизведения пересчитывается на каждой сборке:</strong> 15 случаев, 11 воспроизводятся, ровно четыре названных — ни под одной формулой, и варианты, которыми они воспроизводятся, обязаны быть всеми тремя. Подгонка под «красивый» счёт сломала бы приёмку.</li>
-  <li><strong>Неспрошенное ядро — отдельный контроль:</strong> прогон с несуществующим бинарником обязан дать <strong>код 3</strong>, статус <code class="language-plaintext highlighter-rouge">core_not_consulted</code> и ни одной величины.</li>
-  <li><strong>Повторы сравниваются побайтно</strong> по сводке и отчёту.</li>
-  <li><strong>Прогон в облаке</strong> выполнен отдельно от приёмки: 125 / 128 / 131 по вариантам, напечатанные 128 воспроизводятся <code class="language-plaintext highlighter-rouge">pooled</code>, ядро согласилось по всем вопросам.</li>
-  <li><strong>Дефект нашёл прогон, а не чтение кода:</strong> проверка побайтного совпадения повторов <strong>не запускалась ни разу</strong> — переменная цикла раскрывалась на машине сборки, где её нет, и шаг падал сразу после успешной сборки. Исправлено; счёт повторов теперь действительно сверяется.</li>
-</ul>
-
-<hr />
-
-<h2 id="-доступность-продукта">📊 Доступность продукта</h2>
-
-<table>
-  <thead>
-    <tr>
-      <th style="text-align: left">Платформа</th>
-      <th style="text-align: left">Статус доступности</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="text-align: left"><strong>OnSiteSeq Cockpit Edge</strong></td>
-      <td style="text-align: left">🔴 Не предусмотрено</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>OnSiteSeq Cockpit Desktop</strong></td>
-      <td style="text-align: left">🔴 Не предусмотрено</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>OnSiteSeq Cockpit Cloud</strong></td>
-      <td style="text-align: left">🟢 <strong>Доступно</strong> — капсула <a href="https://caps.onsiteseq.io/CAPS-2026-00145">CAPS-2026-00145</a></td>
-    </tr>
-  </tbody>
-</table>
-
-<hr />
-
-<h2 id="️-чего-капсула-не-делает">⚖️ Чего капсула не делает</h2>
-
-<p><strong>Вывода «мощности достаточно» капсула не выдаёт вовсе</strong> — поле вердикта остаётся пустым, и рядом напечатано почему: достаточность — суждение о клинической значимости объявленного эффекта и о выполнимости набора, а не свойство арифметики. Совпадение с напечатанным в протоколе числом говорит только о том, что <strong>арифметика сошлась под какой-то из формул</strong>: ни правильности предположений, ни осуществимости исследования оно не подтверждает. Предположения о долях не проверяются — объявлено не значит установлено; доля из пилотного исследования систематически завышает эффект. Наименьшая различимая разность — требование к природе при выбранном размере, а не оценка эффекта и не «мощность задним числом». Профиль — один двоичный исход в двух параллельных группах, фиксированный размер, превосходство; неменьшая эффективность, эквивалентность, кластерные и ступенчатые планы вне профиля. Арксинусное преобразование, поправка на непрерывность и подбор размера имитацией отвергаются по имени: у доказанного ядра для них нет сертификата наименьшего целого. Непрерывный исход — соседняя капсула, время до события не считает ни одна. Это не протокол, не статистический план анализа и не замена этическому или регуляторному одобрению. RUO, решения принимает специалист.</p>
-
-<hr />
-
-<h2 id="-ключевые-источники">🔬 Ключевые источники</h2>
-
-<ul>
-  <li>📄 <a href="https://database.ich.org/sites/default/files/E9_Guideline.pdf">ICH E9. Statistical Principles for Clinical Trials, Step 4, 5 February 1998</a> — предпланирование и роль объявленных предположений</li>
-  <li>📄 <a href="https://lean-lang.org/">Lean 4 — язык и система доказательств, на которой записано ядро DesignCore</a></li>
-  <li>📄 <a href="/clinical-design/">OnSiteSeq clinical.design.continuous</a> — соседняя капсула: непрерывный исход и точное нецентральное t</li>
-  <li>📄 <a href="/trial-estimand/">OnSiteSeq trial.estimand</a> — соседняя капсула: эффект под объявленным эстимандом ICH E9(R1)</li>
-  <li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00145">Карточка капсулы в реестре OnSiteSeq Caps</a></li>
-</ul>
+<p>Карточка инструмента: <a href="https://caps.onsiteseq.io/CAPS-2026-00145">CAPS-2026-00145</a></p>
 
 </div>
-<script src="/assets/js/i18n.js?v=1797457900"></script>
-<script src="/assets/js/content-tables.js?v=1797457900"></script>
+<script src="/assets/js/i18n.js?v=1797616456"></script>
+<script src="/assets/js/content-tables.js?v=1797616456"></script>
 
         
           <button title="Toggle Theme" class="theme-toggle">
@@ -301,7 +183,7 @@ window.addEventListener('load', function() {
           Свидетельство о государственной регистрации программы для ЭВМ №&nbsp;2026680748.<br>
           Проект начат в <a href="/mfti">МФТИ</a>, продолжен в аспирантуре <a href="/rnimu/">РНИМУ им. Н.И. Пирогова</a>.<br>
           Получение разрешений и валидация в процессе. Текущий статус — RUO. Только для научных исследований. Не для диагностики.<br>
-          Проект — участник <a href="https://sociocenter.info/1000stratups" target="_blank" rel="noopener">топ-1000 университетских стартапов</a> и <a href="https://rsmu.ru/research/mcnt/proekty/budushchee-mediciny/akseleracionnaja-programma-budushchee-mediciny" target="_blank" rel="noopener">Акселерационной программы «Будущее медицины»</a>.
+          Проект — участник <a href="https://sociocenter.info/1000stratups" target="_blank" rel="noopener">топ-1000 университетских стартапов</a> (<a href="/assets/pdf/rating.pdf" target="_blank" rel="noopener">место в рейтинге</a>) и <a href="https://rsmu.ru/research/mcnt/proekty/budushchee-mediciny/akseleracionnaja-programma-budushchee-mediciny" target="_blank" rel="noopener">Акселерационной программы «Будущее медицины»</a> (<a href="/assets/pdf/sertif.pdf" target="_blank" rel="noopener">сертификат участника</a>).
         </div>
       </div>
     </main><script async defer src="https://sdk.soopr.co/soopr.js"></script></body>

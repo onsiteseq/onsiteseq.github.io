@@ -66,17 +66,6 @@
     '<p>Our algorithm delivers a complete sequencing data processing cycle for identifying drug resistance mutations and accurately determining the HIV-1 subtype.</p>' +
     '<ul><li><strong>📥 Input</strong> — two pipelines for two sequencing platforms:<ul><li><strong>ONT (nanopore sequencing)</strong> — raw <code>FASTQ</code> after Dorado base-calling (POD5/FAST5 → FASTQ). Pipeline <strong>OnSiteSeq HIV</strong>, subtype by the <em>env</em> gene.</li><li><strong>Sanger (capillary sequencing)</strong> — <code>.ab1</code> chromatograms (forward and reverse reads of the <em>pol</em> PR-RT amplicon) or a ready <code>FASTA</code> consensus. Pipeline <strong>OnSiteSeq HIV Sanger</strong>, subtype by the <em>pol</em> gene.</li></ul></li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report and an extended report for the bioinformatician.</li></ul><hr>' +
-    '<h2>🧭 Baltimore Class: VI — (+)ssRNA-RT (retroviruses)</h2>' +
-    '<p>Class VI unites the retroviruses: their genome is positive-sense single-stranded RNA, yet it does not serve directly as mRNA — first the viral <strong>reverse transcriptase</strong> (RT, <em>pol</em> gene) copies the RNA into DNA, and <strong>integrase</strong> inserts this DNA copy into the host genome, forming a <strong>provirus</strong>. HIV-1 is the canonical member of the class: the provirus becomes a permanent part of the cell and a lifelong source of new virions — which is exactly why modern therapy cannot eliminate the infection. Reverse transcriptase lacks proofreading (3\'→5\' exonuclease) activity, so copying errors accumulate orders of magnitude faster than with cellular DNA polymerases — hence the quasispecies diversity of HIV in every patient and the rapid selection of resistant variants under drug pressure. That is why HIV drug resistance means mutations in the <em>pol</em> gene (reverse transcriptase, protease, integrase) — the very ones our pipeline reads against Stanford HIVdb rules.</p>' +
-    tbl(['Class', 'Genome', 'Replication Strategy', 'Examples'], [
-      ['I', 'dsDNA', 'DNA → mRNA (like the host cell)', 'Herpesviruses, adenoviruses, smallpox, ASFV'],
-      ['II', 'ssDNA (+)', 'Via a dsDNA intermediate', 'Parvoviruses'],
-      ['III', 'dsRNA', 'RdRp transcribes from dsRNA', 'Rotaviruses'],
-      ['IV', '(+)ssRNA', 'Genome = mRNA, immediate translation', 'SARS-CoV-2, hepatitis C'],
-      ['V', '(−)ssRNA', 'First the (+)strand is synthesised (RdRp)', 'Influenza, SFTS, rabies'],
-      ['<strong>VI</strong>', '<strong>(+)ssRNA-RT</strong>', '<strong>Reverse transcriptase: RNA → DNA</strong>', '<strong>HIV, retroviruses</strong>'],
-      ['VII', 'dsDNA-RT', 'Reverse transcription via an RNA intermediate', 'Hepatitis B']
-    ]) + '<hr>' +
     '<h2>📊 Product Availability</h2>' +
     tbl(['Platform', 'HIV-1 (ONT)', 'HIV-1 Sanger'], [
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟢 <strong>Available</strong>', '🔴 Not available'],
@@ -326,20 +315,9 @@
     '<ul><li><strong>90%</strong> of girls fully vaccinated against HPV by age 15;</li>' +
     '<li><strong>70%</strong> of women screened with a high-performance HPV test (by ages 35 and 45);</li>' +
     '<li><strong>90%</strong> of women with identified disease receive treatment.</li></ul>' +
-    '<p>The second pillar — the "high-performance HPV test" — is the niche where sequencing delivers what classic qPCR screening cannot. This is where OnSiteSeq kicks the door into oncology.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1). Material: cervical swab or self-collected vaginal sample.</li>' +
+    '<p>The second pillar — the "high-performance HPV test" — is the niche where sequencing delivers what classic qPCR screening cannot.</p>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — HPV genotype(s), integration status, methylation triage with risk category (low / moderate / high CIN2+ risk); QC report for the bioinformatician.</li></ul><hr>' +
-    '<h2>🧭 Baltimore Class: I — dsDNA</h2>' +
-    '<p>Class I comprises double-stranded DNA viruses: their genome is transcribed into mRNA by cellular RNA polymerase II, following the same logic as the host cell\'s own genes. HPV carries a small circular dsDNA genome (~8 kb) that is usually maintained in epithelial cells as an <strong>episome</strong> — an autonomous circular molecule in the nucleus, without integration into chromosomes. The clinical turning point comes with <strong>integration</strong>: the circular viral DNA breaks (most often near the <em>E2</em> gene) and inserts into the host genome — losing E2 control releases the brake on the <em>E6/E7</em> oncogenes and launches carcinogenesis. It is precisely this episome → integration transition that our pipeline detects from chimeric "virus–human" reads (see the "What the Pipeline Determines" section below), while the dsDNA nature of the genome allows native DNA to be read directly by the nanopore — including direct methylation calling without bisulfite conversion.</p>' +
-    tbl(['Class', 'Genome', 'Replication Strategy', 'Examples'], [
-      ['<strong>I</strong>', '<strong>dsDNA</strong>', '<strong>DNA → mRNA (like the host cell)</strong>', '<strong>Herpesviruses, adenoviruses, smallpox, ASFV</strong>'],
-      ['II', 'ssDNA (+)', 'Via a dsDNA intermediate', 'Parvoviruses'],
-      ['III', 'dsRNA', 'RdRp transcribes from dsRNA', 'Rotaviruses'],
-      ['IV', '(+)ssRNA', 'Genome = mRNA, immediate translation', 'SARS-CoV-2, hepatitis C'],
-      ['V', '(−)ssRNA', 'First the (+)strand is synthesised (RdRp)', 'Influenza, SFTS, rabies'],
-      ['VI', '(+)ssRNA-RT', 'Reverse transcriptase: RNA → DNA', 'HIV, retroviruses'],
-      ['VII', 'dsDNA-RT', 'Reverse transcription via an RNA intermediate', 'Hepatitis B']
-    ]) + '<hr>' +
     '<h2>🎯 What the Pipeline Determines: Three Levels of Analysis</h2>' +
     '<p>Unlike qPCR panels that only give a "yes/no" for a few genotypes, nanopore sequencing solves three tasks of differing clinical weight in a single run.</p>' +
     tbl(['Level', 'Task', 'Clinical Significance'], [
@@ -384,7 +362,7 @@
     '<li><strong>Russia</strong> — thousands of new cases annually; incidence is rising in women under 45, where screening coverage is lowest.</li></ul>' +
     '<p>The main barrier to the 90–70–90 strategy is <strong>coverage</strong> (the "70%" pillar). Centralised qPCR laboratories are unavailable in remote regions, and women do not always reach colposcopy.</p>' +
     '<p>This is where the OnSiteSeq <strong>Edge</strong> architecture works:</p>' +
-    '<ul><li><strong>Self-sampling</strong> + on-site analysis — WHO recommends self-collection to increase screening coverage;</li>' +
+    '<ul>' +
     '<li><strong>Far North regions and mobile teams</strong> — same-day result, no cold chain to a central laboratory;</li>' +
     '<li><strong>Data sovereignty</strong> — the patient\'s genomic data never leaves the medical facility perimeter.</li></ul>' +
     '<ul><li><strong>WHO, 2020</strong> — <a href="https://www.who.int/publications/i/item/9789240014107">Global strategy to eliminate cervical cancer</a>.</li>' +
@@ -569,8 +547,8 @@
     '<p style="font-size:1.2em;color:#555">Genomic resistance and virulence profiling for personalized eradication therapy</p></div><hr>' +
     '<h2>🧬 Pipeline Description</h2>' +
     '<p><em>Helicobacter pylori</em> is a Gram-negative bacterium colonizing the gastric mucosa — the leading cause of chronic gastritis and peptic ulcer disease, and a risk factor for gastric cancer (IARC Group 1 carcinogen). Eradication success depends directly on strain susceptibility — above all to clarithromycin and levofloxacin.</p>' +
-    '<p>From nanopore sequencing data our pipeline determines the complete resistance profile and key virulence factors (<em>cagA</em>, <em>vacA</em>) directly from biopsy material, without culture — <em>H. pylori</em> is fastidious and slow-growing, so classical bacteriology takes 7–14 days.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (R10.4.1 chemistry, Dorado SUP). Material: antrum or gastric body biopsy. Optimal: amplicon sequencing of <em>23S rRNA</em> and <em>gyrA</em> loci <strong>or</strong> whole-genome sequencing (WGS) of culture/enriched sample.</li>' +
+    '<p>From nanopore sequencing data our pipeline determines the complete resistance profile and key virulence factors (<em>cagA</em>, <em>vacA</em>) directly from FASTQ files, without culture — <em>H. pylori</em> is fastidious and slow-growing, so classical bacteriology takes 7–14 days.</p>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (R10.4.1 chemistry, Dorado SUP). Optimal: amplicon sequencing of <em>23S rRNA</em> and <em>gyrA</em> loci <strong>or</strong> whole-genome sequencing (WGS).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report with susceptibility profile for eradication regimens and virulence factor status; QC report for the bioinformatician.</li></ul><hr>' +
     av('dev', 'dev', 'none') + '<hr>' +
     '<h2>🎯 Resistance Genes and Mutations</h2>' +
@@ -638,7 +616,7 @@
     '<h2>🧬 Pipeline Description</h2>' +
     '<p><strong>Influenza virus</strong> combines a high point-mutation rate (antigenic drift) with the ability to swap whole genome segments during co-infection — <strong>reassortment</strong>, whose consequence is antigenic shift and the emergence of new pandemic strains. Subtyping alone is not enough: the origin of each of the 8 segments matters.</p>' +
     '<p>The pipeline performs whole-genome influenza analysis: HA/NA subtyping, reconstruction of all segments, reassortant detection and antiviral resistance profiling. Segment ancestry is tracked with <strong>locus-level graph alignment (OnSiteSeq-PanG)</strong>: the graph encodes the history of known segments and shows which "historical pieces" the patient\'s virus is assembled from. Subtyping and segment assembly use mature standard tools (IRMA, CDC).</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1). Material: naso-/oropharyngeal swab, virus culture. Optimal: WGS of all 8 segments (multiplex PCR).</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1). Optimal: WGS of all 8 segments (multiplex PCR).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report with subtype (H1N1pdm09, H3N2, Victoria/Yamagata), Nextclade assignment, reassortant segment information and resistance profile.</li></ul><hr>' +
     '<h2>🧭 Baltimore Class: V — (−)ssRNA, negative-sense single-stranded RNA</h2>' +
     '<p>In Class V viruses the genome is negative-sense single-stranded RNA: such a strand cannot be translated directly by cellular ribosomes, so the virus first synthesises a complementary (+)strand from which proteins are then translated. The required enzyme — RNA-dependent RNA polymerase (RdRp) — is carried inside the virion: the cell has none to offer. The influenza genome is divided into <strong>8 separate (−)ssRNA segments</strong>, and it is precisely this segmentation that enables <strong>reassortment</strong> — the exchange of whole segments when two strains co-infect a single cell, the mechanism of antigenic shift and the birth of pandemic variants. That is why the pipeline analyses the origin of each segment separately (OnSiteSeq-PanG), rather than reporting only the averaged virus subtype.</p>' +
@@ -700,7 +678,7 @@
     '<h2>🧬 Pipeline Description</h2>' +
     '<p><em>Plasmodium falciparum</em> causes the most severe form of malaria. The major threat of recent years is the spread of partial <strong>artemisinin</strong> resistance (first-line therapy) from Southeast Asia into Africa. For Russia malaria is an imported infection: the pipeline\'s task here is <strong>verification of imported cases</strong>, species identification and resistance assessment of the imported strain within hours instead of reference laboratories.</p>' +
     '<p>The pipeline analyses WHO-validated resistance markers (<em>kelch13</em>, <em>pfcrt</em>, <em>pfmdr1</em>, <em>dhfr</em>, <em>dhps</em>, <em>plasmepsin2/3</em> amplification) and deletions of the diagnostic genes <em>hrp2/hrp3</em>. For hypervariable loci, <strong>locus-level graph alignment (OnSiteSeq-PanG)</strong> reduces reference bias; conserved markers are analysed with standard alignment.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1). Material: whole blood (with parasite DNA enrichment or amplicon enrichment of target loci).</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report with Plasmodium species, susceptibility profile, <em>hrp2/hrp3</em> status and detected mutations.</li></ul><hr>' +
     av('dev', 'dev', 'none') + '<hr>' +
     '<h2>🎯 Resistance Genes and Mutations</h2>' +
@@ -844,6 +822,9 @@
     '<img src="/assets/images/logo/icon_fusarium_oxysporum.svg" alt="Fusarium oxysporum" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>Fusarium Wilt — <em>Fusarium oxysporum</em></h1>' +
     '<p style="font-size:1.2em;color:#555">Research SIX profile for FOSC isolate DNA with auxiliary SIX4</p></div><hr>' +
+    '<h2>The disease and research goal</h2>' +
+    '<p>Fusarium wilt is a vascular plant disease: the pathogen enters through roots and colonises the xylem, disrupting water transport. Leaves yellow and wilt, growth declines and plants may die. This page focuses on <em>F. oxysporum</em> f. sp. <em>lycopersici</em>, the cause of Fusarium wilt of tomato.</p>' +
+    '<p><strong>The long-term research goal is to support informed fungicide selection</strong> by characterising the pathogen and, in future, linking it to validated resistance markers. The current version reports a research SIX profile only and contains no fungicide-resistance markers, so it does not provide a treatment recommendation.</p>' +
     '<h2>Prototype description</h2>' +
     '<p><em>Fusarium oxysporum</em> species complex (FOSC) includes many formae speciales. Secreted in Xylem (SIX) effectors are informative for research on FOL, but their combination alone does not prove a forma specialis, race or ability to cause tomato wilt.</p>' +
     '<p>The separate RUO prototype 0.1.1 in <code>onsiteseq_agro</code> uses Fol4287 <code>GCF_000149955.1</code> and independent SIX4 <code>AM234064.2</code>.</p>' +
@@ -891,6 +872,9 @@
     '<img src="/assets/images/logo/icon_fusarium_graminearum.svg" alt="Fusarium graminearum" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>Fusarium Head Blight — <em>Fusarium graminearum</em></h1>' +
     '<p style="font-size:1.2em;color:#555">Research TUB2/CYP51B markers, species barcodes and TRI haplotypes</p></div><hr>' +
+    '<h2>The disease and research goal</h2>' +
+    '<p>Fusarium head blight affects wheat, barley and other cereals. Infected spikelets bleach and dry prematurely, grain becomes shrivelled, and yield and quality decline. The pathogens can also produce mycotoxins such as DON and NIV; this prototype does not measure toxin concentrations.</p>' +
+    '<p><strong>The long-term research goal is to support informed fungicide selection</strong> by detecting alleles associated with carbendazim resistance or reduced sensitivity to individual azoles. These results can inform the choice of active ingredient, but do not replace phenotypic sensitivity testing, registered-product requirements or field assessment.</p>' +
     '<h2>Prototype</h2>' +
     '<p>The separate RUO workflow in <code>onsiteseq_agro</code> uses PH-1 <code>GCF_000240135.3</code> and multiple FGSC/TRI references. Input is <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>; output includes separate species, genetic chemotype and resistance-allele statuses in JSON and HTML in <code>results/archive/</code>.</p>' +
     '<p><strong>RUO. Not for diagnosis, fungicide selection or grain-lot clearance.</strong> It does not measure DON/NIV/zearalenone, contamination prevalence or phenotypic resistance. Real ONT reads, plant mNGS and sample preparation are not validated.</p>' +
@@ -925,6 +909,9 @@
     '<img src="/assets/images/logo/icon_alternaria_solani.svg" alt="Alternaria solani" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>Early Blight — Alternaria solani</h1>' +
     '<p style="font-size:1.2em;color:#555">Research panel of SdhB/SdhC/SdhD/cytb and three species barcodes</p></div><hr>' +
+    '<h2>The disease and research goal</h2>' +
+    '<p>Early blight mainly affects tomato and potato. Necrotic leaf lesions, often with concentric rings, cause yellowing and premature defoliation; stem, tomato-fruit and tuber lesions further reduce yield and market quality.</p>' +
+    '<p><strong>The long-term research goal is to support informed fungicide selection</strong> by using SDH and cytb markers to assess the risk of resistance to SDHI and QoI groups when choosing or rotating active ingredients. This requires phenotypic confirmation and consideration of products registered for the crop; a genotype alone does not prescribe treatment.</p>' +
     '<h2>Prototype description</h2>' +
     '<p><em>Alternaria solani</em> causes early blight of potato and tomato. Resistance monitoring requires alleles established for this species: cytb G143A from <em>A. alternata</em> literature must not be transferred by analogy, and an association alone is not a phenotype.</p>' +
     '<p>A separate RUO prototype is implemented in <code>onsiteseq_agro</code>: <code>FASTQ → minimap2 → bcftools → amino-acid calls → JSON + HTML</code>. Exons and both strands are handled, codon changes are combined before translation, and mitochondrial cytb uses translation table 4.</p>' +
@@ -1020,6 +1007,9 @@
     '<img src="/assets/images/logo/icon_pythium.svg" alt="Pythium/Globisporangium" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>Pythium Root Rots and Damping-Off</h1>' +
     '<p style="font-size:1.2em;color:#555">Three Pythium/Globisporangium targets with RefCheck and real positive controls</p></div><hr>' +
+    '<h2>The disease and research goal</h2>' +
+    '<p>Pythium/Globisporangium are oomycetes, commonly managed alongside fungal plant pathogens. They cause seed, root and lower-stem rots and damping-off: seedlings collapse at the substrate surface and die. Wet soils and substrates favour these diseases in vegetables and nursery plants.</p>' +
+    '<p><strong>The long-term research goal is to support informed selection of fungicides active against oomycetes</strong> by distinguishing the target organisms and, in future, incorporating validated sensitivity markers. The current panel provides research species support, but does not assess mefenoxam resistance or recommend treatment.</p>' +
     '<h2>Prototype description</h2>' +
     '<p>This is not a universal Pythium spp. test. It is a research panel for Pythium aphanidermatum, Globisporangium irregulare (Pythium irregulare) and Globisporangium ultimum (Pythium ultimum). Each read selects one best locus before group voting. No race, clade, mefenoxam-resistance, field-phenotype or fungicide call is made.</p>' +
     '<img src="/assets/images/diagrams/pythium_flow.svg" alt="FASTQ, one best locus per read, RefCheck, votes, one target and final JSON/HTML" style="display:block;max-width:100%;height:auto;margin:1.5rem auto">' +
@@ -1111,6 +1101,9 @@
     '<img src="/assets/images/logo/icon_peronospora.svg" alt="Sunflower and onion downy mildew" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>Sunflower and Onion Downy Mildew</h1>' +
     '<p style="font-size:1.2em;color:#555">Two independent RUO packs: Plasmopara halstedii and Peronospora destructor</p></div><hr>' +
+    '<h2>The diseases and research goal</h2>' +
+    '<p>Downy mildews are caused by oomycetes. In sunflower, <em>Plasmopara halstedii</em> causes leaf yellowing and lesions, growth inhibition and potentially severe systemic disease and yield losses. In onion, <em>Peronospora destructor</em> damages leaves and seed stalks, causing pale lesions, sporulation and tissue death that reduce bulb development and quality. Cool, wet conditions favour these diseases.</p>' +
+    '<p><strong>The long-term research goal is to support informed selection of fungicides active against oomycetes</strong> by distinguishing the pathogens of the two crops and, in future, incorporating resistance markers. The current packs assess research species identity, but do not determine phenylamide resistance or automatically prescribe treatment.</p>' +
     '<h2>Prototype description</h2>' +
     '<p>This is implemented as two separate packs, not a generic Peronospora spp. test. Sunflower downy mildew uses Plasmopara halstedii; onion downy mildew uses Peronospora destructor. Each has its own target references, required loci, host control and final status.</p>' +
     '<img src="/assets/images/diagrams/peronospora_flow.svg" alt="Two separate packs with RefCheck, four required loci, NO-CALL and JSON/HTML" style="display:block;max-width:100%;height:auto;margin:1.5rem auto">' +
@@ -1161,7 +1154,7 @@
     '<h2>🧬 Pipeline Description</h2>' +
     '<p><strong>Hepatitis B virus (HBV)</strong> is a hepadnavirus with a partially double-stranded DNA genome (~3.2 kb). Chronic hepatitis B is the leading cause of cirrhosis and hepatocellular carcinoma (HCC) worldwide: WHO estimates ~254 million people live with HBV, and roughly a third of the global burden is in China. Modern nucleos(t)ide analogues (entecavir, tenofovir) have a high resistance barrier, but millions of patients in Asia received lamivudine and adefovir for years — and carry accumulated resistance mutations.</p>' +
     '<p>From nanopore sequencing data our pipeline determines the <strong>virus genotype (A–J)</strong>, the <strong>reverse transcriptase (polymerase) resistance profile</strong>, preC/BCP mutations driving HBeAg-negative disease, and HBsAg escape mutations — a complete genomic passport of the virus for therapy selection and adjustment.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: blood plasma/serum. Optimal: amplicon sequencing of <em>pol</em> and preS/S <strong>or</strong> target enrichment with whole-genome coverage.</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Optimal: amplicon sequencing of <em>pol</em> and preS/S <strong>or</strong> target enrichment with whole-genome coverage.</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — HBV genotype, nucleos(t)ide analogue susceptibility profile, preC/BCP and HBsAg-escape status, therapy interpretation.</li></ul><hr>' +
     '<h2>🧭 Baltimore Class: VII — dsDNA-RT (pararetroviruses)</h2>' +
     '<p>Class VII — the pararetroviruses: their genome is DNA, but it replicates via reverse transcription — the mirror image of Class VI retroviruses. HBV virions package a partially double-stranded circular DNA (rcDNA, ~3.2 kb), which in the hepatocyte nucleus is repaired into covalently closed circular DNA (<strong>cccDNA</strong>) — cccDNA is the very reservoir of chronicity that modern nucleos(t)ide analogues cannot eliminate. From cccDNA the pregenomic RNA (<strong>pgRNA</strong>) is transcribed, which the viral polymerase (<em>pol</em> gene) reverse-transcribes back into DNA during the assembly of new particles. That is why HBV resistance mutations are mutations in the rt domain of the <em>pol</em> gene: the classic YMDD substitution <strong>rtM204V</strong> alters the catalytic motif of the reverse transcriptase and abolishes lamivudine sensitivity (see the mutation table below).</p>' +
@@ -1229,7 +1222,7 @@
     '<p><em>Neisseria meningitidis</em> (meningococcus) is the causative agent of meningococcal disease: from nasopharyngeal carriage to fulminant meningococcemia, in which only a few hours may pass from the first symptoms to death. <strong>Every hour of delay in diagnosis and therapy increases mortality.</strong> Standard diagnostics — CSF or blood culture — take 1–3 days and are often negative because antibiotic therapy has already been started.</p>' +
     '<p>The meningococcal genotype determines all further case management: the <strong>serogroup</strong> (A, B, C, W, Y, X) defines the vaccination strategy for contacts, while the <strong>resistance profile</strong> guides the choice of chemoprophylaxis for the outbreak (ciprofloxacin-resistant strains are increasingly reported).</p>' +
     '<p>Our pipeline provides the complete nanopore data analysis cycle <strong>on site</strong>: serogroup determination, drug resistance profile and clonal assignment of the strain — on the same day, without transferring data to external servers.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: CSF, blood, throat swab; optimal — amplicon sequencing of capsular loci and resistance genes or WGS.</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Optimal — amplicon sequencing of capsular loci and resistance genes or WGS.</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — serogroup, susceptibility profile; QC report for the bioinformatician.</li></ul><hr>' +
     av('dev', 'dev', '🟢 <strong>Partly available</strong> — per isolate: capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a> (serogroup not covered)') + '<hr>' +
     '<h2>🎯 Serogroups and Resistance Markers</h2>' +
@@ -1303,7 +1296,7 @@
     '<p><em>Mycoplasma genitalium</em> is the smallest self-replicating bacterium and an underestimated sexually transmitted pathogen: it causes non-gonococcal urethritis in men, cervicitis and pelvic inflammatory disease in women. The bacterium <strong>has no cell wall</strong>, so it is intrinsically resistant to all β-lactams, and standard culture is virtually impossible — in routine STI diagnostics the pathogen is <strong>frequently missed</strong>.</p>' +
     '<p>The main problem is the speed of resistance growth. Resistance to <strong>azithromycin</strong> already exceeds 50% in a number of countries, yet azithromycin continues to be prescribed "blind" in empirical urethritis regimens. Resistance to <strong>moxifloxacin</strong> — the reserve drug — is spreading in the wake of macrolides. International guidelines (BASHH, Australian STI guidelines) require <strong>resistance testing before therapy</strong> (resistance-guided therapy): a drug can be prescribed only knowing the genotype of the specific strain.</p>' +
     '<p>Our pipeline analyses nanopore data from amplicon sequencing of key resistance loci (<em>23S rRNA</em>, <em>gyrA</em>, <em>parC</em>) or metagenomic sequencing of a sample and determines genetic resistance markers (RUO; not for therapy selection).</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Optimal: amplicon sequencing of <em>23S rRNA</em>, <em>gyrA</em>, <em>parC</em> loci <strong>or</strong> microbiome sequencing of a swab.</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Optimal: amplicon sequencing of <em>23S rRNA</em>, <em>gyrA</em>, <em>parC</em> loci <strong>or</strong> microbiome sequencing.</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — macrolide and fluoroquinolone susceptibility profile, and a QC report for the bioinformatician.</li></ul><hr>' +
     av('dev', 'dev', 'none') + '<hr>' +
     '<h2>🎯 Resistance Genes and Mutations</h2>' +
@@ -1668,7 +1661,7 @@
     '<h2>🧬 Pipeline Description</h2>' +
     '<p><em>Candida albicans</em> is the leading agent of invasive candidiasis in humans: <strong>candidaemia in intensive care units</strong> (one of the main causes of bloodstream infections in hospitals), mucosal and cutaneous candidiasis, and <strong>biofilms on catheters and implants</strong> — azole tolerance within a biofilm is many times higher than in planktonic cells. The hallmark of the species is <strong>yeast ↔ hypha dimorphism</strong>: morphology switching is a key factor of virulence, tissue invasion and biofilm formation.</p>' +
     '<p>The key molecular feature that shapes the pipeline architecture: <em>C. albicans</em> is a <strong>diploid</strong> organism without a full sexual cycle, and in it resistance often develops not through point mutations but through <strong>aneuploidies and structural rearrangements</strong> — the classic example is <strong>isochromosome 5L</strong>, which carries both <em>ERG11</em> (the fluconazole target) and the regulator <em>TAC1</em>. Short reads resolve such rearrangements poorly; nanopore sequencing sees structural variants, copy number changes (CNV) and allows <strong>allele phasing</strong> in a diploid genome. Our pipeline combines <strong>SNV + CNV + aneuploidies in a single run</strong>.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: pure isolate or blood culture. Optimal: rapid library preparation and a <strong>Flongle</strong> run for the on-site scenario (Edge).</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Optimal: rapid library preparation and a <strong>Flongle</strong> run for the on-site scenario (Edge).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — species identification (ITS), AMR profile (azoles, echinocandins), CNV/aneuploidies (including isochromosome 5L), biofilm markers; technical QC report for the bioinformatician.</li></ul><hr>' +
     av('dev', 'dev', 'none') + '<hr>' +
     '<h2>🎯 Markers: Identification, Resistance, Structural Variants</h2>' +
@@ -1738,7 +1731,7 @@
     '<li><strong>Nosocomial outbreaks</strong> — persistent survival on surfaces and patient skin, transmission in ICUs; resistance to a number of disinfectants requires agents with proven activity against <em>C. auris</em>.</li>' +
     '<li><strong>Misidentification</strong> — phenotypic systems confuse it with <em>C. haemulonii</em> and other yeasts; reliable identification is only <strong>molecular</strong> (ITS/D1–D2) or MALDI-TOF with updated databases.</li></ul>' +
     '<p>From nanopore sequencing data our pipeline performs <strong>molecular species identification</strong>, <strong>clade determination (I–VI)</strong> from a SNP panel/whole genome, the <strong>AMR profile</strong> (ERG11, FKS1) and <strong>outbreak tracking</strong>: SNP analysis of isolate relatedness answers the infection control question "who infected whom" and documents nosocomial transmission.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: isolate or screening swabs (axilla/groin). Optimal: rapid library preparation and a <strong>Flongle</strong> run for the hospital scenario (Edge).</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Optimal: rapid library preparation and a <strong>Flongle</strong> run for the hospital scenario (Edge).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) report for the hospital infection control service — species identification, clade, AMR profile, SNP clustering of outbreak isolates; technical QC report for the bioinformatician.</li></ul><hr>' +
     av('dev', 'dev', 'none') + '<hr>' +
     '<h2>🎯 Markers: Identification, Clades, Resistance</h2>' +
@@ -1811,7 +1804,7 @@
     '<p><em>Candida glabrata</em> (modern name — <em>Nakaseomyces glabratus</em>) is the <strong>second most frequent cause of candidaemia</strong> in adults in developed countries and the headliner of the new "Candidiasis Universe" section. Unlike <em>C. albicans</em>, this pathogen is <strong>haploid</strong> and <strong>forms neither true hyphae nor pseudohyphae</strong> — only small budding yeast cells. Persistence in the host is provided by adhesins of the <strong>EPA family</strong>, and its main clinical weapon is a striking ability to evolve resistance right in the course of therapy.</p>' +
     '<p>The core of the problem is <strong>resistance evolving "in front of the eyes of the physician"</strong>. <em>C. glabrata</em> is intrinsically <strong>less susceptible to fluconazole</strong> (SDD category — susceptible, dose-dependent), and under therapeutic pressure rapidly acquires full resistance: <strong>gain-of-function PDR1 mutations</strong> lead to overexpression of the <strong>CDR1/CDR2</strong> efflux pumps (azole resistance), while <strong>FKS1 and FKS2 hot-spot mutations</strong> (e.g. S629P in FKS1, S663P in FKS2) confer resistance to echinocandins. The classic scenario: an ICU patient on micafungin, a few weeks later — <strong>breakthrough candidaemia with a resistant strain</strong>. A separate feature of the species is <strong>MSH2</strong> mutations (mismatch repair system) producing a <strong>mutator (hypermutable) phenotype</strong> that accelerates this whole evolution. Isolates resistant <strong>to both azoles and echinocandins simultaneously</strong> have been described — in such cases practically only amphotericin B remains among the treatment options.</p>' +
     '<p>From nanopore sequencing data of <strong>serial isolates from a single patient</strong> (before and during therapy) our pipeline builds the profile of key resistance genes, performs ITS species identification and <strong>compares the serial isolates with each other</strong> — tracking microevolution within the patient. Long reads give complete coverage of the target genes and <strong>CNV</strong> control (copy number of pumps and targets).</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: culture of serial isolates from blood and other sterile sites. Optimal: rapid library preparation and a <strong>Flongle</strong> run for the on-site scenario (Edge).</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Optimal: rapid library preparation and a <strong>Flongle</strong> run for the on-site scenario (Edge).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — species identification, PDR1/FKS1/FKS2/MSH2 profile, mutation dynamics across serial isolates; technical QC report for the bioinformatician.</li></ul><hr>' +
     av('dev', 'dev', 'none') + '<hr>' +
     '<h2>🎯 Markers: Resistance, Identification, Microevolution</h2>' +
@@ -1881,7 +1874,7 @@
     '<h2>🧬 Pipeline Description</h2>' +
     '<p><em>Candida parapsilosis</em> is a yeast-like fungus and a classic agent of <strong>outbreaks in neonatal intensive care units (NICUs)</strong>. The key mechanism is transmission via the <strong>hands of medical staff</strong> and <strong>invasive devices</strong>: the fungus has a pronounced tropism for biofilms on polymers, so central venous catheters and parenteral nutrition systems become the gateway of <strong>catheter-associated candidaemia</strong>. Historically <em>C. parapsilosis</em> was considered less virulent than <em>C. albicans</em>, but its outbreak potential, persistence in the ward and growing resistance have made it one of the main infection control problems in neonatology.</p>' +
     '<p>From nanopore sequencing data of outbreak isolates our pipeline performs <strong>species identification</strong> (ITS, with differentiation from <em>C. orthopsilosis</em> and <em>C. metapsilosis</em> — a complex of related species with different epidemiology), the <strong>AMR profile</strong> (ERG11 Y132F, TAC1, FKS1) and <strong>SNP-based outbreak tracking</strong> — a genomic answer for infection control: is it a single clone, and where is its source — staff hands or equipment.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: isolates from blood, swabs from staff hands and surfaces, catheter biofilm. Optimal: a <strong>Flongle</strong> run on site for the rapid scenario (Edge).</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Optimal: a <strong>Flongle</strong> run on site for the rapid scenario (Edge).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — species identification, AMR profile (azole-resistance marker <strong>ERG11 Y132F</strong>), SNP clustering of outbreak isolates; technical QC report for the bioinformatician.</li></ul><hr>' +
     av('dev', 'dev', 'none') + '<hr>' +
     '<h2>🎯 Markers: Identification, Resistance, Outbreak</h2>' +
@@ -1943,7 +1936,7 @@
     '<p><em>Candida tropicalis</em> is one of the leading causes of candidaemia in the <strong>Asia-Pacific region</strong> and in haematological/oncological patients against a background of <strong>neutropenia</strong>. The key problem of recent years is the wide spread (first and foremost described for <strong>China</strong>) of clones with <strong>azole cross-resistance</strong> caused by mutations in the <strong>ERG11</strong> gene (primarily <strong>Y132F</strong> and <strong>A395T</strong>, often in combination). Such clones are resistant to <strong>fluconazole and voriconazole</strong> and are detected, among others, in patients <strong>without prior azole exposure</strong>. This gave rise to the discussed hypothesis of an <strong>environmental reservoir</strong> of resistance and its possible link to the use of azole fungicides in agriculture — a classic <strong>One Health</strong> storyline.</p>' +
     '<p><em>Candida krusei</em> (<em>Pichia kudriavzevii</em>) is a species with <strong>intrinsic fluconazole resistance</strong>: this antifungal must not be prescribed empirically, even without waiting for the susceptibility test. Under the selective pressure of <strong>echinocandins</strong> the species acquires <strong>FKS1</strong> mutations, narrowing an already narrow arsenal. A historical fact: the species is named after the Russian microbiologist <strong>V. I. Kudryavtsev</strong>, a researcher of yeast taxonomy.</p>' +
     '<p>From nanopore sequencing data of an isolate our pipeline performs <strong>ITS species identification</strong> (krusei vs tropicalis differentiation is critical: the species have different starting therapy), determines the <strong>AMR profile</strong> (ERG11 Y132F/A395T, TAC1, FKS1) and <strong>tracks the spread of resistant clones</strong> by SNP distances.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: pure isolate culture (blood culture, sterile sites). Optimal: rapid library preparation and a <strong>Flongle</strong> run for the "isolate → report within a shift" scenario (Edge).</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Optimal: rapid library preparation and a <strong>Flongle</strong> run for the "isolate → report within a shift" scenario (Edge).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — species identification, AMR profile explicitly stating that for <em>C. krusei</em> <strong>fluconazole is excluded</strong>; SNP clustering for the epidemiologist; technical QC report for the bioinformatician.</li></ul><hr>' +
     av('dev', 'dev', 'none') + '<hr>' +
     '<h2>🎯 Markers: Identification, Resistance, Clones</h2>' +
@@ -2009,7 +2002,7 @@
     '<p><strong>Core #2 — culture is laborious, molecular identification is faster and more reliable.</strong> Lipid dependence requires special media (Dixon agar with a lipid supplement), growth is slow (days), and phenotypic methods <strong>do not differentiate the ~18 species of the genus</strong>. Direct molecular identification from blood, a catheter tip or skin by ITS/LSU gives a species-level answer within hours — without waiting for a culture that may never grow.</p>' +
     '<p><strong>Core #3 — zoonotic outbreaks and One Health.</strong> <em>M. pachydermatis</em> is the only <strong>lipid-independent</strong> species of the genus, a permanent inhabitant of canine skin and ears. NICU outbreaks have been documented in which staff <strong>brought the fungus on their hands from household pets</strong>, infecting preterm infants through catheters. <strong>SNP tracing</strong> of genomic data links clinical isolates to the source (the pet of a specific staff member) — this changes infection-control measures from "sterilise everything" to targeted elimination of the source. The One Health loop is closed by resistance: dogs with Malassezia otitis and dermatitis are massively treated with <strong>azoles in veterinary medicine</strong>, and azole-resistant <em>M. pachydermatis</em> strains have already been described — a potential reservoir of resistance next door to the preterm unit. A related topic is catheter-associated outbreaks of <em>Candida parapsilosis</em> in the same NICUs: see the <a href="/parapsilosis/">Candida parapsilosis page</a>.</p>' +
     '<p>From nanopore sequencing data our pipeline performs <strong>species identification</strong> (full-length ITS + D1/D2 LSU), <strong>SNP typing</strong> for outbreak tracing and <strong>detection of azole resistance</strong> via ERG11 and efflux mechanisms.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: blood, catheter tip, skin scraping, canine external ear discharge (veterinary sample). Skin samples are <strong>low biomass</strong>, so the amplicon approach (ITS/D1D2) is optimal, together with a rapid <strong>Flongle</strong> run (Edge).</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). For data with low pathogen read counts, the amplicon approach (ITS/D1D2) is optimal, together with a rapid <strong>Flongle</strong> run (Edge).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — species identification, ERG11/efflux profile, SNP clustering of outbreak isolates with an indication of the probable source; technical QC report for the bioinformatician.</li></ul><hr>' +
     av('dev', 'dev', 'none') + '<hr>' +
     '<h2>🎯 Markers: Identification, Resistance, Tracing</h2>' +
@@ -2072,7 +2065,7 @@
     '<p><em>Cryptococcus neoformans</em> is an encapsulated basidiomycete yeast; <strong>cryptococcal meningitis is the leading cause of adult meningitis</strong> in countries with high HIV prevalence: an estimated <strong>~112,000–152,000 deaths every year</strong>, up to <strong>19% of all HIV-related mortality</strong>. In 2022 the <strong>WHO included Cryptococcus in the fungal priority pathogens list — in the critical group</strong>. The infection is also gaining importance in China — including in patients <strong>without HIV</strong>, which blurs the familiar clinical picture.</p>' +
     '<p>A separate problem is <em>C. gattii</em>: historically a "tropical" species, it infects <strong>immunocompetent</strong> people (the famous Vancouver Island and Pacific Northwest outbreak, with the range expanding together with the climate), causes a more severe course with neuro-obstructions and responds worse to fluconazole. The signature of the genus is the <strong>enormous polysaccharide capsule</strong>: the main virulence factor and at the same time an obstacle to classical PCR DNA extraction (but not to nanopore library preparation).</p>' +
     '<p>From nanopore sequencing data our pipeline performs <strong>species identification</strong> (<em>neoformans</em> vs <em>gattii</em> — prognostically these are different diseases), determines <strong>molecular types</strong> VNI–VNIV (<em>neoformans</em>) and VGI–VGIV (<em>gattii</em>) and builds an <strong>azole resistance profile</strong> — including <strong>aneuploidies and CNVs</strong> that short reads cannot see.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: pure isolate, CSF. Optimal — <strong>ITS / D1–D2</strong> amplicons on <strong>Flongle</strong> for rapid species identification (Edge).</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Optimal — <strong>ITS / D1–D2</strong> amplicons on <strong>Flongle</strong> for rapid species identification (Edge).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — species, molecular type, fluconazole susceptibility profile (ERG11, AFR1, chromosome 1 disomy), virulence markers; technical QC report for the bioinformatician.</li></ul><hr>' +
     av('dev', 'dev', 'none') + '<hr>' +
     '<h2>🎯 Markers: Identification, Typing, Resistance</h2>' +
@@ -2138,7 +2131,7 @@
     '<p><em>Streptococcus pneumoniae</em> (pneumococcus) is a Gram-positive <strong>lancet-shaped diplococcus</strong> with <strong>α-haemolysis</strong> on blood agar and a prominent polysaccharide capsule. It is the leading cause of <strong>community-acquired pneumonia</strong>, bacterial <strong>meningitis</strong> and <strong>acute otitis media in children</strong>, as well as sinusitis and bacteraemia in the elderly. Airborne transmission and nasopharyngeal carriage (up to 20–40% of healthy children) make the pneumococcus a permanent resident of the population — and a permanent source of invasive infections.</p>' +
     '<p>The key genomic theme of the pneumococcus is <strong>penicillin resistance through mosaic pbp2x, pbp2b and pbp1a genes</strong>. The pneumococcus is naturally competent: it takes up DNA from commensal streptococci of the mitis group (<em>S. mitis</em>, <em>S. oralis</em>) and integrates their fragments into its own penicillin-binding protein genes. The resulting <strong>mosaic PBPs</strong> have reduced affinity for β-lactams, with MIC rising stepwise as foreign blocks accumulate. Phenotypic testing cannot predict such a mosaic — whereas <strong>sequencing sees it directly</strong>, block by block.</p>' +
     '<p>The second theme is <strong>serotyping from the capsular cps locus</strong>: <strong>more than 90 serotypes</strong> are known, and the capsule is precisely the target of conjugate vaccines. After the introduction of PCV13 the population structure shifted: <strong>non-vaccine serotypes (19A, 22F, 33F, 8 and others)</strong> are on the rise — a classic vaccine escape that requires continuous genomic surveillance. WGS serotyping (the SeroBA approach) is more accurate than the Quellung reaction and requires no panel of antisera.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: sputum, CSF, blood, nasopharyngeal swab. The mosaic pbp genes of <strong>2–3 kb</strong> and the capsular locus of <strong>~10–20 kb</strong> fit entirely within long nanopore reads — an ideal scenario for a <strong>Flongle</strong> flow cell on the Nanoporus sequencer in on-site format (Edge, RUO).</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). The mosaic pbp genes of <strong>2–3 kb</strong> and the capsular locus of <strong>~10–20 kb</strong> fit entirely within long nanopore reads — an ideal scenario for a <strong>Flongle</strong> flow cell on the Nanoporus sequencer in on-site format (Edge, RUO).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — species identification, capsular serotype, susceptibility profile (β-lactams, macrolides, fluoroquinolones) with interpretation of mosaic pbp; technical QC report for the bioinformatician.</li></ul><hr>' +
     av('dev', 'dev', '🟢 <strong>Partly available</strong> — per isolate: capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a> (cps serotype not covered)') + '<hr>' +
     '<h2>🎯 Markers: Identification, Resistance, Serotype</h2>' +
@@ -2209,7 +2202,7 @@
     '<h2>🧬 Pipeline Description</h2>' +
     '<p><em>Streptococcus pyogenes</em> (group A β-haemolytic streptococcus, <strong>GAS</strong>) is a Gram-positive coccus forming chains (hence "strepto-") and one of the most strictly human-adapted pathogens: it colonises and infects humans only. The spectrum of disease is unusually wide: from <strong>streptococcal pharyngitis, scarlet fever and erysipelas</strong> to <strong>invasive forms</strong> — necrotising fasciitis and streptococcal toxic shock syndrome (STSS) with a case fatality of <strong>30–70%</strong>. A separate cluster is the <strong>non-suppurative sequelae</strong>: rheumatic fever and post-streptococcal glomerulonephritis, which define the long-term burden on cardiology and nephrology.</p>' +
     '<p>From nanopore sequencing data our pipeline performs <strong>emm typing</strong> (from the 5\'-end of the <em>emm</em> gene encoding the M protein) — the gold standard of GAS epidemiology with <strong>250+ known types</strong>; determines the <strong>superantigen toxin profile</strong> (speA, speC, ssa) and <strong>macrolide resistance genes</strong> (ermB, mefA). Sequencing replaces Sanger in emm typing and simultaneously answers virulence and susceptibility — from a single run.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: throat swab, wound discharge, aspirate from the lesion, blood. The genome is small (~1.9 Mb): an amplicon emm assay on <strong>Flongle</strong> is optimal for the on-site scenario (Edge); whole genome — for invasive forms.</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). The genome is small (~1.9 Mb): an amplicon emm assay on <strong>Flongle</strong> is optimal for the on-site scenario (Edge); whole genome — for invasive forms.</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — emm type, toxin profile (STSS risk), macrolide resistance markers; technical QC report for the bioinformatician.</li></ul><hr>' +
     av('dev', 'dev', '🟢 <strong>Partly available</strong> — per isolate: capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a> (emm type not covered)') + '<hr>' +
     '<h2>🎯 Markers: emm Typing, Toxins, Resistance</h2>' +
@@ -2280,7 +2273,7 @@
     '<h2>🧬 Pipeline Description</h2>' +
     '<p><em>Streptococcus agalactiae</em> is a Gram-positive group B coccus (GBS) that harmlessly colonises the gastrointestinal and urogenital tract of <strong>10–30% of pregnant women</strong>, yet remains the <strong>leading cause of neonatal sepsis and meningitis</strong>. Two clinical forms are distinguished: <strong>early-onset disease (up to 7 days of life)</strong> — vertical transmission during delivery from a colonised mother, and <strong>late-onset (up to 3 months)</strong> — with a predominance of meningitis. Without intrapartum prophylaxis up to half of infected newborns fall ill; with prophylaxis the risk drops dozens-fold. The standard is screening of pregnant women at <strong>35–37 weeks</strong> by swab culture: if colonisation is detected, intrapartum prophylaxis with <strong>penicillin</strong> is prescribed. The problem is that culture takes <strong>18–48 hours</strong> and offers nothing to a woman admitted in labour without screening — that is exactly where a rapid molecular answer is needed.</p>' +
     '<p>From nanopore sequencing data our pipeline performs <strong>species identification</strong> (cfb — CAMP factor), <strong>capsular serotyping</strong> (Ia, Ib, II–IX from cps genes), detection of the <strong>hypervirulent clone CC17 (ST-17)</strong> — the main culprit of neonatal invasive forms, and determination of <strong>resistance markers</strong> — critical for pregnant women with penicillin allergy. The small genome (~<strong>2.2 Mb</strong>) is ideal for a rapid run on <strong>Flongle</strong> right in the delivery unit.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: vaginal-rectal swab, neonatal CSF/blood. Optimal: rapid library preparation and a <strong>Flongle</strong> run for the on-site scenario in the labour ward (Edge).</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Optimal: rapid library preparation and a <strong>Flongle</strong> run for the on-site scenario in the labour ward (Edge).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — GBS species identification, capsular serotype, clonal affiliation (CC17), susceptibility profile; technical QC report for the bioinformatician.</li></ul><hr>' +
     av('dev', 'dev', '🟢 <strong>Partly available</strong> — per isolate: capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a> (capsular serotype not covered)') + '<hr>' +
     '<h2>🎯 Markers: Identification, Serotypes, Resistance</h2>' +
@@ -2352,7 +2345,7 @@
     '<h2>🧬 Pipeline Description</h2>' +
     '<p><em>Enterococcus faecium</em> is a Gram-positive coccus (pairs and short chains) and an <strong>ESKAPE pathogen</strong>, one of the main agents of hospital-acquired infections in the ICU: <strong>bacteraemia, urinary tract infections, intra-abdominal infections</strong>. It becomes especially severe in immunosuppressed patients — in <strong>haemato-oncology and transplantology</strong> vancomycin-resistant (VRE) bacteraemia carries high mortality, and the therapeutic arsenal is running out: the hospital clone <strong>CC17</strong> is already resistant to ampicillin (<em>pbp5</em>) and high-level aminoglycosides (<em>aac(6\')-aph(2\'\')</em>), and resistance to the reserve drugs — <strong>linezolid and daptomycin</strong> — is rising (<em>cfr</em>, <em>optrA</em>).</p>' +
     '<p>The key to therapy and epidemiology is the <strong>vanA/vanB clusters</strong> on plasmids and transposons (Tn1546): <strong>vanA</strong> confers high-level resistance to both vancomycin and teicoplanin, while <strong>vanB</strong> confers variable resistance under which teicoplanin may remain active. Therefore <strong>the genotype matters more than the phenotype</strong> for regimen selection. From nanopore sequencing data our pipeline determines the van genotype, the AMR profile, clonal affiliation and — during outbreaks — WGS tracing of transmission (cgMLST / core-genome SNP), turning rectal screening into a manageable infection-control tool.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: rectal swabs (carriage screening), blood culture, urine, intra-abdominal discharge. Optimal: screening sequencing of the vanA/vanB amplicon on <strong>Flongle</strong> for an answer in hours (Edge).</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Optimal: screening sequencing of the vanA/vanB amplicon on <strong>Flongle</strong> for an answer in hours (Edge).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — species identification (<em>ddl</em>), van genotype with interpretation for therapy, AMR profile and, in an outbreak, cluster analysis of isolates; technical QC report for the bioinformatician.</li></ul><hr>' +
     av('dev', 'dev', '🟢 <strong>Partly available</strong> — per isolate: capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a> (plasmid context and Tn1546 structure not covered)') + '<hr>' +
     '<h2>🎯 Markers: Identification, van Clusters, Resistance</h2>' +
@@ -2420,7 +2413,7 @@
     '<h2>🧬 Pipeline Description</h2>' +
     '<p><em>Haemophilus influenzae</em> (Pfeiffer\'s bacillus) is a small Gram-negative <strong>pleomorphic coccobacillus</strong>, a commensal of the nasopharynx and a causative agent of otitis, sinusitis, <strong>COPD exacerbations</strong> (the second most frequent bacterial pathogen after the pneumococcus) and pneumonia; in unvaccinated children — epiglottitis and meningitis (historically the capsular type b, Hib). Culture-based diagnostics is slow and demanding: the bacterium is fastidious, grows only on <strong>chocolate agar</strong> and requires growth factors <strong>X (haemin) and V (NAD)</strong>. Genomics bypasses this problem: the answer does not depend on whether the culture grows.</p>' +
     '<p>From nanopore sequencing data our pipeline determines the <strong>AMR profile with mandatory analysis of ftsI mutations</strong> (the key point — below), the <strong>serotype (a–f or non-typeable NTHi)</strong> from the capsular locus and <strong>species identification</strong> with differentiation from the non-pathogenic look-alike <em>H. haemolyticus</em>. The genome is small (<strong>~1.8 Mb</strong>), and the key targets — the ftsI + blaTEM amplicon and the capsular locus — deliver an answer <strong>within hours</strong> in a hospital or an outpatient clinic on an Edge unit with Flongle.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: sputum, nasopharyngeal swab, middle-ear exudate, CSF, blood. Optimal — rapid library preparation and a run on <strong>Flongle</strong> for the on-site scenario (Edge).</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Optimal — rapid library preparation and a run on <strong>Flongle</strong> for the on-site scenario (Edge).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — species identification, serotype, AMR profile (including BLNAR status); technical QC report for the bioinformatician.</li></ul><hr>' +
     av('dev', 'dev', '🟢 <strong>Partly available</strong> — per isolate: capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a> (a–f/NTHi serotype not covered)') + '<hr>' +
     '<h2>🎯 Markers: Resistance, Serotype, Identification</h2>' +
@@ -2480,7 +2473,7 @@
     '<ul><li><strong>The BLNAR trap is scaling up</strong> — the proportion of BLNAR strains is growing worldwide, and in East Asia (Japan, Korea, China) reaches tens of percent of clinical isolates; low-BLNAR is growing as well. A β-lactamase test "does not see" such a strain, and phenotypic susceptibility testing requires growing a capricious culture — only ftsI sequencing gives the right answer immediately.</li>' +
     '<li><strong>COPD is everyday work</strong> — <em>H. influenzae</em> is the second most frequent bacterial cause of COPD exacerbations and a common cause of community-acquired pneumonia; a wrong empirical regimen in a COPD patient means hospitalisation. An answer within hours on an Edge unit in the outpatient clinic changes tactics the same day.</li>' +
     '<li><strong>Post-Hib epidemiology</strong> — the Hib vaccine (one of the most successful in history) shifted invasive infections towards NTHi and non-b serotypes; Hia outbreaks in Indigenous populations of North America show that serotyping remains clinically and epidemiologically significant — and genomic serotyping is more reliable than agglutination.</li>' +
-    '<li><strong>Fastidiousness as an argument for sequencing</strong> — culturing <em>H. influenzae</em> (chocolate agar, X and V factors, CO₂ incubation) is slow and often fails after the first antibiotic dose. The small genome (~1.8 Mb) makes direct sequencing from clinical material practical even on Flongle.</li>' +
+    '<li><strong>Fastidiousness as an argument for sequencing</strong> — culturing <em>H. influenzae</em> (chocolate agar, X and V factors, CO₂ incubation) is slow and often fails after the first antibiotic dose. Analysis of the small genome (~1.8 Mb) from FASTQ data is practical even on Flongle.</li>' +
     '<li><strong>The H. haemolyticus look-alike</strong> — without molecular verification the share of "NTHi" in swabs is overestimated; composite markers (iga/lgtC) in the pipeline close this question automatically.</li></ul><hr>' +
     '<h2>🔬 Sources</h2>' +
     '<ul><li>📄 <a href="https://www.ncbi.nlm.nih.gov/books/">StatPearls — Haemophilus influenzae (NCBI Bookshelf)</a></li>' +
@@ -2497,7 +2490,7 @@
     '<h2>🧬 Pipeline Description</h2>' +
     '<p>Cytomegalovirus (CMV, HHV-5) is a β-herpesvirus with a <strong>seroprevalence of 60–90% in the adult population</strong>. In an immunocompetent host it lies dormant in monocytes; after <strong>solid-organ or bone marrow transplantation</strong> it becomes the leading viral pathogen: CMV viraemia, pneumonitis, colitis, retinitis, oesophagitis. Beyond direct organ damage, CMV carries <strong>indirect effects</strong>: it increases the risk of graft rejection and opens the door to fungal and bacterial superinfections — which is exactly why the virus is managed prophylactically (valganciclovir, letermovir) and the viral load is monitored.</p>' +
     '<p>The classic clinical trap is <strong>refractory CMV</strong>: the load does not fall on ganciclovir/valganciclovir for weeks. There are only two causes — insufficient immunity or a <strong>resistant virus</strong> — and the solutions are opposite. A reference laboratory (Sanger) answers within <strong>weeks</strong>; our pipeline, from nanopore sequencing data, genotypes the resistance genes <strong>in hours</strong>, on site, in the transplant centre. Deep sequencing catches <strong>minor resistant subpopulations (5–20%)</strong> that Sanger fundamentally cannot see — yet it is precisely they that are selected under therapy and lead to failure of the treatment line.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: plasma/whole blood of a post-transplant patient (viraemia confirmed by PCR). Optimal — a <strong>Flongle</strong> run (Nanoporus sequencer, Edge) right in the transplant centre laboratory.</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Optimal — a <strong>Flongle</strong> run (Nanoporus sequencer, Edge) right in the transplant centre laboratory.</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — resistance genotype across UL97/UL54/UL56/UL51/UL89 with subpopulation fractions, drug-level interpretation (ganciclovir / foscarnet / cidofovir / letermovir / maribavir), viral load estimation from the same data; technical QC report for the bioinformatician.</li></ul><hr>' +
     '<h2>🧭 Baltimore Class: I — double-stranded DNA (dsDNA)</h2>' +
     '<p>CMV belongs to <strong>Class I of the Baltimore classification</strong> — double-stranded DNA viruses. Their expression strategy is the most "cellular": the dsDNA genome is transcribed by DNA-dependent RNA polymerase (host and viral) into mRNA, which is immediately translated into protein — the classic <strong>DNA → mRNA → protein</strong> scheme, with no reverse transcription and no RNA intermediates. The CMV genome — <strong>~235 kb</strong>, the largest among human herpesviruses — is riddled with repeats (inverted b\'/c\' repeats flanking the unique UL and US segments), and in monocytes the virus goes latent, persisting as episomal dsDNA. For the pipeline this means two things: dsDNA is a <strong>stable target</strong> that requires no reverse-transcription step and is read directly by the nanopore, including native methylation; and long ONT reads <strong>span the repeats end to end</strong>, where short reads of a dsDNA genome collapse and fail to phase.</p>' +
@@ -2571,7 +2564,7 @@
     '<p>Herpes simplex virus type 1 (HSV-1, HHV-1) is the leading cause of <strong>sporadic fatal encephalitis</strong> in adults: the virus strikes the <strong>temporal lobes</strong>, causing haemorrhagic necrosis. Without treatment, mortality is <strong>~70%</strong>; with early intravenous acyclovir it falls to <strong>~20–30%</strong> — but every hour of therapeutic delay irreversibly costs neurons and cognitive functions. HSV-2 accounts for genital infection, <strong>neonatal herpes</strong> (sepsis and encephalitis of newborns with mortality up to 60% without treatment) and recurrent aseptic meningitis.</p>' +
     '<p>CSF PCR is the gold standard of diagnostics, but it has blind spots: in the <strong>first 24–72 hours</strong> of illness PCR can be false-negative, atypical and vaccine-associated cases escape it, and above all — <strong>PCR does not answer the question of resistance</strong>. In immunosuppressed patients (organ and HSCT transplantation, HIV) acyclovir resistance reaches <strong>4–14%</strong>: the phenotypic test requires viral culture and takes <strong>weeks</strong>, whereas the genotype across <strong>UL23</strong> (thymidine kinase, ~95% of resistance cases) and <strong>UL30</strong> (DNA polymerase) delivers the answer in hours and immediately points to a change of therapy (foscarnet, cidofovir).</p>' +
     '<p>From nanopore sequencing data our pipeline combines three tasks in a single run: <strong>CSF mNGS</strong> (detection of HSV together with the differential panel — VZV, enteroviruses, HHV-6, bacterial meningitis), <strong>resistance genotyping</strong> across UL23/UL30 and <strong>whole-genome assembly</strong> for strain epidemiology.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: CSF (priority), vesicular fluid, mucosal swabs, blood in neonatal infection. Optimal — a run on <strong>Flongle</strong> for the emergency scenario (Edge) in intensive care.</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Optimal — a run on <strong>Flongle</strong> for the emergency scenario (Edge) in intensive care.</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — species and type of virus (HSV-1/HSV-2 by US6), resistance genotype with interpretation of UL23/UL30 mutations, differential panel by mNGS; technical QC report for the bioinformatician.</li></ul><hr>' +
     '<h2>🧭 Baltimore Class: I — double-stranded DNA (dsDNA)</h2>' +
     '<p>HSV-1 and HSV-2 belong to <strong>Class I of the Baltimore classification</strong> — double-stranded DNA viruses. Their expression strategy is the most "cellular": the dsDNA genome is transcribed by DNA-dependent RNA polymerase (host and viral) into mRNA, which is immediately translated into protein — the classic <strong>DNA → mRNA → protein</strong> scheme, with no reverse transcription and no RNA intermediates. The HSV genome is <strong>~152 kb</strong> of dsDNA with a characteristic architecture: the unique UL and US segments are surrounded by <strong>terminal and internal inverted repeats</strong> (TRL/IRL/IRS/TRS), and in ganglion neurons the virus establishes lifelong latency. For the pipeline this means two things: dsDNA is a <strong>stable target</strong> that requires no reverse-transcription step and is read directly by the nanopore, including native methylation; and long ONT reads <strong>resolve the inverted repeats in full</strong>, allowing the genome to be assembled into a single contig and indels in the homopolymer tracts of UL23 to be mapped precisely.</p>' +
@@ -2654,12 +2647,12 @@
     '<li><strong>~9% of gastric carcinomas</strong> (EBV-associated gastric cancer — a distinct molecular subtype per TCGA);</li>' +
     '<li><strong>Infectious mononucleosis</strong> — the classic manifestation of primary infection;</li>' +
     '<li><strong>Multiple sclerosis</strong> — EBV infection is recognised as the leading risk factor (an almost necessary condition according to large cohorts).</li></ul>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: plasma (cell-free EBV DNA), tumour/lymph node biopsy, nasopharyngeal lavage, whole blood (PTLD monitoring).</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — viral load, strain type (EBV-1/EBV-2), LMP1 variants, clonality assessment by terminal repeats, methylation profile and latency programme; technical QC report for the bioinformatician.</li></ul><hr>' +
     '<h2>🎯 What the Pipeline Determines: Three Levels of Analysis</h2>' +
     '<p>As on our <a href="/hpv/">HPV page</a>, nanopore sequencing in a single run solves tasks for which qPCR and short reads require three different tests — or do not solve them at all.</p>' +
     tbl(['Level', 'Task', 'Clinical Significance'], [
-      ['<strong>1. Detection and load</strong>', 'Quantitative determination of EBV DNA in plasma/material', 'NPC screening and monitoring; PTLD management after transplantation'],
+      ['<strong>1. Detection and load</strong>', 'Quantitative determination of EBV DNA in sequencing data', 'NPC screening and monitoring; PTLD management after transplantation'],
       ['<strong>2. Genomic analysis</strong>', 'Strain typing <strong>EBV-1/EBV-2</strong> (EBNA-2/3 genes), <strong>LMP1</strong> variants (incl. the 30-bp deletion del-LMP1 associated with NPC), <strong>tumour clonality by the number of terminal repeats</strong>', 'Monoclonal episomal EBV = proof that the tumour grew from a single infected cell; deleted LMP1 — a marker of increased oncogenicity'],
       ['<strong>3. Latency epigenetics</strong>', 'Direct reading of <strong>viral genome methylation</strong> from native reads + analysis of the <strong>Cp/Wp</strong> promoters', 'Distinguish the latency programme (I/II/III) from the lytic cycle — the key to understanding tumour state and therapy response']
     ]) +
@@ -2743,7 +2736,7 @@
     '<p><strong>Human herpesviruses 6 (HHV-6A and HHV-6B)</strong> are β-herpesviruses with lifelong latency. HHV-6B causes <strong>exanthem subitum (roseola)</strong> in children, and in transplanted patients HHV-6 reactivation produces severe complications: <strong>post-transplant limbic encephalitis</strong> (a classic after haematopoietic stem cell transplantation, HSCT), pneumonitis and suppression of haematopoiesis.</p>' +
     '<p>But HHV-6 has a unique trap that no other herpesvirus possesses: <strong>iciHHV-6</strong> (inherited chromosomally integrated HHV-6). About <strong>~1% of people</strong> carry the complete HHV-6 genome <strong>chromosomally integrated into the germline</strong> — the virus embedded itself into the telomeric regions of an ancestor\'s chromosomes and is now inherited like an ordinary gene. In such a patient, blood PCR (especially of whole blood) shows <strong>enormous "viral loads" — millions of copies/ml</strong> — but this is not an active infection, it is <strong>their own genome</strong>: every cell carries one copy of the virus. The outcome: false diagnoses of "refractory viraemia", months of unnecessary <strong>ganciclovir/foscarnet</strong> with their myelotoxicity and nephrotoxicity — up to withdrawal of life-sustaining immunosuppression.</p>' +
     '<p>Our pipeline settles the question with <strong>long nanopore reads</strong>: they capture <strong>"virus–chromosome" chimeric reads</strong> and junctions with telomeric repeats <strong>(TTAGGG)n</strong> — direct proof of germline integration, while the coverage ratio (<strong>~1 viral copy per cell</strong> in iciHHV-6 versus growth during replication) distinguishes integration from active reactivation.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: whole blood, plasma, CSF (when encephalitis is suspected).</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — species (HHV-6A/6B), <strong>integration status (iciHHV-6 yes/no)</strong>, copy-number estimate, interpretation of the "viral load"; technical QC report for the bioinformatician.</li></ul><hr>' +
     '<h2>🧭 Baltimore Class: I — double-stranded DNA (dsDNA)</h2>' +
     '<p>HHV-6A and HHV-6B belong to <strong>Class I of the Baltimore classification</strong> — double-stranded DNA viruses. Their expression strategy is the most "cellular": the dsDNA genome is transcribed by DNA-dependent RNA polymerase (host and viral) into mRNA, which is immediately translated into protein — the classic <strong>DNA → mRNA → protein</strong> scheme, with no reverse transcription and no RNA intermediates. The HHV-6 genome is <strong>~160 kb</strong> of dsDNA with telomere-like repeats at its ends, and it is these repeats that enable an ability unique among herpesviruses — <strong>integration into the telomeres of host chromosomes</strong> (iciHHV-6): viral dsDNA embeds into chromosomal dsDNA and is inherited through the germline. For the pipeline this means two things: dsDNA is a <strong>stable target</strong> that requires no reverse-transcription step and is read directly by the nanopore, including native methylation; and long ONT reads <strong>capture the chimeric virus–chromosome junctions in full</strong>, distinguishing integration from replication where qPCR is fundamentally powerless.</p>' +
@@ -2824,7 +2817,7 @@
     '<ul><li><strong>Human Microbiome Project (HMP, NIH, 2007–2016)</strong> — showed that <strong>microbial genes outnumber human genes roughly 100-fold</strong> and that <strong>there is no single "healthy microbiome"</strong>: the taxonomic composition of healthy people differs radically, whereas the <strong>functional profile (metabolic pathways) is more stable</strong> than the species list.</li>' +
     '<li><strong>MetaHIT (EU, 2008–2012)</strong> — built a catalogue of <strong>3.3 million microbial genes</strong>, described <strong>enterotypes</strong> (stable community configurations dominated by <em>Bacteroides</em>, <em>Prevotella</em> or <em>Ruminococcus</em>) and linked <strong>low microbiome gene richness to obesity, systemic inflammation and inflammatory bowel disease (IBD)</strong>.</li></ul>' +
     '<p>The common conclusion of both projects: <strong>the diagnostic value of metagenomics lies in functions and strains, not in a list of genera</strong>. Our pipeline is built exactly this way: full-length 16S and shotgun metagenomics on long nanopore reads deliver species/strain-level resolution, functional annotation and the resistome in a single run.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: stool, rectal swabs, mucosal biopsies. For the <strong>Edge scenario (Flongle)</strong>, 16S/ITS amplicons and targeted panels are optimal; deep gut shotgun sequencing is a Desktop/Cloud task (MinION and above).</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). For the <strong>Edge scenario (Flongle)</strong>, 16S/ITS amplicons and targeted panels are optimal; deep gut shotgun sequencing is a Desktop/Cloud task (MinION and above).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — species-level taxonomic profile, diversity metrics (Shannon index, gene richness), dysbiosis markers, recovery dynamics after FMT, resistome (AMR genes); technical QC report for the bioinformatician.</li></ul><hr>' +
     '<h2>📊 Product Availability</h2>' +
     tbl(['Platform', 'Availability Status'], [
@@ -2895,7 +2888,7 @@
     '<h2>🧬 Pipeline Description</h2>' +
     '<p>The vaginal microbiome — one of the five key body sites of the <strong>Human Microbiome Project</strong> — is unique among human biomes for its <strong>low diversity</strong>: unlike the gut, health here is defined not by species richness but by the <strong>dominance of lactobacilli</strong>. Vaginal communities are described by five types — <strong>Community State Types (CST I–V)</strong>: <strong>CST I</strong> (dominated by <em>Lactobacillus crispatus</em>) is a protective state with low pH and a stable barrier; <strong>CST IV</strong> (diverse anaerobes — <em>Gardnerella</em>, <em>Prevotella</em>, <em>Atopobium</em>) is dysbiosis, clinically corresponding to bacterial vaginosis. Prognostically it is critical to distinguish both "favourable" and "transitional" states: <em>L. iners</em> is not a protector but a bridge to dysbiosis.</p>' +
     '<p>From nanopore <strong>full-length 16S rRNA gene</strong> sequencing data our pipeline determines the CST, the species composition of lactobacilli and key anaerobes, and risk markers of preterm birth and recurrent bacterial vaginosis — from a self-collected sample, within hours.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: a <strong>self-collected</strong> vaginal swab (low biomass is not an obstacle). Optimal: rapid library preparation and a <strong>Flongle</strong> run for the outpatient screening scenario (Edge).</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Optimal: rapid library preparation and a <strong>Flongle</strong> run for the outpatient screening scenario (Edge).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — CST classification, species-level lactobacillus profile, dysbiosis markers and risk assessment; technical QC report for the bioinformatician.</li></ul><hr>' +
     av('dev', 'dev', 'none') + '<hr>' +
     '<h2>🎯 Markers: CST, Lactobacilli, Anaerobes</h2>' +
@@ -2960,7 +2953,7 @@
     '<p><strong>Hypervirulent Klebsiella pneumoniae (hvKP)</strong> is a variant of K. pneumoniae that causes primary pyogenic liver abscesses with metastatic spread (endophthalmitis, meningitis, lung and soft-tissue abscesses) in immunocompetent patients. It is characterised by capsular serotypes <strong>K1/K2</strong>, the dominant sequence type <strong>ST23</strong>, and the hypermucoviscous phenotype (positive string test). The key risk factor is diabetes mellitus.</p>' +
     '<p>Virulence is determined by a large <strong>pLVPK-type plasmid</strong> (~200 kb): its markers are the capsule regulators <strong>rmpA/rmpA2</strong>, the aerobactin locus (<strong>iucA/iutA</strong> — the most specific hvKP marker), salmochelin <strong>iroB</strong> and the metabolic marker <strong>peg-344</strong>. The plasmid is rich in repeats and IS elements, so short reads cannot assemble it — this is the main advantage of nanopore sequencing: long reads deliver the complete structure of virulence and resistance plasmids, a hybrid/T2T assembly and, simultaneously, MLST, capsular type (wzi, Kaptive) and the resistome.</p>' +
     '<p>Our pipeline answers the central question of infection control: <strong>convergence of hypervirulence and carbapenem resistance</strong>. Outbreaks of ST11 CR-hvKP (blaKPC-2) with high mortality in Chinese hospitals have shown that tracking such convergent strains is a priority task.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: culture, ascitic/puncture fluid, blood. Optimal: whole-genome sequencing of the isolate or targeted/metagenomic enrichment.</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Optimal: whole-genome sequencing of the isolate or targeted/metagenomic enrichment.</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — hvKP/cKP verdict, capsular serotype and wzi allele, ST (MLST), pLVPK virulence marker profile, resistome and convergent-risk assessment.</li></ul><hr>' +
     av('dev', 'dev', '🟢 <strong>Partly available</strong> — per isolate: capsules <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a>, <a href="https://caps.onsiteseq.io/CAPS-2026-00027">CAPS-2026-00027</a> (pangenome) and <a href="https://caps.onsiteseq.io/CAPS-2026-00028">CAPS-2026-00028</a> (arbiter)') + '<hr>' +
     '<h2>🎯 Virulence Markers and Typing</h2>' +
@@ -3016,7 +3009,7 @@
     '<p><strong>Dabie bandavirus</strong> (formerly SFTS virus, SFTSV) is a segmented enveloped virus of the <em>Phenuiviridae</em> family (order <em>Bunyavirales</em>), the causative agent of severe fever with thrombocytopenia syndrome. The genome consists of three negative-sense and ambisense single-stranded RNA segments: <strong>L</strong> (~6.3 kb, RNA-dependent RNA polymerase RdRp), <strong>M</strong> (~3.3 kb, glycoproteins Gn/Gc — the main target of neutralising antibodies) and <strong>S</strong> (~1.7 kb, nucleoprotein N and the non-structural protein NSs — an interferon-response antagonist, encoded in ambisense orientation). The virus is transmitted mainly by the tick <em>Haemaphysalis longicornis</em>; foci are located in eastern and central China (Henan, Shandong, Anhui, Hubei, Jiangsu provinces), as well as Japan and South Korea.</p>' +
     '<p>The clinical picture is fever, thrombocytopenia, leukopenia, gastrointestinal symptoms, haemorrhages and multi-organ failure; case fatality reaches 10–30% in different case series. Human-to-human transmission through contact with the blood and secretions of patients has been described (including among medical staff and family members). There is no specific therapy and no licensed vaccine; ribavirin is ineffective, favipiravir was studied in Japan.</p>' +
     '<p>In the acute phase viraemia is high, and the virus is confidently detected by direct sequencing: it is clinical metagenomic sequencing (mNGS), widely deployed in China, that most often yields the diagnosis of SFTS in cases of unclear fever. Our pipeline (RUO) implements <strong>on-site nanopore mNGS for research in endemic regions</strong>: long reads cover entire segments almost completely, making it possible not only to identify the virus but also to perform L/M/S segment analysis, phylogenetics and tracking of segment reassortment between lineages, and to differentiate SFTS from other haemorrhagic fevers and rickettsioses. The Nanoporus sequencer with a Flongle flow cell gives fast time-to-answer and field deployment for research in endemic areas.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: plasma/serum or whole blood in the acute phase. Optimal: metagenomic sequencing with ribosomal RNA/host background depletion <strong>or</strong> targeted enrichment of the L/M/S segments.</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Optimal: metagenomic sequencing with ribosomal RNA/host background depletion <strong>or</strong> targeted enrichment of the L/M/S segments.</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — identification of Dabie bandavirus, coverage and consensuses of the L/M/S segments, genetic lineage and signs of reassortment, and a differential panel of other fever pathogens.</li></ul><hr>' +
     '<h2>🧭 Baltimore Class: V — (−)ssRNA, negative-sense single-stranded RNA</h2>' +
     '<p>Like influenza, SFTSV belongs to Class V: its genome is negative-sense single-stranded RNA, which cannot be translated directly, so the virus brings its own RdRp into the cell to synthesise (+)strand mRNAs. The genome is divided into <strong>three segments</strong>: <strong>L</strong> encodes the RdRp itself, <strong>M</strong> the envelope glycoproteins Gn/Gc, and <strong>S</strong> the nucleocapsid protein N. A textbook subtlety: the S segment of bunyaviruses uses an <strong>ambisense</strong> strategy — the N protein is encoded on the viral (−)strand, while the non-structural protein NSs is encoded in the opposite (+)orientation, meaning that translating both proteins requires RNAs of both polarities. Segmentation, as in influenza, opens the door to reassortment — the exchange of L/M/S segments between lineages, which the pipeline tracks via discordant segment phylogenies.</p>' +
@@ -3087,7 +3080,7 @@
     '<p>The species includes several pathotypes: the rice pathotype (<em>Oryza</em>) and the <em>Triticum</em> pathotype — the causative agent of "wheat blast", which emerged in South America and was introduced into Bangladesh (2016) and Africa. Differentiation of pathotypes is critical for quarantine control.</p>' +
     '<p>The pathogen population evolves very fast: resistant rice varieties (with <strong>Pi</strong> genes) are "broken" within a few years. This is why constant monitoring of races and the effector repertoire right in the field is needed. Avirulence genes (<strong>Avr</strong> effectors: <em>Avr-Pita</em>, <em>Avr-Pik</em>, <em>Avr-Piz-t</em>, <em>Avr-Pii</em> and others) determine which Pi genes still work against the local race. Effector genes often lie in subtelomeric regions among repeats and transposons — short reads resolve them poorly, whereas <strong>ONT long reads deliver complete assembly and phasing</strong> of these loci.</p>' +
     '<p>Our pipeline performs <strong>metagenomic and targeted nanopore sequencing</strong> of affected rice leaves and nodes directly in the field (Flongle chips). Within a few hours the agronomist receives species and pathotype identification, the <strong>Avr-effector profile</strong> (data for resistant-variety selection), the <strong>fungicide-sensitivity profile</strong> (data for fungicide-programme planning) and data for monitoring the migration of pathogen lineages.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: affected rice leaves and nodes, tissue homogenate.</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — species and pathotype of the causative agent, Avr-effector profile, fungicide sensitivity.</li></ul><hr>' +
     av('dev', 'dev', 'none') + '<hr>' +
     '<h2>🧩 Pipeline Architecture</h2>' +
@@ -3129,6 +3122,9 @@
     '<img src="/assets/images/logo/icon_hlb.svg" alt="Citrus Huanglongbing (HLB)" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>Citrus Huanglongbing — CLas / CLaf / CLam</h1>' +
     '<p style="font-size:1.2em;color:#555">Research four-locus panel for three Liberibacter species with RefCheck</p></div><hr>' +
+    '<h2>The disease and research goal</h2>' +
+    '<p>Huanglongbing (HLB), or citrus greening, is a severe bacterial disease associated with <em>Candidatus</em> Liberibacter and transmitted by citrus psyllids. The bacteria affect the phloem. Trees develop yellowing and asymmetric leaf mottling, shoot dieback and small, deformed, prematurely dropping fruit, followed by progressive decline.</p>' +
+    '<p><strong>Fungicide selection is not the goal for HLB: fungicides do not act on its bacterial pathogens.</strong> The research aim is to distinguish CLas, CLaf and CLam more reliably as a basis for subsequent phytosanitary work and control of pathogen and vector spread. The RUO result is neither a phytosanitary diagnosis nor a treatment prescription.</p>' +
     '<h2>Prototype description</h2>' +
     '<p>This is a research molecular panel for <em>Candidatus</em> Liberibacter asiaticus (CLas), Ca. L. africanus (CLaf) and Ca. L. americanus (CLam), not a universal Liberibacter spp. test.</p>' +
     '<p>Each read selects one best locus and then votes for a group. dnaA, dnaE, murC and lysS must all support exactly one target. CLso, Liberibacter crescens, mixtures and locus conflicts do not become PASS.</p>' +
@@ -3180,7 +3176,7 @@
     '<p>Thalassemia diagnostics has historically been fragmented: α-deletions are caught by gap-PCR, deletions and duplications by MLPA, and point mutations of <em>HBB</em> by Sanger sequencing. The reason lies in the genetics of the locus itself: in <strong>α-thalassemia</strong>, <strong>large deletions</strong> predominate (--SEA, -α3.7, -α4.2, --MED, --THAI and others), and the <em>HBA</em> cluster contains highly homologous duplicates and pseudogenes, so short-read NGS fundamentally cannot resolve this region. In <strong>β-thalassemia</strong>, point mutations of <em>HBB</em> form the basis — in China most often CD41-42 (-TTCT), IVS-II-654 (C&gt;T), CD17 (A&gt;T), -28 (A&gt;G) and CD71-72.</p>' +
     '<p><strong>Oxford Nanopore long reads</strong> solve the task in a single assay — LR-PCR amplicons across the <em>HBA/HBB</em> loci or targeted enrichment / adaptive sampling allow: (1) direct detection of large deletions and determination of their exact breakpoints, (2) resolution of <em>HBA1/HBA2</em> homology, (3) phasing of mutations (cis/trans), (4) simultaneous detection of <em>HBB</em> point variants. Published studies show complete agreement of the ONT approach with the gap-PCR/MLPA/Sanger combination — while replacing 3–4 separate tests with one.</p>' +
     '<p>Our pipeline delivers a unified genomic passport: α-deletions and non-deletional variants, <em>HBB</em> mutations, haplotype phasing and a ready-made interpretation for genetic counselling.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: genomic DNA from blood (including chorionic villi / amniocentesis for prenatal diagnosis). Optimal: long-read amplicons (LR-PCR) of the <em>HBA</em> and <em>HBB</em> loci <strong>or</strong> targeted enrichment / adaptive sampling.</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Optimal: long-read amplicons (LR-PCR) of the <em>HBA</em> and <em>HBB</em> loci <strong>or</strong> targeted enrichment / adaptive sampling.</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — genotype at the α and β loci (deletions, point variants, phasing), interpretation of carrier status and risks for the couple, and research data for prenatal / preimplantation (PGT-M) genetics.</li></ul><hr>' +
     av('dev', 'dev', 'none') + '<hr>' +
     '<h2>🎯 Detectable Variants and Clinical Markers</h2>' +
@@ -3247,7 +3243,7 @@
     '<h2>🧬 Pipeline Description</h2>' +
     '<p><em>Clostridioides difficile</em> (C. diff) is a Gram-positive spore-forming anaerobe and the leading cause of antibiotic-associated diarrhoea and pseudomembranous colitis. The key clinical question: <strong>toxigenic strain or non-toxigenic</strong> (does it carry <em>tcdA/tcdB</em> genes)?</p>' +
     '<p>Our pipeline simultaneously determines: toxin gene profile (tcdA/B/C + cdtA/B for hypervirulent strains), antibiotic resistance profile, and PCR ribotype for epidemiological classification.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1). Material: stool culture or direct WGS from enriched culture.</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — toxigenicity status, full AMR profile, ribotype; QC report for bioinformatician.</li></ul><hr>' +
     av('dev', 'dev', '🟢 <strong>Partly available</strong> — per isolate: capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a> (toxinotype and ribotype not covered)') + '<hr>' +
     '<h2>🎯 Toxin Genes and Resistance Determinants</h2>' +
@@ -3307,7 +3303,7 @@
     '<h2>🧬 Pipeline Description</h2>' +
     '<p><em>Clostridium perfringens</em> is an anaerobic spore-forming bacterium associated with gas gangrene, food poisoning and necrotic enteritis. Research genome analysis describes the toxin gene repertoire and resistance mechanisms of an isolate.</p>' +
     '<p>The pipeline assembles the genome de novo, identifies the species against a pinned ANI panel, performs MLST and searches for acquired resistance genes. For <em>C. perfringens</em>, seven toxin genes are also measured directly from reads: the report includes depth and completeness of every CDS, not only a hit in the assembly.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Nanopore <code>FASTQ</code> from <strong>one isolate</strong> or a positive blood culture with a single organism. High Accuracy basecalling is recommended. Direct wound, stool and other mixed clinical specimens are not supported.</li>' +
+    '<ul><li><strong>📥 Input:</strong> Nanopore <code>FASTQ</code> from one sample with a single organism. High Accuracy basecalling is recommended. Mixed data containing multiple organisms are not supported.</li>' +
     '<li><strong>📤 Output:</strong> <code>summary.json</code>, a research-use-only (RUO) HTML report and a technical QC report. S/I/R categories and treatment regimens are not assigned.</li></ul><hr>' +
     av('none', 'none', '🟢 <strong>Available per isolate</strong> — <a href="https://caps.onsiteseq.io/CAPS-2026-00066">CAPS-2026-00066</a>, Engine A 0.6.0') + '<hr>' +
     '<h3>Ready assembly without reads (0.6.0)</h3><p>Select <code>input_mode=assembly</code> in Cloud and provide FASTA with <code>assembly_manifest.json</code>; no reassembly is performed. Species, MLST, AMR and VFDB remain available. Read-based toxinotype is <strong>NO-CALL, not type A</strong>; read depth, copy/mixture evidence, circularity and gene location are unknown. AMR allele names and point mutations are not authorized. Optional assembly.audit evidence is SHA-bound, but completeness never proves absence of a specific gene. See <a href="https://caps.onsiteseq.io/CAPS-2026-00066">capsule instructions</a>.</p>' +
@@ -3373,7 +3369,7 @@
     '<h2>🧬 Pipeline Description</h2>' +
     '<p><em>Clostridium botulinum</em> is an anaerobic spore-forming rod producing <strong>botulinum neurotoxin (BoNT) — the most toxic substance known to science</strong>: the lethal dose for humans is estimated at ~1–2 ng/kg. BoNT is a protease that cleaves proteins of the <strong>SNARE complex</strong> of the nerve terminal and blocks acetylcholine release at the neuromuscular junction. Clinically this manifests as a <strong>descending symmetric flaccid paralysis</strong>: diplopia and ptosis → dysphagia and dysarthria → paralysis of the respiratory muscles and respiratory failure. The antidote — heptavalent botulinum antitoxin (BAT) — binds only circulating toxin and is effective <strong>only when given early</strong>: neurons with already internalised toxin recover over weeks. The speed of laboratory confirmation therefore directly determines the outcome.</p>' +
     '<p>From nanopore sequencing data our pipeline performs <strong>direct detection of the bont gene</strong>, <strong>serotyping (A–G)</strong> from the toxin target specificity, <strong>toxin cluster analysis</strong> (the <em>ntnh</em> and <em>ha</em> genes — the "progenitor toxin complex") and <strong>cluster localisation</strong> — chromosome, plasmid or prophage. Long ONT reads give a fundamental advantage here: they resolve the cluster architecture and the epidemiology of its horizontal transfer.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: remnants of the suspect food product, vomit, stool, serum, wound material. Optimal: rapid library preparation and a <strong>Flongle</strong> run for the field/laboratory express-diagnostics scenario (Edge).</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Optimal: rapid library preparation and a <strong>Flongle</strong> run for the field/laboratory express-diagnostics scenario (Edge).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — bont detection, serotype, cluster structure (ha/ntnh), localisation (chromosome/plasmid/phage), carrier identification; technical QC report for the bioinformatician.</li></ul><hr>' +
     av('dev', 'dev', 'none') + '<hr>' +
     '<h2>🎯 Markers: Toxin, Serotypes, Cluster, Localisation</h2>' +
@@ -3407,7 +3403,7 @@
     tbl(['Form', 'Source / Mechanism', 'Role of Genomics'], [
       ['<strong>Foodborne</strong>', 'Home preserves, dried/smoked fish, mushrooms — hermetically sealed products without oxygen access', 'bont detection in the product sample and in the patient; serotyping for source tracing'],
       ['<strong>Infant</strong>', 'Intestinal colonisation by spores (the classic factor — honey before 1 year of age); toxin is synthesised in situ', 'Confirmation of the toxigenic strain in the infant\'s stool'],
-      ['<strong>Wound</strong>', 'Wound contamination by spores, including in people who inject drugs', 'bont detection from wound material'],
+      ['<strong>Wound</strong>', 'Wound contamination by spores, including in people who inject drugs', 'bont detection in sequencing data'],
       ['<strong>Iatrogenic</strong>', 'Overdose of therapeutic/cosmetic BoNT', 'Differentiation from infectious botulism'],
       ['<strong>Inhalational</strong>', 'Potential biothreat — CDC category A', 'Detection within biosafety and sanitary surveillance']
     ]) +
@@ -3440,7 +3436,7 @@
     '<ul><li><strong>Antitoxin works only in the first hours</strong> — BAT neutralises only circulating toxin, so every hour of delay in laboratory confirmation worsens the prognosis. On-site ONT sequencing could potentially cut the time from sample to genomic answer from days to hours (research direction, RUO).</li>' +
     '<li><strong>Home preserves — a persistent risk in Russia and Eastern Europe</strong> — dried and smoked fish (type E), mushrooms and vegetable preserves remain classic sources of foodborne botulism; hermetic packaging without oxygen creates ideal conditions for spores. Rapid typing matters for outbreak tracing by food-safety authorities.</li>' +
     '<li><strong>Infant botulism and honey</strong> — the most frequent form of botulism in a number of countries; honey is not recommended for children under one year. Confirming the toxigenic strain in the infant\'s stool speeds up diagnosis with a non-specific picture (hypotonia, weak cry, constipation).</li>' +
-    '<li><strong>Wound botulism in people who inject drugs</strong> — a persistent source of outbreaks in Europe and North America requiring rapid detection from wound material.</li>' +
+    '<li><strong>Wound botulism in people who inject drugs</strong> — a persistent source of outbreaks in Europe and North America requiring rapid bont detection in sequencing data.</li>' +
     '<li><strong>"Poison-medicine"</strong> — type A BoNT (Botox and analogues) is the highest-grossing biopharmaceutical in the world; the dual nature of the toxin (poison, medicine, potential bioweapon — CDC category A) makes diagnostics and toxigenicity control a clinical, sanitary and defence task alike.</li>' +
     '<li><strong>Horizontal transfer as a threat</strong> — the discovery of bont in <em>C. baratii</em> and <em>C. butyricum</em> shows that toxigenicity is not tied to a species; monitoring cluster localisation (plasmid/phage) is a forecast of threat evolution.</li></ul>' +
     '<blockquote><p>⚠️ <strong>Dual use.</strong> This page and the pipeline have a strictly medical-diagnostic and defensive purpose (biosafety, food control). The pipeline solves only detection and typing tasks and contains no protocols for producing or cultivating the toxin.</p></blockquote><hr>' +
@@ -3460,7 +3456,7 @@
     '<p><em><strong>Paeniclostridium sordellii</strong></em> (formerly <em>Clostridium sordellii</em>) is the agent of <strong>toxic shock after childbirth and uterine medical interventions</strong> (including medical abortion). The clinical portrait is specific and differs from sepsis: <strong>shock without fever</strong>, refractory hypotension, marked <strong>haemoconcentration</strong> (haematocrit up to 60–70%), <strong>leukaemoid reaction</strong> (leukocytes 40–80 thousand), cavitary effusions. Death occurs within <strong>2–6 days</strong>; lethality of the TSS form in published series is <strong>70–100%</strong>. The cause is the lethal toxin <strong>TcsL</strong> from the family of large clostridial glucosylating toxins (a relative of TcdB of <em>C. difficile</em>): it glucosylates small GTPases (Rac, Ras subfamily) → collapse of the endothelial cytoskeleton → <strong>total capillary leak</strong>. Additional arsenal: the haemorrhagic toxin <strong>TcsH</strong> and neuraminidase <strong>NanS</strong> (a promising target for inhibitors).</p>' +
     '<p><em><strong>Clostridium septicum</strong></em> is the agent of <strong>atraumatic (spontaneous) gas gangrene</strong> and an important clinical marker: <em>C. septicum</em> bacteraemia often points to <strong>occult colon cancer or neutropenia</strong> (the bacterium penetrates through a defect of the intestinal wall and seeds muscle). Its alpha-toxin (gene <strong>csa</strong>) is <strong>pore-forming</strong>, related to aerolysin, and NOT a phospholipase C as in <em>C. perfringens</em>. Lethality of spontaneous gangrene is higher than that of traumatic gangrene.</p>' +
     '<p>From nanopore sequencing data our pipeline performs <strong>direct detection of the toxin genes tcsL/tcsH</strong> (<em>P. sordellii</em>) and <strong>csa</strong> (<em>C. septicum</em>) together with <strong>species identification</strong> (16S rRNA and species-specific markers) and differentiation from <em>C. perfringens</em> and other clostridia — a genomic answer for the intensivist, obstetrician and surgeon in hours, not days.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: blood, lesion tissue, uterine aspirate. Optimal: rapid library preparation and a <strong>Flongle</strong> run for the on-site scenario (Edge).</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Optimal: rapid library preparation and a <strong>Flongle</strong> run for the on-site scenario (Edge).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — species identification, toxin gene profile, clostridial differential series; technical QC report for the bioinformatician.</li></ul><hr>' +
     av('dev', 'dev', 'none') + '<hr>' +
     '<h2>🎯 Markers: Toxins, Identification, Differentiation</h2>' +
@@ -3530,7 +3526,7 @@
     '<ul><li><strong>🧪 Genomic QC of the therapeutic strain</strong> — confirmation of the absence of the α-toxin gene and unwanted insertions; a strain passport from complete assembly: long reads resolve the repeats and plasmids critical for clostridial genomes.</li>' +
     '<li><strong>📍 Biodistribution monitoring</strong> — detection of <em>C. novyi-NT</em> DNA in tumour biopsies and in blood (metagenomics and targeted panels): confirmation that germination occurs precisely in the tumour and not in normal tissues.</li>' +
     '<li><strong>🔗 Oncogenomic context</strong> — prospectively, integration with our oncology pipelines: the tumour mutational landscape as a background for interpreting the response to bacteriotherapy.</li></ul>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: culture of the therapeutic strain, tumour biopsies, blood samples.</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry).</li>' +
     '<li><strong>📤 Output:</strong> Strain genomic passport report (complete assembly, α-toxin locus status, plasmids); biodistribution report (fraction of <em>C. novyi-NT</em> reads per sample); technical QC report for the bioinformatician.</li></ul><hr>' +
     av('dev', 'dev', 'none') + '<hr>' +
     '<h2>🎯 Markers: Genomic Passport and Biodistribution</h2>' +
@@ -3591,7 +3587,7 @@
     '<h2>🧬 Pipeline Description</h2>' +
     '<p><em>Clostridium chauvoei</em> is a Gram-positive anaerobic spore-forming rod, the agent of <strong>blackleg (emphysematous carbuncle)</strong> — a fulminant necrotising infection of cattle. The outdated name of the disease — "symptomatic anthrax" — <strong>must not mislead: blackleg has nothing to do with true anthrax (<em>Bacillus anthracis</em>)</strong>, yet the clinical picture of sudden death requires ruling anthrax out first. Spores persist in soil for years; mainly <strong>young cattle aged 6 months to 2 years</strong> are affected — typically well-fed young bulls on pasture. Spores penetrate the muscles (including via microtraumas), where under anaerobic conditions they germinate and cause <strong>crepitant myositis</strong>: gas in the muscles, lameness, high fever, swelling and crackling of the affected area. The disease is lightning-fast — <strong>the animal is often found already dead</strong>, without warning signs.</p>' +
     '<p>From nanopore sequencing data our pipeline performs <strong>species identification</strong> (16S rRNA + species-specific markers) with differentiation from the closest relative <em>C. septicum</em> (with which <em>C. chauvoei</em> is easily confused; see our page <a href="/sordellii/">P. sordellii and C. septicum</a>), <strong>detection of the main virulence factor cctA</strong> and — the key task for the veterinary service — <strong>molecular exclusion of anthrax</strong> (<em>B. anthracis</em>: pagA/cap markers). In sudden cattle death the carcass must not be opened until anthrax is excluded: a rapid on-site answer decides whether to declare quarantine. Additionally the pipeline builds a <strong>molecular-epidemiological picture of the outbreak</strong> (outbreak map).</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Material: muscle tissue from the affected area, exudate, impression smear. Optimal: rapid library preparation and a <strong>Flongle</strong> run in a regional veterinary laboratory (Edge).</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1 chemistry). Optimal: rapid library preparation and a <strong>Flongle</strong> run in a regional veterinary laboratory (Edge).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — species identification, cctA detection, the <em>B. anthracis</em> exclusion result, epidemiological typing of the outbreak; technical QC report for the bioinformatician.</li></ul><hr>' +
     av('dev', 'dev', 'none') + '<hr>' +
     '<h2>🎯 Markers: Virulence, Identification, Anthrax Exclusion</h2>' +
@@ -3738,7 +3734,7 @@
     '<h2>🧬 Pipeline Description</h2>' +
     '<p>Acute respiratory viral infections (ARVI) are caused by dozens of different viruses with clinically indistinguishable presentations. Rapid accurate pathogen identification is critical for three clinical tasks: <strong>antiviral therapy prescription</strong> (oseltamivir for influenza, nirmatrelvir for COVID-19), <strong>infection control</strong> (RSV patient isolation in paediatrics), and <strong>epidemiological surveillance</strong> (monitoring circulating influenza strains).</p>' +
     '<p>Our pipeline uses <strong>metagenomic nanopore sequencing (mNGS)</strong>: the sample (nasopharyngeal swab, BAL) is sequenced without prior knowledge of the pathogen — all viruses are detected simultaneously. For detected influenza A/B, subtype and antiviral resistance profile are additionally determined.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1). Material: nasopharyngeal swab / nasopharyngeal aspirate / BAL.</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report with identified pathogens, relative abundance, and (for influenza) antiviral resistance profile.</li></ul><hr>' +
     '<h2>🧭 Baltimore Classes as a Map of ARI</h2>' +
     '<p>The Baltimore classification divides viruses into seven classes by genome type and mRNA synthesis strategy. Respiratory viruses are scattered across several classes at once — and metagenomic screening sees them all <strong>simultaneously, with a single method</strong>, because it works with nucleic acid directly: the sequencer does not care which replication strategy a virus uses. This is exactly what distinguishes mNGS from PCR panels, where each genome class requires its own amplification scheme.</p>' +
@@ -3773,7 +3769,7 @@
     '<p>The Flongle adapter yields roughly <strong>1 Gb per run</strong> — an order of magnitude less than a full R9.4.1/R10.4.1 cell. For viral metagenomics this is usually sufficient (viral genomes are small), but the protocol must be tuned:</p>' +
     '<ul><li><strong>Reverse transcription</strong> — all target pathogens are RNA viruses; the library is prepared via an RT step (e.g. Ligation Sequencing Kit with cDNA), which adds 1–2 hours to the protocol.</li>' +
     '<li><strong>Adaptive sampling (Read Until)</strong> — on-the-fly rejection of human reads raises the viral fraction 3–10×; at typical viral loads (Ct &lt; 30) this is enough for full genomes of influenza (~13.5 kb) or RSV (~15 kb).</li>' +
-    '<li><strong>Host depletion</strong> — saponin treatment of the sample before extraction removes 90–99% of human material.</li>' +
+    '<li><strong>Host depletion</strong> — saponin treatment before extraction reduces the fraction of human reads in the resulting sequencing data.</li>' +
     '<li><strong>Sensitivity threshold</strong> — reliable detection and subtyping require the virus at ≥ 0.1% of reads (roughly Ct ≤ 30–32); a negative result does not rule out a low-titer infection.</li>' +
     '<li><strong>Multiplexing</strong> — 2–4 barcoded samples per Flongle keeps per-sample cost at a few thousand rubles.</li></ul>' +
     '<p><em>As flow-cell output and ONT chemistry accuracy improve, the same pipelines move to deeper coverage unchanged — sensitivity thresholds are set by run configuration, not hard-coded.</em></p><hr>' +
@@ -3813,7 +3809,7 @@
     '<p style="font-size:1.2em;color:#555">Research metagenomic identification of bacterial pathogens of pneumonia and ARI with AMR profile (RUO)</p></div><hr>' +
     '<h2>🧬 Pipeline Description</h2>' +
     '<p>Bacterial respiratory infections require accurate identification of the causative agent and its antibiotic susceptibility profile for rational empirical therapy. Our pipeline uses metagenomic nanopore sequencing to simultaneously identify the pathogen and determine its AMR profile.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling. Material: sputum, nasopharyngeal swab, BAL, blood culture.</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling.</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report with identified pathogens and antibiotic susceptibility profile.</li></ul><hr>' +
     av('dev', 'dev', 'none') + '<hr>' +
     '<h2>🦠 Detectable Pathogens</h2>' +
@@ -3880,7 +3876,7 @@
     '<h2>🧬 Pipeline Description</h2>' +
     '<p><em>Staphylococcus aureus</em> — a Gram-positive coccus forming characteristic grape-like clusters. Leading causative agent of a broad spectrum of infections: from skin and soft tissue (furuncles, abscesses) to life-threatening — <strong>bacteraemia, infective endocarditis, osteomyelitis, VAP</strong>. WHO has listed MRSA as a priority AMR pathogen (high priority category).</p>' +
     '<p>The key clinical question for any S. aureus: <strong>MRSA or MSSA</strong>. The answer determines the entire treatment strategy. Our pipeline provides a complete genomic answer: mecA/mecC status, full AMR profile across all antibiotic classes, virulence factors (PVL, TSST-1, biofilm), and molecular strain type.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1). Material: blood, pus, sputum, biopsy, wound swab.</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP, R10.4.1).</li>' +
     '<li><strong>📤 Output:</strong> Research-use-only (RUO) HTML report — MRSA/MSSA status, full AMR profile, key virulence factors, SCCmec type; QC report for bioinformatician.</li></ul><hr>' +
     av('dev', 'dev', '🟢 <strong>Available</strong> — per isolate: capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00026">CAPS-2026-00026</a>') + '<hr>' +
     '<h2>🎯 Resistance Genes and Clinical Phenotypes</h2>' +
@@ -3981,7 +3977,7 @@
     '<p style="font-size:1.2em;color:#555">Nanopore sequencing for plant protection — P. infestans, Fusarium, Botrytis and others. Right in the field.</p></div><hr>' +
     '<h2>🧬 Pipeline Description</h2>' +
     '<p>Plant diseases caused by oomycetes (Phytophthora), fungi (Fusarium, Botrytis, Alternaria) and bacteria (Pseudomonas, Pectobacterium) cause enormous economic losses in agriculture. Our pipeline provides rapid identification of plant pathogens and their fungicide resistance profile directly in the field — from sample collection to result in hours.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data from ITS amplicon sequencing (ITS1/ITS2) or whole-metagenome. Material: infected leaf, root, fruit tissue.</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data from ITS amplicon sequencing (ITS1/ITS2) or whole-metagenome.</li>' +
     '<li><strong>📤 Output:</strong> RUO report for the agronomist with identified pathogens, fungicide resistance profile.</li></ul><hr>' +
     av('dev', 'dev', 'none') + '<hr>' +
     '<h2>🌿 Detectable Plant Pathogens</h2>' +
@@ -4042,7 +4038,7 @@
     '<h2>🧬 Pipeline Description</h2>' +
     '<p><strong>Forensic DNA Phenotyping (FDP)</strong> is a branch of forensic genomics that generates an appearance description of an unknown individual from biological traces (blood, saliva, hair root, epithelium) — without a DNA profile in a database.</p>' +
     '<p>Unlike traditional DNA profiling (STR analysis for database comparison), FDP <strong>creates a description from nothing</strong>: the investigator receives a probabilistic phenotypic portrait even with no suspects present. Our pipeline, running on OnSiteSeq Edge, performs analysis on-site or in a mobile laboratory without transmitting genetic data to the cloud.</p>' +
-    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP). Material: blood, saliva, hair root, epithelium from objects.</li>' +
+    '<ul><li><strong>📥 Input:</strong> Raw <code>FASTQ</code> data after High Accuracy basecalling (Dorado SUP).</li>' +
     '<li><strong>📤 Output:</strong> PDF/HTML report for the investigator — probabilistic phenotypic portrait with confidence intervals for each characteristic; technical QC report with marker coverage data.</li></ul><hr>' +
     av('dev', 'dev', 'none') + '<hr>' +
     '<h2>🔍 Determinable Characteristics</h2>' +
@@ -4137,1297 +4133,270 @@
 
   /* ── review.plan: review and campaign protocol (CAPS-2026-00126) ── */
   EN['/review-plan/'] =
-    '<h1>Review and campaign protocol (review.plan)</h1>' +
-    '<p><strong>Is what will be appraised fixed before the first piece of evidence is read?</strong></p>' +
-    '<p>The <strong>review.plan 0.2.0</strong> utility capsule works in two profiles, chosen by the plan\'s <code>review_type</code>. <code>intervention</code> validates PICO/PICOS, eligibility criteria, outcomes, timepoints and an explicit PubMed strategy. <code>mechanism</code> validates the protocol of a mechanism campaign: the claim under test, the refutation criterion, one causal route, the direction of every link and the evidence admissible on it. Both run the same two stages: <strong>check → human approval → lock</strong>.</p>' +
-    '<p>It makes neither the clinical nor the biological judgement. It does not search or screen publications, extract outcomes, assess RoB 2/GRADE, run meta-analysis or deliver a verdict on a causal chain. <code>locked</code> means structural validation and hash-bound approval, not scientific validation or a digital signature. Research use only.</p><hr>' +
-    '<h2>What is checked in both profiles</h2>' +
-    '<ul><li>Required fields, unique identifiers and strict JSON types;</li>' +
-    '<li>One or more explicit PubMed queries, including balanced quotes and parentheses;</li>' +
-    '<li>Relative paths without traversal or symlinks; the Cockpit override must be empty.</li></ul>' +
-    '<p>Balanced query syntax does not prove search sensitivity, specificity or completeness.</p>' +
-    '<h3>Profile <code>intervention</code></h3>' +
-    '<ul><li>At least one include criterion, one exclusion and one primary outcome;</li>' +
-    '<li>Only <code>randomized_parallel_trial</code>;</li>' +
-    '<li>Outcome measures, timepoints, dates and source references.</li></ul>' +
-    '<p>The researcher remains responsible for the clinical question and eligibility criteria.</p>' +
-    '<h3>Profile <code>mechanism</code></h3>' +
-    '<ul><li>A route of 2 to 64 nodes without repeats, and exactly one link per step;</li>' +
-    '<li>The species and model behind every node;</li>' +
-    '<li>Admissible evidence pairs drawn only from the vocabulary <a href="https://caps.onsiteseq.io/CAPS-2026-00132">mechanism.chain</a> accepts;</li>' +
-    '<li><strong>Species change.</strong> A step that changes species must be declared as a cross-species transfer, and a link declared as one must actually change species. The requirement cannot be switched off;</li>' +
-    '<li><strong>The predicted composition.</strong> mechanism.chain composes a chain by the <em>parity</em> of inhibitory steps, not by their majority: one decreasing step flips the whole composition. The capsule recomputes it from the declared directions and refuses when it disagrees with the prediction.</li></ul>' +
-    '<p>Both gates come from a campaign we ran ourselves: a route that stepped from human cell lines to mouse with no transfer link, and per-link directions chosen <em>after</em> the abstracts had been read. A campaign that declares no directions has predicted nothing.</p>' +
-    '<p>A locked route is a declaration of what will be appraised, <strong>not evidence that biology takes that path</strong>. The verdict on the chain belongs to mechanism.chain, not here.</p><hr>' +
-    '<h2>Check and lock</h2>' +
-    '<p><strong>Check</strong> produces the normalized plan, an HTML report and <code>approval_candidate.json</code>; the tables depend on the profile — PICO/eligibility/outcomes, or the route and its links. Its status is <code>needs_decision</code>; no review lock exists.</p>' +
-    '<p><strong>Lock</strong> requires human approval bound to the exact canonical plan fingerprint, with written resolutions for every warning. Any substantive change to PICO, criteria, outcomes, the query, the route or a link direction changes the fingerprint and invalidates the old approval. The capsule never substitutes a new key automatically.</p>' +
-    '<p>In the <code>mechanism</code> profile the lock also carries a route fingerprint and the contract a later mechanism.chain input has to reproduce. The capsule <strong>declares</strong> that contract but does not enforce it on the other capsule, and it cannot establish <strong>when</strong> the evidence was actually read.</p><hr>' +
-    '<h2>Availability and verification</h2>' +
-    '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00126">CAPS-2026-00126</a>, version <strong>0.2.0</strong>, cloud-amd64 verified. Edge and Desktop builds are not published.</p>' +
-    '<p><strong>37 required tests without skips</strong>, real CLI calls and final-image verification on A4H with <code>--network none</code>. Check and lock each ran twice in both profiles with byte-identical stable outputs; an independent oracle recomputed both hashes. Negative controls returned invalid/exit 2 as expected: stale approval, an unbalanced PubMed query, a human-to-mouse step with no transfer link, a route node with no declared system, and a single inhibitory link against a reinforcing prediction.</p>' +
-    '<p>Real Cloud runs also completed check → lock, and the actual route of the campaign above was refused before it could run, with the reason visible in the cloud rather than only in the source.</p>' +
-    '<p>This is computational change control, not clinical or biological validation. RefCheck is not applicable because the capsule contains no FASTA/GFF/GenBank, CDS or biological markers.</p>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_itc.svg" alt="Review and campaign protocol (review.plan)" style="max-height:120px;margin-bottom:1rem"><h1>Review and campaign protocol (review.plan)</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool checks a systematic-review protocol with PICO/PICOS and a PubMed strategy, or a mechanism campaign with a route and refutation criterion. Human approval creates a hash-bound lock.</p>' +
+    '<p>It does not perform searches, screening or clinical validation and does not judge the mechanism chain. Research use only (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00126">CAPS-2026-00126</a></p>';
   ZH['/review-plan/'] =
-    '<h1>综述与机制方案（review.plan）</h1>' +
-    '<p><strong>在读取第一份证据之前，将要评价的内容是否已被固定？</strong></p>' +
-    '<p>工具胶囊 <strong>review.plan 0.2.0</strong> 有两种模式，由方案的 <code>review_type</code> 决定。<code>intervention</code> 检查 PICO/PICOS、纳入与排除标准、结局、时间点和 PubMed 检索策略。<code>mechanism</code> 检查机制研究计划的方案：待检验的论断、反驳标准、一条因果路径、每条连边的方向及其可接受的证据类型。两者流程相同：<strong>check → 人工批准 → lock</strong>。</p>' +
-    '<p><strong>胶囊既不作临床判断，也不作生物学判断。</strong>它不检索或筛选文献，不提取结局，不评估 RoB 2/GRADE，不进行荟萃分析，也不对因果链作出裁决。<code>locked</code> 表示通过结构校验并获得哈希绑定的人工批准，而非科学验证或数字签名。仅供研究使用 (RUO)。</p><hr>' +
-    '<h2>两种模式共同的检查内容</h2>' +
-    '<ul><li>必填字段、唯一 ID 和严格的 JSON 类型；</li>' +
-    '<li>一个或多个明确的 PubMed 检索式，包括引号与括号配对；</li>' +
-    '<li>相对路径不得包含 <code>..</code> 或符号链接；Cockpit config 仅允许 <code>{}</code>。</li></ul>' +
-    '<p>检索式的引号和括号配对<strong>并不能证明</strong>其敏感性、特异性或完整性。</p>' +
-    '<h3>模式 <code>intervention</code></h3>' +
-    '<ul><li>至少一项纳入标准、一项排除标准和一个主要结局；</li>' +
-    '<li>仅支持 <code>randomized_parallel_trial</code> 设计；</li>' +
-    '<li>结局指标、时间点、日期和来源链接。</li></ul>' +
-    '<p>PICO、药物和标准的临床正确性由研究人员负责评估。</p>' +
-    '<h3>模式 <code>mechanism</code></h3>' +
-    '<ul><li>由 2 至 64 个不重复节点组成的路径，每一步恰好一条连边；</li>' +
-    '<li>每个节点背后的物种与模型；</li>' +
-    '<li>可接受的证据类型只能取自 <a href="https://caps.onsiteseq.io/CAPS-2026-00132">mechanism.chain</a> 所接受的词表；</li>' +
-    '<li><strong>物种变化。</strong>改变物种的那一步必须被声明为跨物种外推，而被如此声明的连边必须确实改变物种。该要求无法关闭；</li>' +
-    '<li><strong>所预测的合成方向。</strong>mechanism.chain 按抑制性步骤的<em>奇偶性</em>而非多数来合成整条链：一个「降低」的步骤就会翻转整个合成结果。胶囊会依据所声明的方向重新计算，并在与预测不一致时拒绝。</li></ul>' +
-    '<p>这两道闸门都来自我们自己跑过的一次研究：路径从人源细胞系跨到小鼠却没有外推连边，而每条连边的方向是在读过摘要<em>之后</em>才填上的。没有声明方向的研究计划，等于什么也没有预测。</p>' +
-    '<p>被锁定的路径是对「将要评价什么」的声明，<strong>而不是生物学确实走这条路的证据</strong>。对链条的裁决属于 mechanism.chain，不属于这里。</p><hr>' +
-    '<h2>两个阶段</h2>' +
-    '<h3>1. Check</h3>' +
-    '<p>胶囊生成规范化方案、HTML 报告和 <code>approval_candidate.json</code>；表格取决于模式——PICO/eligibility/outcomes，或路径与连边。状态为 <code>needs_decision</code>，此时不存在 <code>review_lock</code>。</p>' +
-    '<p><code>plan_fingerprint</code> 是方案规范化 JSON 的 SHA-256。若未附来源，必须明确确认并允许 <code>SOURCES_NOT_ATTACHED</code> 警告。</p>' +
-    '<h3>2. Lock</h3>' +
-    '<p>负责人提交与准确 fingerprint 绑定的批准，并填写姓名、时间以及所有警告的处理理由。检查成功后生成 <code>approval.json</code> 和 <code>review_plan.lock.json</code>。</p>' +
-    '<p>对 PICO、标准、结局、检索式、路径或某条连边方向的任何实质更改都会改变 fingerprint。旧批准将被拒绝：胶囊不会自动代入新密钥。</p>' +
-    '<p>在 <code>mechanism</code> 模式下，锁文件还带有路径指纹，以及后续 mechanism.chain 输入必须复现的约定。胶囊<strong>声明</strong>该约定，但并不强制另一个胶囊遵守，也无法确定证据<strong>实际是何时</strong>被读取的。</p><hr>' +
-    '<h2>可用性</h2>' +
-    tbl(['平台', '状态'], [
-      ['<strong>OnSiteSeq Cloud</strong>', '<a href="https://caps.onsiteseq.io/CAPS-2026-00126">CAPS-2026-00126</a>，版本 <strong>0.2.0</strong>，cloud-amd64 已验证'],
-      ['Edge / Desktop', '尚未发布']
-    ]) +
-    '<p><a href="https://cloud.onsiteseq.io/pipelines">在 Cloud 运行</a> · <a href="https://gitverse.ru/onsiteseq/onsiteseq_review_plan">完整输入约定</a></p><hr>' +
-    '<h2>验证情况</h2>' +
-    '<p><strong>37 项必需测试无跳过</strong>，并调用真实 CLI。最终镜像在 A4H 上使用 <code>--network none</code>，在两种模式下分别执行两次 <code>check</code> 和 <code>lock</code>：稳定输出逐字节一致，独立校验程序重新计算了两个哈希。以下反向对照均按预期返回 <code>invalid</code>/退出码 2：批准后修改 PICO、未闭合的 PubMed 括号、人到小鼠却无外推连边、路径节点未声明系统，以及在「增强」预测下出现单个抑制性连边。</p>' +
-    '<p>此外完成了真实 Cloud 运行：check → <code>needs_decision</code>，lock → <code>locked</code>；上述研究的真实路径在运行之前即被拒绝，且拒绝原因在云端可见，而不只存在于源码里。这是方案的计算性检查，<strong>不是临床或生物学验证</strong>。</p>' +
-    '<p>RefCheck 不适用：胶囊不含 FASTA/GFF/GenBank、CDS 或生物学标志物。</p>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_itc.svg" alt="综述与机制方案（review.plan）" style="max-height:120px;margin-bottom:1rem"><h1>综述与机制方案（review.plan）</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具检查带 PICO/PICOS 和 PubMed 策略的系统综述方案，或带路径和反驳标准的机制研究计划。人工批准后生成哈希绑定锁。</p>' +
+    '<p>不执行检索、筛选或临床验证，也不判定机制链。仅供科研使用（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00126">CAPS-2026-00126</a></p>';
   /* ── pubmed.search: reproducible PubMed snapshot (CAPS-2026-00079) ── */
   EN['/pubmed-search/'] =
-    '<h1>PubMed search and reproducible snapshot (pubmed.search)</h1>' +
-    '<p><strong>How can you retain the query, the exact PubMed responses, the complete PMID set and an offline replay instead of repeating a search against a changing database?</strong></p>' +
-    '<p>The <strong>pubmed.search 0.1.1</strong> utility capsule runs NCBI ESearch with history followed by complete paginated EFetch. It preserves raw JSON/XML with SHA-256, exports PMID/CSV/JSON and creates a snapshot for offline replay.</p>' +
-    '<p>A query can be entered directly or selected from an approved <a href="/review-plan/">review.plan</a> (CAPS-2026-00126). The capsule recomputes the plan fingerprint and review lock before using the selected PubMed <code>search_id</code>.</p>' +
-    '<p>It does not establish clinical search completeness, screen publications, retrieve full texts, extract outcomes, assess RoB/GRADE or run meta-analysis. Live PubMed changes; reproducibility applies to the saved server responses, not a future live count. Research use only.</p><hr>' +
-    '<h2>Complete export and verified replay</h2>' +
-    '<ul><li>Original query, filters, NCBI QueryTranslation, request parameters and timestamps;</li>' +
-    '<li>Every EFetch XML page and its SHA-256, plus the full PMID set, publication metadata, DOI and structured abstract;</li>' +
-    '<li><code>summary.json</code>, <code>query.json</code>, <code>pubmed.csv</code>, <code>records.json</code> and an HTML report.</li></ul>' +
-    '<p><code>page_size</code> is the EFetch page size, not a total result cap. Missing or duplicate PMIDs, XML errors, unsupported records and count mismatches produce an invalid result rather than a partial success.</p>' +
-    '<p>Replay requires <code>expected_snapshot_sha256</code> from the original summary. It checks the index, every raw hash, query consistency, complete contiguous pagination and the absence of extra files before normalizing again without network calls. Normalized PMID/CSV/records/query outputs match the originals. A hash detects file changes; it is not an NCBI signature or proof of record truth.</p><hr>' +
-    '<h2>Availability and verification</h2>' +
-    '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00079">CAPS-2026-00079</a>, version <strong>0.1.1</strong>, cloud-amd64 verified. Edge and Desktop builds are not published. <a href="https://cloud.onsiteseq.io/pipelines">Run in Cloud</a>.</p>' +
-    '<p><strong>11 required tests without skips</strong>, real CLI calls and loopback E-utilities cover two EFetch pages, a 500 retry, replay, API-key redaction and tamper/lock/count/XML/path controls. The final A4H image completed two byte-identical offline replays with <code>--network none</code> and rejected altered XML.</p>' +
-    '<p>Version 0.1.1 also reads PubMed book records (NCBI Bookshelf); 0.1.0 (CAPS-2026-00075) stopped the whole search because of them. The next review step is <a href="/review-screen/">review.screen</a>.</p>' +
-    '<p>With version 0.1.0, a real Cloud search for <code>10.1038/s41408-025-01413-7[doi]</code> returned PMID <code>41353340</code>. Cloud replay reported <code>network_used=false</code> and byte-identical normalized outputs. This is an integration check, not an assessment of search completeness or clinical validation. RefCheck is not applicable.</p>';
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_itc.svg" alt="PubMed search and reproducible snapshot (pubmed.search)" style="max-height:120px;margin-bottom:1rem"><h1>PubMed search and reproducible snapshot (pubmed.search)</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool runs PubMed ESearch with history and complete paginated EFetch. It saves PMIDs, CSV, raw XML/JSON and SHA-256 hashes for offline replay of the snapshot.</p>' +
+    '<p>Queries are entered manually or taken from an approved review.plan. Screening and clinical search completeness are not guaranteed. Research use only (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00079">CAPS-2026-00079</a></p>';
   ZH['/pubmed-search/'] =
-    '<h1>PubMed 检索与可复现快照（pubmed.search）</h1>' +
-    '<p><strong>如何不仅保存检索式，还保存 PubMed 的准确响应、完整 PMID 集合，并无需再次访问不断变化的数据库即可重复规范化？</strong></p>' +
-    '<p><strong>pubmed.search 0.1.1</strong> 通过 NCBI ESearch 历史记录和完整的分页 EFetch，保存带 SHA-256 的原始 JSON/XML，导出 PMID/CSV/JSON，并创建可离线 replay 的快照。</p>' +
-    '<p>检索式可直接输入，也可从已批准的 <a href="/review-plan/">review.plan</a>（CAPS-2026-00126）中选择。胶囊会重新计算方案指纹和 review lock，然后使用所选 PubMed <code>search_id</code>。</p>' +
-    '<p>胶囊不保证临床检索完整性，不执行文献筛选、全文获取、结局提取、RoB/GRADE 或荟萃分析。实时 PubMed 会变化；可复现性仅针对已保存的服务器响应，不保证未来实时计数不变。仅供研究使用。</p><hr>' +
-    '<h2>完整导出与可验证 replay</h2>' +
-    '<ul><li>原始检索式、过滤器、NCBI QueryTranslation、请求参数和时间；</li>' +
-    '<li>所有 EFetch XML 页面及其 SHA-256，以及完整 PMID、出版信息、DOI 和结构化摘要；</li>' +
-    '<li><code>summary.json</code>、<code>query.json</code>、<code>pubmed.csv</code>、<code>records.json</code> 和 HTML 报告。</li></ul>' +
-    '<p><code>page_size</code> 是 EFetch 分页大小，不是结果总数上限。PMID 缺失或重复、XML 错误、不支持的记录或计数不匹配均返回 invalid，而不是部分成功。</p>' +
-    '<p>Replay 需要原始 summary 中的 <code>expected_snapshot_sha256</code>。它检查索引、每个原始文件哈希、检索式一致性、完整连续分页以及无多余文件，然后无需网络调用即可重新规范化。PMID/CSV/records/query 输出与原始结果一致。哈希可发现文件变化，但不是 NCBI 签名，也不证明记录内容真实。</p><hr>' +
-    '<h2>可用性与验证</h2>' +
-    '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00079">CAPS-2026-00079</a>，版本 <strong>0.1.1</strong>，cloud-amd64 已验证。尚未发布 Edge/Desktop 构建。<a href="https://cloud.onsiteseq.io/pipelines">在 Cloud 运行</a>。</p>' +
-    '<p><strong>11 项必需测试无跳过</strong>，通过真实 CLI 和 loopback E-utilities 检查两页 EFetch、500 重试、replay、API key 脱敏及篡改/lock/count/XML/路径控制。最终 A4H 镜像在 <code>--network none</code> 下完成两次逐字节一致的离线 replay，并拒绝修改后的 XML。</p>' +
-    '<p>0.1.1 版还能读取 PubMed 中的图书记录（NCBI Bookshelf）；0.1.0（CAPS-2026-00075）会因此停止整个检索。综述的下一步是 <a href="/review-screen/">review.screen</a>。</p>' +
-    '<p>使用 0.1.0 版时，真实 Cloud 检索 <code>10.1038/s41408-025-01413-7[doi]</code> 返回 PMID <code>41353340</code>。Cloud replay 报告 <code>network_used=false</code>，规范化输出逐字节一致。这是集成检查，不是检索完整性评估或临床验证。RefCheck 不适用。</p>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_itc.svg" alt="PubMed 检索与可复现快照（pubmed.search）" style="max-height:120px;margin-bottom:1rem"><h1>PubMed 检索与可复现快照（pubmed.search）</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具执行带 history 的 PubMed ESearch 和完整分页 EFetch，保存 PMID、CSV、原始 XML/JSON 及 SHA-256，以便离线重放快照。</p>' +
+    '<p>查询可手动输入或来自已批准的 review.plan。不保证筛选或临床检索完整性。仅供科研使用（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00079">CAPS-2026-00079</a></p>';
   /* ── review.screen: dual screening and PRISMA (CAPS-2026-00095) ── */
   EN['/review-screen/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_review_screen.svg" alt="A stack of search records with two reviewers\' decisions below it; excluded records go aside, included ones are secured with a lock" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>Dual Screening and the PRISMA Flow Diagram</h1>' +
-    '<p style="font-size:1.2em;opacity:.75">Two reviewers select the publications; the capsule makes sure no search record is lost</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>Readers of a systematic review need to see how many publications were found, how many were excluded and why. These numbers are usually collected by hand from spreadsheets, where mistakes are easy: a record is missed, a reason for exclusion is invented afterwards, the totals in the flow diagram do not add up.</p>' +
-    '<p><strong>review.screen</strong> builds the PRISMA 2020 flow diagram from the reviewers\' decisions themselves. A number cannot be typed in: if even one record has no decision, there is no diagram.</p>' +
-    '<p><strong>The capsule does not select publications.</strong> It does not read papers, suggest decisions or choose a reason for exclusion.</p><hr>' +
-    '<h2>🧬 How the work goes</h2>' +
-    '<ol><li><strong>Input.</strong> An approved protocol from <a href="/review-plan/">review.plan</a> and search snapshots from <a href="/pubmed-search/">pubmed.search</a>.</li>' +
-    '<li><strong>Titles and abstracts.</strong> Two reviewers decide independently. The capsule computes agreement (Cohen\'s kappa) and lists the disagreements.</li>' +
-    '<li><strong>Full texts.</strong> The same two reviewers; every exclusion has a reason, which is a criterion from the protocol.</li>' +
-    '<li><strong>People resolve disagreements:</strong> together or through an arbiter, with the reason recorded.</li>' +
-    '<li><strong>Studies.</strong> Publications about the same study are linked, so that patients are not counted twice.</li>' +
-    '<li><strong>Approval.</strong> A human answers every warning in writing, and the selection is fixed with a <code>screen_lock</code> key.</li></ol>' +
-    '<p>The output is the PRISMA 2020 flow diagram, lists of included and excluded publications with reasons, and a template for <a href="/rct-extract/">data extraction</a>.</p><hr>' +
-    '<h2>🧱 When the capsule stops</h2>' +
-    '<ul><li>A search record has no decision from one of the reviewers.</li>' +
-    '<li>The reason for exclusion is missing or does not come from the protocol.</li>' +
-    '<li>A reviewer changed a decision after seeing the disagreements: agreement is computed on the original decisions only.</li>' +
-    '<li>A decision was suggested by software but not confirmed by a human.</li>' +
-    '<li>The protocol, a search snapshot or the approved selection has changed.</li></ul>' +
-    '<p>The capsule also warns when a publication was excluded because it does not report the outcome of interest: this is a common source of bias in reviews.</p><hr>' +
-    '<h2>🔁 How it was checked</h2>' +
-    '<ul><li>44 tests, including a pass through the whole chain from the protocol to the extraction plan.</li>' +
-    '<li>A synthetic training set with numbers worked out by hand: 38 records found, 35 screened, 8 publications on 7 studies included.</li>' +
-    '<li>The Cloud run produced the same selection key as the local one. A set with one missing decision was stopped.</li></ul>' +
-    '<p><strong>The capsule has not been tested on a published systematic review.</strong></p><hr>' +
-    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00095">CAPS-2026-00095</a>') +
-    '<hr><h2>⚖️ What the capsule does not do</h2>' +
-    '<p>Kappa shows how much the reviewers agree, not whether they are right. The keys detect file changes but do not confirm who the reviewers are or that they worked independently. Only PubMed records from the protocol\'s searches are counted; registers, reference lists and other databases are not part of the diagram. The capsule does not retrieve full texts or assess risk of bias; <a href="/rob2/">rob2</a> does that. Research use only.</p><hr>' +
-    '<h2>🔬 Sources</h2>' +
-    '<ul><li>📄 <a href="https://www.prisma-statement.org/prisma-2020-flow-diagram">PRISMA 2020 — official site and flow diagrams</a></li>' +
-    '<li>📄 <a href="https://doi.org/10.1136/bmj.n71">Page MJ et al. The PRISMA 2020 statement. BMJ 2021;372:n71</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00095">Capsule card in the OnSiteSeq Caps registry</a></li></ul>';
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_review_screen.svg" alt="Dual Screening and the PRISMA Flow Diagram" style="max-height:120px;margin-bottom:1rem"><h1>Dual Screening and the PRISMA Flow Diagram</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool records two reviewers’ decisions for systematic-review publications, exclusion reasons and human consensus. It calculates Cohen’s kappa and builds a PRISMA 2020 flow diagram from the decisions.</p>' +
+    '<p>It does not screen publications on behalf of reviewers. Every exclusion must use an approved protocol criterion. Research use only (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00095">CAPS-2026-00095</a></p>';
   ZH['/review-screen/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_review_screen.svg" alt="一叠检索记录，下方是两位评审者的决定；被排除的记录移到一侧，纳入的记录用锁固定" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>双人筛选与 PRISMA 流程图</h1>' +
-    '<p style="font-size:1.2em;opacity:.75">文献由两位评审者筛选，胶囊确保没有任何一条检索记录遗漏</p></div><hr>' +
-    '<h2>🧭 为什么需要它</h2>' +
-    '<p>系统综述的读者需要看到检索到多少文献、排除了多少以及原因。这些数字通常由人工从表格中汇总，很容易出错：漏掉一条记录、事后补编排除理由、流程图中的合计对不上。</p>' +
-    '<p><strong>review.screen</strong> 直接由评审者的决定生成 PRISMA 2020 流程图。数字不能手工填写：只要有一条记录没有决定，就不会生成流程图。</p>' +
-    '<p><strong>胶囊本身不筛选文献。</strong>它不阅读论文，不建议决定，也不选择排除理由。</p><hr>' +
-    '<h2>🧬 工作流程</h2>' +
-    '<ol><li><strong>输入。</strong>来自 <a href="/review-plan/">review.plan</a> 的已批准方案，以及来自 <a href="/pubmed-search/">pubmed.search</a> 的检索快照。</li>' +
-    '<li><strong>标题和摘要。</strong>两位评审者独立作出决定。胶囊计算一致性（Cohen kappa）并列出分歧。</li>' +
-    '<li><strong>全文。</strong>仍由这两位评审者筛选；每次排除都有理由，即方案中的一条标准。</li>' +
-    '<li><strong>分歧由人解决：</strong>两人协商或由仲裁者决定，并记录理由。</li>' +
-    '<li><strong>研究。</strong>将同一研究的多篇文献关联起来，避免重复计算患者。</li>' +
-    '<li><strong>批准。</strong>由人对每条警告作出书面答复，筛选结果用 <code>screen_lock</code> 密钥固定。</li></ol>' +
-    '<p>输出包括 PRISMA 2020 流程图、附理由的纳入与排除文献清单，以及用于<a href="/rct-extract/">数据提取</a>的模板。</p><hr>' +
-    '<h2>🧱 何时停止</h2>' +
-    '<ul><li>某条检索记录缺少其中一位评审者的决定。</li>' +
-    '<li>排除理由缺失，或不属于方案中的标准。</li>' +
-    '<li>评审者在看到分歧后修改了自己的决定：一致性只按最初的决定计算。</li>' +
-    '<li>决定由软件建议，但未经人确认。</li>' +
-    '<li>方案、检索快照或已批准的筛选结果发生了变化。</li></ul>' +
-    '<p>如果某篇文献因未报告所需结局而被排除，胶囊会另行警告：这是综述偏倚的常见来源。</p><hr>' +
-    '<h2>🔁 如何检验</h2>' +
-    '<ul><li>44 项测试，包括从方案到数据提取计划的完整链条。</li>' +
-    '<li>数字由人工算出的合成示例：检索到 38 条记录，筛选 35 条，纳入关于 7 项研究的 8 篇文献。</li>' +
-    '<li>Cloud 运行得到的筛选密钥与本地运行相同。缺少一个决定的数据集被停止。</li></ul>' +
-    '<p><strong>尚未在已发表的系统综述上检验。</strong></p><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    tbl(['平台', '可用状态'], [['<strong>OnSiteSeq Cockpit Edge</strong>', '🔴 未计划'], ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🔴 未计划'], ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00095">CAPS-2026-00095</a>']]) +
-    '<hr><h2>⚖️ 胶囊不做什么</h2>' +
-    '<p>Kappa 反映评审者之间的一致程度，而不是决定是否正确。密钥能发现文件变化，但不能证明评审者的身份或独立性。只统计按方案检索到的 PubMed 记录；注册库、参考文献列表和其他数据库不计入流程图。胶囊不获取全文，也不评估偏倚风险，后者由 <a href="/rob2/">rob2</a> 完成。仅供研究使用。</p><hr>' +
-    '<h2>🔬 来源</h2>' +
-    '<ul><li>📄 <a href="https://www.prisma-statement.org/prisma-2020-flow-diagram">PRISMA 2020 官方网站与流程图</a></li>' +
-    '<li>📄 <a href="https://doi.org/10.1136/bmj.n71">Page MJ 等。The PRISMA 2020 statement. BMJ 2021;372:n71</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00095">OnSiteSeq Caps 注册表中的胶囊卡片</a></li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_review_screen.svg" alt="双人筛选与 PRISMA 流程图" style="max-height:120px;margin-bottom:1rem"><h1>双人筛选与 PRISMA 流程图</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具记录两名评审者对系统综述文献的决定、排除原因和人工共识，计算 Cohen kappa，并根据决定生成 PRISMA 2020 流程图。</p>' +
+    '<p>不代替评审者筛选文献。每项排除必须依据已批准方案的标准。仅供科研使用（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00095">CAPS-2026-00095</a></p>';
   /* ── maic: matching-adjusted indirect comparison (CAPS-2026-00100) ── */
   EN['/maic/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_maic.svg" alt="Circles of different sizes, patients with different weights, and an arrow to an article page with a chart" style="max-height:120px;margin-bottom:1rem"><h1>Matching-Adjusted Indirect Comparison (MAIC)</h1>' +
-    '<p style="font-size:1.2em;opacity:.75">Your own drug with patient data against another one known only from an article</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>Health technology assessment often has to compare two drugs that were never tested together. For your own drug there are patient data, for the other one only a publication, and the patients in the two studies differ: older, more severely ill, treated differently before.</p>' +
-    '<p><strong>maic</strong> weights your patients so that their characteristics match the published ones and compares outcomes under these weights. The method is described in NICE guidance (TSD 18).</p>' +
-    '<p><strong>The answer holds for the population of the other study.</strong> If the populations hardly overlap, the capsule refuses to calculate instead of returning a wide interval.</p><hr>' +
-    '<h2>🧬 How the work goes</h2>' +
-    '<ol><li><strong>Design.</strong> The plan, the characteristics of your patients and the published characteristics. There are no outcomes yet: if they are supplied, the capsule stops.</li><li><strong>Check.</strong> The capsule finds the weights and shows the balance and the effective sample size, that is, how many patients really stand behind the comparison.</li><li><strong>Approval.</strong> A human answers every warning in writing. The design is fixed with a <code>design_lock</code> key.</li><li><strong>Calculation.</strong> Outcomes and the published result are added. The adjusted estimate is always shown next to the unadjusted one.</li></ol>' +
-    '<p>If patient data exist on both sides, use the <a href="/rwe-iptw/">comparison with an external control arm</a>; if there are only publications, use <a href="/itc/">indirect comparisons</a>. <a href="/km-reconstruct/">km.reconstruct</a> recovers a survival curve from the other article.</p><hr>' +
-    '<h2>🧱 When the capsule refuses</h2>' +
-    '<ul><li>No mixture of your patients gives the published characteristics.</li><li>The effective size of an arm is below 30 or below a tenth of the original size.</li><li>One patient carries more than 10% of the weight of an arm.</li><li>A common comparator exists, but the comparison is declared without it.</li><li>The plan, the patients or the publication changed after approval.</li></ul><hr>' +
-    '<h2>🔁 How it was checked</h2>' +
-    '<ul><li>The worked example from the NICE guidance matched to every printed digit; the results of the open maicplus package matched too.</li><li>81 tests, including attempts to get around the checks.</li><li>A simulation with 36 scenarios and 2,000 replicates each: with the recommended standard error, the 95% interval covered the truth in 93.4–98.6% of cases.</li><li>Cloud runs matched the local ones.</li></ul>' +
-    '<p><strong>All reference data are simulated. The capsule has not been tested on real patient data.</strong></p><hr>' +
-    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00100">CAPS-2026-00100</a>') +
-    '<hr><h2>⚖️ What the capsule does not do</h2>' +
-    '<p>The adjustment removes only the differences that are named in the plan and reported in the publication. Without a common comparator the conclusion rests on the assumption that every prognostic factor is included, and this cannot be verified. The result does not transfer by itself to another country: a human decides how similar the populations are. Continuous outcomes are not supported. The capsule does not recommend treatment or decide on reimbursement. Research use only.</p><hr>' +
-    '<h2>🔬 Sources</h2>' +
-    '<ul><li>📄 Phillippo D. M. et al. NICE DSU Technical Support Document 18: Methods for population-adjusted indirect comparisons in submissions to NICE. 2016</li><li>📄 <a href="https://doi.org/10.2165/11538370-000000000-00000">Signorovitch J. E. et al. Comparative effectiveness without head-to-head trials. PharmacoEconomics 2010;28:935–945</a></li><li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00100">Capsule card in the OnSiteSeq Caps registry</a></li></ul>';
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_maic.svg" alt="Matching-Adjusted Indirect Comparison (MAIC)" style="max-height:120px;margin-bottom:1rem"><h1>Matching-Adjusted Indirect Comparison (MAIC)</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>MAIC weights individual patient data to match a published comparator population for indirect comparison. It supports anchored and unanchored designs and checks overlap and effective sample size.</p>' +
+    '<p>The design is approved before outcomes are viewed. Results apply to the published study population and are not treatment recommendations (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00100">CAPS-2026-00100</a></p>';
   ZH['/maic/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_maic.svg" alt="大小不同的圆圈代表权重不同的患者，箭头指向带图表的论文页面" style="max-height:120px;margin-bottom:1rem"><h1>匹配调整间接比较（MAIC）</h1>' +
-    '<p style="font-size:1.2em;opacity:.75">自己的药物有患者数据，另一种药物只有论文</p></div><hr>' +
-    '<h2>🧭 为什么需要它</h2>' +
-    '<p>卫生技术评估常常需要比较两种从未在同一试验中对照过的药物。自己的药物有患者数据，另一种药物只有论文，而两项研究的患者并不相同：年龄更大、病情更重，或既往治疗不同。</p>' +
-    '<p><strong>maic</strong> 对自己的患者加权，使其特征与已发表的特征一致，再在这些权重下比较结局。该方法见 NICE 指南（TSD 18）。</p>' +
-    '<p><strong>结论只适用于对方研究的人群。</strong>如果两个人群几乎不重叠，胶囊会拒绝计算，而不是给出很宽的区间。</p><hr>' +
-    '<h2>🧬 工作流程</h2>' +
-    '<ol><li><strong>设计。</strong>计划、自己患者的特征和已发表的特征。此时还没有结局数据；如果提供，胶囊会停止。</li><li><strong>检查。</strong>胶囊求出权重，显示均衡情况和有效样本量，即这一比较实际相当于多少患者。</li><li><strong>批准。</strong>由人对每条警告作出书面答复。设计用 <code>design_lock</code> 密钥固定。</li><li><strong>计算。</strong>加入结局和已发表的结果。调整后的估计值始终与未调整的估计值并列显示。</li></ol>' +
-    '<p>如果双方都有患者数据，请使用<a href="/rwe-iptw/">与外部对照组的比较</a>；如果只有论文，请使用<a href="/itc/">间接比较</a>。<a href="/km-reconstruct/">km.reconstruct</a> 可从对方论文中重建生存曲线。</p><hr>' +
-    '<h2>🧱 何时拒绝</h2>' +
-    '<ul><li>自己的患者无论怎样组合，都得不到已发表的特征。</li><li>某一组的有效样本量低于 30，或低于原样本量的十分之一。</li><li>一名患者占某一组权重的 10% 以上。</li><li>存在共同对照，却声明为无共同对照的比较。</li><li>批准之后，计划、患者数据或已发表数据发生了变化。</li></ul><hr>' +
-    '<h2>🔁 如何检验</h2>' +
-    '<ul><li>NICE 指南中的示例与印刷的每一位数字一致；开源软件包 maicplus 的结果也一致。</li><li>81 项测试，包括绕过检查的尝试。</li><li>模拟研究包含 36 种情形，每种重复 2000 次：使用推荐的标准误时，95% 区间在 93.4–98.6% 的情况下覆盖真值。</li><li>Cloud 运行与本地运行一致。</li></ul>' +
-    '<p><strong>所有参考数据均为模拟数据。尚未在真实患者数据上检验。</strong></p><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    tbl(['平台', '可用状态'], [['<strong>OnSiteSeq Cockpit Edge</strong>', '🔴 未计划'], ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🔴 未计划'], ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00100">CAPS-2026-00100</a>']]) +
-    '<hr><h2>⚖️ 胶囊不做什么</h2>' +
-    '<p>调整只能消除计划中列出并且论文中报告的差异。没有共同对照时，结论依赖于“已纳入所有预后因素”这一假设，而该假设无法验证。结果不会自动适用于其他国家的患者：人群是否相似由人判断。不支持连续型结局。胶囊不推荐治疗方案，也不作报销决定。仅供研究使用。</p><hr>' +
-    '<h2>🔬 来源</h2>' +
-    '<ul><li>📄 Phillippo D. M. et al. NICE DSU Technical Support Document 18: Methods for population-adjusted indirect comparisons in submissions to NICE. 2016</li><li>📄 <a href="https://doi.org/10.2165/11538370-000000000-00000">Signorovitch J. E. et al. Comparative effectiveness without head-to-head trials. PharmacoEconomics 2010;28:935–945</a></li><li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00100">OnSiteSeq Caps 注册表中的胶囊卡片</a></li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_maic.svg" alt="匹配调整间接比较（MAIC）" style="max-height:120px;margin-bottom:1rem"><h1>匹配调整间接比较（MAIC）</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>MAIC 对个体患者数据加权，使其匹配已发表对照人群，以进行间接比较。支持有共同对照和无共同对照的设计，并检查人群重叠和有效样本量。</p>' +
+    '<p>设计在查看结局前获批。结果适用于已发表研究人群，不构成治疗建议（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00100">CAPS-2026-00100</a></p>';
   /* ── evidence.grade: certainty of evidence (CAPS-2026-00098) ── */
   EN['/evidence-grade/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_evidence_grade.svg" alt="A forest plot with a threshold line; below it four certainty circles, three counted and one empty" style="max-height:120px;margin-bottom:1rem"><h1>Certainty of Evidence (Core GRADE)</h1>' +
-    '<p style="font-size:1.2em;opacity:.75">How far a meta-analysis result can be trusted: the capsule does the calculation, two raters set the level</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>A meta-analysis gives a number and a confidence interval, but not how far that number can be trusted. The studies may have been flawed, disagree with one another, enrol the wrong patients or be too small. The GRADE approach turns these reasons into one of four levels: high, moderate, low or very low certainty.</p>' +
-    '<p>The level is often set by eye, and the threshold of clinical importance is chosen when the result is already known. <strong>evidence.grade</strong> fixes the thresholds before the results and shows which conclusion follows from the published Core GRADE 2025 rules.</p>' +
-    '<p><strong>The capsule does not set the level.</strong> The authors of the approach warn against applying the rules mechanically. Two raters decide; if they depart from the rules, the report shows it and a written explanation is required.</p><hr>' +
-    '<h2>🧬 How the work goes</h2>' +
-    '<ol><li><strong>Plan.</strong> Outcomes, the minimal important difference and the baseline risk, with sources. The plan is fixed with a <code>plan_lock</code> key while there are no results yet.</li><li><strong>Results.</strong> The outputs of <a href="/rob2/">rob2</a> and <a href="/itc/">itc</a> are added with their keys. The capsule recomputes the pooled estimate from the individual studies and compares it with <code>itc</code>.</li><li><strong>Signals.</strong> For five reasons (risk of bias, inconsistency, indirectness, imprecision and publication bias) it shows what follows from the rules and why.</li><li><strong>Judgements.</strong> Two raters set the levels independently and write justifications. People resolve disagreements: together or through an arbiter.</li><li><strong>Approval.</strong> A human answers every warning in writing, and the profile is fixed with a <code>grade_lock</code> key.</li></ol>' +
-    '<p>The level belongs to an outcome and a group of patients, not to a drug. In the training example the drug lowers the risk of death by the same ratio (RR 0.72). At a baseline risk of 100 per 1000 that is 28 deaths prevented and high certainty of an important benefit; at 30 per 1000 it is 8 deaths, below the threshold, and low certainty that there is little to no effect.</p><hr>' +
-    '<h2>🧱 When the capsule stops</h2>' +
-    '<ul><li>A threshold or the baseline risk is missing or was changed after the plan was fixed.</li><li>The comparison exists only as an indirect or network estimate.</li><li>The pooled estimate recomputed from the studies does not match <code>itc</code>.</li><li>The risk of bias assessment is missing or was changed.</li><li>A rater changed a judgement after seeing the disagreements, or gave no justification.</li></ul><hr>' +
-    '<h2>🔁 How it was checked</h2>' +
-    '<ul><li>98 tests, including attempts to get around the checks.</li><li>The recalculation matched two real <code>itc</code> runs. The study data in them are synthetic.</li><li>For the worked examples in the Core GRADE articles the conclusion matched the authors\' in all cases but one, which is discussed on the capsule card.</li><li>The Cloud run produced the same profile key as the local one. A set with an edited estimate was stopped.</li></ul>' +
-    '<p><strong>The capsule has not been tested on a complete published review.</strong></p><hr>' +
-    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00098">CAPS-2026-00098</a>') +
-    '<hr><h2>⚖️ What the capsule does not do</h2>' +
-    '<p>It gives no recommendations. High certainty does not mean that there is an effect: one can also be certain that there is almost none. Only direct comparisons from randomized trials are supported; network estimates, non-randomized studies and diagnostic test accuracy are not rated. The keys detect file changes but do not prove that the raters were independent, and they cannot tell an honestly chosen threshold from one picked to fit the result. Research use only.</p><hr>' +
-    '<h2>🔬 Sources</h2>' +
-    '<ul><li>📄 <a href="https://doi.org/10.1136/bmj-2024-081903">Guyatt G. et al. Core GRADE 1: overview of the Core GRADE approach. BMJ 2025;389:e081903</a></li><li>📄 <a href="https://doi.org/10.1136/bmj-2024-081904">Guyatt G. et al. Core GRADE 2: target of certainty rating and imprecision. BMJ 2025;389:e081904</a></li><li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00098">Capsule card in the OnSiteSeq Caps registry</a></li></ul>';
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_evidence_grade.svg" alt="Certainty of Evidence (Core GRADE)" style="max-height:120px;margin-bottom:1rem"><h1>Certainty of Evidence (Core GRADE)</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool assesses certainty of evidence with Core GRADE using pinned ITC and RoB 2 results. It covers five reasons for rating down and checks two experts’ judgments against prespecified rules.</p>' +
+    '<p>People assign the final certainty level. No treatment recommendations are produced. Research use only (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00098">CAPS-2026-00098</a></p>';
   ZH['/evidence-grade/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_evidence_grade.svg" alt="带阈值线的森林图，下方是四个确定性圆圈：三个计入，一个为空" style="max-height:120px;margin-bottom:1rem"><h1>证据确定性（Core GRADE）</h1>' +
-    '<p style="font-size:1.2em;opacity:.75">荟萃分析的结果有多可信：计算由胶囊完成，等级由两位评价者确定</p></div><hr>' +
-    '<h2>🧭 为什么需要它</h2>' +
-    '<p>荟萃分析给出一个数值和置信区间，但不说明这个数值有多可信。研究可能存在缺陷、彼此不一致、纳入的患者不合适，或者规模太小。GRADE 方法把这些原因归结为四个等级之一：高、中、低或极低确定性。</p>' +
-    '<p>等级常常凭感觉确定，而临床重要性的阈值往往在结果已知之后才选择。<strong>evidence.grade</strong> 在得到结果之前固定阈值，并显示按照已发表的 Core GRADE 2025 规则应得出什么结论。</p>' +
-    '<p><strong>胶囊本身不确定等级。</strong>该方法的作者提醒不要机械地套用规则。等级由两位评价者决定；如果他们偏离规则，报告会显示出来，并要求书面说明。</p><hr>' +
-    '<h2>🧬 工作流程</h2>' +
-    '<ol><li><strong>计划。</strong>结局、最小重要差异和基线风险，并注明来源。在尚无结果时，用 <code>plan_lock</code> 密钥固定计划。</li><li><strong>结果。</strong>加入 <a href="/rob2/">rob2</a> 和 <a href="/itc/">itc</a> 的输出及其密钥。胶囊根据各项研究重新计算合并估计值，并与 <code>itc</code> 核对。</li><li><strong>信号。</strong>针对五个原因（偏倚风险、不一致性、间接性、不精确性、发表偏倚），显示按规则应得出什么以及为什么。</li><li><strong>判断。</strong>两位评价者独立确定等级并写明理由。分歧由人解决：两人协商或由仲裁者决定。</li><li><strong>批准。</strong>由人对每条警告作出书面答复，证据概要用 <code>grade_lock</code> 密钥固定。</li></ol>' +
-    '<p>等级针对的是某个结局和某一类患者，而不是药物。在教学示例中，药物以相同的比例降低死亡风险（RR 0.72）。基线风险为每 1000 人 100 例时，可避免 28 例死亡，重要获益的确定性为“高”；基线风险为每 1000 人 30 例时，可避免 8 例，低于阈值，“几乎没有效应”这一结论的确定性为“低”。</p><hr>' +
-    '<h2>🧱 何时停止</h2>' +
-    '<ul><li>阈值或基线风险缺失，或在计划固定后被修改。</li><li>该比较只有间接或网络估计值。</li><li>根据各项研究重新计算的合并估计值与 <code>itc</code> 不一致。</li><li>偏倚风险评估缺失或被修改。</li><li>评价者在看到分歧后修改了自己的判断，或没有写明理由。</li></ul><hr>' +
-    '<h2>🔁 如何检验</h2>' +
-    '<ul><li>98 项测试，包括绕过检查的尝试。</li><li>重新计算的结果与两次真实的 <code>itc</code> 运行一致，其中的研究数据是合成的。</li><li>对于 Core GRADE 文章中的示例，除一例外，结论均与作者一致；该例在胶囊卡片中有说明。</li><li>Cloud 运行得到的概要密钥与本地运行相同。估计值被修改的数据集被停止。</li></ul>' +
-    '<p><strong>尚未在完整的已发表综述上检验。</strong></p><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    tbl(['平台', '可用状态'], [['<strong>OnSiteSeq Cockpit Edge</strong>', '🔴 未计划'], ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🔴 未计划'], ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00098">CAPS-2026-00098</a>']]) +
-    '<hr><h2>⚖️ 胶囊不做什么</h2>' +
-    '<p>不给出推荐意见。确定性高并不意味着存在效应：也可以确信几乎没有效应。只支持随机试验的直接比较；不评价网络估计值、非随机研究和诊断试验准确性。密钥能发现文件变化，但不能证明评价者相互独立，也无法区分如实选择的阈值与迎合结果的阈值。仅供研究使用。</p><hr>' +
-    '<h2>🔬 来源</h2>' +
-    '<ul><li>📄 <a href="https://doi.org/10.1136/bmj-2024-081903">Guyatt G. et al. Core GRADE 1: overview of the Core GRADE approach. BMJ 2025;389:e081903</a></li><li>📄 <a href="https://doi.org/10.1136/bmj-2024-081904">Guyatt G. et al. Core GRADE 2: target of certainty rating and imprecision. BMJ 2025;389:e081904</a></li><li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00098">OnSiteSeq Caps 注册表中的胶囊卡片</a></li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_evidence_grade.svg" alt="证据确定性（Core GRADE）" style="max-height:120px;margin-bottom:1rem"><h1>证据确定性（Core GRADE）</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具基于固定的 ITC 和 RoB 2 结果，使用 Core GRADE 评估证据确定性，涵盖五类降级原因，并按预设规则核对两名专家的判断。</p>' +
+    '<p>最终确定性等级由人确定，不生成治疗建议。仅供科研使用（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00098">CAPS-2026-00098</a></p>';
   /* ── rob2: verifiable risk of bias (CAPS-2026-00077) ── */
   EN['/rob2/'] =
-    '<h1>RoB 2 — verifiable risk-of-bias assessment</h1>' +
-    '<p><strong>rob2 0.1.0</strong> checks two assessors’ answers for a specific randomized-trial result, applies the 2019-08-22 IRPG algorithm, reports disagreements and weighted kappa, and locks human consensus.</p>' +
-    '<p>It does not read papers, answer signalling questions, verify quote truth, assign GRADE or decide review inclusion. Only individually randomized parallel-group trials are supported; nonrandomized, cluster and crossover designs are rejected. Research use only.</p><hr>' +
-    '<h2>Evidence and two stages</h2>' +
-    '<ul><li>Result-specific outcome, timepoint, comparison and analysis, with assignment or adherence as the effect of interest;</li>' +
-    '<li>Confirmed Y/PY/PN/N/NI/NA answers, conditional logic, source/locator/rationale and justified expert overrides;</li>' +
-    '<li>D1–D5 and overall rule traces, agreement and linearly weighted kappa.</li></ul>' +
-    '<p><strong>Check</strong> produces assessor/algorithm tables and an HTML traffic light, but no final export. <strong>Consensus</strong> requires resolved_by/resolution and produces <code>rob_for_itc.csv</code> and <code>rob_lock.json</code>. Multiple some-concerns domains require explicit justified overall reasoning; automatic escalation is forbidden.</p>' +
-    '<p><a href="/itc/">ITC 0.3.0</a> accepts the export only with an expected rob_lock and a result-to-row crosswalk covering study/trial, outcome, timepoint, comparison and estimand. A lock detects changes; it is not a signature or proof that assessments were not changed after synthesis.</p><hr>' +
-    '<h2>Availability and verification</h2>' +
-    '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00077">CAPS-2026-00077</a>, version <strong>0.1.0</strong>, cloud-amd64 verified. <strong>14/14 tests</strong> and <strong>48,946 configurations</strong> passed; the final A4H image passed repeated offline check/consensus and lock-mismatch rejection. A real Cloud check → consensus produced a valid lock.</p>' +
-    '<p>The CC BY 4.0 Zenodo 10590681 profile matched 9/9 evaluable domains and 1/1 valid overall judgement. One published input issue was preserved rather than silently repaired. Six CapsBench cases and the strict grader passed; real agent runs, independent clinical validation and VBA comparison were not performed.</p>';
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_itc.svg" alt="RoB 2 — verifiable risk-of-bias assessment" style="max-height:120px;margin-bottom:1rem"><h1>RoB 2 — verifiable risk-of-bias assessment</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool applies the RoB 2 algorithm to two experts’ answers for individually randomized parallel RCTs. It reports domains, agreement, weighted kappa and the result after human consensus.</p>' +
+    '<p>It does not answer on behalf of experts or assess GRADE. Research use only (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00077">CAPS-2026-00077</a></p>';
   ZH['/rob2/'] =
-    '<h1>RoB 2：可验证的偏倚风险评估</h1>' +
-    '<p><strong>rob2 0.1.0</strong> 检查两名评估者针对随机试验具体结果的回答，应用 2019-08-22 IRPG 算法，报告分歧和加权 kappa，并锁定人工共识。</p>' +
-    '<p>胶囊不阅读论文、不回答信号问题、不验证引文真实性、不评估 GRADE，也不决定纳入。仅支持个体随机平行对照试验；拒绝非随机、整群和交叉设计。仅供研究使用。</p><hr>' +
-    '<h2>证据与两个阶段</h2>' +
-    '<ul><li>按结果、时间点、比较和分析评估，明确 assignment 或 adherence；</li>' +
-    '<li>确认的 Y/PY/PN/N/NI/NA 回答、条件逻辑、来源/定位/理由以及有依据的评估者覆盖；</li>' +
-    '<li>D1–D5 和 overall 规则轨迹、一致性及线性加权 kappa。</li></ul>' +
-    '<p><strong>Check</strong> 输出评估者/算法表和 HTML 灯号，不输出最终导出。<strong>Consensus</strong> 要求 resolved_by/resolution，并生成 <code>rob_for_itc.csv</code> 和 <code>rob_lock.json</code>。多个 some_concerns 需要明确且有理由的 overall 判断，不自动升级。</p>' +
-    '<p><a href="/itc/">ITC 0.3.0</a> 仅在提供预期 rob_lock 和逐行结果映射时接受导出，并核对 study/trial、结局、时间、比较和 estimand。锁用于发现变化，不是签名，也不证明合成后未修改评估。</p><hr>' +
-    '<h2>可用性与验证</h2>' +
-    '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00077">CAPS-2026-00077</a>，版本 <strong>0.1.0</strong>，cloud-amd64 已验证。<strong>14/14 测试</strong>和<strong>48,946 种配置</strong>通过；最终 A4H 镜像通过重复离线 check/consensus 和 lock 不匹配拒绝。真实 Cloud check → consensus 生成有效锁。</p>' +
-    '<p>CC BY 4.0 Zenodo 10590681 配置匹配 9/9 可评估域和 1/1 有效 overall。一个已发表输入问题被保留而非静默修复。六个 CapsBench 案例和严格评分器通过；未进行真实代理运行、独立临床验证或 VBA 比较。</p>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_itc.svg" alt="RoB 2：可验证的偏倚风险评估" style="max-height:120px;margin-bottom:1rem"><h1>RoB 2：可验证的偏倚风险评估</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具将 RoB 2 算法应用于两名专家对个体随机平行 RCT 的回答，报告各领域、一致性、加权 kappa 和人工共识后的结果。</p>' +
+    '<p>不代替专家作答，也不评估 GRADE。仅供科研使用（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00077">CAPS-2026-00077</a></p>';
   /* ── rct.extract: verifiable RCT extraction (CAPS-2026-00078) ── */
   EN['/rct-extract/'] =
-    '<h1>rct.extract — verifiable RCT data extraction</h1>' +
-    '<p><strong>rct.extract 0.1.0</strong> compares two independent extractors, checks source-backed aggregate RCT values and, after human consensus, exports ITC 0.3.0 files and result mappings for RoB 2.</p>' +
-    '<p>It does not automatically parse PDFs, screen publications, assess RoB/GRADE, verify quote truth or pool effects. Only confirmed randomized parallel-trial rows enter assessment. Research use only.</p><hr>' +
-    '<h2>Checks and lock</h2><ul><li>Contrast HR/OR/RR/IRR/MD/RD/SMD and binary/continuous arm data;</li>' +
-    '<li>CI arithmetic on log/linear scales, HR direction, events/n, mean/SD, multiarm completeness and duplicate populations;</li>' +
-    '<li>Two-extractor differences, complete resolved_by/resolution consensus and extract_lock.</li></ul>' +
-    '<p>Consensus exports <code>studies.csv</code>, <code>study_characteristics.csv</code>, <code>data_dictionary.yaml</code> and <code>result_map.csv</code>. ITC still requires its own analysis plan and human data approval. A lock detects changes, not clinical correctness or post-synthesis revision.</p>' +
-    '<h2>Availability and verification</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00078">CAPS-2026-00078</a>, version <strong>0.1.0</strong>, cloud-amd64 verified. 12 tests, repeated offline runs and 8/8 published Souto Filho PFS/OS rows passed. This is not independent clinical validation of extraction.</p>';
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_itc.svg" alt="rct.extract — verifiable RCT data extraction" style="max-height:120px;margin-bottom:1rem"><h1>rct.extract — verifiable RCT data extraction</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool compares two independent extractions of RCT results and checks confidence intervals, HRs, events, group sizes and multi-arm studies. Human consensus produces ITC files and a result map.</p>' +
+    '<p>It does not parse PDFs or perform screening, RoB/GRADE assessment or meta-analysis. Research use only (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00078">CAPS-2026-00078</a></p>';
   ZH['/rct-extract/'] =
-    '<h1>rct.extract：可验证的随机试验数据提取</h1>' +
-    '<p><strong>rct.extract 0.1.0</strong> 比较两名独立提取者，检查带来源的随机试验汇总值，并在人工共识后导出 ITC 0.3.0 文件及 RoB 2 结果映射。</p>' +
-    '<p>不自动解析 PDF，不筛选文献、不评估 RoB/GRADE、不验证引文真实性，也不合并效应。仅人工确认的随机平行试验记录进入评估。仅供研究使用。</p><hr>' +
-    '<h2>检查与锁定</h2><ul><li>比较型 HR/OR/RR/IRR/MD/RD/SMD 及二分类/连续型组数据；</li>' +
-    '<li>对数/线性尺度 CI、HR 方向、events/n、mean/SD、多臂完整性和重复人群；</li>' +
-    '<li>两名提取者差异、完整 resolved_by/resolution 共识和 extract_lock。</li></ul>' +
-    '<p>共识导出 studies.csv、study_characteristics.csv、data_dictionary.yaml 和 result_map.csv。ITC 仍需自己的分析计划和人工数据批准。锁用于发现变化，不证明临床正确性或合成后未修改。</p>' +
-    '<h2>可用性与验证</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00078">CAPS-2026-00078</a>，版本 <strong>0.1.0</strong>，cloud-amd64 已验证。12 项测试、重复离线运行及 8/8 已发表 Souto Filho PFS/OS 行通过。这不是独立临床提取验证。</p>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_itc.svg" alt="rct.extract：可验证的随机试验数据提取" style="max-height:120px;margin-bottom:1rem"><h1>rct.extract：可验证的随机试验数据提取</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具比较两名研究者独立提取的 RCT 结果，核对置信区间、HR、事件数、组样本量和多臂研究，并在人工共识后生成 ITC 文件和结果映射。</p>' +
+    '<p>不自动解析 PDF，也不执行筛选、RoB/GRADE 评估或荟萃分析。仅供科研使用（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00078">CAPS-2026-00078</a></p>';
   /* ── RWE-ATT: external control arm (CAPS-2026-00096) ── */
   EN['/rwe-iptw/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_rwe.svg" alt="External control arm, IPTW-ATT" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>Comparison with an External Control Arm (RWE-ATT)</h1>' +
-    '<p style="font-size:1.2em;color:#555">A single-arm trial versus real-world therapy on individual patient data — with the design checked before anyone sees the outcomes</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>New drugs are increasingly approved on single-arm trials and compared with an external control arm: real-world patients treated with physician\'s choice of therapy. Moreau et al. (Adv Ther, 2024) did exactly this, comparing teclistamab from MajesTEC-1 with the LocoMMotion and MoMMent cohorts in triple-class exposed multiple myeloma.</p>' +
-    '<p>The method is inverse probability of treatment weighting (IPTW) with the ATT estimand: the external control is reweighted so that its measured baseline characteristics resemble the treated patients. Its weak point is researcher freedom: covariates, eligibility criteria and weight trimming are easy to tune once outcomes are visible. The capsule closes that freedom.</p><hr>' +
-    '<h2>🧬 How the capsule works</h2>' +
-    '<ul><li><strong>📥 Input:</strong> <code>ipd.csv</code> — one row per patient (baseline characteristics, eligibility criteria, dates, response, PFS, OS, DOR), a data dictionary and, optionally, a custom analysis plan.</li>' +
-    '<li><strong>Stage 1 — design.</strong> Eligibility per the protocol, propensity score, ATT weights, effective sample size of the control, overlap and covariate balance (SMD before and after weighting). <strong>Outcomes are not compared at this stage and do not appear in the results</strong>; the capsule only checks their integrity. The design is approved by a human, not by the agent.</li>' +
-    '<li><strong>Stage 2 — outcomes</strong>, only with the key of the approved design: response rates (RR, OR), weighted Kaplan–Meier curves, medians, HR, proportional-hazards check. If data or plan changed after approval, the key does not match and outcomes are not computed.</li>' +
-    '<li><strong>📤 Output:</strong> <code>summary.json</code> for the AI agent (flags, questions for the human, estimates) and a research-use-only (RUO) HTML report: propensity score histograms, balance plot, survival curves. The results contain no patient IDs.</li></ul><hr>' +
-    '<h2>🛑 When the capsule stops</h2>' +
-    tbl(['Situation', 'Flag'], [
-      ['Only published aggregates, no individual patient data', '<code>IPD_REQUIRED</code>'],
-      ['Some treated patients have no similar patients in the external control', '<code>NO_OVERLAP</code>'],
-      ['One control patient carries more than 10% of the total weight', '<code>EXTREME_WEIGHTS</code>'],
-      ['Effective size of the control is too small', '<code>ESS_TOO_LOW</code>'],
-      ['|SMD| &gt; 0.2 remains after weighting', '<code>BALANCE_NOT_ACHIEVED</code>'],
-      ['Missing data, ambiguous eligibility, broken date order', '<code>MISSINGNESS_HIGH</code>, <code>COHORT_DEFINITION_AMBIGUOUS</code>, <code>INDEX_DATE_INVALID</code>']
-    ]) +
-    '<p>Warnings do not stop the analysis but mark the estimate. For example, an RR above 100 for complete response with single events in the control is reported as an unstable estimate, not as a measured effect.</p><hr>' +
-    '<h2>🔁 Reproducibility</h2>' +
-    '<ul><li>The method is validated on synthetic data with known truth: on a dataset 8 times larger than the paper, the bias of the ATT estimate does not exceed 0.066 on the log scale, versus 0.08–0.21 for the unweighted comparison. Each of seven planted problems raises its own flag.</li>' +
-    '<li>The Moreau et al. 2024 protocol profile is pinned in the capsule together with the published values. Comparison with them is enabled when the original individual trial data are supplied; without them the capsule states plainly that the paper is not reproduced.</li>' +
-    '<li>The image is pinned by digest. A repeated offline run gives a byte-identical result, including on another machine.</li>' +
-    '<li>The current version is 0.1.1. In 0.1.0 (CAPS-2026-00046) outcomes and patient IDs ended up in a service folder of the results; the calculations are the same in both versions, but a design approved in 0.1.0 must be approved again.</li></ul><hr>' +
-    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00096">CAPS-2026-00096</a>') + '<hr>' +
-    '<h2>⚖️ What the capsule does not prove</h2>' +
-    '<p>Weighting balances only measured characteristics. Unmeasured confounding, differences in response assessment (independent trial committee versus real-world committee) and different observation periods remain. Successful reproduction does not make the comparison randomised. The capsule is a research-use-only (RUO) tool and gives no treatment recommendations.</p><hr>' +
-    '<h2>🔬 Key sources</h2>' +
-    '<ul><li>📄 <a href="https://doi.org/10.1007/s12325-023-02738-0">Moreau P et al. Comparative Effectiveness of Teclistamab Versus Real-World Physician\'s Choice of Therapy in LocoMMotion and MoMMent. Adv Ther. 2024;41(2):696–715</a></li>' +
-    '<li>📄 <a href="https://doi.org/10.1080/00273171.2011.568786">Austin PC. An Introduction to Propensity Score Methods for Reducing the Effects of Confounding in Observational Studies. Multivariate Behav Res. 2011</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00096">Capsule card in the OnSiteSeq Caps registry</a></li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_rwe.svg" alt="Comparison with an External Control Arm (RWE-ATT)" style="max-height:120px;margin-bottom:1rem"><h1>Comparison with an External Control Arm (RWE-ATT)</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool compares a single-arm study with an external control group using individual data, propensity scores, ATT IPTW weights, overlap, ESS and covariate balance before calculating prespecified outcomes.</p>' +
+    '<p>A person approves the design before outcomes are viewed. Poor overlap, low ESS or imbalance stops the analysis. This is not a treatment recommendation (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00096">CAPS-2026-00096</a></p>';
   /* ── ITC: meta-analysis and indirect comparisons (CAPS-2026-00076) ── */
   EN['/itc/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_itc.svg" alt="Evidence network: indirect comparison through a common comparator" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>Meta-Analysis and Indirect Comparisons (ITC)</h1>' +
-    '<p style="font-size:1.2em;color:#555">Evidence synthesis from published data for health technology assessment — the data set is approved before the pooled estimate is visible</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>A new drug rarely has a head-to-head comparison with its competitor. Dossiers for reimbursement lists and clinical guidelines build the comparison differently: trials are pooled by meta-analysis, and the missing comparison is obtained through a common comparator (the Bucher method) or through a network of trials (network meta-analysis). The weak point is the data set: which trials, which time point, which population. It is easy to tune once the result is visible. The capsule fixes the data set before pooling.</p><hr>' +
-    '<h2>🧬 How the capsule works</h2>' +
-    '<ul><li><strong>📥 Input:</strong> a table of trials from publications — by arm (events, sample size, means) or by comparison (HR, OR with CI). <strong>Every row carries a reference to its place in the paper.</strong> Plus trial characteristics and an analysis plan.</li>' +
-    '<li><strong>Stage 1 — data check.</strong> A source for every row, arithmetic, one trial in two publications, a flipped HR, medians instead of means, network connectivity, transitivity across declared effect modifiers. No pooling. The data set is approved by a human.</li>' +
-    '<li><strong>Stage 2 — pooling</strong>, only with the key of the approved data: pairwise meta-analysis (REML, Hartung–Knapp–Sidik–Jonkman, prediction interval), Bucher and network meta-analysis (t-distribution CIs, inconsistency checks, P-scores).</li>' +
-    '<li><strong>📤 Output:</strong> <code>summary.json</code> for the AI agent and a research-use-only (RUO) HTML report: network graph, transitivity, estimates, rankings.</li></ul>' +
-    '<p>If direct and indirect estimates contradict each other, the capsule does not present the network estimate as the answer: it shows both separately and asks the human.</p><hr>' +
-    '<h2>🔁 How it is validated</h2>' +
-    '<ul><li><strong>Primary source:</strong> published estimates and P-scores of the Senn2013 (diabetes) and Linde2015 (depression) networks from Rücker and Schwarzer 2015 — 38 matches out of 38.</li>' +
-    '<li><strong>Independent implementation:</strong> the pairwise meta-analysis matches the metafor package to 1e-4.</li>' +
-    '<li><strong>Synthetic data with known truth:</strong> 12 planted data errors each raise their own flag. Across 600 networks the network meta-analysis CIs cover the truth in 94–98% of cases at a nominal 95%: for this the capsule builds them on the t-distribution — classical intervals covered only 90%.</li></ul><hr>' +
-    '<h2>Published-study profiles — 0.2.0</h2>' +
-    '<p>Profiles <code>souto-filho-2025-pfs</code> and <code>souto-filho-2025-os</code> reproduce the aggregate network analysis in Souto Filho et al., Blood Cancer Journal 2025;15:212. League-table and P-score checks: <strong>PFS 15/15 within tolerance; OS 12/15 plus three explicitly explained discrepancies between the paper’s tables.</strong> The profiles use classical CIs to match the publication; t-distribution CIs remain the default for custom analyses.</p>' +
-    '<p>Numerical reproduction does not prove transitivity or reproduce the paper’s reconstructed patient-level analysis. Seven CapsBench episodes are prepared; actual agent runs have not yet been performed. Different controls, including mixed DPd/PVd, are not automatically merged: disconnected comparisons are not estimated.</p><hr>' +
-    '<h2>RoB 2 lock and crosswalk — 0.3.0</h2><p>ITC accepts <code>rob_for_itc.csv</code> only with the expected rob_lock and a result-to-row crosswalk. It recomputes the lock and export hash and checks study/trial, outcome, timepoint, comparison and estimand. Changed or incomplete mappings block pooling. Prespecified <code>low_rob_only</code> retains confirmed low-risk studies; this does not prove the underlying expert answers.</p><hr>' +
-    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00076">CAPS-2026-00076</a>') + '<hr>' +
-    '<h2>⚖️ What the capsule does not do</h2>' +
-    '<p>It does not search for or select trials, does not assess risk of bias or certainty of evidence, and does not run Bayesian network meta-analysis. The capsule shows transitivity but does not prove it. A ranking does not mean superiority. Research use only (RUO), not a treatment recommendation.</p><hr>' +
-    '<h2>🔬 Key sources</h2>' +
-    '<ul><li>📄 <a href="https://doi.org/10.1186/s12874-015-0060-8">Rücker G, Schwarzer G. Ranking treatments in frequentist network meta-analysis works without resampling methods. BMC Med Res Methodol. 2015;15:58</a></li>' +
-    '<li>📄 <a href="https://doi.org/10.1016/s0895-4356(97)00049-8">Bucher HC et al. The results of direct and indirect treatment comparisons in meta-analysis of randomized controlled trials. J Clin Epidemiol. 1997;50(6):683–691</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00076">Capsule card in the OnSiteSeq Caps registry</a></li>' +
-    '<li>📄 <a href="/rwe-iptw/">Comparison with an external control arm (RWE-ATT) — sibling capsule in this section</a></li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_itc.svg" alt="Meta-Analysis and Indirect Comparisons (ITC)" style="max-height:120px;margin-bottom:1rem"><h1>Meta-Analysis and Indirect Comparisons (ITC)</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool performs pairwise meta-analysis, Bucher indirect comparison and network meta-analysis using published aggregates. It checks sources, duplicates, HR direction, network connectivity and consistency.</p>' +
+    '<p>A person approves the dataset before pooling. Transitivity and inconsistency remain explicit limitations. Research use only (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00076">CAPS-2026-00076</a></p>';
   /* ── Diagnostic test accuracy meta-analysis (CAPS-2026-00080) ── */
   EN['/diagnostic-accuracy/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_diagnostic_accuracy.svg" alt="ROC space: studies, the HSROC curve and the summary point with its confidence region" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>Diagnostic Test Accuracy Meta-Analysis</h1>' +
-    '<p style="font-size:1.2em;color:#555">Pooled sensitivity and specificity from 2×2 tables of several studies — the plan is approved before any accuracy estimate is visible</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>Decisions to adopt a test and health technology assessments rely on pooled accuracy from a systematic review. What gets tuned most often in such reviews is the threshold, the set of studies and the model. Different thresholds are pooled into one point, “inconvenient” studies with zero cells are dropped, the model is simplified when the prediction region looks too wide. PPV is computed from the share of diseased participants in case–control studies, although the design fixed that share. The capsule fixes the plan before computing and does not let it change after the results.</p><hr>' +
-    '<h2>🧬 How the capsule works</h2>' +
-    '<ul><li><strong>📥 Input:</strong> 2×2 tables from studies of one index test against one reference standard (TP, FP, FN, TN, threshold, design, QUADAS-2 rating), a data dictionary defining each cell, and an analysis plan: a summary point for a common threshold or a curve for differing ones, the model simplification ladder, prevalence scenarios with a source.</li>' +
-    '<li><strong>Stage 1 — check.</strong> Input, plan and dictionary; the evidence base: thresholds, designs, zero cells, risk of bias. No accuracy estimates. A human approves the plan and data.</li>' +
-    '<li><strong>Stage 2 — computation</strong>, only with the key of the approved data: the Reitsma / Chu–Cole bivariate model (lme4), a prespecified simplification ladder, a summary point with confidence and prediction regions or an HSROC curve, LR+, LR−, DOR. PPV/NPV only for prevalences from the plan.</li>' +
-    '<li><strong>📤 Output:</strong> <code>summary.json</code> for the AI agent, per-study accuracy with Clopper–Pearson intervals, and a research-use-only (RUO) HTML report.</li></ul>' +
-    '<p>Different thresholds are never pooled into one point. Studies with zero cells are not removed. A wide prediction region is a finding, not a reason to change the model. If the dictionary describes FP and FN the other way round, the analysis stops before any estimate.</p><hr>' +
-    '<h2>🔁 How it is validated</h2>' +
-    '<ul><li><strong>Independent implementation:</strong> exact marginal likelihood with adaptive Gauss–Hermite quadrature (Python) — 266 of 266 checks of a protocol fixed before the comparison.</li>' +
-    '<li><strong>Published meta-analyses:</strong> four open data sets (lymphangiography, MRI and CT in cervical cancer; telomerase in bladder cancer) against the published GLMM — 58 of 60 checks. Pooled Se/Sp match the published values. Two log-likelihood maxima differ by 0.007–0.009 with a tolerance of 0.006; the tolerance was not changed.</li>' +
-    '<li><strong>Simulation under a protocol fixed in advance:</strong> 56,000 replicates, 14 conditions, 4 to 20 studies. Confidence intervals with the Hartung–Knapp adjustment passed 27 of 28 checks (coverage 94.1–99.5%). The only failure is high heterogeneity with 20 studies, specificity 94.1%. So with 20 studies or fewer the intervals keep the <code>SMALL_K_CI_UNDERCOVERAGE</code> warning. The first version with ordinary Wald intervals failed the criterion (85.5–93.4%) and was not published.</li></ul><hr>' +
-    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00080">CAPS-2026-00080</a>') + '<hr>' +
-    '<h2>⚖️ What the capsule does not do</h2>' +
-    '<p>It does not extract 2×2 tables from papers or assess risk of bias — a human does that. It does not compare tests, run meta-regression, handle several thresholds from one study or an imperfect reference standard, or test for publication bias. It never picks a threshold, model or set of studies from the results and never substitutes a “typical” prevalence. Synthesis does not correct bias in primary studies. Research use only (RUO), not a recommendation to use the test and not a substitute for clinical judgement.</p><hr>' +
-    '<h2>🔬 Key sources</h2>' +
-    '<ul><li>📄 <a href="https://doi.org/10.1016/j.jclinepi.2005.02.022">Reitsma JB et al. Bivariate analysis of sensitivity and specificity produces informative summary measures in diagnostic reviews. J Clin Epidemiol. 2005;58:982–990</a></li>' +
-    '<li>📄 <a href="https://doi.org/10.1016/j.jclinepi.2006.06.011">Chu H, Cole SR. Bivariate meta-analysis of sensitivity and specificity with sparse data: a generalized linear mixed model approach. J Clin Epidemiol. 2006;59:1331–1332</a></li>' +
-    '<li>📄 <a href="https://doi.org/10.1093/biostatistics/kxl004">Harbord RM et al. A unification of models for meta-analysis of diagnostic accuracy studies. Biostatistics. 2007;8:239–251</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00080">Capsule card in the OnSiteSeq Caps registry</a></li>' +
-    '<li>📄 <a href="/itc/">Meta-analysis and indirect comparisons (ITC)</a> — sibling capsule in this section</li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_diagnostic_accuracy.svg" alt="Diagnostic Test Accuracy Meta-Analysis" style="max-height:120px;margin-bottom:1rem"><h1>Diagnostic Test Accuracy Meta-Analysis</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool combines 2×2 tables from studies of one diagnostic test in a bivariate model. It reports pooled sensitivity and specificity or HSROC, prediction intervals, likelihood ratios and DOR.</p>' +
+    '<p>The plan and data are approved before estimation. PPV and NPV require a declared prevalence. Results do not replace clinical decisions (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00080">CAPS-2026-00080</a></p>';
   /* ── mechanism.chain: a mechanistic claim, link by link (CAPS-2026-00132) ── */
   EN['/mechanism-chain/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_mechanism_chain.svg" alt="A chain of three nodes in which the second link is drawn thin and broken — the weakest link sets the strength of the whole chain; a dashed arc returns to the first node, closing a loop" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>A Mechanistic Claim, Link by Link</h1>' +
-    '<p style="font-size:1.2em;color:#555">A chain is no stronger than its weakest link; necessity and sufficiency are incomparable, and a mixture of them supports association only</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>A mechanistic claim is almost always a chain: A acts on B, B on C, C on D. Each link rests on its own experiment of its own strength — yet in a retelling, a review or a grant application the chain collapses into a single arrow, &laquo;A causes D&raquo;. The capsule does not let it collapse: it appraises the claim link by link and names the one that carries the whole construction.</p>' +
-    '<p><strong>The governing rule: necessity and sufficiency are not two heights on one scale.</strong> Showing that removing the cause abolishes the effect, and showing that supplying the cause produces it, are different findings, and neither follows from the other. A chain whose A→B link was shown only by knockout and whose B→C link only by stimulation therefore supports neither &laquo;A is necessary for C&raquo; nor &laquo;A is sufficient for C&raquo;: along its whole length it carries <strong>association</strong> only, however impeccable both experiments are.</p><hr>' +
-    '<h2>🧬 How the capsule works</h2>' +
-    '<ul><li><strong>📥 Input:</strong> <code>chain.json</code> — nodes with their species and model, links with a direction (<code>increases</code> or <code>decreases</code>) and a list of experiments. Two profiles: an open chain (<code>mechanism-chain-input/1</code>, or <code>mechanism-chain-input/2</code>, in which every experiment declares its own system) and a loop (<code>mechanism-loop-input/1</code>). An approved campaign protocol, <code>review_plan.lock.json</code>, may be placed alongside.</li>' +
-    '<li><strong>The route is declared, not inferred.</strong> When more than one relation leaves a node, a step of the mechanism cannot be told apart from a claim that jumps over it — and guessing would settle the very question the capsule exists for.</li>' +
-    '<li><strong>An experiment is described as a pair</strong> of what was done and what came out: removal of the cause with the effect abolished gives <code>necessary</code>, supply of the cause with the effect produced gives <code>sufficient</code>, observation gives <code>associated</code>. A mismatched pair is rejected: &laquo;we removed the cause and the effect appeared&raquo; is not an outcome of removal.</li>' +
-    '<li><strong>📤 Output:</strong> <code>summary.json</code> for the AI agent (profile, chain strength, composition of directions, weakest links, species gaps, flags and limitations), <code>links.json</code> with the appraisal of every link and, separately, of claims that jump across the chain, and an HTML report.</li></ul>' +
-    '<p>A direction is mandatory in both profiles: a chain of proved steps that ends in inhibition does not support what its first step hints at.</p><hr>' +
-    '<h2>🔁 A loop: three questions, not one</h2>' +
-    '<ol><li><strong>Does each link hold.</strong> The same appraisal as for a chain.</li>' +
-    '<li><strong>Which way the loop adds up.</strong> It is decided by the <strong>parity</strong> of inhibiting steps, not by the majority: one inhibiting step flips the whole loop from self-reinforcing to self-limiting, however many reinforcing steps surround it; two cancel each other.</li>' +
-    '<li><strong>Whether it actually amplifies — and that does not follow from the first two.</strong> A loop whose every link is proved both ways and whose sign adds up to reinforcement still settles at a finite level if the gain around the circle is below one. That is a quantitative claim and needs evidence of its own: interrupting the loop, restoring it, or estimating the gain.</li></ol>' +
-    '<p>The third refusal is what the profile exists for. Every link proved, the sign reinforcing, no evidence of amplification — the verdict is <code>self_reinforcing_established: false</code> with the reason stated.</p><hr>' +
-    '<h2>🧫 One link, several systems</h2>' +
-    '<p>A link is not always shown by experiments from one place. A removal may have been done in human cell lines and a supply in a mouse. Pool them and the link is handed the top label of the lattice — the very collapse the capsule was written to stop, one level below the chain: neither experiment speaks about the other\u2019s system, and between them they establish no arrow in either.</p>' +
-    '<p>The rule has two steps, and the second is the point. <strong>Within</strong> a system the join is taken: two perturbations in one system do show the link both ways. <strong>Across</strong> systems the join is taken only when a single system already reaches it; otherwise the systems are held to what they agree on.</p>' +
-    '<table><thead><tr><th>What is declared</th><th>What the link carries</th></tr></thead><tbody>' +
-    '<tr><td>Removal in human cells, supply in a mouse</td><td>Association, with the reason named</td></tr>' +
-    '<tr><td>Both perturbations in human cells, an observation in a mouse</td><td>The top label: one system reached it on its own</td></tr>' +
-    '<tr><td>Removal in human cells, a null result in a mouse</td><td>Necessity: a failed experiment elsewhere is not a refutation</td></tr>' +
-    '<tr><td>No system declared at all</td><td>The label is still given, but the run says the question was never asked and waits for a decision</td></tr>' +
-    '</tbody></table>' +
-    '<p>That last row is what the capsule will not do: <strong>guess</strong>. Where the input does not carry the system of each experiment, it does not answer the question silently on the user\u2019s behalf. The same rule governs the evidence of amplification in the loop profile: interrupting a loop in one organism and reconstituting it in another are no more a pair.</p>' +
-    '<p>This was found by <strong>a run on real literature, not by reading the code</strong>: one link carried necessity from human cell lines and sufficiency from a mouse, and the capsule gave it the top label with not a single flag.</p><hr>' +
-    '<h2>📜 Is this the chain that was approved</h2>' +
-    '<p>Appraising a chain link by link is not enough when the route and the admissible evidence were chosen by someone who had already read the papers. The capsule can therefore hold a chain to the <strong>campaign protocol</strong> that <a href="/review-plan/">review.plan</a> fixes by hash <strong>before the first piece of evidence is read</strong>. The lock file goes into the same input directory, and the capsule checks that this is that very construction: the route fingerprint recomputed from the block, the claim, the route, the nodes and their species, the identity of every link together with its ends, relation, direction and kind, every evidence record against the pairs its own link admits, necessity and sufficiency from one system where the protocol demands it, and the composed direction against the one the campaign predicted.</p>' +
-    '<p><strong>Any disagreement refuses the input rather than annotating a verdict.</strong> A chain that is not the approved one has not been appraised under any protocol, and a verdict with a note attached would still read as a protocol-bound verdict. With no protocol the appraisal runs, but it is flagged <code>NO_APPROVED_PROTOCOL</code> and asks a human to decide.</p>' +
-    '<p><strong>What this does not give.</strong> Conformance establishes that this is the approved chain, <strong>not when its evidence was read</strong>. A protocol written after the abstracts, approved, and then matched by a conforming chain passes every check here; neither the order of the runs nor the timestamps in the lock refute that. The loop profile cannot be held to a protocol at all: review.plan declares an open route, not a cycle.</p><hr>' +
-    '<h2>🧱 What the capsule refuses to do</h2>' +
-    '<ul><li><strong>Build a chain out of its ends.</strong> A relation that jumps over nodes is reported as a <strong>separate</strong> claim and does not lift the strength of the chain — not even when proved both ways.</li>' +
-    '<li><strong>Cross between species for free.</strong> A change of species inside the route without an explicit cross-species transfer link stops the appraisal and asks a human to decide.</li>' +
-    '<li><strong>Repair a chain by strengthening strong links.</strong> Checked by a test: bringing every other link to the maximum does not change the verdict.</li>' +
-    '<li><strong>Shorten the route quietly.</strong> A missing step, two relations for one step, a relation against the direction and a relation outside the route are all rejected.</li>' +
-    '<li><strong>Take a chain nobody approved for one checked against a protocol.</strong> Without the lock file the appraisal runs, but it is flagged <code>NO_APPROVED_PROTOCOL</code>: the route and the admissible evidence were chosen by whoever assembled the input, possibly after reading it.</li>' +
-    '<li><strong>Treat an empty chain as a complete one.</strong> The lattice would give the top element for an empty minimum; here &laquo;unsupported&raquo; was chosen deliberately.</li></ul><hr>' +
-    '<h2>🔬 How it is validated</h2>' +
-    '<ul><li><strong>The algebra is proved</strong>, not asserted: the <code>chaincore</code> package in Lean 4 (no mathlib, axioms audited at build time, not one <code>sorry</code>). Link strength is a partial order; necessity and sufficiency are incomparable both ways; their meet is exactly association; a chain is no stronger than any of its links; the sign of a loop is the parity of its inhibiting steps.</li>' +
-    '<li><strong>The engine does not take the algebra on trust:</strong> it passes the labels to a binary built from the proved definition and <strong>refuses on any disagreement</strong>. The cross-check is exhaustive — 156 chains up to length 3, 127 loops up to length 6 and 937 links — every set of experiments one system can report and every combination up to four systems — not a handful of examples.</li>' +
-    '<li><strong>Acceptance inside the image, without network:</strong> SHA-256 of the whole context re-checked, the proved binary started, the exhaustive cross-check and 80 tests with no skips; the finished image was run twice with a byte-identical <code>summary.json</code>. Both halves of the protocol check are exercised in the finished image as well: a conforming chain passes and records the protocol, while the same chain with its last route step removed — internally sound on its own — is refused.</li>' +
-    '<li><strong>An end-to-end cloud run</strong> was performed separately from acceptance and verified from <code>summary.json</code>. It checks a synthetic example, not the science of any mechanism.</li>' +
-    '<li><strong>There is no external numeric reference and there cannot be one:</strong> nobody publishes &laquo;chain strength&raquo;. The validation consists of the proof of the algebra, the exhaustive cross-check of the engine against the proved core, and deliberately wrong controls.</li></ul><hr>' +
-    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00132">CAPS-2026-00132</a>') + '<hr>' +
-    '<h2>⚖️ What the capsule does not do</h2>' +
-    '<p>The verdict applies to the <strong>declared labels</strong>. How well the experiment was done, how honest the label is, whether the analysis is right and whether the source is trustworthy are all outside the capsule: it does not replace expert appraisal of the work. A supported chain <strong>does not prove that the declared route is the path biology takes</strong> — the effect may travel a parallel road, and transitive composition assumes the declared route without excluding others. The capsule does not read papers or extract links from text: a human assembles the input. The loop profile appraises one cycle; a chord across the loop is reported separately. It draws no conclusion about treatment, dose, efficacy or safety, and it does not analyse sequences, coordinates, CDS or markers, so it is no substitute for RefCheck. Research use only (RUO).</p><hr>' +
-    '<h2>🔬 Key sources</h2>' +
-    '<ul><li>📄 <a href="https://lean-lang.org/">Lean 4 — the language and proof assistant the <code>chaincore</code> kernel is written in</a></li>' +
-    '<li>📄 <a href="https://doi.org/10.1177/003591576505800503">Hill AB. The environment and disease: association or causation? Proc R Soc Med. 1965;58:295–300</a> — the classic statement of the question</li>' +
-    '<li>📄 <a href="https://doi.org/10.1126/science.aed1271">Yang X et al. Science. 2026;394(6829)</a> — the published claim whose shape the demonstration example follows (we have not read the text; the labels are illustrative)</li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00132">Capsule card in the OnSiteSeq Caps registry</a></li>' +
-    '<li>📄 <a href="/target-evidence/">Drug-target evidence matrix</a> and <a href="/pk-nca/">non-compartmental pharmacokinetic analysis</a> — sibling capsules in this section</li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_mechanism_chain.svg" alt="A Mechanistic Claim, Link by Link" style="max-height:120px;margin-bottom:1rem"><h1>A Mechanistic Claim, Link by Link</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool appraises a mechanistic claim link by link and system by system. It tracks the weakest link, separates necessity from sufficiency and assesses loop direction and amplification evidence separately.</p>' +
+    '<p>The claim algebra does not verify experimental quality or the true biological route. Research use only (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00132">CAPS-2026-00132</a></p>';
   /* ── target.structure: a declared residue position against the deposited structure (CAPS-2026-00130) ── */
   EN['/target-structure/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_target_structure.svg" alt="A chain of five residues with three rows of numbers beneath it: polymer 1-5; author -1, 0, 1, 3, 4 with the two missing; reference dash, 1, 2, 3, 4; the two leftmost residues hollow — declared and not modelled" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>A Declared Residue Position Against the Deposited Structure</h1>' +
-    '<p style="font-size:1.2em;color:#555">The same atoms, a different declared reference — and the differences go from four to ten</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>&laquo;Mutation G12D in structure 7RPZ&raquo; sounds like a checkable claim. But <strong>a residue position is not one number</strong>. A PDB entry carries three at once: the position in the polymer sequence, the author numbering the depositors chose, and the position in the reference sequence they tied their construct to. On real entries the three disagree.</p>' +
-    '<p>Here are two KRAS entries describing almost the same construct incompatibly:</p>' +
-    tbl(['', '7RPZ (KRAS G12D + MRTX-1133)', '8AZV (KRAS + BI-2865)'], [
-      ['Author number 1', 'threonine', 'methionine'],
-      ['Author number 2', '<strong>does not exist</strong>: THR 1 is followed by GLU 3', 'threonine'],
-      ['Declared reference', '<code>P01116-2</code> (isoform 2B)', '<code>P01116</code> (canonical 2A)'],
-      ['Deliberate cysteine substitutions', 'called <code>conflict</code>', 'C118S called <code>engineered mutation</code>'],
-      ['Not modelled', 'the tag and the initial methionine', 'the last two residues']
-    ]) +
-    '<p>The consequences are unpleasant. A position recomputed &laquo;by an offset&raquo; lands on <strong>the wrong residue</strong> in 7RPZ: the hole in the author numbering means no single offset exists — that is a theorem here, not an observation. And the number of differences from the reference turns out to be a property not of the structure but of <strong>the choice of isoform</strong>:</p>' +
-    tbl(['Structure', 'Against isoform 2B (<code>P01116-2</code>)', 'Against isoform 2A (<code>P01116-1</code>, canonical)'], [
-      ['7RPZ (declares 2B)', '<strong>4</strong> differences', '<strong>10</strong> differences'],
-      ['8AZV (declares 2A)', '<strong>1</strong> difference', '<strong>3</strong> differences']
-    ]) +
-    '<p>Nobody declared the six extra differences of 7RPZ. They appear from one change of reference, <strong>without a single coordinate changing</strong>. And agreement at the &laquo;key&raquo; position cannot catch it: isoforms 2A and 2B are identical through position 150, so agreement at position 12 says nothing about whether the right reference was taken.</p><hr>' +
-    '<h2>🧬 How the capsule works</h2>' +
-    '<ul><li><strong>📥 Input:</strong> one JSON document, an mmCIF structure file and a FASTA reference. The document declares the PDB entry and the chain, the reference accession <strong>together with its isoform suffix</strong>, the SHA-256 of both files, and — for every claim — <strong>which numbering</strong> the position is written in. Not declared means refusal, not a guess.</li>' +
-    '<li><strong>The correspondence is the depositor&rsquo;s, not computed.</strong> The capsule reads <code>_struct_ref</code>, <code>_struct_ref_seq</code>, <code>_struct_ref_seq_dif</code> and <code>_pdbx_poly_seq_scheme</code> and builds the chain from those alone. No alignment is computed at all; rows the deposition assigned to no reference position are listed separately rather than attributed to one by guesswork.</li>' +
-    '<li><strong>Four verdicts instead of two.</strong> <code>SUPPORTED</code> — confirmed by the deposition and modelled. <code>CONTRADICTED</code> — the deposition says otherwise. <code>UNMODELLED</code> — the residue is declared and has no coordinates: exactly true of the initial methionine of 7RPZ. <code>UNCOVERED</code> — no such position exists in that numbering; &laquo;not checked&raquo; and &laquo;no such residue&raquo; have to be different answers.</li>' +
-    '<li><strong>The scheme says HOW the position is written, not whose residue is claimed.</strong> In 7RPZ position 51 in author numbering is <code>SUPPORTED</code> and the same position in reference numbering is <code>CONTRADICTED</code>. It is one and the same place: serine in the construct, cysteine in the reference. The reference residue is printed beside it in its own column instead of replacing the verdict.</li>' +
-    '<li><strong>The depositor&rsquo;s claims about the reference are checked by a proved core.</strong> They go to pinned <a href="/refcheck/">RefCheck</a> 0.3.1 — and if 8AZV is asked against isoform 2B, <strong>two claims of the entry itself do not hold</strong>. The entry calls the substitutions <code>R151G</code> and <code>E153D</code> engineered mutations, which asserts that the reference carries <code>ARG</code> at 151 and <code>GLU</code> at 153; isoform 2B carries exactly <code>GLY</code> and <code>ASP</code> there — the very residues the construct has. The &laquo;engineered mutation&raquo; turns out to be the difference between isoforms 2A and 2B rather than a change made to the construct, and against 2A the same claims pass. The capsule says so and <strong>does not undertake to decide who erred</strong>: the run returns exit code 0, status <code>needs_decision</code>, and names the refuted claims one by one. A substituted reference like that cannot be caught by agreement at position 12 — and the depositor&rsquo;s own claims about positions past 150 do catch it.</li>' +
-    '<li><strong>📤 Output:</strong> <code>summary.json</code> for the AI agent (the verdict of every claim, the deposition&rsquo;s residue and the reference&rsquo;s residue side by side, the list of differences, the rows with no declared correspondence, the cross-check against the proved core, flags and limitations) and a self-contained HTML report.</li></ul><hr>' +
-    '<h2>🧱 What the capsule always says out loud</h2>' +
-    '<ul><li><strong><code>STRUCTURE_IS_NOT_FUNCTION</code></strong> stands on <strong>every</strong> run: the coordinates were never read, and there is not one claim here about function, binding, a pocket or geometry. A test checks that, rather than a promise: no module of the capsule touches <code>_atom_site</code>.</li>' +
-    '<li><strong><code>AUTHOR_NUMBERING_NOT_ONE_OFFSET</code></strong> — the author numbering of this entry is not given by any single offset. A position recomputed by an offset would land on a different residue.</li>' +
-    '<li><strong><code>ACCESSION_STRING_DIFFERS_FROM_THE_DEPOSITION</code></strong> — the caller declared one reference, the deposition declares another. The capsule does not resolve accessions and does not know which isoform an accession without a suffix denotes; it compares strings and says so plainly.</li>' +
-    '<li><strong><code>REFCHECK_MISMATCH</code></strong> — a depositor&rsquo;s claim about the reference does not hold against the attached sequence.</li>' +
-    '<li><strong><code>UNMODELLED_RESIDUES_PRESENT</code>, <code>UNALIGNED_RESIDUES_PRESENT</code></strong> — the entry holds declared residues without coordinates and rows with no declared correspondence to the reference.</li></ul><hr>' +
-    '<h2>🔒 What exactly is proved</h2>' +
-    '<p>The verdicts, the list of differences and the count of rows without a declared correspondence are proved in Lean 4 — the <code>StructCore</code> kernel, no mathlib, settled by the kernel through <code>decide</code>. <strong>Every fact about the real depositions depends on <code>propext</code> alone</strong>: integer comparison and the sign test are written out by hand for that reason, because <code>BEq Int</code> from the language core pulls in <code>Classical.choice</code> and the build fails if it appears under a fact. <code>native_decide</code> is forbidden by a check of its own: it would trust the compiler instead of the kernel.</p>' +
-    '<p>On every run the capsule computes the answer itself, asks the same answer of a binary built from the proved definitions, and compares <strong>element by element with no tolerance</strong>. A disagreement with the core, or an inability to consult it, stops the run and prints not a single value: a report that cannot vouch for its answer does not print it.</p>' +
-    '<p>Four deliberately wrong implementations are shown to disagree on the real entries — among them the one that recomputes a position by a single offset, and the one that answers yes/no instead of four verdicts.</p><hr>' +
-    '<h2>🔬 How it is validated</h2>' +
-    '<ul><li><strong>Acceptance runs inside the image, without network:</strong> SHA-256 of the whole context re-checked, the proved binary and pinned RefCheck started, the capsule&rsquo;s arithmetic cross-checked against the core on 567 claims over 60 unseen documents covering all four verdicts, 22 controls and 223 tests with no skips. The finished image was run twice with a byte-identical <code>summary.json</code>.</li>' +
-    '<li><strong>The controls exhibit the refusals instead of promising them:</strong> seven positive cases, ten refused inputs (wrong hash, the other isoform attached, a chain not in the entry, a predicted model, residue <code>X</code>, an insertion code under polymer numbering) and five broken cores, including a hidden RefCheck and a core that refutes a claim we computed ourselves. The control runner itself is falsified: one flipped expectation gives exactly one FAIL.</li>' +
-    '<li><strong>The image found a real defect in itself:</strong> on the first remote build the acceptance inside the image turned out to be shorter than in the repository (two tests skipped quietly, one failing because <code>git</code> was absent) — and the build failed. That is the point of running acceptance from inside.</li>' +
-    '<li><strong>Four end-to-end cloud runs</strong> were performed separately from acceptance: 7RPZ against 2A gave 10 differences, 7RPZ against 2B gave 4, 8AZV against 2B gave one difference and <code>REFCHECK_MISMATCH</code>, and a document attaching isoform 2A under the declared accession <code>P01116-2</code> was refused at the input. They run on real PDB entries, but they are not scientific validation of anybody&rsquo;s claim about a target.</li></ul><hr>' +
-    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00130">CAPS-2026-00130</a>') + '<hr>' +
-    '<h2>⚖️ What the capsule does not do</h2>' +
-    '<p>This is <strong>not</strong> a claim about function, binding, a pocket, geometry or &laquo;druggability&raquo;: the coordinates are not read. The correspondence of polymer positions to reference positions is <strong>the depositor&rsquo;s record</strong>, not the result of an alignment; where the deposition declared none, the rows are listed separately and attributed to no position. The class of a difference (<code>engineered mutation</code>, <code>conflict</code>, <code>expression tag</code>) is the depositor&rsquo;s text: it is recorded and influences no conclusion. The capsule does not resolve accessions and does not decide which isoform an accession without a suffix meant. <strong>A hash binds bytes, not truth</strong>: the PDB archive re-releases entries and UniProt changes sequences between releases. Predicted models are refused by name, as are nucleic acids, comparison of several entries, structural variants and residue <code>X</code>. Where the capsule finds a depositor&rsquo;s claim unmet, it says so and <strong>does not undertake to decide who erred</strong>. Research use only (RUO); the specialist decides.</p><hr>' +
-    '<h2>🔬 Key sources</h2>' +
-    '<ul><li>📄 <a href="https://www.rcsb.org/structure/7RPZ">PDB 7RPZ — KRAS G12D in complex with MRTX-1133</a> — the first reference entry; PDB data under CC0 1.0</li>' +
-    '<li>📄 <a href="https://www.rcsb.org/structure/8AZV">PDB 8AZV — KRAS in complex with BI-2865</a> — the second reference entry</li>' +
-    '<li>📄 <a href="https://www.uniprot.org/uniprotkb/P01116/entry">UniProt P01116 (RASK_HUMAN)</a> — isoforms 2A and 2B, identical through position 150; UniProt data under CC BY 4.0</li>' +
-    '<li>📄 <a href="https://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Categories/struct_ref_seq_dif.html">PDBx/mmCIF dictionary: <code>struct_ref_seq_dif</code></a> — the category in which the depositor names the reference residue</li>' +
-    '<li>📄 <a href="/refcheck/">RefCheck — a proved core for checking claims against a reference</a> — the tool the sequence claims are sent to</li>' +
-    '<li>📄 <a href="https://lean-lang.org/">Lean 4 — the language and proof assistant the StructCore kernel is written in</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00130">Capsule card in the OnSiteSeq Caps registry</a></li></ul>';
-
-  /* ── docking.screen: a docking run under its declared conventions (CAPS-2026-00134) ── */
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_target_structure.svg" alt="A Declared Residue Position Against the Deposited Structure" style="max-height:120px;margin-bottom:1rem"><h1>A Declared Residue Position Against the Deposited Structure</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool checks a declared residue in a deposited PDB entry using the chain, reference sequence and isoform. It distinguishes polymer, author and reference-sequence numbering.</p>' +
+    '<p>It does not assess coordinates, geometry, function or binding. The result applies only to the declared position and record (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00130">CAPS-2026-00130</a></p>';
+  /* ── docking.screen: a docking run under its declared conventions (CAPS-2026-00146) ── */
   EN['/docking-screen/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_docking_screen.svg" alt="A dashed search box; inside it the crystal ligand and the found pose joined by thin lines; two lines at the amidine group cross — the declared exchange of the two nitrogens; beneath, two numbers, 0.377 and 1.132" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>A Docking Run under Its Declared Conventions</h1>' +
-    '<p style="font-size:1.2em;color:#555">One pose, one crystal, one threshold — and two opposite verdicts</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>&laquo;Redocking passed, RMSD 0.38 A&raquo; sounds like a measurement. In a docking result there is what follows from the coordinates and what follows from <strong>conventions settled before anyone looked at them</strong>. There are three such conventions, and not one of them is in the coordinates:</p>' +
-    '<ul><li><strong>which pose atom answers which crystal atom.</strong> That is a statement of chemistry, not an output of the program: the two nitrogens of an amidine group are exchangeable, and which one was written second and which third was decided by whoever prepared the file;</li>' +
-    '<li><strong>whether an atom lying exactly on the face of the search box counts as inside it.</strong> A convention usually hidden inside a comparison sign;</li>' +
-    '<li><strong>the precision at which two scores are called different.</strong> It decides whether the run has <strong>one</strong> best answer.</li></ul>' +
-    '<p>Here is what that means on a real run. The benzamidine of PDB entry <strong>3PTB</strong> redocked into its own receptor with AutoDock Vina 1.2.7 (seed 42, exhaustiveness 8, one core, a 20 A box):</p>' +
-    tbl(['Quantity', 'Value'], [
-      ['Sum of squared deviation, atoms as written', '11,532,822 (thousandths of A)<sup>2</sup> — that is <strong>1.132 A</strong> over nine heavy atoms'],
-      ['Sum of squares, the two amidine nitrogens exchanged', '1,282,236 — that is <strong>0.377 A</strong>'],
-      ['The 2.0 A threshold the literature calls success', '<strong>both</strong> conventions agree'],
-      ['<strong>A 0.5 A threshold</strong>', 'identity — <strong>no</strong>, declared symmetry — <strong>yes</strong>'],
-      ['Best mode at the declared precision of 0.1 kcal/mol', '<strong>two</strong>: <code>mode1</code> and <code>mode2</code>'],
-      ['Best mode at the full precision of the file', 'one: <code>mode1</code>'],
-      ['Repeat runs', 'byte-identical']
-    ]) +
-    '<p>Between the first row and the second, <strong>only which atom is held to be which</strong> differs. So the capsule reports not &laquo;redocking succeeded&raquo; but <strong><code>PASS UNDER THE IDENTITY CORRESPONDENCE</code></strong> — and names the convention in the headline of the report whenever the verdict depends on it.</p>' +
-    '<p>And this run <strong>declines</strong> to name a best pose. Modes 1 and 2 differ by 0.002 kcal/mol at a declared precision of 0.1. Printing <code>mode1</code> would report a difference the run&rsquo;s own declared precision cannot see. Worse, indistinguishability at a declared precision is <strong>not transitive</strong>: &minus;6.200 and &minus;6.198 are indistinguishable, &minus;6.198 and &minus;6.100 are indistinguishable, and the outer two are not. A chain of pairwise comparisons would produce an order that is not in the numbers, so the best pose is a <strong>class of equals</strong> rather than the first line of a file.</p><hr>' +
-    '<h2>🧬 How the capsule works</h2>' +
-    '<ul><li><strong>📥 Input:</strong> a directory with a JSON document and the files it declares — the prepared receptor and ligands as PDBQT and the receptor&rsquo;s reference sequence as FASTA. The document must declare the engine and its version, the seed, exhaustiveness, the number of modes and threads, the score precision, the search box and the margin to its face, the atom correspondences for the redocking control <strong>together with the chemical reason</strong>, the site residues by author number <strong>and</strong> by reference position, the SHA-256 of every file, and at least two repeat runs. Not declared means refusal, not a default.</li>' +
-    '<li><strong>Every number the verdict depends on arrives as a string.</strong> <code>"0.377"</code>, not <code>0.377</code>: <code>0.1</code> in JSON is not one tenth, and a capsule comparing scores at that precision would answer differently depending on the order of addition. Inside, everything is <strong>exact integers in thousandths</strong>, and no square root is taken when RMSD is compared with a threshold: <code>&Sigma;d&sup2; &le; n&middot;t&sup2;</code> is the same inequality, in integers.</li>' +
-    '<li><strong>The capsule does not search for a correspondence.</strong> Fitting one yields a deviation that is always small; so the exchange is declared by a chemist, must come with its reason, and the identity correspondence is <strong>always</strong> added to the declared ones — the best of them cannot come out worse than it.</li>' +
-    '<li><strong>Repeat runs are compared byte for byte.</strong> A declared version and seed <strong>do not</strong> make a run reproducible: with several threads the order of reduction depends on which thread finished first. If they diverge, the report names the first differing line.</li>' +
-    '<li><strong>The site is checked twice, and the two checks are different claims:</strong> the author residue number against the receptor file itself, and the reference position by pinned <a href="/refcheck/">RefCheck</a> 0.3.1. Neither is derived from the other.</li>' +
-    '<li><strong>📤 Output:</strong> <code>summary.json</code> for the AI agent (poses and scores, the sum of squares under every declared correspondence, the verdict with the convention named, the class of best modes, the record of the repeat comparison, the site residue table under both checks, the cross-check against the proved core and a list of what the core does <strong>not</strong> check) and a self-contained HTML report.</li></ul><hr>' +
-    '<h2>🧱 What needs a human decision</h2>' +
-    '<p>Nine flags put the run into status <code>needs_decision</code> — and leave it at <strong>exit code 0</strong>: a run that named no winner is still a result.</p>' +
-    '<ul><li><strong><code>REDOCKING_PASSES_ONLY_UNDER_DECLARED_SYMMETRY</code></strong> — the control fails under the identity correspondence and passes under the declared exchange. Exactly true of 3PTB at a 0.5 A threshold.</li>' +
-    '<li><strong><code>BEST_POSE_NOT_UNIQUE_AT_DECLARED_PRECISION</code></strong> — there is more than one best pose at the precision that was declared.</li>' +
-    '<li><strong><code>RUN_NOT_REPRODUCIBLE</code></strong> — the repeats diverged byte for byte.</li>' +
-    '<li><strong><code>DECLARED_CORRESPONDENCE_COVERS_NOTHING</code></strong> — a declared correspondence covers no atom at all, so a declared symmetry does nothing.</li>' +
-    '<li><strong><code>REDOCKING_CONTROL_FAILED</code></strong>, <strong><code>SCREEN_RANKING_TIED_AT_DECLARED_PRECISION</code></strong>, <strong><code>SITE_RESIDUE_NOT_IN_RECEPTOR</code></strong>, <strong><code>SITE_RESIDUE_NAME_DIFFERS</code></strong>, <strong><code>REFCHECK_MISMATCH</code></strong>.</li></ul><hr>' +
-    '<h2>🧪 A site residue position is declared, not computed</h2>' +
-    '<p>3PTB shows why the author number and the reference position cannot be derived from each other.</p>' +
-    '<ol><li><strong>The offset between them is not constant.</strong> This entry uses chymotrypsinogen numbering; across the six site residues the offset takes <strong>three</strong> values: 57 to 63, 102 to 107, 216 to 217. A position recomputed by any single offset would land on the wrong residue.</li>' +
-    '<li><strong>The alignment the entry itself declares misses the current release of the reference by three positions.</strong> The entry declares <code>_struct_ref_seq.db_align_beg = 21</code> at <code>seq_align_beg = 1</code>, while the mature chain IVGG begins at position 24 of P00760. Under the declared offset <strong>the catalytic histidine lands at position 60, where a serine stands</strong>.</li></ol>' +
-    '<p>So one of the examples carries the positions from the deposition&rsquo;s own alignment: pinned RefCheck refutes <strong>all six</strong>, the run comes back with <strong>exit code 0</strong> and status <code>needs_decision</code>, and the capsule&rsquo;s own reading of the same string agrees. The distinction is obligatory: a MISMATCH on the document&rsquo;s claim is a finding; a MISMATCH on what the capsule read itself is <strong>its own error</strong>, and that is exit code 3.</p><hr>' +
-    '<h2>🔒 What exactly is proved</h2>' +
-    '<p>The redocking verdict, the box containment, the uncovered correspondences and the class of best modes are proved in Lean 4 — the <strong>DockCore</strong> kernel, no mathlib, kernel-checked by <code>decide</code>. <strong>36 theorems</strong>, depending on <code>propext</code> and <code>Quot.sound</code> alone, six on no axiom at all, and not one on <code>Classical.choice</code>. That last point is not hypothetical: the language core&rsquo;s own <code>BEq Int</code> pulls <code>Classical.choice</code> in, so the score comparison is written out by hand and proved equivalent, and <code>omega</code> pulls it in on a six-conjunct goal, so the box proof splits the conjunction first. <code>native_decide</code> is forbidden by a separate check: it would trust the compiler instead of the kernel.</p>' +
-    '<p>Proved, among other things, that <strong>no answer is not agreement</strong>: an uncovered atom, an empty reference, an empty site and a run with no poses do not yield a PASS. And that the best of the declared correspondences <strong>deviates no more than the identity one</strong> when the identity one is among them.</p>' +
-    '<p>On every run the capsule computes its answer itself, hands the same inputs to a binary built from the proved definitions, and compares <strong>integer for integer, with no tolerance</strong>. There is no mode that skips the cross-check. A disagreement with the core, or a core that cannot be consulted, stops the run and prints <strong>no quantity at all</strong>.</p><hr>' +
-    '<h2>🔬 How it was checked</h2>' +
-    '<ul><li><strong>Acceptance runs inside the image, offline:</strong> the SHA-256 of the whole context re-checked, three pinned binaries started, the integers the Lean kernel settled by <code>decide</code> reproduced (with a case the kernel settled <strong>negatively</strong> checked to come back negative — a binary that always agreed would fail), the site table re-derived from the pinned mmCIF and FASTA, the RefCheck gate, twenty-two controls, all four examples <strong>end to end with the engine actually running</strong>, a deliberately tampered sum of squares the core must catch, and ninety-seven tests with no skips.</li>' +
-    '<li><strong>The controls exhibit the refusals rather than promising them:</strong> sixteen refused inputs and six obvious shortcuts, each shown to disagree with the definition <strong>on the real numbers of this run</strong> — comparing roots instead of sums of squares, a strict box face, the first line of the file as the best pose, a chain of comparisons instead of a class of equals.</li>' +
-    '<li><strong>The RefCheck gate pins the tool version and the build SHA-256</strong> and runs four cases, including the deposition&rsquo;s own offset and deliberately wrong shifts in <strong>both directions</strong>. They discriminate here: every one of the six site residues has a different neighbour on each side.</li>' +
-    '<li><strong>Two defects were found by runs rather than by reading the code.</strong> First: a PDB line is <strong>not</strong> told apart from a PDBQT line by the atom-type column — the element symbol of plain PDB sits in exactly the same place, and the &laquo;feed it a PDB&raquo; control was passing falsely; the reader now requires the partial charge in columns 71 to 76. Second: a declared correspondence covering nothing was silently skipped when the core took the best — so a declared symmetry that did nothing would have been invisible; the core now names it by its index in the caller&rsquo;s own list.</li>' +
-    '<li><strong>Four end-to-end runs in the cloud</strong> were done separately from the acceptance, launched by the platform with no path arguments at all: <code>PASS_UNDER_IDENTITY</code> with the non-unique best pose flagged; the same pose at a 0.5 A threshold — <code>PASS_ONLY_UNDER_DECLARED_SYMMETRY</code>; the positions from the deposition&rsquo;s alignment — <code>refcheck=MISMATCH</code> at exit 0; and a box off the site — <strong>refused before the engine was ever started</strong>, which the platform shows as <code>failed</code>, with the reason in the report and no quantity beside it. The integers were reproduced exactly. That is a check on a real PDB entry, not a scientific validation of any docking conclusion.</li></ul><hr>' +
-    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00134">CAPS-2026-00134</a>') + '<hr>' +
-    '<h2>⚖️ What the capsule does not do</h2>' +
-    '<p><strong>The score is not an affinity and the pose is not a binding mode.</strong> The capsule prints what the engine returned and says nothing about a binding constant, about activity, or about whether the compound binds. <strong>Structure preparation is deliberately outside it</strong>: which atoms are rotatable, where the proton sits, which tautomer and which charge are statements of whoever prepared the PDBQT, and they are not in the coordinates. It does not appraise the scoring function, does not screen libraries, does not rescore and does not compute free energies — those are refused by name rather than approximated. It does not claim that the declared residues really form a binding site, and it does not carry agreement on one entry over to another target. <strong>A hash binds bytes, not truth</strong>: the PDB reissues entries and UniProt changes sequences between releases. Byte-identical repeats were observed <strong>with one thread on one machine</strong> — evidence about this configuration, not a general claim about the engine. Research use only (RUO); the specialist decides.</p><hr>' +
-    '<h2>🔬 Key sources</h2>' +
-    '<ul><li>📄 <a href="https://www.rcsb.org/structure/3PTB">PDB 3PTB — beta-trypsin with benzamidine</a> — the reference entry for redocking; PDB data under CC0 1.0</li>' +
-    '<li>📄 <a href="https://www.uniprot.org/uniprotkb/P00760/entry">UniProt P00760 (TRY1_BOVIN)</a> — the reference sequence; UniProt data under CC BY 4.0</li>' +
-    '<li>📄 <a href="https://doi.org/10.1021/acs.jcim.1c00203">Eberhardt J. et al. AutoDock Vina 1.2.0. <em>J Chem Inf Model</em> 2021;61:3891&ndash;3898</a> — the engine, pinned by version and SHA-256</li>' +
-    '<li>📄 <a href="/refcheck/">RefCheck — a proved core for checking claims against a reference</a> — the tool the position claims are sent to</li>' +
-    '<li>📄 <a href="/target-structure/">OnSiteSeq target.structure</a> — the sibling capsule: a claim about the target structure itself</li>' +
-    '<li>📄 <a href="https://lean-lang.org/">Lean 4 — the language and proof assistant the DockCore kernel is written in</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00134">Capsule card in the OnSiteSeq Caps registry</a></li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_docking_screen.svg" alt="A Docking Run under Its Declared Conventions" style="max-height:120px;margin-bottom:1rem"><h1>A Docking Run under Its Declared Conventions</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool runs repeated docking calculations on pinned, prepared structures. It reports poses, scores, redocking controls and reproducibility under the declared settings.</p>' +
+    '<p>Whether the pocket is empty is checked separately: if the receptor overlaps the crystal ligand of the control and no overlap was declared, the run is refused before the engine starts, naming the distance and the number of contacts. A declared overlap — covalent docking, a fragment kept on purpose — goes through with a flag.</p>' +
+    '<p>A docking score is not affinity and a pose does not prove a binding mode. Research use only (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00146">CAPS-2026-00146</a></p>';
   /* ── adme.profile: measured microsomal parent depletion (CAPS-2026-00135) ── */
   EN['/adme-profile/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_adme_profile.svg" alt="Two nearly coincident depletion curves: a solid one for the incubation with cofactor and a dashed one for the same experiment without it; hollow circles at the lower right are records below the limit of quantification; beneath, the number 40.822" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>Measured Stability in Liver Microsomes</h1>' +
-    '<p style="font-size:1.2em;color:#555">A perfect curve, an excellent fit — and the compound falls apart without the enzyme</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>&ldquo;Half-life 41 minutes, R&sup2; 0.9999&rdquo; sounds like a measurement of metabolic stability. But <code>t1/2</code> on its own does not say what happened in the tube. Three things are settled before anyone looks at the curve, and not one of them is in it:</p>' +
-    '<ul><li><strong>which points entered the regression.</strong> That is the analyst&rsquo;s decision, and published work usually does not record it;</li>' +
-    '<li><strong>whether the compound falls apart without the enzyme.</strong> Without a no-cofactor control on the same incubation, the loss of parent compound does not demonstrate metabolism;</li>' +
-    '<li><strong>what counts as agreement between two independent runs.</strong> With no declared fold, two runs always &ldquo;agree&rdquo;.</li></ul>' +
-    '<p>Here is what that means on the shipped package. Two cases differ <strong>in the no-cofactor control alone</strong> — in nothing else:</p>' +
-    '<table><thead><tr><th align="left">Quantity</th><th align="right"><code>controlled</code></th><th align="right"><code>control_failure</code></th></tr></thead><tbody>' +
-    '<tr><td>Run R1</td><td align="right">43.297 min (R&sup2; 0.99996)</td><td align="right">43.297 min (R&sup2; 0.99996)</td></tr>' +
-    '<tr><td>Run R2</td><td align="right">38.489 min (R&sup2; 0.99997)</td><td align="right">38.489 min (R&sup2; 0.99997)</td></tr>' +
-    '<tr><td>Geometric mean</td><td align="right"><strong>40.822 min</strong></td><td align="right"><strong>40.822 min</strong></td></tr>' +
-    '<tr><td>Apparent CLint</td><td align="right">0.03396 mL/min/mg</td><td align="right">0.03396 mL/min/mg</td></tr>' +
-    '<tr><td><strong>Change without cofactor</strong></td><td align="right"><strong>&minus;1.78%</strong></td><td align="right"><strong>&minus;69.88%</strong></td></tr>' +
-    '<tr><td>What the capsule concludes</td><td align="right">criteria met</td><td align="right"><code>NON_ENZYMATIC_INSTABILITY</code>, decision withdrawn</td></tr>' +
-    '</tbody></table>' +
-    '<p>The curve is perfect, the fit is excellent, the number is identical — and in the second column it says <strong>nothing about metabolism</strong>, because nearly seventy per cent of the compound goes away without the enzyme. The capsule raises the flag and withdraws the criteria decision instead of printing 40.822 min as a result.</p>' +
-    '<p>The same logic runs through the rest of the package: a single run yields a plausible 43.297 min and the flag <code>INSUFFICIENT_INDEPENDENT_RUNS</code>, because one run says nothing about reproducibility; two runs 2.4-fold apart at a declared threshold of 2.0 give <code>BETWEEN_RUN_DISCORDANCE</code>; and a <code>t1/2</code> of 8.4 minutes with <code>criteria_met=false</code> comes back at <strong>exit 0</strong> — failing the criteria is a result of the analysis.</p><hr>' +
-    '<h2>🧪 The external series: the discrepancy is kept, not fixed</h2>' +
-    '<p>The only real published data in the capsule are the numerical series of Table 9 in Acker et al. (2013). Recomputing the regression independently <strong>over all the published points</strong> does not give what the paper prints:</p>' +
-    '<table><thead><tr><th align="left">Compound</th><th align="right">From the full series</th><th align="right">Published</th><th align="right">R&sup2; of the full series</th></tr></thead><tbody>' +
-    '<tr><td>DQP-64</td><td align="right">15.78 min</td><td align="right">13 min</td><td align="right">0.98765</td></tr>' +
-    '<tr><td>DQP-26</td><td align="right">310.65 min</td><td align="right">&gt; 60 min</td><td align="right"><strong>0.24905</strong></td></tr>' +
-    '<tr><td>DQP-68</td><td align="right">49.45 min</td><td align="right">35 min</td><td align="right">0.78377</td></tr>' +
-    '</tbody></table>' +
-    '<p>This is a <strong>check on ambiguity</strong>, not a biological validation. The paper has no replicates and does not say which points entered the regression — which is exactly why the numbers differ. The discrepancy can only be &ldquo;fixed&rdquo; by choosing points, that is, by the very decision this capsule requires to be declared in advance. And an R&sup2; of 0.249 for DQP-26 says a one-phase model does not fit that series at all.</p>' +
-    '<p>The discrepancy is left in the repository as it stands.</p><hr>' +
-    '<h2>🧬 How the capsule works</h2>' +
-    '<ul><li><strong>📥 Input:</strong> a directory with two files — <code>plan.json</code> under the <code>adme-profile-plan/1</code> schema and <code>measurements.csv</code> with exactly the columns <code>compound_id,run_id,replicate,time,time_unit,value,value_unit,quantification,species,system,matrix,protocol_id,cofactor</code>. The SHA-256 of both is recorded in the result.</li>' +
-    '<li><strong>The plan is approved BEFORE the results are read.</strong> Without <code>approved=true</code> the capsule refuses to read the measurements. The criteria — minimum <code>t1/2</code>, maximum CLint, minimum R&sup2;, maximum fold spread between runs and the admissible change without cofactor — are declared there, not chosen once the numbers are in.</li>' +
-    '<li><strong>A positive control cannot be the subject of the decision.</strong> A compound named in both <code>positive_controls</code> and <code>decision_compounds</code> is refused: a control that is itself under decision controls nothing.</li>' +
-    '<li><strong>Predictions are outside the capsule.</strong> <code>measurement_kind</code> must be <code>measured</code>; predicted values are refused at exit 2 and are not brought alongside measurements &ldquo;for comparison&rdquo;.</li>' +
-    '<li><strong>Units are converted only within one dimension.</strong> <code>min</code>/<code>h</code> to minutes, <code>nM</code>/<code>uM</code> or <code>ng/mL</code>/<code>ug/mL</code> to the declared unit. Mixing mass and molar units in one series is a refusal: converting between them needs a molecular weight the capsule does not have.</li>' +
-    '<li><strong>Gaps stay gaps.</strong> <code>below_lloq</code>, <code>above_uloq</code> and <code>missing</code> land in <code>normalized.csv</code> with the reason for exclusion; numbers are never substituted for them. In the <code>censored</code> case two such records move <code>t1/2</code> from 40.822 to 40.849 min — and both are named.</li>' +
-    '<li><strong>Regression points are not picked.</strong> Every time point with <strong>at least two</strong> measured replicates is used; time zero is required and at least three non-zero points. Everything else goes into the table with its reason, not out of the computation in silence.</li>' +
-    '<li><strong>📤 Output:</strong> <code>summary.json</code> (each run&rsquo;s analysis, the regression points, <code>k</code>, <code>t1/2</code>, R&sup2;, CLint, the ranges, the no-cofactor controls, the criteria decisions, flags, provenance, versions and hashes), <code>normalized.csv</code> with original and normalised values side by side, and a self-contained report in <code>archive/adme-profile.html</code>.</li></ul><hr>' +
-    '<h2>🧱 What needs a human decision</h2>' +
-    '<p>Eleven flags move a run to status <code>needs_decision</code> — and keep <strong>exit 0</strong>: <code>MISSING_TIME_ZERO</code>, <code>INSUFFICIENT_NONZERO_TIMEPOINTS</code>, <code>NON_DEPLETING_CURVE</code>, <code>LOW_LOG_LINEAR_R2</code>, <code>INSUFFICIENT_INDEPENDENT_RUNS</code>, <code>INCOMPATIBLE_TIME_GRID</code>, <code>BETWEEN_RUN_DISCORDANCE</code>, <code>MISSING_NO_COFACTOR_CONTROL</code>, <code>NON_ENZYMATIC_INSTABILITY</code>, <code>NO_COFACTOR_CONTROL_NOT_ESTIMABLE</code>, <code>POSITIVE_CONTROL_OUT_OF_RANGE</code>.</p>' +
-    '<p><strong>Failing the approved criteria is exit 0 as well.</strong> <code>criteria_met=false</code> is a result of the analysis, not a failure of it: the run happened, and the compound did not meet what was approved for it in advance.</p>' +
-    '<p>A poor one-phase fit is a finding, not a reason to change the model or drop a point. The capsule does not fit a model to the data.</p><hr>' +
-    '<h2>🔬 How it was checked</h2>' +
-    '<ul><li><strong>An independent computation in base R</strong> (<code>tools/r_reference.R</code>) repeats the nM &rarr; uM normalisation, the regression and both quantities <strong>without importing the capsule&rsquo;s engine</strong>. The reference is pinned in the repository, so the acceptance itself no longer needs R.</li>' +
-    '<li><strong>An external replay</strong> of the Acker 2013 numerical series — and the discrepancy with the publication described above, kept.</li>' +
-    '<li><strong>30 tests</strong> with no skips, including the positive and the deliberately wrong controls at exit 2.</li>' +
-    '<li><strong>Acceptance runs inside the image, offline:</strong> all 30 tests and both references repeated there, five scientific gates and three refused inputs passed, two <code>controlled</code> runs matched <strong>byte for byte</strong> on <code>summary.json</code>, <code>normalized.csv</code> and the HTML, and an executor-style launch with platform mounts preserved <code>_cockpit/</code> and <code>archive/</code>.</li>' +
-    '<li><strong>Four end-to-end runs in the cloud</strong> from the pinned image <code>caps-2026-00135</code>: <code>controlled</code> (<code>criteria_met=true</code>, 40.822469034763834 min), <code>censored</code> (both below-limit records kept), <code>threshold_failure</code> (<code>done</code>, <code>criteria_met=false</code>) and a deliberately wrong <code>species_mismatch</code> (<strong>exit 2</strong>, <code>invalid</code>). All 11 <code>summary</code>/<code>normalized</code>/HTML files matched A4H byte for byte.</li>' +
-    '<li><strong>RefCheck does not apply</strong>, and the capsule does not substitute its own checks for it: the input holds no FASTA, GFF, GenBank, CDS, coordinates or sequence markers — there is nothing here to check against a reference.</li></ul><hr>' +
-    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00135">CAPS-2026-00135</a>') + '<hr>' +
-    '<h2>⚖️ What the capsule does not do</h2>' +
-    '<p><strong>It does not predict ADME</strong> and does not compare a prediction with a measurement: predictions are refused at exit 2. <strong>It does not carry a result between species, systems, matrices or protocols, and it does not extrapolate to humans.</strong> It does not correct for unbound fraction, does not scale in vitro to in vivo, does not identify metabolites and says nothing about mechanism. It claims no confidence interval: two independent runs are combined by a geometric mean, and the result field says so. It draws no conclusion about the compound: <code>criteria_met</code> is a comparison with what a human approved, and nothing beyond.</p>' +
-    '<p>The positive package of the shipped examples is <strong>synthetic</strong>, and the plan itself says so; the only real published series in the capsule is the external one, and it <strong>did not agree</strong> with the publication. A hash binds bytes, not truth. The <code>full-analysis</code> mark is not set: the capsule has not run on a real user ADME study. Research use only (RUO); the specialist decides.</p><hr>' +
-    '<h2>🔬 Key sources</h2>' +
-    '<ul><li>📄 <a href="https://doi.org/10.1021/jm400652r">Acker M. G. et al. <em>J Med Chem</em> 2013;56:6764&ndash;6781</a> — the external Table 9 series the independent recomputation was run on</li>' +
-    '<li>📄 <a href="https://www.ich.org/page/multidisciplinary-guidelines">ICH M3(R2) — nonclinical safety studies</a> — the context in which microsomal stability is measured</li>' +
-    '<li>📄 <a href="/sar-explore/">OnSiteSeq sar.explore</a> — the sibling capsule: a potency series under its declared conventions</li>' +
-    '<li>📄 <a href="/compound-standardize/">OnSiteSeq compound.standardize</a> — chemical identity of the compounds before the analysis</li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00135">Capsule card in the OnSiteSeq Caps registry</a></li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_adme_profile.svg" alt="Measured Stability in Liver Microsomes" style="max-height:120px;margin-bottom:1rem"><h1>Measured Stability in Liver Microsomes</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool assesses metabolic stability from parent-compound depletion in liver microsomes. Independent runs receive separate log-linear fits and half-life and apparent CLint estimates.</p>' +
+    '<p>Controls and run concordance are checked separately. No in-vivo or human scaling or metabolite identification is performed (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00135">CAPS-2026-00135</a></p>';
   /* ── tox.evidence: counted outcomes and what the study could not see (CAPS-2026-00143) ── */
   EN['/tox-evidence/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_tox_evidence.svg" alt="Four incidence bars across dose groups; a dashed line of the detection floor runs above them and the tallest bar does not reach it; a pale block above that bar is what would have gone unseen; at the top an empty crossed-out frame — the overall safety label that is not there" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>Counted Outcomes and What the Study Could Not See</h1>' +
-    '<p style="font-size:1.2em;color:#555">&ldquo;Not distinguished&rdquo; is a statement about the design of the study, not about the substance</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>&ldquo;No differences from control were detected&rdquo; sounds like a result about a substance. It is in fact a statement about <strong>group sizes and background</strong>: against one background the study would have called five cases a difference, against another forty, and against a third it would have called <strong>nothing</strong> a difference, &ldquo;all of them fell ill&rdquo; included. That is why this capsule cannot print the quiet answer on its own: the verdict and the <strong>detection floor</strong> live in the same row.</p>' +
-    '<p>Here is what that means on a real study. NTP TR 578 — Ginkgo biloba extract, a two-year gavage study (NIH Publication No. 13-5920), male F344/N rats, doses of 0, 100, 300 and 1000 mg/kg per day.</p>' +
-    '<table><thead><tr><th align="left">Finding</th><th align="left">Counts by dose</th><th align="left">Answer at the declared 5%</th></tr></thead><tbody>' +
-    '<tr><td>Thyroid gland, follicular cell adenoma</td><td>2/50 &middot; 1/50 &middot; 3/49 &middot; <strong>5/45</strong></td><td>not distinguished, <code>p</code> = <strong>0.176405</strong></td></tr>' +
-    '<tr><td>Mononuclear cell leukemia</td><td>9/50 &middot; 12/50 &middot; <strong>22/50</strong> &middot; <strong>21/50</strong></td><td><strong>signal</strong> at 300 and 1000 (<code>p</code> = 0.004445 and 0.007808)</td></tr>' +
-    '<tr><td>Thyroid gland, C-cell adenoma</td><td>10/50 &middot; 9/50 &middot; 10/49 &middot; <strong>1/45</strong></td><td>a decrease; <code>p</code> = 0.999522</td></tr>' +
-    '<tr><td>Skin, subcutaneous tissue fibrosarcoma</td><td>0/50 &middot; 0/50 &middot; 0/50 &middot; <strong>3/50</strong></td><td>not distinguished, <code>p</code> = 4/33 &asymp; 0.121</td></tr>' +
-    '</tbody></table>' +
-    '<p>The first row is the one worth reading. The top dose gives <strong>exactly</strong> 129952493/736672313 and does not separate from the control. But with a control of 2 of 50 and a group of 45 animals, the test would have called a difference only <strong>from eight cases</strong>: an incidence of up to <strong>15.6%</strong> would have gone unseen. Five of forty-five is 11.1% — more than twice the control, and still below what this study is able to see.</p>' +
-    '<p><strong>The capsule never issues an overall safety label.</strong> The field <code>overall_safety_label</code> is always <code>null</code> and the reason stands beside it. The run statuses are <code>signals_present</code>, <code>no_signal_distinguished</code> and <code>nothing_this_study_could_see</code>; none of them is a word about safety.</p><hr>' +
-    '<h2>🔁 The control decides the verdict</h2>' +
-    '<p>For that same finding the report prints a <strong>historical control</strong> in a footnote: 6 of 299 in studies with the same vehicle. Substitute it for the concurrent control and the answer inverts:</p>' +
-    '<table><thead><tr><th align="left">Control</th><th align="left">Answer on the same five cases</th></tr></thead><tbody>' +
-    '<tr><td>Concurrent, 2 of 50</td><td>not distinguished at 5% (<code>p</code> = 0.176)</td></tr>' +
-    '<tr><td>Historical, 6 of 299</td><td><strong>a signal even at 1%</strong> (<code>p</code> &asymp; 0.0078)</td></tr>' +
-    '</tbody></table>' +
-    '<p>A historical control was collected on other animals, in other years and often in another laboratory. The capsule accepts it <strong>as context only</strong> and prints it beside the answer; declaring it the control of comparison is refused at exit 2. That run ships with the capsule as a <strong>deliberately wrong control</strong> — it is demonstrated, not described.</p><hr>' +
-    '<h2>➗ The denominator changes the quantity</h2>' +
-    '<p>The same study, the same numerators. The NTP report prints animals examined at the site; the Carcinogenic Potency Database, for the same studies, prints all animals in the group:</p>' +
-    '<table><thead><tr><th align="left">Denominator</th><th align="left">Top dose</th><th align="right"><code>p</code></th></tr></thead><tbody>' +
-    '<tr><td><code>examined_at_site</code></td><td>5 of 45</td><td align="right">0.176405</td></tr>' +
-    '<tr><td><code>animals_in_group</code></td><td>5 of 50</td><td align="right"><strong>0.218016</strong></td></tr>' +
-    '</tbody></table>' +
-    '<p>Both databases are reputable, the numbers are real in both, and the quantity comes out different. So the denominator is <strong>declared</strong>, never implied; a document without it is refused.</p><hr>' +
-    '<h2>👁 What the study could not have seen</h2>' +
-    '<table><thead><tr><th align="left">Background in control</th><th align="right">Animals in group</th><th align="left">A difference would be called from</th></tr></thead><tbody>' +
-    '<tr><td>0 of 50</td><td align="right">50</td><td>5 cases</td></tr>' +
-    '<tr><td>2 of 50</td><td align="right">45</td><td>8 cases (up to <strong>15.6%</strong> unseen)</td></tr>' +
-    '<tr><td>31 of 50</td><td align="right">50</td><td><strong>40 cases</strong> — four animals in five</td></tr>' +
-    '<tr><td>31 of 50</td><td align="right">10</td><td><strong>all ten of them</strong></td></tr>' +
-    '<tr><td>31 of 50</td><td align="right">6</td><td><strong>no outcome whatever</strong></td></tr>' +
-    '</tbody></table>' +
-    '<p>The last row is a status of its own, <code>nothing_this_study_could_see</code>. A negative result from such a study speaks about the design of the study and about nothing else.</p>' +
-    '<p><strong>Survival imbalance</strong> is printed beside every answer, because the declared rule makes no mortality adjustment: 38 of 50 control rats reached the terminal kill against <strong>16 of 45</strong> at the top dose, and in mice 34 of 50 against 21 of 50. These are not two equally observed groups. Disagreement with NTP&rsquo;s own poly-3 follows from that rather than from an error on either side, and its p-values travel in the input document beside ours.</p>' +
-    '<p>Where the data do speak, the answer is not softened: in male mice hepatoblastoma 3/50 — 28/50 — 36/50 — 38/50 is a signal in every group, matching NTP&rsquo;s &ldquo;clear evidence&rdquo;, and the rat leukemia at 300 and 1000 mg/kg agrees with its poly-3 (P = 0.004 and 0.003).</p><hr>' +
-    '<h2>🧮 What is proved</h2>' +
-    '<p>The proved core <strong>ToxCore</strong> in Lean 4 (v4.36.0, no mathlib, <code>decide</code> only, <code>native_decide</code> forbidden): <strong>36 theorems</strong>, <strong>9 on no axiom whatsoever</strong>, none on <code>Classical.choice</code>. Findings and groups are identified <strong>by number and never by name</strong>: String equality in the language core pulls in the axiom of choice, and a conclusion about counted animals should not rest on it.</p>' +
-    '<p><code>Nat.choose</code> is not in core Lean and naive recursion is infeasible in the kernel, so the binomial coefficients are built from Pascal rows and the construction is tied back to the textbook separately: Pascal&rsquo;s rule, the row edges, the row sums and Vandermonde&rsquo;s identity, all by <code>decide</code>.</p>' +
-    '<p>Proved: the exact one-sided test in integers; the detection floor as a <strong>floor</strong> rather than the first number that happened to pass; the monotonicity of <code>p</code>, without which &ldquo;the smallest k&rdquo; may not be called a floor at all; the order of the dose series; whether the dose at which a finding appears is bounded above; survival imbalance; and that &ldquo;nobody was examined&rdquo; is not a zero while &ldquo;more affected than examined&rdquo; is not a count.</p>' +
-    '<p>On every run the capsule computes its own answer, hands the same inputs to a binary built from the same definitions and compares <strong>numbers, not records</strong>: the core prints <code>p</code> as an unreduced pair of integers and the capsule as a reduced fraction, and equality of pairs here would be equality of notation. There is no mode that skips the check. A disagreement with the core, or a core that cannot be consulted, stops the run and prints <strong>no quantity at all</strong>.</p><hr>' +
-    '<h2>🔬 How it was checked</h2>' +
-    '<ul><li><strong>The reference is pinned whole:</strong> the SHA-256 of the report PDF itself (4,336,307 bytes, 192 pages) and of the extraction from it (396 rows), and <strong>every one of the 396 cells was checked against the percentage NTP itself printed</strong>. The examples are re-derived from that extraction at every acceptance and compared byte for byte: an example edited by hand fails the build.</li>' +
-    '<li><strong>Two inconsistencies were found in the published report itself</strong> and are kept as printed rather than smoothed: a preputial-gland denominator of 30 where the group prints 31 (explained — 49 of 50 examined), and a uterus row printing 27 where every other site in that group prints 37 (unexplained). Two further NTP reports were extracted and their output <strong>discarded entirely</strong> rather than patched into shape.</li>' +
-    '<li><strong>Acceptance runs inside the image, offline:</strong> SHA-256 of the whole context, the pinned core started and made to reproduce cases the Lean kernel settled by <code>decide</code> — with a case settled <strong>negatively</strong> (exactly four fifths of survival is not yet an imbalance) checked to come back negative, and a tampered verdict checked to be caught, so a binary that always agreed would not pass.</li>' +
-    '<li><strong>62 controls</strong> — 23 input refusals, arithmetic shortcuts each shown to disagree with the definition <strong>on the real numbers of this study</strong>, a lying core caught, and end-to-end runs including the platform&rsquo;s own argument-less launch. And <strong>68 tests</strong> with no skips.</li>' +
-    '<li><strong>The staged context rehearses its own acceptance twice before the image is built</strong> — once under a foreign home directory and once with a <code>PATH</code> holding <code>python3</code> and <code>bash</code> alone: the image has no <code>git</code>, and a missing tool must not be read as permission to skip a check.</li>' +
-    '<li><strong>The capsule&rsquo;s own caveat was corrected by what a check found:</strong> it quoted the group with the largest floor <strong>count</strong> until it was changed to the largest unseen <strong>fraction</strong> — fifteen of fifty and fifteen of forty are not the same share.</li>' +
-    '<li><strong>The finished image was run twice with no network:</strong> <code>summary.json</code> matched byte for byte. Acceptance separately covers the quiet study (<strong>exit 0</strong> with every quantity printed, because &ldquo;no signal separated&rdquo; is a result and not a failure), three refusals at exit 2, and a <strong>hidden core</strong> (exit 3, <code>core_not_consulted</code>, with no quantity beside it).</li>' +
-    '<li><strong>RefCheck does not apply</strong>, and the capsule does not substitute its own checks for it: the input holds no FASTA, GFF, GenBank, CDS, coordinates or sequence markers — there is nothing here to check against a reference.</li></ul><hr>' +
-    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00143">CAPS-2026-00143</a>') + '<hr>' +
-    '<h2>⚖️ What the capsule does not do</h2>' +
-    '<p><strong>This is not a substitute for GLP toxicology, expert assessment or regulatory studies.</strong> The capsule measures nothing — it recounts what was already counted, under a declared rule.</p>' +
-    '<p>It computes no dose-response trend: the test is pairwise, and &ldquo;the series does not fall&rdquo; is an observation about the order of numbers, not a test of dose dependence. It makes no mortality and no multiplicity correction and does not claim them: the number of comparisons is printed so that it is visible how many times the coin was tossed. The one-sided test does not catch a decrease in incidence and should not. It knows nothing of what a lesion means — benign or malignant, reversible or not, substance-related or background: it counts animals, not biology. It converts no animal dose into a human exposure.</p>' +
-    '<p><strong>Model predictions are not admitted at all.</strong> The input is counted outcomes; a model&rsquo;s answer is kept in a separate capsule and is never mixed into this table.</p>' +
-    '<p>Provenance is copied through <strong>as declared</strong>: the capsule receives counts, not the study document, and has nothing to check the hashes against — the report says so in those words, &ldquo;declared, not checked&rdquo;. <strong>A hash binds bytes, not truth</strong>: the pinned PDF is the file as retrieved on 16 December 2026. The capsule has not been run on a real toxicology dossier submitted by a user. Research use only (RUO); the specialist decides.</p><hr>' +
-    '<h2>🔬 Key sources</h2>' +
-    '<ul><li>📄 <a href="https://ntp.niehs.nih.gov/sites/default/files/ntp/htdocs/lt_rpts/tr578_508.pdf">NTP TR 578 — Toxicology and Carcinogenesis Studies of Ginkgo biloba Extract (NIH Publication No. 13-5920)</a> — the pinned reference; a US Government work</li>' +
-    '<li>📄 <a href="https://ntp.niehs.nih.gov/">National Toxicology Program</a> — the programme that prints these reports, and the source of the per-sex, per-species conclusions the declared rule is held against</li>' +
-    '<li>📄 <a href="https://doi.org/10.2307/2531856">Bailer A. J., Portier C. J. <em>Biometrics</em> 1988;44:417&ndash;431</a> — the poly-3 adjustment the capsule does NOT make and does not claim</li>' +
-    '<li>📄 <a href="https://doi.org/10.2307/2340521">Fisher R. A. <em>J R Stat Soc</em> 1922;85:87&ndash;94</a> — the exact test, computed here in integers</li>' +
-    '<li>📄 <a href="https://www.nlm.nih.gov/databases/download/cpdb.html">Carcinogenic Potency Database</a> — the same studies with a DIFFERENT denominator, which is why the denominator is declared</li>' +
-    '<li>📄 <a href="/adme-profile/">OnSiteSeq adme.profile</a> — the sibling capsule: measured stability in liver microsomes</li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00143">Capsule card in the OnSiteSeq Caps registry</a></li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_tox_evidence.svg" alt="Counted Outcomes and What the Study Could Not See" style="max-height:120px;margin-bottom:1rem"><h1>Counted Outcomes and What the Study Could Not See</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool analyses counted preclinical outcomes by dose group: incidence, an exact comparison with the concurrent control and the smallest number of cases the study could detect.</p>' +
+    '<p>Survival imbalance is reported separately. No overall conclusion about safety, harm or human translation is produced (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00143">CAPS-2026-00143</a></p>';
   /* ── clinical.design.continuous: sample size for a continuous endpoint (CAPS-2026-00144) ── */
   EN['/clinical-design/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_clinical_design.svg" alt="A power curve rising with group size; a dashed line across it is the declared power of 0.80 and the point where they meet is 64 per group; a pale point to its right is 72 after the dropout adjustment; below, the caption 64 to 72" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>Sample Size for a Continuous Endpoint</h1>' +
-    '<p style="font-size:1.2em;color:#555">The number follows from the assumptions, not from the disease</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>&ldquo;We need 64 per group&rdquo; reads like a property of the disease. It is in fact a <strong>consequence of four numbers named before anyone was enrolled</strong>: the expected effect, the spread, the significance level and the power. Change any of them and the answer changes &mdash; and not by percentage points.</p>' +
-    '<p>Here is that same calculation on a run from the bundled set: an effect of 0.5 units at a spread of 1.0, two-sided alpha of 0.05, power 0.80, dropout 10%.</p>' +
-    '<table><thead><tr><th align="left">Quantity</th><th align="left">Value</th></tr></thead><tbody>' +
-    '<tr><td>Smallest integer n per group</td><td><strong>64</strong></td></tr>' +
-    '<tr><td>Total</td><td>128</td></tr>' +
-    '<tr><td>After the 10% dropout adjustment</td><td><strong>72</strong> per group (rounded <strong>up</strong>, never down)</td></tr>' +
-    '<tr><td>Power achieved at n = 64</td><td><strong>0.8014595579</strong> &mdash; not 0.80</td></tr>' +
-    '<tr><td>Power at n = 63</td><td>below the declared power: 64 is the smallest, not merely a suitable one</td></tr>' +
-    '<tr><td>Sensitivity scenarios</td><td>18 (three effects &times; three spreads &times; two powers)</td></tr>' +
-    '<tr><td>Repeated runs</td><td><strong>byte-identical</strong></td></tr>' +
-    '</tbody></table>' +
-    '<p>The row about achieved power is not pedantry. The declared power is <strong>0.80</strong>, the achieved power <strong>0.8015</strong>: a whole number of people cannot deliver exactly what was asked for, and the capsule prints what came out rather than what was requested. The same row shows why the dropout adjustment rounds up: 64 &divide; 0.9 = 71.1, and 71 people leave fewer than 64 after dropout.</p>' +
-    '<p><strong>The normal approximation is never passed off as the answer.</strong> It only seeds the search; power itself is evaluated exactly, by the noncentral t, and every printed number is <strong>independently checked against R <code>power.t.test</code></strong>.</p><hr>' +
-    '<h2>🧬 How the capsule works</h2>' +
-    '<ul>' +
-    '<li><strong>📥 Input:</strong> a directory holding one <code>plan.json</code> of schema <code>clinical-design-plan/1</code>. The document must declare the protocol version, the study identifier, <strong>human approval</strong> (<code>approved: true</code>), the design, the effect, the spread, alpha, power, the dropout fraction, an upper bound on group size and the sensitivity grid. Not declared is a refusal at exit 2, never a default.</li>' +
-    '<li><strong>The input is assumptions, and it is labelled as such.</strong> The field <code>measurement_kind</code> must read <code>design_assumption</code>; a document declaring the same numbers as <strong>measurements</strong> is refused. A calculation from a result already obtained is a retelling of the p-value, not planning.</li>' +
-    '<li><strong>📤 Output:</strong> a <code>summary.json</code> for an AI agent (the base calculation, 18 sensitivity scenarios, achieved power, the dropout adjustment, the assumptions, input hashes and the list of what the capsule does not do), a <code>sensitivity.csv</code> and a self-contained HTML report under <code>archive/</code>.</li>' +
-    '<li><strong>The upper bound is a scientific requirement, not a technical one.</strong> If the smallest n under the declared assumptions exceeds the declared maximum, the capsule <strong>prints no number</strong>: status <code>not_estimable</code>, flag <code>MAX_SAMPLE_SIZE_EXCEEDED</code> and <strong>exit 0</strong>. The calculation ran; under these assumptions there is no answer &mdash; that is a result, not a failure.</li>' +
-    '</ul><hr>' +
-    '<h2>🚪 A binary endpoint is the sibling capsule, and the refusal names its address</h2>' +
-    '<p>This capsule covers <strong>one</strong> design: two parallel arms, a continuous endpoint, superiority. A document with a binary endpoint is refused at exit 2, and the refusal names <strong>the sibling capsule and its repository</strong>: a binary endpoint is computed by <a href="/clinical-design-binary/">clinical.design.binary</a>, and time-to-event by neither.</p>' +
-    '<p>This is not a formality. Splitting into two capsules makes sense exactly as long as the refusal says <strong>where to go</strong>: &ldquo;unsupported&rdquo; without an address would turn one stop into two. Hence a dedicated <code>binary_endpoint</code> example, and an acceptance gate inside the image that checks the refusal names the sibling, its repository and the fate of time-to-event &mdash; <strong>and that no quantity is printed with it</strong>.</p><hr>' +
-    '<h2>🔬 How it was checked</h2>' +
-    '<ul>' +
-    '<li><strong>Acceptance runs inside the image, with no network:</strong> SHA-256 of the whole context, an independent calculation in R, <strong>24 tests</strong> with not one skipped (a skipped test does not count as acceptance &mdash; that is checked separately, from the junit report).</li>' +
-    '<li><strong>The independent reference is R, not a second copy of the same code.</strong> <code>tools/r_reference.R</code> computes the sizes and the achieved power with the stock <code>power.t.test</code>; a disagreement beyond 1e-9 (2e-6 for power) halts acceptance.</li>' +
-    '<li><strong>Refusals are demonstrated, not promised:</strong> eight deliberately wrong inputs (zero effect, zero spread, an unapproved plan, a dropout fraction of 1.0, power of 1.0, alpha of 0, a foreign schema, a duplicate in the grid) must each give <strong>exit 2</strong> and status <code>invalid</code>; a ninth, the binary endpoint, must additionally name the sibling capsule.</li>' +
-    '<li><strong>Repeated runs are compared byte for byte</strong> across <code>summary.json</code>, <code>sensitivity.csv</code> and the HTML.</li>' +
-    '<li><strong>A cloud run</strong> was performed separately from acceptance, launched by the platform: 64 per group, 128 in total, 72 after the adjustment, achieved power 0.8014595579, no flags. That is a check of the arithmetic on a declared example, not clinical validation.</li>' +
-    '<li><strong>The defects were found by runs, not by reading code.</strong> The example generator wiped each directory and thereby <strong>deleted the reference computed in R</strong> &mdash; acceptance would one day have checked itself against itself. And a failed build passed silently: <code>docker build</code> ran through a pipe without <code>pipefail</code>, so the checks went to the <strong>previous</strong> image carrying the same tag. Both are fixed; both were visible only on a real run.</li>' +
-    '</ul><hr>' +
-    '<h2>📊 Product availability</h2>' +
-    '<table><thead><tr><th align="left">Platform</th><th align="left">Availability</th></tr></thead><tbody>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Edge</strong></td><td>🔴 Not planned</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Desktop</strong></td><td>🔴 Not planned</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Cloud</strong></td><td>🟢 <strong>Available</strong> &mdash; capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00144">CAPS-2026-00144</a></td></tr>' +
-    '</tbody></table><hr>' +
-    '<h2>⚖️ What the capsule does not do</h2>' +
-    '<p><strong>Effect, spread, dropout and power are assumptions, not estimates</strong>, and the sensitivity scenarios form neither a distribution nor a confidence interval. The capsule does not choose an endpoint, does not choose a model, issues no clinical conclusion and <strong>does not replace a protocol, ethics or regulatory approval</strong>. Only independent parallel groups, 1:1 allocation and a two-sided alpha are covered; non-inferiority, equivalence, cluster and stepped-wedge designs, repeated measures and interim analyses are out of profile. A binary endpoint is the sibling capsule; time-to-event is computed by neither. RefCheck does not apply: no FASTA, GFF, GenBank, CDS, coordinates or sequence markers are admitted at all. Research use only; the specialist decides.</p><hr>' +
-    '<h2>🔬 Key sources</h2>' +
-    '<ul>' +
-    '<li>📄 <a href="https://database.ich.org/sites/default/files/E9_Guideline.pdf">ICH E9. Statistical Principles for Clinical Trials, Step 4, 5 February 1998</a> &mdash; design, assumptions and sensitivity analysis</li>' +
-    '<li>📄 <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/power.t.test.html">R <code>power.t.test</code> (package stats)</a> &mdash; the independent reference every printed number is checked against</li>' +
-    '<li>📄 <a href="/clinical-design-binary/">OnSiteSeq clinical.design.binary</a> &mdash; the sibling capsule: a binary endpoint under a declared formula</li>' +
-    '<li>📄 <a href="/trial-estimand/">OnSiteSeq trial.estimand</a> &mdash; the sibling capsule: a treatment effect under a declared ICH E9(R1) estimand</li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00144">Capsule card in the OnSiteSeq Caps registry</a></li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_clinical_design.svg" alt="Sample Size for a Continuous Endpoint" style="max-height:120px;margin-bottom:1rem"><h1>Sample Size for a Continuous Endpoint</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool calculates sample size for two-arm superiority with a continuous outcome using the exact noncentral t distribution. It reports achieved power, dropout adjustment and sensitivity analyses.</p>' +
+    '<p>Calculations are cross-checked with R power.t.test. Binary and time-to-event outcomes are outside this profile (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00144">CAPS-2026-00144</a></p>';
   /* ── clinical.design.binary: sample size for a binary endpoint (CAPS-2026-00145) ── */
   EN['/clinical-design-binary/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_clinical_design_binary.svg" alt="Three bars carrying the numbers 125, 128 and 131 under one and the same declaration, and a fourth empty crossed-out frame with a question mark: a protocol that did not name the formula gets no number" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>Sample Size for a Binary Endpoint</h1>' +
-    '<p style="font-size:1.2em;color:#555">One declaration, three formulas, three different numbers</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>A protocol states: &ldquo;at 45% against 65%, alpha 0.05 and power 90%, 128 subjects per group are required&rdquo;. That cannot be checked &mdash; not until it is said <strong>under which formula</strong>. The same four numbers give:</p>' +
-    '<table><thead><tr><th align="left">Formula variant</th><th align="left">What it is</th><th align="left">n per group</th></tr></thead><tbody>' +
-    '<tr><td><code>unpooled</code></td><td>separate variances</td><td><strong>125</strong></td></tr>' +
-    '<tr><td><code>pooled</code></td><td>pooled under the significance quantile, separate under power</td><td><strong>128</strong></td></tr>' +
-    '<tr><td><code>pooled_simple</code></td><td>pooled under both quantiles</td><td><strong>131</strong></td></tr>' +
-    '</tbody></table>' +
-    '<p>Six people per group apart, under <strong>identical</strong> assumptions. So a protocol that did not name the variant receives not a number but the status <strong><code>not_determined_by_the_declaration</code></strong> at <strong>exit 0</strong>: the calculation ran, and under this declaration there is no answer. One that did name it receives the number and a separate line on whether it matches what was printed.</p>' +
-    '<p>Checked against real publications: of <strong>15</strong> published calculations <strong>11 reproduce</strong> &mdash; but under <strong>three different</strong> formulas, which is to say there is no single &ldquo;formula for a binary endpoint&rdquo; in the literature. Four (<code>immunonutrition</code>, <code>lymbr</code>, <code>ticagrelor-end</code>, <code>uti-nudge</code>) reproduce under <strong>none</strong>, and that is left standing rather than tuned away.</p><hr>' +
-    '<h2>🧮 What is computed in integers, and why it matters</h2>' +
-    '<p>Everything the answer depends on is computed in <strong>exact integers</strong>, with no floating point: <code>0.05</code> in JSON is not one twentieth, and a sample size is the outcome of a comparison in which an error in the last place moves the integer by one.</p>' +
-    '<ul>' +
-    '<li><strong>Quantiles are not computed but taken from a pinned table &mdash; as a pair of bounds.</strong> The size is computed at <strong>both</strong> bounds and the number is named only if they agree. Beside it is printed whether rounding the quantile to three digits would have changed it.</li>' +
-    '<li><strong>A root is either taken exactly or not at all:</strong> each variant carries <code>root_was_exact</code>. For <code>pooled</code> on the example above it is <strong>not</strong> exact &mdash; and that is said, not hidden.</li>' +
-    '<li><strong>Dropout is applied under exactly one of two declared rules</strong>, and both are shown. On <code>cbm-alcohol</code>: the divide rule gives 151 per group, the multiply rule 148, and the published trial enrolled <strong>150</strong> &mdash; matching neither. The capsule prints that rather than smoothing it over.</li>' +
-    '</ul><hr>' +
-    '<h2>🔒 What exactly is proved</h2>' +
-    '<p>That n is the smallest integer under the declared proportions, quantiles, allocation ratio and declared formula is proved in Lean 4 &mdash; the <strong>DesignCore</strong> kernel: <strong>35 facts, every one of them on no axiom at all</strong>. The kernel takes no root and searches for no number: it <strong>checks the bound it is handed</strong>, answering three questions per variant &mdash; is n sufficient, is n &minus; 1 insufficient, and did n + 1 turn out &ldquo;sufficient but not minimal&rdquo;.</p>' +
-    '<p>On every run the capsule computes the answer itself, hands the same inputs to a binary built from the proved definitions, and compares <strong>integer against integer, with no tolerance</strong>. There is no mode that skips the check: a disagreement with the kernel, or an inability to consult it, gives <strong>exit 3</strong> and <strong>not one printed quantity</strong>.</p><hr>' +
-    '<h2>🚪 Fifteen stops, and each names itself</h2>' +
-    '<p>Fifteen input conditions are refused at <strong>exit 2</strong>, and each refusal opens with its own name in brackets &mdash; <code>[endpoint_out_of_profile]</code>, <code>[formula_variant_not_declared]</code>, <code>[effect_observed_in_this_trial]</code> and so on. Two of them are worth the rest of this page:</p>' +
-    '<ul>' +
-    '<li><strong><code>effect_observed_in_this_trial</code></strong> &mdash; a proportion declared as observed in <strong>this same</strong> trial is refused: power computed from the result obtained is a retelling of the p-value.</li>' +
-    '<li><strong><code>endpoint_out_of_profile</code></strong> &mdash; a continuous endpoint is refused <strong>with the sibling\'s address</strong>: it is computed by <a href="/clinical-design/">clinical.design.continuous</a>. A refusal without an address would leave the caller nowhere to go, so the acceptance inside the image checks for the address, not merely for the exit code.</li>' +
-    '</ul>' +
-    '<p>On any refusal the summary and the HTML report are written all the same: a run that left nothing behind cannot be examined.</p><hr>' +
-    '<h2>🔬 How it was checked</h2>' +
-    '<ul>' +
-    '<li><strong>Acceptance runs inside the image, with no network:</strong> SHA-256 of the whole context, the proved kernel binary pinned by SHA-256, the 19 protocols of the reference set, <strong>32 tests</strong> with none skipped.</li>' +
-    '<li><strong>The reproduction tally is recomputed on every build:</strong> 15 cases, 11 reproducing, exactly the four named reproducing under no formula, and the variants they reproduce under must be all three. Tuning towards a tidier tally would break acceptance.</li>' +
-    '<li><strong>An unconsulted kernel is a control of its own:</strong> a run against a non-existent binary must give <strong>exit 3</strong>, status <code>core_not_consulted</code> and no quantities.</li>' +
-    '<li><strong>Repeated runs are compared byte for byte</strong> across the summary and the report.</li>' +
-    '<li><strong>A cloud run</strong> was performed separately from acceptance: 125 / 128 / 131 by variant, the published 128 reproducing under <code>pooled</code>, the kernel agreeing on every question.</li>' +
-    '<li><strong>A defect was found by a run, not by reading code:</strong> the byte-identity check on repeats <strong>had never run at all</strong> &mdash; the loop variable expanded on the build machine, where it does not exist, and the step died right after a successful build. Fixed; the repeats are now genuinely compared.</li>' +
-    '</ul><hr>' +
-    '<h2>📊 Product availability</h2>' +
-    '<table><thead><tr><th align="left">Platform</th><th align="left">Availability</th></tr></thead><tbody>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Edge</strong></td><td>🔴 Not planned</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Desktop</strong></td><td>🔴 Not planned</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Cloud</strong></td><td>🟢 <strong>Available</strong> &mdash; capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00145">CAPS-2026-00145</a></td></tr>' +
-    '</tbody></table><hr>' +
-    '<h2>⚖️ What the capsule does not do</h2>' +
-    '<p><strong>It issues no verdict that &ldquo;the power is adequate&rdquo; at all</strong> &mdash; the verdict field stays empty, and the reason is printed beside it: adequacy is a judgement about the clinical importance of the declared effect and about the feasibility of recruitment, not a property of arithmetic. Agreement with the number printed in a protocol says only that <strong>the arithmetic worked out under some formula</strong>: it confirms neither the assumptions nor the feasibility of the study. The proportions themselves are not checked &mdash; declared is not established, and a proportion taken from a pilot study systematically overstates the effect. The smallest detectable difference is a demand on nature at the chosen size, not an estimate of the effect and not &ldquo;power after the fact&rdquo;. The profile is one binary endpoint in two parallel groups, fixed size, superiority; non-inferiority, equivalence, cluster and stepped-wedge designs are out of profile. The arcsine transform, the continuity correction and size selection by simulation are refused by name: the proved kernel holds no certificate of minimality for them. A continuous endpoint is the sibling capsule; time-to-event is computed by neither. This is not a protocol, not a statistical analysis plan and not a substitute for ethics or regulatory approval. Research use only; the specialist decides.</p><hr>' +
-    '<h2>🔬 Key sources</h2>' +
-    '<ul>' +
-    '<li>📄 <a href="https://database.ich.org/sites/default/files/E9_Guideline.pdf">ICH E9. Statistical Principles for Clinical Trials, Step 4, 5 February 1998</a> &mdash; pre-planning and the role of declared assumptions</li>' +
-    '<li>📄 <a href="https://lean-lang.org/">Lean 4 &mdash; the language and proof system the DesignCore kernel is written in</a></li>' +
-    '<li>📄 <a href="/clinical-design/">OnSiteSeq clinical.design.continuous</a> &mdash; the sibling capsule: a continuous endpoint and the exact noncentral t</li>' +
-    '<li>📄 <a href="/trial-estimand/">OnSiteSeq trial.estimand</a> &mdash; the sibling capsule: a treatment effect under a declared ICH E9(R1) estimand</li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00145">Capsule card in the OnSiteSeq Caps registry</a></li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_clinical_design_binary.svg" alt="Sample Size for a Binary Endpoint" style="max-height:120px;margin-bottom:1rem"><h1>Sample Size for a Binary Endpoint</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool calculates sample size for two-arm superiority with a binary outcome under an explicitly declared formula. Integer arithmetic is used and DesignCore confirms the smallest n.</p>' +
+    '<p>The formula variant is mandatory; without it no number is returned. Continuous and time-to-event outcomes are outside this profile (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00145">CAPS-2026-00145</a></p>';
   /* ── sar.explore: a potency series under its declared conventions (CAPS-2026-00137) ── */
   EN['/sar-explore/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_sar_explore.svg" alt="A row of points ordered by potency; two of them are joined to one hollow point above by lines of equal length — two equally near neighbours; to the right an arrow with a cut end, a censored measurement" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>A Potency Series under Its Declared Conventions</h1>' +
-    '<p style="font-size:1.2em;color:#555">The table that lies reads cleaner than the honest one</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>&ldquo;The model predicts potency 2.5-fold better than the baseline&rdquo; sounds like a measurement. In a series of measured potencies there is what follows from the numbers and what follows from <strong>conventions adopted before anyone looked at them</strong>. There are three, and not one of them is in the numbers:</p>' +
-    '<ul><li><strong>the fold at which two values are called different.</strong> It decides whether the series has <strong>one</strong> top;</li>' +
-    '<li><strong>whether a censored value (&ldquo;&gt; 5000 nM&rdquo;) may be read as a number.</strong> It decides how many compounds can be scored at all;</li>' +
-    '<li><strong>whether a compound has exactly one nearest neighbour.</strong> The data may grant none, and may grant two.</li></ul>' +
-    '<p>Here is what that means on a real series: 36 measured IC50 values for <strong>EGFR T790M</strong>, pinned from ChEMBL 37 assay <code>CHEMBL3882126</code>; Morgan fingerprints (radius 2, 2048 bits), a declared assay resolution of two-fold, a Bemis&ndash;Murcko scaffold split of 19 training and 17 test compounds.</p>' +
-    '<table><thead><tr><th align="left">Quantity</th><th align="left">Value</th></tr></thead><tbody>' +
-    '<tr><td>Compounds that can score a model <strong>at all</strong></td><td><strong>14 of 36</strong></td></tr>' +
-    '<tr><td>Why the rest cannot</td><td>19 training, 2 censored, 1 with no unique neighbour</td></tr>' +
-    '<tr><td>Mean fold error of the structure-free baseline</td><td><strong>3.128&times;</strong> (exactly 18,844,650,000 / 2,197)</td></tr>' +
-    '<tr><td>The same for the nearest-neighbour model</td><td><strong>2.548&times;</strong> (214,143,750,000,000 / 441,265,253)</td></tr>' +
-    '<tr><td>The model&rsquo;s advantage per compound</td><td>strictly between <strong>1.227&times; and 1.228&times;</strong></td></tr>' +
-    '<tr><td><strong>Assay resolution, as the client declared it</strong></td><td><strong>2&times;</strong></td></tr>' +
-    '<tr><td>Closest pair <em>across</em> the split</td><td>63 bits of 69 (<strong>&asymp; 0.913</strong>)</td></tr>' +
-    '<tr><td>Top of the series at two-fold resolution</td><td><strong>a class of 8 compounds</strong></td></tr>' +
-    '</tbody></table>' +
-    '<p>The advantage is <strong>five times smaller</strong> than what the assay itself resolves. So the capsule reports not &ldquo;the model beats the baseline&rdquo; but status <code>needs_decision</code> with the flag <code>ADVANTAGE_BELOW_RESOLUTION</code> — and prints both quantities as exact fractions, before any root is taken.</p>' +
-    '<p>And compound <code>CHEMBL3904966</code> (8.0 nM) poses a question the data do not answer: it has <strong>two equally near</strong> training neighbours — <code>CHEMBL3545154</code> (4.4 nM) and <code>CHEMBL3970231</code> (1.9 nM), both 59 bits of 75. At the declared two-fold those two are <strong>distinguishable from each other</strong>: 1.8&times; against 4.2&times; of error. &ldquo;The nearest neighbour&rdquo; is not a function of the data here. Taking whichever came first in the file would report 15 compounds and a different advantage — 1.242&times;.</p><hr>' +
-    '<h2>🩸 A bound written as a number</h2>' +
-    '<p>Two compounds of the series — gefitinib and lapatinib, <strong>both approved drugs</strong> — are measured as <code>&gt; 5000 nM</code>. Those are intervals: they have no fold error. The commonest kind of &ldquo;tidying the data&rdquo; is to write them as 5000 nM. The capsule ships that run rather than describing it:</p>' +
-    '<table><thead><tr><th align="left"></th><th align="left">the honest table</th><th align="left">the bound as a number</th></tr></thead><tbody>' +
-    '<tr><td>Scorable compounds</td><td>14</td><td>16</td></tr>' +
-    '<tr><td>Mean fold error, baseline</td><td>3.128&times;</td><td><strong>6.856&times;</strong></td></tr>' +
-    '<tr><td>The same, model</td><td>2.548&times;</td><td><strong>5.895&times;</strong></td></tr>' +
-    '<tr><td><strong>Findings in the report</strong></td><td><strong>9</strong></td><td><strong>7</strong></td></tr>' +
-    '</tbody></table>' +
-    '<p>The numbers got <strong>twice as bad</strong>, and the findings got <strong>fewer</strong>. The table that lies reads cleaner than the honest one: exactly the flags that spoke of censoring are the ones that vanished. That is the capsule&rsquo;s main result, and it is presented as a run.</p><hr>' +
-    '<h2>🧬 How the capsule works</h2>' +
-    '<ul><li><strong>📥 Input:</strong> a directory holding a JSON document and the files it declares — a measurement table in CSV (<code>compound_id,smiles,relation,value</code>) and the target&rsquo;s reference sequence in FASTA. The document must declare the assay resolution fold, the fingerprint toolkit and its version, the radius and the number of bits, the split by name, the baseline and the model, the SHA-256 of every file, the target accession, and <strong>the offset to the reference numbering together with the reason it is that number</strong>. Undeclared is a refusal, not a default.</li>' +
-    '<li><strong>Every potency arrives as a string.</strong> <code>"0.7"</code>, not <code>0.7</code>: <code>0.1</code> in JSON is not one tenth, and a capsule deciding &ldquo;do these two differ two-fold&rdquo; in floating point would answer differently depending on the order of multiplication. Inside, everything is <strong>exact integers in thousandths of a nanomolar</strong>, and folds are compared by cross-multiplying integers.</li>' +
-    '<li><strong>A censored value does not become a number.</strong> An interval has no fold error; it enters neither the median nor the model&rsquo;s score, and the compound stays in the report with the reason named rather than disappearing from the denominator in silence.</li>' +
-    '<li><strong>The client declares the split; the capsule checks whether it holds.</strong> The scaffolds are disjoint — and still the closest pair across the split stands at 0.913, so <strong>there is leakage</strong>. Splitting by rows instead puts a test compound at a Tanimoto of <strong>1.0 (72 bits of 72)</strong> from a training one, and there the model does not beat the baseline at all.</li>' +
-    '<li><strong>A compound named on neither side of the split is a refusal.</strong> Excluding a compound is a declaration, not a default: that is precisely how inconvenient measurements leave a denominator quietly.</li>' +
-    '<li><strong>📤 Output:</strong> <code>summary.json</code> for an AI agent (the order of compounds, the top class, the neighbour table with its classes of equals, both folds as exact fractions, the list of unscorable compounds with reasons, the shortcuts printed beside the definition, the block of agreement with the proved core and the list of what the core does <strong>not</strong> check) and a self-contained HTML report.</li></ul><hr>' +
-    '<h2>🧱 What needs a human decision</h2>' +
-    '<p>Eighteen flags move a run to status <code>needs_decision</code> — and keep <strong>exit 0</strong>: a run that named no winner is still a result.</p>' +
-    '<ul><li><strong><code>NEAREST_NEIGHBOUR_NOT_UNIQUE</code></strong> — a test compound has several exactly equally similar training neighbours: the prediction is not one.</li>' +
-    '<li><strong><code>ADVANTAGE_BELOW_RESOLUTION</code></strong> — the model&rsquo;s advantage does not reach what the assay itself resolves. <strong><code>NO_ADVANTAGE</code></strong> — it does not beat the baseline at all.</li>' +
-    '<li><strong><code>SPLIT_LEAKS_AT_THRESHOLD</code></strong> — compounds the declared similarity calls the same thing stand on opposite sides of the split.</li>' +
-    '<li><strong><code>BASELINE_BETTER_ON_WHOLE_SERIES</code></strong> — a structure-free baseline recomputed over the whole series looks better than the model; the quantities rest on different numbers of compounds and are <strong>not comparable</strong>. On this series that is the case: 2.424&times; against 2.548&times;, and the shortcut flatters the <strong>baseline</strong>.</li>' +
-    '<li><strong><code>TOP_NOT_UNIQUE</code></strong>, <strong><code>INDISTINGUISHABILITY_NOT_TRANSITIVE</code></strong> — the top of the series is a class of equals; chaining comparisons down the sorted list merges <strong>34 of the 36</strong> compounds into one class spanning 0.7 to 54 nM, a 77-fold spread.</li>' +
-    '<li><strong><code>CENSORED_IN_TEST</code></strong>, <strong><code>UNSCORABLE_TEST_COMPOUNDS</code></strong>, <strong><code>DUPLICATE_STRUCTURES</code></strong>, <strong><code>REFCHECK_MISMATCH</code></strong>, <strong><code>WRONG_NUMBERING_WOULD_BE_CONFIRMED</code></strong>.</li></ul><hr>' +
-    '<h2>🧪 A mutation position is declared, not computed</h2>' +
-    '<p>The substitution <strong>T790M</strong> is written in the numbering of the UniProt P00533 precursor, counted from the initiator methionine. In mature-protein numbering the same substitution is <strong>position 766</strong>: the difference of 24 residues is the signal peptide. Both are found in the literature, and neither is &ldquo;the correct one&rdquo;.</p>' +
-    '<p>So one of the examples declares <code>T766M</code> <strong>with no offset</strong>. The pinned <a href="/refcheck/">RefCheck</a> 0.3.1 refutes the claim: position 766 of the attached sequence carries <strong>M</strong>, not T. The run comes back at <strong>exit 0</strong> with status <code>needs_decision</code> and every quantity in place — a finding about the document, not a failure of the capsule.</p>' +
-    '<p>And beside it stands the second flag, which is why that case exists: a check of whether position 766 carries the <strong>mutant</strong> residue M <strong>would have confirmed</strong> the claim. The familiar mutant check would have agreed with the wrong numbering here — so the capsule prints both and says which is which.</p>' +
-    '<p>The distinction is obligatory: a MISMATCH on the document&rsquo;s claim is a finding; a MISMATCH on what the capsule itself read is <strong>its own error</strong>, and that is exit 3.</p>' +
-    '<p>The assay record also contradicts itself: <code>assay_type</code> = <code>B</code> (&ldquo;Binding&rdquo;) against <code>bao_label</code> = &ldquo;cell-based format&rdquo;, while the description is a biochemical FP assay on recombinant protein. The contradiction is printed, not resolved.</p><hr>' +
-    '<h2>🔒 What exactly is proved</h2>' +
-    '<p>The order of compounds, the tie between neighbours, the median and the products of fold errors are proved in Lean 4 — the <strong>SarCore</strong> kernel, no mathlib, kernel-checked by <code>decide</code>. <strong>30 theorems</strong>, depending on <code>propext</code> alone, <strong>17 on no axiom at all</strong>, not one on <code>Classical.choice</code>. That last point is not hypothetical: String equality and <code>String.toList</code> in the language core both pull the axiom of choice in — which is why <strong>compounds and scaffolds are identified by index and never by name</strong>, so that a conclusion about real measurements does not rest on choice. <code>native_decide</code> is forbidden by a separate check: it would trust the compiler instead of the kernel.</p>' +
-    '<p>Proved, in particular, that <strong>the absence of an answer is not agreement</strong>: a censored value, an empty union of bits and an empty series yield no prediction. That the uniqueness of the nearest neighbour is <strong>a verdict of its own</strong> beside the class of equals. And that indistinguishability at a declared resolution <strong>is not transitive</strong>, so the top of the series is a class and not the first line of a sorted table.</p>' +
-    '<p>On every run the capsule computes its own answer, hands the same inputs to a binary built from the proved definitions, and compares <strong>integer for integer, with no tolerance</strong> — 1310 comparisons on the main run, all 630 pairs among them. There is no mode that skips the check. A disagreement with the core, or an inability to consult it, stops the run and prints <strong>not one</strong> quantity.</p><hr>' +
-    '<h2>🔬 How it was checked</h2>' +
-    '<ul><li><strong>Acceptance runs inside the image, offline:</strong> the SHA-256 of the whole context re-checked, both pinned binaries started, the integers the Lean kernel settled by <code>decide</code> reproduced (with a case the kernel settled <strong>negatively</strong> checked to come back negative, and a product tampered to 999/1000 required to be caught — a binary that always agreed would not pass), the RefCheck gate, 28 controls, all six examples <strong>end to end with RDKit actually running</strong>, and 36 tests with no skips.</li>' +
-    '<li><strong>The controls exhibit refusals rather than promising them:</strong> twelve rejected documents, three rejected tables and seven obvious shortcuts, each shown to disagree with the definition <strong>on the real numbers of this series</strong> — the bound as a value, the first line as the nearest neighbour, a chain of comparisons instead of a class of equals, the median of the whole series instead of the training part.</li>' +
-    '<li><strong>The RefCheck gate pins the tool version and the build&rsquo;s SHA-256</strong> and runs five cases, including the mature numbering with no offset (MISMATCH expected) and deliberately wrong shifts <strong>in both directions</strong>. They discriminate here: positions 789 and 791 of P00533 carry residues different from 790.</li>' +
-    '<li><strong>The acceptance of the staged context is rehearsed twice before the image is built</strong> — once under a foreign home directory, so a test that quietly finds a tool in the developer&rsquo;s home fails here instead of skipping inside the image, and once with a <code>PATH</code> holding only <code>python3</code> and <code>bash</code>: the image has no <code>git</code>, and a missing tool must not read as permission to skip a check. The first rehearsal caught exactly that — a <code>git diff</code> in the acceptance, which inside the image would always have answered &ldquo;changed&rdquo;; the table is now compared by SHA-256.</li>' +
-    '<li><strong>The split of this series had to be recomputed.</strong> The earlier record of &ldquo;19 training and 15 test&rdquo; is wrong: over all 36 compounds it is 19 and <strong>17</strong>, because the two censored drugs carry scaffolds of their own. Every product of folds was recomputed from that.</li>' +
-    '<li><strong>The finished image was run twice with no network:</strong> <code>summary.json</code> matched byte for byte. Acceptance separately covers the platform&rsquo;s own invocation <strong>with no path arguments at all</strong> (exit 0, the report in <code>archive/</code>, <code>_cockpit</code> files preserved), the refusal of a split that drops two measured compounds (exit 2 before any chemistry is read, with nothing in <code>summary.json</code> but the schema, version, status, reason and limitations), and a <strong>hidden core</strong> (exit 3, <code>core_not_consulted</code>, no quantity beside it).</li></ul><hr>' +
-    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00137">CAPS-2026-00137</a>') + '<hr>' +
-    '<h2>⚖️ What the capsule does not do</h2>' +
-    '<p><strong>IC50 is not an affinity and not activity in an organism.</strong> The capsule prints the numbers the source printed and says nothing about a binding constant, about an effect on a cell, or about how a compound behaves in a patient. It proposes no new compounds and does not explain why one is more potent than another. It trains no model beyond one nearest neighbour, computes no free energy, looks at no structure and predicts neither ADME nor toxicity. It does not check whether the declared resolution fold matches the real spread of repeats: that is the client&rsquo;s claim. It cannot detect that two assays have been merged under one name: it has nothing but the declaration.</p>' +
-    '<p><strong>Similarity is a property of the declared fingerprint generator</strong>, its radius and its length, not a property of the molecules: change the radius and the same two molecules change their similarity. <strong>A Bemis&ndash;Murcko scaffold is a definition, not a truth</strong>: two compounds differing by one atom in a ring fall into different scaffolds. A number about predictability is a claim about <strong>the split</strong>, not about the series. <strong>A hash binds bytes, not truth</strong>: ChEMBL reissues values between releases and UniProt changes sequences; the files pinned here are the files as retrieved on 16 December 2026. The advantage measured here is the advantage of one nearest-neighbour rule on one series of 36 compounds from one assay: evidence about <strong>this series</strong>, not about the method. Research use only (RUO); the specialist decides.</p><hr>' +
-    '<h2>🔬 Key sources</h2>' +
-    '<ul><li>📄 <a href="https://www.ebi.ac.uk/chembl/">ChEMBL — a database of measured activity</a> — the source of the pinned series; data under CC BY-SA 3.0</li>' +
-    '<li>📄 <a href="https://www.uniprot.org/uniprotkb/P00533/entry">UniProt P00533 (EGFR_HUMAN)</a> — the target&rsquo;s reference sequence; UniProt data under CC BY 4.0</li>' +
-    '<li>📄 <a href="https://doi.org/10.1021/jm9602928">Bemis G. W., Murcko M. A. The properties of known drugs. 1. Molecular frameworks. <em>J Med Chem</em> 1996;39:2887&ndash;2893</a> — the scaffold definition the split rests on</li>' +
-    '<li>📄 <a href="https://doi.org/10.1021/ci100050t">Rogers D., Hahn M. Extended-connectivity fingerprints. <em>J Chem Inf Model</em> 2010;50:742&ndash;754</a> — the Morgan fingerprints, pinned by radius and length</li>' +
-    '<li>📄 <a href="https://www.rdkit.org/">RDKit — the fingerprint toolkit, pinned by version and SHA-256</a></li>' +
-    '<li>📄 <a href="/refcheck/">RefCheck — a proved core for checking claims against a reference</a> — the tool the position claims are sent to</li>' +
-    '<li>📄 <a href="/docking-screen/">OnSiteSeq docking.screen</a> — the sibling capsule: a docking run under its declared conventions</li>' +
-    '<li>📄 <a href="https://lean-lang.org/">Lean 4 — the language and proof assistant the SarCore kernel is written in</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00137">Capsule card in the OnSiteSeq Caps registry</a></li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_sar_explore.svg" alt="A Potency Series under Its Declared Conventions" style="max-height:120px;margin-bottom:1rem"><h1>A Potency Series under Its Declared Conventions</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool analyses a measured potency series: compound comparisons, nearest-neighbour prediction error and scaffold-split checks. Fold, censoring and split conventions are declared in advance.</p>' +
+    '<p>IC50 is not affinity or in-vivo activity. No clinical conclusions are produced. Research use only (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00137">CAPS-2026-00137</a></p>';
   /* ── pk.nca: non-compartmental pharmacokinetic analysis (CAPS-2026-00093) ── */
   EN['/he-costeffect/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_he_costeffect.svg" alt="A cost-effectiveness plane: strategies as points, a polyline joining the undominated ones, a crossed-out grey point above the line marked as dominated, a hollow point above the dashed chord marked as extendedly dominated, and the increment of one segment drawn as a cost-effect step" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>Cost-Effectiveness of Competing Strategies</h1>' +
-    '<p style="font-size:1.2em;color:#555">The cycle length, the occupancy charged, the half-cycle correction and the discount rates are declared, not inferred — otherwise the input is refused</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>An ICER calculation <strong>always returns a number</strong>. Charge costs on start-of-cycle occupancy instead of end-of-cycle, use a discount exponent of t instead of t+1, count the initial row of the cohort, leave the half-cycle correction off — and the output is not a refusal but a tidy, plausible ratio that looks exactly like a correct one.</p>' +
-    '<p>How far this is from a quibble about presentation shows on the very reference the capsule reproduces. Eight equally plausible combinations of those conventions give, on one and the same model, total costs from £44,663 to £49,592 — a spread of 11% — and an ICER <strong>from 6,134 to 6,640</strong>. Exactly one of the eight reproduces the published figures. A ratio computed under a different convention is therefore <strong>a different quantity, not an approximation</strong> of this one, and the two cannot be compared. The capsule requires the conventions to be declared and carries them alongside the numbers.</p>' +
-    '<p>There is a second trap, and it is in the arithmetic rather than the conventions. <strong>A ratio loses the sign of the increment.</strong> A move that is cheaper and better and a move that is dearer and worse can yield <strong>the same number</strong>: £5 per life year gained and £5 per life year lost are indistinguishable once the increment has been divided. This is not an artefact of the implementation but a proved property of the ratio, so increments travel inside the engine as a (cost, effect) pair and are never divided, and an <code>icer</code> field appears only where the move is a genuine trade-off.</p><hr>' +
-    '<h2>🧬 How the capsule works</h2>' +
-    '<ul><li><strong>📥 Input:</strong> one JSON document — states with their costs and utilities, strategies with their transition matrices by phase, the horizon in cycles, and the <strong>declared conventions</strong>: the cycle unit and length, occupancy charged at the start or the end of the cycle, the half-cycle correction (none, effects, both), two discount rates and the exponent they use, the effect measure, the perspective. A willingness-to-pay threshold is optional.</li>' +
-    '<li><strong>The input layer.</strong> Nothing is inferred from the data: an unknown field, a duplicate JSON key, <code>NaN</code>, a matrix row that sums to anything but exactly one, an absorbing state with a way out, phases that do not cover the horizon — refusal with a named reason. Numbers are read as exact decimals; rounding happens <strong>once, on output</strong>.</li>' +
-    '<li><strong>Two row forms and no others.</strong> A row is accepted as probabilities summing exactly to one, or as non-negative counts to be normalised. Rates, odds and censored counts are refused <strong>by name</strong>: converting between them is a modelling decision for a human.</li>' +
-    '<li><strong>A frontier, not pairwise comparisons.</strong> Dominated and extendedly dominated strategies are named and removed in that order, as two separate steps: an extendedly dominated option <strong>may be dominated by nobody</strong>, and a dominance filter will never catch it.</li>' +
-    '<li><strong>Checked against the proof.</strong> On every run each cycle of each strategy and the whole frontier are recomputed by binaries built from definitions proved in Lean 4 — in integers, bit for bit, <strong>with no tolerance</strong> — and only then is the same quantity computed in floating point.</li>' +
-    '<li><strong>📤 Output:</strong> <code>summary.json</code> for an AI agent (the declared conventions, discounted and undiscounted costs and effects, the share of the cohort absorbed, the frontier, two separate lists of what was removed, increments with a verdict and exact fractions, flags with their meanings, 11 limitations, the differential-check block) and an HTML report.</li></ul><hr>' +
-    '<h2>🧱 Where it refuses and where it computes</h2>' +
-    '<ul><li><strong>Refusal when a convention is not declared.</strong> No discount rate for effects — the input is refused rather than treated as &laquo;zero by default&raquo;. Substituting the usual choice for a human is not the capsule\'s to make: the half-cycle correction moves the reference ICER from 6,264 to 6,295, so the choice here is not cosmetic.</li>' +
-    '<li><strong>Refusal on a description that contradicts itself:</strong> a matrix row summing to 0.999, an absorbing state with a non-zero way out, QALYs without utilities, a pairwise comparison against a common baseline with four options, a model form outside the single supported one.</li>' +
-    '<li><strong>Refusal instead of choosing for a human.</strong> Two strategies with identical cost and identical effect are refused: which of them is &laquo;the same one&raquo; is a human\'s call.</li>' +
-    '<li><strong>Withholding instead of approximating.</strong> Without a declared willingness-to-pay threshold, net benefit is <strong>not computed at all</strong>, and no accept-or-reject verdict appears in any form. The <code>icer</code> field is absent for the <code>dominant</code>, <code>dominated</code> and <code>same_effect</code> verdicts — not because it is hard to compute, but because there it misleads.</li>' +
-    '<li><strong>A flag rather than a refusal</strong> where the model is accepted but must be read with care: the cohort is not fully absorbed at the horizon, the two discount rates differ, effects are undiscounted, utilities are unity in every living state, an absorbing state carries non-zero costs, there are more than two options (whose arithmetic no external reference confirms).</li></ul><hr>' +
-    '<h2>🔁 How it is verified</h2>' +
-    '<ul><li><strong>The proof.</strong> The <code>cecore</code> package in Lean 4.36.0 (no mathlib, <code>decide</code> rather than <code>native_decide</code>, an axiom audit at build time, not one <code>sorry</code>): fourteen theorems in integer arithmetic. It is proved that the ratio loses the sign of the increment; that extended dominance is equivalent to decreasing sequential ICERs; that an extendedly dominated option may be dominated by nobody; that the frontier is exactly the set of undominated options; that cohort mass is conserved exactly. The build <strong>fails</strong> if the axiom audit shows anything beyond <code>propext</code> and <code>Quot.sound</code>.</li>' +
-    '<li><strong>A differential check on every run.</strong> The proved binaries <code>ce_trace</code> and <code>ce_frontier</code> → an exact mirror in rationals (bit-identical integers, <strong>no tolerance</strong>) → floating point with a tolerance <strong>derived</strong> from the size of the problem rather than taken as a constant. A disagreement <strong>stops the run</strong> and prints nothing: it is a defect in the code, not a bad input.</li>' +
-    '<li><strong>Deliberately wrong controls.</strong> Six positive controls derivable by hand without this code, and eight wrong ones, each of which must fail in a named way — including a substituted proved core.</li>' +
-    '<li><strong>The check itself tested by mutation.</strong> Five faults were introduced: a transposed matrix, the occupancy weighting dropped, strictness removed from dominance, the sign flipped in extended dominance, and the occupancy convention ignored. The first four were caught by a proved binary, the fifth by the floating-point layer: a gap of 2,121.81 against a derived tolerance of 2·10⁻⁸.</li>' +
-    '<li><strong>Offline image acceptance:</strong> 14 of 14 controls and 67 tests with <strong>no skips at all</strong> inside the image, two runs with a byte-identical <code>summary.json</code>, and separate checks of the platform\'s own invocation, of a directory holding several documents, and of a refused input.</li>' +
-    '<li><strong>End-to-end run in the cloud:</strong> monotherapy £44,663.45 and 7.991207 years, combination £50,602.56 and 8.937389, ICER 6,276.92 — to the last digit as in the offline acceptance; the check against the proved core ran there too. The run\'s <code>summary.json</code> was <strong>byte-identical</strong> to a run of the same document on a different machine against separately built binaries. That is a check of packaging and reproducibility, not a scientific validation.</li></ul><hr>' +
-    '<h2>🔎 What was found in the reference itself</h2>' +
-    '<p>The reference is the Chancellor 1997 HIV model as it travels through the vignette of the <code>rdecision</code> package and the Briggs textbook. <strong>All eleven</strong> figures published by the vignette are reproduced to the last printed digit, the half-cycle correction included.</p>' +
-    '<p>In doing so a defect surfaced in the vignette\'s own source: the A→C transition is divided by the total of <strong>another</strong> row (<code>nC</code> instead of <code>nA</code>). It is invisible in every published figure — both denominators give 0.034 at three decimal places, and the vignette\'s own test compares against a tolerance of 0.01. The vignette explains the gap between its ICER of 6,264 and the 6,276 printed by Briggs as &laquo;a rounding error&raquo;; correcting that one denominator gives <strong>6,276.9</strong>, which is the textbook\'s figure.</p>' +
-    '<p>The capsule pins <strong>both</strong> anchors with two examples differing in exactly one matrix row: 6,264.00 as published and 6,276.92 with the denominator corrected. This is deliberate: reproducing someone\'s work and that work being right are different claims, and they must not be mixed.</p><hr>' +
-    '<h2>📊 Availability</h2>' +
-    '<table><thead><tr><th>Platform</th><th>Availability</th></tr></thead><tbody>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Edge</strong></td><td>🔴 Not planned</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Desktop</strong></td><td>🔴 Not planned</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Cloud</strong></td><td>🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00097">CAPS-2026-00097</a></td></tr>' +
-    '</tbody></table><hr>' +
-    '<h2>⚖️ What the capsule does not do</h2>' +
-    '<p>The proofs cover <strong>selected functions of the core</strong> — dominance, the extraction of the undominated, the criterion for extended dominance, the conservation of cohort mass — and the differential check covers the implementation\'s agreement with them. Parsing the input, sorting, the loop that removes extendedly dominated options, discounting and the half-cycle correction are <strong>not proved</strong>.</p>' +
-    '<p>Transition probabilities, costs and utilities are taken <strong>as declared</strong>: their provenance, currency and applicability to your population are not checked, and a mixture of utilities and costs from different populations cannot be detected — they arrive in the input document already as numbers. The capsule does <strong>not</strong> choose a willingness-to-pay threshold and does <strong>not</strong> decide questions of reimbursement, price or listing. Version 0.1.0 has no probabilistic sensitivity analysis, no confidence intervals around the ICER and no acceptability curves: the model is deterministic. Extrapolation beyond the horizon is not performed. The arithmetic of more than two options is not confirmed by an external reference with published numbers: no such reference could be found. Utilities are not confirmed by an external reference either: in the available reference they are unity in every living state. Research use only (RUO).</p><hr>' +
-    '<h2>🔬 Key sources</h2>' +
-    '<ul><li>📄 Chancellor JV, Hill AM, Sacristán JA, Dewilde S, Fleurette F. Modelling the cost effectiveness of lamivudine/zidovudine combination therapy in HIV infection. <em>PharmacoEconomics</em> 1997;12(1):54–66 — the original model</li>' +
-    '<li>📄 Briggs A, Sculpher M, Claxton K. <em>Decision Modelling for Health Economic Evaluation</em>. Oxford University Press, 2006, Exercise 2.5 — the printed figure of 6,276</li>' +
-    '<li>📄 <a href="https://cran.r-project.org/package=rdecision">The rdecision package on CRAN</a> — the vignette with eleven published figures and the defect in the A→C denominator</li>' +
-    '<li>📄 <a href="https://cran.r-project.org/package=heemod">The heemod package on CRAN</a> — a second open implementation of the same model</li>' +
-    '<li>📄 <a href="https://lean-lang.org/">Lean 4 — the language and proof system the CECore kernel is written in</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00097">The capsule\'s entry in the OnSiteSeq Caps registry</a></li>' +
-    '<li>📄 <a href="/itc/">Meta-analysis and indirect comparisons</a> — sibling capsule in this section</li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_he_costeffect.svg" alt="Cost-Effectiveness of Competing Strategies" style="max-height:120px;margin-bottom:1rem"><h1>Cost-Effectiveness of Competing Strategies</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The Markov cohort model compares strategies by costs and effects with declared cycles, discounting and half-cycle correction. It removes dominated strategies and reports incremental pairs and ICERs.</p>' +
+    '<p>All model conventions are declared in the input. Economic results do not replace clinical or regulatory decisions. Research use only (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00097">CAPS-2026-00097</a></p>';
   EN['/pk-nca/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_pk_nca.svg" alt="A concentration-time curve after a single oral dose, the area beneath it cut into trapezoids, the peak marked with a point, and the terminal part enclosed by the declared window with a straight fitted line" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>Non-Compartmental Pharmacokinetic Analysis</h1>' +
-    '<p style="font-size:1.2em;color:#555">The units, the rule for values below the limit of quantification and the rule that selects the terminal window are declared, not inferred — otherwise the input is refused</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>An NCA calculation <strong>always returns a number</strong>. Swap the order of the samples, drop the pre-dose point, quietly substitute zero for &laquo;below the limit of quantification&raquo;, take the wrong terminal window — and the output is not a refusal but a tidy, plausible AUC that looks exactly like a correct one.</p>' +
-    '<p>This is not a quibble about presentation. A published NCA table can be reproduced only under the rule that produced it: Phoenix WinNonlin first takes consecutive declining sets and then the best adjusted R², while PKNCA and Pumas do it the other way round. Comparing lambda_z, half-life, AUCinf, clearance or volume of distribution computed under different rules is therefore <strong>invalid rather than approximate</strong>. The capsule requires the rules to be declared and carries them alongside the numbers.</p><hr>' +
-    '<h2>🧬 How the capsule works</h2>' +
-    '<ul><li><strong>📥 Input:</strong> one JSON document — administration, matrix, analyte role, time and concentration units, dose (mg/kg requires a declared weight), the rule for values below the limit of quantification, the rule for the terminal window, and the time-concentration pairs of each subject.</li>' +
-    '<li><strong>The input layer.</strong> Nothing is inferred from the data: an unknown field, a duplicate JSON key, a duplicate sampling time, a value outside the declared list — refusal with a named reason. Time is <strong>not converted</strong>; concentration is brought to mg/L exactly, every factor being a power of ten.</li>' +
-    '<li><strong>Exact integers.</strong> Times and concentrations are read as exact decimals and scaled to integers: the area is computed without division, in doubled form.</li>' +
-    '<li><strong>Checked against the proof.</strong> On every run the same area is computed by a binary built from the definition proved in Lean 4, then in exact rationals, and only then in double precision.</li>' +
-    '<li><strong>📤 Output:</strong> <code>summary.json</code> for the AI agent (declared units and rules, parameters, the terminal window with its adjusted R², withheld parameters with reasons, flags, limitations, the differential-check block) and an HTML report.</li></ul>' +
-    '<p><strong>The profile of this version is narrow and declared:</strong> a single extravascular dose, plasma, parent analyte. Intravenous routes, multiple dosing, steady state, urine, tissue matrices, metabolites and several analytes are refused <strong>by name</strong> — so that the caller learns the case exists and is not covered.</p><hr>' +
-    '<h2>🧱 Where it refuses, and where it computes</h2>' +
-    '<ul><li><strong>Refusal on data that contradicts the declared route.</strong> A single oral dose has an absorption phase, so the maximum cannot sit at the pre-dose point: that is either an intravenous profile with someone else\'s label or a dose that was never given. A naive calculation returns an area, a half-life and a clearance for such an input.</li>' +
-    '<li><strong>Refusal when every concentration is zero.</strong> The exact area is zero and every proved property holds for it — the arithmetic itself will not object, and there is nothing to appraise.</li>' +
-    '<li><strong>Withholding instead of approximation.</strong> A terminal phase shorter than three points, or a non-declining tail that has no half-life — the slope-dependent parameters are withheld with a stated reason. On a non-declining tail a naive implementation prints a <strong>negative</strong> half-life.</li>' +
-    '<li><strong>A flag rather than a refusal</strong> where the data are accepted but must be read with care: a pre-dose sample with a non-zero concentration (it enters the first trapezoid and is not zeroed), a peak at the earliest sample taken (Tmax is censored by the schedule, Cmax is a lower bound), a window taken from the document, a dose derived from body weight.</li></ul><hr>' +
-    '<h2>🔁 How it is validated</h2>' +
-    '<ul><li><strong>The proof.</strong> The <code>pkcore</code> package in Lean 4 (no mathlib, axioms audited at build time, not one <code>sorry</code>): five theorems about the exact trapezoid area. The <code>pk_twice_auc</code> binary is built from the very definition the theorems are about.</li>' +
-    '<li><strong>A differential check on every run.</strong> The proved binary → an exact mirror in integers and fractions (bit-identical integers, <strong>no tolerance</strong>) → double precision (tolerance 1e-12, justified: with 200 terms the accumulated error is about 2.2e-14). A disagreement <strong>stops the run</strong> and prints nothing: that is a defect in our code, not a bad input.</li>' +
-    '<li><strong>Deliberately wrong controls.</strong> One positive control derivable by hand without this code, and thirteen wrong ones, each of which must fail in a named way — including a replaced proved core. The controls were run against six mutations of the capsule; each was caught by the control meant for it.</li>' +
-    '<li><strong>Offline image acceptance:</strong> 14 of 14 controls and 138 tests inside the image, two runs with a byte-identical <code>summary.json</code>, and separate checks of the platform\'s own invocation and of a refused input.</li>' +
-    '<li><strong>An end-to-end cloud run:</strong> AUClast 56.1 and a half-life of 6.26096815038089 h — identical to the offline acceptance to the last digit; the check against the proved core ran there too. The input is synthetic, so this confirms packaging and reproducibility, not scientific validity.</li>' +
-    '<li><strong>An external reference from another vendor.</strong> Separately from acceptance, a comparison with a <strong>Phoenix WinNonlin 6.3/7.0</strong> export (shipped in the NonCompart package, 2018) is pinned for the Theoph dataset: eight parameters of subject 1, worst relative difference 7.1e-10, which is the rounding of the published values. That comparison <strong>needs the network</strong> and is not part of the offline image acceptance. Agreement means agreement <strong>with the Phoenix rule</strong>, not correctness as such, and nobody has re-run it on 8.x.</li></ul><hr>' +
-    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00093">CAPS-2026-00093</a>') + '<hr>' +
-    '<h2>⚖️ What the capsule does not do</h2>' +
-    '<p>The proofs are about the <strong>exact</strong> trapezoid arithmetic, and the check is about the implementation agreeing with that arithmetic. Neither says that the measurements are right, that the units were declared correctly, that the sampling schedule was adequate, that the terminal-window rule suits these data, or that extrapolation to infinity is admissible. No conclusion about exposure, efficacy, safety or dose follows from an area, and the capsule computes no dosing recommendation. Bioequivalence, group-level statistics, modelling and simulation are outside it. For rules that substitute something for values below the limit of quantification there is no external reference at all — neither Theoph nor Indometh contains a single such value, and the capsule says so with a flag. Research use only (RUO).</p><hr>' +
-    '<h2>🔬 Key sources</h2>' +
-    '<ul><li>📄 <a href="https://raw.githubusercontent.com/wch/r-source/trunk/src/library/datasets/data/Theoph.R">The Theoph dataset (oral theophylline, 12 subjects) in the R sources</a> — the concentrations; provenance: Boeckmann, Sheiner &amp; Beal, <em>NONMEM Users Guide Part V</em> (1994), study by R. Upton</li>' +
-    '<li>📄 <a href="https://cran.r-project.org/package=NonCompart">The NonCompart package on CRAN</a> — the published parameter values, a Phoenix WinNonlin 6.3/7.0 export (Certara, 2018)</li>' +
-    '<li>📄 <a href="https://cran.r-project.org/package=PKNCA">The PKNCA package on CRAN</a> — a different terminal-window rule: best fit first, then the declining filter</li>' +
-    '<li>📄 <a href="https://lean-lang.org/">Lean 4 — the language and proof assistant the PKCore kernel is written in</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00093">Capsule card in the OnSiteSeq Caps registry</a></li>' +
-    '<li>📄 <a href="/target-evidence/">Drug-target evidence matrix</a> — sibling capsule in this section</li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_pk_nca.svg" alt="Non-Compartmental Pharmacokinetic Analysis" style="max-height:120px;margin-bottom:1rem"><h1>Non-Compartmental Pharmacokinetic Analysis</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>Non-compartmental analysis calculates AUC, terminal phase, half-life and related parameters from concentration–time data. Unit, BLQ and terminal-window rules are declared in advance.</p>' +
+    '<p>Unsupported parameters are withheld with a reason. Results are not dosing recommendations (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00093">CAPS-2026-00093</a></p>';
   /* ── pk.bioequivalence: average bioequivalence under declared conventions (CAPS-2026-00099) ── */
   EN['/pk-bioequivalence/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_pk_bioequivalence.svg" alt="A geometric mean ratio and a 90% confidence interval against the 0.80-1.25 acceptance range: the lower bound inside the limits, the upper bound outside, the tail of the interval drawn in red" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>Average Bioequivalence under Declared Conventions</h1>' +
-    '<p style="font-size:1.2em;color:#555">The model is the human\'s choice: over the same data two declared models give opposite conclusions, and one interaction term is all that separates them</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>A bioequivalence conclusion is <strong>not a property of the data</strong>. It is a property of the pair &laquo;data + declared model&raquo;, and the second half decides no less than the first.</p>' +
-    '<p>Here is what that means in practice. In the open-access paper of Bae &amp; Kang (2017) a single crossover study — 91 observations, 47 subjects, Cmax — is analysed twelve ways. Two models running over <strong>the same observations</strong> give:</p>' +
-    '<table><thead><tr><th>Model</th><th>Ratio</th><th>90% CI</th><th>Conclusion at 0.80-1.25</th></tr></thead><tbody>' +
-    '<tr><td>3A</td><td>1.15711</td><td>0.99480 – 1.34591</td><td>🔴 <strong>not equivalent</strong></td></tr>' +
-    '<tr><td>3B</td><td>1.01507</td><td>0.91159 – 1.13029</td><td>🟢 equivalent</td></tr></tbody></table>' +
-    '<p>What separates them is <strong>one interaction term</strong>, insignificant by the paper\'s own test (p = 0.1387). From the number alone the two analyses are indistinguishable: both look equally careful, both come with a confidence interval, both can be presented as the result.</p>' +
-    '<p>And there is a second trap, deeper than the first. Both models pass the <strong>one-sided</strong> test: in model 3A the lower bound of 0.99480 lies inside the limit of 0.80. A report carrying only that would read as proof of equivalence — in both cases. The capsule names the one-sided conclusion in a <strong>separate block</strong> and never reports it as equivalence, because its weakness is not a convention but a proved fact.</p><hr>' +
-    '<h2>🧬 How the capsule works</h2>' +
-    '<ul><li><strong>📥 Input:</strong> one JSON document — the endpoint, the logarithmic transform, the acceptance limits, the significance level, the fixed-effects model, the factors the least-squares mean is averaged over, the rule for subjects who missed a period, and the observations with sequence, period, treatment and value.</li>' +
-    '<li><strong>The input layer.</strong> Nothing is inferred from the data. No model named — refusal. No averaging rule declared where treatment is crossed with a covariate — refusal: the treatment coefficient and the treatment least-squares mean are then <strong>different quantities</strong>. The limits have no default: 0.80-1.25 is not substituted, it is a regulatory decision. An unknown key is refused as a likely typo in a needed one.</li>' +
-    '<li><strong>Measurements are integers</strong> with a declared scale. A decimal literal is refused: the exact arithmetic the output is checked against needs an exact input, and a literal does not say how many digits were measured.</li>' +
-    '<li><strong>Estimability is settled by refutation.</strong> Where the treatment difference is not estimable the capsule does not report that it &laquo;does not differ from zero&raquo; — it <strong>exhibits a null-space vector of the design</strong> that the contrast is not orthogonal to. That is stronger than &laquo;no way was found&raquo;: it means no weights estimate the contrast under any common denominator.</li>' +
-    '<li><strong>📤 Output:</strong> <code>summary.json</code> for the AI agent (the conclusion, the ratio, the interval, the limits, the degrees of freedom, the one-sided conclusion separately, a design summary, every declared rule, the differential-check block, flags and ten limitations) and an HTML report.</li></ul>' +
-    '<p><strong>The profile of this version is declared:</strong> a crossover or parallel design, fixed effects. <strong>Replicate</strong> designs, reference-scaled limits (RSABE), mixed models with a subject-by-formulation term and variance components through REML are refused <strong>by name</strong> — a fixed-effects calculation on such a design answers a different question while looking like an answer to this one.</p><hr>' +
-    '<h2>🧱 Where it refuses, and where it computes</h2>' +
-    '<ul><li><strong>Refusal when the difference is not estimable.</strong> One arm instead of two; a crossover design where every subject sits in one sequence while the model carries a period term (treatment is aliased with period); an empty treatment column. On every such input a naive calculation returns a plausible interval.</li>' +
-    '<li><strong>Refusal on reversed limits</strong> — with no computation at all: it is proved that under such limits there is no conclusion for any data whatsoever.</li>' +
-    '<li><strong>Refusal on zeros and values below the limit of quantification:</strong> the logarithm does not exist, and a substitution rule is a decision with literature behind it, which the capsule does not take.</li>' +
-    '<li><strong>A flag rather than a refusal</strong> where a number does come out but must be read with care: a single sequence without a period term (the number carries the whole period effect inside it), zero residual variance (an interval of zero width — a property of the fit, not evidence about the formulations), limits that are not mutually reciprocal such as 80-120% (on the log scale they are asymmetric), a bound exactly on an acceptance limit, the declared handling of incomplete subjects.</li>' +
-    '<li><strong>A dedicated flag for the main trap:</strong> <code>ONE_SIDED_CONCLUSION_WOULD_PASS</code> — the one-sided test passes where there is no bioequivalence.</li></ul><hr>' +
-    '<h2>🔁 How it is validated</h2>' +
-    '<ul><li><strong>The proof.</strong> The <code>becore</code> package in Lean 4 (no mathlib, <code>decide</code> rather than <code>native_decide</code>, the axiom audit at build time limited to <code>propext</code> and <code>Quot.sound</code>, twelve of the 28 theorems depending on no axiom at all, not one <code>sorry</code>): the confidence-interval conclusion and the two-one-sided-tests conclusion are <strong>one statement</strong> for any data and any scale; the one-sided conclusion is strictly weaker, and a witness is exhibited; under reversed limits there is never a conclusion; invariance of the estimate to the unit of measurement is <strong>equivalent</strong> to the contrast weights summing to zero; an estimable contrast is orthogonal to the null space of the design.</li>' +
-    '<li><strong>Three layers on every run.</strong> The proved binaries → a sixty-digit recomputation (exact fractions, <strong>no tolerance</strong>) → double precision. The tolerance is <strong>derived</strong>, not taken as a constant: terms × machine epsilon × the <strong>measured</strong> condition number of the sum. The estimate is a sum whose terms almost entirely cancel, so a fixed tolerance would either pass everything or reject honest data. A disagreement <strong>stops the run</strong> and prints no quantity at all.</li>' +
-    '<li><strong>Deliberately wrong controls.</strong> Twenty of them: one positive control derivable by hand without this code, fourteen refusals, two disagreements with a replaced proved core. The key pair is <strong>the same data</strong> against 80-125% and against 80-120%: the conclusion flips, the measurements do not change.</li>' +
-    '<li><strong>An independent recomputation of the reference.</strong> Written before the capsule, sharing not a line with it, standard library only, needing no network — which is why it is part of the acceptance <strong>inside the image</strong> and pins four published intervals to the last printed digit, including two models that do not appear in the capsule\'s examples.</li>' +
-    '<li><strong>Offline image acceptance:</strong> 20 of 20 controls and 69 tests inside the image, two runs with a byte-identical <code>summary.json</code>, and separate checks of the platform\'s own invocation and of a refused input.</li>' +
-    '<li><strong>An end-to-end cloud run:</strong> model 3A, <code>not_equivalent</code>, 1.15711 at 0.99480-1.34591 with 38 degrees of freedom — and the cloud run\'s <code>summary.json</code> came out <strong>byte-identical</strong> to a local run of the same document on another machine. The input is the published reference, so this confirms packaging and reproducibility, not scientific validity.</li>' +
-    '<li><strong>A trap in the reference itself.</strong> The first transcription of Table 1 did not agree with the <code>sasLM::BEdata</code> dataset: subject 43 is printed in the TR column although its row reads as a continuation of the RT column. It was found by a row-by-row comparison; after the fix all 91 observations matched.</li></ul><hr>' +
-    '<h2>📊 Availability</h2>' +
-    '<table><thead><tr><th>Platform</th><th>Availability</th></tr></thead><tbody>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Edge</strong></td><td>🔴 Not planned</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Desktop</strong></td><td>🔴 Not planned</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Cloud</strong></td><td>🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00099">CAPS-2026-00099</a></td></tr>' +
-    '</tbody></table><hr>' +
-    '<h2>⚖️ What the capsule does not do</h2>' +
-    '<p>The <strong>selected</strong> functions of the kernel are proved: the interval conclusion coinciding with the two one-sided tests, the strict weakness of the one-sided conclusion, the refusal under reversed limits, invariance of the estimate to the unit of measurement, the divergence of the arithmetic and geometric summaries, and the estimability criterion. Input parsing, floating point, the choice of model and endpoint, randomisation, power and the exclusion of subjects are <strong>not proved</strong>. The capsule does not choose the acceptance limits: a narrow-therapeutic-index drug usually requires a narrower range, and the capsule knows nothing about that. The degrees of freedom and the Student quantile follow from the declared model, and the proved kernel does not check that they were chosen correctly. A conclusion about an endpoint is a conclusion about <strong>that</strong> endpoint: bioequivalence in Cmax says nothing about AUC, and neither says anything about a clinical outcome or therapeutic interchangeability. The capsule has not been exercised on a real study submitted by a user. Not a regulatory submission and not a registration decision. Research use only (RUO).</p><hr>' +
-    '<h2>🔬 Key sources</h2>' +
-    '<ul><li>📄 <a href="https://doi.org/10.12793/tcp.2017.25.2.93">Bae K., Kang S.-H. Bioequivalence data analysis for the case of separate hospitalization. <em>Transl Clin Pharmacol</em> 2017;25(2):93-100</a> — Table 1 and twelve models over the same data</li>' +
-    '<li>📄 <a href="https://cran.r-project.org/package=sasLM">The sasLM package on CRAN</a> — the same observations as the <code>BEdata</code> dataset (GPL-3), against which the transcription was checked</li>' +
-    '<li>📄 <a href="https://lean-lang.org/">Lean 4 — the language and proof assistant the BECore kernel is written in</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00099">Capsule card in the OnSiteSeq Caps registry</a></li>' +
-    '<li>📄 <a href="/pk-nca/">Non-compartmental pharmacokinetic analysis</a> — the sibling capsule that produces the Cmax and AUC this one compares</li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_pk_bioequivalence.svg" alt="Average Bioequivalence under Declared Conventions" style="max-height:120px;margin-bottom:1rem"><h1>Average Bioequivalence under Declared Conventions</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool assesses average bioequivalence using a declared log-linear model. It calculates the geometric-mean ratio and 90% confidence interval for comparison with the acceptance range.</p>' +
+    '<p>Model, range and data-handling rules are fixed in advance. A separate one-sided test does not replace the equivalence conclusion (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00099">CAPS-2026-00099</a></p>';
   /* ── trial.estimand: the treatment effect under a declared ICH E9(R1) estimand (CAPS-2026-00102) ── */
   EN['/trial-estimand/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_trial_estimand.svg" alt="The same set of patients and two estimates on opposite sides of a dashed threshold: the upper one green to the right of it, the lower one red to the left" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>The Treatment Effect under a Declared Estimand</h1>' +
-    '<p style="font-size:1.2em;color:#555">The same 107 patients, the same comparison, two strategies for death — and opposite verdicts</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>A treatment effect is <strong>not a property of the data</strong>. It is a property of the data <strong>together with five choices</strong>: the population, the variable, the strategy for each intercurrent event, the population-level summary and the threshold of clinical relevance. Change any one of them and you have <strong>a different quantity</strong>, not a better estimate of the same one.</p>' +
-    '<p>Here is what that means in practice. The streptomycin trial in pulmonary tuberculosis — Medical Research Council, 1948, the first randomised clinical trial. 107 patients, radiological assessment at six months. Within those six months 4 patients died in the streptomycin arm and 14 in the control arm. Death is an intercurrent event: there is no six-month radiograph for a patient who died, and there never will be. What to do about them is not in the data; it is a decision, and it changes the answer:</p>' +
-    '<table><thead><tr><th>Strategy for death</th><th>Difference of proportions</th><th>Verdict at a threshold of one third</th></tr></thead><tbody>' +
-    '<tr><td>Composite — death counted as a failure</td><td>1041/2860 = 0.363986</td><td>🟢 <strong>threshold reached</strong></td></tr>' +
-    '<tr><td>While-free — the dead removed from the denominator</td><td>577/1938 = 0.297730</td><td>🔴 threshold not reached</td></tr></tbody></table>' +
-    '<p>Six and a half percentage points over <strong>the same</strong> patients, the same variable and the same threshold. From the number alone the two analyses are indistinguishable: both are careful, both can be presented as the result.</p>' +
-    '<p>And there is a second trap, deeper than the first. Here excluding the dead <strong>understates</strong> the benefit — but that is a fact about <strong>these</strong> data, not a property of the strategies. The proved core contains a witness theorem: swap the events between the arms and excluding the dead begins to <strong>overstate</strong> the benefit instead. No correction of fixed sign exists, so the only honest course is to print both strategies side by side. A reader told &laquo;the threshold is reached&raquo; but not told under which strategy <strong>has not been told the result</strong>.</p><hr>' +
-    '<h2>🧬 How the capsule works</h2>' +
-    '<ul><li><strong>📥 Input:</strong> one JSON document — the five attributes of the estimand as ICH E9(R1) names them, and subject-level rows: identifier, arm, status (completed / intercurrent event / outcome unobserved), outcome and the name of the event.</li>' +
-    '<li><strong>The input layer.</strong> Nothing is inferred from the data. An event in the data with no declared strategy is a refusal. The threshold has no default: either a fraction of two integers or an explicit <code>null</code>; an omitted key is a refusal, because the absence of a threshold is <strong>declared</strong>, not assumed. A decimal threshold is refused: all the arithmetic here is exact, and a literal does not say which number was meant. An unknown key is refused as a likely typo in a key that matters.</li>' +
-    '<li><strong>An analysis set is not a strategy.</strong> <code>per_protocol</code>, <code>completers_only</code>, <code>observed_cases</code>, <code>LOCF</code> and <code>as_treated</code> are refused <strong>by name</strong>: each says what was done to the data rather than which effect was meant. That is not a string check but a theorem — <code>per_protocol</code> is not a member of the set of ICH E9(R1) strategies.</li>' +
-    '<li><strong>An event and a missing outcome are different things.</strong> Strategies answer for intercurrent events, the tipping point answers for missingness. A document that files one as the other is refused rather than reinterpreted.</li>' +
-    '<li><strong>Where an outcome is unobserved there is no point estimate at all.</strong> Resolving a missing outcome is an assumption, not arithmetic. The capsule prints <strong>a pair of bounds</strong> over every resolution and a <strong>tipping point</strong>: how many successes among the unobserved it would take for the conclusion to hold, with the reference arm held at its least favourable configuration throughout. A verdict appears only when both bounds fall on the same side of the threshold.</li>' +
-    '<li><strong>📤 Output:</strong> a <code>summary.json</code> for an AI agent (the verdict, the declared estimand in words, the rates and their difference both unreduced and in lowest terms, the alternative strategy beside them, the bounds, the tipping point, the differential-check block, flags and eleven limitations) and an HTML report.</li></ul>' +
-    '<p><strong>The profile of this version is declared:</strong> a binary outcome assessed once per subject, summarised as a difference of proportions. Continuous outcomes, repeated assessments, time-to-event endpoints, risk ratios and odds ratios are refused <strong>by name</strong>, not approximated: the proved core compares a difference of rates and nothing else, so a ratio verdict would be checked by nothing. The <code>hypothetical</code> and <code>principal_stratum</code> strategies of ICH E9(R1) are likewise refused by name as unimplemented — both require an assumption about what would have happened, and this capsule makes none.</p><hr>' +
-    '<h2>🧱 What the capsule always says out loud</h2>' +
-    '<ul><li><strong><code>not_settled_by_the_data</code> is a successful run.</strong> The bounds fall on opposite sides of the threshold, there is no point estimate, and what is missing for a conclusion comes with the answer: the tipping point. The platform reads any non-zero code as a crash, so this outcome is returned as exit 0 — otherwise the most useful thing the capsule can say would be hidden.</li>' +
-    '<li><strong><code>STRATEGY_DECIDES_THE_VERDICT</code></strong> — the alternative strategy reaches the opposite verdict. This is the flag the reference trial carries.</li>' +
-    '<li><strong><code>STRATEGIES_AGREE_ON_THE_VERDICT_NOT_ON_THE_ESTIMATE</code></strong> — the verdict held and the estimate did not: at another threshold it might not have held.</li>' +
-    '<li><strong><code>CORE_CHECK_NARROWED_TO_THE_REPORTED_RATES</code></strong> — under <code>treatment_policy</code> or a mixed estimand the proved core checked the reported rates, their difference and the verdict, but not the relation between the strategies. ICH E9(R1) expressly permits mixed estimands and the capsule computes them — while saying exactly what was checked.</li>' +
-    '<li><strong>The tipping point is not a forecast.</strong> It is the smallest number of successes among the <strong>unobserved</strong> for which the conclusion holds, not a statement about what happened to those subjects.</li></ul><hr>' +
-    '<h2>🔁 How it is validated</h2>' +
-    '<ul><li><strong>The proof.</strong> The <code>estcore</code> package in Lean 4 (no mathlib, <code>decide</code> rather than <code>native_decide</code>, the axiom audit at build time limited to <code>propext</code> and <code>Quot.sound</code>, 25 of the 37 theorems depending on no axiom at all, not one <code>sorry</code>): the comparison of rates is invariant to scaling; the composite strategy is always at most the while-free one for a sound arm; both agree when no event occurred; the conclusion is monotone in the number of favourable resolutions of a missing outcome, whence the correctness of the tipping point; the sign of the discrepancy between strategies is <strong>not determined</strong> — a theorem with a witness; and &laquo;per protocol&raquo; is not a strategy.</li>' +
-    '<li><strong>The axiom audit caught a real defect.</strong> The <code>BEq String</code> instance pulled <code>Classical.choice</code> into six theorems about the coverage of events. The build fails if the audit shows anything beyond <code>propext</code> and <code>Quot.sound</code>, so a theorem that silently acquired choice could not ship.</li>' +
-    '<li><strong>No tolerance anywhere.</strong> Every reported quantity is a ratio of two integers, and the check against the proved core is <strong>integer for integer</strong> on the unreduced pair the core itself prints. Over 300 randomly generated trials the core had not seen, the exact arithmetic and the proved binaries agreed — and that same randomised check found a semantic error in the check itself: the top of the tipping-point ladder was being compared against the upper bound, which are different questions.</li>' +
-    '<li><strong>Two external anchors, deliberately held to different claims.</strong> Elmunzer et al. (NEJM 2012): an independent recomputation from subject-level rows reproduces the published 27 of 295 against 52 of 307. The 1948 streptomycin trial: the <code>medicaldata</code> package reconstructs that dataset from the published table, so reproducing the table would be circular — the set serves as a <strong>structural</strong> demonstration of the verdict flip, not as independent numeric validation.</li>' +
-    '<li><strong>The recomputation earned its place immediately.</strong> It caught the declared variable being narrowed to one radiological category instead of two: both strategies then gave the same number and the verdict flip disappeared.</li>' +
-    '<li><strong>Deliberately wrong controls.</strong> Eighteen of them: six positives derivable by hand, ten inputs each of which must be refused by name, and two replaced cores each of which must exit 3. One control was rewritten by what it found: &laquo;run without the proved core&raquo; was silently running <strong>with</strong> it, because the acceptance script exports the binary paths into the environment.</li>' +
-    '<li><strong>Offline image acceptance:</strong> SHA-256 of all 39 staged files re-checked, seven cases settled by the Lean kernel, both anchors, 18 of 18 controls, a deliberately flipped expectation that must produce exactly one FAIL, and 147 tests with <strong>no skips at all</strong>. The no-skips rule caught that all seven tests consulting the real core were skipping inside the image, because they looked for the binaries only in a sibling Lean package. Without that rule the image would have shipped with its differential check never once exercised.</li>' +
-    '<li><strong>Four end-to-end cloud runs</strong> from the pinned image: the verdict flip on the same patients, <code>not_settled_by_the_data</code> with its bounds and tipping point, and the refusal on <code>per_protocol</code> — exit 2, with the reason in the report and <strong>not one computed quantity</strong>. All eight result files came out <strong>byte-identical</strong> to a local run of the same documents on another machine. The inputs are published references, so this confirms packaging and reproducibility, not scientific validity.</li></ul><hr>' +
-    '<h2>📊 Availability</h2>' +
-    '<table><thead><tr><th>Platform</th><th>Availability</th></tr></thead><tbody>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Edge</strong></td><td>🔴 Not planned</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Desktop</strong></td><td>🔴 Not planned</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Cloud</strong></td><td>🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00102">CAPS-2026-00102</a></td></tr>' +
-    '</tbody></table><hr>' +
-    '<h2>⚖️ What the capsule does not do</h2>' +
-    '<p>What is proved is the <strong>arithmetic</strong>, not the trial: the rates, their difference, the comparison against the threshold and the tipping point. Whether the estimand was well chosen, whether the subjects were randomised, whether the outcome was measured correctly and whether the trial was powered, <code>ESTCore</code> does not say. There is <strong>no statistical inference</strong> here: no confidence interval, no standard error and no test — &laquo;the threshold is reached&raquo; means the point difference of two proportions reaches a number the caller declared, and says nothing about sampling variability or statistical significance. The threshold of clinical relevance comes from the caller, and nothing here checks that it is appropriate for the condition, the comparator or the population. The <code>hypothetical</code> and <code>principal_stratum</code> strategies are not implemented. Continuous and repeated outcomes, time-to-event endpoints, risk ratios and odds ratios are refused by name. The capsule has not been exercised on a real trial submitted by a user. Not a regulatory submission and not a clinical recommendation. Research use only (RUO).</p><hr>' +
-    '<h2>🔬 Key sources</h2>' +
-    '<ul><li>📄 <a href="https://database.ich.org/sites/default/files/E9-R1_Step4_Guideline_2019_1203.pdf">ICH E9(R1): addendum on estimands and sensitivity analysis in clinical trials</a> — the five attributes and the five strategies for intercurrent events</li>' +
-    '<li>📄 <a href="https://doi.org/10.1136/bmj.2.4582.769">Medical Research Council. Streptomycin treatment of pulmonary tuberculosis. <em>BMJ</em> 1948;2(4582):769-782</a> — the first randomised clinical trial; the source of the reference table</li>' +
-    '<li>📄 <a href="https://cran.r-project.org/package=medicaldata">The medicaldata package on CRAN</a> — the <code>strep_tb</code> and <code>indo_rct</code> datasets, reconstructed from the publications</li>' +
-    '<li>📄 <a href="https://doi.org/10.1056/NEJMoa1111103">Elmunzer B. J. et al. A randomized trial of rectal indomethacin to prevent post-ERCP pancreatitis. <em>N Engl J Med</em> 2012;366:1414-1422</a> — the second anchor, reproduced by independent recomputation</li>' +
-    '<li>📄 <a href="https://lean-lang.org/">Lean 4 — the language and proof assistant the ESTCore kernel is written in</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00102">Capsule card in the OnSiteSeq Caps registry</a></li>' +
-    '<li>📄 <a href="/itc/">Indirect treatment comparison</a> — the sibling capsule this result feeds into next, but only together with the estimand it was computed under</li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_trial_estimand.svg" alt="The Treatment Effect under a Declared Estimand" style="max-height:120px;margin-bottom:1rem"><h1>The Treatment Effect under a Declared Estimand</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool estimates treatment effect under a declared ICH E9(R1) estimand: population, variable, intercurrent-event strategies, summary measure and relevance threshold.</p>' +
+    '<p>All strategies are declared before calculation and alternatives are reported separately. Results are not treatment recommendations (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00102">CAPS-2026-00102</a></p>';
   /* ── pkpd.exposure_response: exposure and outcome under declared stratum boundaries (CAPS-2026-00105) ── */
   EN['/pkpd-exposure-response/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_pkpd_exposure_response.svg" alt="One exposure axis and two step lines running opposite ways: the green one falls as the concentration rises, the red one rises; between two dashed verticals lies the window where both are low" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>Exposure and Outcome under Declared Stratum Boundaries</h1>' +
-    '<p style="font-size:1.2em;color:#555">One cohort, two outcomes, opposite directions &mdash; and a boundary chosen from the data inflates the effect half again</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>An exposure&ndash;response relation is <strong>not a property of the data</strong>. It is a property of the data <strong>together with a set of choices</strong>: which measure of exposure, in which units and on which scale, where the stratum boundaries fall, <strong>where the boundary itself came from</strong>, what to do with a subject sitting exactly on one, which direction is expected, and which threshold counts as relevant. Change any one of them and you have <strong>a different quantity</strong>, not a better estimate of the same one.</p>' +
-    '<p>Here is what that means in practice. 104 liver transplant recipients on voriconazole, 832 trough measurements (Hashemizadeh et al., <em>Antimicrob Agents Chemother</em> 2017). In <strong>one and the same</strong> cohort, on the same drug, two outcomes run in opposite directions:</p>' +
-    '<table><thead><tr><th>Outcome</th><th>Direction</th><th>Odds ratio in the declared direction</th></tr></thead><tbody>' +
-    '<tr><td>Mortality, boundary 1.3 &micro;g/ml</td><td>🟢 <strong>falls</strong> as the trough rises</td><td>768/132 = 5.818182</td></tr>' +
-    '<tr><td>Hepatotoxicity, boundary 5.3 &micro;g/ml</td><td>🔴 <strong>rises</strong> as the trough rises</td><td>760/56 = 13.571429</td></tr></tbody></table>' +
-    '<p>That is the therapeutic window, and no single &laquo;higher is better&raquo; reading survives it: for one of the two outcomes it is simply wrong. So the direction is <strong>declared</strong> and the capsule does not choose it &mdash; and it says separately whether the declared direction agrees with the data.</p>' +
-    '<p>The second trap is worse than the first. Both cut-offs in that paper were chosen by ROC analysis of <strong>those same</strong> patients. A boundary found by searching the data it is then applied to is upward-biased <strong>by construction</strong>. By how much is visible in these very numbers: the best of four candidate boundaries gives an effect of 798/1975 against 636/2380 at the declared one &mdash; <strong>half again as large</strong>, on the same patients. A document that honestly declares such an origin is <strong>refused by name</strong>; where candidates are declared as a search, the capsule computes and prints what the search would have added.</p><hr>' +
-    '<h2>🧬 How the capsule works</h2>' +
-    '<ul><li><strong>📥 Input:</strong> one JSON document &mdash; the exposure measure with its units and an integer scale, the stratum boundaries with their <strong>origin</strong>, the rule for a subject sitting exactly on a boundary, the expected direction, the threshold, and subject-level rows (identifier, exposure, whether the event occurred).</li>' +
-    '<li><strong>The input layer.</strong> Nothing is inferred from the data. A fractional exposure on an integer scale is a refusal: all the arithmetic here is exact, and a decimal literal does not say which number was meant. Dose offered in place of a measured exposure is a refusal: a dose is not an exposure. A continuous outcome, a time-to-event endpoint and a median split are refused <strong>by name</strong>. An unknown key is refused as a likely typo in a key that matters. The threshold has no default: either a fraction of two integers or an explicit <code>null</code>.</li>' +
-    '<li><strong>The tie rule is declared, not guessed.</strong> In this same reference the mortality strata are &laquo;&lt;1.3&raquo; and &laquo;&ge;1.3&raquo; while the hepatotoxicity strata are &laquo;&le;5.3&raquo; and &laquo;&gt;5.3&raquo;: one study, one kind of boundary, <strong>two opposite conventions</strong>. So every run also prints the strata <strong>under the other rule</strong> &mdash; a reader who does not know the grouping was a choice does not know the result.</li>' +
-    '<li><strong>The origin of the boundary is part of the input.</strong> <code>another_study</code>, <code>guideline</code> and <code>preregistered</code> are accepted; &laquo;chosen from these data&raquo; is refused by name, because such a boundary is biased by construction, not approximately.</li>' +
-    '<li><strong>No curve is fitted.</strong> An Emax, logistic or linear fit is an iterative optimisation over real numbers: its answer is not a ratio of two integers and could not be compared with the proved core integer for integer. So a <code>model</code> key is refused rather than quietly answered.</li>' +
-    '<li><strong>📤 Output:</strong> a <code>summary.json</code> for an AI agent (the verdict, the declared conventions in words, the strata, the difference of rates and the odds ratio in the <strong>unreduced</strong> form the core prints, the strata under the other rule beside them, the chosen-boundary diagnostic, the differential-check block, flags and eleven limitations) and an HTML report.</li></ul>' +
-    '<p><strong>The profile of this version is declared:</strong> a binary outcome and an integer exposure scale, summarised as a difference of rates between strata. The relation is <strong>association, not causation</strong>, and that is said on every run.</p><hr>' +
-    '<h2>🧱 What the capsule always says out loud</h2>' +
-    '<ul><li><strong>An unmet threshold is a successful run.</strong> &laquo;The threshold is not met&raquo;, &laquo;the relation neither falls nor rises&raquo; and &laquo;no threshold was declared&raquo; all return exit 0. The platform reads any non-zero code as a crash, and a disappointing verdict is a result, not a failure.</li>' +
-    '<li><strong><code>TIE_RULE_CHANGES_THE_STRATA</code></strong> &mdash; the rule for the boundary really did move subjects between strata. On the reference this flag stands on both outcomes.</li>' +
-    '<li><strong><code>BOUNDARY_FROM_ANOTHER_STUDY</code></strong> &mdash; the boundary came from a different study: an honest use, but not a check on these data.</li>' +
-    '<li><strong><code>SUBJECT_ON_A_BOUNDARY</code></strong> &mdash; somebody sits exactly on a boundary, so the rule decides where they land.</li>' +
-    '<li><strong><code>ASSOCIATION_NOT_CAUSATION</code></strong> &mdash; always present. These strata are observational, and no number here says what would happen if the dose changed.</li>' +
-    '<li><strong>Exit 3 is our defect, not your data.</strong> A disagreement with the proved core, or a core that could not be consulted at all (<code>core_not_consulted</code>), stops the run and <strong>not one quantity is printed</strong>.</li></ul><hr>' +
-    '<h2>🔁 How it is validated</h2>' +
-    '<ul><li><strong>The proof.</strong> The <code>ercore</code> package in Lean 4 (no mathlib, <code>decide</code> rather than <code>native_decide</code>, the axiom audit at build time limited to <code>propext</code> and <code>Quot.sound</code>, 11 of the 41 theorems depending on no axiom at all, not one <code>sorry</code>): the strata, the difference of rates, the odds ratio, the comparison against the threshold, both monotonicity verdicts and the <strong>witness</strong> for a violation &mdash; the pair of strata where the relation breaks.</li>' +
-    '<li><strong>The second tie rule is checkable at all only because of a theorem.</strong> The proved binner takes no tie argument; <code>binnedTieDown_eq_binned_shiftUp</code> shows that the lower rule on a boundary gives exactly what the upper rule gives on that boundary plus one &mdash; so the capsule sends the <strong>shifted</strong> boundary to the core. Beside it sits a negative control, <code>shift_is_necessary</code>: without the shift the strata come out different.</li>' +
-    '<li><strong>The axiom audit is not a formality.</strong> <code>omega</code> pulls <code>Classical.choice</code> in, so the integer lemmas behind the boundary shift are written out by hand, and the build fails if the audit shows anything beyond <code>propext</code> and <code>Quot.sound</code>.</li>' +
-    '<li><strong>No tolerance anywhere.</strong> Every reported quantity is a ratio of two integers, and the check runs <strong>integer for integer</strong> on the unreduced pair the core itself prints: a reduced pair is the same number and <strong>the wrong pair</strong>. Over 115 random documents the core had not seen (63 of them under the shifted rule), the exact arithmetic and the proved binaries agreed.</li>' +
-    '<li><strong>Acceptance found four defects that reading the code did not.</strong> That the chosen-boundary check only ever looked at an upper bound, so an <strong>overstated</strong> claimed maximum would have passed. That the differential-check evidence was written in Russian inside an English report &mdash; found by reading the rendered page, not by a test. That a missing core was returning the disagreement code, although that is a packaging defect and not an argument with the core. And the image itself found, at step 7 of its own acceptance, that the staging script was not putting two of its own files into the context even though the tests read them: 299 tests passed and 14 errored &mdash; <strong>the acceptance in the image was shorter than the acceptance in the repository</strong>, which is the one failure mode this whole arrangement exists to prevent.</li>' +
-    '<li><strong>The external anchor is recomputed independently</strong> from nothing but the published per-stratum counts, by a script that does not import the capsule, inside the image. Two of the three published rows recompute; the third is asserted to <strong>disagree</strong>: 8 of 34 against 2 of 70 give 136/13 &asymp; 10.46 where the paper prints 6.8 &mdash; the counts and the ratio in that row cannot both be right. The row is <strong>kept and pinned</strong> rather than dropped: a reference set that quietly discards what disagrees is a set selected for agreement.</li>' +
-    '<li><strong>Deliberately wrong controls.</strong> Thirty of them: ten positives derivable by hand, seventeen inputs each of which must be refused by name, and three replaced cores each of which must exit 3. The replacements are <strong>wrappers</strong> around the real binaries that change one integer, so a control cannot pass by the core simply being absent.</li>' +
-    '<li><strong>Offline image acceptance:</strong> SHA-256 of all 37 staged files re-checked, 17 cases settled by the Lean kernel, 115 random documents, the recomputation of the anchor, 30 of 30 controls, a deliberately flipped expectation that must produce exactly one FAIL, and 315 tests with <strong>no skips at all</strong>. The finished image was run twice with no network and produced a byte-identical <code>summary.json</code>.</li>' +
-    '<li><strong>End-to-end cloud runs</strong> from the pinned image: both outcomes of the reference in opposite directions, an unmet threshold as exit 0, and the refusal on a boundary chosen from these same data &mdash; exit 2, with the reason in the report and <strong>not one computed quantity</strong>. The input is a published reference, so this confirms packaging and reproducibility, not scientific validity.</li></ul><hr>' +
-    '<h2>📊 Availability</h2>' +
-    '<table><thead><tr><th>Platform</th><th>Availability</th></tr></thead><tbody>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Edge</strong></td><td>🔴 Not planned</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Desktop</strong></td><td>🔴 Not planned</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Cloud</strong></td><td>🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00105">CAPS-2026-00105</a></td></tr>' +
-    '</tbody></table><hr>' +
-    '<h2>⚖️ What the capsule does not do</h2>' +
-    '<p>What is proved is the <strong>arithmetic</strong>, not the study: the strata, the difference of rates, the odds ratio, the comparison against the threshold and the monotonicity verdicts with their witness. Whether the exposure measure was the right one, whether the boundaries were well chosen, whether the outcome was ascertained correctly and whether the relation is <strong>causal</strong>, <code>ERCore</code> does not say &mdash; these strata are observational. There is <strong>no statistical inference</strong> here: no confidence interval, no standard error and no p value. No curve is fitted. Nothing is extrapolated beyond the observed range. This is not a dosing recommendation and not a regulatory submission. Research use only (RUO).</p>' +
-    '<p><strong>One caveat about the anchor, and it is recorded in the registry.</strong> The per-stratum counts of Table 2 rest on a <strong>single fetch</strong> of one source: two independent routes were attempted and failed (PMC serves automated clients a CAPTCHA, the publisher and the mirrors answer 403, the full-text REST endpoint 500/503, efetch returns front matter only, and the citing reviews do not tabulate this study&rsquo;s counts). The paper&rsquo;s identity, the 104 patients, the 832 measurements and <strong>both cut-offs are independently confirmed</strong>; the counts are not, and the recomputation prints that into the acceptance log. The same route shows the abstract wording the second cut-off as &laquo;&lt;5.3&raquo; where the table groups at &laquo;&le;5.3&raquo;: the capsule does not resolve that contradiction and does not need to &mdash; it prints both readings, which here differ by <strong>one subject carrying no event</strong>.</p><hr>' +
-    '<h2>🔬 Key sources</h2>' +
-    '<ul><li>📄 <a href="https://doi.org/10.1128/AAC.01211-17">Hashemizadeh Z. et al. Observational study of associations between voriconazole therapeutic drug monitoring, toxicity, and outcome in liver transplant patients. <em>Antimicrob Agents Chemother</em> 2017;61(12):e01211-17</a> — the external anchor: 104 patients, 832 measurements, both cut-offs</li>' +
-    '<li>📄 <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/exposure-response-relationships-study-design-data-analysis-and-regulatory-applications">FDA: Exposure-Response Relationships — Study Design, Data Analysis, and Regulatory Applications</a> — why an exposure&ndash;response relation is not a property of the data alone</li>' +
-    '<li>📄 <a href="https://doi.org/10.1136/bmj.332.7549.1080">Altman D. G., Royston P. The cost of dichotomising continuous variables. <em>BMJ</em> 2006;332:1080</a> — the price of cutting a continuous variable into strata, and why a median split is refused</li>' +
-    '<li>📄 <a href="https://lean-lang.org/">Lean 4 — the language and proof assistant the ERCore kernel is written in</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00105">Capsule card in the OnSiteSeq Caps registry</a></li>' +
-    '<li>📄 <a href="/pk-nca/">Non-compartmental pharmacokinetic analysis</a> — the sibling capsule that produces the very exposure measure this one strata-fies</li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_pkpd_exposure_response.svg" alt="Exposure and Outcome under Declared Stratum Boundaries" style="max-height:120px;margin-bottom:1rem"><h1>Exposure and Outcome under Declared Stratum Boundaries</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool analyses the relation between a declared exposure measure and a binary outcome using prespecified strata. It records units, boundary provenance and the rule for values exactly on a boundary.</p>' +
+    '<p>Alternative grouping rules are reported separately. Results do not establish a therapeutic range or recommend treatment (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00105">CAPS-2026-00105</a></p>';
   /* ── tracing.specificity: controls of multisynaptic neural tracing (CAPS-2026-00104) ── */
   EN['/tracing-specificity/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_tracing_specificity.svg" alt="Three regions joined by arrows running right to left, the leftmost inside the dashed outline of a parent structure, three time ticks below" style="max-height:120px;margin-bottom:1rem"><h1>Specificity of Multisynaptic Tracing</h1>' +
-    '<p style="font-size:1.2em;opacity:.75">"The virus reached the third synapse" is a claim about time and controls, not about a picture</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>Transneuronal tracing of neural pathways looks convincing: a section, a label, a caption reading "second order". But nobody ever sees the number of synapses directly. It is inferred from when the label appeared in each region, which means from a time series, from controls and from the properties of the viral construct itself.</p>' +
-    '<p><strong>tracing.specificity</strong> takes a particular claim about a circuit apart and answers with three separate conclusions that must not be merged:</p>' +
-    '<ol><li><strong>Anatomical specificity</strong> — <code>supported</code>, <code>limited</code>, <code>not_supported</code> or <code>undetermined</code>. There is no numeric score.</li>' +
-    '<li><strong>Synaptic order</strong> — only <code>estimated</code>, and only if a pre-declared sequence of regions appears at strictly increasing times. The flag for "the exact count was observed directly" always stays <code>false</code>.</li>' +
-    '<li><strong>Functional connectivity</strong> — separately. An anatomical label does not establish it; a record of electrophysiology or perturbation of its own is required.</li></ol><hr>' +
-    '<h2>🧬 How the work goes</h2>' +
-    '<p>Three different checks, each under its own name, and none of them stands in for the others.</p>' +
-    '<ol><li><strong>The tracer construct.</strong> Direction and synaptic reach follow from the genotype, not from the experimenter\'s choice: Bartha is retrograde because of the deletion in the US region, ΔG rabies is restricted to one synapse because the glycoprotein gene is removed. The declared construct reference goes to <a href="/refcheck/">RefCheck</a>, whose core is proved in Lean 4. Every run carries both checks — the positive one and a <strong>deliberately wrong</strong> one, in which the reference base of the first assertion is substituted; if the substitution is accepted, the gate declares itself untrusted.</li>' +
-    '<li><strong>The region atlas.</strong> "A label in the locus coeruleus" denotes a different volume in different atlas versions: structure boundaries differ between CCFv2 and CCFv3. The capsule pins by SHA-256 <strong>the ontology file the protocol brings</strong> and resolves every name exactly, with no synonyms and no guessing. It ships no Allen Institute data: their terms permit redistribution for research and non-commercial purposes only.</li>' +
-    '<li><strong>Genetic access.</strong> If the claim rests on a driver line (<code>Dbh-Cre</code>, <code>TH-Cre</code>), a floxed allele or a knockout, it rests on a locus and on expression. The line record is checked by the same pinned RefCheck; the claimed cell population rests only on a separate validation record with numbers. Nothing in the sequence supplies those numbers.</li></ol>' +
-    '<p>The time series is what gives the order: at least three usable timepoints and a pre-declared sequence of regions are required. The engine computes the first detection of each region and checks that these times strictly increase — the sequence is never rearranged to fit the data.</p><hr>' +
-    '<h2>🧱 When the capsule refuses or suspends</h2>' +
-    '<ul><li>Any of the five required controls (injection leak, fibers of passage, no-virus control, off-target injection, spread volume) failed — specificity is <code>not_supported</code>. That is a substantive result, not an error.</li>' +
-    '<li>A control is missing, not performed or <code>unclear</code> — <code>undetermined</code>, and a human decides.</li>' +
-    '<li>RefCheck returned <code>MISMATCH</code> on the construct or on a line record — the claim is not supported.</li>' +
-    '<li>A declared region identifier does not match the one resolved against the atlas — not supported; a name that does not resolve — suspended.</li>' +
-    '<li><strong>The regions of the claim nest one inside another</strong> — the order is not estimated: a label seen in a child structure is seen in every parent, so a parent appearing later is not another synapse.</li>' +
-    '<li>A line is declared but the purity of the population is unmeasured, or claimed with no denominator — <code>undetermined</code>.</li>' +
-    '<li><strong>The integration site of a transgene is not established</strong> — the assessment is suspended even when the record passed RefCheck and purity was measured.</li>' +
-    '<li>A late timepoint with toxicity is excluded; a late timepoint with toxicity unassessed is excluded too, and calls for a decision.</li>' +
-    '<li><code>supported</code> requires at least three animals and independent replication in at least one timepoint; otherwise specificity is <code>limited</code>.</li></ul><hr>' +
-    '<h2>🔁 How it was checked</h2>' +
-    '<ul><li>An independent check that imports nothing from the capsule and never calls RefCheck: it recomputes the first appearance times, takes the reference bases again straight from the FASTA, derives the region hierarchy again from the structure paths of the ontology — and shows alongside that the validation fractions follow from no sequence at all.</li>' +
-    '<li>104 tests with no skips, including attempts to get around the checks.</li>' +
-    '<li>The image is built on a separate machine <strong>with no network</strong>, re-checking the SHA-256 of every file inside the image; two identical runs produce byte-identical results.</li>' +
-    '<li>Deliberately wrong controls on every gate: a substituted reference base, a substituted region identifier, a substituted line record.</li>' +
-    '<li>The construct and locus references are real and deposited: the SAD B19 genome (<code>EF206709.1</code>) and the mouse <em>Dbh</em> mRNA (<code>NM_138942.3</code>).</li></ul>' +
-    '<p><strong>The anatomy of the examples is synthetic. No external set with published numbers against which the assessment itself could be checked has been found yet — an open question, not a detail.</strong></p><hr>' +
-    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00104">CAPS-2026-00104</a>') +
-    '<hr><h2>⚖️ What the capsule does not do</h2>' +
-    '<p>The capsule checks records and logic; it does not read histology and does not establish that a quotation is true. <strong>Checking the construct does not prove direction</strong>: RefCheck rules out a substituted or mislabelled batch, it does not derive retrograde spread from a genome; the deletion and the junction of ΔG constructs stay outside the marker check and are listed as unsupported. <strong>Coordinates and structure boundaries are not pinned</strong>: what is pinned is the hash of the ontology file together with names, identifiers and hierarchy, while voxel boundaries live in an annotation volume the capsule neither ships nor reads. <strong>A locus does not prove what a line labels</strong>: ectopic and transient developmental expression and the completeness of recombination are left to the validation record, and purity and completeness are counted separately and do not reduce to each other. A negative label does not prove the absence of a connection. A functional conclusion needs electrophysiology or perturbation; quantitative volumetric anatomy needs a capsule of its own. Research use only: not evidence of clinical efficacy, safety or functional connectivity.</p><hr>' +
-    '<h2>🔬 Sources</h2>' +
-    '<ul><li>📄 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4165084/">Card J. P., Enquist L. W. Transneuronal circuit analysis with pseudorabies viruses. <em>Curr Protoc Neurosci</em> 2014</a></li>' +
-    '<li>📄 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4469731/">Callaway E. M., Luo L. Monosynaptic circuit tracing with glycoprotein-deleted rabies viruses. <em>J Neurosci</em> 2015;35:8979-8985</a></li>' +
-    '<li>📄 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4939302/">Ruigrok T. J. H. et al. Caveats in transneuronal tracing with unmodified rabies virus. <em>Front Neural Circuits</em> 2016;10:46</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00104">Capsule card in the OnSiteSeq Caps registry</a></li></ul>';
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_tracing_specificity.svg" alt="Multisynaptic tracing scheme" style="max-height:120px;margin-bottom:1rem"><h1>Specificity of Multisynaptic Tracing</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Assessment of tracing using controls, timing and construct properties</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p><strong>tracing.specificity</strong> assesses a multisynaptic tracing claim using direction, injection site, five controls, label timing, spread, replication and toxicity. RefCheck verifies construct and driver-line references, while region names are checked against the input ontology.</p>' +
+    '<p>The result separately reports anatomical specificity, estimated synaptic order and functional connectivity. One timepoint cannot establish order, and an anatomical label does not prove function. Research use only (RUO).</p>' +
+    '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00104">Tool card CAPS-2026-00104</a></p>';
 
   /* ── compound.standardize: chemical identity under declared rules (CAPS-2026-00094) ── */
   EN['/compound-standardize/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_compound_standardize.svg" alt="Above, a catalogue record — a structure together with a counter-ion circled by a dashed line; a downward arrow for the declared rules; below, the standard form and the three blocks of an InChIKey" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>Chemical Identity and Structure Normalisation</h1>' +
-    '<p style="font-size:1.2em;color:#555">A standard form is the output of a rule, not a fact about a molecule: a key computed under other rules is a different identifier, not an approximation to this one</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>A structure normaliser <strong>always returns a key</strong>. Strip the wrong salt, pick a different tautomer, neutralise the charge, lose the stereochemistry, install another version of InChI — and the output is not a refusal but a tidy, plausible InChIKey that looks exactly like a correct one. Two catalogues then agree or disagree, and the keys alone cannot say why.</p>' +
-    '<p>The reason is that <strong>there is no single correct standard form</strong>. ChEMBL, the RDKit standardiser and one laboratory\'s own rules produce different forms of the same substance, and each is right within itself. Comparing keys computed under different rules is therefore <strong>invalid rather than approximate</strong>: two InChIKeys either match or they do not. The capsule requires all six rules to be declared in the input document and carries them alongside the keys.</p><hr>' +
-    '<h2>🧬 How the capsule works</h2>' +
-    '<ul><li><strong>📥 Input:</strong> one JSON document — six rules (input format, salts, charge, tautomer, stereochemistry, isotopic labels), the versions of RDKit and InChI, and records with an identifier and a structure (SMILES or molfile). Up to 2000 records.</li>' +
-    '<li><strong>The input layer.</strong> Nothing is inferred from the data: a rule left unset is a refusal, not a default. The rules of other packages (<code>inchi_standard</code>, <code>chembl_standardiser</code>, <code>major_at_ph74</code>, <code>strip_known_counterions</code>, <code>assign_from_name</code>, <code>keep_labels</code>) are named and refused <strong>by name</strong> — they are other rules, not other implementations of the same one.</li>' +
-    '<li><strong>The structure screen.</strong> Records that have no single identity at all are refused: R-groups and query atoms, polymer repeat units, metal complexes with dative bonds, elements outside the pinned table, and labelled compounds.</li>' +
-    '<li><strong>The rules are applied in the declared order</strong> — salts → charge → tautomer → stereochemistry — and each step records the structure before and after, whether anything changed, and how many stereocentres stood on either side. A removed component is recorded in full, so the removal can be undone on paper.</li>' +
-    '<li><strong>Checked against the proof.</strong> The exact monoisotopic mass of every record is computed by a binary built from a definition proved in Lean 4, then by an integer mirror in Python, and only then compared with RDKit.</li>' +
-    '<li><strong>📤 Output:</strong> <code>summary.json</code> for the AI agent (declared rules and toolkit, step order, standard SMILES, formula, charge, InChI, InChIKey, exact mass, step provenance, removed components, collision groups, flags, eleven limitations) and an HTML report with no external links or scripts.</li></ul><hr>' +
-    '<h2>🧱 Where it refuses, and where it computes</h2>' +
-    '<ul><li><strong>Refusal on a labelled compound.</strong> A labelled substance has <strong>the same</strong> molecular formula as the unlabelled one: RDKit prints <code>CH4</code> for <code>[13CH4]</code> as well, and PubChem gives caffeine-d9 the same formula as caffeine while the masses differ by 9.06 Da. A formula check cannot catch this in principle — so labelled compounds are refused at the input rather than &laquo;weighed carefully&raquo;. An internal standard must not pass as an analyte.</li>' +
-    '<li><strong>Refusal on a record that has no one identity.</strong> An R-group is a family of compounds, and one key for a family is false for every member of it. A repeat unit has no formula until the degree of polymerisation is declared. An element outside the pinned table has <strong>no mass here</strong> at all: hiding an unknown element among known ones is impossible in any position of the formula — that is a theorem, not a check.</li>' +
-    '<li><strong>Refusal when the catalogue contradicts itself.</strong> A formula, mass or InChIKey declared in a record is not an input to the computation but the catalogue\'s claim about itself; a disagreement with the structure beside it is a refusal that names the field. A mass is held to its own printed precision: <code>194.08</code> claims two decimals, no more.</li>' +
-    '<li><strong>A flag rather than a refusal</strong> where the record is accepted but must be read with care: a standard form that shifts when the same rules are applied again (that is not an identity); a stereocentre removed by a rule other than the stereochemistry one; a removed component comparable in size to the one kept (with equal right a second substance rather than a counter-ion); records that reach one key.</li>' +
-    '<li><strong>A key collision is not an error in itself.</strong> Whether it is appropriate depends on what the catalogue is for, and a human knows that: two enantiomers under <code>stereo = strip_all</code> are a collision that was asked for. The capsule distinguishes a duplicate that already matched as text from a collision the rules created.</li></ul><hr>' +
-    '<h2>🔁 How it is validated</h2>' +
-    '<ul><li><strong>The proof.</strong> The <code>libcheck</code> package in Lean 4 (no mathlib, <code>decide</code> rather than <code>native_decide</code>, axioms audited at build time — only <code>propext</code> and <code>Quot.sound</code>, not one <code>sorry</code>): 14 theorems about the arithmetic from a formula to a monoisotopic mass over a pinned table of 16 NIST elements. Every mass is an integer number of attodaltons (1e-18 Da) and there is no division inside the kernel at all, so no rounding happens.</li>' +
-    '<li><strong>Charge and protonation are separated by theorems.</strong> <code>[M+H]⁺</code> is heavier than the cation of the same formula by exactly one hydrogen atom, and the sign of the charge costs exactly one electron in the direction the sign indicates. A reversed sign moves choline by 1.1 mDa — inside a loose tolerance and outside the instrument\'s stated precision, which is exactly the kind of error that is invisible by eye.</li>' +
-    '<li><strong>Three layers per mass, on every run.</strong> The proved binary → an integer mirror in Python (bit-identical integers, <strong>no tolerance</strong>) → RDKit\'s <code>ExactMolWt</code>. A disagreement between the first two <strong>stops the run</strong> and prints nothing: that is a defect in our code, not a property of the substance.</li>' +
-    '<li><strong>The float tolerance is derived, not assigned.</strong> RDKit has its own element table, coarser than the pinned NIST one: carbon agrees exactly, hydrogen to 2.3e-10, phosphorus to 3.7e-7, iodine only to 1.1e-6. A single tolerance would be either too loose for a hydrocarbon or too tight for levothyroxine, which on four iodines differs by 4.4e-6 Da. So the tolerance is computed from the composition of the molecule, and the gaps are read from RDKit <strong>at run time</strong>: a stored copy would go stale and would show up as a passing check.</li>' +
-    '<li><strong>Deliberately wrong controls — 22 of them.</strong> One positive, whose InChIKeys are the <strong>published</strong> keys of caffeine, paracetamol and the choline cation; four that must be accepted with a named flag; sixteen refusals, each with its own mandatory text; and one that replaces the proved core with a binary of the right shape and the wrong number — exit 3 and not one identity. Every layer was checked by mutation: for each disabled rule, reversed electron sign, discarded refusal, dropped flag and rearranged step order the set must fail — and it does.</li>' +
-    '<li><strong>Offline image acceptance:</strong> 22 of 22 controls and 162 tests inside the image, two runs with a byte-identical <code>summary.json</code>, and separate checks of the platform\'s own invocation and of a refused input.</li>' +
-    '<li><strong>An end-to-end cloud run</strong> produced <strong>the byte-identical</strong> <code>summary.json</code> as the acceptance inside the image and an independent run on another machine with a separately built binary: the same SHA-256 in three places. It is not the numbers that agree but the whole document — step provenance and derived tolerances included. The input is a teaching example, so this confirms packaging and reproducibility, not the capsule\'s fitness for any particular catalogue.</li></ul><hr>' +
-    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00094">CAPS-2026-00094</a>') + '<hr>' +
-    '<h2>⚖️ What the capsule does not do</h2>' +
-    '<p>Identity under declared rules is <strong>not</strong> a claim about what is in the vial: not about purity, not about authenticity, not about identity in a regulatory sense. The proofs are about the <strong>exact</strong> arithmetic over the declared table of 16 elements; they do not say that RDKit built the right formula from the structure, that the normalisation rule is appropriate, or that the substance is what the label says. RDKit\'s tautomer canonicalisation <strong>removes</strong> stereochemistry — this was measured on alanine and is reported with a flag, but the rule remains what it is. Standard InChI applies <strong>its own</strong> tautomer rules, so <code>tautomer = as_declared</code> does not separate 2-pyridone from 2-hydroxypyridine into different keys: the declared rule governs the standard SMILES and the structure that is weighed, not the key. Average molecular masses are not computed at all: the masses of the most abundant isotopes are pinned, and mixing them with standard atomic weights is not allowed. Names are resolved into nothing: turning a name or a CAS number into a structure is someone else\'s decision, and its error cannot be caught downstream. The capsule has no network. Sequences, coordinates, CDS and markers are outside it — that is RefCheck. Research use only (RUO).</p><hr>' +
-    '<h2>🔬 Key sources</h2>' +
-    '<ul><li>📄 <a href="https://www.nist.gov/pbs/atomic-weights-and-isotopic-compositions-relative-atomic-masses">Atomic weights and isotopic compositions, NIST</a> — the source of the pinned table of 16 elements</li>' +
-    '<li>📄 <a href="https://www.rdkit.org/">RDKit — the cheminformatics toolkit</a> — version 2026.09.3 in this build</li>' +
-    '<li>📄 <a href="https://www.inchi-trust.org/">InChI — the IUPAC International Chemical Identifier</a> — version 1.07.3; it is the library that computes the keys</li>' +
-    '<li>📄 <a href="https://lean-lang.org/">Lean 4 — the language and proof assistant the LibCheck kernel is written in</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00094">Capsule card in the OnSiteSeq Caps registry</a></li>' +
-    '<li>📄 <a href="/instrument-emulators/">HPLC and mass spectrometer emulators</a> and <a href="/refcheck/">RefCheck, catalogue–reference consistency</a> — sibling tools in this section</li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_compound_standardize.svg" alt="Chemical structure identity and normalization" style="max-height:120px;margin-bottom:1rem"><h1>Chemical structure identity and normalization</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">RDKit and InChI under explicitly declared rules</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool normalizes chemical structures under declared RDKit and InChI rules for salts, charge, tautomers and stereochemistry. It returns a standard structure, InChIKey and exact mass.</p>' +
+    '<p>The rules travel with the results. The tool does not assess purity, sample contents or regulatory identity. Research use only (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00094">CAPS-2026-00094</a></p>';
   /* ── instrument emulators (CAPS-2026-00089, CAPS-2026-00090) ── */
   EN['/instrument-emulators/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_instrument_emulators.svg" alt="A chromatogram with two peaks above a mass spectrum with several lines" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>HPLC and Mass Spectrometer Emulators</h1>' +
-    '<p style="font-size:1.2em;color:#555">Two virtual instruments that an AI agent operates over Physical MCP while a human approves every measurement</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2><p>Before an agent is allowed near a real instrument, the working procedure has to be practised where a mistake costs nothing. The emulators behave like real instruments: they have methods, limits, system suitability tests, controls and faults. <strong>The signal is calculated, it is not a measurement:</strong> no conclusions about real substances can be drawn from the results.</p><hr>' +
-    '<h2>🔬 Two instruments, two different questions</h2><ul><li><strong>The HPLC</strong> (diode-array detector) answers how many compounds are in the vial and in what proportion. It does not know what the compound is, so it passes a swapped but pure vial.</li><li><strong>The mass spectrometer</strong> (single quadrupole, direct injection, ESI+ and ESI−) answers whether the mass agrees with the stated formula and catches a swap. It does not measure purity or tell isomers apart.</li></ul><hr>' +
-    '<h2>🧬 How the work goes</h2><ul><li><strong>Plan.</strong> The agent builds a sequence: blank, system suitability, samples, controls. Fifteen checks assess the plan before anything happens.</li><li><strong>Approval.</strong> A human reads the plan and approves it. Exactly that plan is run: a different sample or method needs a new approval.</li><li><strong>Measurement.</strong> The executor rechecks the instrument, injects the samples and stops if a control fails.</li><li><strong>📤 Output:</strong> a decision for each sample, mzML files, a hash-chained journal and a record of all MCP calls.</li></ul><p><strong>Emulator in the browser.</strong> In Cloud both instruments stand on one bench right in the browser. You assemble a batch, grant approval, watch the signal and look for a hidden fault. You can connect your own agent; approval stays with you. The emulator page is in Russian for now.</p><hr>' +
-    '<h2>🔁 How they are validated</h2><ul><li><strong>Blind run</strong> on new compounds and batch numbers: the HPLC judged 274 of 276 samples correctly, the mass spectrometer 120 of 120. The same project generates both the signal and the answers, so this tests the procedure, not accuracy on real instruments.</li><li><strong>Reproducibility:</strong> the same plan yields the same bytes.</li><li><strong>Refusals:</strong> without approval, with a wrong plan hash or on an instrument that is not ready, the capsule does not measure.</li></ul><hr>' +
-    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsules <a href="https://caps.onsiteseq.io/CAPS-2026-00089">CAPS-2026-00089</a> (HPLC) and <a href="https://caps.onsiteseq.io/CAPS-2026-00090">CAPS-2026-00090</a> (mass spectrometer), <a href="https://cloud.onsiteseq.io/tools/hplc">emulator in the browser</a>') + '<hr>' +
-    '<h2>⚖️ What the emulators do not do</h2><p>They do not replace an instrument or describe real substances: retention time and spectrum, unless given, are derived from the formula by convention. The capsule records the approver’s name but does not verify identity. Inside the capsule the protocol is driven by a scripted client, not a language model. Research and training use only (RUO).</p>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_instrument_emulators.svg" alt="HPLC and mass spectrometer emulators" style="max-height:120px;margin-bottom:1rem"><h1>HPLC and mass spectrometer emulators</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Virtual HPLC and MS instruments under Physical MCP</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>Two emulators reproduce HPLC and mass-spectrometer workflows: planning, checks, human approval, execution and an audit journal. Gradient and flow change separation; ESI mode changes the calculated spectrum.</p>' +
+    '<p>The chromatograph assesses UV purity, and the mass spectrometer checks mass against formula. The signal is calculated, not measured. Research use only (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00089">CAPS-2026-00089</a> · <a href="https://caps.onsiteseq.io/CAPS-2026-00090">CAPS-2026-00090</a></p>';
   /* ── km.reconstruct: pseudo-IPD from Kaplan–Meier curves (CAPS-2026-00083) ── */
   EN['/km-reconstruct/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_km_reconstruct.svg" alt="Two step Kaplan–Meier curves, digitized points on one of them and a row of the numbers-at-risk table" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>Pseudo-IPD from Kaplan–Meier Curves</h1>' +
-    '<p style="font-size:1.2em;color:#555">Reconstructing (time, event) data from a published curve and its risk table — checked against published values within tolerances fixed before the run</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>Indirect comparisons, MAIC, survival extrapolation and checking other people\'s conclusions often need individual patient data, while the paper only has a Kaplan–Meier curve and a numbers-at-risk table. The Guyot 2012 algorithm reconstructs pseudo-IPD from them. A digitization error, swapped arm labels or tuned tolerances silently produce a “plausible” curve. The capsule checks the reconstruction against the published numbers and releases no data until a human approves the check.</p><hr>' +
-    '<h2>🧬 How the capsule works</h2>' +
-    '<ul><li><strong>📥 Input:</strong> digitized curve points (by one or two digitizers) with an explicit (0; 1) point, the numbers-at-risk table, published values (events, medians, landmark survival, HR with CI) with their location in the paper, and a plan: arms, numbers randomized, scale, time unit and tolerances.</li>' +
-    '<li><strong>Stage 1 — check.</strong> Guyot reconstruction, Kaplan–Meier curves, medians, Cox HR (Efron ties). Checks against published values: the curve where at least max(10; 10% n) remain at risk, the risk table, events, the median as the point (m; 0.5) on the curve, landmark survival, HR. Two digitizers are compared with each other. The HTML report overlays digitized and reconstructed curves. No pseudo-IPD are released.</li>' +
-    '<li><strong>Stage 2 — lock</strong>, only on human approval bound to the check fingerprint: <code>pseudo_ipd.csv</code> (columns <code>subject_id</code>, <code>group</code>, <code>time</code>, <code>event</code>, <code>source</code>), a data dictionary marked “reconstructed”, and <code>recon_lock</code>.</li>' +
-    '<li><strong>📤 Output:</strong> <code>summary.json</code> for the AI agent, <code>fidelity.csv</code> per target, and a research-use-only (RUO) report.</li></ul>' +
-    '<p>Digitization is never fixed silently: negative time, no (0; 1) point, a rise of the curve beyond tolerance, a risk-table interval without points, or n(0) different from the number randomized stops the run. A published HR is preferred to the reconstructed one: an ITC row is released only when no HR was published.</p><hr>' +
-    '<h2>🔁 How it is validated</h2>' +
-    '<ul><li><strong>Reference implementation:</strong> pseudo-IPD identical to IPDfromKM 0.1.10 in 53 of 53 synthetic curves, HR identical to R survival (|Δ log HR| < 10⁻⁸). The only difference: a −1 event from rounding is set to zero with a flag instead of being kept silently.</li>' +
-    '<li><strong>Simulation with known truth</strong> under protocols fixed before the runs (three versions, all results kept). Version three: with 200 or more patients per arm, false blocks 0–4%, swapped arms caught in 100%, an inflated HR in 100%, a substituted median in 98–100%. With 60 per arm the gate rejects up to half of correct reconstructions, so arms below 200 carry the <code>SMALL_ARM_GATE_UNCONFIRMED</code> flag.</li>' +
-    '<li><strong>Published trial:</strong> Bonner 2006 (NEJM, cetuximab plus radiotherapy, locoregional control). The raw digitization was stopped (negative time); after three corrections recorded in advance, HR 0.717 vs the published 0.68, medians 14.8 and 25.4 months vs 14.9 and 24.4 — all targets within tolerance.</li></ul><hr>' +
-    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00083">CAPS-2026-00083</a>') + '<hr>' +
-    '<h2>⚖️ What the capsule does not do</h2>' +
-    '<p>It does not digitize images or read PDFs — a human prepares the points and the risk table. It does not extend the curve beyond the last digitized point. Pseudo-IPD are a reconstruction, not patient data: there are no covariates, so stratified or adjusted analyses are impossible. It never replaces a published HR with a reconstructed one. Research use only (RUO), not a substitute for analysing the original individual data.</p><hr>' +
-    '<h2>🔬 Key sources</h2>' +
-    '<ul><li>📄 <a href="https://doi.org/10.1186/1471-2288-12-9">Guyot P, Ades AE, Ouwens MJNM, Welton NJ. Enhanced secondary analysis of survival data: reconstructing the data from published Kaplan–Meier survival curves. BMC Med Res Methodol. 2012;12:9</a></li>' +
-    '<li>📄 <a href="https://doi.org/10.1186/s12874-021-01308-8">Liu N, Zhou Y, Lee JJ. IPDfromKM: reconstruct individual patient data from published Kaplan–Meier survival curves. BMC Med Res Methodol. 2021;21:111</a></li>' +
-    '<li>📄 <a href="https://doi.org/10.1056/NEJMoa053422">Bonner JA et al. Radiotherapy plus cetuximab for squamous-cell carcinoma of the head and neck. N Engl J Med. 2006;354:567–578</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00083">Capsule card in the OnSiteSeq Caps registry</a></li>' +
-    '<li>📄 <a href="/itc/">Meta-analysis and indirect comparisons (ITC)</a> and <a href="/rct-extract/">RCT data extraction</a> — sibling capsules in this section</li></ul>';
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_km_reconstruct.svg" alt="Pseudo-IPD from Kaplan–Meier Curves" style="max-height:120px;margin-bottom:1rem"><h1>Pseudo-IPD from Kaplan–Meier Curves</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool reconstructs pseudo-individual data from a digitized Kaplan–Meier curve and risk table using the Guyot method. It checks the curve, medians, events and HR against published values.</p>' +
+    '<p>It does not digitize images. Review and approval create a lock; ITC export depends on the selected profile. Research use only (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00083">CAPS-2026-00083</a></p>';
   /* ── POST PAGES (layout: post — title handled by i18n-post-title) ── */
 
   /* ── ABOUT ── */
@@ -5663,998 +4632,165 @@
 
   /* ── ITC 荟萃分析与间接比较 (CAPS-2026-00076) ── */
   ZH['/itc/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_itc.svg" alt="证据网络:经共同对照的间接比较" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>荟萃分析与间接比较 (ITC)</h1>' +
-    '<p style="font-size:1.2em;color:#555">基于已发表数据的证据综合,用于卫生技术评估 — 在看到合并估计之前先批准数据集</p></div><hr>' +
-    '<h2>🧭 为什么需要</h2>' +
-    '<p>新药很少与竞品进行头对头比较。医保目录和临床指南的申报材料以另一种方式构建比较:用荟萃分析合并试验,并通过共同对照(Bucher 法)或试验网络(网络荟萃分析)获得缺失的比较。弱点在于数据集:选哪些试验、哪个时间点、哪类人群。一旦结果可见,很容易对其进行调整。胶囊在合并之前固定数据集。</p><hr>' +
-    '<h2>🧬 胶囊如何工作</h2>' +
-    '<ul><li><strong>📥 输入:</strong>来自文献的试验表 — 按组(事件数、样本量、均值)或按比较(HR、OR 及置信区间)。<strong>每一行都附有其在论文中位置的引用。</strong>另有试验特征与分析计划。</li>' +
-    '<li><strong>第一阶段 — 数据检查。</strong>每行的来源、算术、同一试验出现在两篇文献中、方向颠倒的 HR、用中位数代替均值、网络连通性、按已声明效应修饰因子的传递性。不进行合并。数据集由人批准。</li>' +
-    '<li><strong>第二阶段 — 合并</strong>,仅凭已批准数据的密钥:成对荟萃分析(REML、Hartung–Knapp–Sidik–Jonkman、预测区间)、Bucher 法与网络荟萃分析(基于 t 分布的置信区间、不一致性检验、P-score)。</li>' +
-    '<li><strong>📤 输出:</strong>供 AI 智能体使用的 <code>summary.json</code> 以及仅供研究使用 (RUO) 的 HTML 报告:网络图、传递性、估计值、排序。</li></ul>' +
-    '<p>若直接与间接估计相互矛盾,胶囊不会将网络估计作为答案:而是分别展示两者并询问人。</p><hr>' +
-    '<h2>🔁 如何验证</h2>' +
-    '<ul><li><strong>原始文献:</strong>Rücker 与 Schwarzer 2015 中 Senn2013(糖尿病)和 Linde2015(抑郁症)网络的已发表估计值与 P-score — 38 项中 38 项一致。</li>' +
-    '<li><strong>独立实现:</strong>成对荟萃分析与 metafor 软件包一致,误差小于 1e-4。</li>' +
-    '<li><strong>已知真值的合成数据:</strong>12 种预埋的数据错误各自触发相应标志。在 600 个网络上,网络荟萃分析置信区间在名义 95% 下覆盖真值的比例为 94–98%:为此胶囊基于 t 分布构建区间 — 经典区间仅覆盖 90%。</li></ul><hr>' +
-    '<h2>已发表研究配置 — 0.2.0</h2>' +
-    '<p><code>souto-filho-2025-pfs</code> 和 <code>souto-filho-2025-os</code> 配置复现 Souto Filho 等人在 Blood Cancer Journal 2025;15:212 中的汇总数据网络分析。联赛表与 P-score 核对结果：<strong>PFS 15/15 在容差内；OS 12/15 在容差内，另有三项论文表格之间的差异并明确说明原因。</strong>配置使用经典置信区间以匹配论文；自定义分析仍默认使用 t 分布区间。</p>' +
-    '<p>数值复现不证明传递性，也不复现论文中的个体患者数据重建分析。已准备七个 CapsBench 场景，但尚未开展实际智能体运行。不同对照，包括混合 DPd/PVd，不会自动合并：网络不连通时不估计相应比较。</p><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    tbl(['平台', '可用状态'], [
-      ['<strong>OnSiteSeq Cockpit Edge</strong>', '🔴 不提供'],
-      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🔴 不提供'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00076">CAPS-2026-00076</a>']
-    ]) + '<hr>' +
-    '<h2>⚖️ 胶囊不做什么</h2>' +
-    '<p>不检索或筛选试验,不评估偏倚风险与证据确定性,不进行贝叶斯网络荟萃分析。胶囊展示传递性,但不证明传递性。排序不代表优越性。仅供研究使用 (RUO),不提供治疗建议。</p><hr>' +
-    '<h2>🔬 主要来源</h2>' +
-    '<ul><li>📄 <a href="https://doi.org/10.1186/s12874-015-0060-8">Rücker G, Schwarzer G. Ranking treatments in frequentist network meta-analysis works without resampling methods. BMC Med Res Methodol. 2015;15:58</a></li>' +
-    '<li>📄 <a href="https://doi.org/10.1016/s0895-4356(97)00049-8">Bucher HC et al. The results of direct and indirect treatment comparisons in meta-analysis of randomized controlled trials. J Clin Epidemiol. 1997;50(6):683–691</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00076">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
-    '<li>📄 <a href="/rwe-iptw/">与外部对照组的比较 (RWE-ATT) — 本栏目中的相邻胶囊</a></li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_itc.svg" alt="荟萃分析与间接比较 (ITC)" style="max-height:120px;margin-bottom:1rem"><h1>荟萃分析与间接比较 (ITC)</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具基于已发表汇总数据执行成对荟萃分析、Bucher 间接比较和网状荟萃分析，核对来源、重复、HR 方向、网络连通性和一致性。</p>' +
+    '<p>合并前由人批准数据集。传递性和不一致性仍是明确限制。仅供科研使用（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00076">CAPS-2026-00076</a></p>';
   /* ── 诊断试验准确性 Meta 分析 (CAPS-2026-00080) ── */
   ZH['/diagnostic-accuracy/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_diagnostic_accuracy.svg" alt="ROC 空间：各项研究、HSROC 曲线及带置信区域的汇总点" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>诊断试验准确性 Meta 分析</h1>' +
-    '<p style="font-size:1.2em;color:#555">基于多项研究 2×2 表的合并灵敏度和特异度 — 在看到任何准确性估计之前先批准分析计划</p></div><hr>' +
-    '<h2>🧭 为什么需要</h2>' +
-    '<p>是否采用某项检测以及卫生技术评估，都依赖系统评价中的合并准确性。此类评价中最常被“调整”的是阈值、纳入研究和模型：把不同阈值合并为一个点，剔除含零单元格的“不方便”研究，在预测区域显得过宽时简化模型。还有人用病例对照研究中的患病比例计算 PPV，而这一比例是由设计决定的。本胶囊在计算之前固定计划，不允许根据结果更改。</p><hr>' +
-    '<h2>🧬 胶囊如何工作</h2>' +
-    '<ul><li><strong>📥 输入：</strong>同一指标试验相对同一参考标准的各研究 2×2 表（TP、FP、FN、TN、阈值、设计、QUADAS-2 评级），定义每个单元格的数据字典，以及分析计划：统一阈值时为汇总点，阈值不同时为曲线，模型简化阶梯，带来源的患病率情景。</li>' +
-    '<li><strong>第一阶段 — 检查。</strong>输入、计划与字典；证据基础：阈值、设计、零单元格、偏倚风险。不给出准确性估计。计划和数据由人批准。</li>' +
-    '<li><strong>第二阶段 — 计算</strong>，仅凭已批准数据的密钥：Reitsma / Chu–Cole 双变量模型（lme4）、预先设定的简化阶梯、带置信区域和预测区域的汇总点或 HSROC 曲线、LR+、LR−、DOR。PPV/NPV 仅针对计划中的患病率。</li>' +
-    '<li><strong>📤 输出：</strong>供 AI 智能体使用的 <code>summary.json</code>、带 Clopper–Pearson 区间的各研究准确性，以及仅供研究使用（RUO）的 HTML 报告。</li></ul>' +
-    '<p>不同阈值绝不合并为一个点。含零单元格的研究不会被剔除。预测区域宽是一个结果，而不是更换模型的理由。若字典中 FP 和 FN 的定义颠倒，分析会在任何估计之前停止。</p><hr>' +
-    '<h2>🔁 如何验证</h2>' +
-    '<ul><li><strong>独立实现：</strong>采用自适应 Gauss–Hermite 求积的精确边际似然（Python）— 在比较前固定的方案中通过 266 项检查中的 266 项。</li>' +
-    '<li><strong>已发表的 Meta 分析：</strong>四个公开数据集（宫颈癌的淋巴管造影、MRI 和 CT；膀胱癌的端粒酶）与已发表的 GLMM 比较 — 60 项检查通过 58 项。合并 Se/Sp 与已发表值一致。两个对数似然最大值相差 0.007–0.009，容差为 0.006；容差未作更改。</li>' +
-    '<li><strong>按预先固定方案的模拟：</strong>56,000 次重复、14 种条件、4 至 20 项研究。采用 Hartung–Knapp 校正的置信区间通过 28 项检查中的 27 项（覆盖率 94.1–99.5%）。唯一未通过的是 20 项研究、高异质性下的特异度 94.1%。因此研究数不超过 20 时，区间保留 <code>SMALL_K_CI_UNDERCOVERAGE</code> 警告。使用普通 Wald 区间的第一版未达到标准（85.5–93.4%），未发布。</li></ul><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    tbl(['平台', '可用状态'], [
-      ['<strong>OnSiteSeq Cockpit Edge</strong>', '🔴 不提供'],
-      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🔴 不提供'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00080">CAPS-2026-00080</a>']
-    ]) + '<hr>' +
-    '<h2>⚖️ 胶囊不做什么</h2>' +
-    '<p>不从文献中提取 2×2 表，也不评估偏倚风险 — 这由人完成。不比较不同检测，不做 Meta 回归，不处理同一研究的多个阈值或不完美参考标准，不检验发表偏倚。绝不根据结果选择阈值、模型或纳入研究，也不代入“典型”患病率。综合分析不能纠正原始研究的偏倚。仅供研究使用（RUO），不构成使用该检测的建议，也不能替代临床判断。</p><hr>' +
-    '<h2>🔬 主要来源</h2>' +
-    '<ul><li>📄 <a href="https://doi.org/10.1016/j.jclinepi.2005.02.022">Reitsma JB et al. Bivariate analysis of sensitivity and specificity produces informative summary measures in diagnostic reviews. J Clin Epidemiol. 2005;58:982–990</a></li>' +
-    '<li>📄 <a href="https://doi.org/10.1016/j.jclinepi.2006.06.011">Chu H, Cole SR. Bivariate meta-analysis of sensitivity and specificity with sparse data: a generalized linear mixed model approach. J Clin Epidemiol. 2006;59:1331–1332</a></li>' +
-    '<li>📄 <a href="https://doi.org/10.1093/biostatistics/kxl004">Harbord RM et al. A unification of models for meta-analysis of diagnostic accuracy studies. Biostatistics. 2007;8:239–251</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00080">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
-    '<li>📄 <a href="/itc/">荟萃分析与间接比较 (ITC)</a> — 本栏目中的相邻胶囊</li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_diagnostic_accuracy.svg" alt="诊断试验准确性 Meta 分析" style="max-height:120px;margin-bottom:1rem"><h1>诊断试验准确性 Meta 分析</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具使用双变量模型合并同一诊断试验研究的 2×2 表，报告合并敏感度和特异度或 HSROC、预测区间、似然比和 DOR。</p>' +
+    '<p>估计前批准计划和数据。PPV 和 NPV 需要声明患病率。结果不能替代临床决策（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00080">CAPS-2026-00080</a></p>';
   /* ── 逐环节拆解机制主张 (CAPS-2026-00132) ── */
   ZH['/mechanism-chain/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_mechanism_chain.svg" alt="由三个节点组成的链条，其中第二环以细虚线绘制——最弱的一环决定整条链的强度；虚线弧线返回第一个节点，形成闭环" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>逐环节拆解机制主张</h1>' +
-    '<p style="font-size:1.2em;color:#555">链条的强度等于最弱一环；必要性与充分性不可比较，两者混合只能支持关联</p></div><hr>' +
-    '<h2>🧭 为什么需要它</h2>' +
-    '<p>机制主张几乎总是一条链：A 作用于 B，B 作用于 C，C 作用于 D。每一环都依赖各自强度的实验——但在转述、综述或申请书中，整条链会塌缩为一支箭头&laquo;A 导致 D&raquo;。本胶囊不让它塌缩：它逐环拆解主张，并指出承载整个结构的那一环。</p>' +
-    '<p><strong>核心规则：必要性与充分性不是同一标尺上的两个高度。</strong>证明去除原因可消除效应，与证明给予原因可产生效应，是两种不同的发现，彼此互不蕴含。因此，若 A→B 仅由敲除证明、B→C 仅由刺激证明，这条链既不支持&laquo;A 对 C 是必要的&raquo;，也不支持&laquo;A 对 C 是充分的&raquo;：无论两项实验多么无可挑剔，全链只承载<strong>关联</strong>。</p><hr>' +
-    '<h2>🧬 胶囊如何工作</h2>' +
-    '<ul><li><strong>📥 输入：</strong><code>chain.json</code>——带物种与模型的节点，带方向（<code>increases</code> 或 <code>decreases</code>）和实验清单的环节。两种模式：开放链（<code>mechanism-chain-input/1</code>，或 <code>mechanism-chain-input/2</code>——每个实验各自声明所属体系）与闭环（<code>mechanism-loop-input/1</code>）。可在同一目录放入已批准的活动方案 <code>review_plan.lock.json</code>。</li>' +
-    '<li><strong>路径须声明，不由推断得出。</strong>当一个节点引出多条关系时，机制中的一步便无法与跨越该步的主张相区分——而猜测恰好会替人回答本胶囊存在的理由所在的那个问题。</li>' +
-    '<li><strong>实验以&laquo;做了什么&raquo;与&laquo;结果如何&raquo;成对描述：</strong>去除原因且效应消失给出 <code>necessary</code>，给予原因且效应产生给出 <code>sufficient</code>，观察给出 <code>associated</code>。不匹配的组合被拒绝：&laquo;去除原因而效应出现&raquo;不是去除实验的结果。</li>' +
-    '<li><strong>📤 输出：</strong>供 AI 智能体使用的 <code>summary.json</code>（模式、链强度、方向复合、最弱环节、物种断点、标志与局限）、含每一环评定及跨链主张单独评定的 <code>links.json</code>，以及 HTML 报告。</li></ul>' +
-    '<p>两种模式都必须给出方向：由已证明步骤构成、却以抑制结尾的链条，并不支持其第一步所暗示的结论。</p><hr>' +
-    '<h2>🔁 闭环：三个问题，而非一个</h2>' +
-    '<ol><li><strong>每一环是否成立。</strong>与链条相同的评定。</li>' +
-    '<li><strong>闭环朝哪个方向叠加。</strong>由抑制步骤的<strong>奇偶性</strong>决定，而非多数：一个抑制步骤就能把整个闭环从自我强化翻转为自我限制，无论周围有多少增强步骤；两个则相互抵消。</li>' +
-    '<li><strong>它是否真的放大——这一点并不能由前两点推出。</strong>即便每一环都被双向证明、符号叠加为增强，只要环路增益小于 1，闭环仍会稳定在有限水平。这是一个定量主张，需要自己的证据：打断闭环、重建闭环，或估计增益。</li></ol>' +
-    '<p>第三种拒绝正是该模式存在的理由。全部环节已证明、符号为增强、却没有放大的证据——结论即为 <code>self_reinforcing_established: false</code>，并给出原因。</p><hr>' +
-    '<h2>🧫 同一环节，多个体系</h2>' +
-    '<p>一个环节未必由同一处的实验给出：去除可能做在人源细胞系上，而供给做在小鼠上。把两者合并，环节就拿到了格中的最高标签——这正是本胶囊要阻止的那种坍缩，只是下沉了一层：两个实验都不谈论对方的体系，合在一起也没有在任何一方确立箭头。</p>' +
-    '<p>规则分两步，第二步才是要害。<strong>体系之内</strong>取并：同一体系里的两种扰动确实从两侧显示了该环节。<strong>跨体系</strong>只有在某一个体系已经独自达到该标签时才取并；否则各体系只被允许主张它们一致的部分。</p>' +
-    '<table><thead><tr><th>输入声明了什么</th><th>环节得到什么</th></tr></thead><tbody>' +
-    '<tr><td>在人源细胞中去除，在小鼠中供给</td><td>关联，并写明原因</td></tr>' +
-    '<tr><td>两种扰动都在人源细胞中，小鼠中只有观察</td><td>最高标签：有一个体系自己达到了</td></tr>' +
-    '<tr><td>在人源细胞中去除，在小鼠中为零结果</td><td>必要性：别处的失败实验不是反驳</td></tr>' +
-    '<tr><td>根本没有声明体系</td><td>标签照给，但运行会说明这个问题从未被提出，并等待人来决定</td></tr>' +
-    '</tbody></table>' +
-    '<p>最后一行正是胶囊不愿做的事：<strong>猜测</strong>。当输入不带每个实验的体系时，它不会替使用者默默作答。闭环模式中关于放大的证据同样适用此规则：在一个生物体中打断闭环、在另一个中重建它，同样不构成一对。</p>' +
-    '<p>这一点是<strong>在真实文献上跑出来的，而不是读代码读出来的</strong>：某个环节的必要性来自人源细胞系、充分性来自小鼠，而胶囊给了它最高标签，连一个标记都没有。</p><hr>' +
-    '<h2>📜 这是否就是当初批准的那条链</h2>' +
-    '<p>若路线与可采信的证据是由已经读过文献的人选定的，逐环拆解本身并不够。因此胶囊可以把一条链约束到<strong>活动方案</strong>上——<a href="/review-plan/">review.plan</a> 在<strong>读到第一条证据之前</strong>就以哈希固定了它。把锁定文件放进同一个输入目录，胶囊便会核对眼前的正是那套构造：由该区块重算的路线指纹、主张、路线、节点及其物种、每个环节的身份及其两端、关系、方向与类型、每条证据记录是否属于其所在环节所允许的配对、在方案要求同一体系时必要性与充分性是否来自同一体系，以及合成方向是否与活动当初的预测一致。</p>' +
-    '<p><strong>任何不一致都在输入处被拒绝，而不是给结论加一条附注。</strong>不是被批准的那条链，就没有在任何方案之下被拆解过；带附注的结论读起来仍然像是在方案约束下得出的结论。没有方案时拆解照常进行，但会标记 <code>NO_APPROVED_PROTOCOL</code> 并要求由人决定。</p>' +
-    '<p><strong>这一点并不提供什么。</strong>一致性确立的是眼前就是被批准的那条链，<strong>而非其证据是何时被读到的</strong>。先读摘要、再写方案、获批后由一条一致的链加以复现——在这里同样可以通过全部核对；无论运行顺序还是锁定文件中的时间戳，都驳不倒这一点。闭环模式根本无法约束到方案上：review.plan 声明的是开放路线，不是循环。</p><hr>' +
-    '<h2>🧱 胶囊拒绝做什么</h2>' +
-    '<ul><li><strong>用两端拼出一条链。</strong>跨越节点的关系作为<strong>单独</strong>主张报告，不提升链条强度——即使它被双向证明也不例外。</li>' +
-    '<li><strong>免费跨物种。</strong>路径内部更换物种而没有明确的跨物种转移环节时，评定会停止并交由人工决定。</li>' +
-    '<li><strong>靠加强强环来修补链条。</strong>已由测试验证：把其余所有环节都提到最高，结论也不改变。</li>' +
-    '<li><strong>悄悄缩短路径。</strong>缺步、一步对应两条关系、与方向相反的关系以及路径之外的关系，均被拒绝。</li>' +
-    '<li><strong>把无人批准的链当作已按方案核对过的链。</strong>没有锁定文件时拆解照常进行，但会标记 <code>NO_APPROVED_PROTOCOL</code>：路线与可采信的证据是由组装输入的人选定的，而且可能是在读过之后。</li>' +
-    '<li><strong>把空链视为完整。</strong>格结构会为空的下确界给出最高元素；此处特意选择&laquo;未获支持&raquo;。</li></ul><hr>' +
-    '<h2>🔬 如何验证</h2>' +
-    '<ul><li><strong>代数已被证明</strong>，而非口头声明：Lean 4 的 <code>chaincore</code> 包（不依赖 mathlib，构建时审计公理，无任何 <code>sorry</code>）。环节强度构成偏序；必要性与充分性双向不可比较；二者的交恰为关联；链条不强于其任何一环；闭环的符号即抑制步骤的奇偶性。</li>' +
-    '<li><strong>引擎不把代数当作信条：</strong>它把标签交给由已证明定义编译出的二进制程序，<strong>一旦不一致便拒绝</strong>。核对是穷尽式的——长度至 3 的 156 条链、长度至 6 的 127 个闭环，以及 937 个环节——一个体系所能报告的每一组实验，以及至多四个体系的每一种组合——而非若干示例。</li>' +
-    '<li><strong>镜像内离线验收：</strong>重新核对整个上下文的 SHA-256、启动已证明的二进制、穷尽式核对以及 80 项测试全部通过且无跳过；成品镜像运行两次得到逐字节相同的 <code>summary.json</code>。方案核对的两半也在成品镜像中验证过：一致的链通过并记录方案，而同一条链去掉路线最后一步——就其自身而言内部自洽——会被拒绝。</li>' +
-    '<li><strong>云端端到端运行</strong>在验收之外单独执行，并依据 <code>summary.json</code> 核验。它检验的是合成示例，而非任何机制的科学性。</li>' +
-    '<li><strong>不存在外部数值参照，也不可能存在：</strong>没有人发表&laquo;链强度&raquo;。验证由代数的证明、引擎与已证明内核的穷尽式核对，以及故意出错的对照组成。</li></ul><hr>' +
-    av('🔴 未计划', '🔴 未计划', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00132">CAPS-2026-00132</a>') + '<hr>' +
-    '<h2>⚖️ 胶囊不做什么</h2>' +
-    '<p>结论只针对<strong>所声明的标签</strong>。实验做得好不好、标签是否诚实、分析是否正确、来源是否可信，都不在胶囊范围内：它不能替代对研究工作的专家评审。一条获得支持的链<strong>并不证明所声明的路径就是生物学实际走的路</strong>——效应可能走平行通路，而传递性复合只假定所声明的路径，并不排除其他路径。胶囊不读论文，也不从文本中抽取环节：输入包由人工整理。闭环模式只评定一个循环；跨越闭环的弦单独报告。它不给出关于治疗、剂量、疗效或安全性的结论，也不分析序列、坐标、CDS 或标记，因此不能替代 RefCheck。仅供研究使用（RUO）。</p><hr>' +
-    '<h2>🔬 主要来源</h2>' +
-    '<ul><li>📄 <a href="https://lean-lang.org/">Lean 4——编写 <code>chaincore</code> 内核所用的语言与证明助手</a></li>' +
-    '<li>📄 <a href="https://doi.org/10.1177/003591576505800503">Hill AB. The environment and disease: association or causation? Proc R Soc Med. 1965;58:295–300</a>——&laquo;关联还是因果&raquo;这一问题的经典表述</li>' +
-    '<li>📄 <a href="https://doi.org/10.1126/science.aed1271">Yang X 等. Science. 2026;394(6829)</a>——演示示例所依照的已发表主张（我们未阅读正文，标签仅作示意）</li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00132">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
-    '<li>📄 <a href="/target-evidence/">药物靶点证据矩阵</a>与<a href="/pk-nca/">非房室药代动力学分析</a>——本栏目中的相邻胶囊</li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_mechanism_chain.svg" alt="逐环节拆解机制主张" style="max-height:120px;margin-bottom:1rem"><h1>逐环节拆解机制主张</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具按环节和实验系统评估机制论断，追踪最弱环节，区分必要性与充分性，并分别评估环路方向和增强证据。</p>' +
+    '<p>断言代数不验证实验质量或真实生物学路径。仅供科研使用（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00132">CAPS-2026-00132</a></p>';
   /* ── 所声明的残基位置与已存入结构的核对 (CAPS-2026-00130) ── */
   ZH['/target-structure/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_target_structure.svg" alt="由五个残基组成的链条，下方有三行编号：聚合物编号 1-5；作者编号 -1、0、1、3、4，其中缺少 2；参考序列编号为短横线、1、2、3、4；最左侧两个残基为空心——已声明但未建模" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>所声明的残基位置与已存入结构的核对</h1>' +
-    '<p style="font-size:1.2em;color:#555">同样的原子，换一个所声明的参考序列——差异便由四处变为十处</p></div><hr>' +
-    '<h2>🧭 为什么需要它</h2>' +
-    '<p>&laquo;结构 7RPZ 中的 G12D 突变&raquo;听上去是一个可核验的主张。但<strong>残基位置并不是一个数字</strong>。一条 PDB 记录同时携带三种编号：聚合物序列中的位置、存入者自行选定的作者编号，以及他们所依附的参考序列中的位置。在真实记录中，这三者互不一致。</p>' +
-    '<p>以下两条 KRAS 记录，描述的构建几乎相同，写法却互不兼容：</p>' +
-    tbl(['', '7RPZ (KRAS G12D + MRTX-1133)', '8AZV (KRAS + BI-2865)'], [
-      ['作者编号 1', '苏氨酸', '甲硫氨酸'],
-      ['作者编号 2', '<strong>并不存在</strong>：THR 1 之后直接是 GLU 3', '苏氨酸'],
-      ['所声明的参考序列', '<code>P01116-2</code>（异构体 2B）', '<code>P01116</code>（标准型 2A）'],
-      ['有意引入的半胱氨酸替换', '标为 <code>conflict</code>', 'C118S 标为 <code>engineered mutation</code>'],
-      ['未建模部分', '标签与起始甲硫氨酸', '最后两个残基']
-    ]) +
-    '<p>由此引出的后果并不轻微。在 7RPZ 中，用&laquo;偏移量&raquo;换算出的位置会落到<strong>另一个残基</strong>上：作者编号中的空缺意味着根本不存在任何单一偏移量——这在此处是一条定理，而非一项观察。而与参考序列之间的差异数目，原来不是结构的属性，而是<strong>异构体选择</strong>的属性：</p>' +
-    tbl(['结构', '与异构体 2B (<code>P01116-2</code>) 相比', '与异构体 2A (<code>P01116-1</code>，标准型) 相比'], [
-      ['7RPZ（声明 2B）', '<strong>4</strong> 处差异', '<strong>10</strong> 处差异'],
-      ['8AZV（声明 2A）', '<strong>1</strong> 处差异', '<strong>3</strong> 处差异']
-    ]) +
-    '<p>7RPZ 多出的六处差异无人声明。它们仅因更换参考序列而出现，<strong>没有任何一个坐标发生变化</strong>。而且，靠&laquo;关键&raquo;位置的一致也无法发现这一点：异构体 2A 与 2B 在第 150 位及以前完全相同，因此第 12 位的一致，对于&laquo;是否取对了参考序列&raquo;毫无说明力。</p><hr>' +
-    '<h2>🧬 胶囊如何工作</h2>' +
-    '<ul><li><strong>📥 输入：</strong>一份 JSON 文档、一个 mmCIF 结构文件和一个 FASTA 参考序列文件。文档须声明 PDB 记录与链、<strong>带异构体后缀的</strong>参考序列登录号、两个文件的 SHA-256，并为每一条主张声明<strong>位置采用哪一种编号</strong>。未声明即拒绝，而不是猜测。</li>' +
-    '<li><strong>对应关系取自存入者，不由计算得出。</strong>胶囊读取 <code>_struct_ref</code>、<code>_struct_ref_seq</code>、<code>_struct_ref_seq_dif</code> 与 <code>_pdbx_poly_seq_scheme</code>，并仅据此构建链条。此处完全不做序列比对；存入记录未归属到任何参考位置的行会单独列出，而不是凭猜测归入某一位置。</li>' +
-    '<li><strong>四种结论，而非两种。</strong><code>SUPPORTED</code>——存入记录确认且已建模。<code>CONTRADICTED</code>——存入记录另有其说。<code>UNMODELLED</code>——残基已声明却没有坐标：7RPZ 的起始甲硫氨酸正是如此。<code>UNCOVERED</code>——在该编号体系中不存在这个位置；&laquo;未核查&raquo;与&laquo;不存在该残基&raquo;必须是两个不同的回答。</li>' +
-    '<li><strong>编号体系说明的是位置&laquo;如何书写&raquo;，而不是主张的是谁的残基。</strong>在 7RPZ 中，作者编号的第 51 位为 <code>SUPPORTED</code>，而同一位置按参考编号则为 <code>CONTRADICTED</code>。这本是同一处：构建中为丝氨酸，参考序列中为半胱氨酸。参考序列的残基以单独一列并排打印，而不是取代结论。</li>' +
-    '<li><strong>存入者关于参考序列的主张交由已证明的内核核对。</strong>它们被送往锁定版本的 <a href="/refcheck/">RefCheck</a> 0.3.1——若以异构体 2B 去询问 8AZV，<strong>记录自身的两条主张并不成立</strong>。该记录把 <code>R151G</code> 与 <code>E153D</code> 称为工程化突变，这等于断言参考序列第 151 位是 <code>ARG</code>、第 153 位是 <code>GLU</code>；而异构体 2B 在这两处恰恰是 <code>GLY</code> 与 <code>ASP</code>——正是构建中所带的残基。此处的&laquo;工程化突变&raquo;原来是异构体 2A 与 2B 之间的差异，而不是对构建所做的改动；对照 2A，同样这两条主张则成立。胶囊如实说出这一点，并<strong>不承担判定谁出了错的责任</strong>：运行返回退出码 0、状态 <code>needs_decision</code>，并逐条点名被驳回的主张。这样的参考序列调换无法靠第 12 位的一致发现——而存入者自己关于第 150 位之后各位置的主张却能发现它。</li>' +
-    '<li><strong>📤 输出：</strong>供 AI 智能体使用的 <code>summary.json</code>（每条主张的结论、存入记录的残基与参考序列的残基并排列出、差异清单、没有声明对应关系的行、与已证明内核的核对结果、标志与局限），以及自包含的 HTML 报告。</li></ul><hr>' +
-    '<h2>🧱 胶囊每次都明说的内容</h2>' +
-    '<ul><li><strong><code>STRUCTURE_IS_NOT_FUNCTION</code></strong> 出现在<strong>每一次</strong>运行中：坐标根本没有被读取，这里没有任何关于功能、结合、口袋或几何的主张。这一点由测试核查，而非口头承诺：胶囊的任何模块都不触及 <code>_atom_site</code>。</li>' +
-    '<li><strong><code>AUTHOR_NUMBERING_NOT_ONE_OFFSET</code></strong>——该记录的作者编号无法由任何单一偏移量给出。用偏移量换算出的位置会落到另一个残基上。</li>' +
-    '<li><strong><code>ACCESSION_STRING_DIFFERS_FROM_THE_DEPOSITION</code></strong>——调用方声明了一个参考序列，存入记录声明的却是另一个。胶囊不解析登录号，也不知道不带后缀的登录号指的是哪个异构体；它比较字符串，并直说这一点。</li>' +
-    '<li><strong><code>REFCHECK_MISMATCH</code></strong>——存入者关于参考序列的某条主张，对照所附序列并不成立。</li>' +
-    '<li><strong><code>UNMODELLED_RESIDUES_PRESENT</code>、<code>UNALIGNED_RESIDUES_PRESENT</code></strong>——记录中存在已声明却无坐标的残基，以及没有声明与参考序列对应关系的行。</li></ul><hr>' +
-    '<h2>🔒 究竟证明了什么</h2>' +
-    '<p>结论、差异清单以及没有声明对应关系的行数，均在 Lean 4 中得到证明——<code>StructCore</code> 内核，不依赖 mathlib，由内核通过 <code>decide</code> 判定。<strong>关于真实存入记录的全部事实只依赖 <code>propext</code></strong>：为此，整数比较与符号判断都是手工写出的，因为语言内核中的 <code>BEq Int</code> 会引入 <code>Classical.choice</code>，而一旦它出现在某条事实之下，构建即告失败。<code>native_decide</code> 由专门的检查加以禁止：它会以信任编译器取代信任内核。</p>' +
-    '<p>每次运行时，胶囊自己算出答案，再向由已证明定义编译出的二进制程序索取同一答案，并<strong>逐元素、无容差地</strong>比较。与内核不一致，或无法向其求证，都会中止运行并且一个数值也不打印：无法为自己的答案负责的报告，就不打印这个答案。</p>' +
-    '<p>四种故意写错的实现已被证明在真实记录上给出不同答案——其中包括用单一偏移量换算位置的那一种，以及以&laquo;是/否&raquo;取代四种结论的那一种。</p><hr>' +
-    '<h2>🔬 如何验证</h2>' +
-    '<ul><li><strong>验收在镜像内部离线进行：</strong>重新核对整个上下文的 SHA-256、启动已证明的二进制与锁定版本的 RefCheck、在 60 份未曾见过的文档共 567 条主张（覆盖全部四种结论）上将胶囊的算术与内核逐一核对、22 项对照以及 223 项测试全部通过且无跳过。成品镜像运行两次，得到逐字节相同的 <code>summary.json</code>。</li>' +
-    '<li><strong>对照是把拒绝摆出来，而不是承诺拒绝：</strong>七个正例、十个被拒输入（哈希不符、附上了另一个异构体、链不属于该记录、预测模型、残基 <code>X</code>、在聚合物编号下给出插入码）以及五个被破坏的内核，其中包括被藏起来的 RefCheck，和一个驳回我们自己算出的主张的内核。对照运行器本身也经过证伪：翻转一处预期，恰好得到一个 FAIL。</li>' +
-    '<li><strong>镜像在自身中找出了一个真实缺陷：</strong>首次远程构建时，镜像内部的验收被发现比仓库中的更短（两项测试被悄悄跳过，一项因缺少 <code>git</code> 而失败）——构建随即失败。从内部运行验收，正是为此。</li>' +
-    '<li><strong>四次云端端到端运行</strong>在验收之外单独执行：7RPZ 对照 2A 得到 10 处差异，7RPZ 对照 2B 得到 4 处，8AZV 对照 2B 得到一处差异并给出 <code>REFCHECK_MISMATCH</code>，而在所声明的登录号 <code>P01116-2</code> 之下附上异构体 2A 的文档在输入处即被拒绝。它们运行在真实的 PDB 记录上，但并不构成对任何人关于靶点之主张的科学验证。</li></ul><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    tbl(['平台', '可用状态'], [['<strong>OnSiteSeq Cockpit Edge</strong>', '🔴 未计划'], ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🔴 未计划'], ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00130">CAPS-2026-00130</a>']]) +
-    '<hr><h2>⚖️ 胶囊不做什么</h2>' +
-    '<p>这<strong>不是</strong>关于功能、结合、口袋、几何或&laquo;成药性&raquo;的主张：坐标并未被读取。聚合物位置与参考序列位置之间的对应关系是<strong>存入者的记载</strong>，而非比对的结果；凡存入记录未作声明之处，相关行单独列出，不归属于任何位置。差异的类别（<code>engineered mutation</code>、<code>conflict</code>、<code>expression tag</code>）是存入者的文字：仅作记录，不影响任何结论。胶囊不解析登录号，也不判定不带后缀的登录号指的是哪个异构体。<strong>哈希约束的是字节，而不是真相</strong>：PDB 档案会重新发布记录，UniProt 也会在不同版本之间更改序列。预测模型按名称拒绝，核酸、多条记录之间的比较、结构变异以及残基 <code>X</code> 亦然。当胶囊发现存入者的某条主张不成立时，它如实说出，并<strong>不承担判定谁出了错的责任</strong>。仅供研究使用（RUO），由专业人员作出决定。</p><hr>' +
-    '<h2>🔬 主要来源</h2>' +
-    '<ul><li>📄 <a href="https://www.rcsb.org/structure/7RPZ">PDB 7RPZ——KRAS G12D 与 MRTX-1133 的复合物</a>——第一条参照记录；PDB 数据采用 CC0 1.0</li>' +
-    '<li>📄 <a href="https://www.rcsb.org/structure/8AZV">PDB 8AZV——KRAS 与 BI-2865 的复合物</a>——第二条参照记录</li>' +
-    '<li>📄 <a href="https://www.uniprot.org/uniprotkb/P01116/entry">UniProt P01116 (RASK_HUMAN)</a>——异构体 2A 与 2B 在第 150 位及以前完全相同；UniProt 数据采用 CC BY 4.0</li>' +
-    '<li>📄 <a href="https://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Categories/struct_ref_seq_dif.html">PDBx/mmCIF 词典：<code>struct_ref_seq_dif</code></a>——存入者在该类别中自行给出参考序列的残基</li>' +
-    '<li>📄 <a href="/refcheck/">RefCheck——用于与参考序列核对的已证明内核</a>——序列类主张被送往的工具</li>' +
-    '<li>📄 <a href="https://lean-lang.org/">Lean 4——编写 StructCore 内核所用的语言与证明助手</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00130">OnSiteSeq Caps 注册表中的胶囊卡片</a></li></ul>';
-
-  /* ── 在所声明的约定之下运行的对接 (CAPS-2026-00134) ── */
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_target_structure.svg" alt="所声明的残基位置与已存入结构的核对" style="max-height:120px;margin-bottom:1rem"><h1>所声明的残基位置与已存入结构的核对</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具根据链、参考序列和同工型核对 PDB 记录中的声明残基，区分聚合物编号、作者编号和参考序列编号。</p>' +
+    '<p>不评估坐标、几何、功能或结合。结果仅适用于声明的位置和记录（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00130">CAPS-2026-00130</a></p>';
+  /* ── 在所声明的约定之下运行的对接 (CAPS-2026-00146) ── */
   ZH['/docking-screen/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_docking_screen.svg" alt="虚线搜索盒；盒内晶体配体与所得构象由细线相连；脒基处的两条线相互交叉——所声明的两个氮原子互换；下方是两个数字，0.377 与 1.132" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>在所声明的约定之下运行的对接</h1>' +
-    '<p style="font-size:1.2em;color:#555">同一个构象、同一个晶体、同一个阈值——却得到两个相反的结论</p></div><hr>' +
-    '<h2>🧭 为什么需要它</h2>' +
-    '<p>&laquo;重对接通过，RMSD 0.38 Å&raquo;听上去像一次测量。但对接结果里既有由坐标决定的部分，也有由<strong>看坐标之前就已定下的约定</strong>决定的部分。这样的约定有三个，没有一个写在坐标里：</p>' +
-    '<ul><li><strong>构象中的哪个原子对应晶体中的哪个原子。</strong>这是化学上的主张，而不是程序的输出：脒基的两个氮原子可以互换，哪一个被写成第二个、哪一个被写成第三个，是准备文件的人决定的；</li>' +
-    '<li><strong>恰好落在搜索盒面上的原子算不算在盒内。</strong>这个约定通常被藏在一个比较符号里；</li>' +
-    '<li><strong>两个打分在多大精度下才算不同。</strong>它决定这次运行是否只有<strong>一个</strong>最佳答案。</li></ul>' +
-    '<p>在真实运行中这意味着什么。PDB 记录 <strong>3PTB</strong> 的脒基苯，用 AutoDock Vina 1.2.7 重新对接回它自己的受体（随机种子 42、exhaustiveness 8、单核、20 Å 搜索盒）：</p>' +
-    tbl(['量', '取值'], [
-      ['偏差平方和，原子按文件所写', '11 532 822（千分之一 Å）<sup>2</sup>，即九个重原子上的 <strong>1.132 Å</strong>'],
-      ['平方和，脒基两个氮原子互换后', '1 282 236，即 <strong>0.377 Å</strong>'],
-      ['文献公认的 2.0 Å 阈值', '<strong>两种</strong>约定都通过'],
-      ['<strong>0.5 Å 阈值</strong>', '恒等对应——<strong>不通过</strong>；所声明的对称——<strong>通过</strong>'],
-      ['在所声明的 0.1 kcal/mol 精度下的最佳模式', '<strong>两个</strong>：<code>mode1</code> 与 <code>mode2</code>'],
-      ['在文件完整精度下的最佳模式', '一个：<code>mode1</code>'],
-      ['重复运行', '逐字节一致']
-    ]) +
-    '<p>第一行与第二行之间，<strong>只有「哪个原子算作哪个」不同</strong>。因此胶囊报告的不是&laquo;重对接成功&raquo;，而是<strong><code>在恒等对应之下通过</code></strong>——并在结论依赖该约定时，把约定直接写进报告标题。</p>' +
-    '<p>而这次运行<strong>拒绝</strong>指出最佳构象。模式 1 与模式 2 相差 0.002 kcal/mol，而所声明的精度是 0.1。打印 <code>mode1</code> 等于报告一个自己声明的精度根本看不见的差别。更要紧的是，在所声明精度下的不可区分性<strong>不具传递性</strong>：&minus;6.200 与 &minus;6.198 不可区分，&minus;6.198 与 &minus;6.100 不可区分，而两端却是可区分的。逐对比较的链条会给出数字中并不存在的次序，所以最佳构象由<strong>等价类</strong>给出，而不是文件的第一行。</p><hr>' +
-    '<h2>🧬 胶囊如何工作</h2>' +
-    '<ul><li><strong>📥 输入：</strong>一个目录，内含 JSON 文档及它所声明的文件——已准备好的受体与配体 PDBQT，以及受体参考序列的 FASTA。文档必须声明引擎及其版本、随机种子、exhaustiveness、模式数与线程数、打分精度、搜索盒与到盒面的余量、重对接对照所用的原子对应关系<strong>连同其化学理由</strong>、位点残基的作者编号<strong>与</strong>参考序列位置、每个文件的 SHA-256，以及不少于两次的重复运行。未声明即拒绝，而不是取默认值。</li>' +
-    '<li><strong>凡结论所依赖的数字一律以字符串传入。</strong><code>"0.377"</code> 而非 <code>0.377</code>：JSON 中的 <code>0.1</code> 并不是十分之一，以这种精度比较打分的胶囊，其答案会随相加次序而变。内部一切都按<strong>千分之一的精确整数</strong>计算；RMSD 与阈值比较时根本不开平方根：<code>&Sigma;d&sup2; &le; n&middot;t&sup2;</code> 是同一个不等式，只是整数形式。</li>' +
-    '<li><strong>胶囊不会自己去找对应关系。</strong>凑出来的对应总能得到很小的偏差；因此互换由化学家声明，必须给出理由，而恒等对应<strong>始终</strong>被加入所声明的集合——其中最好的那个不可能比它更差。</li>' +
-    '<li><strong>重复运行逐字节比较。</strong>声明了版本和种子<strong>并不等于</strong>可重复：多线程时规约次序取决于哪个线程先结束。一旦出现分歧，报告会指出第一处不同的行。</li>' +
-    '<li><strong>位点被检查两次，而这是两条不同的主张：</strong>残基的作者编号对照受体文件本身，参考序列位置由锁定版本的 <a href="/refcheck/">RefCheck</a> 0.3.1 核对。两者互不推导。</li>' +
-    '<li><strong>📤 输出：</strong>供 AI 智能体使用的 <code>summary.json</code>（构象与打分、每个所声明对应关系下的平方和、写明约定的结论、最佳模式的等价类、重复比较的记录、两次检查下的位点残基表、与已证明内核的核对，以及内核<strong>不</strong>检查之事的清单），以及一份自包含的 HTML 报告。</li></ul><hr>' +
-    '<h2>🧱 哪些情形需要人来决定</h2>' +
-    '<p>九个标记会把运行置为 <code>needs_decision</code> 状态——并且仍然是<strong>退出码 0</strong>：没有指出胜者的运行同样是结果。</p>' +
-    '<ul><li><strong><code>REDOCKING_PASSES_ONLY_UNDER_DECLARED_SYMMETRY</code></strong>——在恒等对应下对照不通过，在所声明的互换下通过。3PTB 在 0.5 Å 阈值下正是如此。</li>' +
-    '<li><strong><code>BEST_POSE_NOT_UNIQUE_AT_DECLARED_PRECISION</code></strong>——在自己所声明的精度下，最佳构象不止一个。</li>' +
-    '<li><strong><code>RUN_NOT_REPRODUCIBLE</code></strong>——重复运行逐字节出现分歧。</li>' +
-    '<li><strong><code>DECLARED_CORRESPONDENCE_COVERS_NOTHING</code></strong>——所声明的对应关系没有覆盖任何原子，即所声明的对称什么也没做。</li>' +
-    '<li><strong><code>REDOCKING_CONTROL_FAILED</code></strong>、<strong><code>SCREEN_RANKING_TIED_AT_DECLARED_PRECISION</code></strong>、<strong><code>SITE_RESIDUE_NOT_IN_RECEPTOR</code></strong>、<strong><code>SITE_RESIDUE_NAME_DIFFERS</code></strong>、<strong><code>REFCHECK_MISMATCH</code></strong>。</li></ul><hr>' +
-    '<h2>🧪 位点残基的位置是被声明的，不是算出来的</h2>' +
-    '<p>3PTB 说明了为什么作者编号与参考序列位置不能互相推导。</p>' +
-    '<ol><li><strong>两者之间的偏移量并不恒定。</strong>这条记录采用胰凝乳蛋白酶原编号；在六个位点残基上，偏移量取<strong>三个</strong>不同的值：57→63、102→107、216→217。用任何单一偏移量换算出的位置都会落到错误的残基上。</li>' +
-    '<li><strong>记录自身所声明的比对，与参考序列的现行版本相差三个位置。</strong>该记录声明 <code>_struct_ref_seq.db_align_beg = 21</code> 对应 <code>seq_align_beg = 1</code>，而成熟链 IVGG 实际起始于 P00760 的第 24 位。按所声明的偏移量，<strong>催化组氨酸落到第 60 位，而那里站着一个丝氨酸</strong>。</li></ol>' +
-    '<p>因此示例中专门有一例采用存入记录自身比对给出的位置：锁定版本的 RefCheck 推翻了<strong>全部六条</strong>，运行以<strong>退出码 0</strong>和 <code>needs_decision</code> 状态返回，而胶囊自己对同一字符串的读取则是一致的。这个区分是强制的：对文档主张的 MISMATCH 是发现；对胶囊自己读出之物的 MISMATCH 则是<strong>它自己的错误</strong>，那是退出码 3。</p><hr>' +
-    '<h2>🔒 究竟证明了什么</h2>' +
-    '<p>重对接结论、搜索盒的包含关系、未覆盖的对应关系以及最佳模式的等价类，都在 Lean 4 中得到证明——内核 <strong>DockCore</strong>，不依赖 mathlib，由 <code>decide</code> 交内核检验。<strong>36 条定理</strong>，依赖仅有 <code>propext</code> 与 <code>Quot.sound</code>，其中六条完全不依赖任何公理，没有一条依赖 <code>Classical.choice</code>。最后这一点并非空谈：语言内核自带的 <code>BEq Int</code> 会把 <code>Classical.choice</code> 带进来，所以打分比较是手写并证明等价的；而 <code>omega</code> 在六项合取的目标上也会带进它，所以关于搜索盒的证明先把合取拆开。<code>native_decide</code> 由一项单独检查禁止：它会用编译器取代内核来作为信任对象。</p>' +
-    '<p>其中还证明了<strong>没有答案不等于同意</strong>：未覆盖的原子、空的参考、空的位点以及没有构象的运行都不会给出通过。并证明了：当恒等对应在所声明的集合之中时，其中最好的那个<strong>偏差不会大于恒等对应</strong>。</p>' +
-    '<p>每次运行，胶囊自己算出答案，再把同样的输入交给由已证明定义构建的二进制程序，<strong>逐个整数、零容差</strong>地比较。不存在跳过这项核对的模式。与内核不一致，或者无法询问内核，都会中止运行，并且<strong>一个量也不打印</strong>。</p><hr>' +
-    '<h2>🔬 如何验证</h2>' +
-    '<ul><li><strong>验收在镜像内部、断网进行：</strong>重新核对整个上下文的 SHA-256，启动三个锁定的二进制程序，复现 Lean 内核用 <code>decide</code> 判定的那些整数（其中一例内核判定为<strong>否</strong>，并核对其确实返回否——一个总是点头的程序通不过这一步），从锁定的 mmCIF 与 FASTA 重新生成位点表，RefCheck 关卡，二十二项对照，四个示例<strong>全程真实运行引擎</strong>，一个被刻意篡改、内核必须抓出的平方和，以及九十七项测试且无一跳过。</li>' +
-    '<li><strong>对照是把拒绝摆出来，而不是口头承诺：</strong>十六个被拒绝的输入，以及六个显而易见的捷径，每一个都被证明<strong>在这次运行的真实数字上</strong>与定义不符——比较平方根而不是平方和、把盒面当作严格边界、把文件第一行当作最佳构象、用比较链代替等价类。</li>' +
-    '<li><strong>RefCheck 关卡锁定工具版本与构建的 SHA-256</strong>，并运行四个用例，其中包括存入记录自身的偏移量，以及<strong>两个方向上</strong>刻意错误的位移。它们在这里是有区分力的：六个位点残基在两侧的邻居各不相同。</li>' +
-    '<li><strong>有两个缺陷是被运行发现的，而不是读代码发现的。</strong>其一：PDB 行与 PDBQT 行<strong>无法</strong>凭原子类型列区分——普通 PDB 的元素符号恰好就在同一列，「喂给它一个 PDB」的对照曾经虚假通过；现在读取器要求第 71 至 76 列的部分电荷。其二：未覆盖任何原子的所声明对应关系，在内核取最优时被悄悄跳过——这意味着一个什么也没做的所声明对称将无从察觉；现在内核会按调用方自己列表中的序号指明它。</li>' +
-    '<li><strong>云端四次端到端运行</strong>与验收分开进行，由平台发起、不带任何路径参数：<code>PASS_UNDER_IDENTITY</code> 并标记最佳构象不唯一；同一构象在 0.5 Å 阈值下——<code>PASS_ONLY_UNDER_DECLARED_SYMMETRY</code>；取自存入比对的位置——<code>refcheck=MISMATCH</code>，退出码 0；搜索盒偏离位点——<strong>在引擎启动之前即被拒绝</strong>，平台将其显示为 <code>failed</code>，报告中写明理由且不含任何一个量。整数被精确复现。这是在真实 PDB 记录上的检查，而不是对任何对接结论的科学验证。</li></ul><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    tbl(['平台', '可用状态'], [['<strong>OnSiteSeq Cockpit Edge</strong>', '🔴 未计划'], ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🔴 未计划'], ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00134">CAPS-2026-00134</a>']]) +
-    '<hr><h2>⚖️ 胶囊不做什么</h2>' +
-    '<p><strong>打分不是亲和力，构象不是结合方式。</strong>胶囊只打印引擎返回的内容，对结合常数、活性，以及该化合物究竟是否结合，一概不作论断。<strong>结构的准备工作被刻意置于胶囊之外</strong>：哪些键可旋转、质子落在何处、取哪种互变异构体与何种电荷，都是准备 PDBQT 的人的主张，而这些并不写在坐标里。它不评价打分函数的优劣，不做库筛选，不做重打分，也不计算自由能——这些任务按名称拒绝，而不是近似处理。它不主张所声明的残基确实构成结合位点，也不把一条记录上的一致性外推到另一个靶点。<strong>哈希约束的是字节，而不是真相</strong>：PDB 档案会重新发布记录，UniProt 也会在不同版本之间更改序列。重复运行逐字节一致是<strong>在单线程、单机器</strong>上观察到的——这是关于该配置的证据，而不是关于引擎的普遍论断。仅供研究使用（RUO），由专业人员作出决定。</p><hr>' +
-    '<h2>🔬 主要来源</h2>' +
-    '<ul><li>📄 <a href="https://www.rcsb.org/structure/3PTB">PDB 3PTB——β-胰蛋白酶与脒基苯的复合物</a>——重对接的参照记录；PDB 数据采用 CC0 1.0</li>' +
-    '<li>📄 <a href="https://www.uniprot.org/uniprotkb/P00760/entry">UniProt P00760 (TRY1_BOVIN)</a>——参考序列；UniProt 数据采用 CC BY 4.0</li>' +
-    '<li>📄 <a href="https://doi.org/10.1021/acs.jcim.1c00203">Eberhardt J. 等. AutoDock Vina 1.2.0. <em>J Chem Inf Model</em> 2021;61:3891–3898</a>——按版本与 SHA-256 锁定的引擎</li>' +
-    '<li>📄 <a href="/refcheck/">RefCheck——用于与参考序列核对的已证明内核</a>——位置类主张被送往的工具</li>' +
-    '<li>📄 <a href="/target-structure/">OnSiteSeq target.structure</a>——邻近的胶囊：关于靶点结构本身的主张</li>' +
-    '<li>📄 <a href="https://lean-lang.org/">Lean 4——编写 DockCore 内核所用的语言与证明助手</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00134">OnSiteSeq Caps 注册表中的胶囊卡片</a></li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_docking_screen.svg" alt="在所声明的约定之下运行的对接" style="max-height:120px;margin-bottom:1rem"><h1>在所声明的约定之下运行的对接</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具在固定的已准备结构上重复运行对接，报告姿态、评分、重对接对照和声明设置下的可重复性。</p>' +
+    '<p>口袋是否为空单独检查：若受体与对照的晶体配体重叠而未加声明，运行在引擎启动前即被拒绝，并给出最短距离与接触对数。已声明的重叠（共价对接、有意保留的片段）则带标记通过。</p>' +
+    '<p>对接评分不等于亲和力，姿态也不能证明结合方式。仅供科研使用（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00146">CAPS-2026-00146</a></p>';
   /* ── 肝微粒体中已测定的母体化合物消除 (CAPS-2026-00135) ── */
   ZH['/adme-profile/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_adme_profile.svg" alt="两条几乎重合的母体消除曲线：实线为含辅因子的孵育，虚线为同一实验但不含辅因子；右下方的空心圆点是低于定量下限的记录；下方是数字 40.822" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>肝微粒体中已测定的稳定性</h1>' +
-    '<p style="font-size:1.2em;color:#555">完美的曲线、极好的拟合——而化合物在没有酶的情况下照样分解</p></div><hr>' +
-    '<h2>🧭 为什么需要它</h2>' +
-    '<p>&ldquo;半衰期 41 分钟，R&sup2; 0.9999&rdquo;听上去像是对代谢稳定性的一次测量。但 <code>t1/2</code> 这个数字本身并不说明试管里发生了什么。有三件事在任何人看曲线之前就已定下，而它们没有一件写在曲线里：</p>' +
-    '<ul><li><strong>哪些时间点进入了回归。</strong>这是分析者的决定，而已发表的工作通常并不记录它；</li>' +
-    '<li><strong>化合物在没有酶的情况下是否分解。</strong>若同一孵育没有不含辅因子的对照，母体化合物的减少并不能证明发生了代谢；</li>' +
-    '<li><strong>两次独立运行相差多少才算一致。</strong>没有所声明的倍数，两次运行永远«一致»。</li></ul>' +
-    '<p>在随附的样例包上这意味着什么。有两个案例，<strong>仅仅</strong>在不含辅因子的对照上不同，其余一模一样：</p>' +
-    '<table><thead><tr><th align="left">量</th><th align="right"><code>controlled</code></th><th align="right"><code>control_failure</code></th></tr></thead><tbody>' +
-    '<tr><td>运行 R1</td><td align="right">43.297 分钟（R&sup2; 0.99996）</td><td align="right">43.297 分钟（R&sup2; 0.99996）</td></tr>' +
-    '<tr><td>运行 R2</td><td align="right">38.489 分钟（R&sup2; 0.99997）</td><td align="right">38.489 分钟（R&sup2; 0.99997）</td></tr>' +
-    '<tr><td>几何平均</td><td align="right"><strong>40.822 分钟</strong></td><td align="right"><strong>40.822 分钟</strong></td></tr>' +
-    '<tr><td>表观 CLint</td><td align="right">0.03396 mL/min/mg</td><td align="right">0.03396 mL/min/mg</td></tr>' +
-    '<tr><td><strong>不含辅因子时的变化</strong></td><td align="right"><strong>&minus;1.78%</strong></td><td align="right"><strong>&minus;69.88%</strong></td></tr>' +
-    '<tr><td>胶囊给出的结论</td><td align="right">符合标准</td><td align="right"><code>NON_ENZYMATIC_INSTABILITY</code>，撤回判定</td></tr>' +
-    '</tbody></table>' +
-    '<p>曲线完美，拟合极好，数字一模一样——而在第二列里，它关于代谢<strong>什么也没说</strong>，因为将近七成的化合物在没有酶的情况下就消失了。胶囊会给出标记并撤回按标准作出的判定，而不是把 40.822 分钟当作结果印出来。</p>' +
-    '<p>样例包其余部分贯穿同一条逻辑：单次运行给出看似合理的 43.297 分钟，同时带上标记 <code>INSUFFICIENT_INDEPENDENT_RUNS</code>，因为一次运行关于可重复性什么也说明不了；两次运行相差 2.4 倍而所声明的阈值是 2.0，于是出现 <code>BETWEEN_RUN_DISCORDANCE</code>；而 <code>t1/2</code> 为 8.4 分钟、<code>criteria_met=false</code> 的结果以<strong>退出码 0</strong> 返回——没有达到标准，这是分析的结果。</p><hr>' +
-    '<h2>🧪 外部数据：保留分歧，而不是把它抹平</h2>' +
-    '<p>胶囊中唯一真实的已发表数据，是 Acker 等人（2013）论文表 9 的数值序列。<strong>按其全部已发表的时间点</strong>独立重做回归，得到的并不是论文印出的数字：</p>' +
-    '<table><thead><tr><th align="left">化合物</th><th align="right">按完整序列</th><th align="right">已发表</th><th align="right">完整序列的 R&sup2;</th></tr></thead><tbody>' +
-    '<tr><td>DQP-64</td><td align="right">15.78 分钟</td><td align="right">13 分钟</td><td align="right">0.98765</td></tr>' +
-    '<tr><td>DQP-26</td><td align="right">310.65 分钟</td><td align="right">&gt; 60 分钟</td><td align="right"><strong>0.24905</strong></td></tr>' +
-    '<tr><td>DQP-68</td><td align="right">49.45 分钟</td><td align="right">35 分钟</td><td align="right">0.78377</td></tr>' +
-    '</tbody></table>' +
-    '<p>这是对<strong>歧义</strong>的检验，而不是生物学验证。论文中没有重复，也没有说明哪些点进入了回归——这正是数字对不上的原因。要«抹平»这一分歧，只能靠挑选时间点，也就是靠这个胶囊要求事先声明的那个决定。而 DQP-26 的 R&sup2; 为 0.249，说明单相模型对那条序列根本不适用。</p>' +
-    '<p>这一分歧原样保留在代码库里。</p><hr>' +
-    '<h2>🧬 胶囊如何工作</h2>' +
-    '<ul><li><strong>📥 输入：</strong>一个含两个文件的目录——遵循 <code>adme-profile-plan/1</code> 模式的 <code>plan.json</code>，以及列必须恰好为 <code>compound_id,run_id,replicate,time,time_unit,value,value_unit,quantification,species,system,matrix,protocol_id,cofactor</code> 的 <code>measurements.csv</code>。两者的 SHA-256 都写入结果。</li>' +
-    '<li><strong>方案在读取结果之前就已获批。</strong>没有 <code>approved=true</code>，胶囊拒绝读取测量数据。各项标准——最小 <code>t1/2</code>、最大 CLint、最小 R&sup2;、运行间的最大倍数差异，以及不含辅因子时允许的变化——都在那里声明，而不是等数字出来之后再挑。</li>' +
-    '<li><strong>阳性对照不能同时是判定对象。</strong>同时出现在 <code>positive_controls</code> 与 <code>decision_compounds</code> 中的化合物会被拒绝：一个本身处于判定之中的对照，什么也控制不了。</li>' +
-    '<li><strong>预测值在胶囊之外。</strong><code>measurement_kind</code> 必须是 <code>measured</code>；预测值以退出码 2 被拒，并且不会被«拿来比较»地摆在测量值旁边。</li>' +
-    '<li><strong>单位只在同一量纲内换算。</strong><code>min</code>/<code>h</code> 换算为分钟，<code>nM</code>/<code>uM</code> 或 <code>ng/mL</code>/<code>ug/mL</code> 换算为所声明的单位。在同一序列中混用质量单位与摩尔单位将被拒绝：两者之间的换算需要胶囊所没有的分子量。</li>' +
-    '<li><strong>缺失仍然是缺失。</strong><code>below_lloq</code>、<code>above_uloq</code> 与 <code>missing</code> 会带着排除原因进入 <code>normalized.csv</code>；绝不会用数字去顶替它们。在 <code>censored</code> 案例中，两条这样的记录把 <code>t1/2</code> 从 40.822 挪到 40.849 分钟——两条都被逐一点名。</li>' +
-    '<li><strong>回归点不是挑出来的。</strong>凡是拥有<strong>至少两个</strong>实测重复的时间点都会被使用；零时点必需，非零时点不少于三个。其余的都带着原因进入表格，而不是悄无声息地离开计算。</li>' +
-    '<li><strong>📤 输出：</strong><code>summary.json</code>（每次运行的分析、回归点、<code>k</code>、<code>t1/2</code>、R&sup2;、CLint、各区间、不含辅因子的对照、按标准作出的判定、标记、来源、版本与哈希）、把原始值与归一化值并排给出的 <code>normalized.csv</code>，以及 <code>archive/adme-profile.html</code> 中一份自包含的报告。</li></ul><hr>' +
-    '<h2>🧱 哪些地方需要人来决定</h2>' +
-    '<p>十一个标记会把一次运行置于 <code>needs_decision</code> 状态——并且仍然是<strong>退出码 0</strong>：<code>MISSING_TIME_ZERO</code>、<code>INSUFFICIENT_NONZERO_TIMEPOINTS</code>、<code>NON_DEPLETING_CURVE</code>、<code>LOW_LOG_LINEAR_R2</code>、<code>INSUFFICIENT_INDEPENDENT_RUNS</code>、<code>INCOMPATIBLE_TIME_GRID</code>、<code>BETWEEN_RUN_DISCORDANCE</code>、<code>MISSING_NO_COFACTOR_CONTROL</code>、<code>NON_ENZYMATIC_INSTABILITY</code>、<code>NO_COFACTOR_CONTROL_NOT_ESTIMABLE</code>、<code>POSITIVE_CONTROL_OUT_OF_RANGE</code>。</p>' +
-    '<p><strong>未达到既定标准同样是退出码 0。</strong><code>criteria_met=false</code> 是分析的结果，而不是分析的失败：运行发生了，而该化合物没有达到事先为它批准的要求。</p>' +
-    '<p>单相拟合不佳是一项发现，而不是更换模型或丢弃某个点的理由。胶囊不去把模型往数据上凑。</p><hr>' +
-    '<h2>🔬 它是如何被检验的</h2>' +
-    '<ul><li><strong>用 base R 独立计算</strong>（<code>tools/r_reference.R</code>）重做 nM &rarr; uM 归一化、回归以及两个量，<strong>完全不导入胶囊的引擎</strong>。参照结果已锁定在代码库中，因此验收本身不再需要 R。</li>' +
-    '<li><strong>外部复算</strong>了 Acker 2013 的数值序列——以及上文所述、被保留下来的与论文的分歧。</li>' +
-    '<li><strong>30 项测试</strong>且无一跳过，包括阳性对照与以退出码 2 结束的刻意错误对照。</li>' +
-    '<li><strong>验收在镜像内部离线进行：</strong>30 项测试与两个参照在那里全部重做，五道科学关卡与三个被拒输入均通过，两次 <code>controlled</code> 运行在 <code>summary.json</code>、<code>normalized.csv</code> 与 HTML 上<strong>逐字节一致</strong>，而按执行器方式、使用平台挂载点的启动保留了 <code>_cockpit/</code> 与 <code>archive/</code>。</li>' +
-    '<li><strong>云端四次端到端运行</strong>，来自锁定镜像 <code>caps-2026-00135</code>：<code>controlled</code>（<code>criteria_met=true</code>，40.822469034763834 分钟）、<code>censored</code>（两条低于下限的记录均被保留）、<code>threshold_failure</code>（<code>done</code>，<code>criteria_met=false</code>），以及刻意写错的 <code>species_mismatch</code>（<strong>退出码 2</strong>，<code>invalid</code>）。全部 11 个 <code>summary</code>/<code>normalized</code>/HTML 文件与 A4H 逐字节一致。</li>' +
-    '<li><strong>RefCheck 在此不适用</strong>，而胶囊也不拿自己的检查去冒充它：输入中没有 FASTA、GFF、GenBank、CDS、坐标或序列标记——这里没有什么需要与参考序列核对。</li></ul><hr>' +
-    av('🔴 未纳入计划', '🔴 未纳入计划', '🟢 <strong>可用</strong>——胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00135">CAPS-2026-00135</a>') + '<hr>' +
-    '<h2>⚖️ 胶囊不做什么</h2>' +
-    '<p><strong>它不预测 ADME</strong>，也不把预测值与测量值相比较：预测值以退出码 2 被拒。<strong>它不在物种、系统、基质或方案之间搬运结果，也不向人类外推。</strong>它不对游离分数作校正，不做体外到体内的放大，不鉴定代谢物，对机制一言不发。它不声称置信区间：两次独立运行以几何平均合并，而结果字段里就是这么写的。它不对化合物下结论：<code>criteria_met</code> 只是与人所批准之物的比较，仅此而已。</p>' +
-    '<p>随附样例中的阳性样例包是<strong>合成的</strong>，方案本身就这样写明；胶囊中唯一真实的已发表序列是那份外部数据，而它与论文<strong>并不一致</strong>。哈希绑定的是字节，而不是真相。<code>full-analysis</code> 标记未设置：胶囊尚未在真实用户的 ADME 研究上运行过。仅供研究使用（RUO），由专业人员作决定。</p><hr>' +
-    '<h2>🔬 主要来源</h2>' +
-    '<ul><li>📄 <a href="https://doi.org/10.1021/jm400652r">Acker M. G. 等. <em>J Med Chem</em> 2013;56:6764–6781</a>——独立重算所依据的外部表 9 序列</li>' +
-    '<li>📄 <a href="https://www.ich.org/page/multidisciplinary-guidelines">ICH M3(R2)——非临床安全性研究</a>——测定微粒体稳定性的语境</li>' +
-    '<li>📄 <a href="/sar-explore/">OnSiteSeq sar.explore</a>——邻近的胶囊：在所声明约定之下阅读的活性序列</li>' +
-    '<li>📄 <a href="/compound-standardize/">OnSiteSeq compound.standardize</a>——分析之前化合物的化学身份</li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00135">OnSiteSeq Caps 注册表中的胶囊卡片</a></li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_adme_profile.svg" alt="肝微粒体中已测定的稳定性" style="max-height:120px;margin-bottom:1rem"><h1>肝微粒体中已测定的稳定性</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具根据肝微粒体中原型化合物的减少评估代谢稳定性，对独立运行分别进行对数线性拟合，估计半衰期和表观 CLint。</p>' +
+    '<p>单独检查对照和运行一致性。不进行体内或人体外推，也不鉴定代谢物（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00135">CAPS-2026-00135</a></p>';
   /* ── 已计数的结局，以及这项实验看不见的东西 (CAPS-2026-00143) ── */
   ZH['/tox-evidence/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_tox_evidence.svg" alt="按剂量排列的四根发病率柱；柱子上方有一条虚线表示检出下限，最高的一根也够不到它；该柱与虚线之间的浅色方块是本会被漏掉的部分；顶部是一个被划掉的空框——这里并不存在的总体安全性结论" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>已计数的结局，以及这项实验看不见的东西</h1>' +
-    '<p style="font-size:1.2em;color:#555">«未见差异»是关于实验设计的陈述，而不是关于这种物质的陈述</p></div><hr>' +
-    '<h2>🧭 为什么重要</h2>' +
-    '<p>«未检出与对照的差异»听起来像是关于一种物质的结果。实际上它是关于<strong>组的大小与背景发生率</strong>的陈述：在一种背景下，这项实验会把五例称为差异；在另一种背景下要四十例；而在第三种背景下，它«任何»结果都不会称为差异——包括«全部都病了»。因此本胶囊不会单独印出那个沉默的回答：判定与<strong>检出下限</strong>处在同一行。</p>' +
-    '<p>在一项真实研究上这意味着什么。NTP TR 578——银杏提取物，为期两年的灌胃研究（NIH Publication No. 13-5920），雄性 F344/N 大鼠，剂量为每日 0、100、300 与 1000 mg/kg。</p>' +
-    '<table><thead><tr><th align="left">发现</th><th align="left">按剂量的计数</th><th align="left">在所声明的 5% 下的回答</th></tr></thead><tbody>' +
-    '<tr><td>甲状腺滤泡细胞腺瘤</td><td>2/50 &middot; 1/50 &middot; 3/49 &middot; <strong>5/45</strong></td><td>不可区分，<code>p</code> = <strong>0.176405</strong></td></tr>' +
-    '<tr><td>单核细胞白血病</td><td>9/50 &middot; 12/50 &middot; <strong>22/50</strong> &middot; <strong>21/50</strong></td><td>在 300 与 1000 处为<strong>信号</strong>（<code>p</code> = 0.004445 与 0.007808）</td></tr>' +
-    '<tr><td>甲状腺 C 细胞腺瘤</td><td>10/50 &middot; 9/50 &middot; 10/49 &middot; <strong>1/45</strong></td><td>是下降；<code>p</code> = 0.999522</td></tr>' +
-    '<tr><td>皮肤皮下组织纤维肉瘤</td><td>0/50 &middot; 0/50 &middot; 0/50 &middot; <strong>3/50</strong></td><td>不可区分，<code>p</code> = 4/33 &asymp; 0.121</td></tr>' +
-    '</tbody></table>' +
-    '<p>值得细读的是第一行。最高剂量给出的是<strong>恰好</strong> 129952493/736672313，与对照不可区分。但在对照为 50 例中 2 例、组内 45 只动物的条件下，该检验要<strong>从八例起</strong>才会称之为差异：高达 <strong>15.6%</strong> 的发病率本会被漏掉。四十五分之五是 11.1%——是对照的两倍多，却仍低于这项实验所能看见的。</p>' +
-    '<p><strong>本胶囊从不给出总体安全性结论。</strong>字段 <code>overall_safety_label</code> 永远是 <code>null</code>，其旁边印着原因。运行状态只有 <code>signals_present</code>、<code>no_signal_distinguished</code> 与 <code>nothing_this_study_could_see</code>；没有一个是关于安全性的用语。</p><hr>' +
-    '<h2>🔁 对照决定判定</h2>' +
-    '<p>对同一个发现，报告在脚注中印出了<strong>历史对照</strong>：在同一溶媒的研究中为 299 例中 6 例。把它替换掉同期对照，回答就反转：</p>' +
-    '<table><thead><tr><th align="left">对照</th><th align="left">在同样这五例上的回答</th></tr></thead><tbody>' +
-    '<tr><td>同期对照，50 例中 2 例</td><td>在 5% 下不可区分（<code>p</code> = 0.176）</td></tr>' +
-    '<tr><td>历史对照，299 例中 6 例</td><td><strong>即便在 1% 下也是信号</strong>（<code>p</code> &asymp; 0.0078）</td></tr>' +
-    '</tbody></table>' +
-    '<p>历史对照来自另一批动物、另一些年份，往往还来自另一个实验室。本胶囊<strong>只把它当作背景信息</strong>接受，并印在回答旁边；把它声明为比较用的对照会以退出码 2 被拒。该次运行作为<strong>故意错误的对照</strong>随胶囊一同提供——它是被演示出来的，而不是被描述出来的。</p><hr>' +
-    '<h2>➗ 分母改变数值</h2>' +
-    '<p>同一项研究，同样的分子。NTP 报告印出的是在该部位受检的动物数；Carcinogenic Potency Database 对同样这些研究印出的却是组内全部动物数：</p>' +
-    '<table><thead><tr><th align="left">分母</th><th align="left">最高剂量</th><th align="right"><code>p</code></th></tr></thead><tbody>' +
-    '<tr><td><code>examined_at_site</code></td><td>45 例中 5 例</td><td align="right">0.176405</td></tr>' +
-    '<tr><td><code>animals_in_group</code></td><td>50 例中 5 例</td><td align="right"><strong>0.218016</strong></td></tr>' +
-    '</tbody></table>' +
-    '<p>两个数据库都很权威，其中的数字都是真实的，而算出的数值却不同。因此分母必须<strong>被声明</strong>，决不默认；没有它的文档会被拒。</p><hr>' +
-    '<h2>👁 这项实验本来看不见什么</h2>' +
-    '<table><thead><tr><th align="left">对照中的背景</th><th align="right">组内动物数</th><th align="left">从多少例起才会称为差异</th></tr></thead><tbody>' +
-    '<tr><td>50 例中 0 例</td><td align="right">50</td><td>5 例</td></tr>' +
-    '<tr><td>50 例中 2 例</td><td align="right">45</td><td>8 例（高达 <strong>15.6%</strong> 被漏掉）</td></tr>' +
-    '<tr><td>50 例中 31 例</td><td align="right">50</td><td><strong>40 例</strong>——五只里有四只</td></tr>' +
-    '<tr><td>50 例中 31 例</td><td align="right">10</td><td><strong>十只全部</strong></td></tr>' +
-    '<tr><td>50 例中 31 例</td><td align="right">6</td><td><strong>任何结果都不会</strong></td></tr>' +
-    '</tbody></table>' +
-    '<p>最后一行是一个独立的状态 <code>nothing_this_study_could_see</code>。这样一项实验的阴性结果，谈的是实验设计本身，别的什么也没谈。</p>' +
-    '<p>每个回答旁边都印着<strong>生存率的失衡</strong>，因为所声明的规则不作死亡率校正：对照组 50 只大鼠中有 38 只活到计划处死，而最高剂量组是 45 只中的 <strong>16 只</strong>；小鼠则是 50 只中的 34 只对 50 只中的 21 只。这并不是两组被同等观察的动物。与 NTP 自己的 poly-3 不一致正是由此而来，而不是任何一方算错，其 p 值就与我们的并列放在输入文档中。</p>' +
-    '<p>在数据确有所言之处，回答不会被软化：雄性小鼠的肝母细胞瘤 3/50 — 28/50 — 36/50 — 38/50 在每一组都是信号，与 NTP 的«clear evidence»一致；大鼠在 300 与 1000 mg/kg 的白血病也与它的 poly-3 一致（P = 0.004 与 0.003）。</p><hr>' +
-    '<h2>🧮 证明了什么</h2>' +
-    '<p>已证明的内核 <strong>ToxCore</strong> 写在 Lean 4 中（v4.36.0，不用 mathlib，只用 <code>decide</code>，禁用 <code>native_decide</code>）：<strong>36 条定理</strong>，其中 <strong>9 条不依赖任何公理</strong>，没有一条依赖 <code>Classical.choice</code>。发现与分组以<strong>序号而非名称</strong>标识：语言内核中的字符串相等会带进选择公理，而关于已计数动物的结论不应依赖于它。</p>' +
-    '<p>Lean 内核中没有 <code>Nat.choose</code>，朴素递归在内核里又跑不动，因此二项式系数由帕斯卡三角的逐行构造得出，并另行与教科书对接：帕斯卡法则、行的两端、行的和与范德蒙卷积，全部由 <code>decide</code> 证明。</p>' +
-    '<p>已证明的有：以整数实现的精确单侧检验；检出下限确实是<strong>下限</strong>，而不是碰巧第一个通过的数；<code>p</code> 的单调性——没有它就不许把«最小的 k»称作下限；按剂量的序列次序；发现所出现的剂量是否被从上方界定；生存率的失衡；以及«没有检查过任何个体»不是零，而«患病数多于受检数»不是一个计数。</p>' +
-    '<p>每次运行，胶囊自己算出答案，把同样的输入交给由同一批定义构建的二进制程序，并比较<strong>数值而非写法</strong>：内核把 <code>p</code> 印成未约分的整数对，胶囊印成约分后的分数，在这里比较数对就成了比较写法。没有跳过这项核对的模式。与内核不一致，或根本问不到内核，都会中止运行，并且<strong>不印出任何数值</strong>。</p><hr>' +
-    '<h2>🔬 如何验证</h2>' +
-    '<ul><li><strong>参考资料被整体锁定：</strong>报告 PDF 本身（4 336 307 字节、192 页）与由它抽取出的表格（396 行）都按 SHA-256 锁定，并且 <strong>396 个单元格中的每一个都与 NTP 自己印出的百分比核对过</strong>。每次验收都从该抽取表重新生成示例并逐字节比对：手工改过的示例会让构建失败。</li>' +
-    '<li><strong>在已发表的报告本身中发现了两处不一致</strong>，按原样保留而不加抹平：包皮腺的分母为 30，而该组印的是 31（可解释——50 只中受检 49 只）；子宫那一行印的是 27，而该组其他所有部位印的都是 37（无从解释）。另有两份 NTP 报告被抽取过，其输出被<strong>整体弃用</strong>，而不是硬改成样子。</li>' +
-    '<li><strong>验收在镜像内部离线进行：</strong>核对整个上下文的 SHA-256，启动被锁定的内核并要求它重现 Lean 内核以 <code>decide</code> 判定过的案例——其中一个被判定为<strong>否</strong>的案例（生存率恰好相差五分之四还算不上失衡）被检查必须仍然返回否，而一个被篡改的判定必须被抓出，因此一个总是点头的二进制程序通不过验收。</li>' +
-    '<li><strong>62 项对照</strong>——23 项输入拒绝、若干算术捷径（每一项都<strong>在这项研究的真实数字上</strong>被证明与定义不符）、一个被抓出的说谎内核，以及包括平台自身«不传任何路径参数»启动在内的端到端运行。另有 <strong>68 项测试</strong>，无一跳过。</li>' +
-    '<li><strong>在构建镜像之前，铺开的上下文会把自己的验收预演两遍</strong>——一次在陌生的主目录下，一次在只有 <code>python3</code> 与 <code>bash</code> 的 <code>PATH</code> 下：镜像里没有 <code>git</code>，而工具缺失不得被读作可以跳过检查的许可。</li>' +
-    '<li><strong>胶囊自己的那条提示语正是被一项检查纠正的：</strong>它原先引用的是下限<strong>例数</strong>最大的那一组，后来改成了被漏掉的<strong>比例</strong>最大的那一组——五十分之十五与四十分之十五并不是同一个比例。</li>' +
-    '<li><strong>成品镜像在无网络下运行了两次：</strong><code>summary.json</code> 逐字节一致。验收另外覆盖了沉默的实验（<strong>退出码 0</strong> 并印出全部数值，因为«没有信号被区分出来»是结果而不是失败）、三类退出码 2 的拒绝，以及<strong>被藏起来的内核</strong>（退出码 3，<code>core_not_consulted</code>，旁边不带任何数值）。</li>' +
-    '<li><strong>RefCheck 在此不适用</strong>，而胶囊也不拿自家检查去顶替它：输入中没有 FASTA、GFF、GenBank、CDS、坐标或序列标记——这里没有任何需要与参考序列核对的东西。</li></ul><hr>' +
-    av('🔴 不在计划内', '🔴 不在计划内', '🟢 <strong>可用</strong>——胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00143">CAPS-2026-00143</a>') + '<hr>' +
-    '<h2>⚖️ 胶囊不做什么</h2>' +
-    '<p><strong>这不能替代 GLP 毒理学、专家评估与法规研究。</strong>胶囊什么也不测量——它只是在所声明的规则下，把已经数过的东西重新算一遍。</p>' +
-    '<p>它不计算剂量—反应趋势：检验是两两进行的，而«序列没有下降»只是关于数字次序的观察，不是剂量依赖性的检验。它不作死亡率校正，也不作多重比较校正，并且不声称自己作过：比较次数会被印出，好让人看见硬币被抛了多少次。单侧检验抓不到发病率的下降，也不应该抓到。它对所发现的病变意味着什么一无所知——良性还是恶性、可逆还是不可逆、与受试物相关还是背景性的：它数的是动物，不是生物学。它也不把动物剂量换算成人的暴露量。</p>' +
-    '<p><strong>模型预测根本不被接受为输入。</strong>输入只有已计数的实验结局；模型给出的答案由另一个胶囊保管，决不混入这张表。</p>' +
-    '<p>来源信息是<strong>按所声明的样子</strong>照抄的：胶囊收到的是计数，不是研究文档，没有东西可以用来核对那些哈希——报告里就是这么写的，«已声明，未核对»。<strong>哈希约束的是字节，不是真相</strong>：被锁定的 PDF 只是 2026 年 12 月 16 日取得时的那个文件。胶囊尚未在用户提交的真实毒理学资料上运行过。仅供研究使用（RUO），由专业人员作决定。</p><hr>' +
-    '<h2>🔬 主要来源</h2>' +
-    '<ul><li>📄 <a href="https://ntp.niehs.nih.gov/sites/default/files/ntp/htdocs/lt_rpts/tr578_508.pdf">NTP TR 578——银杏提取物的毒理学与致癌性研究（NIH Publication No. 13-5920）</a>——被锁定的参考资料；美国政府作品</li>' +
-    '<li>📄 <a href="https://ntp.niehs.nih.gov/">美国国家毒理学项目（NTP）</a>——印出这些报告的项目，也是所声明规则所要对照的分性别、分物种结论的来源</li>' +
-    '<li>📄 <a href="https://doi.org/10.2307/2531856">Bailer A. J., Portier C. J. <em>Biometrics</em> 1988;44:417&ndash;431</a>——胶囊«不»作、也不声称作过的 poly-3 校正</li>' +
-    '<li>📄 <a href="https://doi.org/10.2307/2340521">Fisher R. A. <em>J R Stat Soc</em> 1922;85:87&ndash;94</a>——此处以整数计算的精确检验</li>' +
-    '<li>📄 <a href="https://www.nlm.nih.gov/databases/download/cpdb.html">Carcinogenic Potency Database</a>——同样这些研究，却用了«另一个»分母，这正是分母必须声明的原因</li>' +
-    '<li>📄 <a href="/adme-profile/">OnSiteSeq adme.profile</a>——邻近的胶囊：肝微粒体中已测定的稳定性</li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00143">OnSiteSeq Caps 注册表中的胶囊卡片</a></li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_tox_evidence.svg" alt="已计数的结局，以及这项实验看不见的东西" style="max-height:120px;margin-bottom:1rem"><h1>已计数的结局，以及这项实验看不见的东西</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具按剂量组分析已计数的临床前结局，包括发生率、与同期对照的精确比较，以及研究能够检出的最少病例数。</p>' +
+    '<p>生存不平衡单独报告。不生成关于安全性、危害或人体外推的总体结论（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00143">CAPS-2026-00143</a></p>';
   /* ── clinical.design.continuous：连续型结局的样本量 (CAPS-2026-00144) ── */
   ZH['/clinical-design/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_clinical_design.svg" alt="随组样本量上升的效能曲线；横贯其上的虚线是所声明的效能 0.80，两者相交之处为每组 64 例；其右侧较淡的点是按脱落校正后的 72；下方标注 64 到 72" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>连续型结局的样本量</h1>' +
-    '<p style="font-size:1.2em;color:#555">这个数字出自所作的假定，而不是出自疾病</p></div><hr>' +
-    '<h2>🧭 为什么重要</h2>' +
-    '<p>«每组需要 64 人»听起来像是疾病的属性。实际上，它是<strong>在任何人入组之前就已说出的四个数字</strong>的推论：预期效应、离散程度、显著性水平与效能。改动其中任何一个，答案都会变——而且变动并非以百分点计。</p>' +
-    '<p>下面是随附示例集中同一项计算：效应 0.5 个单位，离散 1.0，双侧 α = 0.05，效能 0.80，脱落 10%。</p>' +
-    '<table><thead><tr><th align="left">数值</th><th align="left">结果</th></tr></thead><tbody>' +
-    '<tr><td>每组最小整数 n</td><td><strong>64</strong></td></tr>' +
-    '<tr><td>合计</td><td>128</td></tr>' +
-    '<tr><td>按 10% 脱落校正后</td><td>每组 <strong>72</strong>（向<strong>上</strong>取整，绝不向下）</td></tr>' +
-    '<tr><td>n = 64 时实际达到的效能</td><td><strong>0.8014595579</strong>，而不是 0.80</td></tr>' +
-    '<tr><td>n = 63 时的效能</td><td>低于所声明的效能：64 是最小值，而不只是«合适»的值</td></tr>' +
-    '<tr><td>敏感性情景</td><td>18 个（三种效应 × 三种离散 × 两种效能）</td></tr>' +
-    '<tr><td>重复运行</td><td><strong>逐字节一致</strong></td></tr>' +
-    '</tbody></table>' +
-    '<p>关于实际效能的那一行并非吹毛求疵。所声明的效能是 <strong>0.80</strong>，实际达到的是 <strong>0.8015</strong>：整数个人无法恰好给出所要求的效能，而胶囊印出的是得到的结果，而不是所要求的。同一行也说明了脱落校正为何向上取整：64 ÷ 0.9 = 71.1，而 71 人在脱落之后剩下的不足 64 人。</p>' +
-    '<p><strong>正态近似绝不被当作答案。</strong>它只用作搜索的起点；效能本身由非中心 t 精确求出，且每一个印出的数字都<strong>独立地与 R <code>power.t.test</code> 核对</strong>。</p><hr>' +
-    '<h2>🧬 胶囊如何工作</h2>' +
-    '<ul>' +
-    '<li><strong>📥 输入：</strong>一个目录，内含一份 <code>clinical-design-plan/1</code> 模式的 <code>plan.json</code>。该文件必须声明方案版本、研究标识、<strong>人的批准</strong>（<code>approved: true</code>）、设计、效应、离散、α、效能、脱落比例、每组样本量上限以及敏感性网格。未声明即以退出码 2 拒绝，而不是取默认值。</li>' +
-    '<li><strong>输入是假定，并且被如此标注。</strong>字段 <code>measurement_kind</code> 必须为 <code>design_assumption</code>；把同样这些数字声明为<strong>测量值</strong>的文件会被拒绝。依据已经得到的结果所作的计算，是对 p 值的复述，而不是计划。</li>' +
-    '<li><strong>📤 输出：</strong>供 AI 智能体使用的 <code>summary.json</code>（基础计算、18 个敏感性情景、实际效能、脱落校正、各项假定、输入哈希，以及胶囊不做之事的清单）、<code>sensitivity.csv</code>，以及 <code>archive/</code> 下自成一体的 HTML 报告。</li>' +
-    '<li><strong>上限是科学要求，而非技术要求。</strong>若在所声明的假定之下最小 n 超出所声明的上限，胶囊<strong>不印出数字</strong>：状态 <code>not_estimable</code>、标志 <code>MAX_SAMPLE_SIZE_EXCEEDED</code>，退出码 <strong>0</strong>。计算已经完成，在这些假定之下没有答案——这是结果，不是故障。</li>' +
-    '</ul><hr>' +
-    '<h2>🚪 二分类结局属于邻近胶囊，拒绝之中会给出它的地址</h2>' +
-    '<p>本胶囊的适用范围只有<strong>一种</strong>设计：两个平行组、连续型结局、优效性。含二分类结局的文件以退出码 2 被拒，并且拒绝信息中写明<strong>邻近胶囊的名称及其代码仓库</strong>：二分类结局由 <a href="/clinical-design-binary/">clinical.design.binary</a> 计算，而生存时间两者都不计算。</p>' +
-    '<p>这并非形式。拆成两个胶囊之所以成立，恰恰在于拒绝会说明<strong>该去哪里</strong>：没有地址的«不支持»会把一次停下变成两次。因此示例中专设 <code>binary_endpoint</code> 一例，镜像内的验收会检查拒绝是否指名了邻近胶囊、其代码仓库以及生存时间的归属——<strong>并且其中没有印出任何一个数值</strong>。</p><hr>' +
-    '<h2>🔬 如何检验</h2>' +
-    '<ul>' +
-    '<li><strong>验收在镜像内、无网络条件下进行：</strong>对整个构建上下文校验 SHA-256、在 R 中独立计算、<strong>24 项测试</strong>且无一跳过（被跳过的测试不算验收——这一点另行按 junit 报告检查）。</li>' +
-    '<li><strong>独立参照是 R，而不是同一段代码的第二份副本。</strong><code>tools/r_reference.R</code> 用标准的 <code>power.t.test</code> 计算样本量与实际效能；差异超过 1e-9（效能为 2e-6）即中止验收。</li>' +
-    '<li><strong>拒绝是被演示出来的，而不是被许诺的：</strong>八个故意出错的输入（零效应、零离散、未批准的方案、脱落比例 1.0、效能 1.0、α = 0、外来模式、网格中的重复项）都必须给出<strong>退出码 2</strong> 与状态 <code>invalid</code>；第九个——二分类结局——还必须指名邻近胶囊。</li>' +
-    '<li><strong>重复运行按字节比对</strong><code>summary.json</code>、<code>sensitivity.csv</code> 与 HTML。</li>' +
-    '<li><strong>云端运行</strong>与验收分开进行，由平台发起：每组 64、合计 128、校正后 72、实际效能 0.8014595579、无标志。这是在所声明示例上对算术的检验，而不是临床验证。</li>' +
-    '<li><strong>缺陷是由运行发现的，而不是由读代码发现的。</strong>示例生成器会清空整个目录，因而<strong>抹掉了在 R 中算出的参照</strong>——验收终有一天会变成自己与自己核对。另外，失败的构建曾悄无声息地通过：<code>docker build</code> 经由管道执行而未设 <code>pipefail</code>，于是各项检查落到了带同一标签的<strong>上一个</strong>镜像上。两者均已修正；两者都只有在真实运行中才看得见。</li>' +
-    '</ul><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    '<table><thead><tr><th align="left">平台</th><th align="left">可用状态</th></tr></thead><tbody>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Edge</strong></td><td>🔴 未计划</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Desktop</strong></td><td>🔴 未计划</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Cloud</strong></td><td>🟢 <strong>可用</strong>——胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00144">CAPS-2026-00144</a></td></tr>' +
-    '</tbody></table><hr>' +
-    '<h2>⚖️ 胶囊不做什么</h2>' +
-    '<p><strong>效应、离散、脱落与效能都是假定，而不是估计</strong>，各敏感性情景既不构成分布，也不构成置信区间。胶囊不挑选结局指标，不挑选模型，不作临床结论，<strong>也不替代研究方案、伦理或监管批准</strong>。所涵盖的只有相互独立的平行组、1:1 分配与双侧 α；非劣效、等效、整群与阶梯楔形设计、重复测量与期中分析均不在适用范围内。二分类结局属于邻近胶囊，生存时间两者都不计算。RefCheck 不适用：输入中根本不接受 FASTA、GFF、GenBank、CDS、坐标或序列标记。仅供研究使用，决定由专业人员作出。</p><hr>' +
-    '<h2>🔬 主要来源</h2>' +
-    '<ul>' +
-    '<li>📄 <a href="https://database.ich.org/sites/default/files/E9_Guideline.pdf">ICH E9《临床试验的统计学原则》，第 4 阶段，1998 年 2 月 5 日</a>——设计、假定与敏感性分析</li>' +
-    '<li>📄 <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/power.t.test.html">R <code>power.t.test</code>（stats 包）</a>——每一个印出的数字都要与之核对的独立参照</li>' +
-    '<li>📄 <a href="/clinical-design-binary/">OnSiteSeq clinical.design.binary</a>——邻近胶囊：所声明公式之下的二分类结局</li>' +
-    '<li>📄 <a href="/trial-estimand/">OnSiteSeq trial.estimand</a>——邻近胶囊：所声明 ICH E9(R1) 估计目标之下的治疗效应</li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00144">OnSiteSeq Caps 登记册中的胶囊卡片</a></li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_clinical_design.svg" alt="连续型结局的样本量" style="max-height:120px;margin-bottom:1rem"><h1>连续型结局的样本量</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具使用精确非中心 t 分布，计算连续结局双臂优效研究的样本量，报告实际效能、脱落校正和敏感性分析。</p>' +
+    '<p>计算与 R power.t.test 核对。二分类和事件发生时间结局不在此配置范围内（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00144">CAPS-2026-00144</a></p>';
   /* ── clinical.design.binary：二分类结局的样本量 (CAPS-2026-00145) ── */
   ZH['/clinical-design-binary/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_clinical_design_binary.svg" alt="在同一份声明之下带有 125、128 与 131 三个数字的三根柱子，以及第四个空的、被划掉的带问号的框：没有指明公式的方案得不到数字" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>二分类结局的样本量</h1>' +
-    '<p style="font-size:1.2em;color:#555">一份声明，三种公式，三个不同的数字</p></div><hr>' +
-    '<h2>🧭 为什么重要</h2>' +
-    '<p>方案写道：«在 45% 对 65%、α = 0.05、效能 90% 之下，每组需要 128 人»。这是无法核对的——除非说明<strong>依据哪一种公式</strong>。同样这四个数字给出的是：</p>' +
-    '<table><thead><tr><th align="left">公式变体</th><th align="left">含义</th><th align="left">每组 n</th></tr></thead><tbody>' +
-    '<tr><td><code>unpooled</code></td><td>分别方差</td><td><strong>125</strong></td></tr>' +
-    '<tr><td><code>pooled</code></td><td>显著性分位数下合并、效能下分别</td><td><strong>128</strong></td></tr>' +
-    '<tr><td><code>pooled_simple</code></td><td>两个分位数下均合并</td><td><strong>131</strong></td></tr>' +
-    '</tbody></table>' +
-    '<p>在<strong>完全相同</strong>的假定之下，相差每组六个人。因此，没有指明变体的方案得到的不是数字，而是状态 <strong><code>not_determined_by_the_declaration</code></strong> 与退出码 <strong>0</strong>：计算已经完成，在这份声明之下没有答案。指明了的，则得到数字，并另有一行说明它是否与所印出的数字相符。</p>' +
-    '<p>在真实发表的计算上检验：<strong>15</strong> 项已发表的计算中有 <strong>11 项可以重现</strong>——但分别依据<strong>三种不同</strong>的公式，也就是说文献中并不存在单一的«二分类结局公式»。四项（<code>immunonutrition</code>、<code>lymbr</code>、<code>ticagrelor-end</code>、<code>uti-nudge</code>）在<strong>任何一种</strong>公式下都无法重现，这一点被原样保留，而不是调整掉。</p><hr>' +
-    '<h2>🧮 哪些以整数计算，以及为何重要</h2>' +
-    '<p>凡是答案所依赖的一切，都以<strong>精确整数</strong>计算，不用浮点：JSON 中的 <code>0.05</code> 并不是二十分之一，而样本量是一次比较的结果，末位的误差会把整数挪动一位。</p>' +
-    '<ul>' +
-    '<li><strong>分位数不是算出来的，而是取自锁定的表——而且取的是一对边界。</strong>样本量在<strong>两个</strong>边界上分别计算，只有两者一致时才说出该数字。旁边还印着：把分位数四舍五入到三位小数是否会改变它。</li>' +
-    '<li><strong>平方根要么精确可取，要么根本不取：</strong>每个变体都带有 <code>root_was_exact</code>。对上例中的 <code>pooled</code>，它<strong>并不</strong>精确——这一点被说出，而不是被隐去。</li>' +
-    '<li><strong>脱落恰按所声明两条规则中的一条处理</strong>，并且两条都会展示。在 <code>cbm-alcohol</code> 上：除法规则给出每组 151，乘法规则给出 148，而已发表的试验实际入组 <strong>150</strong>——与两者都不相符。胶囊把这一点印出来，而不是抹平。</li>' +
-    '</ul><hr>' +
-    '<h2>🔒 究竟证明了什么</h2>' +
-    '<p>在所声明的比例、分位数、分组比例与所声明公式之下，n 为最小整数这一点已在 Lean 4 中得到证明——即 <strong>DesignCore</strong> 内核：<strong>35 条事实，每一条都不依赖任何公理</strong>。内核不取平方根，也不搜索数字：它<strong>核验交给它的那个界</strong>，对每个变体回答三个问题——n 是否足够、n − 1 是否不足、n + 1 是否成了«足够但并非最小»。</p>' +
-    '<p>每次运行时，胶囊自行算出答案，再把同样的输入交给由已证明定义构建的二进制程序，并<strong>逐整数、零容差</strong>地比对。没有跳过这一核验的模式：与内核不一致，或无法询问内核，都会给出<strong>退出码 3</strong>，并且<strong>不印出任何一个数值</strong>。</p><hr>' +
-    '<h2>🚪 十五个停止点，每一个都报出自己的名字</h2>' +
-    '<p>十五种输入条件会以<strong>退出码 2</strong> 被拒，每条拒绝信息都以方括号中的自身名称开头——<code>[endpoint_out_of_profile]</code>、<code>[formula_variant_not_declared]</code>、<code>[effect_observed_in_this_trial]</code> 等等。其中有两个值得专门一读：</p>' +
-    '<ul>' +
-    '<li><strong><code>effect_observed_in_this_trial</code></strong>——声明为在<strong>本试验之中</strong>观察到的比例会被拒绝：依据已得结果算出的效能，是对 p 值的复述。</li>' +
-    '<li><strong><code>endpoint_out_of_profile</code></strong>——连续型结局会被拒绝，并<strong>附上邻近胶囊的地址</strong>：它由 <a href="/clinical-design/">clinical.design.continuous</a> 计算。没有地址的拒绝会让调用者无处可去，因此镜像内的验收检查的是地址是否在场，而不只是退出码。</li>' +
-    '</ul>' +
-    '<p>任何一次拒绝都照样写出摘要与 HTML 报告：什么都没有留下的运行无法被审查。</p><hr>' +
-    '<h2>🔬 如何检验</h2>' +
-    '<ul>' +
-    '<li><strong>验收在镜像内、无网络条件下进行：</strong>对整个构建上下文校验 SHA-256、按 SHA-256 锁定的已证明内核二进制程序、参照集中的 19 份方案、<strong>32 项测试</strong>且无一跳过。</li>' +
-    '<li><strong>重现计数在每次构建时重新算过：</strong>15 例、11 例可重现、恰好是被点名的那四例在任何公式下都不可重现，而且它们所依据的变体必须是全部三种。朝着«更好看»的计数去调整，会让验收失败。</li>' +
-    '<li><strong>未被询问的内核是一项独立对照：</strong>对着一个不存在的二进制程序运行，必须给出<strong>退出码 3</strong>、状态 <code>core_not_consulted</code>，且不含任何数值。</li>' +
-    '<li><strong>重复运行按字节比对</strong>摘要与报告。</li>' +
-    '<li><strong>云端运行</strong>与验收分开进行：各变体 125 / 128 / 131，已发表的 128 在 <code>pooled</code> 之下重现，内核在每个问题上都表示一致。</li>' +
-    '<li><strong>一处缺陷是由运行发现的，而不是由读代码发现的：</strong>对重复运行逐字节一致性的检查<strong>从未执行过</strong>——循环变量是在构建机上展开的，而那里并没有这个变量，于是该步骤在构建成功之后立刻失败。已修正；重复运行如今是真的在比对。</li>' +
-    '</ul><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    '<table><thead><tr><th align="left">平台</th><th align="left">可用状态</th></tr></thead><tbody>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Edge</strong></td><td>🔴 未计划</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Desktop</strong></td><td>🔴 未计划</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Cloud</strong></td><td>🟢 <strong>可用</strong>——胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00145">CAPS-2026-00145</a></td></tr>' +
-    '</tbody></table><hr>' +
-    '<h2>⚖️ 胶囊不做什么</h2>' +
-    '<p><strong>它根本不给出«效能足够»这样的结论</strong>——结论字段始终为空，旁边印着原因：是否足够，是关于所声明效应的临床重要性以及入组可行性的判断，而不是算术的属性。与方案中所印数字相符，只说明<strong>在某一种公式之下算术对上了</strong>：它既不确认那些假定，也不确认研究的可行性。各项比例本身不被核验——声明过不等于已确立，取自预试验的比例会系统性地夸大效应。最小可检出差值是在既定样本量下对自然界提出的要求，既不是效应的估计，也不是«事后效能»。适用范围是两个平行组中的一个二分类结局、固定样本量、优效性；非劣效、等效、整群与阶梯楔形设计不在其内。反正弦变换、连续性校正与用模拟来选定样本量都按名称拒绝：已证明的内核对它们没有最小整数的证书。连续型结局属于邻近胶囊，生存时间两者都不计算。这不是研究方案，不是统计分析计划，也不替代伦理或监管批准。仅供研究使用，决定由专业人员作出。</p><hr>' +
-    '<h2>🔬 主要来源</h2>' +
-    '<ul>' +
-    '<li>📄 <a href="https://database.ich.org/sites/default/files/E9_Guideline.pdf">ICH E9《临床试验的统计学原则》，第 4 阶段，1998 年 2 月 5 日</a>——事先计划与所声明假定的作用</li>' +
-    '<li>📄 <a href="https://lean-lang.org/">Lean 4——书写 DesignCore 内核所用的语言与证明系统</a></li>' +
-    '<li>📄 <a href="/clinical-design/">OnSiteSeq clinical.design.continuous</a>——邻近胶囊：连续型结局与精确的非中心 t</li>' +
-    '<li>📄 <a href="/trial-estimand/">OnSiteSeq trial.estimand</a>——邻近胶囊：所声明 ICH E9(R1) 估计目标之下的治疗效应</li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00145">OnSiteSeq Caps 登记册中的胶囊卡片</a></li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_clinical_design_binary.svg" alt="二分类结局的样本量" style="max-height:120px;margin-bottom:1rem"><h1>二分类结局的样本量</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具根据明确声明的公式，计算二分类结局双臂优效研究的样本量，采用整数算术，并由 DesignCore 确认最小 n。</p>' +
+    '<p>必须指定公式变体，否则不返回数值。连续和事件发生时间结局不在此配置范围内（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00145">CAPS-2026-00145</a></p>';
   /* ── 在所声明的约定之下阅读的活性序列 (CAPS-2026-00137) ── */
   ZH['/sar-explore/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_sar_explore.svg" alt="按活性排序的一排圆点；其中两个以等长的线连向上方一个空心圆点——两个同样接近的近邻；右侧是一支末端被截断的箭头，表示被删失的测量值" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>在所声明的约定之下阅读的活性序列</h1>' +
-    '<p style="font-size:1.2em;color:#555">说谎的表格，读起来比诚实的表格更干净</p></div><hr>' +
-    '<h2>🧭 为什么需要它</h2>' +
-    '<p>&ldquo;该模型预测活性比基线准 2.5 倍&rdquo;听上去像一次测量。但在一组已测活性里，既有从数字本身得出的东西，也有从<strong>在任何人看这些数字之前就已定下的约定</strong>得出的东西。这样的约定有三个，而它们没有一个写在数字里：</p>' +
-    '<ul><li><strong>两个数值相差多少倍才算不同。</strong>它决定这个序列是否只有<strong>一个</strong>顶点；</li>' +
-    '<li><strong>被删失的数值（&ldquo;&gt; 5000 nM&rdquo;）是否可以当作一个数来读。</strong>它决定究竟有多少化合物能够被评分；</li>' +
-    '<li><strong>一个化合物是否恰好有一个最近邻。</strong>数据可能一个也不给，也可能给出两个。</li></ul>' +
-    '<p>在真实序列上这意味着什么：36 个针对 <strong>EGFR T790M</strong> 的已测 IC50，锁定自 ChEMBL 37 的实验 <code>CHEMBL3882126</code>；Morgan 指纹（半径 2，2048 位），所声明的实验分辨率为两倍，按 Bemis&ndash;Murcko 骨架划分为 19 个训练化合物与 17 个测试化合物。</p>' +
-    '<table><thead><tr><th align="left">量</th><th align="left">值</th></tr></thead><tbody>' +
-    '<tr><td><strong>根本</strong>能够为模型评分的化合物</td><td><strong>36 个中的 14 个</strong></td></tr>' +
-    '<tr><td>其余为何不能</td><td>19 个属训练集，2 个被删失，1 个的最近邻不唯一</td></tr>' +
-    '<tr><td>不依赖结构的基线的平均倍数误差</td><td><strong>3.128&times;</strong>（精确分数 18,844,650,000 / 2,197）</td></tr>' +
-    '<tr><td>最近邻模型的同一量</td><td><strong>2.548&times;</strong>（214,143,750,000,000 / 441,265,253）</td></tr>' +
-    '<tr><td>模型在每个化合物上的优势</td><td>严格介于 <strong>1.227&times; 与 1.228&times;</strong> 之间</td></tr>' +
-    '<tr><td><strong>委托方所声明的实验分辨率</strong></td><td><strong>2&times;</strong></td></tr>' +
-    '<tr><td><em>跨越</em>划分的最近一对</td><td>69 位中的 63 位（<strong>&asymp; 0.913</strong>）</td></tr>' +
-    '<tr><td>在两倍分辨率下序列的顶点</td><td><strong>由 8 个化合物组成的等价类</strong></td></tr>' +
-    '</tbody></table>' +
-    '<p>这一优势比实验本身所能分辨的还要<strong>小五倍</strong>。因此胶囊报告的不是&ldquo;模型胜过基线&rdquo;，而是状态 <code>needs_decision</code> 并带上标记 <code>ADVANTAGE_BELOW_RESOLUTION</code>——并且在开方之前，就以精确分数印出这两个量。</p>' +
-    '<p>而化合物 <code>CHEMBL3904966</code>（8.0 nM）提出了一个数据无法回答的问题：它有<strong>两个同样接近的</strong>训练近邻——<code>CHEMBL3545154</code>（4.4 nM）与 <code>CHEMBL3970231</code>（1.9 nM），都是 75 位中的 59 位。而在所声明的两倍之下，这两者<strong>彼此之间是可区分的</strong>：误差 1.8&times; 对 4.2&times;。在这里，&ldquo;最近邻&rdquo;并不是数据的函数。取文件中靠前的那一个，就会按 15 个化合物作报告，并得到另一个优势——1.242&times;。</p><hr>' +
-    '<h2>🩸 把界限写成数值</h2>' +
-    '<p>序列中有两个化合物——吉非替尼与拉帕替尼，<strong>二者都是已获批药物</strong>——的测量值是 <code>&gt; 5000 nM</code>。这是区间：它们没有倍数误差。最常见的&ldquo;整理数据&rdquo;就是把它们写成 5000 nM。胶囊把这次运行一并交付，而不是用文字描述它：</p>' +
-    '<table><thead><tr><th align="left"></th><th align="left">诚实的表格</th><th align="left">界限当作数值</th></tr></thead><tbody>' +
-    '<tr><td>可评分的化合物</td><td>14</td><td>16</td></tr>' +
-    '<tr><td>基线的平均倍数误差</td><td>3.128&times;</td><td><strong>6.856&times;</strong></td></tr>' +
-    '<tr><td>模型的同一量</td><td>2.548&times;</td><td><strong>5.895&times;</strong></td></tr>' +
-    '<tr><td><strong>报告中的发现数</strong></td><td><strong>9</strong></td><td><strong>7</strong></td></tr>' +
-    '</tbody></table>' +
-    '<p>数字变差了<strong>一倍</strong>，发现却<strong>更少</strong>了：消失的恰恰是那些讲述删失的标记。说谎的表格读起来比诚实的表格更干净——这正是本胶囊最重要的结果，而它是以一次运行、而非一段文字呈现的。</p><hr>' +
-    '<h2>🧬 胶囊如何工作</h2>' +
-    '<ul><li><strong>📥 输入：</strong>一个目录，内含 JSON 文档以及它所声明的文件——CSV 格式的测量表（<code>compound_id,smiles,relation,value</code>）与 FASTA 格式的靶点参考序列。文档必须声明实验分辨率倍数、指纹工具及其版本、半径与位数、按名称列出的划分、基线与模型、每个文件的 SHA-256、靶点登录号，以及<strong>到参考编号的偏移量，并连同该偏移量为何是这个数的理由</strong>。未声明即拒绝，而不是取默认值。</li>' +
-    '<li><strong>每个活性数值都以字符串送入。</strong>是 <code>"0.7"</code> 而不是 <code>0.7</code>：JSON 中的 <code>0.1</code> 并不是十分之一，而一个在浮点数上判断&ldquo;这两个是否相差两倍&rdquo;的胶囊，其答案会随乘法顺序而变。内部一律按<strong>纳摩尔千分之一的精确整数</strong>计算，倍数比较用整数交叉相乘。</li>' +
-    '<li><strong>被删失的数值不会变成一个数。</strong>区间没有倍数误差；它既不进入中位数，也不参与模型评分，相应的化合物会带着写明的理由留在报告里，而不是从分母中悄悄消失。</li>' +
-    '<li><strong>划分由委托方声明，胶囊检查它是否成立。</strong>骨架互不相交——可跨越划分的最近一对仍然高达 0.913，也就是说<strong>存在泄漏</strong>。若改为按行划分，一个测试化合物与某个训练化合物的 Tanimoto 相似度达到 <strong>1.0（72 位中的 72 位）</strong>，而那时模型根本胜不过基线。</li>' +
-    '<li><strong>划分两侧都没有点到名的化合物，构成拒绝。</strong>把一个化合物排除在外是一项声明，而不是默认：不方便的测量正是这样悄悄离开分母的。</li>' +
-    '<li><strong>📤 输出：</strong>供 AI 代理使用的 <code>summary.json</code>（化合物的次序、顶点等价类、带等价类的近邻表、以精确分数给出的两个倍数、不可评分化合物及其理由的清单、与定义并列印出的各种捷径、与已证明内核的核对区块，以及内核<strong>未</strong>检查之事项的清单），以及一份自包含的 HTML 报告。</li></ul><hr>' +
-    '<h2>🧱 哪些地方需要人来决定</h2>' +
-    '<p>十八个标记会把一次运行置于 <code>needs_decision</code> 状态——并且仍然是<strong>退出码 0</strong>：没有指出赢家的运行，依然是一个结果。</p>' +
-    '<ul><li><strong><code>NEAREST_NEIGHBOUR_NOT_UNIQUE</code></strong>——某个测试化合物有若干个恰好同样相似的训练近邻：预测不止一个。</li>' +
-    '<li><strong><code>ADVANTAGE_BELOW_RESOLUTION</code></strong>——模型的优势达不到实验本身所能分辨的程度。<strong><code>NO_ADVANTAGE</code></strong>——根本没有胜过基线。</li>' +
-    '<li><strong><code>SPLIT_LEAKS_AT_THRESHOLD</code></strong>——被所声明的相似度判为同一事物的化合物，分处划分的两侧。</li>' +
-    '<li><strong><code>BASELINE_BETTER_ON_WHOLE_SERIES</code></strong>——在整个序列上重算的、不依赖结构的基线看起来胜过模型；两个量建立在数目不同的化合物之上，<strong>不可比较</strong>。在本序列上确实如此：2.424&times; 对 2.548&times;，而这条捷径讨好的是<strong>基线</strong>。</li>' +
-    '<li><strong><code>TOP_NOT_UNIQUE</code></strong>、<strong><code>INDISTINGUISHABILITY_NOT_TRANSITIVE</code></strong>——序列的顶点是一个等价类；沿排序后的列表逐对比较，会把 36 个化合物中的 <strong>34 个</strong>并成一个等价类，跨度从 0.7 到 54 nM，相差 77 倍。</li>' +
-    '<li><strong><code>CENSORED_IN_TEST</code></strong>、<strong><code>UNSCORABLE_TEST_COMPOUNDS</code></strong>、<strong><code>DUPLICATE_STRUCTURES</code></strong>、<strong><code>REFCHECK_MISMATCH</code></strong>、<strong><code>WRONG_NUMBERING_WOULD_BE_CONFIRMED</code></strong>。</li></ul><hr>' +
-    '<h2>🧪 突变位置是被声明的，而不是算出来的</h2>' +
-    '<p>替换 <strong>T790M</strong> 是按 UniProt P00533 前体的编号书写的，自起始甲硫氨酸起算。在成熟蛋白编号中，同一个替换是<strong>第 766 位</strong>：相差的 24 个残基就是信号肽。两种写法在文献中都有，而没有哪一种&ldquo;更正确&rdquo;。</p>' +
-    '<p>因此示例中专门有一个案例声明 <code>T766M</code> 而<strong>不声明偏移量</strong>。被锁定的 <a href="/refcheck/">RefCheck</a> 0.3.1 驳回了这一主张：所附序列的第 766 位是 <strong>M</strong>，不是 T。该次运行以<strong>退出码 0</strong> 返回，状态为 <code>needs_decision</code>，各项量一应俱全——这是关于文档的发现，而不是胶囊的故障。</p>' +
-    '<p>紧挨着它的是第二个标记，也正是这个案例存在的理由：检查第 766 位是否为<strong>突变型</strong>残基 M，反而<strong>会确认</strong>这项主张。在这里，那种人们习以为常的突变型检查会与错误的编号达成一致——所以胶囊把两者都印出来，并说明哪一个是什么。</p>' +
-    '<p>这一区分是强制性的：针对文档主张的 MISMATCH 是一项发现；针对胶囊自身读数的 MISMATCH 则是<strong>它自己的错误</strong>，那是退出码 3。</p>' +
-    '<p>实验记录本身还自相矛盾：<code>assay_type</code> = <code>B</code>（&ldquo;Binding&rdquo;）而 <code>bao_label</code> = &ldquo;cell-based format&rdquo;，但描述写的却是在重组蛋白上进行的生化 FP 实验。该矛盾被印出，而不是被消解。</p><hr>' +
-    '<h2>🔒 究竟证明了什么</h2>' +
-    '<p>化合物的次序、近邻之间的平局、中位数以及倍数误差的乘积，都已在 Lean 4 中证明——内核 <strong>SarCore</strong>，不用 mathlib，经 <code>decide</code> 由内核核验。<strong>30 条定理</strong>，只依赖 <code>propext</code>，其中 <strong>17 条完全不依赖任何公理</strong>，没有一条依赖 <code>Classical.choice</code>。最后一点并非空谈：语言内核中的字符串相等与 <code>String.toList</code> 都会把选择公理带进来——正因如此，<strong>化合物与骨架是以序号、而绝不以名称来标识的</strong>，使关于真实测量的结论不必依赖选择公理。<code>native_decide</code> 由一项单独的检查加以禁止：它会去信任编译器，而不是内核。</p>' +
-    '<p>特别地，已经证明：<strong>没有答案并不等于同意</strong>——被删失的数值、位的空并集以及空序列都不给出预测。最近邻的唯一性是等价类之外<strong>一个独立的结论</strong>。以及，在所声明分辨率下的不可区分性<strong>不具传递性</strong>，所以序列的顶点是一个等价类，而不是排序表的第一行。</p>' +
-    '<p>每一次运行，胶囊都自己算出答案，再把同样的输入交给由那些已证明定义构建的二进制程序，并<strong>逐个整数、零容差地</strong>加以比较——在主运行上这是 1310 次核对，其中包含全部 630 对。没有任何跳过核对的模式。与内核不一致，或无法询问内核，都会中止运行，并且<strong>一个</strong>量也不印。</p><hr>' +
-    '<h2>🔬 它是如何被检验的</h2>' +
-    '<ul><li><strong>验收在镜像内部离线进行：</strong>重新核对整个构建上下文的 SHA-256、启动两个被锁定的二进制程序、重现 Lean 内核经 <code>decide</code> 判定的那些整数（其中一个被判定为<strong>否定</strong>的案例必须回以否定，而一个被篡改为 999/1000 的乘积必须被抓住——一个总是点头称是的二进制程序通不过验收）、RefCheck 关卡、28 项对照、全部六个示例<strong>连同真正运行的 RDKit 从头到尾跑完</strong>，以及 36 项测试且无一跳过。</li>' +
-    '<li><strong>对照是把拒绝摆出来，而不是承诺会拒绝：</strong>十二份被驳回的文档、三张被驳回的表格，以及七条显而易见的捷径，每一条都<strong>在本序列的真实数字上</strong>被证明与定义不符——把界限当作数值、把文件第一行当作最近邻、用逐对比较的链条代替等价类、用整个序列的中位数代替训练部分的中位数。</li>' +
-    '<li><strong>RefCheck 关卡锁定工具版本与构建的 SHA-256</strong>，并运行五个案例，其中包括不带偏移量的成熟蛋白编号（预期 MISMATCH）以及<strong>两个方向上</strong>刻意写错的位移。它们在这里确实有分辨力：P00533 的第 789 与第 791 位所带残基与第 790 位不同。</li>' +
-    '<li><strong>在构建镜像之前，先对已铺开的上下文演练两遍验收</strong>——一遍换成陌生的主目录，使那种悄悄在开发者主目录里找到工具的测试在这里失败，而不是在镜像里被跳过；另一遍把 <code>PATH</code> 只留下 <code>python3</code> 与 <code>bash</code>：镜像里没有 <code>git</code>，而工具不存在不应被读作可以跳过检查的许可。第一遍演练抓到的正是这一点——验收里有一处 <code>git diff</code>，它在镜像内部永远会答&ldquo;已更改&rdquo;；现在那张表改为按 SHA-256 核对。</li>' +
-    '<li><strong>本序列的划分不得不重算。</strong>此前记下的&ldquo;19 个训练、15 个测试&rdquo;是错的：按全部 36 个化合物算是 19 与 <strong>17</strong>，因为两个被删失的药物各自带有自己的骨架。所有倍数乘积都据此重算。</li>' +
-    '<li><strong>成品镜像在无网络下运行了两次：</strong><code>summary.json</code> 逐字节一致。验收另外覆盖了平台自身的调用方式——<strong>完全不传任何路径参数</strong>（退出码 0，报告位于 <code>archive/</code>，<code>_cockpit</code> 中的文件未被覆盖）、丢失两个已测化合物的划分所引发的拒绝（在读取任何化学信息之前即退出码 2，<code>summary.json</code> 中只有 schema、版本、状态、原因与局限），以及<strong>被藏起来的内核</strong>（退出码 3，<code>core_not_consulted</code>，旁边一个量也没有）。</li></ul><hr>' +
-    av('🔴 未纳入计划', '🔴 未纳入计划', '🟢 <strong>可用</strong>——胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00137">CAPS-2026-00137</a>') + '<hr>' +
-    '<h2>⚖️ 胶囊不做什么</h2>' +
-    '<p><strong>IC50 不是亲和力，也不是体内活性。</strong>胶囊印出的是来源所印出的数字，对结合常数、对细胞上的作用、对化合物在患者体内的表现一概不作断言。它不提出新的化合物，也不解释为什么这一个比那一个更有活性。它不训练比单一最近邻更复杂的模型，不计算自由能，不看结构，也不预测 ADME 或毒性。它不检验所声明的分辨率倍数是否符合重复实验的真实离散程度：那是委托方的主张。它无法发现两个实验被并在同一个名字之下：它除了声明之外一无所有。</p>' +
-    '<p><strong>相似度是所声明指纹生成器</strong>及其半径与长度的性质，而不是分子的性质：改一下半径，同样的两个分子相似度就变了。<strong>Bemis&ndash;Murcko 骨架是一个定义，而不是真理</strong>：环上相差一个原子的两个化合物会落入不同的骨架。关于可预测性的数字是关于<strong>划分</strong>的主张，而不是关于序列的主张。<strong>哈希绑定的是字节，而不是真相</strong>：ChEMBL 会在版本之间重新发布数值，UniProt 会更改序列；此处锁定的文件，是 2026 年 12 月 16 日取得时的那个样子。此处测得的优势，是一条最近邻规则在一个实验的一组 36 个化合物上的优势：那是关于<strong>这组序列</strong>的证据，而不是关于该方法的证据。仅供研究使用（RUO），由专业人员作决定。</p><hr>' +
-    '<h2>🔬 主要来源</h2>' +
-    '<ul><li>📄 <a href="https://www.ebi.ac.uk/chembl/">ChEMBL——已测活性数据库</a>——被锁定序列的来源；数据采用 CC BY-SA 3.0</li>' +
-    '<li>📄 <a href="https://www.uniprot.org/uniprotkb/P00533/entry">UniProt P00533 (EGFR_HUMAN)</a>——靶点的参考序列；UniProt 数据采用 CC BY 4.0</li>' +
-    '<li>📄 <a href="https://doi.org/10.1021/jm9602928">Bemis G. W., Murcko M. A. The properties of known drugs. 1. Molecular frameworks. <em>J Med Chem</em> 1996;39:2887–2893</a>——划分所依据的骨架定义</li>' +
-    '<li>📄 <a href="https://doi.org/10.1021/ci100050t">Rogers D., Hahn M. Extended-connectivity fingerprints. <em>J Chem Inf Model</em> 2010;50:742–754</a>——按半径与长度锁定的 Morgan 指纹</li>' +
-    '<li>📄 <a href="https://www.rdkit.org/">RDKit——按版本与 SHA-256 锁定的指纹工具</a></li>' +
-    '<li>📄 <a href="/refcheck/">RefCheck——用于与参考序列核对的已证明内核</a>——位置类主张被送往的工具</li>' +
-    '<li>📄 <a href="/docking-screen/">OnSiteSeq docking.screen</a>——邻近的胶囊：在所声明约定之下运行的对接</li>' +
-    '<li>📄 <a href="https://lean-lang.org/">Lean 4——编写 SarCore 内核所用的语言与证明助手</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00137">OnSiteSeq Caps 注册表中的胶囊卡片</a></li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_sar_explore.svg" alt="在所声明的约定之下阅读的活性序列" style="max-height:120px;margin-bottom:1rem"><h1>在所声明的约定之下阅读的活性序列</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具分析实测活性序列，包括化合物比较、最近邻预测误差和骨架划分检查。倍数、删失和划分规则预先声明。</p>' +
+    '<p>IC50 不等于亲和力或体内活性，不生成临床结论。仅供科研使用（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00137">CAPS-2026-00137</a></p>';
   /* ── 非房室药代动力学分析 (CAPS-2026-00093) ── */
   ZH['/he-costeffect/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_he_costeffect.svg" alt="成本—效果平面：各策略为散点，折线连接非劣势策略，折线上方被划掉的灰点表示被绝对劣势排除，虚线弦上方的空心点表示被扩展劣势排除，其中一段的增量画成成本—效果台阶" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>竞争策略的成本效果</h1>' +
-    '<p style="font-size:1.2em;color:#555">周期长度、按何时的状态占比计费、半周期校正与贴现率均须声明而非推断，否则输入将被拒绝</p></div><hr>' +
-    '<h2>🧭 为什么重要</h2>' +
-    '<p>ICER 的计算<strong>总会给出一个数字</strong>。把成本按周期初而非周期末的占比计入、把贴现指数取 t 而非 t+1、把队列初始行计入、不施加半周期校正——输出的都不是拒绝，而是一个整齐、貌似合理、外观上与正确结果无从分辨的比值。</p>' +
-    '<p>这绝非格式上的吹毛求疵，在本胶囊所复现的基准上即可看清：这些约定的八种同样合理的组合，在同一个模型上给出的总成本从 44,663 英镑到 49,592 英镑（相差 11%），ICER <strong>从 6,134 到 6,640</strong>。八种之中恰好只有一种能复现已发表的数字。因此，在另一套约定下算出的比值是<strong>另一个量，而不是对本结果的近似</strong>，两者不可相互比较。胶囊要求把约定声明出来，并让它们随数字一同传递。</p>' +
-    '<p>还有第二个陷阱，它不在约定里，而在算术本身：<strong>比值会丢失增量的符号</strong>。更便宜且更有效的变动，与更昂贵且更无效的变动，可能给出<strong>同一个数字</strong>：每获得 1 生命年 5 英镑与每损失 1 生命年 5 英镑，一旦把增量相除便无从区分。这不是实现上的瑕疵，而是关于比值的已证明性质，所以在引擎内部增量以（成本，效果）成对传递、从不相除，而 <code>icer</code> 字段只在该变动确属真实权衡时才出现。</p><hr>' +
-    '<h2>🧬 胶囊如何工作</h2>' +
-    '<ul><li><strong>📥 输入：</strong>一份 JSON 文档——带成本与效用的状态、按阶段给出转移矩阵的各策略、以周期计的时间跨度，以及<strong>声明的约定</strong>：周期单位与长度、按周期初还是周期末的占比计费、半周期校正（无、仅效果、两者）、两个贴现率及其所用指数、效果指标、分析视角。支付意愿阈值可选。</li>' +
-    '<li><strong>输入层。</strong>绝不从数据中推断：未知字段、重复的 JSON 键、<code>NaN</code>、和不恰好为 1 的矩阵行、带有出路的吸收状态、未覆盖整个时间跨度的阶段——一律给出具名原因的拒绝。数字按精确小数读取；取整<strong>只在输出时发生一次</strong>。</li>' +
-    '<li><strong>只接受两种行形式。</strong>行可以是恰好求和为 1 的概率，也可以是随后归一化的非负计数。速率、比值比与含删失的计数一律<strong>按名称拒绝</strong>：它们之间的换算是人的建模决定。</li>' +
-    '<li><strong>给出前沿，而非两两比较。</strong>被绝对劣势和被扩展劣势排除的策略会被点名并按此顺序分两步剔除：被扩展劣势排除的方案<strong>可能不被任何方案绝对劣势排除</strong>，仅靠劣势筛选永远抓不到它。</li>' +
-    '<li><strong>与证明对照。</strong>每次运行都由从 Lean 4 已证明定义构建的二进制程序重算每个策略的每个周期以及整条前沿——在整数上逐位比对、<strong>不设容差</strong>——此后才用浮点计算同一数量。</li>' +
-    '<li><strong>📤 输出：</strong>供 AI 代理使用的 <code>summary.json</code>（声明的约定、贴现与未贴现的成本和效果、队列被吸收的比例、前沿、两份分列的剔除名单、带裁决与精确分数的增量、带释义的标志、11 条局限、差分核对块）以及一份 HTML 报告。</li></ul><hr>' +
-    '<h2>🧱 何时拒绝，何时计算</h2>' +
-    '<ul><li><strong>约定未声明即拒绝。</strong>未给出效果的贴现率，输入会被拒绝，而不是当作“默认为零”。替人作出惯常选择不属于胶囊的权限：半周期校正会把基准 ICER 从 6,264 挪到 6,295，可见此处的选择并非装饰性的。</li>' +
-    '<li><strong>对自相矛盾的描述予以拒绝：</strong>求和为 0.999 的矩阵行、出路不为零的吸收状态、没有效用却要 QALY、四个方案却要求与共同基线两两比较、所支持的唯一模型形式之外的形式。</li>' +
-    '<li><strong>宁可拒绝，也不替人选择。</strong>成本与效果完全相同的两个策略会被拒绝：哪一个才是“同一个”，由人决定。</li>' +
-    '<li><strong>宁可不给，也不近似。</strong>没有声明的支付意愿阈值，净效益<strong>根本不予计算</strong>，也不会以任何形式出现“可接受与否”的结论。<code>dominant</code>、<code>dominated</code> 与 <code>same_effect</code> 这三种裁决没有 <code>icer</code> 字段——不是因为难算，而是因为它在那里只会误导。</li>' +
-    '<li><strong>给标志而非拒绝</strong>：模型被接受但需谨慎阅读之处——时间跨度末队列未被完全吸收、两个贴现率不同、效果未贴现、所有存活状态的效用均为 1、吸收状态带有非零成本、方案多于两个（其算术尚无外部基准确认）。</li></ul><hr>' +
-    '<h2>🔁 如何验证</h2>' +
-    '<ul><li><strong>证明。</strong>Lean 4.36.0 的 <code>cecore</code> 包（不依赖 mathlib，用 <code>decide</code> 而非 <code>native_decide</code>，构建时审计公理，没有一处 <code>sorry</code>）：整数算术上的十四条定理。已证明：比值会丢失增量的符号；扩展劣势等价于序贯 ICER 递减；被扩展劣势排除的方案可能不被任何方案绝对劣势排除；前沿恰为非劣势方案之集；队列总量精确守恒。若公理审计出现 <code>propext</code> 与 <code>Quot.sound</code> 之外的内容，构建将<strong>失败</strong>。</li>' +
-    '<li><strong>每次运行的差分核对。</strong>已证明的 <code>ce_trace</code> 与 <code>ce_frontier</code> → 有理数上的精确镜像（整数逐位相同，<strong>不设容差</strong>）→ 浮点，其容差由问题规模<strong>推导</strong>而来，而非取作常数。一旦出现分歧便<strong>终止运行</strong>且不打印任何结果：那是代码的缺陷，而不是输入不好。</li>' +
-    '<li><strong>刻意做错的对照。</strong>六个无需本代码即可手算的阳性对照，以及八个错误对照，每一个都必须以指定的方式失败——包括被替换掉的已证明内核。</li>' +
-    '<li><strong>用变异检验核对本身。</strong>注入了五处错误：矩阵转置、去掉按占比的加权、去掉劣势判定中的严格性、翻转扩展劣势中的符号、忽略占比约定。前四处由已证明的二进制程序抓到，第五处由浮点层抓到：偏差 2,121.81，而推导出的容差为 2·10⁻⁸。</li>' +
-    '<li><strong>无网络的镜像验收：</strong>镜像内 14 个对照全部通过、67 个测试<strong>无一跳过</strong>，两次运行给出逐字节相同的 <code>summary.json</code>，并单独检验了平台自身的调用方式、含多份文档的目录以及被拒绝的输入。</li>' +
-    '<li><strong>云端端到端运行：</strong>单药 44,663.45 英镑与 7.991207 年，联合 50,602.56 英镑与 8.937389 年，ICER 6,276.92——与离线验收精确到最后一位；与已证明内核的核对在云端同样通过。该次运行的 <code>summary.json</code> 与在另一台机器上、针对分别构建的二进制程序运行同一文档的结果<strong>逐字节相同</strong>。这是对封装与可复现性的检验，而非科学验证。</li></ul><hr>' +
-    '<h2>🔎 在基准自身中发现了什么</h2>' +
-    '<p>基准是 Chancellor 1997 的 HIV 模型，经由 <code>rdecision</code> 包的 vignette 与 Briggs 的教科书流传至今。该 vignette 发表的<strong>全部十一个</strong>数值都被复现到最后一位印刷数字，半周期校正在内。</p>' +
-    '<p>与此同时，vignette 的源码中浮现出一处缺陷：A→C 的转移被除以了<strong>另一行</strong>的合计（用了 <code>nC</code> 而非 <code>nA</code>）。它在任何已发表的数字中都看不出来——两个分母保留三位小数都是 0.034，而 vignette 自己的测试以 0.01 的容差比对。vignette 把自己的 ICER 6,264 与 Briggs 印刷的 6,276 之间的差距解释为“舍入误差”；只要改正这一个分母，结果便是 <strong>6,276.9</strong>，正是教科书上的数字。</p>' +
-    '<p>胶囊以两个仅相差一行矩阵的示例钉住<strong>两个</strong>锚点：按已发表为 6,264.00，分母改正后为 6,276.92。这是有意为之：复现他人的工作与那项工作本身正确，是两种不同的主张，不可混为一谈。</p><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    '<table><thead><tr><th>平台</th><th>可用状态</th></tr></thead><tbody>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Edge</strong></td><td>🔴 不计划提供</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Desktop</strong></td><td>🔴 不计划提供</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Cloud</strong></td><td>🟢 <strong>可用</strong>——胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00097">CAPS-2026-00097</a></td></tr>' +
-    '</tbody></table><hr>' +
-    '<h2>⚖️ 胶囊不做什么</h2>' +
-    '<p>证明覆盖的是<strong>内核中选定的若干函数</strong>——劣势关系、非劣势集的提取、扩展劣势的判据、队列总量守恒——而差分核对覆盖的是实现与它们的一致性。输入解析、排序、剔除被扩展劣势排除方案的循环、贴现与半周期校正<strong>均未被证明</strong>。</p>' +
-    '<p>转移概率、成本与效用一律<strong>按声明接受</strong>：其来源、时效性以及对您所研究人群的适用性，胶囊不作核查；把不同人群的效用与成本混用也无从发现——它们进入输入文档时已经是数字。胶囊<strong>不</strong>选择支付意愿阈值，<strong>不</strong>就报销、定价与目录准入作出判断。0.1.0 版没有概率敏感性分析、没有围绕 ICER 的置信区间、也没有可接受性曲线：模型是确定性的。不执行超出时间跨度的外推。多于两个方案的算术未经带已发表数字的外部基准确认：未能找到这样的基准。效用同样未经外部基准确认：在可得的基准中，所有存活状态的效用均为 1。仅供研究使用（RUO）。</p><hr>' +
-    '<h2>🔬 主要来源</h2>' +
-    '<ul><li>📄 Chancellor JV, Hill AM, Sacristán JA, Dewilde S, Fleurette F. Modelling the cost effectiveness of lamivudine/zidovudine combination therapy in HIV infection. <em>PharmacoEconomics</em> 1997;12(1):54–66——原始模型</li>' +
-    '<li>📄 Briggs A, Sculpher M, Claxton K. <em>Decision Modelling for Health Economic Evaluation</em>. Oxford University Press, 2006, 习题 2.5——印刷数字 6,276</li>' +
-    '<li>📄 <a href="https://cran.r-project.org/package=rdecision">CRAN 上的 rdecision 包</a>——含十一个已发表数值的 vignette，以及 A→C 分母中的缺陷</li>' +
-    '<li>📄 <a href="https://cran.r-project.org/package=heemod">CRAN 上的 heemod 包</a>——同一模型的第二个开源实现</li>' +
-    '<li>📄 <a href="https://lean-lang.org/">Lean 4——书写 CECore 内核所用的语言与证明系统</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00097">胶囊在 OnSiteSeq Caps 注册表中的条目</a></li>' +
-    '<li>📄 <a href="/itc/">荟萃分析与间接比较</a>——本栏目中的相邻胶囊</li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_he_costeffect.svg" alt="竞争策略的成本效果" style="max-height:120px;margin-bottom:1rem"><h1>竞争策略的成本效果</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>马尔可夫队列模型按声明的周期、贴现和半周期校正比较策略成本与效果，排除被支配策略并报告增量结果和 ICER。</p>' +
+    '<p>所有模型约定均在输入中声明。经济结果不能替代临床或监管决策。仅供科研使用（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00097">CAPS-2026-00097</a></p>';
   ZH['/pk-nca/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_pk_nca.svg" alt="单次口服给药后的浓度-时间曲线，曲线下面积被切分为梯形，峰值以圆点标出，末端区段由声明的窗口框住并带有拟合直线" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>非房室药代动力学分析</h1>' +
-    '<p style="font-size:1.2em;color:#555">单位、低于定量下限值的处理规则以及末端窗口的选择规则均须声明，而非由数据推断；否则输入被拒绝</p></div><hr>' +
-    '<h2>🧭 为什么需要它</h2>' +
-    '<p>非房室分析<strong>总会给出一个数字</strong>。采样顺序颠倒、丢掉给药前的点、把&laquo;低于定量下限&raquo;悄悄替换为零、取错末端窗口——输出的不是拒绝，而是一个整齐可信、外观与正确结果无异的 AUC。</p>' +
-    '<p>这不是表述上的挑剔：已发表的非房室分析表只能在产生它的那条规则下复现。Phoenix WinNonlin 先取连续下降的点集，再选校正 R² 最优者；PKNCA 与 Pumas 的顺序相反。因此，用不同规则算出的 lambda_z、半衰期、AUCinf、清除率或分布容积相互比较是<strong>无效的，而不是近似的</strong>。本胶囊要求把规则声明出来，并让规则与数字一同输出。</p><hr>' +
-    '<h2>🧬 胶囊如何工作</h2>' +
-    '<ul><li><strong>📥 输入：</strong>一个 JSON 文档——给药途径、基质、分析物角色、时间与浓度单位、剂量（mg/kg 需声明体重）、低于定量下限值的处理规则、末端窗口规则，以及每位受试者的时间-浓度数据对。</li>' +
-    '<li><strong>输入层。</strong>不从数据推断任何内容：未知字段、重复的 JSON 键、重复的采样时间、超出声明列表的取值——均以明确原因拒绝。时间<strong>不做换算</strong>；浓度精确折算为 mg/L（所有因子均为十的幂）。</li>' +
-    '<li><strong>精确整数。</strong>时间与浓度按精确十进制读入并按比例化为整数：面积以加倍形式计算，完全不做除法。</li>' +
-    '<li><strong>与证明核对。</strong>每次运行都用由 Lean 4 中已证明定义编译出的二进制程序计算同一面积，再用精确有理数计算，最后才用双精度。</li>' +
-    '<li><strong>📤 输出：</strong>供 AI 智能体使用的 <code>summary.json</code>（声明的单位与规则、各项参数、末端窗口及其校正 R²、被扣留的参数及原因、标志、局限、差分核对区块）以及 HTML 报告。</li></ul>' +
-    '<p><strong>本版本的适用范围窄且明确：</strong>单次血管外（口服）给药、血浆、母体药物。静脉给药、多次给药、稳态、尿液、组织基质、代谢物与多分析物均<strong>按名称拒绝</strong>——以便调用方知道该情形存在且未被覆盖。</p><hr>' +
-    '<h2>🧱 何时拒绝，何时计算</h2>' +
-    '<ul><li><strong>数据与所声明给药途径矛盾时拒绝。</strong>单次口服存在吸收相，因此最大值不可能落在给药前的点上：那要么是贴错标签的静脉给药曲线，要么是根本没有给药。对这种输入，朴素算法照样会给出面积、半衰期和清除率。</li>' +
-    '<li><strong>所有浓度为零时拒绝。</strong>精确面积为零，所有已证明性质都成立——算术本身不会反对，但没有可评价的曲线。</li>' +
-    '<li><strong>扣留而非近似。</strong>峰后不足三个点，或末端不下降因而没有半衰期——依赖斜率的参数会被扣留并给出原因。对不下降的末端，朴素实现会打印<strong>负</strong>半衰期。</li>' +
-    '<li><strong>标志而非拒绝</strong>——数据被接受但须谨慎解读的情形：给药前浓度不为零的样本（它计入第一个梯形，不被归零）、峰值落在最早采样点（Tmax 被采样计划截断，Cmax 只是下界）、来自文档的窗口、由体重推导的剂量。</li></ul><hr>' +
-    '<h2>🔁 如何验证</h2>' +
-    '<ul><li><strong>证明。</strong>Lean 4 的 <code>pkcore</code> 包（不依赖 mathlib，构建时审计公理，无任何 <code>sorry</code>）：关于精确梯形面积的五条定理。<code>pk_twice_auc</code> 二进制程序正是由这些定理所针对的定义编译而成。</li>' +
-    '<li><strong>每次运行都做差分核对。</strong>已证明的二进制 → 整数与分数的精确镜像（逐位相同的整数，<strong>不设容差</strong>）→ 双精度（容差 1e-12，有据可依：200 个加项时累积误差约 2.2e-14）。一旦不一致便<strong>中止运行</strong>且不打印任何结果：这是我们代码的缺陷，而非输入的问题。</li>' +
-    '<li><strong>故意出错的对照。</strong>一个无需本代码即可手算的阳性对照，以及十三个错误对照，每个都必须以指定方式失败——其中包括被替换的已证明内核。对照已针对胶囊的六处变异运行；每一处都被对应的对照捕获。</li>' +
-    '<li><strong>离线镜像验收：</strong>镜像内 14 个对照全部通过、138 项测试全部通过，两次运行得到逐字节相同的 <code>summary.json</code>，并单独检验了平台自身的调用方式与被拒绝的输入。</li>' +
-    '<li><strong>云端端到端运行：</strong>AUClast 56.1、半衰期 6.26096815038089 小时——与离线验收完全一致到最后一位；与已证明内核的核对在云端同样执行。输入为合成数据，因此这验证的是封装与可复现性，而非科学正确性。</li>' +
-    '<li><strong>来自其他厂商的外部参照。</strong>在验收之外，还固定了与 <strong>Phoenix WinNonlin 6.3/7.0</strong> 导出结果（随 NonCompart 包发布，2018）在 Theoph 数据集上的比对：受试者 1 的八项参数，最大相对偏差 7.1e-10，即已发表数值的舍入。该比对<strong>需要联网</strong>，不属于离线镜像验收。一致意味着与<strong>Phoenix 规则</strong>一致，而非正确性本身；也无人在 8.x 版本上重跑过。</li></ul><hr>' +
-    av('🔴 未计划', '🔴 未计划', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00093">CAPS-2026-00093</a>') + '<hr>' +
-    '<h2>⚖️ 胶囊不做什么</h2>' +
-    '<p>证明针对的是<strong>精确</strong>梯形算术，核对针对的是实现与该算术的一致性。两者都不说明测量是否正确、单位是否声明无误、采样计划是否充分、末端窗口规则是否适合这些数据，以及向无穷外推是否可行。由面积推不出关于暴露、疗效、安全性或剂量的结论，胶囊也不给出给药建议。生物等效性、组间统计、建模与模拟均不在其内。对于以某值替代低于定量下限的各种规则，根本不存在外部参照——Theoph 与 Indometh 中都没有任何这类数值，胶囊会以标志说明这一点。仅供研究使用（RUO）。</p><hr>' +
-    '<h2>🔬 主要来源</h2>' +
-    '<ul><li>📄 <a href="https://raw.githubusercontent.com/wch/r-source/trunk/src/library/datasets/data/Theoph.R">R 源码中的 Theoph 数据集（口服茶碱，12 名受试者）</a>——浓度数据；来源：Boeckmann、Sheiner 与 Beal，<em>NONMEM Users Guide Part V</em>（1994），R. Upton 的研究</li>' +
-    '<li>📄 <a href="https://cran.r-project.org/package=NonCompart">CRAN 上的 NonCompart 包</a>——已发表的参数值，Phoenix WinNonlin 6.3/7.0 导出结果（Certara，2018）</li>' +
-    '<li>📄 <a href="https://cran.r-project.org/package=PKNCA">CRAN 上的 PKNCA 包</a>——不同的末端窗口规则：先取最优拟合，再按下降筛选</li>' +
-    '<li>📄 <a href="https://lean-lang.org/">Lean 4——编写 PKCore 内核所用的语言与证明助手</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00093">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
-    '<li>📄 <a href="/target-evidence/">药物靶点证据矩阵</a>——本栏目中的相邻胶囊</li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_pk_nca.svg" alt="非房室药代动力学分析" style="max-height:120px;margin-bottom:1rem"><h1>非房室药代动力学分析</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>非房室分析根据浓度–时间数据计算 AUC、终末相、半衰期及相关参数。单位、BLQ 和终末窗口规则预先声明。</p>' +
+    '<p>数据不支持的参数会说明原因并保留为空。结果不构成给药建议（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00093">CAPS-2026-00093</a></p>';
   /* ── pk.bioequivalence: average bioequivalence under declared conventions (CAPS-2026-00099) ── */
   ZH['/pk-bioequivalence/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_pk_bioequivalence.svg" alt="几何均值比与 90% 置信区间，与 0.80–1.25 的可接受范围对照：下限落在限值之内，上限落在限值之外，区间的尾部以红色绘出" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>声明规则下的平均生物等效性</h1>' +
-    '<p style="font-size:1.2em;color:#555">模型由人来选：同一批数据下，两个已声明的模型给出相反的结论，而区分它们的只有一个交互项</p></div><hr>' +
-    '<h2>🧭 为什么重要</h2>' +
-    '<p>生物等效性结论<strong>并不是数据的属性</strong>。它是「数据 + 已声明模型」这一组合的属性，而后半部分的决定作用不亚于前半部分。</p>' +
-    '<p>这在实践中意味着什么。在 Bae 与 Kang（2017）的开放获取论文中，同一项交叉研究——91 个观测、47 名受试者、Cmax——被用十二种方式分析。两个跑在<strong>同一批观测</strong>上的模型给出：</p>' +
-    '<table><thead><tr><th>模型</th><th>比值</th><th>90% 置信区间</th><th>在 0.80–1.25 下的结论</th></tr></thead><tbody>' +
-    '<tr><td>3A</td><td>1.15711</td><td>0.99480 – 1.34591</td><td>🔴 <strong>不等效</strong></td></tr>' +
-    '<tr><td>3B</td><td>1.01507</td><td>0.91159 – 1.13029</td><td>🟢 等效</td></tr></tbody></table>' +
-    '<p>区分二者的是<strong>一个交互项</strong>，按论文自己的检验并不显著（p = 0.1387）。单看数字，这两份分析无从分辨：两者看上去同样严谨，都带着置信区间，都可以作为结果呈上。</p>' +
-    '<p>还有第二个陷阱，比第一个更深。两个模型都通过了<strong>单侧</strong>检验：模型 3A 的下限 0.99480 落在限值 0.80 之内。只写单侧结论的报告，在两种情形下都会被读成等效性的证据。胶囊把单侧结论放在<strong>单独一块</strong>里说明，并且从不把它当作等效性提交，因为它的弱是已证明的事实，而不是一项约定。</p><hr>' +
-    '<h2>🧬 胶囊如何工作</h2>' +
-    '<ul><li><strong>📥 输入：</strong>一份 JSON 文档——终点、对数变换、可接受限值、显著性水平、固定效应模型、最小二乘均值所平均的因子、缺失周期受试者的处理规则，以及带序列、周期、制剂和数值的观测。</li>' +
-    '<li><strong>输入层。</strong>任何东西都不从数据里推断。未声明模型——拒绝。制剂与协变量交叉却未声明平均规则——拒绝：此时制剂系数与制剂最小二乘均值是<strong>不同的量</strong>。限值没有默认：0.80–1.25 不会被代入，那是监管决定。未知键按「很可能把需要的键写错了」处理而被拒绝。</li>' +
-    '<li><strong>测量值是整数</strong>，并带已声明的标度。十进制字面量会被拒绝：用来核对输出的精确算术需要精确的输入，而字面量说不出测了多少位。</li>' +
-    '<li><strong>可估性由反驳来判定。</strong>在制剂差异不可估的地方，胶囊不会说它「与零无差异」，而是<strong>给出设计矩阵零空间的一个向量</strong>，对比向量与之不正交。这比「没找到办法」更强：它意味着在任何公分母下都没有任何一组权重能估计该对比。</li>' +
-    '<li><strong>📤 输出：</strong>给 AI 智能体的 <code>summary.json</code>（结论、比值、区间、限值、自由度、单独成块的单侧结论、设计摘要、全部已声明规则、差分核对块、标志与十条限制）以及一份 HTML 报告。</li></ul>' +
-    '<p><strong>本版本的适用范围是声明过的：</strong>交叉或平行设计，固定效应。<strong>重复</strong>设计、按个体内变异缩放限值（RSABE）、带「受试者×制剂」项的混合模型以及通过 REML 估计方差分量，均<strong>按名称</strong>拒绝——在这类设计上做固定效应计算，回答的是另一个问题，看上去却像是在回答这一个。</p><hr>' +
-    '<h2>🧱 哪里拒绝，哪里计算</h2>' +
-    '<ul><li><strong>差异不可估时拒绝。</strong>只有一组而非两组；交叉设计里所有受试者都在同一序列而模型又带周期项（制剂与周期混杂）；制剂列为空。对每一种这样的输入，朴素的算法都会给出一个看着合理的区间。</li>' +
-    '<li><strong>限值颠倒时拒绝</strong>——而且完全不做计算：已证明在这样的限值下，对任何数据都不存在结论。</li>' +
-    '<li><strong>零值与低于定量下限的值一律拒绝：</strong>对数不存在，而代入规则是一项背后有文献的决定，胶囊不替人作这个决定。</li>' +
-    '<li><strong>标志而非拒绝</strong>——数字算得出来、但须谨慎阅读之处：只有一个序列且模型不含周期项（数字把整个周期效应吞在里面）、残差方差为零（宽度为零的区间是拟合的性质，不是关于制剂的证据）、像 80–120% 这样不互为倒数的限值（在对数尺度上并不对称）、边界恰好落在可接受限值上、已声明的不完整受试者处理方式。</li>' +
-    '<li><strong>为首要陷阱专设的标志：</strong><code>ONE_SIDED_CONCLUSION_WOULD_PASS</code>——在并无生物等效性之处，单侧检验照样通过。</li></ul><hr>' +
-    '<h2>🔁 如何验证</h2>' +
-    '<ul><li><strong>证明。</strong>Lean 4 中的 <code>becore</code> 包（不用 mathlib，用 <code>decide</code> 而非 <code>native_decide</code>，构建时的公理审计限定为 <code>propext</code> 与 <code>Quot.sound</code>，28 条定理中有十二条不依赖任何公理，没有一处 <code>sorry</code>）：对任何数据与任何标度，按置信区间下结论与按两个单侧检验下结论是<strong>同一个命题</strong>；单侧结论严格更弱，并给出了见证；限值颠倒时永远得不出结论；估计量与计量单位无关<strong>等价于</strong>对比权重之和为零；可估的对比与设计矩阵的零空间正交。</li>' +
-    '<li><strong>每次运行三层核对。</strong>已证明的二进制 → 六十位重算（精确分数，<strong>零容差</strong>）→ 双精度。容差是<strong>推导出来的</strong>，不是取个常数：项数 × 机器 epsilon × 该求和<strong>实测</strong>的条件数。估计量是一个各项几乎完全相消的和，因此固定容差要么放过一切，要么误判诚实的数据。不一致会<strong>中止运行</strong>，一个数值也不打印。</li>' +
-    '<li><strong>刻意做错的对照。</strong>共二十个：一个不用这份代码也能手算出来的阳性对照、十四个拒绝、两个把已证明内核换掉后的不一致。关键的一对是<strong>同一批数据</strong>分别对 80–125% 与 80–120%：结论翻转，测量值一个没变。</li>' +
-    '<li><strong>对参照研究的独立重算。</strong>写在胶囊之前，与它不共享一行代码，只用标准库，不需要网络——所以它是<strong>镜像内</strong>验收的一部分，并把四个已发表区间钉到最后一位印出的数字，其中两个模型并不出现在胶囊的示例里。</li>' +
-    '<li><strong>镜像离线验收：</strong>镜像内 20 个对照全数通过、69 项测试通过，两次运行得到逐字节相同的 <code>summary.json</code>，另有对平台原样调用方式与被拒输入的单独检查。</li>' +
-    '<li><strong>云端端到端运行：</strong>模型 3A，<code>not_equivalent</code>，1.15711，区间 0.99480–1.34591，自由度 38——而且云端运行的 <code>summary.json</code> 与另一台机器上对同一文档的本地运行<strong>逐字节相同</strong>。输入是已发表的参照研究，因此这确认的是封装与可复现性，而不是科学有效性。</li>' +
-    '<li><strong>参照研究本身的一个坑。</strong>表 1 的第一次转录与 <code>sasLM::BEdata</code> 数据集对不上：受试者 43 印在 TR 列，而他那一行看上去像是 RT 列的延续。这是逐行比对找出来的；改正之后 91 个观测全部吻合。</li></ul><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    '<table><thead><tr><th>平台</th><th>可用状态</th></tr></thead><tbody>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Edge</strong></td><td>🔴 不计划提供</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Desktop</strong></td><td>🔴 不计划提供</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Cloud</strong></td><td>🟢 <strong>可用</strong>——胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00099">CAPS-2026-00099</a></td></tr>' +
-    '</tbody></table><hr>' +
-    '<h2>⚖️ 胶囊不做什么</h2>' +
-    '<p>已证明的是内核中<strong>选定</strong>的那些功能：区间结论与两个单侧检验相吻合、单侧结论严格更弱、限值颠倒时拒绝、估计量与计量单位无关、算术汇总与几何汇总的分歧，以及可估性判据。输入解析、浮点运算、模型与终点的选择、随机化、把握度以及受试者的剔除<strong>均未证明</strong>。胶囊不选择可接受限值：治疗窗窄的药物通常需要更窄的范围，而这一点胶囊一无所知。自由度与 Student 分位数由已声明的模型推出，已证明的内核并不检查它们选得对不对。关于某个终点的结论就是关于<strong>那个</strong>终点的结论：Cmax 的生物等效性对 AUC 一无所言，而两者都不说明临床结局与治疗上的可互换性。胶囊尚未在用户提交的真实研究上跑过。不是监管申报，也不是注册决定。仅供研究使用（RUO）。</p><hr>' +
-    '<h2>🔬 主要来源</h2>' +
-    '<ul><li>📄 <a href="https://doi.org/10.12793/tcp.2017.25.2.93">Bae K., Kang S.-H. Bioequivalence data analysis for the case of separate hospitalization. <em>Transl Clin Pharmacol</em> 2017;25(2):93-100</a>——表 1 与同一批数据上的十二个模型</li>' +
-    '<li>📄 <a href="https://cran.r-project.org/package=sasLM">CRAN 上的 sasLM 包</a>——同一批观测作为 <code>BEdata</code> 数据集（GPL-3），转录即以它为准核对</li>' +
-    '<li>📄 <a href="https://lean-lang.org/">Lean 4——编写 BECore 内核所用的语言与证明助手</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00099">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
-    '<li>📄 <a href="/pk-nca/">非房室药代动力学分析</a>——相邻胶囊，它给出的 Cmax 与 AUC 正是这里所比较的</li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_pk_bioequivalence.svg" alt="声明规则下的平均生物等效性" style="max-height:120px;margin-bottom:1rem"><h1>声明规则下的平均生物等效性</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具使用声明的对数线性模型评估平均生物等效性，计算几何均值比和 90% 置信区间，并与接受范围比较。</p>' +
+    '<p>模型、范围和数据处理规则预先固定。单独的单侧检验不能替代等效性结论（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00099">CAPS-2026-00099</a></p>';
   /* ── trial.estimand: the treatment effect under a declared ICH E9(R1) estimand (CAPS-2026-00102) ── */
   ZH['/trial-estimand/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_trial_estimand.svg" alt="同一批患者的两个估计落在虚线阈值的两侧：上面一个为绿色、在阈值右侧，下面一个为红色、在阈值左侧" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>已声明估计目标下的治疗效应</h1>' +
-    '<p style="font-size:1.2em;color:#555">同样的 107 名患者、同样的比较、两种对死亡的处理策略——结论却相反</p></div><hr>' +
-    '<h2>🧭 为什么重要</h2>' +
-    '<p>治疗效应<strong>并不是数据的属性</strong>。它是数据<strong>连同五项决定</strong>的属性：人群、变量、对每一个伴发事件的处理策略、群体水平的汇总指标，以及临床相关性阈值。其中任何一项改变，得到的都是<strong>另一个量</strong>，而不是对同一个量更好的估计。</p>' +
-    '<p>这在实践中意味着什么。肺结核的链霉素试验——英国医学研究理事会，1948 年，第一项随机临床试验。107 名患者，第六个月的影像学评估。在这六个月里，链霉素组死亡 4 人，对照组死亡 14 人。死亡是一个伴发事件：已故患者没有第六个月的影像，将来也不会有。拿他们怎么办，数据里没有答案；这是一项决定，而它会改变结论：</p>' +
-    '<table><thead><tr><th>对死亡的处理策略</th><th>率差</th><th>在三分之一阈值下的结论</th></tr></thead><tbody>' +
-    '<tr><td>复合策略——死亡计为失败</td><td>1041/2860 = 0.363986</td><td>🟢 <strong>达到阈值</strong></td></tr>' +
-    '<tr><td>While-free——把死者从分母中去掉</td><td>577/1938 = 0.297730</td><td>🔴 未达到阈值</td></tr></tbody></table>' +
-    '<p>在<strong>同一批</strong>患者、同一个变量、同一个阈值上，相差六个半百分点。单看数字，这两份分析无从分辨：两者都很严谨，都可以作为结果呈上。</p>' +
-    '<p>还有第二个陷阱，比第一个更深。在这里，把死者排除在外会<strong>低估</strong>获益——但这是关于<strong>这批</strong>数据的事实，而不是策略的属性。已证明的内核里有一条见证定理：把事件在两组之间对调，排除死者反而会<strong>高估</strong>获益。不存在符号固定的修正，因此唯一诚实的做法是把两种策略并排打印出来。只被告知「达到阈值」、却没被告知是在哪种策略之下的读者，<strong>并没有得到结果</strong>。</p><hr>' +
-    '<h2>🧬 胶囊如何工作</h2>' +
-    '<ul><li><strong>📥 输入：</strong>一份 JSON 文档——ICH E9(R1) 所列的估计目标五要素，以及受试者层面的记录：标识、组别、状态（完成／伴发事件／结局未观测）、结局与事件名称。</li>' +
-    '<li><strong>输入层。</strong>任何东西都不从数据里推断。数据中出现了未声明处理策略的事件——拒绝。阈值没有默认：要么是两个整数之比，要么是显式的 <code>null</code>；缺少该键即拒绝，因为「没有阈值」是要<strong>声明</strong>的，不是默认的。十进制阈值会被拒绝：这里的算术全是精确的，而字面量说不出想表达的是哪个数。未知键按「很可能把需要的键写错了」处理而被拒绝。</li>' +
-    '<li><strong>分析集不是策略。</strong><code>per_protocol</code>、<code>completers_only</code>、<code>observed_cases</code>、<code>LOCF</code>、<code>as_treated</code> 一律<strong>按名称</strong>拒绝：它们说的是对数据做了什么，而不是想测的是哪个效应。这不是字符串检查，而是一条定理——<code>per_protocol</code> 不属于 ICH E9(R1) 的策略集合。</li>' +
-    '<li><strong>事件与结局缺失是两回事。</strong>策略回答伴发事件，转折点回答缺失。把其中一个当作另一个填报的文档会被拒绝，而不是被重新解释。</li>' +
-    '<li><strong>只要有结局未观测，就完全不给点估计。</strong>把缺失的结局「定下来」是一项假设，不是算术。胶囊给出覆盖全部可能取值的<strong>一对界</strong>以及一个<strong>转折点</strong>：在未观测者中需要多少例成功，结论才站得住，并且全程把参照组取在最不利的配置上。只有当两个界落在阈值同一侧时，才会给出结论。</li>' +
-    '<li><strong>📤 输出：</strong>给 AI 智能体的 <code>summary.json</code>（结论、用文字写出的已声明估计目标、未约分与最简两种形式的率及其差、并排的替代策略、界、转折点、差分核对块、标志与十一条限制）以及一份 HTML 报告。</li></ul>' +
-    '<p><strong>本版本的适用范围是声明过的：</strong>每名受试者评估一次的二分类结局，汇总为率差。连续结局、重复评估、至事件时间终点、风险比与比值比一律<strong>按名称</strong>拒绝，而不做近似：已证明的内核只比较率差，别的都不比，因此关于比值的结论将没有任何东西可供核对。ICH E9(R1) 的 <code>hypothetical</code> 与 <code>principal_stratum</code> 策略同样按名称作为未实现而拒绝——两者都需要对「本来会怎样」作出假设，而本胶囊一个都不作。</p><hr>' +
-    '<h2>🧱 胶囊始终明说的事</h2>' +
-    '<ul><li><strong><code>not_settled_by_the_data</code> 是一次成功的运行。</strong>两个界落在阈值两侧，没有点估计，而结论所缺的东西随答案一同给出：转折点。平台把任何非零返回码都读作崩溃，所以这一结果以退出码 0 返回——否则胶囊最有用的一句话反而会被藏起来。</li>' +
-    '<li><strong><code>STRATEGY_DECIDES_THE_VERDICT</code></strong>——替代策略给出相反的结论。参照试验带的正是这个标志。</li>' +
-    '<li><strong><code>STRATEGIES_AGREE_ON_THE_VERDICT_NOT_ON_THE_ESTIMATE</code></strong>——结论站住了，估计没有：换一个阈值也许就站不住。</li>' +
-    '<li><strong><code>CORE_CHECK_NARROWED_TO_THE_REPORTED_RATES</code></strong>——在 <code>treatment_policy</code> 或混合估计目标下，已证明的内核核对了所报告的率、它们的差与结论，但没有核对策略之间的关系。ICH E9(R1) 明确允许混合估计目标，胶囊也会计算——同时说清核对到了哪一步。</li>' +
-    '<li><strong>转折点不是预测。</strong>它是<strong>未观测者</strong>中使结论成立所需的最少成功例数，而不是关于那些受试者究竟发生了什么的陈述。</li></ul><hr>' +
-    '<h2>🔁 如何验证</h2>' +
-    '<ul><li><strong>证明。</strong>Lean 4 中的 <code>estcore</code> 包（不用 mathlib，用 <code>decide</code> 而非 <code>native_decide</code>，构建时的公理审计限定在 <code>propext</code> 与 <code>Quot.sound</code>，37 条定理中有 25 条不依赖任何公理，没有一处 <code>sorry</code>）：率的比较对缩放不变；对于合法的组，复合策略始终不大于 while-free；在没有发生事件时两者一致；结论关于缺失结局被有利地定下来的个数是单调的，由此得到转折点的正确性；策略之间差异的符号<strong>不确定</strong>——这是一条带见证的定理；以及「per protocol」不是策略。</li>' +
-    '<li><strong>公理审计抓到了真实缺陷。</strong><code>BEq String</code> 实例把 <code>Classical.choice</code> 带进了六条关于事件覆盖的定理。只要审计显示出 <code>propext</code> 与 <code>Quot.sound</code> 以外的东西，构建就会失败，因此悄悄沾上选择公理的定理出不了门。</li>' +
-    '<li><strong>任何地方都没有容差。</strong>所报告的每一个量都是两个整数之比，与已证明内核的核对是在内核自己打印的未约分数对上<strong>逐整数</strong>进行的。在内核从未见过的 300 个随机生成的试验上，精确算术与已证明的二进制程序一致——而正是这次随机核对找出了核对本身的一个语义错误：转折点阶梯的顶端被拿去与上界比较，而这是两个不同的问题。</li>' +
-    '<li><strong>两个外部基准，刻意采用不同的主张强度。</strong>Elmunzer 等（NEJM 2012）：从受试者层面记录出发的独立重算，重现了已发表的 295 例中 27 例对 307 例中 52 例。1948 年的链霉素试验：<code>medicaldata</code> 包是从已发表的表格重建该数据集的，因此重现这张表属于循环论证——该数据集用作结论反转的<strong>结构性</strong>演示，而不是独立的数值验证。</li>' +
-    '<li><strong>重算立刻证明了自己的价值。</strong>它抓到所声明的变量被收窄成了一个影像学类别而不是两个：那时两种策略给出同一个数字，结论反转也就消失了。</li>' +
-    '<li><strong>故意出错的对照。</strong>共十八个：六个可以手算出来的阳性对照、十个必须按名称被拒绝的输入，以及两个必须以返回码 3 退出的被替换内核。有一个对照是被它自己的发现改写的：「不带已证明内核运行」其实一直悄悄<strong>带着</strong>内核在跑，因为验收脚本把二进制程序的路径导出到了环境变量里。</li>' +
-    '<li><strong>离线镜像验收：</strong>重新核对全部 39 个构建文件的 SHA-256、由 Lean 内核判定的七个用例、两个基准、18 个对照全数通过、一个必须恰好产生一条 FAIL 的故意翻转的期望，以及 147 项测试<strong>一项都不跳过</strong>。正是「不许跳过」这条规则抓到：在镜像内部，七项要调用真实内核的测试全部被跳过了，因为它们只在相邻的 Lean 包里找二进制程序。没有这条规则，镜像出厂时它的差分核对将一次都没有真正执行过。</li>' +
-    '<li><strong>四次端到端云端运行</strong>，都来自被固定的镜像：同一批患者上的结论反转、带界与转折点的 <code>not_settled_by_the_data</code>，以及对 <code>per_protocol</code> 的拒绝——返回码 2，报告中写明原因且<strong>不含任何一个计算出来的量</strong>。全部八个结果文件与在另一台机器上对同样文档的本地运行<strong>逐字节一致</strong>。输入是已发表的基准，所以这确认的是封装与可重现性，而不是科学有效性。</li></ul><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    '<table><thead><tr><th>平台</th><th>可用性</th></tr></thead><tbody>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Edge</strong></td><td>🔴 不提供</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Desktop</strong></td><td>🔴 不提供</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Cloud</strong></td><td>🟢 <strong>可用</strong>——胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00102">CAPS-2026-00102</a></td></tr>' +
-    '</tbody></table><hr>' +
-    '<h2>⚖️ 胶囊不做什么</h2>' +
-    '<p>被证明的是<strong>算术</strong>，不是试验：率、率差、与阈值的比较，以及转折点。估计目标选得是否恰当、受试者是否被随机化、结局测量是否正确、把握度是否足够，<code>ESTCore</code> 都不作回答。这里<strong>没有统计推断</strong>：没有置信区间、没有标准误、没有检验——「达到阈值」的意思是两个率的点差达到了调用方声明的某个数，对抽样变异与统计显著性只字未言。临床相关性阈值来自调用方，这里没有任何东西会检查它对该疾病、该对照药或该人群是否恰当。<code>hypothetical</code> 与 <code>principal_stratum</code> 策略未实现。连续结局与重复结局、至事件时间终点、风险比与比值比按名称拒绝。本胶囊尚未在用户提交的真实试验上运行过。不是监管申报，也不是临床建议。仅供研究使用（RUO）。</p><hr>' +
-    '<h2>🔬 主要来源</h2>' +
-    '<ul><li>📄 <a href="https://database.ich.org/sites/default/files/E9-R1_Step4_Guideline_2019_1203.pdf">ICH E9(R1)：临床试验中估计目标与敏感性分析的增补文件</a>——五项要素与针对伴发事件的五种处理策略</li>' +
-    '<li>📄 <a href="https://doi.org/10.1136/bmj.2.4582.769">Medical Research Council. Streptomycin treatment of pulmonary tuberculosis. <em>BMJ</em> 1948;2(4582):769-782</a>——第一项随机临床试验；参照表格的来源</li>' +
-    '<li>📄 <a href="https://cran.r-project.org/package=medicaldata">CRAN 上的 medicaldata 包</a>——从各自的论文重建的 <code>strep_tb</code> 与 <code>indo_rct</code> 数据集</li>' +
-    '<li>📄 <a href="https://doi.org/10.1056/NEJMoa1111103">Elmunzer B. J. et al. A randomized trial of rectal indomethacin to prevent post-ERCP pancreatitis. <em>N Engl J Med</em> 2012;366:1414-1422</a>——由独立重算重现的第二个基准</li>' +
-    '<li>📄 <a href="https://lean-lang.org/">Lean 4——编写 ESTCore 内核所用的语言与证明助手</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00102">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
-    '<li>📄 <a href="/itc/">间接治疗比较</a>——本结果接下来进入的相邻胶囊，但必须连同它所依据的估计目标一起</li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_trial_estimand.svg" alt="已声明估计目标下的治疗效应" style="max-height:120px;margin-bottom:1rem"><h1>已声明估计目标下的治疗效应</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具根据声明的 ICH E9(R1) 估计目标评估治疗效果，包括人群、变量、伴发事件策略、汇总指标和相关性阈值。</p>' +
+    '<p>所有策略在计算前声明，并单独报告替代方案。结果不构成治疗建议（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00102">CAPS-2026-00102</a></p>';
   /* ── pkpd.exposure_response: exposure and outcome under declared stratum boundaries (CAPS-2026-00105) ── */
   ZH['/pkpd-exposure-response/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_pkpd_exposure_response.svg" alt="一条暴露轴与两条走向相反的阶梯线：绿色的随浓度升高而下降，红色的则上升；两条虚线之间便是两者都低的窗口" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>在已声明的分层界限之下的暴露与结局</h1>' +
-    '<p style="font-size:1.2em;color:#555">同一队列、两个结局、相反的方向——而用同一批数据搜索出来的界限会把效应夸大一半</p></div><hr>' +
-    '<h2>🧭 为什么需要它</h2>' +
-    '<p>暴露&ndash;反应关系<strong>并不是数据的属性</strong>。它是数据<strong>连同一组决定</strong>的属性：用哪一个暴露指标、用什么单位、在什么刻度上、分层的界限划在哪里、<strong>界限本身从何而来</strong>、恰好落在界限上的受试者如何归属、预期方向是什么、以及多大的阈值才算有意义。其中任何一项改变，得到的都是<strong>另一个量</strong>，而不是同一个量的更好估计。</p>' +
-    '<p>这在实践中意味着什么。104 名服用伏立康唑的肝移植受者，832 次谷浓度测定（Hashemizadeh 等，<em>Antimicrob Agents Chemother</em> 2017）。在<strong>同一个</strong>队列、同一种药物上，两个结局走向相反：</p>' +
-    '<table><thead><tr><th>结局</th><th>方向</th><th>已声明方向上的比值比</th></tr></thead><tbody>' +
-    '<tr><td>病死率，界限 1.3 &micro;g/ml</td><td>🟢 随谷浓度升高而<strong>下降</strong></td><td>768/132 = 5.818182</td></tr>' +
-    '<tr><td>肝毒性，界限 5.3 &micro;g/ml</td><td>🔴 随谷浓度升高而<strong>上升</strong></td><td>760/56 = 13.571429</td></tr></tbody></table>' +
-    '<p>这就是治疗窗口，任何统一的「越高越好」都无法在此成立：对两个结局中的一个而言，它根本就是错的。因此方向是<strong>声明</strong>的，胶囊不替人选择——并且会单独说明，已声明的方向是否与数据相符。</p>' +
-    '<p>第二个陷阱比第一个更糟。该文中的两个切点都是用<strong>同一批</strong>患者的 ROC 分析挑出来的。在随后要应用它的那批数据上搜索出来的界限，<strong>按构造</strong>就是偏高的。偏高多少，就在这些数字里：四个候选界限中最好的一个给出的效应是 798/1975，而已声明界限上是 636/2380——在同一批患者身上<strong>大了一半</strong>。如实声明了这种来源的文档会<strong>被按名拒绝</strong>；若候选界限是作为一次搜索被声明的，胶囊会算出并打印这次搜索本会增加多少。</p><hr>' +
-    '<h2>🧬 胶囊如何工作</h2>' +
-    '<ul><li><strong>📥 输入：</strong>一份 JSON 文档——带单位与整数刻度的暴露指标、带<strong>来源</strong>的分层界限、恰好落在界限上的受试者的归属规则、预期方向、阈值，以及逐行的受试者数据（标识、暴露值、是否发生事件）。</li>' +
-    '<li><strong>输入层。</strong>一切都不从数据中推断。整数刻度上的小数暴露值会被拒绝：此处全部算术都是精确的，而小数字面量并不说明所指的究竟是哪个数。以剂量代替实测暴露会被拒绝：剂量不是暴露。连续结局、时间至事件终点、按中位数切分都会<strong>按名拒绝</strong>。未知的键会被当作要紧键上的可能拼写错误而拒绝。阈值没有默认值：要么是两个整数之比，要么是显式的 <code>null</code>。</li>' +
-    '<li><strong>边界规则是声明的，不是猜的。</strong>就在这同一份参考文献中，病死率的分层是「&lt;1.3」与「&ge;1.3」，而肝毒性的分层是「&le;5.3」与「&gt;5.3」：同一项研究、同一类界限、<strong>两种相反的约定</strong>。所以每一次运行都会同时打印<strong>另一条规则之下</strong>的分层——不知道分组本身是一种选择的读者，并不知道结果。</li>' +
-    '<li><strong>界限的来源属于输入的一部分。</strong><code>another_study</code>、<code>guideline</code>、<code>preregistered</code> 会被接受；「从这批数据里挑出来的」则按名拒绝，因为这样的界限是按构造偏高，而不是近似偏高。</li>' +
-    '<li><strong>不拟合任何曲线。</strong>Emax、logistic 或线性拟合是在实数上的迭代优化：其答案不是两个整数之比，无法与已证明的内核逐整数核对。因此 <code>model</code> 键会被拒绝，而不是被悄悄作答。</li>' +
-    '<li><strong>📤 输出：</strong>供 AI 智能体使用的 <code>summary.json</code>（结论、用文字写出的已声明约定、分层、以内核打印的<strong>未约分</strong>形式给出的率差与比值比、并排的另一条规则下的分层、所选界限的诊断、核对区块、标志位与十一条局限）以及一份 HTML 报告。</li></ul>' +
-    '<p><strong>本版本的适用范围是声明的：</strong>二分类结局与整数暴露刻度，汇总为各层之间的率差。该关系是<strong>关联，而非因果</strong>，并且每一次运行都会这样写明。</p><hr>' +
-    '<h2>🧱 胶囊始终会明说的事</h2>' +
-    '<ul><li><strong>未达阈值是一次成功的运行。</strong>「未达阈值」「既不下降也不上升」「未声明阈值」都以退出码 0 返回。平台会把任何非零码读作崩溃，而令人失望的结论是结果，不是失败。</li>' +
-    '<li><strong><code>TIE_RULE_CHANGES_THE_STRATA</code></strong>——边界规则确实在各层之间移动了受试者。在参考数据上，两个结局都带着这个标志。</li>' +
-    '<li><strong><code>BOUNDARY_FROM_ANOTHER_STUDY</code></strong>——界限来自另一项研究：这是诚实的用法，但不是在这批数据上的检验。</li>' +
-    '<li><strong><code>SUBJECT_ON_A_BOUNDARY</code></strong>——有人恰好落在界限上，于是由规则决定他归到哪一层。</li>' +
-    '<li><strong><code>ASSOCIATION_NOT_CAUSATION</code></strong>——始终存在。这些分层是观察性的，此处没有任何一个数字在说改变剂量会发生什么。</li>' +
-    '<li><strong>退出码 3 是我们的缺陷，不是您的数据的问题。</strong>与已证明内核不一致，或根本无法请教内核（<code>core_not_consulted</code>），都会中止运行，并且<strong>一个量也不打印</strong>。</li></ul><hr>' +
-    '<h2>🔁 如何验证</h2>' +
-    '<ul><li><strong>证明。</strong>Lean 4 中的 <code>ercore</code> 包（不用 mathlib，用 <code>decide</code> 而非 <code>native_decide</code>，构建时的公理审计限于 <code>propext</code> 与 <code>Quot.sound</code>，41 条定理中有 11 条不依赖任何公理，没有一处 <code>sorry</code>）：分层、率差、比值比、与阈值的比较、两个单调性结论，以及违背时的<strong>见证</strong>——关系在其上破裂的那一对分层。</li>' +
-    '<li><strong>第二条边界规则之所以可核对，全靠一条定理。</strong>已证明的分箱器并不接受边界规则参数；<code>binnedTieDown_eq_binned_shiftUp</code> 表明：下归规则作用在某界限上，恰等于上归规则作用在该界限加一上——因此胶囊送进内核的是<strong>平移后</strong>的界限。旁边还有一个反向对照 <code>shift_is_necessary</code>：不作平移，分层就不一样。</li>' +
-    '<li><strong>公理审计并非形式。</strong><code>omega</code> 会把 <code>Classical.choice</code> 带进来，所以界限平移背后的整数引理是手写的；若审计显示出 <code>propext</code> 与 <code>Quot.sound</code> 之外的任何东西，构建就会失败。</li>' +
-    '<li><strong>任何地方都没有容差。</strong>每一个报告出来的量都是两个整数之比，核对按内核自己打印的未约分整数对<strong>逐整数</strong>进行：约分过的整数对是同一个数，却是<strong>错误的那一对</strong>。在内核未曾见过的 115 份随机文档上（其中 63 份走平移规则），精确算术与已证明的二进制程序完全一致。</li>' +
-    '<li><strong>验收找出了四个读代码没能找出的缺陷。</strong>所选界限的检查只看了上界，于是<strong>被夸大</strong>的所谓最大值本可蒙混过关。核对证据以俄文写在英文报告之中——这是读渲染后的页面发现的，不是靠测试。内核缺失时返回的是「不一致」的退出码，而那其实是打包缺陷，并非与内核争执。以及，映像自己在其验收的第 7 步发现：打包脚本没有把它自己的两个文件放进构建上下文，而测试却要读它们——299 个测试通过、14 个报错——<strong>映像里的验收比仓库里的验收更短</strong>，而这正是整套安排要防的那一种失效。</li>' +
-    '<li><strong>外部基准由独立重算核对</strong>：只取已发表的分层计数，由一个并不导入胶囊的脚本在映像内部完成。三行已发表数据中有两行可以重算出来；第三行则被断言为<strong>不一致</strong>：34 中的 8 对 70 中的 2，得 136/13 &asymp; 10.46，而文中印的是 6.8——该行的计数与比值不可能同时为真。这一行被<strong>保留并钉住</strong>，而不是删掉：悄悄丢掉不一致之处的基准集，是一个为了一致而挑出来的集合。</li>' +
-    '<li><strong>故意出错的对照。</strong>共三十个：十个可以手算的阳性对照、十七个必须被按名拒绝的输入，以及三个必须以退出码 3 结束的替换内核。替换件是真实二进制程序外面的<strong>包装</strong>，只改动一个整数，这样对照就不可能因为内核干脆不在而通过。</li>' +
-    '<li><strong>离线映像验收：</strong>重新核对全部 37 个上下文文件的 SHA-256、17 个由 Lean 内核判定的案例、115 份随机文档、基准的重算、30 个对照全部通过、一个必须恰好产生一次 FAIL 的故意翻转的期望，以及 315 个测试且<strong>没有任何跳过</strong>。成品映像在无网络下运行两次，<code>summary.json</code> 逐字节相同。</li>' +
-    '<li><strong>云端的端到端运行</strong>来自被钉住的映像：参考数据的两个结局方向相反、未达阈值以退出码 0 返回，以及对「从这批数据里挑出的界限」的拒绝——退出码 2，原因写在报告里，<strong>一个算出来的量也没有</strong>。输入是已发表的基准，所以这证实的是打包与可复现性，而不是科学上的有效性。</li></ul><hr>' +
-    '<h2>📊 可用性</h2>' +
-    '<table><thead><tr><th>平台</th><th>可用性</th></tr></thead><tbody>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Edge</strong></td><td>🔴 不在计划内</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Desktop</strong></td><td>🔴 不在计划内</td></tr>' +
-    '<tr><td><strong>OnSiteSeq Cockpit Cloud</strong></td><td>🟢 <strong>可用</strong>——胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00105">CAPS-2026-00105</a></td></tr>' +
-    '</tbody></table><hr>' +
-    '<h2>⚖️ 胶囊不做的事</h2>' +
-    '<p>被证明的是<strong>算术</strong>，不是这项研究：分层、率差、比值比、与阈值的比较，以及带见证的单调性结论。暴露指标选得对不对、界限划得好不好、结局判定得准不准，以及这一关系是否<strong>因果</strong>，<code>ERCore</code> 都不说——这些分层是观察性的。此处<strong>没有统计推断</strong>：没有置信区间、没有标准误、没有 p 值。不拟合曲线。不向观测范围之外外推。这不是给药建议，也不是监管申报。仅供研究使用（RUO）。</p>' +
-    '<p><strong>关于基准的一条告诫，已记入注册表。</strong>表 2 的分层计数只依赖对单一来源的<strong>一次抓取</strong>：两条独立路径都已尝试且均告失败（PMC 对自动客户端给出验证码，出版方与各镜像回 403，全文 REST 端点回 500/503，efetch 只返回前置信息，而引用该文的综述并不把这项研究的计数列成表）。该文的身份、104 名患者、832 次测定以及<strong>两个切点都已独立确认</strong>；计数则没有，重算脚本会把这条告诫打印进验收日志。同一路径还显示：摘要把第二个切点写作「&lt;5.3」，而表格按「&le;5.3」分组。这一矛盾胶囊不去裁定，也无须裁定——它把两种读法都打印出来，而在此处两者只相差<strong>一名未发生事件的受试者</strong>。</p><hr>' +
-    '<h2>🔬 主要来源</h2>' +
-    '<ul><li>📄 <a href="https://doi.org/10.1128/AAC.01211-17">Hashemizadeh Z. et al. Observational study of associations between voriconazole therapeutic drug monitoring, toxicity, and outcome in liver transplant patients. <em>Antimicrob Agents Chemother</em> 2017;61(12):e01211-17</a>——外部基准：104 名患者、832 次测定、两个切点</li>' +
-    '<li>📄 <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/exposure-response-relationships-study-design-data-analysis-and-regulatory-applications">FDA：暴露-反应关系——研究设计、数据分析与监管应用</a>——为什么暴露&ndash;反应关系不是数据本身的属性</li>' +
-    '<li>📄 <a href="https://doi.org/10.1136/bmj.332.7549.1080">Altman D. G., Royston P. The cost of dichotomising continuous variables. <em>BMJ</em> 2006;332:1080</a>——把连续变量切成分层的代价，以及为什么按中位数切分会被拒绝</li>' +
-    '<li>📄 <a href="https://lean-lang.org/">Lean 4——编写 ERCore 内核所用的语言与证明助手</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00105">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
-    '<li>📄 <a href="/pk-nca/">非房室药代动力学分析</a>——产出本胶囊据以分层的那一暴露指标的相邻胶囊</li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_pkpd_exposure_response.svg" alt="在已声明的分层界限之下的暴露与结局" style="max-height:120px;margin-bottom:1rem"><h1>在已声明的分层界限之下的暴露与结局</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具按预设分层分析声明的暴露指标与二分类结局的关系，记录单位、边界来源及边界值处理规则。</p>' +
+    '<p>替代分组规则单独报告。结果不确定治疗范围，也不推荐治疗方案（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00105">CAPS-2026-00105</a></p>';
   /* ── tracing.specificity: controls of multisynaptic neural tracing (CAPS-2026-00104) ── */
   ZH['/tracing-specificity/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_tracing_specificity.svg" alt="三个脑区由自右向左的箭头相连，最左侧一个位于父结构的虚线轮廓之内，下方是三个时间刻度" style="max-height:120px;margin-bottom:1rem"><h1>多突触示踪的特异性</h1>' +
-    '<p style="font-size:1.2em;opacity:.75">「病毒已到达第三级突触」是关于时间与对照的论断，而不是关于一张图片</p></div><hr>' +
-    '<h2>🧭 为什么需要它</h2>' +
-    '<p>跨神经元的通路示踪看起来很有说服力：一张切片、一处标记、一行「二级」的图注。然而突触的数目从来没有人直接看到过。它是从标记在各脑区出现的时间推断出来的，也就是说，取决于时间序列、对照，以及病毒构建体本身的性质。</p>' +
-    '<p><strong>tracing.specificity</strong> 把一条关于神经环路的具体论断拆开，给出三个不可混为一谈的结论：</p>' +
-    '<ol><li><strong>解剖学特异性</strong>——<code>supported</code>、<code>limited</code>、<code>not_supported</code> 或 <code>undetermined</code>。没有数值评分。</li>' +
-    '<li><strong>突触级数</strong>——只能是 <code>estimated</code>，而且只有当预先声明的脑区序列按严格递增的时间依次出现时才成立。「突触数目为直接观测所得」这一标志始终为 <code>false</code>。</li>' +
-    '<li><strong>功能连接</strong>——单独给出。解剖标记并不能确立功能连接，需要自己的电生理或干预记录。</li></ol><hr>' +
-    '<h2>🧬 工作流程</h2>' +
-    '<p>三道各有其名的检查，彼此不能替代。</p>' +
-    '<ol><li><strong>示踪构建体。</strong>方向与可跨越的突触数取决于基因型，而不是实验者的选择：Bartha 之所以是逆行的，是因为 US 区段的缺失；ΔG 狂犬病毒之所以只跨一级突触，是因为糖蛋白基因被删除。所声明的构建体参考序列交由 <a href="/refcheck/">RefCheck</a> 核对，其核心已在 Lean 4 中证明。每次运行都包含两项检查：正向检查，以及一项<strong>故意做错的</strong>检查——把第一条断言的参考碱基替换掉；若这一替换被接受，该闸门即自行宣布不可信。</li>' +
-    '<li><strong>脑区本体。</strong>「蓝斑中的标记」在不同版本的图谱中所指的体积并不相同：结构边界在 CCFv2 与 CCFv3 之间就有差别。胶囊按 SHA-256 固定<strong>由方案随附的本体文件</strong>，并对每个名称作精确解析，不使用同义词，也不作猜测。胶囊不携带 Allen Institute 的任何数据：其使用条款只允许为研究和非商业目的再分发。</li>' +
-    '<li><strong>遗传通路。</strong>如果论断依赖驱动品系（<code>Dbh-Cre</code>、<code>TH-Cre</code>）、floxed 等位基因或敲除，那么它既依赖基因座，也依赖表达。品系记录由同一个固定版本的 RefCheck 核对；而所声称的细胞群，只能由一份带数字的独立验证记录来支撑。序列本身给不出这些数字。</li></ol>' +
-    '<p>给出级数的是时间序列：至少需要三个可用时间点和一个预先声明的脑区序列。引擎计算每个脑区首次被检出的时间，并检验这些时间是否严格递增——绝不为了迁就数据而重排序列。</p><hr>' +
-    '<h2>🧱 何时拒绝或暂停</h2>' +
-    '<ul><li>五项必备对照（注射点渗漏、过路纤维、无病毒对照、脱靶注射、扩散体积）中任何一项不通过——特异性为 <code>not_supported</code>。这是实质性结论，而非故障。</li>' +
-    '<li>对照缺失、未执行或为 <code>unclear</code>——<code>undetermined</code>，由人作决定。</li>' +
-    '<li>RefCheck 对构建体或品系记录返回 <code>MISMATCH</code>——论断不被支持。</li>' +
-    '<li>所声明的脑区标识符与按本体解析所得不一致——不被支持；名称无法解析——暂停。</li>' +
-    '<li><strong>论断中的脑区互相嵌套</strong>——不估计级数：在子结构中看到的标记，在其每一个父结构中同样可见，因此父结构更晚出现并不构成又一级突触。</li>' +
-    '<li>声明了品系，却未测定细胞群纯度，或所报纯度没有分母——<code>undetermined</code>。</li>' +
-    '<li><strong>转基因的整合位点未确定</strong>——即使记录通过了 RefCheck、纯度也已测得，评估仍然暂停。</li>' +
-    '<li>伴有毒性的晚期时间点被排除；毒性未评估的晚期时间点同样被排除，并需要作出决定。</li>' +
-    '<li><code>supported</code> 需要至少三只动物，并且至少在一个时间点上有独立重复；否则特异性为 <code>limited</code>。</li></ul><hr>' +
-    '<h2>🔁 如何检验</h2>' +
-    '<ul><li>一项不从胶囊导入任何代码、也从不调用 RefCheck 的独立检查：它重新计算各脑区首次出现的时间，直接从 FASTA 重新取出参考碱基，直接从本体中的结构路径重新推出脑区层级关系——并在旁边表明，验证中的那些比例无论如何都不可能由序列推出。</li>' +
-    '<li>104 项测试，无一跳过，其中包括绕过检查的尝试。</li>' +
-    '<li>镜像在另一台机器上<strong>断网</strong>构建，并在镜像内部重新核对每个文件的 SHA-256；两次相同的运行给出逐字节一致的结果。</li>' +
-    '<li>每道闸门都有故意做错的对照：替换参考碱基、替换脑区标识符、替换品系记录。</li>' +
-    '<li>构建体与基因座的参考序列都是真实且已登录的：SAD B19 基因组（<code>EF206709.1</code>）与小鼠 <em>Dbh</em> mRNA（<code>NM_138942.3</code>）。</li></ul>' +
-    '<p><strong>示例中的解剖数据为合成数据。目前尚未找到可用来检验这一评估本身、并且带有已发表数字的外部数据集——这是一个尚未解决的问题，而不是细枝末节。</strong></p><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    tbl(['平台', '可用状态'], [['<strong>OnSiteSeq Cockpit Edge</strong>', '🔴 未计划'], ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🔴 未计划'], ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00104">CAPS-2026-00104</a>']]) +
-    '<hr><h2>⚖️ 胶囊不做什么</h2>' +
-    '<p>胶囊核对的是记录与逻辑，它不读组织学切片，也不证明引文为真。<strong>核对构建体并不能证明方向</strong>：RefCheck 排除的是替换与批次错误，而不是从基因组推出逆行传播；ΔG 构建体的缺失与连接处仍在标记检查之外，只能列为未获支持的内容。<strong>坐标与结构边界不被固定</strong>：被固定的是本体文件的哈希值以及名称、标识符和层级关系，而体素边界存在于胶囊既不携带也不读取的注释体积之中。<strong>基因座并不能证明品系标记了什么</strong>：异位表达、发育期的一过性表达以及重组的完全程度都留给验证记录，纯度与完全程度分别计算，彼此不可互相化约。标记为阴性并不能证明不存在连接。功能性结论需要电生理或干预；定量的体积解剖需要另一个胶囊。仅供研究使用：不构成临床疗效、安全性或功能连接的证据。</p><hr>' +
-    '<h2>🔬 来源</h2>' +
-    '<ul><li>📄 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4165084/">Card J. P., Enquist L. W. Transneuronal circuit analysis with pseudorabies viruses. <em>Curr Protoc Neurosci</em> 2014</a></li>' +
-    '<li>📄 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4469731/">Callaway E. M., Luo L. Monosynaptic circuit tracing with glycoprotein-deleted rabies viruses. <em>J Neurosci</em> 2015;35:8979-8985</a></li>' +
-    '<li>📄 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4939302/">Ruigrok T. J. H. et al. Caveats in transneuronal tracing with unmodified rabies virus. <em>Front Neural Circuits</em> 2016;10:46</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00104">OnSiteSeq Caps 注册表中的胶囊卡片</a></li></ul>';
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_tracing_specificity.svg" alt="多突触示踪示意图" style="max-height:120px;margin-bottom:1rem"><h1>多突触示踪的特异性</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">根据对照、时间和构建体性质评估示踪结果</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p><strong>tracing.specificity</strong> 根据方向、注射部位、五项对照、标记出现时间、扩散、重复性和毒性评估多突触示踪论断。RefCheck 核对构建体和驱动品系参考序列，脑区名称则与输入本体进行核对。</p>' +
+    '<p>结果分别报告解剖学特异性、估计的突触级数和功能连接。单一时间点不能确定级数，解剖标记也不能证明功能。仅供科研使用（RUO）。</p>' +
+    '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00104">工具卡片 CAPS-2026-00104</a></p>';
 
   /* ── compound.standardize: chemical identity under declared rules (CAPS-2026-00094) ── */
   ZH['/compound-standardize/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_compound_standardize.svg" alt="上方为目录条目——结构连同被虚线圈出的反离子；向下的箭头代表已声明的规则；下方为标准形式与 InChIKey 的三段区块" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>化学结构的身份与规范化</h1>' +
-    '<p style="font-size:1.2em;color:#555">标准形式是规则的产物，而非关于分子的事实：按其他规则算出的键是另一个标识符，而不是对这一个的近似</p></div><hr>' +
-    '<h2>🧭 为什么需要它</h2>' +
-    '<p>结构规范化工具<strong>总会给出一个键</strong>。脱错了盐、选了另一种互变异构体、中和了电荷、丢失了立体化学、装了另一版 InChI——输出的都不是拒绝，而是一个整洁可信、看上去与正确结果别无二致的 InChIKey。两份目录由此相合或相左，而仅凭这些键无法说明原因。</p>' +
-    '<p>根源在于<strong>并不存在唯一正确的标准形式</strong>。ChEMBL、RDKit 的规范化器与某个实验室自定的规则会给出同一物质的不同形式，而每一种在其自身体系内都是正确的。因此，比较按不同规则算出的键是<strong>无效的，而不是近似的</strong>：两个 InChIKey 要么相同，要么不同。本胶囊要求在输入文档中声明全部六项规则，并让规则随键一同传递。</p><hr>' +
-    '<h2>🧬 胶囊如何工作</h2>' +
-    '<ul><li><strong>📥 输入：</strong>一份 JSON 文档——六项规则（输入格式、盐、电荷、互变异构体、立体化学、同位素标记）、RDKit 与 InChI 的版本，以及带标识符和结构（SMILES 或 molfile）的条目。最多 2000 条。</li>' +
-    '<li><strong>输入层。</strong>不从数据中推断任何内容：未设定的规则即为拒绝，而不是采用默认值。其他软件包的规则（<code>inchi_standard</code>、<code>chembl_standardiser</code>、<code>major_at_ph74</code>、<code>strip_known_counterions</code>、<code>assign_from_name</code>、<code>keep_labels</code>）被<strong>按名称</strong>列出并拒绝——它们是另外的规则，而不是同一规则的另一种实现。</li>' +
-    '<li><strong>结构筛查。</strong>根本不具备单一身份的条目会被拒绝：R 基团与查询原子、聚合物重复单元、含配位键的金属配合物、固定元素表之外的元素，以及标记化合物。</li>' +
-    '<li><strong>规则按声明的顺序施加</strong>——盐 → 电荷 → 互变异构体 → 立体化学——每一步都记录施加前后的结构、是否发生变化，以及两侧各有多少立体中心。被去除的组分被完整记录，以便在纸面上复原该次去除。</li>' +
-    '<li><strong>与证明核对。</strong>每一条目的精确单同位素质量先由一个从 Lean 4 中已证明定义编译而成的二进制程序计算，再由 Python 的整数镜像计算，最后才与 RDKit 比对。</li>' +
-    '<li><strong>📤 输出：</strong>供 AI 智能体使用的 <code>summary.json</code>（已声明的规则与工具链、步骤顺序、标准 SMILES、分子式、电荷、InChI、InChIKey、精确质量、各步骤来源、被去除的组分、冲突分组、标志、十一条界限），以及不含外部链接与脚本的 HTML 报告。</li></ul><hr>' +
-    '<h2>🧱 何处拒绝，何处计算</h2>' +
-    '<ul><li><strong>对标记化合物的拒绝。</strong>标记物与未标记物具有<strong>相同的</strong>分子式：RDKit 对 <code>[13CH4]</code> 同样打印 <code>CH4</code>，PubChem 给出的咖啡因-d9 分子式与咖啡因相同，而质量相差 9.06 Da。分子式核对在原理上无法发现这一点——因此标记化合物在输入处即被拒绝，而不是&laquo;小心称量&raquo;。内标不得被当作分析物放行。</li>' +
-    '<li><strong>对不具单一身份条目的拒绝。</strong>R 基团是一族化合物，为一族给出一个键，对其中每一个成员都是错的。在聚合度未声明之前，重复单元没有分子式。固定元素表之外的元素在这里<strong>根本没有质量</strong>：在分子式的任何位置把未知元素混入已知元素之中都不可能——这是一条定理，而不是一项检查。</li>' +
-    '<li><strong>当目录自相矛盾时的拒绝。</strong>条目中声明的分子式、质量或 InChIKey 不是计算的输入，而是目录对自身的主张；与其旁边结构不符即为拒绝，并指明字段名。质量按其自身打印精度看待：<code>194.08</code> 主张的是两位小数，不会更多。</li>' +
-    '<li><strong>给出标志而非拒绝</strong>的情形是：条目被接受，但须谨慎阅读——同一规则再次施加时标准形式发生漂移（那就不是身份）；立体中心被立体化学以外的规则去除；被去除的组分与保留的组分大小相当（同样有理由是第二种物质而非反离子）；多个条目到达同一个键。</li>' +
-    '<li><strong>键冲突本身并不等于错误。</strong>它是否恰当取决于目录的用途，这由人来判断：<code>stereo = strip_all</code> 之下的一对对映体，正是被要求产生的冲突。本胶囊会区分文本上本就相同的重复条目与规则造成的冲突。</li></ul><hr>' +
-    '<h2>🔁 如何验证</h2>' +
-    '<ul><li><strong>证明。</strong>Lean 4 中的 <code>libcheck</code> 包（不依赖 mathlib，使用 <code>decide</code> 而非 <code>native_decide</code>，构建时审计公理——仅 <code>propext</code> 与 <code>Quot.sound</code>，没有一处 <code>sorry</code>）：关于&laquo;分子式 → 单同位素质量&raquo;算术的 14 条定理，建立在固定的 16 种 NIST 元素表之上。所有质量均为整数阿托道尔顿（1e-18 Da），内核中完全没有除法，因而不发生舍入。</li>' +
-    '<li><strong>电荷与质子化由定理分开。</strong><code>[M+H]⁺</code> 比同分子式的阳离子恰重一个氢原子；电荷的符号恰好对应一个电子，方向由符号指明。符号反置会使胆碱偏离 1.1 mDa——落在宽松容差之内、而在仪器所声明的精度之外，正是肉眼看不出的那类错误。</li>' +
-    '<li><strong>每个质量、每次运行三层核对。</strong>已证明的二进制程序 → Python 整数镜像（逐位相等的整数，<strong>无容差</strong>）→ RDKit 的 <code>ExactMolWt</code>。前两者不一致将<strong>中止运行</strong>且不打印任何内容：那是我们代码的缺陷，而不是物质的性质。</li>' +
-    '<li><strong>浮点容差是推导出来的，不是指定的。</strong>RDKit 自带的元素表比固定的 NIST 表更粗：碳完全吻合，氢到 2.3e-10，磷到 3.7e-7，碘只到 1.1e-6。单一容差要么对烃类过于宽松，要么对左旋甲状腺素过于严苛——后者在四个碘上相差 4.4e-6 Da。因此容差由分子组成计算得出，而各元素的差距是<strong>在运行时</strong>从 RDKit 读取的：存一份副本会过时，并表现为一次通过的检查。</li>' +
-    '<li><strong>蓄意出错的对照共 22 项。</strong>一项阳性对照，其 InChIKey 是咖啡因、对乙酰氨基酚与胆碱阳离子<strong>已发表的</strong>键；四项必须被接受并带指定标志；十六项拒绝，各有其必须出现的文本；还有一项以形状正确而数值错误的二进制程序替换已证明的内核——退出码 3，且不输出任何身份。每一层都经过变异检验：对每一处被停用的规则、被反置的电子符号、被丢弃的拒绝、被取消的标志与被调换的步骤顺序，这套对照都必须失败——而它确实失败。</li>' +
-    '<li><strong>镜像的离线验收：</strong>镜像内 22 项对照全部通过、162 项测试全部通过，两次运行得到逐字节相同的 <code>summary.json</code>，并单独检查了平台自身的调用方式与被拒绝的输入。</li>' +
-    '<li><strong>端到端云端运行</strong>得到的 <code>summary.json</code> 与镜像内的验收运行、以及在另一台机器上用单独编译的二进制程序所做的独立运行<strong>逐字节相同</strong>：同一个 SHA-256 出现在三处。相符的不只是数字，而是整份文档——包括各步骤的来源与推导出的容差。输入为教学示例，因此这证实的是封装与可复现性，而非本胶囊对某个具体目录的适用性。</li></ul><hr>' +
-    av('🔴 未规划', '🔴 未规划', '🟢 <strong>可用</strong>——胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00094">CAPS-2026-00094</a>') + '<hr>' +
-    '<h2>⚖️ 本胶囊不做什么</h2>' +
-    '<p>按已声明规则得出的身份<strong>不是</strong>关于瓶中之物的主张：既不涉及纯度，也不涉及真伪，更不涉及监管意义上的同一性。证明针对的是在已声明的 16 种元素表之上的<strong>精确</strong>算术；它们不保证 RDKit 由结构构建出了正确的分子式，不保证规范化规则恰当，也不保证该物质即标签所写之物。RDKit 的互变异构体规范化会<strong>去除</strong>立体化学——这已在丙氨酸上测得并以标志报告，但规则仍是其本来的样子。标准 InChI 施加<strong>其自身的</strong>互变异构规则，因此 <code>tautomer = as_declared</code> 并不能把 2-吡啶酮与 2-羟基吡啶分到不同的键上：已声明的规则支配的是标准 SMILES 和被称量的结构，而不是键。平均分子量完全不计算：这里固定的是最丰同位素的质量，不得与标准原子量混用。名称不被解析为任何东西：把名称或 CAS 号变成结构是别人的决定，其错误在下游已无法捕获。本胶囊没有网络。序列、坐标、CDS 与标记不在其范围内——那是 RefCheck 的事。仅供研究使用（RUO）。</p><hr>' +
-    '<h2>🔬 主要来源</h2>' +
-    '<ul><li>📄 <a href="https://www.nist.gov/pbs/atomic-weights-and-isotopic-compositions-relative-atomic-masses">NIST 原子量与同位素组成</a>——固定的 16 种元素表的来源</li>' +
-    '<li>📄 <a href="https://www.rdkit.org/">RDKit——化学信息学工具包</a>——本次构建中为 2026.09.3 版</li>' +
-    '<li>📄 <a href="https://www.inchi-trust.org/">InChI——IUPAC 国际化学标识符</a>——1.07.3 版；键正是由该库计算</li>' +
-    '<li>📄 <a href="https://lean-lang.org/">Lean 4——编写 LibCheck 内核所用的语言与证明助手</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00094">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
-    '<li>📄 <a href="/instrument-emulators/">液相色谱仪与质谱仪模拟器</a>与<a href="/refcheck/">RefCheck：目录与参考一致性</a>——本栏目中的相邻工具</li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_compound_standardize.svg" alt="化学结构身份与规范化" style="max-height:120px;margin-bottom:1rem"><h1>化学结构身份与规范化</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">按照明确规则运行 RDKit 和 InChI</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具按照声明的 RDKit 和 InChI 规则规范化化学结构，包括盐、电荷、互变异构体和立体化学，返回标准结构、InChIKey 和精确质量。</p>' +
+    '<p>规则随结果保存。该工具不评估纯度、样品内容或监管身份。仅供科研使用（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00094">CAPS-2026-00094</a></p>';
   /* ── instrument emulators (CAPS-2026-00089, CAPS-2026-00090) ── */
   ZH['/instrument-emulators/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_instrument_emulators.svg" alt="带两个峰的色谱图，其下为由数条谱线组成的质谱图" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>液相色谱仪与质谱仪模拟器</h1>' +
-    '<p style="font-size:1.2em;color:#555">两台虚拟仪器：AI 智能体通过 Physical MCP 操作，每次测量由人批准</p></div><hr>' +
-    '<h2>🧭 为什么需要它</h2><p>在让智能体接触真实仪器之前，应先在出错没有代价的环境中演练工作流程。模拟器的行为与真实仪器相似：有方法、限值、系统适用性测试、质控和故障。<strong>信号为计算所得，并非测量结果：</strong>不能据此对真实物质下结论。</p><hr>' +
-    '<h2>🔬 两台仪器，两个不同的问题</h2><ul><li><strong>液相色谱仪</strong>（二极管阵列检测器）回答样品瓶中有几种物质、各占多少。它不知道物质是什么，因此会放过被调换但纯净的样品瓶。</li><li><strong>质谱仪</strong>（单四极杆，直接进样，ESI+ 和 ESI−）回答质量是否与声明的分子式相符，并能发现调换。它不测量纯度，也不能区分异构体。</li></ul><hr>' +
-    '<h2>🧬 工作流程</h2><ul><li><strong>方案。</strong>智能体编制序列：空白、系统适用性、样品、质控。在任何操作之前，由十五项检查评估方案。</li><li><strong>批准。</strong>由人阅读并批准方案。只运行该方案：更换样品或方法需要重新批准。</li><li><strong>测量。</strong>执行器再次检查仪器，进样，并在质控未通过时停止。</li><li><strong>📤 输出：</strong>每个样品的判定、mzML 文件、带哈希链的日志以及全部 MCP 调用记录。</li></ul><p><strong>浏览器中的模拟器。</strong>在 Cloud 中，两台仪器就在浏览器里的同一张工作台上。您组建批次、给予批准、观察信号并寻找隐藏的故障。可以连接自己的智能体，批准权仍在您手中。模拟器页面目前仅提供俄语。</p><hr>' +
-    '<h2>🔁 如何验证</h2><ul><li><strong>盲测</strong>使用新的物质和批次编号：液相色谱仪在 276 个样品中正确判定 274 个，质谱仪为 120/120。信号和答案由同一项目生成，因此这检验的是流程，而不是在真实仪器上的准确性。</li><li><strong>可重复性：</strong>相同方案产生相同字节。</li><li><strong>拒绝：</strong>没有批准、方案哈希不符或仪器未就绪时，胶囊不进行测量。</li></ul><hr>' +
-    av('🔴 未计划', '🔴 未计划', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00089">CAPS-2026-00089</a> (液相色谱仪)和 <a href="https://caps.onsiteseq.io/CAPS-2026-00090">CAPS-2026-00090</a> (质谱仪)，<a href="https://cloud.onsiteseq.io/tools/hplc">浏览器中的模拟器</a>') + '<hr>' +
-    '<h2>⚖️ 模拟器不做什么</h2><p>不能替代仪器，也不描述真实物质：若未指定，保留时间和光谱按约定由分子式推导。胶囊记录批准者姓名，但不核实身份。胶囊内部由脚本客户端而非语言模型执行协议。仅供研究和教学使用（RUO）。</p>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_instrument_emulators.svg" alt="液相色谱与质谱模拟器" style="max-height:120px;margin-bottom:1rem"><h1>液相色谱与质谱模拟器</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">由 Physical MCP 控制的虚拟 HPLC 和质谱仪</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>两个模拟器再现液相色谱和质谱工作流程，包括方案、检查、人工批准、运行和日志。梯度与流速改变分离，ESI 模式改变计算谱图。</p>' +
+    '<p>色谱仪评估紫外纯度，质谱仪核对质量与分子式。信号为计算所得，并非实际测量。仅供科研使用（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00089">CAPS-2026-00089</a> · <a href="https://caps.onsiteseq.io/CAPS-2026-00090">CAPS-2026-00090</a></p>';
   /* ── 基于 Kaplan–Meier 曲线的伪个体数据 (CAPS-2026-00083) ── */
   ZH['/km-reconstruct/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_km_reconstruct.svg" alt="两条阶梯状 Kaplan–Meier 曲线、其中一条上的数字化点以及一行风险人数表" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>基于 Kaplan–Meier 曲线的伪个体数据</h1>' +
-    '<p style="font-size:1.2em;color:#555">根据已发表曲线和风险人数表重建（时间、事件）数据 — 在运行前固定的容差内与已发表值核对</p></div><hr>' +
-    '<h2>🧭 为什么需要</h2>' +
-    '<p>间接比较、MAIC、生存外推以及核查他人结论常常需要个体患者数据，而文献中只有 Kaplan–Meier 曲线和风险人数表。Guyot 2012 算法可据此重建伪个体数据。但数字化错误、组别标签互换或被“调整”的容差会悄无声息地产生一条“看似合理”的曲线。本胶囊将重建结果与已发表数字核对，在人工批准检查之前不发布数据。</p><hr>' +
-    '<h2>🧬 胶囊如何工作</h2>' +
-    '<ul><li><strong>📥 输入：</strong>由一名或两名数字化人员得到的曲线点（含明确的 (0; 1) 点）、风险人数表、带文中位置的已发表值（事件数、中位数、时间点生存率、带 CI 的 HR），以及分析计划：组别、随机化人数、刻度、时间单位和容差。</li>' +
-    '<li><strong>第一阶段 — 检查。</strong>Guyot 重建、Kaplan–Meier 曲线、中位数、Cox HR（Efron 结处理）。与已发表值核对：风险人数不少于 max(10; 10% n) 区间内的曲线、风险表、事件数、作为曲线上点 (m; 0.5) 的中位数、时间点生存率、HR。两名数字化人员的结果相互比较。HTML 报告叠加数字化曲线与重建曲线。不发布伪个体数据。</li>' +
-    '<li><strong>第二阶段 — lock</strong>，仅在与检查指纹绑定的人工批准之后：<code>pseudo_ipd.csv</code>（列：<code>subject_id</code>、<code>group</code>、<code>time</code>、<code>event</code>、<code>source</code>）、标记为“重建”的数据字典以及 <code>recon_lock</code>。</li>' +
-    '<li><strong>📤 输出：</strong>供 AI 智能体使用的 <code>summary.json</code>、逐项目标的 <code>fidelity.csv</code>，以及仅供研究使用（RUO）的报告。</li></ul>' +
-    '<p>数字化结果绝不会被悄悄修正：负时间、缺少 (0; 1) 点、曲线上升超过容差、风险表区间内没有点，或 n(0) 与随机化人数不符，都会停止运行。优先采用已发表的 HR 而非重建 HR：仅当未发表 HR 时才发布 ITC 行。</p><hr>' +
-    '<h2>🔁 如何验证</h2>' +
-    '<ul><li><strong>参照实现：</strong>在 53 条合成曲线中 53 条的伪个体数据与 IPDfromKM 0.1.10 完全一致，HR 与 R survival 一致（|Δ log HR| < 10⁻⁸）。唯一差异：舍入产生的 −1 事件被置零并标记，而不是悄悄保留。</li>' +
-    '<li><strong>已知真值的模拟</strong>，按运行前固定的方案进行（三个版本，全部结果保留）。第三版：每组 200 人及以上时，误阻断 0–4%，组别互换 100% 被发现，夸大的 HR 100% 被发现，被替换的中位数 98–100% 被发现。每组 60 人时门控会拒绝多达一半的正确重建，因此每组少于 200 人时带有 <code>SMALL_ARM_GATE_UNCONFIRMED</code> 标记。</li>' +
-    '<li><strong>已发表试验：</strong>Bonner 2006（NEJM，西妥昔单抗联合放疗，局部区域控制）。原始数字化被停止（负时间）；经过三项预先记录的修正后，HR 0.717 对比已发表的 0.68，中位数 14.8 和 25.4 个月对比 14.9 和 24.4 — 所有目标均在容差内。</li></ul><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    tbl(['平台', '可用状态'], [
-      ['<strong>OnSiteSeq Cockpit Edge</strong>', '🔴 不提供'],
-      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🔴 不提供'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00083">CAPS-2026-00083</a>']
-    ]) + '<hr>' +
-    '<h2>⚖️ 胶囊不做什么</h2>' +
-    '<p>不对图像进行数字化，也不读取 PDF — 曲线点和风险表由人准备。不将曲线延伸到最后一个数字化点之后。伪个体数据是重建结果而非患者数据：没有协变量，因此无法进行分层或校正分析。绝不以重建 HR 替代已发表 HR。仅供研究使用（RUO），不能替代对原始个体数据的分析。</p><hr>' +
-    '<h2>🔬 主要来源</h2>' +
-    '<ul><li>📄 <a href="https://doi.org/10.1186/1471-2288-12-9">Guyot P, Ades AE, Ouwens MJNM, Welton NJ. Enhanced secondary analysis of survival data: reconstructing the data from published Kaplan–Meier survival curves. BMC Med Res Methodol. 2012;12:9</a></li>' +
-    '<li>📄 <a href="https://doi.org/10.1186/s12874-021-01308-8">Liu N, Zhou Y, Lee JJ. IPDfromKM: reconstruct individual patient data from published Kaplan–Meier survival curves. BMC Med Res Methodol. 2021;21:111</a></li>' +
-    '<li>📄 <a href="https://doi.org/10.1056/NEJMoa053422">Bonner JA et al. Radiotherapy plus cetuximab for squamous-cell carcinoma of the head and neck. N Engl J Med. 2006;354:567–578</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00083">OnSiteSeq Caps 注册表中的胶囊卡片</a></li>' +
-    '<li>📄 <a href="/itc/">荟萃分析与间接比较 (ITC)</a> 与 <a href="/rct-extract/">随机试验数据提取</a> — 本栏目中的相邻胶囊</li></ul>';
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_km_reconstruct.svg" alt="基于 Kaplan–Meier 曲线的伪个体数据" style="max-height:120px;margin-bottom:1rem"><h1>基于 Kaplan–Meier 曲线的伪个体数据</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具使用 Guyot 方法，根据数字化 Kaplan–Meier 曲线和风险表重建伪个体数据，并与已发表曲线、中位数、事件数和 HR 核对。</p>' +
+    '<p>不负责图像数字化。审核和批准后生成锁，ITC 导出取决于所选配置。仅供科研使用（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00083">CAPS-2026-00083</a></p>';
   /* ── RWE-ATT 外部对照组 (CAPS-2026-00096) ── */
   ZH['/rwe-iptw/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
-    '<img src="/assets/images/logo/icon_rwe.svg" alt="外部对照组,IPTW-ATT" style="max-height:120px;margin-bottom:1rem">' +
-    '<h1>与外部对照组的比较 (RWE-ATT)</h1>' +
-    '<p style="font-size:1.2em;color:#555">基于个体患者数据,比较单臂试验与真实世界治疗 — 在任何人看到结局之前先检查研究设计</p></div><hr>' +
-    '<h2>🧭 为什么需要</h2>' +
-    '<p>新药越来越多地依据单臂试验获批,并与外部对照组比较:即接受医生选择治疗的真实世界患者。Moreau 等人 (Adv Ther, 2024) 正是这样做的:在三类药物暴露的多发性骨髓瘤中,将 MajesTEC-1 的特立妥单抗与 LocoMMotion 和 MoMMent 队列进行比较。</p>' +
-    '<p>方法为逆概率处理加权 (IPTW),估计目标为 ATT:对外部对照重新加权,使其已测量的基线特征与治疗组相似。其弱点在于研究者的自由度:一旦看到结局,协变量、入选标准和权重截断都很容易被调整。胶囊封堵了这种自由度。</p><hr>' +
-    '<h2>🧬 胶囊如何工作</h2>' +
-    '<ul><li><strong>📥 输入:</strong><code>ipd.csv</code> — 每位患者一行(基线特征、入选标准、日期、缓解、PFS、OS、DOR),数据字典,以及可选的自定义分析计划。</li>' +
-    '<li><strong>第一阶段 — 设计。</strong>按方案入选、倾向评分、ATT 权重、对照组有效样本量、重叠与协变量平衡(加权前后的 SMD)。<strong>此阶段不比较结局,结局也不会出现在结果中</strong>;胶囊只检查其完整性。设计由人批准,而非由智能体批准。</li>' +
-    '<li><strong>第二阶段 — 结局</strong>,仅凭已批准设计的密钥:缓解率 (RR、OR)、加权 Kaplan–Meier 曲线、中位数、HR、比例风险检验。若批准后数据或计划发生变化,密钥不匹配,结局不会被计算。</li>' +
-    '<li><strong>📤 输出:</strong>供 AI 智能体使用的 <code>summary.json</code>(标志、需要人决定的问题、估计值)以及仅供研究使用 (RUO) 的 HTML 报告:倾向评分直方图、平衡图、生存曲线。结果中不含患者 ID。</li></ul><hr>' +
-    '<h2>🛑 胶囊何时停止</h2>' +
-    tbl(['情形', '标志'], [
-      ['只有已发表的汇总数据,没有个体患者数据', '<code>IPD_REQUIRED</code>'],
-      ['部分治疗患者在外部对照中没有相似患者', '<code>NO_OVERLAP</code>'],
-      ['单个对照患者承担超过总权重的 10%', '<code>EXTREME_WEIGHTS</code>'],
-      ['对照组有效样本量过小', '<code>ESS_TOO_LOW</code>'],
-      ['加权后仍有 |SMD| &gt; 0.2', '<code>BALANCE_NOT_ACHIEVED</code>'],
-      ['缺失数据、入选标准不明确、日期顺序错误', '<code>MISSINGNESS_HIGH</code>、<code>COHORT_DEFINITION_AMBIGUOUS</code>、<code>INDEX_DATE_INVALID</code>']
-    ]) +
-    '<p>警告不会停止分析,但会标记估计值。例如,对照组完全缓解仅有个别事件时,RR 超过 100 被报告为不稳定的估计,而不是测得的效应。</p><hr>' +
-    '<h2>🔁 可重复性</h2>' +
-    '<ul><li>方法已在已知真值的合成数据上验证:在比论文大 8 倍的数据集上,ATT 估计在对数尺度上的偏倚不超过 0.066,而未加权比较为 0.08–0.21。七个预埋问题各自触发相应标志。</li>' +
-    '<li>Moreau 等人 2024 年的方案配置连同已发表数值固定在胶囊中。提交原始个体试验数据时启用与已发表数值的比对;没有这些数据,胶囊会明确说明论文未被复现。</li>' +
-    '<li>镜像按摘要 (digest) 固定。离线重复运行得到逐字节相同的结果,包括在另一台机器上。</li>' +
-    '<li>当前版本为 0.1.1。在 0.1.0(CAPS-2026-00046)中,结局和患者 ID 会进入结果的内部目录;两个版本的计算相同,但在 0.1.0 中批准的设计需要重新批准。</li></ul><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    tbl(['平台', '可用状态'], [
-      ['<strong>OnSiteSeq Cockpit Edge</strong>', '🔴 不提供'],
-      ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🔴 不提供'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00096">CAPS-2026-00096</a>']
-    ]) + '<hr>' +
-    '<h2>⚖️ 胶囊不能证明什么</h2>' +
-    '<p>加权只平衡已测量的特征。未测量的混杂、缓解评估的差异(试验独立委员会与真实世界委员会)以及观察期的差异依然存在。成功复现并不能使比较成为随机化比较。胶囊是仅供研究使用 (RUO) 的工具,不提供治疗建议。</p><hr>' +
-    '<h2>🔬 主要来源</h2>' +
-    '<ul><li>📄 <a href="https://doi.org/10.1007/s12325-023-02738-0">Moreau P et al. Comparative Effectiveness of Teclistamab Versus Real-World Physician\'s Choice of Therapy in LocoMMotion and MoMMent. Adv Ther. 2024;41(2):696–715</a></li>' +
-    '<li>📄 <a href="https://doi.org/10.1080/00273171.2011.568786">Austin PC. An Introduction to Propensity Score Methods for Reducing the Effects of Confounding in Observational Studies. Multivariate Behav Res. 2011</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00096">OnSiteSeq Caps 注册表中的胶囊卡片</a></li></ul>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_rwe.svg" alt="与外部对照组的比较 (RWE-ATT)" style="max-height:120px;margin-bottom:1rem"><h1>与外部对照组的比较 (RWE-ATT)</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具利用个体数据、倾向评分、ATT IPTW 权重、人群重叠、ESS 和协变量平衡，比较单臂研究与外部对照组，再计算预设结局。</p>' +
+    '<p>查看结局前由人批准设计。重叠不足、ESS 过低或失衡会停止分析。不构成治疗建议（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00096">CAPS-2026-00096</a></p>';
   /* ── HBV 乙型肝炎 ── */
   ZH['/hbv/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem">' +
@@ -6664,7 +4800,7 @@
     '<h2>🧬 流程说明</h2>' +
     '<p><strong>乙型肝炎病毒 (HBV)</strong> 是一种嗜肝 DNA 病毒,基因组为部分双链 DNA(约 3.2 kb)。慢性乙型肝炎是全球肝硬化和肝细胞癌 (HCC) 的首要病因:据世界卫生组织估计,全球约有 2.54 亿 HBV 感染者,其中约三分之一在中国。现代核苷(酸)类似物(恩替卡韦、替诺福韦)具有较高的耐药屏障,但亚洲有数百万患者曾长期服用拉米夫定和阿德福韦——体内已积累耐药突变。</p>' +
     '<p>我们的流程基于纳米孔测序数据确定<strong>病毒基因型 (A–J)</strong>、<strong>逆转录酶(聚合酶)耐药谱</strong>、导致 HBeAg 阴性病程的 preC/BCP 突变,以及 HBsAg 逃逸突变——为治疗方案的选择与调整提供完整的病毒基因组档案。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:血浆/血清。最佳方案:<em>pol</em> 与 preS/S 扩增子测序<strong>或</strong>全基因组覆盖的靶向富集。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。最佳方案:<em>pol</em> 与 preS/S 扩增子测序<strong>或</strong>全基因组覆盖的靶向富集。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — HBV 基因型、核苷(酸)类似物敏感性谱、preC/BCP 与 HBsAg 逃逸状态。</li></ul><hr>' +
     '<h2>🧭 巴尔的摩分类:VII — 双链DNA-逆转录(副逆转录病毒)</h2>' +
     '<p>VII 类为副逆转录病毒:基因组是 DNA,但复制需经逆转录 —— 与 VI 类逆转录病毒恰好"镜像"相反。HBV 病毒颗粒中包装的是部分双链环状 DNA(rcDNA,约 3.2 kb),进入肝细胞核后被修复为共价闭合环状 DNA(<strong>cccDNA</strong>)—— cccDNA 正是慢性化的储库,现有核苷(酸)类似物无法将其清除。以 cccDNA 为模板转录出前基因组 RNA(<strong>pgRNA</strong>),病毒聚合酶(<em>pol</em> 基因)在装配新颗粒时将其逆转录回 DNA。因此 HBV 的耐药突变就是 <em>pol</em> 基因 rt 结构域的突变:经典的 YMDD 替换 <strong>rtM204V</strong> 改变逆转录酶的催化基序,使拉米夫定失效(见下方突变表)。</p>' +
@@ -6802,7 +4938,7 @@
     '<h2>🧬 流程说明</h2>' +
     '<p><em>幽门螺杆菌 (Helicobacter pylori)</em> 是一种定植于胃黏膜的革兰阴性细菌 — 慢性胃炎和消化性溃疡的首要病因,也是胃癌的危险因素(IARC 1 类致癌物)。根除成功率直接取决于菌株的敏感性 — 尤其是对克拉霉素和左氧氟沙星的敏感性。</p>' +
     '<p>我们的流程基于纳米孔测序数据,直接从活检样本中确定完整的耐药谱和关键毒力因子(<em>cagA</em>、<em>vacA</em>),无需培养 — 幽门螺杆菌生长缓慢且培养条件苛刻,传统细菌学方法需要 7–14 天。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别(R10.4.1 化学体系,Dorado SUP)后的原始 <code>FASTQ</code> 数据。样本:胃窦或胃体活检组织。最佳方案:<em>23S rRNA</em> 与 <em>gyrA</em> 位点扩增子测序<strong>或</strong>培养物/富集样本的全基因组测序 (WGS)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别(R10.4.1 化学体系,Dorado SUP)后的原始 <code>FASTQ</code> 数据。最佳方案:<em>23S rRNA</em> 与 <em>gyrA</em> 位点扩增子测序<strong>或</strong>全基因组测序 (WGS)。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告,包含根除方案的敏感性谱和毒力因子状态;面向生物信息分析师的质控报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -6955,7 +5091,7 @@
     '<p><strong>高毒力肺炎克雷伯菌 (hvKP)</strong> 是肺炎克雷伯菌的一种变异型,可在免疫功能正常的患者中引起原发性化脓性肝脓肿并发生转移性播散(眼内炎、脑膜炎、肺及软组织脓肿)。其特征为荚膜血清型 <strong>K1/K2</strong>、优势序列型 <strong>ST23</strong> 以及高黏液表型(拉丝试验阳性)。关键危险因素是糖尿病。</p>' +
     '<p>毒力由大型 <strong>pLVPK 型质粒</strong>(约 200 kb)决定:其标志物包括荚膜调控因子 <strong>rmpA/rmpA2</strong>、气杆菌素位点(<strong>iucA/iutA</strong> — hvKP 最具特异性的标志物)、沙门菌素 <strong>iroB</strong> 和代谢标志物 <strong>peg-344</strong>。该质粒富含重复序列与插入序列元件,短读长无法完整组装 — 这正是纳米孔测序的核心优势:长读长可解析毒力与耐药质粒的完整结构,实现混合/T2T 组装,并同时获得 MLST、荚膜分型 (wzi、Kaptive) 和耐药组。</p>' +
     '<p>我们的流程回答感染控制的核心问题:<strong>高毒力与碳青霉烯耐药性的汇聚</strong>。中国医院中高致死率的 ST11 CR-hvKP (blaKPC-2) 暴发表明,追踪此类汇聚型菌株是优先任务。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:培养物、腹水/穿刺液、血液。最佳方案:分离株全基因组测序或靶向/宏基因组富集。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。最佳方案:分离株全基因组测序或靶向/宏基因组富集。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — hvKP/cKP 判定、荚膜血清型与 wzi 等位基因、ST (MLST)、pLVPK 质粒毒力标志物谱、耐药组及汇聚风险评估。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -7016,7 +5152,7 @@
     '<p><strong>大别班达病毒 (Dabie bandavirus)</strong>(旧称 SFTS 病毒,SFTSV)是白纤病毒科 (<em>Phenuiviridae</em>,布尼亚病毒目 <em>Bunyavirales</em>) 的一种分节段有囊膜病毒,为发热伴血小板减少综合征的病原体。基因组由三条负链/双义单链 RNA 节段组成:<strong>L</strong>(约 6.3 kb,RNA 依赖的 RNA 聚合酶 RdRp)、<strong>M</strong>(约 3.3 kb,糖蛋白 Gn/Gc — 中和抗体的主要靶标)和 <strong>S</strong>(约 1.7 kb,核蛋白 N 和非结构蛋白 NSs — 干扰素应答拮抗剂,以双义方向编码)。病毒主要由长角血蜱 (<em>Haemaphysalis longicornis</em>) 传播;疫源地位于中国东部和中部(河南、山东、安徽、湖北、江苏等省)以及日本和韩国。</p>' +
     '<p>临床表现为发热、血小板减少、白细胞减少、胃肠道症状、出血和多器官功能障碍;不同观察系列的病死率可达 10–30%。已有通过接触患者血液和分泌物发生人际传播的报道(包括医务人员和家庭成员)。目前无特异性治疗和获批疫苗;利巴韦林无效,法匹拉韦曾在日本进行研究。</p>' +
     '<p>疾病急性期病毒载量高,病毒可通过直接测序可靠检出:在中国广泛应用的临床宏基因组测序 (mNGS) 最常为不明原因发热带来 SFTS 诊断。我们的流程 (RUO) 实现了<strong>面向流行区现场研究的纳米孔 mNGS</strong>:长读长几乎可以完整覆盖整个节段,不仅能鉴定病毒,还能进行 L/M/S 节段分析、系统发育分析及谱系间节段重配追踪,并将 SFTS 与其他出血热和立克次体病相鉴别。配备 Flongle 测序芯片的 Nanoporus 测序仪可快速给出结果,适合在流行区现场开展研究。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:急性期血浆/血清或全血。最佳方案:去除核糖体 RNA/宿主背景的宏基因组测序<strong>或</strong>针对 L/M/S 节段的靶向富集。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。最佳方案:去除核糖体 RNA/宿主背景的宏基因组测序<strong>或</strong>针对 L/M/S 节段的靶向富集。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — 大别班达病毒鉴定、L/M/S 节段覆盖度与一致序列、遗传谱系与重配迹象,以及与其他发热病原体的鉴别。</li></ul><hr>' +
     '<h2>🧭 巴尔的摩分类:V — 负链ssRNA(负义单链RNA)</h2>' +
     '<p>与流感病毒一样,SFTSV 属于 V 类:基因组为负链单链RNA,无法直接翻译,因此病毒自带 RdRp 进入细胞,合成(+)链 mRNA。基因组分为<strong>三个节段</strong>:<strong>L</strong> 编码 RdRp 本身,<strong>M</strong> 编码囊膜糖蛋白 Gn/Gc,<strong>S</strong> 编码核衣壳蛋白 N。一个教科书式的细节:布尼亚病毒的 S 节段采用<strong>双义(ambisense)</strong>策略 —— N 蛋白由病毒(−)链编码,而非结构蛋白 NSs 以相反的(+)方向编码,即翻译两种蛋白需要两种极性的 RNA。与流感一样,分节段特性为重配打开了大门 —— 不同谱系之间交换 L/M/S 节段,流程正是通过节段系统发育的不一致性来追踪这一现象。</p>' +
@@ -7092,7 +5228,7 @@
     '<p>该种包含多个致病型:水稻致病型 (<em>Oryza</em>) 和 <em>Triticum</em> 致病型 — "小麦瘟病" (wheat blast) 的病原,最早出现于南美洲,后传入孟加拉国 (2016) 和非洲。致病型的鉴别对检疫防控至关重要。</p>' +
     '<p>病原群体进化极快:抗病水稻品种(携带 <strong>Pi</strong> 基因)几年内就会被"突破"。因此需要在田间持续监测生理小种和效应蛋白谱。无毒基因(<strong>Avr</strong> 效应蛋白:<em>Avr-Pita</em>、<em>Avr-Pik</em>、<em>Avr-Piz-t</em>、<em>Avr-Pii</em> 等)决定哪些 Pi 基因对当地小种仍然有效。效应蛋白基因常位于亚端粒区,处于重复序列与转座子之中 — 短读长难以解析,而 <strong>ONT 长读长可实现这些位点的完整组装与定相</strong>。</p>' +
     '<p>我们的流程对感病水稻叶片和节部直接在田间(Flongle 芯片)进行<strong>宏基因组与靶向纳米孔测序</strong>。数小时内,农艺师即可获得病原的种与致病型鉴定、<strong>Avr 效应蛋白谱</strong>(抗病品种选择建议)、<strong>杀菌剂敏感性谱</strong>(杀菌剂方案建议)以及病原谱系迁移监测数据。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:感病水稻叶片与节部、组织匀浆。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。</li>' +
     '<li><strong>📤 输出:</strong> 面向农艺师的仅供研究使用 (RUO) HTML 报告 — 病原的种与致病型、Avr 效应蛋白谱、杀菌剂敏感性。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -7139,6 +5275,9 @@
     '<img src="/assets/images/logo/icon_hlb.svg" alt="柑橘黄龙病 (HLB)" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>柑橘黄龙病 — CLas / CLaf / CLam</h1>' +
     '<p style="font-size:1.2em;color:#555">基于四个位点和 RefCheck 的三种韧皮部杆菌研究性鉴别面板</p></div><hr>' +
+    '<h2>病害与研究目标</h2>' +
+    '<p>柑橘黄龙病（HLB）是一种严重的细菌病害，与 <em>Candidatus</em> Liberibacter 相关并由柑橘木虱传播。细菌危害韧皮部，导致叶片黄化和不对称斑驳、枝梢枯死、果实变小畸形并提前脱落，树体逐渐衰退。</p>' +
+    '<p><strong>HLB 的研究目标不是选择杀菌剂，因为杀菌剂不能作用于其细菌病原。</strong>本面板旨在更可靠地区分 CLas、CLaf 和 CLam，为后续植物检疫以及病原与媒介传播控制提供研究基础。RUO 结果既不是植物检疫诊断，也不是处理处方。</p>' +
     '<h2>原型说明</h2>' +
     '<p>本面板是用于 <em>Candidatus</em> Liberibacter asiaticus (CLas)、Ca. L. africanus (CLaf) 和 Ca. L. americanus (CLam) 的研究性分子鉴别面板,不是通用 Liberibacter spp. 检测。</p>' +
     '<p>每条读段先选择一个最佳位点,再对物种组投票。dnaA、dnaE、murC 和 lysS 必须一致支持唯一目标。CLso、Liberibacter crescens、混合样本和位点冲突不会得到 PASS。</p>' +
@@ -7190,7 +5329,7 @@
     '<p>地中海贫血的诊断历来是割裂的:α-缺失用 gap-PCR 检测,缺失与重复用 MLPA,<em>HBB</em> 点突变用 Sanger 测序。根源在于该位点本身的遗传学特点:<strong>α-地中海贫血</strong>以<strong>大片段缺失</strong>为主(--SEA、-α3.7、-α4.2、--MED、--THAI 等),且 <em>HBA</em> 簇含有高度同源的重复序列和假基因,短读长 NGS 原则上无法解析该区域。<strong>β-地中海贫血</strong>则以 <em>HBB</em> 点突变为主 — 在中国最常见的是 CD41-42 (-TTCT)、IVS-II-654 (C&gt;T)、CD17 (A&gt;T)、-28 (A&gt;G) 和 CD71-72。</p>' +
     '<p><strong>Oxford Nanopore 长读长</strong>用一项检测解决问题 — 针对 <em>HBA/HBB</em> 位点的 LR-PCR 扩增子或靶向富集 / adaptive sampling 可以:(1) 直接检出大片段缺失并确定精确断裂点;(2) 解析 <em>HBA1/HBA2</em> 同源性;(3) 对突变进行定相 (cis/trans);(4) 同时检出 <em>HBB</em> 点变异。已发表研究显示 ONT 方法与 gap-PCR/MLPA/Sanger 组合完全一致 — 用一项检测替代 3–4 项独立检测。</p>' +
     '<p>我们的流程输出统一的基因组档案:α-缺失与非缺失型变异、<em>HBB</em> 突变、单倍型定相以及面向遗传咨询的现成解读。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:血液基因组 DNA(包括用于产前诊断的绒毛膜绒毛/羊水)。最佳方案:<em>HBA</em> 与 <em>HBB</em> 位点长读长扩增子 (LR-PCR)<strong>或</strong>靶向富集 / adaptive sampling。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。最佳方案:<em>HBA</em> 与 <em>HBB</em> 位点长读长扩增子 (LR-PCR)<strong>或</strong>靶向富集 / adaptive sampling。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — α 与 β 位点基因型(缺失、点变异、定相)、携带状态与夫妇风险解读、产前/植入前 (PGT-M) 遗传学研究数据。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -7263,7 +5402,7 @@
     '<h2>🧬 流程说明</h2>' +
     '<p><strong>产气荚膜梭菌</strong>是一种厌氧产孢细菌,与气性坏疽、食物中毒及坏死性肠炎相关。研究级基因组分析用于描述分离株的毒素基因组成和耐药机制。</p>' +
     '<p>流程进行 de novo 基因组组装,通过锁定面板的 ANI 鉴定菌种,执行 MLST 并搜索获得性耐药基因。对于产气荚膜梭菌,还直接从测序读段测量七个毒素基因:报告给出每个 CDS 的深度和完整度,而不只是组装中的命中。</p>' +
-    '<ul><li><strong>📥 输入:</strong> <strong>单一分离株</strong>或单一病原阳性血培养的纳米孔 <code>FASTQ</code>;建议高精度碱基识别。不支持直接伤口、粪便及其他混合临床样本。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 单一病原单一样本的纳米孔 <code>FASTQ</code>;建议高精度碱基识别。不支持含多种病原的混合数据。</li>' +
     '<li><strong>📤 输出:</strong> <code>summary.json</code>、仅供研究使用 (RUO) 的 HTML 报告和技术 QC 报告。不给出 S/I/R 类别或治疗方案。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -7334,7 +5473,7 @@
     '<h2>🧬 流程说明</h2>' +
     '<p><em>肉毒梭菌</em>(Clostridium botulinum)是一种厌氧产孢杆菌,产生<strong>肉毒神经毒素 (BoNT) — 已知毒性最强的物质</strong>:对人的致死剂量估计约为 1–2 纳克/公斤。BoNT 是一种蛋白酶,可切割神经末梢 <strong>SNARE 复合体</strong>的蛋白,阻断神经肌肉接头处乙酰胆碱的释放。临床上表现为<strong>下行性对称性弛缓性麻痹</strong>:复视与上睑下垂 → 吞咽困难与构音障碍 → 呼吸肌麻痹与呼吸衰竭。解毒剂——七价肉毒抗毒素 (BAT)——只能中和循环中的毒素,<strong>仅在早期给药时有效</strong>:已内化毒素的神经元需数周才能恢复。因此,实验室确诊的速度直接决定预后。</p>' +
     '<p>我们的流程基于纳米孔测序数据,执行 <strong>bont 基因直接检测</strong>、根据毒素作用靶点进行<strong>血清分型 (A–G)</strong>、<strong>毒素基因簇分析</strong>(<em>ntnh</em> 与 <em>ha</em> 基因——“前体毒素复合体”)以及<strong>基因簇定位</strong>——染色体、质粒或前噬菌体。ONT 长读长在此具有根本优势:可解析基因簇结构及其水平转移的流行病学。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:可疑食品残留、呕吐物、粪便、血清、伤口材料。最佳方案:快速建库并在 <strong>Flongle</strong> 上运行,适用于现场/实验室快速检测场景 (Edge)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。最佳方案:快速建库并在 <strong>Flongle</strong> 上运行,适用于现场/实验室快速检测场景 (Edge)。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — bont 检测、血清型、基因簇结构 (ha/ntnh)、定位(染色体/质粒/噬菌体)、携带者鉴定;面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -7373,7 +5512,7 @@
     tbl(['类型', '来源/机制', '基因组学的作用'], [
       ['<strong>食源性</strong>', '家庭罐头、风干/熏制鱼、蘑菇——无氧密封食品', '在食品样本和患者样本中检测 bont;血清分型用于溯源'],
       ['<strong>婴儿型</strong>', '孢子在肠道定植(经典因素——1 岁前食用蜂蜜);毒素原位合成', '确认婴儿粪便中的产毒菌株'],
-      ['<strong>创伤型</strong>', '伤口被孢子污染,包括注射吸毒者', '从伤口材料中检测 bont'],
+      ['<strong>创伤型</strong>', '伤口被孢子污染,包括注射吸毒者', '在测序数据中检测 bont'],
       ['<strong>医源性</strong>', '治疗/美容用 BoNT 过量', '与感染性肉毒中毒鉴别'],
       ['<strong>吸入性</strong>', '潜在生物威胁——CDC A 类', '生物安全与卫生监督框架内的检测']
     ]) +
@@ -7406,7 +5545,7 @@
     '<ul><li><strong>抗毒素仅在最初几小时有效</strong> — BAT 只能中和循环中的毒素,实验室确诊每延迟一小时,预后就更差。现场 ONT 测序有望把从样本到基因组学答案的时间从数天缩短到数小时(研究方向,RUO)。</li>' +
     '<li><strong>家庭罐头——俄罗斯和东欧的持续风险</strong> — 风干与熏制鱼(E 型)、蘑菇和蔬菜罐头仍是食源性肉毒中毒的经典来源;无氧密封包装为孢子创造了理想条件。快速分型对食品监管机构的暴发溯源同样重要。</li>' +
     '<li><strong>婴儿肉毒中毒与蜂蜜</strong> — 在一些国家是最常见的肉毒中毒类型;不建议一岁内婴儿食用蜂蜜。确认婴儿粪便中的产毒菌株,可在非典型表现(肌张力低下、哭声微弱、便秘)时加速诊断。</li>' +
-    '<li><strong>注射吸毒者的创伤型肉毒中毒</strong> — 欧洲和北美暴发的持续来源,需要从伤口材料中快速检测。</li>' +
+    '<li><strong>注射吸毒者的创伤型肉毒中毒</strong> — 欧洲和北美暴发的持续来源,需要在测序数据中快速检测 bont。</li>' +
     '<li><strong>“毒药-良药”</strong> — A 型 BoNT(保妥适及类似物)是全球最畅销的生物制药;毒素的双重属性(毒药、药物、潜在生物武器——CDC A 类)使诊断与产毒能力监控同时成为临床、卫生和国防任务。</li>' +
     '<li><strong>水平转移作为威胁</strong> — 在 <em>C. baratii</em> 和 <em>C. butyricum</em> 中发现 bont 表明产毒能力并不绑定于物种;监测基因簇定位(质粒/噬菌体)即是对威胁演化的预测。</li></ul>' +
     '<blockquote><p>⚠️ <strong>双重用途。</strong>本页面与流程仅用于严格的医学诊断和防御目的(生物安全、食品监管)。流程只解决检测与分型任务,不含任何毒素制备或培养方案。</p></blockquote><hr>' +
@@ -7426,7 +5565,7 @@
     '<p><em><strong>索氏帕埃尼梭菌</strong></em>(Paeniclostridium sordellii,旧称 <em>Clostridium sordellii</em>)是<strong>分娩及子宫医疗操作(包括药物流产)后中毒性休克</strong>的病原体。其临床特征特异、不同于普通脓毒症:<strong>无发热休克</strong>、难治性低血压、显著<strong>血液浓缩</strong>(血细胞比容升至 60–70%)、<strong>类白血病反应</strong>(白细胞 4–8 万)、浆膜腔积液。死亡发生在 <strong>2–6 天</strong>内,已发表病例系列中 TSS 型病死率达 <strong>70–100%</strong>。病因是致死性毒素 <strong>TcsL</strong>——大梭菌糖基化毒素家族成员(与 <em>C. difficile</em> 的 TcdB 同源):使小 GTP 酶(Rac、Ras 亚家族)糖基化 → 内皮细胞骨架崩塌 → <strong>全面毛细血管渗漏</strong>。其他武器:出血性毒素 <strong>TcsH</strong> 和神经氨酸酶 <strong>NanS</strong>(抑制剂的有前景靶点)。</p>' +
     '<p><em><strong>败血梭菌</strong></em>(Clostridium septicum)是<strong>非创伤性(自发性)气性坏疽</strong>的病原体,也是重要的临床标志物:<em>C. septicum</em> 菌血症常提示<strong>隐匿性结肠癌或中性粒细胞减少</strong>(细菌经肠壁缺损侵入并播种于肌肉)。其 α-毒素(基因 <strong>csa</strong>)为<strong>成孔毒素</strong>,与气溶素同源,而并非 <em>C. perfringens</em> 那样的磷脂酶 C。自发性坏疽的病死率高于创伤性坏疽。</p>' +
     '<p>我们的流程基于纳米孔测序数据,执行<strong>毒素基因 tcsL/tcsH</strong>(<em>P. sordellii</em>)与 <strong>csa</strong>(<em>C. septicum</em>)的<strong>直接检测</strong>,同时进行<strong>菌种鉴定</strong>(16S rRNA 与种特异性标志物)并与 <em>C. perfringens</em> 及其他梭菌鉴别——为重症、产科和外科医生提供以小时而非天计的基因组学答案。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:血液、病灶组织、子宫抽吸物。最佳方案:快速建库并在 <strong>Flongle</strong> 上运行,适用于现场分析场景 (Edge)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。最佳方案:快速建库并在 <strong>Flongle</strong> 上运行,适用于现场分析场景 (Edge)。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — 菌种鉴定、毒素基因谱、梭菌鉴别系列;面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -7501,7 +5640,7 @@
     '<ul><li><strong>🧪 治疗菌株基因组 QC</strong> — 确认 α-毒素基因缺失及无不良插入;以完整组装出具菌株护照:长读长可解析对梭菌基因组至关重要的重复序列和质粒。</li>' +
     '<li><strong>📍 生物分布监测</strong> — 在肿瘤活检组织和血液中检测 <em>C. novyi-NT</em> DNA(宏基因组学与靶向 panel):确认萌发确实发生在肿瘤而非正常组织。</li>' +
     '<li><strong>🔗 肿瘤基因组背景</strong> — 展望与我们肿瘤流程的联动:肿瘤突变景观作为解读细菌治疗应答的背景。</li></ul>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:治疗菌株培养物、肿瘤活检组织、血液样本。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。</li>' +
     '<li><strong>📤 输出:</strong> 菌株基因组护照报告(完整组装、α-毒素位点状态、质粒);生物分布报告(各样本中 <em>C. novyi-NT</em> 读长占比);面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -7567,7 +5706,7 @@
     '<h2>🧬 流程说明</h2>' +
     '<p><em>气肿疽梭菌</em>(Clostridium chauvoei)是一种革兰氏阳性厌氧产孢杆菌,是<strong>气肿疽(blackleg)</strong>——牛急性坏死性感染——的病原体。该病的旧称“类炭疽”<strong>不应引起误解:气肿疽与真正的炭疽(<em>Bacillus anthracis</em>)毫无关系</strong>,但猝死的临床表现要求首先排除炭疽。孢子可在土壤中存活多年;主要感染 <strong>6 月龄至 2 岁的青年牛</strong>——通常是牧场上膘情良好的小公牛。孢子侵入肌肉(包括经微创伤),在厌氧条件下萌发并引起<strong>捻发音性肌炎</strong>:肌肉产气、跛行、高热、患部肿胀与捻发音。病程闪电般迅速——<strong>动物常在无任何前兆时已被发现死亡</strong>。</p>' +
     '<p>我们的流程基于纳米孔测序数据,执行<strong>菌种鉴定</strong>(16S rRNA + 种特异性标志物),并与最近的近缘种 <em>C. septicum</em> 鉴别(两者极易混淆;参见我们的 <a href="/sordellii/">索氏帕埃尼梭菌与败血梭菌</a> 页面),<strong>检测主要毒力因子 cctA</strong>,以及——对兽医部门最关键的任务——<strong>分子学排除炭疽</strong>(<em>B. anthracis</em>:pagA/cap 标志物)。牛猝死时,排除炭疽之前不得剖检尸体:现场快速给出答案,决定是否宣布隔离。此外,流程还构建<strong>暴发的分子流行病学图景</strong>(疫点地图)。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:患部肌肉组织、渗出液、触片。最佳方案:快速建库,在地区兽医实验室用 <strong>Flongle</strong> 运行 (Edge)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。最佳方案:快速建库,在地区兽医实验室用 <strong>Flongle</strong> 运行 (Edge)。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — 菌种鉴定、cctA 检测、<em>B. anthracis</em> 排除结果、疫点流行病学分型;面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -7710,20 +5849,9 @@
     '<ul><li><strong>90%</strong> 的女孩在 15 岁前完成 HPV 疫苗全程接种;</li>' +
     '<li><strong>70%</strong> 的女性接受高性能 HPV 检测筛查(35 岁和 45 岁时);</li>' +
     '<li><strong>90%</strong> 确诊疾病的女性获得治疗。</li></ul>' +
-    '<p>第二支柱——"高性能 HPV 检测"——正是测序能够提供经典 qPCR 筛查所无法企及之处的领域。OnSiteSeq 由此叩开肿瘤学的大门。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1) 后的原始 <code>FASTQ</code> 数据。样本:宫颈拭子或自取阴道样本。</li>' +
+    '<p>第二支柱——"高性能 HPV 检测"——正是测序能够提供经典 qPCR 筛查所无法企及之处的领域。</p>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1) 后的原始 <code>FASTQ</code> 数据。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — HPV 基因型、整合状态、甲基化分流及风险类别(CIN2+ 风险:低 / 中 / 高);面向生物信息分析师的 QC 报告。</li></ul><hr>' +
-    '<h2>🧭 巴尔的摩分类:I — 双链DNA</h2>' +
-    '<p>I 类为双链DNA病毒:其基因组由细胞 RNA 聚合酶 II 转录为 mRNA,逻辑与宿主自身基因相同。HPV 携带小型环状双链DNA基因组(约 8 kb),在上皮细胞中通常以<strong>游离体</strong>形式维持 —— 即细胞核内自主的环状分子,不整合入染色体。临床转折点出现在<strong>整合</strong>之时:环状病毒 DNA 断裂(多在 <em>E2</em> 基因附近)并插入宿主基因组 —— 失去 E2 调控会解除对 <em>E6/E7</em> 癌基因的抑制,启动癌变。我们的流程正是通过"病毒–人源"嵌合读长检测这一"游离体 → 整合"转变(见下文"流程检测内容"部分),而基因组的 dsDNA 属性使纳米孔可直接读取天然 DNA —— 包括无需亚硫酸氢盐转化即可直接检测甲基化。</p>' +
-    tbl(['类别', '基因组', '复制策略', '示例'], [
-      ['<strong>I</strong>', '<strong>双链DNA</strong>', '<strong>DNA → mRNA(与宿主细胞相同)</strong>', '<strong>疱疹病毒、腺病毒、天花、非洲猪瘟</strong>'],
-      ['II', '单链DNA(+)', '经双链DNA中间体', '细小病毒'],
-      ['III', '双链RNA', 'RdRp 从双链RNA转录', '轮状病毒'],
-      ['IV', '正链ssRNA', '基因组即 mRNA,直接翻译', 'SARS-CoV-2、丙型肝炎'],
-      ['V', '负链ssRNA', '先合成(+)链(RdRp)', '流感、SFTS、狂犬病'],
-      ['VI', '正链ssRNA-逆转录', '逆转录酶:RNA → DNA', 'HIV、逆转录病毒'],
-      ['VII', '双链DNA-逆转录', '经RNA中间体逆转录', '乙型肝炎']
-    ]) + '<hr>' +
     '<h2>🎯 流程检测内容:三个分析层级</h2>' +
     '<p>与仅对少数基因型给出"是/否"答案的 qPCR 试剂盒不同,纳米孔测序在一次运行中解决三项临床权重不同的任务。</p>' +
     tbl(['层级', '任务', '临床意义'], [
@@ -7773,7 +5901,7 @@
     '<li><strong>俄罗斯</strong> — 每年数千新发病例;45 岁以下女性发病率正在上升,而该人群筛查覆盖率最低。</li></ul>' +
     '<p>90–70–90 战略的主要障碍是<strong>覆盖率</strong>("70%" 支柱)。偏远地区没有中心化的 qPCR 实验室,女性也未必能去做阴道镜检查。</p>' +
     '<p>这正是 OnSiteSeq <strong>Edge</strong> 架构发挥作用的地方:</p>' +
-    '<ul><li><strong>自取样</strong> + 现场分析 — WHO 推荐自行采样以提高筛查覆盖率;</li>' +
+    '<ul>' +
     '<li><strong>极北地区与流动医疗队</strong> — 当天出结果,无需冷链运往中心实验室;</li>' +
     '<li><strong>数据主权</strong> — 患者的基因组数据绝不离开医疗机构边界。</li></ul>' +
     '<ul><li><strong>WHO,2020</strong> — <a href="https://www.who.int/publications/i/item/9789240014107">消除宫颈癌全球战略</a>。</li>' +
@@ -7794,17 +5922,6 @@
     '<p>我们的算法提供完整的测序数据处理流程,用于识别耐药突变并准确鉴定 HIV-1 亚型。</p>' +
     '<ul><li><strong>📥 输入</strong> — 两条流程对应两种测序平台:<ul><li><strong>ONT(纳米孔测序)</strong> — Dorado 碱基识别后的原始 <code>FASTQ</code>(POD5/FAST5 → FASTQ)。流程 <strong>OnSiteSeq HIV</strong>,按 <em>env</em> 基因判定亚型。</li><li><strong>Sanger(毛细管测序)</strong> — <code>.ab1</code> 色谱图(<em>pol</em> PR-RT 扩增子的正向与反向读段)或现成的 <code>FASTA</code> 共识序列。流程 <strong>OnSiteSeq HIV Sanger</strong>,按 <em>pol</em> 基因判定亚型。</li></ul></li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告和面向生物信息分析师的扩展报告。</li></ul><hr>' +
-    '<h2>🧭 巴尔的摩分类:VI — 正链ssRNA-逆转录(逆转录病毒)</h2>' +
-    '<p>VI 类涵盖逆转录病毒:其基因组为正链单链RNA,但不能直接充当 mRNA —— 首先由病毒<strong>逆转录酶</strong>(RT,<em>pol</em> 基因)将 RNA 逆转录为 DNA,再由<strong>整合酶</strong>将该 DNA 拷贝插入宿主基因组,形成<strong>前病毒</strong>。HIV-1 是该类的典型代表:前病毒成为细胞的永久组成部分和终生产生新病毒颗粒的源头,这正是现代疗法无法根除感染的原因。逆转录酶缺乏校正(3\'→5\' 外切核酸酶)活性,复制错误积累速度比细胞 DNA 聚合酶快几个数量级 —— 因此每位患者体内的 HIV 都呈准种多样性,耐药变异在药物压力下被迅速选择。正因如此,HIV 的耐药性就是 <em>pol</em> 基因(逆转录酶、蛋白酶、整合酶)中的突变,我们的流程依据 Stanford HIVdb 规则对其进行解读。</p>' +
-    tbl(['类别', '基因组', '复制策略', '示例'], [
-      ['I', '双链DNA', 'DNA → mRNA(与宿主细胞相同)', '疱疹病毒、腺病毒、天花、非洲猪瘟'],
-      ['II', '单链DNA(+)', '经双链DNA中间体', '细小病毒'],
-      ['III', '双链RNA', 'RdRp 从双链RNA转录', '轮状病毒'],
-      ['IV', '正链ssRNA', '基因组即 mRNA,直接翻译', 'SARS-CoV-2、丙型肝炎'],
-      ['V', '负链ssRNA', '先合成(+)链(RdRp)', '流感、SFTS、狂犬病'],
-      ['<strong>VI</strong>', '<strong>正链ssRNA-逆转录</strong>', '<strong>逆转录酶:RNA → DNA</strong>', '<strong>HIV、逆转录病毒</strong>'],
-      ['VII', '双链DNA-逆转录', '经RNA中间体逆转录', '乙型肝炎']
-    ]) + '<hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', 'HIV-1 (ONT)', 'HIV-1 Sanger'], [
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟢 <strong>可用</strong>', '🔴 不可用'],
@@ -7926,7 +6043,7 @@
     '<h2>🧬 流程说明</h2>' +
     '<p><em>艰难梭菌</em>(Clostridioides difficile,C. diff)是一种革兰氏阳性产孢厌氧菌,是抗生素相关性腹泻和假膜性结肠炎的首要病因。关键临床问题:<strong>产毒株还是非产毒株</strong>(是否携带 <em>tcdA/tcdB</em> 基因)?</p>' +
     '<p>我们的流程同时确定:毒素基因谱(tcdA/B/C + 高毒力菌株的 cdtA/B)、抗生素耐药谱,以及用于流行病学分类的 PCR 核糖体分型。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1) 后的原始 <code>FASTQ</code> 数据。样本:粪便培养物或富集培养物直接 WGS。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1) 后的原始 <code>FASTQ</code> 数据。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — 产毒状态、完整 AMR 谱、核糖体分型;面向生物信息分析师的 QC 报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -7991,7 +6108,7 @@
     '<h2>🧬 流程说明</h2>' +
     '<p><em>金黄色葡萄球菌</em>是一种形成特征性葡萄串状簇的革兰氏阳性球菌。是广谱感染的主要病原体:从皮肤软组织感染(疖、脓肿)到危及生命的<strong>菌血症、感染性心内膜炎、骨髓炎、呼吸机相关性肺炎 (VAP)</strong>。WHO 已将 MRSA 列为重点 AMR 病原体(高优先级类别)。</p>' +
     '<p>任何金黄色葡萄球菌的关键临床问题:<strong>MRSA 还是 MSSA</strong>。答案决定整个治疗策略。我们的流程给出完整的基因组学答案:mecA/mecC 状态、覆盖全部抗生素类别的完整 AMR 谱、毒力因子(PVL、TSST-1、生物膜)以及菌株分子分型。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1) 后的原始 <code>FASTQ</code> 数据。样本:血液、脓液、痰、活检组织、伤口拭子。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1) 后的原始 <code>FASTQ</code> 数据。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — MRSA/MSSA 状态、完整 AMR 谱、关键毒力因子、SCCmec 型别;面向生物信息分析师的 QC 报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -8099,7 +6216,7 @@
     '<h2>🧬 流程说明</h2>' +
     '<p><strong>流感病毒</strong>兼具高点突变率(抗原漂移)和共感染时交换整个基因组节段的能力——<strong>重配 (reassortment)</strong>,其后果是抗原转换和新大流行毒株的出现。仅靠亚型分型不够:8 个节段中每一个的来源都很重要。</p>' +
     '<p>流程执行流感全基因组分析:HA/NA 亚型分型、全部节段重建、重配株检测与抗病毒耐药谱分析。节段来源通过<strong>位点级图比对 (OnSiteSeq-PanG)</strong> 追踪:图编码了已知节段的历史,显示患者病毒由哪些"历史片段"组装而成。亚型分型与节段组装使用成熟的标准工具 (IRMA,CDC)。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1) 后的原始 <code>FASTQ</code> 数据。样本:鼻咽/口咽拭子、病毒培养物。最佳方案:全部 8 个节段的 WGS(多重 PCR)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1) 后的原始 <code>FASTQ</code> 数据。最佳方案:全部 8 个节段的 WGS(多重 PCR)。</li>' +
     '<li><strong>📤 输出:</strong> HTML 报告,含亚型(H1N1pdm09、H3N2、Victoria/Yamagata)、Nextclade 归属、重配节段信息与耐药谱。</li></ul><hr>' +
     '<h2>🧭 巴尔的摩分类:V — 负链ssRNA(负义单链RNA)</h2>' +
     '<p>V 类病毒的基因组为负链单链RNA:该链无法被细胞核糖体直接翻译,因此病毒首先合成互补的(+)链,再由此翻译蛋白。所需的酶 —— RNA 依赖的 RNA 聚合酶(RdRp)—— 由病毒颗粒自带:细胞中没有现成的。流感基因组分为 <strong>8 个独立的负链ssRNA 节段</strong>,正是这种分节段特性使<strong>重配</strong>成为可能 —— 当两个毒株同时感染一个细胞时整体交换节段,这是抗原转变和大流行变异株诞生的机制。因此流程逐一分析每个节段的来源(OnSiteSeq-PanG),而非只给出一个平均化的病毒亚型。</p>' +
@@ -8166,7 +6283,7 @@
     '<h2>🧬 流程说明</h2>' +
     '<p><em>恶性疟原虫</em>引起最严重形式的疟疾。近年来的最大威胁是<strong>青蒿素</strong>(一线治疗)部分耐药从东南亚向非洲扩散。对俄罗斯而言,疟疾是输入性感染:流程在此的任务是<strong>输入病例核实</strong>、虫种鉴定,以及在数小时内(而非转诊参考实验室)评估输入虫株的耐药性。</p>' +
     '<p>流程分析 WHO 验证的耐药标志物(<em>kelch13</em>、<em>pfcrt</em>、<em>pfmdr1</em>、<em>dhfr</em>、<em>dhps</em>、<em>plasmepsin2/3</em> 扩增)以及诊断基因 <em>hrp2/hrp3</em> 缺失。对高变位点,<strong>位点级图比对 (OnSiteSeq-PanG)</strong> 可降低参考偏倚;保守标志物用标准比对分析。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1) 后的原始 <code>FASTQ</code> 数据。样本:全血(经寄生虫 DNA 富集或目标位点扩增子富集)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1) 后的原始 <code>FASTQ</code> 数据。</li>' +
     '<li><strong>📤 输出:</strong> HTML 报告,含疟原虫虫种、药敏谱、<em>hrp2/hrp3</em> 状态与检出突变。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -8226,7 +6343,7 @@
     '<h2>🧬 流程说明</h2>' +
     '<p>急性呼吸道病毒感染 (ARVI) 由数十种临床表现几乎无法区分的病毒引起。快速准确的病原体鉴定对三项临床任务至关重要:<strong>抗病毒治疗处方</strong>(流感用奥司他韦,COVID-19 用奈玛特韦)、<strong>感染控制</strong>(儿科 RSV 患者隔离)和<strong>流行病学监测</strong>(流感流行毒株监测)。</p>' +
     '<p>我们的流程采用<strong>宏基因组纳米孔测序 (mNGS)</strong>:样本(鼻咽拭子、肺泡灌洗液)在事先不知病原体的情况下测序 — 同时检出所有病毒。对检出的甲/乙型流感,还会额外确定亚型与抗病毒耐药谱。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1) 后的原始 <code>FASTQ</code> 数据。样本:鼻咽拭子 / 鼻咽抽吸物 / 肺泡灌洗液 (BAL)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1) 后的原始 <code>FASTQ</code> 数据。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告,含检出的病原体、相对丰度,以及(针对流感)抗病毒耐药谱。</li></ul><hr>' +
     '<h2>🧭 作为急性呼吸道感染地图的巴尔的摩分类</h2>' +
     '<p>巴尔的摩分类法按基因组类型和 mRNA 合成策略将病毒分为七个类别。呼吸道病毒同时散布在多个类别中 —— 而宏基因组筛查能用<strong>同一种方法一次性</strong>看到它们全部,因为它直接作用于核酸:测序仪并不关心病毒采用哪种复制策略。这正是 mNGS 与 PCR 组合检测的区别所在 —— 后者每一类基因组都需要各自的扩增方案。</p>' +
@@ -8306,7 +6423,7 @@
     '<p style="font-size:1.2em;color:#555">肺炎与急性呼吸道感染细菌病原体的研究性宏基因组鉴定及 AMR 谱 (RUO)</p></div><hr>' +
     '<h2>🧬 流程说明</h2>' +
     '<p>细菌性呼吸道感染需要准确鉴定病原体及其抗生素敏感性谱,以指导合理的经验性治疗。我们的流程采用宏基因组纳米孔测序,同时鉴定病原体并确定其 AMR 谱。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别后的原始 <code>FASTQ</code> 数据。样本:痰、鼻咽拭子、肺泡灌洗液 (BAL)、血培养。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别后的原始 <code>FASTQ</code> 数据。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告,含检出的病原体与抗生素敏感性谱。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -8376,7 +6493,7 @@
     '<p style="font-size:1.2em;color:#555">植物保护的纳米孔测序 — 致病疫霉、镰刀菌、灰葡萄孢等。就在田间。</p></div><hr>' +
     '<h2>🧬 流程说明</h2>' +
     '<p>由卵菌(疫霉属 Phytophthora)、真菌(镰刀菌属、灰葡萄孢、链格孢属)和细菌(假单胞菌属、果胶杆菌属)引起的植物病害给农业造成巨大的经济损失。我们的流程可在田间直接快速鉴定植物病原体及其杀菌剂抗性谱 — 从采样到结果仅需数小时。</p>' +
-    '<ul><li><strong>📥 输入:</strong> ITS 扩增子测序 (ITS1/ITS2) 或全宏基因组的原始 <code>FASTQ</code> 数据。样本:感病叶片、根系、果实组织。</li>' +
+    '<ul><li><strong>📥 输入:</strong> ITS 扩增子测序 (ITS1/ITS2) 或全宏基因组的原始 <code>FASTQ</code> 数据。</li>' +
     '<li><strong>📤 输出:</strong> 面向农艺师的仅供研究使用 (RUO) HTML 报告,含鉴定出的病原体、杀菌剂抗性谱。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -8531,6 +6648,9 @@
     '<img src="/assets/images/logo/icon_fusarium_oxysporum.svg" alt="尖孢镰刀菌 (Fusarium oxysporum)" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>镰刀菌枯萎病 — <em>Fusarium oxysporum</em></h1>' +
     '<p style="font-size:1.2em;color:#555">用于 FOSC 分离株 DNA 的研究性 SIX 谱及辅助 SIX4</p></div><hr>' +
+    '<h2>病害与研究目标</h2>' +
+    '<p>镰刀菌枯萎病是一种植物维管束病害：病原从根部侵入并定殖于木质部，阻碍水分运输，导致叶片黄化和萎蔫、生长受阻，严重时植株死亡。本页重点关注番茄枯萎病病原 <em>F. oxysporum</em> f. sp. <em>lycopersici</em>。</p>' +
+    '<p><strong>长期研究目标是为合理选择杀菌剂提供支持：</strong>准确表征病原，并在未来结合经过验证的抗性标志物，为有效成分选择提供依据。当前版本仅报告研究性 SIX 谱，不含杀菌剂抗性标志物，因此不构成处理建议。</p>' +
     '<h2>原型说明</h2>' +
     '<p>尖孢镰刀菌复合种（FOSC）包含多个专化型。木质部分泌（SIX）效应子对番茄枯萎病病原 FOL 的研究有参考价值，但其组合本身不能证明专化型、生理小种或引起番茄枯萎的能力。</p>' +
     '<p><code>onsiteseq_agro</code> 中独立的 RUO 原型 0.1.0 使用 Fol4287 <code>GCF_000149955.1</code> 和独立的 SIX4 <code>AM234064.2</code>。</p>' +
@@ -8577,6 +6697,9 @@
     '<img src="/assets/images/logo/icon_fusarium_graminearum.svg" alt="禾谷镰刀菌 (Fusarium graminearum)" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>小麦赤霉病 — <em>Fusarium graminearum</em></h1>' +
     '<p style="font-size:1.2em;color:#555">研究用 TUB2/CYP51B 标志物、菌种条形码和 TRI 单倍型</p></div><hr>' +
+    '<h2>病害与研究目标</h2>' +
+    '<p>赤霉病危害小麦、大麦及其他禾谷类作物。受感染的小穗过早漂白和干枯，籽粒皱缩，产量与品质下降。病原还可产生 DON、NIV 等霉菌毒素；本原型不测定毒素含量。</p>' +
+    '<p><strong>长期研究目标是为合理选择杀菌剂提供支持：</strong>检测与多菌灵抗性或个别唑类敏感性降低相关的等位基因，辅助选择有效成分。遗传标志物不能替代表型敏感性试验、登记药剂要求和田间效果评价。</p>' +
     '<h2>原型说明</h2>' +
     '<p><code>onsiteseq_agro</code> 中独立的 RUO 流程采用 PH-1 <code>GCF_000240135.3</code> 及多个 FGSC/TRI 参考序列。输入为 <code>data/raw/SRA/&lt;sample&gt;.fastq.gz</code>;输出在 JSON 中分别给出菌种、遗传化学型和抗性等位基因状态,并在 <code>results/archive/</code> 生成 HTML。</p>' +
     '<p><strong>仅供研究使用 (RUO)。不用于诊断、杀菌剂选择或粮批放行。</strong>本流程不测量 DON/NIV/玉米赤霉烯酮、粮批污染率或表型抗性;真实 ONT、植物 mNGS 和样本前处理均未验证。</p>' +
@@ -8611,6 +6734,9 @@
     '<img src="/assets/images/logo/icon_alternaria_solani.svg" alt="茄链格孢 (Alternaria solani)" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>早疫病 — 茄链格孢 Alternaria solani</h1>' +
     '<p style="font-size:1.2em;color:#555">SdhB/SdhC/SdhD/cytb 与三个菌种条形码的科研面板</p></div><hr>' +
+    '<h2>病害与研究目标</h2>' +
+    '<p>早疫病主要危害番茄和马铃薯。叶片坏死病斑常具同心轮纹，严重时叶片黄化并过早脱落；茎、番茄果实和马铃薯块茎受害会进一步降低产量和商品品质。</p>' +
+    '<p><strong>长期研究目标是为合理选择杀菌剂提供支持：</strong>利用 SDH 和 cytb 标志物评估 SDHI 与 QoI 类药剂的抗性风险，辅助选择或轮换有效成分。结论需要表型确认并结合该作物的登记药剂，不能仅凭基因型自动制定处理方案。</p>' +
     '<h2>原型说明</h2>' +
     '<p>茄链格孢(<em>Alternaria solani</em>)是马铃薯和番茄早疫病的病原。抗性监测必须使用在本物种中得到证实的等位基因:不能照搬互链格孢文献中的 cytb G143A,也不能把单纯的相关性当作表型。</p>' +
     '<p>独立的 RUO 原型已在 <code>onsiteseq_agro</code> 中实现:<code>FASTQ → minimap2 → bcftools → 氨基酸变异 → JSON + HTML</code>。翻译时考虑外显子和两条链,合并同一密码子内的变化;线粒体 cytb 使用第 4 套遗传密码。</p>' +
@@ -8705,6 +6831,9 @@
     '<img src="/assets/images/logo/icon_pythium.svg" alt="Pythium/Globisporangium" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>腐霉根腐病与猝倒病</h1>' +
     '<p style="font-size:1.2em;color:#555">三个 Pythium/Globisporangium 目标，含 RefCheck 和真实阳性对照</p></div><hr>' +
+    '<h2>病害与研究目标</h2>' +
+    '<p>Pythium/Globisporangium 属于卵菌，在农业上通常与真菌性病原一并防治。它们引起种子、根部和茎基部腐烂以及猝倒病：幼苗在基质表面附近倒伏并死亡。潮湿土壤和基质有利于蔬菜及育苗植物发病。</p>' +
+    '<p><strong>长期研究目标是为合理选择对卵菌有效的杀菌剂提供支持：</strong>区分目标病原，并在未来纳入经过验证的敏感性标志物。当前面板提供研究性物种支持，不评估甲霜灵类抗性，也不给出处理建议。</p>' +
     '<h2>原型说明</h2>' +
     '<p>这不是通用 Pythium spp. 检测，而是针对 Pythium aphanidermatum、Globisporangium irregulare（Pythium irregulare）和 Globisporangium ultimum（Pythium ultimum）的研究面板。每条 read 先选择一个最佳位点，再进行物种组投票。不判定生理小种、进化枝、苯基酰胺抗性、田间表型或杀菌剂建议。</p>' +
     '<img src="/assets/images/diagrams/pythium_flow.svg" alt="FASTQ、每条 read 一个最佳位点、RefCheck、投票、一个目标和最终 JSON/HTML" style="display:block;max-width:100%;height:auto;margin:1.5rem auto">' +
@@ -8796,6 +6925,9 @@
     '<img src="/assets/images/logo/icon_peronospora.svg" alt="向日葵和洋葱霜霉病" style="max-height:120px;margin-bottom:1rem">' +
     '<h1>向日葵和洋葱霜霉病</h1>' +
     '<p style="font-size:1.2em;color:#555">两个独立的 RUO 包：Plasmopara halstedii 和 Peronospora destructor</p></div><hr>' +
+    '<h2>病害与研究目标</h2>' +
+    '<p>霜霉病由卵菌引起。向日葵上的 <em>Plasmopara halstedii</em> 导致叶片黄化和病斑、生长受抑，系统侵染时可造成严重减产；洋葱上的 <em>Peronospora destructor</em> 危害叶片和花薹，形成浅色病斑和孢子层，组织死亡会降低鳞茎发育和品质。凉爽潮湿条件有利于发病。</p>' +
+    '<p><strong>长期研究目标是为合理选择对卵菌有效的杀菌剂提供支持：</strong>区分两种作物的病原，并在未来结合抗性标志物辅助选择有效成分。当前两个包仅评估研究性物种身份，不测定苯基酰胺抗性，也不自动制定处理方案。</p>' +
     '<h2>原型说明</h2>' +
     '<p>本流程实现为两个独立包，而不是笼统的 Peronospora spp. 检测。向日葵霜霉病使用 Plasmopara halstedii，洋葱霜霉病使用 Peronospora destructor。每个包都有独立的目标参考序列、必需位点、宿主对照和最终状态。</p>' +
     '<img src="/assets/images/diagrams/peronospora_flow.svg" alt="两个独立包，含 RefCheck、四个必需位点、NO-CALL 和 JSON/HTML" style="display:block;max-width:100%;height:auto;margin:1.5rem auto">' +
@@ -8846,7 +6978,7 @@
     '<h2>🧬 流程说明</h2>' +
     '<p><strong>法医 DNA 表型分型 (Forensic DNA Phenotyping, FDP)</strong> 是法医基因组学的一个分支,可从生物痕迹(血液、唾液、毛囊、上皮细胞)生成未知个体的外貌描述 — 无需数据库中已有 DNA 分型。</p>' +
     '<p>与传统 DNA 分型(用于数据库比对的 STR 分析)不同,FDP <strong>从无到有地创建描述</strong>:即使没有嫌疑人,侦查人员也能获得概率性的表型画像。我们的流程运行于 OnSiteSeq Edge,在现场或移动实验室内完成分析,无需将遗传数据传输到云端。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP) 后的原始 <code>FASTQ</code> 数据。样本:物证上的血液、唾液、毛囊、上皮细胞。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP) 后的原始 <code>FASTQ</code> 数据。</li>' +
     '<li><strong>📤 输出:</strong> 面向侦查人员的 PDF/HTML 报告 — 每项特征带置信区间的概率性表型画像;含标志物覆盖度数据的技术 QC 报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -9168,7 +7300,7 @@
     '<p><em>脑膜炎奈瑟菌</em>(脑膜炎球菌)是脑膜炎球菌病的病原体:从鼻咽部携带状态到暴发性脑膜炎球菌血症,后者从出现首批症状到死亡可能仅有数小时。<strong>诊断和治疗每延误一小时,死亡率随之升高。</strong>标准诊断方法——脑脊液或血液培养——需要 1–3 天,且由于已开始的抗生素治疗常呈阴性结果。</p>' +
     '<p>脑膜炎球菌的基因型决定后续所有病例管理:<strong>血清群</strong>(A、B、C、W、Y、X)决定接触者的疫苗预防策略,而<strong>耐药谱</strong>决定疫源地化学预防药物的选择(环丙沙星耐药株日益增多)。</p>' +
     '<p>我们的流程在<strong>样本采集现场</strong>完成纳米孔数据的完整分析周期:当日确定血清群、耐药谱和菌株克隆归属,数据不传输至外部服务器。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:脑脊液、血液、咽拭子;最佳方案——荚膜位点与耐药基因扩增子测序或全基因组测序 (WGS)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告——血清群、药敏谱;以及面向生物信息分析师的质控报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -9247,7 +7379,7 @@
     '<p><em>生殖支原体</em>是最小的可自我复制细菌,也是被低估的性传播病原体:导致男性非淋菌性尿道炎、女性宫颈炎和盆腔炎。该菌<strong>没有细胞壁</strong>,因此对所有 β-内酰胺类抗生素天然耐药,常规培养几乎不可能——在常规性病诊断中该病原体<strong>常被漏诊</strong>。</p>' +
     '<p>主要问题在于耐药性的增长速度。部分国家<strong>阿奇霉素</strong>耐药率已超过 50%,而尿道炎经验性治疗方案仍在"盲目"使用阿奇霉素。紧随大环内酯类之后,对储备药物<strong>莫西沙星</strong>的耐药也在蔓延。国际指南(BASHH、澳大利亚性病指南)要求<strong>治疗前进行耐药检测</strong>(耐药指导治疗,resistance-guided therapy):只有掌握具体菌株的基因型才能开药。</p>' +
     '<p>我们的流程分析关键耐药位点(<em>23S rRNA</em>、<em>gyrA</em>、<em>parC</em>)扩增子测序或临床样本宏基因组测序的纳米孔数据,确定耐药遗传标志物(RUO;不用于选择治疗方案)。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。最佳方案:<em>23S rRNA</em>、<em>gyrA</em>、<em>parC</em> 位点扩增子测序<strong>或</strong>拭子微生物组测序。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。最佳方案:<em>23S rRNA</em>、<em>gyrA</em>、<em>parC</em> 位点扩增子测序<strong>或</strong>微生物组测序。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告——大环内酯类和氟喹诺酮类药敏谱;以及面向生物信息分析师的质控报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -9637,7 +7769,7 @@
     '<h2>🧬 流程说明</h2>' +
     '<p><em>白色念珠菌</em>(Candida albicans)是人类侵袭性念珠菌病的首要病原体:<strong>重症监护室的念珠菌血症</strong>(医院血流感染的主要原因之一)、黏膜与皮肤念珠菌病,以及<strong>导管和植入物上的生物膜</strong>——生物膜内对唑类的耐受性比浮游细胞高出数倍。该物种的标志性特征是<strong>"酵母 ↔ 菌丝"双形态转换</strong>:形态切换是毒力、组织侵袭和生物膜形成的关键因素。</p>' +
     '<p>决定流程架构的核心分子特征:<em>C. albicans</em> 是<strong>二倍体</strong>生物,没有完整的有性生殖周期,其耐药性往往不是通过点突变,而是通过<strong>非整倍体和结构重排</strong>发展而来——经典例子是<strong>5L 等臂染色体</strong>,同时携带 <em>ERG11</em>(氟康唑靶标)和调控因子 <em>TAC1</em>。短读长难以解析这类重排;纳米孔测序能看到结构变异和拷贝数变化 (CNV),并可在二倍体基因组中<strong>定相等位基因</strong>。我们的流程在<strong>单次运行中联合分析 SNV + CNV + 非整倍体</strong>。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:纯培养分离株或血培养。最佳方案:快速建库并在 <strong>Flongle</strong> 上运行,适用于现场分析场景 (Edge)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。最佳方案:快速建库并在 <strong>Flongle</strong> 上运行,适用于现场分析场景 (Edge)。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — 菌种鉴定 (ITS)、AMR 谱(唑类、棘白菌素类)、CNV/非整倍体(含 5L 等臂染色体)、生物膜标志物;面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -9712,7 +7844,7 @@
     '<li><strong>院内暴发</strong> — 在物体表面和患者皮肤上长期存活,在 ICU 内传播;对多种消毒剂耐受,需使用经证明对耳念珠菌有效的消毒产品。</li>' +
     '<li><strong>鉴定错误</strong> — 表型系统会将其与 <em>C. haemulonii</em> 等酵母混淆;可靠鉴定只能靠<strong>分子方法</strong>(ITS/D1–D2)或更新数据库后的 MALDI-TOF。</li></ul>' +
     '<p>我们的流程基于纳米孔测序数据,执行<strong>菌种分子鉴定</strong>、基于 SNP 面板/全基因组的<strong>进化分支判定 (I–VI)</strong>、<strong>AMR 谱</strong>(ERG11、FKS1)以及<strong>暴发追踪</strong>:分离株亲缘关系的 SNP 分析回答感染控制的核心问题"谁传染了谁",并记录院内传播。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:分离株或筛查拭子(腋窝/腹股沟)。最佳方案:快速建库并在 <strong>Flongle</strong> 上运行,适用于医院场景 (Edge)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。最佳方案:快速建库并在 <strong>Flongle</strong> 上运行,适用于医院场景 (Edge)。</li>' +
     '<li><strong>📤 输出:</strong> 面向医院感染控制部门的仅供研究使用 (RUO) 报告 — 菌种鉴定、进化分支、AMR 谱、暴发分离株 SNP 聚类;面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -9790,7 +7922,7 @@
     '<p><em>光滑念珠菌</em>(Candida glabrata,现名 <em>Nakaseomyces glabratus</em>)是发达国家成人<strong>第二常见的念珠菌血症病因</strong>,也是新栏目"念珠菌病宇宙"的主打物种。与白色念珠菌不同,该病原体是<strong>单倍体</strong>,<strong>不形成真菌丝和假菌丝</strong>——只有小型出芽酵母细胞。其在宿主体内的持留依靠 <strong>EPA 家族</strong>黏附素,而主要的临床"武器"是在治疗过程中进化出耐药性的惊人能力。</p>' +
     '<p>问题的核心是<strong>"在医生眼前"产生的耐药性</strong>。光滑念珠菌天然对氟康唑<strong>敏感性降低</strong>(SDD 类别——剂量依赖性敏感),在治疗压力下迅速获得完全耐药:<strong>PDR1 功能获得性突变</strong>导致 <strong>CDR1/CDR2</strong> 外排泵过表达(唑类耐药),<strong>FKS1 和 FKS2 热点突变</strong>(如 FKS1 的 S629P、FKS2 的 S663P)导致棘白菌素类耐药。经典场景:ICU 患者使用米卡芬净,数周后出现<strong>耐药菌株突破性念珠菌血症</strong>。该物种的另一特征是 <strong>MSH2</strong> 突变(错配修复系统),产生<strong>突变子(超突变)表型</strong>,加速整个进化过程。已有<strong>同时对唑类和棘白菌素类耐药</strong>的分离株报道——此时治疗选择几乎只剩两性霉素 B。</p>' +
     '<p>我们的流程基于<strong>同一患者连续分离株</strong>(治疗前和治疗期间)的纳米孔测序数据,构建关键耐药基因谱,进行 ITS 菌种鉴定,并<strong>将连续分离株相互比较</strong>——追踪患者体内的微观进化。长读长提供靶基因的完整覆盖和 <strong>CNV</strong> 控制(泵和靶标的拷贝数)。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:血液及其他无菌部位连续分离株的培养物。最佳方案:快速建库并在 <strong>Flongle</strong> 上运行,适用于现场分析场景 (Edge)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。最佳方案:快速建库并在 <strong>Flongle</strong> 上运行,适用于现场分析场景 (Edge)。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — 菌种鉴定、PDR1/FKS1/FKS2/MSH2 谱、连续分离株的突变动态;面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -9865,7 +7997,7 @@
     '<h2>🧬 流程说明</h2>' +
     '<p><em>近平滑念珠菌</em>(Candida parapsilosis)是一种类酵母真菌,<strong>新生儿重症监护室 (NICU) 暴发</strong>的经典病原体。关键机制是经<strong>医护人员双手</strong>和<strong>侵入性器械</strong>传播:该真菌对聚合物表面生物膜有明显趋向性,因此中心静脉导管和肠外营养系统成为<strong>导管相关念珠菌血症</strong>的入口。历史上近平滑念珠菌被认为毒力低于白色念珠菌,但其暴发能力、在病房内的持留性以及日益增长的耐药性,使其成为新生儿科感染控制的主要难题之一。</p>' +
     '<p>我们的流程基于暴发分离株的纳米孔测序数据,执行<strong>菌种鉴定</strong>(ITS,并与 <em>C. orthopsilosis</em> 和 <em>C. metapsilosis</em> 鉴别——这是流行病学不同的近缘物种复合体)、<strong>AMR 谱</strong>(ERG11 Y132F、TAC1、FKS1)和<strong>基于 SNP 的暴发追踪</strong>——为感染控制提供基因组学答案:是否为同一克隆,来源在哪里——医护人员的手还是设备。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:血液分离株、医护人员手和物体表面拭子、导管生物膜。最佳方案:在病房内直接用 <strong>Flongle</strong> 运行,现场分析场景 (Edge)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。最佳方案:在病房内直接用 <strong>Flongle</strong> 运行,现场分析场景 (Edge)。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — 菌种鉴定、AMR 谱(唑类耐药标志物 <strong>ERG11 Y132F</strong>)、暴发分离株 SNP 聚类;面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -9932,7 +8064,7 @@
     '<p><em>热带念珠菌</em>是<strong>亚太地区</strong>念珠菌血症的主要病因之一,也常见于<strong>中性粒细胞减少</strong>的血液科/肿瘤科患者。近年来的关键问题是携带<strong>唑类交叉耐药</strong>的克隆广泛传播(首先在<strong>中国</strong>报道),由 <strong>ERG11</strong> 基因突变(首先是 <strong>Y132F</strong> 和 <strong>A395T</strong>,常联合出现)所致。此类克隆对<strong>氟康唑和伏立康唑</strong>耐药,甚至在<strong>从未使用过唑类药物</strong>的患者中也能检出。这催生了一个讨论中的假说:耐药性存在<strong>环境储存库</strong>,可能与农业中使用唑类杀菌剂有关——典型的<strong>"同一健康" (One Health)</strong> 故事。</p>' +
     '<p><em>克鲁斯念珠菌</em>(<em>Pichia kudriavzevii</em>)具有<strong>先天氟康唑耐药</strong>:这种抗真菌药甚至不等药敏试验结果就不得经验性使用。在<strong>棘白菌素类</strong>的选择压力下,该物种会产生 <strong>FKS1</strong> 突变,使本已有限的武器库进一步收窄。历史事实:该物种以俄罗斯微生物学家<strong>库德里亚夫采夫 (V. I. Kudryavtsev)</strong> 命名,他是酵母分类学研究者。</p>' +
     '<p>我们的流程基于分离株的纳米孔测序数据,执行 <strong>ITS 菌种鉴定</strong>(克鲁斯与热带的鉴别至关重要:两者的起始治疗不同),确定 <strong>AMR 谱</strong>(ERG11 Y132F/A395T、TAC1、FKS1),并基于 SNP 距离<strong>追踪耐药克隆的传播</strong>。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:分离株纯培养(血培养、无菌部位)。最佳方案:快速建库并在 <strong>Flongle</strong> 上运行,"分离株 → 当班出报告"场景 (Edge)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。最佳方案:快速建库并在 <strong>Flongle</strong> 上运行,"分离株 → 当班出报告"场景 (Edge)。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — 菌种鉴定、AMR 谱(明确指出克鲁斯念珠菌<strong>禁用氟康唑</strong>);面向流行病学家的 SNP 聚类;面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -10003,7 +8135,7 @@
     '<p><strong>核心二:培养艰难,分子鉴定更快更可靠。</strong>脂质依赖性要求特殊培养基(添加脂质的 Dixon 琼脂),生长缓慢(以天计),且表型方法<strong>无法区分该属约 18 个物种</strong>。基于 ITS/LSU 从血液、导管尖端或皮肤直接进行分子鉴定,可在数小时内给出种级答案——无需等待可能永远长不出来的培养。</p>' +
     '<p><strong>核心三:人畜共患暴发与"同一健康" (One Health)。</strong><em>厚皮马拉色菌</em>(M. pachydermatis)是该属唯一<strong>不依赖脂质</strong>的物种,是犬皮肤和耳道的常驻菌。已有文献记载的 NICU 暴发中,工作人员<strong>将真菌从自家宠物经双手带入</strong>,通过导管感染早产儿。基于基因组数据的 <strong>SNP 溯源</strong>将临床分离株与源头(某位员工的宠物)关联起来——这把防疫措施从"全面消毒"变为对源头的精准清除。"同一健康"的闭环由耐药性完成:患马拉色菌性耳炎和皮炎的犬在兽医实践中被大规模使用<strong>唑类药物</strong>治疗,耐唑类 <em>M. pachydermatis</em> 菌株已有报道——这是紧邻早产儿病房的潜在耐药储存库。相关主题还有同一 NICU 中近平滑念珠菌的导管相关暴发:参见<a href="/parapsilosis/">近平滑念珠菌页面</a>。</p>' +
     '<p>我们的流程基于纳米孔测序数据,执行<strong>菌种鉴定</strong>(全长 ITS + D1/D2 LSU)、用于暴发溯源的 <strong>SNP 分型</strong>,以及基于 ERG11 和外排机制的<strong>唑类耐药检测</strong>。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:血液、导管尖端、皮肤刮片、犬外耳道分泌物(兽医样本)。皮肤样本为<strong>低生物量</strong>,因此最佳方案是扩增子方法 (ITS/D1D2) 并在 <strong>Flongle</strong> 上快速运行 (Edge)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。对于病原读长数较低的数据,最佳方案是扩增子方法 (ITS/D1D2) 并在 <strong>Flongle</strong> 上快速运行 (Edge)。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — 菌种鉴定、ERG11/外排谱、暴发分离株 SNP 聚类并指明最可能的源头;面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -10071,7 +8203,7 @@
     '<p><em>新生隐球菌</em>(Cryptococcus neoformans)是一种带荚膜的担子菌酵母;<strong>隐球菌性脑膜炎是 HIV 高流行国家成人脑膜炎的首要病因</strong>:估计每年约有 <strong>112 000–152 000 例死亡</strong>,占全部 HIV 相关死亡的 <strong>19%</strong>。2022 年,<strong>WHO 将隐球菌列入真菌重点病原体清单——关键优先级组</strong>。该病在中国的意义也日益上升——包括<strong>非 HIV</strong> 患者,这模糊了人们习以为常的临床画像。</p>' +
     '<p>另一个独立的问题是<em>格特隐球菌</em>(C. gattii):这个历史上的"热带"菌种会感染<strong>免疫功能正常</strong>的人群(著名的温哥华岛及太平洋西北地区暴发,分布范围随气候变化不断扩大),病程更重,可伴神经梗阻性并发症,对氟康唑的反应也更差。该属的标志性特征是<strong>巨大的多糖荚膜</strong>:既是主要毒力因子,同时也是经典 PCR DNA 提取的障碍(但对纳米孔文库制备不是)。</p>' +
     '<p>我们的流程基于纳米孔测序数据,执行<strong>菌种鉴定</strong>(<em>neoformans</em> vs <em>gattii</em>——两者在预后上是不同的疾病),确定<strong>分子型</strong> VNI–VNIV(<em>neoformans</em>)和 VGI–VGIV(<em>gattii</em>),并构建<strong>唑类耐药谱</strong>——包括短读长无法看到的<strong>非整倍体与 CNV</strong>。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:纯培养分离株、脑脊液。最佳方案 — 在 <strong>Flongle</strong> 上运行 <strong>ITS / D1–D2</strong> 扩增子,实现快速菌种鉴定 (Edge)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。最佳方案 — 在 <strong>Flongle</strong> 上运行 <strong>ITS / D1–D2</strong> 扩增子,实现快速菌种鉴定 (Edge)。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — 菌种、分子型、氟康唑药敏谱(ERG11、AFR1、1 号染色体二体)、毒力标志物;面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -10142,7 +8274,7 @@
     '<p><em>肺炎链球菌</em>(Streptococcus pneumoniae,肺炎球菌)是一种革兰氏阳性<strong>柳叶刀状双球菌</strong>,在血琼脂上呈 <strong>α-溶血</strong>,具有明显的多糖荚膜。它是<strong>社区获得性肺炎</strong>、细菌性<strong>脑膜炎</strong>和儿童<strong>急性中耳炎</strong>的首要病因,也可引起老年人鼻窦炎和菌血症。空气飞沫传播和鼻咽部定植(健康儿童携带率高达 20–40%)使肺炎球菌成为人群中的常驻菌——也是侵袭性感染的持续来源。</p>' +
     '<p>肺炎球菌的关键基因组主题是<strong>通过镶嵌型 pbp2x、pbp2b 和 pbp1a 基因产生青霉素耐药</strong>。肺炎球菌具有天然感受态:它摄取 mitis 群共生链球菌(<em>S. mitis</em>、<em>S. oralis</em>)的 DNA,并将其片段整合进自身的青霉素结合蛋白基因。由此产生的<strong>镶嵌型 PBP</strong> 对 β-内酰胺类亲和力降低,MIC 随外源片段的累积呈阶梯式上升。表型检测无法预测这种镶嵌结构——而<strong>测序能直接看到它</strong>,逐块解析。</p>' +
     '<p>第二个主题是<strong>基于荚膜 cps 基因座的血清分型</strong>:已知<strong>超过 90 种血清型</strong>,而荚膜正是结合疫苗的靶点。PCV13 引入后,群体结构发生了偏移:<strong>非疫苗血清型(19A、22F、33F、8 等)</strong>正在上升——这是典型的疫苗逃逸,需要持续的基因组监测。WGS 血清分型(SeroBA 方法)比荚膜肿胀反应 (Quellung) 更准确,且无需抗血清面板。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:痰液、脑脊液、血液、鼻咽拭子。长度 <strong>2–3 kb</strong> 的镶嵌型 pbp 基因和<strong>约 10–20 kb</strong> 的荚膜基因座可完整落入纳米孔长读长——这是 Nanoporus 测序仪配 <strong>Flongle</strong> 芯片的现场分析场景 (Edge, RUO) 的理想用例。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。长度 <strong>2–3 kb</strong> 的镶嵌型 pbp 基因和<strong>约 10–20 kb</strong> 的荚膜基因座可完整落入纳米孔长读长——这是 Nanoporus 测序仪配 <strong>Flongle</strong> 芯片的现场分析场景 (Edge, RUO) 的理想用例。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — 菌种鉴定、荚膜血清型、药敏谱(β-内酰胺类、大环内酯类、氟喹诺酮类)并附镶嵌型 pbp 解读;面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -10218,7 +8350,7 @@
     '<h2>🧬 流程说明</h2>' +
     '<p><em>化脓性链球菌</em>(Streptococcus pyogenes,A 组 β-溶血性链球菌,<strong>GAS</strong>)是革兰氏阳性球菌,呈链状排列(故名"链"球菌),也是最具"人类专一性"的病原体之一:仅定植和感染人类。疾病谱异常宽广:从<strong>链球菌性咽炎、猩红热和丹毒</strong>到<strong>侵袭性感染</strong>——坏死性筋膜炎和链球菌中毒性休克综合征 (STSS),病死率 <strong>30–70%</strong>。另有单独的<strong>非化脓性并发症</strong>:风湿热和链球菌感染后肾小球肾炎,决定了心内科和肾内科的长期疾病负担。</p>' +
     '<p>我们的流程基于纳米孔测序数据执行 <strong>emm 分型</strong>(基于编码 M 蛋白的 <em>emm</em> 基因 5\' 端)——GAS 流行病学的金标准,已知 <strong>250 余种型别</strong>;确定<strong>超抗原毒素谱</strong>(speA、speC、ssa)和<strong>大环内酯类耐药基因</strong>(ermB、mefA)。测序在 emm 分型中取代 Sanger 法,并同时给出毒力和药敏答案——一次运行全部完成。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:咽拭子、伤口分泌物、病灶穿刺液、血液。基因组很小(约 1.9 Mb):现场分析场景 (Edge) 最优方案是在 <strong>Flongle</strong> 上做 emm 扩增子测序;侵袭性感染则做全基因组。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。基因组很小(约 1.9 Mb):现场分析场景 (Edge) 最优方案是在 <strong>Flongle</strong> 上做 emm 扩增子测序;侵袭性感染则做全基因组。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — emm 型别、毒素谱(STSS 风险)、大环内酯类耐药标志物;面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -10294,7 +8426,7 @@
     '<h2>🧬 流程说明</h2>' +
     '<p><em>无乳链球菌</em>(Streptococcus agalactiae)是革兰氏阳性 B 组球菌 (GBS),可无害地定植于 <strong>10–30% 孕妇</strong>的胃肠道和泌尿生殖道,却同时是<strong>新生儿脓毒症和脑膜炎的首要病因</strong>。临床上分两型:<strong>早发型(出生 7 天内)</strong>——分娩时由定植母亲垂直传播;以及<strong>晚发型(3 个月内)</strong>——以脑膜炎为主。若无分娩期预防,多达半数受感染新生儿发病;采取预防后风险下降数十倍。标准做法是在孕 <strong>35–37 周</strong>行拭子培养筛查:发现定植即给予<strong>青霉素</strong>分娩期预防。问题在于培养需 <strong>18–48 小时</strong>,对未筛查即入院分娩的产妇毫无帮助——这正是需要快速分子诊断的场景。</p>' +
     '<p>我们的流程基于纳米孔测序数据执行<strong>菌种鉴定</strong>(cfb——CAMP 因子)、<strong>荚膜血清分型</strong>(基于 cps 基因的 Ia、Ib、II–IX 型)、检出<strong>高毒力克隆 CC17 (ST-17)</strong>——新生儿侵袭性感染的主要元凶,并测定<strong>耐药标志物</strong>——对青霉素过敏的孕妇至关重要。小基因组(约 <strong>2.2 Mb</strong>)非常适合在产房直接用 <strong>Flongle</strong> 快速运行。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:阴道-直肠拭子、新生儿脑脊液/血液。最佳方案:快速建库并在 <strong>Flongle</strong> 上运行,适用于现场分析场景 (Edge)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。最佳方案:快速建库并在 <strong>Flongle</strong> 上运行,适用于现场分析场景 (Edge)。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — GBS 菌种鉴定、荚膜血清型、克隆归属 (CC17)、药敏谱;面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -10371,7 +8503,7 @@
     '<h2>🧬 流程说明</h2>' +
     '<p><em>屎肠球菌</em>(Enterococcus faecium)是革兰氏阳性球菌(成对及短链状),属 <strong>ESKAPE 病原体</strong>,是 ICU 医院获得性感染的主要病原之一:<strong>菌血症、尿路感染、腹腔感染</strong>。在免疫抑制患者——<strong>血液肿瘤科和器官移植科</strong>——中尤为凶险:万古霉素耐药 (VRE) 菌血症病死率高,而药物武器库正在枯竭:医院克隆 <strong>CC17</strong> 本已耐受氨苄西林(<em>pbp5</em>)和高水平氨基糖苷类(<em>aac(6\')-aph(2\'\')</em>),对后备药物——<strong>利奈唑胺和达托霉素</strong>——的耐药也在上升(<em>cfr</em>、<em>optrA</em>)。</p>' +
     '<p>治疗与流行病学防控的关键在于位于质粒和转座子 (Tn1546) 上的 <strong>vanA/vanB 基因簇</strong>:<strong>vanA</strong> 导致对万古霉素<strong>和</strong>替考拉宁的高水平耐药,<strong>vanB</strong> 则产生可变耐药,此时替考拉宁可能仍保持活性。因此,选方案时<strong>基因型比表型更重要</strong>。我们的流程基于纳米孔测序数据确定 van 基因型、AMR 耐药谱、克隆归属,并在暴发时进行传播链 WGS 追踪 (cgMLST / 核心基因组 SNP),把直肠拭子筛查变成可控的院感防控工具。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:直肠拭子(定植筛查)、血培养、尿液、腹腔分泌物。最佳方案:在 <strong>Flongle</strong> 上做 vanA/vanB 扩增子筛查测序,数小时出结果 (Edge)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。最佳方案:在 <strong>Flongle</strong> 上做 vanA/vanB 扩增子筛查测序,数小时出结果 (Edge)。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — 菌种鉴定(<em>ddl</em>)、van 基因型、AMR 耐药谱,暴发时附分离株聚类分析;面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -10444,7 +8576,7 @@
     '<h2>🧬 流程说明</h2>' +
     '<p><em>流感嗜血杆菌</em>(Haemophilus influenzae,Pfeiffer 杆菌)是一种小型革兰氏阴性<strong>多形性球杆菌</strong>,为鼻咽部共生菌,也是中耳炎、鼻窦炎、<strong>慢阻肺急性加重</strong>(仅次于肺炎球菌的第二常见细菌性病原体)和肺炎的病原;在未接种疫苗的儿童中可引起会厌炎和脑膜炎(历史上为荚膜 b 型,即 Hib)。培养诊断缓慢而苛刻:该菌苛养,仅在<strong>巧克力琼脂</strong>上生长,且需要生长因子 <strong>X(血红素)和 V(NAD)</strong>。基因组学绕开了这一难题:结果不取决于培养是否长出来。</p>' +
     '<p>我们的流程基于纳米孔测序数据,确定<strong>AMR 耐药谱(必做 ftsI 突变分析,要点见下文)</strong>,由荚膜基因座判定<strong>血清型(a–f 或无荚膜的 NTHi)</strong>,并进行<strong>菌种鉴定</strong>——与无致病性的"孪生菌"<em>溶血嗜血杆菌</em>(H. haemolyticus)相鉴别。基因组很小(<strong>约 1.8 Mb</strong>),而关键目标——ftsI + blaTEM 扩增子加荚膜基因座——可在医院或门诊的 Edge 设备上用 Flongle <strong>数小时内</strong>给出答案。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:痰液、鼻咽拭子、中耳渗出液、脑脊液、血液。最佳方案——快速建库并在 <strong>Flongle</strong> 上运行,适用于现场分析场景 (Edge)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。最佳方案——快速建库并在 <strong>Flongle</strong> 上运行,适用于现场分析场景 (Edge)。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — 菌种鉴定、血清型、AMR 耐药谱(含 BLNAR 状态);面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -10526,7 +8658,7 @@
     '<h2>🧬 流程说明</h2>' +
     '<p>巨细胞病毒 (CMV,HHV-5) 是一种 β-疱疹病毒,<strong>成人血清阳性率为 60–90%</strong>。在免疫功能正常的携带者体内,它潜伏于单核细胞中;而在<strong>实体器官或骨髓移植</strong>后,它成为最主要的病毒性病原体:CMV 病毒血症、肺炎、结肠炎、视网膜炎、食管炎。除直接损伤器官外,CMV 还产生<strong>间接效应</strong>:增加移植物排斥风险,并为真菌和细菌继发感染敞开大门——正因如此,临床对其实施预防性用药(缬更昔洛韦、莱特莫韦)并监测病毒载量。</p>' +
     '<p>经典的临床陷阱是<strong>难治性 CMV</strong>:在更昔洛韦/缬更昔洛韦治疗下病毒载量数周不降。病因只有两个——免疫不足或<strong>耐药病毒</strong>——而两者的处理截然相反。参考实验室 (Sanger) 需要<strong>数周</strong>才能给出答复;我们的流程基于纳米孔测序数据,在移植中心现场<strong>数小时内</strong>完成耐药基因分型。深度测序能捕获 Sanger 原则上无法看到的<strong>低频耐药亚群 (5–20%)</strong>——而正是这些亚群在治疗压力下被筛选出来,导致该线治疗失败。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:移植后患者的血浆/全血(病毒血症经 PCR 证实)。最佳方案——在移植中心实验室直接用 <strong>Flongle</strong> 运行(Nanoporus 测序仪,Edge)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。最佳方案——在移植中心实验室直接用 <strong>Flongle</strong> 运行(Nanoporus 测序仪,Edge)。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — UL97/UL54/UL56/UL51/UL89 耐药基因型及亚群比例,按药物解读(更昔洛韦/膦甲酸/西多福韦/莱特莫韦/马立巴韦),并由同一数据估算病毒载量;面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
     '<h2>🧭 巴尔的摩分类:I — 双链DNA(dsDNA)</h2>' +
     '<p>CMV 属于<strong>巴尔的摩分类的 I 类</strong> —— 双链DNA基因组病毒。其表达策略最"细胞化":dsDNA 基因组由 DNA 依赖的 RNA 聚合酶(宿主的和病毒的)转录为 mRNA,随即翻译为蛋白 —— 经典的 <strong>DNA → mRNA → 蛋白</strong> 路线,无逆转录和 RNA 中间体。CMV 基因组约 <strong>235 kb</strong>,是人疱疹病毒中最大的,且遍布重复序列(侧翼于独特区段 UL 和 US 的反向重复 b\'/c\');在单核细胞中病毒进入潜伏,以游离体 dsDNA 形式存留。对流程而言这意味着两点:dsDNA 是<strong>稳定的靶标</strong>,无需逆转录步骤,可由纳米孔直接读取,包括天然甲基化;而 ONT 长读长能够<strong>完整跨越重复序列</strong>,在那里 dsDNA 基因组的短读长会坍塌且无法定相。</p>' +
@@ -10605,7 +8737,7 @@
     '<p>1 型单纯疱疹病毒 (HSV-1,HHV-1) 是成人<strong>散发性致死性脑炎</strong>的首要病因:病毒侵袭<strong>颞叶</strong>,引起出血性坏死。不经治疗病死率约 <strong>70%</strong>;早期静脉阿昔洛韦可将其降至<strong>约 20–30%</strong>——但每延误一小时治疗,都不可逆地损失神经元与认知功能。HSV-2 则导致生殖器感染、<strong>新生儿疱疹</strong>(新生儿脓毒症与脑炎,不治疗病死率高达 60%)以及复发性无菌性脑膜炎。</p>' +
     '<p>脑脊液 PCR 是诊断金标准,但存在盲区:发病<strong>最初 24–72 小时</strong>内 PCR 可呈假阴性,非典型及疫苗相关病例会漏检,更重要的是——<strong>PCR 无法回答耐药问题</strong>。在免疫抑制患者(器官与造血干细胞移植、HIV)中,阿昔洛韦耐药率可达 <strong>4–14%</strong>:表型药敏试验需要病毒培养,耗时<strong>数周</strong>;而基于 <strong>UL23</strong>(胸苷激酶,约占耐药病例 95%)和 <strong>UL30</strong>(DNA 聚合酶)的基因分型数小时内即可给出答案,并直接提示换药方案(膦甲酸、西多福韦)。</p>' +
     '<p>我们的流程基于纳米孔测序数据,在一次运行中合并三项任务:<strong>脑脊液 mNGS</strong>(在鉴别诊断谱中检测 HSV——VZV、肠道病毒、HHV-6、细菌性脑膜炎)、UL23/UL30 <strong>耐药基因分型</strong>以及用于毒株流行病学研究的<strong>全基因组组装</strong>。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:脑脊液(优先)、疱液、黏膜拭子、新生儿感染时的血液。最佳方案——在重症监护室以 <strong>Flongle</strong> 运行,用于急诊场景 (Edge)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。最佳方案——在重症监护室以 <strong>Flongle</strong> 运行,用于急诊场景 (Edge)。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — 病毒种类与型别(按 US6 区分 HSV-1/HSV-2)、耐药基因型(含 UL23/UL30 突变解读)、mNGS 鉴别诊断谱;面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
     '<h2>🧭 巴尔的摩分类:I — 双链DNA(dsDNA)</h2>' +
     '<p>HSV-1 和 HSV-2 属于<strong>巴尔的摩分类的 I 类</strong> —— 双链DNA基因组病毒。其表达策略最"细胞化":dsDNA 基因组由 DNA 依赖的 RNA 聚合酶(宿主的和病毒的)转录为 mRNA,随即翻译为蛋白 —— 经典的 <strong>DNA → mRNA → 蛋白</strong> 路线,无逆转录和 RNA 中间体。HSV 基因组为约 <strong>152 kb</strong> 的 dsDNA,具有特征性结构:独特区段 UL 和 US 被<strong>末端及内部反向重复序列</strong>(TRL/IRL/IRS/TRS)环绕;在神经节神经元中病毒建立终身潜伏。对流程而言这意味着两点:dsDNA 是<strong>稳定的靶标</strong>,无需逆转录步骤,可由纳米孔直接读取,包括天然甲基化;而 ONT 长读长能够<strong>完整解析反向重复序列</strong>,使基因组得以组装为单条重叠群,并精确绘制 UL23 同聚物区段的插入缺失。</p>' +
@@ -10693,7 +8825,7 @@
     '<li><strong>约 9% 的胃癌</strong>(EBV 相关胃癌——TCGA 认定的独立分子亚型);</li>' +
     '<li><strong>传染性单核细胞增多症</strong>——原发感染的典型表现;</li>' +
     '<li><strong>多发性硬化</strong>——EBV 感染被公认为首要危险因素(大型队列研究显示几乎是必要条件)。</li></ul>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:血浆(游离 EBV DNA)、肿瘤/淋巴结活检、鼻咽灌洗液、全血(PTLD 监测)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。</li>' +
     '<li><strong>📤 输出:</strong> HTML 报告 — 病毒载量、毒株型 (EBV-1/EBV-2)、LMP1 变异、基于末端重复的克隆性评估、甲基化谱与潜伏程序;面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
     '<h2>🎯 流程检测内容:三个分析层级</h2>' +
     '<p>与我们的 <a href="/hpv/">HPV 页面</a>一样,纳米孔测序一次运行即可解决 qPCR 和短读长需要三种不同检测——甚至根本无法解决——的任务。</p>' +
@@ -10787,7 +8919,7 @@
     '<p><strong>人类疱疹病毒 6 型 (HHV-6A 和 HHV-6B)</strong> 是终身潜伏的 β-疱疹病毒。HHV-6B 是儿童<strong>幼儿急疹(玫瑰疹)</strong>的病因;在移植患者中,HHV-6 再激活可导致严重并发症:<strong>移植后边缘叶脑炎</strong>(造血干细胞移植 (HSCT) 后的经典并发症)、肺炎和造血抑制。</p>' +
     '<p>但 HHV-6 有一个其他疱疹病毒都不具备的独特陷阱:<strong>iciHHV-6</strong>(遗传性染色体整合 HHV-6)。约 <strong>1% 的人</strong>携带<strong>以生殖系方式整合入染色体</strong>的完整 HHV-6 基因组——病毒在祖先体内嵌入了染色体端粒区,如今像普通基因一样遗传。这类患者的血液 PCR(尤其是全血)会显示<strong>巨大的"病毒载量"——数百万拷贝/毫升</strong>——但这不是活动性感染,而是<strong>他自己的基因组</strong>:每个细胞都带有一份病毒拷贝。后果是:"难治性病毒血症"的误诊,数月不必要的<strong>更昔洛韦/膦甲酸</strong>及其骨髓毒性和肾毒性——甚至被迫停用维持生命的免疫抑制治疗。</p>' +
     '<p>我们的流程用<strong>纳米孔长读长</strong>终结这个问题:长读长可捕获<strong>"病毒-染色体"嵌合读长</strong>以及与端粒重复序列 <strong>(TTAGGG)n</strong> 的连接点——这是生殖系整合的直接证据;而覆盖度比值(iciHHV-6 时<strong>每个细胞约 1 个病毒拷贝</strong>,复制时则升高)可区分整合与活动性再激活。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:全血、血浆、脑脊液(疑似脑炎时)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告 — 型别 (HHV-6A/6B)、<strong>整合状态(iciHHV-6 是/否)</strong>、拷贝数估算、"病毒载量"解读;面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
     '<h2>🧭 巴尔的摩分类:I — 双链DNA(dsDNA)</h2>' +
     '<p>HHV-6A 和 HHV-6B 属于<strong>巴尔的摩分类的 I 类</strong> —— 双链DNA基因组病毒。其表达策略最"细胞化":dsDNA 基因组由 DNA 依赖的 RNA 聚合酶(宿主的和病毒的)转录为 mRNA,随即翻译为蛋白 —— 经典的 <strong>DNA → mRNA → 蛋白</strong> 路线,无逆转录和 RNA 中间体。HHV-6 基因组为约 <strong>160 kb</strong> 的 dsDNA,两端带有端粒样重复序列,正是它们赋予了疱疹病毒中独一无二的能力 —— <strong>整合入宿主染色体端粒</strong>(iciHHV-6):病毒 dsDNA 嵌入染色体 dsDNA 并沿生殖系遗传。对流程而言这意味着两点:dsDNA 是<strong>稳定的靶标</strong>,无需逆转录步骤,可由纳米孔直接读取,包括天然甲基化;而 ONT 长读长能够<strong>完整捕获"病毒–染色体"嵌合连接</strong>,在 qPCR 根本无能为力之处区分整合与复制。</p>' +
@@ -10873,7 +9005,7 @@
     '<ul><li><strong>人类微生物组计划 (HMP,NIH,2007–2016)</strong>——表明<strong>微生物基因数量约为人类基因的 100 倍</strong>,且<strong>不存在统一的"健康微生物组"</strong>:健康人群的物种组成差异巨大,而<strong>功能谱(代谢通路)比物种名单更稳定</strong>。</li>' +
     '<li><strong>MetaHIT(欧盟,2008–2012)</strong>——构建了包含 <strong>330 万微生物基因</strong>的目录,描述了<strong>肠型</strong>(以 <em>Bacteroides</em>、<em>Prevotella</em> 或 <em>Ruminococcus</em> 为优势的稳定群落构型),并将<strong>微生物组基因丰富度低下与肥胖、系统性炎症及炎症性肠病 (IBD)</strong> 联系起来。</li></ul>' +
     '<p>两大项目的共同结论:<strong>宏基因组学的诊断价值在于功能与菌株,而非属级名单</strong>。我们的流程正是按此构建:基于纳米孔长读长的全长 16S 与鸟枪法宏基因组学,一次运行即可获得物种/菌株级分辨率、功能注释与耐药组分析。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:粪便、直肠拭子、黏膜活检。<strong>Edge 场景 (Flongle)</strong> 最适合 16S/ITS 扩增子与靶向 panel;深度肠道鸟枪测序属于 Desktop/Cloud 任务 (MinION 及以上)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。<strong>Edge 场景 (Flongle)</strong> 最适合 16S/ITS 扩增子与靶向 panel;深度肠道鸟枪测序属于 Desktop/Cloud 任务 (MinION 及以上)。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告——物种级分类谱、多样性指标(香农指数、基因丰富度)、菌群失调标志物、FMT 后的恢复动态、耐药组(AMR 基因);面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -10944,7 +9076,7 @@
     '<h2>🧬 流程说明</h2>' +
     '<p>阴道微生物组是<strong>人类微生物组计划</strong>的五个关键部位之一,在人体各生物群落中以<strong>低多样性</strong>独树一帜:与肠道不同,这里的健康不取决于物种丰富度,而取决于<strong>乳杆菌的优势地位</strong>。阴道群落分为五种类型——<strong>社区状态类型 (CST I–V)</strong>:<strong>CST I</strong>(以卷曲乳杆菌 <em>Lactobacillus crispatus</em> 为优势)是低 pH、屏障稳定的保护性状态;<strong>CST IV</strong>(多种厌氧菌——<em>Gardnerella</em>、<em>Prevotella</em>、<em>Atopobium</em>)是菌群失调,临床上对应细菌性阴道病。在预后上,区分"良好"与"过渡"状态至关重要:惰性乳杆菌 <em>L. iners</em> 并非保护者,而是通往菌群失调的桥梁。</p>' +
     '<p>我们的流程基于纳米孔<strong>全长 16S rRNA 基因</strong>测序数据,确定 CST 分型、乳杆菌与关键厌氧菌的物种组成,以及早产和复发性细菌性阴道病的风险标志物——样本自取,数小时出结果。</p>' +
-    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。样本:<strong>自取</strong>阴道拭子(低生物量不构成障碍)。最佳方案:快速建库并在 <strong>Flongle</strong> 上运行,适用于门诊筛查场景 (Edge)。</li>' +
+    '<ul><li><strong>📥 输入:</strong> 高精度碱基识别 (Dorado SUP,R10.4.1 化学体系) 后的原始 <code>FASTQ</code> 数据。最佳方案:快速建库并在 <strong>Flongle</strong> 上运行,适用于门诊筛查场景 (Edge)。</li>' +
     '<li><strong>📤 输出:</strong> 仅供研究使用 (RUO) 的 HTML 报告——CST 分型、乳杆菌物种谱、菌群失调标志物与风险评估;面向生物信息分析师的技术 QC 报告。</li></ul><hr>' +
     '<h2>📊 产品可用性</h2>' +
     tbl(['平台', '可用状态'], [
@@ -11083,193 +9215,161 @@
      HOME PAGE TRANSLATIONS
   ════════════════════════════════════════════════════ */
   EN['/longreads-qc/'] =
-    '<h1>Long-Read QC</h1><p><b>“How many and what kind of long reads were produced, and what remains after the filter you declared?”</b></p>' +
-    '<p>The service capsule <b>longreads.qc 0.1.0</b> reports yield, lengths, N50 and nominal quality <b>before and after</b> an explicitly declared chopper filter; NanoPlot draws plots. <b>RUO. It does not identify the organism, contamination, genome coverage or base-calling accuracy.</b></p>' +
-    '<h2>You declare the instrument — and the thresholds</h2><ul><li>Choose the instrument explicitly: <code>nanoporus</code>, <code>ont</code>, <code>pacbio_hifi</code>, <code>pacbio_clr</code> or <code>other_long_read</code>; <code>not_declared</code> is refused.</li><li>The profile is a provenance label only. It <b>supplies no thresholds</b> and never applies a hidden ONT profile to Nanoporus data.</li><li>Q is the nominal FASTQ value; quality calibration is not established for any instrument, Nanoporus included.</li><li>Without declared filters and criteria the verdict is <code>metrics_only</code>, with no pass/fail.</li></ul>' +
-    '<h2>How quality is computed</h2><p>Read Q = <code>-10·log10(mean 10^(-q/10))</code>, as in chopper. The arithmetic Phred mean overstates quality: a read with equal Q40 and Q2 bases averages 21, yet its Q is about 5. Verified with the real chopper. If every base of a sample carries one quality character, Q is uninformative: flag <code>QUALITY_CONSTANT</code>, and a declared Q filter or criterion yields <code>criteria_not_assessable</code>, never “met”.</p>' +
-    '<h2>Input and output</h2><p>FASTQ/FASTQ.gz: one file per sample, a sample directory with instrument parts (e.g. <code>barcode01/</code>) or <code>samplesheet.csv</code> (<code>sample,fastq</code>). <code>summary.json</code> with the declared instrument and parameters, input SHA-256, before/after metrics, retained fractions, criteria, flags and versions; deterministic <code>filtered/</code> FASTQ plus samplesheet for the next capsules; NanoPlot; HTML report.</p>' +
-    '<h2>Verification</h2><p>The published image was verified offline: exact environment lock (143 packages), 29 tests, real chopper semantics and two public ENA ONT runs checked against an independent NanoPlot computation. SRR34967102 (PromethION): 66,785 → 66,784 reads, median read Q 20.56, <code>declared_criteria_met</code>. SRR27976716 (MinION): 79,937 → 41,054 reads, every base carries the placeholder Q62, <code>criteria_not_assessable</code>. No Nanoporus data were used; this is not instrument calibration or clinical validation. RefCheck is not applicable: FASTQ only, no reference or coordinates.</p>' +
-    '<h2>Availability</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00068">CAPS-2026-00068</a>, version 0.1.0, cloud-amd64 verified. Edge / separate Desktop builds are not published. <a href="https://cloud.onsiteseq.io/pipelines">Run in Cloud</a>. Short Illumina reads: <a href="https://caps.onsiteseq.io/CAPS-2026-00032">CAPS-2026-00032</a>; plasmid clones: <a href="https://caps.onsiteseq.io/CAPS-2026-00018">CAPS-2026-00018</a>.</p>';
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_cloud.svg" alt="Long-read quality control" style="max-height:120px;margin-bottom:1rem"><h1>Long-read quality control</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Read yield, lengths and quality before and after filtering</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool compares long reads before and after chopper filtering: read and base counts, lengths, N50 and nominal quality. NanoPlot generates the plots.</p>' +
+    '<p>The user declares the instrument and thresholds. Q-score calibration is not established; constant quality symbols suppress Q-based decisions. Research use only (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00068">CAPS-2026-00068</a></p>';
   ZH['/longreads-qc/'] =
-    '<h1>长读段质量控制</h1><p><b>“产生了多少、什么样的长读段？按您声明的过滤之后还剩下什么？”</b></p>' +
-    '<p>服务胶囊 <b>longreads.qc 0.1.0</b> 报告 chopper 显式声明过滤<b>前后</b>的产出、长度、N50 与名义质量；NanoPlot 绘图。<b>仅供研究。不鉴定物种、污染、基因组覆盖或碱基识别准确度。</b></p>' +
-    '<h2>仪器和阈值都由您声明</h2><ul><li>必须明确选择仪器：<code>nanoporus</code>、<code>ont</code>、<code>pacbio_hifi</code>、<code>pacbio_clr</code> 或 <code>other_long_read</code>；<code>not_declared</code> 会被拒绝。</li><li>仪器配置仅是来源标签，<b>不提供任何阈值</b>，也不会把隐藏的 ONT 配置套用到 Nanoporus 数据上。</li><li>Q 是 FASTQ 中的名义值；不为任何仪器（包括 Nanoporus）建立质量校准。</li><li>未声明过滤与标准时，结论为 <code>metrics_only</code>，不给出合格/不合格。</li></ul>' +
-    '<h2>质量的计算方式</h2><p>读段 Q = <code>-10·log10(mean 10^(-q/10))</code>，与 chopper 相同。Phred 算术平均会高估质量：Q40 与 Q2 碱基各半的读段算术平均为 21，实际 Q 约为 5。已用真实 chopper 验证。若样本所有碱基质量字符相同，Q 无信息量：标记 <code>QUALITY_CONSTANT</code>；若同时声明了 Q 过滤或 Q 标准，结论为 <code>criteria_not_assessable</code>，绝不判为“满足”。</p>' +
-    '<h2>输入与输出</h2><p>FASTQ/FASTQ.gz：每样本一个文件、含仪器分块的样本目录（如 <code>barcode01/</code>）或 <code>samplesheet.csv</code>（<code>sample,fastq</code>）。<code>summary.json</code> 含声明的仪器与参数、输入 SHA-256、过滤前后指标、保留比例、标准、标记与版本；确定性的 <code>filtered/</code> FASTQ 与 samplesheet 供后续胶囊使用；NanoPlot；HTML 报告。</p>' +
-    '<h2>验证</h2><p>已发布镜像离线验证：环境与锁文件完全一致（143 个包）、29 项测试、真实 chopper 语义，以及两个 ENA 公共 ONT 数据与独立 NanoPlot 计算的比对。SRR34967102（PromethION）：66785 → 66784 条读段，读段 Q 中位数 20.56，<code>declared_criteria_met</code>。SRR27976716（MinION）：79937 → 41054 条，所有碱基均为占位 Q62，<code>criteria_not_assessable</code>。未使用 Nanoporus 数据；这不是仪器校准，也不是临床验证。RefCheck 不适用：仅 FASTQ，无参考序列与坐标。</p>' +
-    '<h2>可用性</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00068">CAPS-2026-00068</a>，版本 0.1.0，cloud-amd64 已验证。Edge / 独立 Desktop 构建未发布。<a href="https://cloud.onsiteseq.io/pipelines">在 Cloud 运行</a>。Illumina 短读段：<a href="https://caps.onsiteseq.io/CAPS-2026-00032">CAPS-2026-00032</a>；质粒克隆：<a href="https://caps.onsiteseq.io/CAPS-2026-00018">CAPS-2026-00018</a>。</p>';
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_cloud.svg" alt="长读长质量控制" style="max-height:120px;margin-bottom:1rem"><h1>长读长质量控制</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">比较过滤前后的读长产出、长度和质量</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具比较 chopper 过滤前后的长读长，包括读长与碱基数量、长度、N50 和标称质量，并由 NanoPlot 绘图。</p>' +
+    '<p>仪器和阈值由用户指定。不建立 Q 值校准；质量字符恒定时不作出基于 Q 值的判断。仅供科研使用（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00068">CAPS-2026-00068</a></p>';
   EN['/assembly-audit/'] =
-    '<h1>Audit a Finished Bacterial Assembly</h1><p>assembly.audit 0.1.0 measures fragmentation, estimates completeness and model contamination with CheckM2, retains QUAST reports and optionally assesses read support. <b>RUO. N50 is not correctness; high global completeness does not prove absence of a particular gene.</b></p>' +
-    '<h2>Scope and inputs</h2><p>A declared bacterial isolate, not plasmids, viruses, eukaryotes, MAGs or metagenomes. One FASTA/FASTA.gz (up to 30 Mb and 100,000 contigs), no hidden short-contig removal; optional Illumina PE or long-read FASTQ and an optional reference for QUAST comparison only. Reference differences may be genuine strain differences. Organism identity and taxonomic purity are not established; use <a href="/taxa-screen/">taxa_screen</a> separately. Every threshold is declared explicitly. The map-ont long-read alignment heuristic is not instrument/Q calibration and does not silently impose an ONT quality profile on Nanoporus data.</p>' +
-    '<h2>Measurements and limits</h2><p>Length, N50/L50, GC and ambiguous bases; QUAST 5.3.0; CheckM2 1.1.0 with a pinned v3 database and model hashes. CheckM2 contamination is a model estimate, not the fraction of foreign cells or evidence of no human material. Mapped-primary-read fraction is distinct from filtered genome breadth. Zero-covered bases and contigs remain in the denominator, MAPQ/BQ are explicit, PE overlap is counted once, secondary/supplementary/duplicate/QCFAIL records are excluded. Low-coverage intervals use 0-based half-open BED.</p>' +
-    '<h2>Verdicts, not universal PASS</h2><p><b>criteria_not_met</b>: a declared criterion fails. <b>limited_evidence</b>: tested criteria meet thresholds but read support was not assessed. <b>declared_criteria_met</b>: criteria meet thresholds under this policy, not proof of correctness. <b>invalid</b>: malformed input, damaged knowledge or tool failure. <code>gene_absence_inference=not_authorized</code> always: biological loss requires locus-specific evidence.</p>' +
-    '<h2>Known constructions</h2><p>Whole E. coli MG1655: 100% completeness / 0.14% model contamination, limited evidence without reads. Exact half: 48.63% / 0.01%, LOW_COMPLETENESS. The same full genome split every 4 kb (1161 contigs): 100% / 2.89%, FRAGMENTED. Whole E. coli plus B. subtilis: 100% / 85.46%, HIGH_MODEL_CONTAMINATION. These percentages do not calibrate laboratory admixture. All 4642 synthetic PE reads mapped, yet only 14.73% of the genome had ≥1x coverage: read return is not genome breadth.</p>' +
-    '<h2>Availability</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00064">CAPS-2026-00064</a>, version 0.1.0, cloud-amd64 verified. Edge / separate Desktop builds are not published. <a href="https://cloud.onsiteseq.io/pipelines">Run in Cloud</a>.</p>' +
-    '<h2>Checks and output</h2><p>The final offline image passed 39 tests without skips, all real QUAST/CheckM2/minimap2/samtools scenarios, an independent SAM oracle for MAPQ/BQ, PE overlap, zero-covered bases and BED coordinates; real RefCheck 0.3.0 PASS/0 and intentional MISMATCH/1 on a fixed coordinate fixture (not proof of assembly quality). A damaged database returns invalid/exit 2. Repeated clean outputs are byte-identical for summary, HTML, FASTA, contig TSV and CheckM2 report. HTML, JSON, per-contig TSV, normalized FASTA, QUAST/CheckM2 reports, low-coverage BED, tool versions and knowledge/input hashes. Computational acceptance on known constructions, <b>not biological or clinical validation</b>.</p>';
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_cloud.svg" alt="Bacterial assembly audit" style="max-height:120px;margin-bottom:1rem"><h1>Bacterial assembly audit</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">QUAST, CheckM2 and read support for a FASTA assembly</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool audits a bacterial FASTA assembly: fragmentation, QUAST metrics, completeness and model-based contamination with CheckM2. Read support is assessed when reads are supplied.</p>' +
+    '<p>N50 does not prove correctness, and completeness does not prove absence of a particular gene. For bacterial isolates and research use only (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00064">CAPS-2026-00064</a></p>';
   ZH['/assembly-audit/'] =
-    '<h1>已完成细菌基因组组装的审查</h1><p>assembly.audit 0.1.0 测量碎片化程度，用 CheckM2 估计完整度与模型污染度，保留 QUAST 报告，并可评估原始读段的支持。<b>仅供研究。N50 不等于正确性；全局完整度高不能证明某个基因不存在。</b></p>' +
-    '<h2>范围与输入</h2><p>用户声明的细菌分离株，不适用于质粒、病毒、真核生物、MAG 或宏基因组。一个 FASTA/FASTA.gz（最多 30 Mb、100000 条 contig），不隐式丢弃短 contig；可选 Illumina 双端或长读段 FASTQ，以及仅供 QUAST 比较的参考序列。菌株间真实差异不一定是组装错误。不确认物种或分类学纯度，可另用 <a href="/taxa-screen/">taxa_screen</a>。所有阈值必须明确声明。map-ont 是明确选择的长读段比对启发式方法，并非仪器/Q 值校准，不会将 ONT 质量参数默用于 Nanoporus 数据。</p>' +
-    '<h2>测量与限制</h2><p>长度、N50/L50、GC、模糊碱基；QUAST 5.3.0；CheckM2 1.1.0 及固定 v3 数据库与模型哈希。污染度是模型估计，不是外来细胞比例，也不排除人源材料。主比对读段比例不等于过滤后基因组覆盖广度。零覆盖碱基与 contig 保留在分母中，MAPQ/BQ 明确，双端重叠只计一次，排除 secondary/supplementary/duplicate/QCFAIL。低覆盖区域为 0-based half-open BED。</p>' +
-    '<h2>结论不是通用 PASS</h2><p><b>criteria_not_met</b>：至少一项声明标准不满足。<b>limited_evidence</b>：已测标准满足，但无读段支持评估。<b>declared_criteria_met</b>：仅在本次政策阈值下满足标准，不证明组装正确。<b>invalid</b>：输入错误、知识损坏或工具失败。始终保持 <code>gene_absence_inference=not_authorized</code>：生物学缺失需要具体位点的证据。</p>' +
-    '<h2>已知构造测试</h2><p>完整 E. coli MG1655：完整度 100%、模型污染度 0.14%，无读段时证据有限。精确半基因组：48.63% / 0.01%，LOW_COMPLETENESS。相同全基因组每 4 kb 切分为 1161 条 contig：100% / 2.89%，FRAGMENTED。完整 E. coli 与 B. subtilis 混合：100% / 85.46%，HIGH_MODEL_CONTAMINATION。以上不校准实际实验室混入比例。4642 条合成双端读段全部比对，但 ≥1x 仅覆盖基因组的 14.73%：比对率不等于覆盖广度。</p>' +
-    '<h2>可用性</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00064">CAPS-2026-00064</a>，版本 0.1.0，cloud-amd64 已验证。Edge / 独立 Desktop 构建未发布。<a href="https://cloud.onsiteseq.io/pipelines">在 Cloud 运行</a>。</p>' +
-    '<h2>检查与输出</h2><p>最终离线镜像通过 39 项测试，无跳过；真实 QUAST/CheckM2/minimap2/samtools 场景、MAPQ/BQ、双端重叠、零覆盖碱基与 BED 坐标的独立 SAM 校验均通过；真实 RefCheck 0.3.0 在固定坐标夹具上得到 PASS/0 和故意错误的 MISMATCH/1（并非证明未知组装正确）。数据库损坏时返回 invalid/退出码 2。重复 clean 运行的 summary、HTML、FASTA、contig TSV 和 CheckM2 报告逐字节一致。 HTML、JSON、每 contig TSV、标准化 FASTA、QUAST/CheckM2 原始报告、低覆盖 BED、工具版本及知识和输入哈希。基于已知构造的计算验收，<b>不是生物学或临床验证</b>。</p>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_cloud.svg" alt="细菌基因组组装审计" style="max-height:120px;margin-bottom:1rem"><h1>细菌基因组组装审计</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">使用 QUAST、CheckM2 和读长支持评估 FASTA 组装</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具评估细菌 FASTA 组装，包括碎片化程度、QUAST 指标、CheckM2 完整度和模型污染估计；提供读长时还评估其对组装的支持。</p>' +
+    '<p>N50 不代表组装正确，完整度也不能证明某个基因不存在。仅用于细菌分离株和科学研究（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00064">CAPS-2026-00064</a></p>';
   EN['/target-evidence/'] =
-    '<h1>Drug-target Evidence Matrix</h1><p>target.evidence 0.1.2 assembles manually curated claims for one target–disease pair with sources and context. Research use only.</p>' +
-    '<h2>Checks</h2><p>The capsule checks input structure, consistency of declared HGNC and MONDO IDs, file SHA-256 and selected upstream schemas and statuses. For PubMed records it checks that the stated PMID exists. Sources and claims are curated by a person; files from separate runs must be assembled manually. Summary checks do not bind a claim to an RNA-seq or enrichment table row.</p>' +
-    '<h2>Limits</h2><p>A hash verifies bytes against a supplied hash, not the authenticity or scientific accuracy of a source. Identifiers and ontology relations are not independently resolved. Expression and enrichment are associations, not proof of mechanism or causality. The capsule does not validate a target, prove drug efficacy or safety, or recommend treatment.</p>' +
-    '<h2>When the input is not accepted</h2><p>A refused input stays a <b>failed run</b>: nothing was analysed, and the platform must not show it as finished work. Since 0.1.2 the reason is written where the results are looked for — <code>summary.json</code> with <code>status: "invalid"</code>, the reason in <code>error</code> and a report in <code>archive/</code>; no <code>matrix.json</code>, because a refusal is not a partial analysis. Under 0.1.1 a refusal left nothing at all: the platform showed a failed run with an empty log, and the reason had to be read out of the capsule source. Two causes at once — the script wrote nothing, and Snakemake <b>removes the declared outputs of a failed job</b>, so the summary would not have survived even if written. <code>summary.json</code> is therefore no longer a declared output, and a missing or malformed <code>evidence.json</code> now reaches the script instead of breaking the DAG. A refusal says one thing only: the input did not pass the declared checks. <b>It says nothing about the target</b> — no result is not a negative result.</p>' +
-    '<h2>Availability and checks</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00133">CAPS-2026-00133</a>, 0.1.2, cloud-amd64: offline tests and Cloud runs passed; 0.1.1 (CAPS-2026-00082) superseded. No Edge or separate Desktop build. Thirty-nine tests, negative controls, Snakemake and a published EGFR example provide computational acceptance, not biological or clinical validation. Since 0.1.2 two deliberately wrong controls run end to end through Snakemake inside the finished image — an unsupported evidence category and a missing <code>evidence.json</code> must both leave a summary with the reason; on the 0.1.1 code both fail. In the cloud the very input on which 0.1.1 failed silently now returns its reason. Version 0.1.0 was superseded after a Cloud resource-configuration failure, which remains recorded.</p>';
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_target_evidence.svg" alt="Drug-target Evidence Matrix" style="max-height:120px;margin-bottom:1rem"><h1>Drug-target Evidence Matrix</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Purpose and main limitation</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool checks a curated evidence matrix for a target–disease pair: identifiers, source integrity and contracts for PubMed, RNA-seq and functional-enrichment results.</p>' +
+    '<p>Hashes do not prove source or claim validity. Automatic target validation and treatment recommendations are not provided (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00133">CAPS-2026-00133</a></p>';
   ZH['/target-evidence/'] =
-    '<h1>药物靶点证据矩阵</h1><p>target.evidence 0.1.2 为一个靶点—疾病组合汇总人工整理的断言、来源与上下文。仅供研究。</p>' +
-    '<h2>检查范围</h2><p>胶囊检查输入结构、声明的 HGNC 和 MONDO ID 一致性、文件 SHA-256 以及部分上游结果的格式和状态；对 PubMed 记录检查指定 PMID 是否存在。来源和断言由人工整理；不同运行的文件须手动汇集。summary 检查不建立断言与 RNA-seq 或富集结果表中某一行的对应关系。</p>' +
-    '<h2>限制</h2><p>哈希仅比较文件字节与所提供的哈希，不证明来源真实或科学解释正确。不独立核实标识符及本体关系。差异表达和富集是关联，不证明机制或因果性。胶囊不验证靶点，不证明药物有效或安全，也不推荐治疗。</p>' +
-    '<h2>输入未被接受时</h2><p>拒绝输入仍是<b>失败的运行</b>：分析没有执行，平台不应把它显示为已完成的工作。自 0.1.2 起，原因写在查看结果的地方——<code>summary.json</code> 中 <code>status: "invalid"</code> 与 <code>error</code> 字段，并在 <code>archive/</code> 留下报告；不生成 <code>matrix.json</code>，因为拒绝不是部分分析。在 0.1.1 下拒绝什么也不留：平台显示失败运行、日志为空，原因只能从胶囊源码里读。原因有两处：脚本没有写，而 Snakemake 会<b>删除失败任务已声明的输出</b>，所以即便写了也保不住。因此 <code>summary.json</code> 不再作为规则的声明输出，缺失或损坏的 <code>evidence.json</code> 现在也会到达脚本，而不是中断 DAG。拒绝只说明一件事：输入未通过已声明的检查。<b>它对靶点本身什么也没说</b>——没有结果不是阴性结果。</p>' +
-    '<h2>可用性与检查</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00133">CAPS-2026-00133</a>，0.1.2，cloud-amd64：离线测试与云端运行已通过；0.1.1（CAPS-2026-00082）已被替代。Edge 和独立 Desktop 版本未发布。39 项测试、负向对照、Snakemake 及一项已发表的 EGFR 示例属于计算验收，不是生物学或临床验证。自 0.1.2 起，两项故意错误的对照在成品镜像中经 Snakemake 全程运行：不支持的证据类别与缺失的 <code>evidence.json</code> 都必须留下带原因的 summary；在 0.1.1 的代码上两项均失败。在云端，当初让 0.1.1 静默失败的那个输入现在会给出原因。0.1.0 因 Cloud 资源配置失败而被替代；失败记录保留。</p>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_target_evidence.svg" alt="药物靶点证据矩阵" style="max-height:120px;margin-bottom:1rem"><h1>药物靶点证据矩阵</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具检查靶点–疾病对的人工证据矩阵，包括标识符、来源完整性以及 PubMed、RNA-seq 和功能富集结果的数据契约。</p>' +
+    '<p>哈希不能证明来源或断言正确。不自动验证靶点，也不提供治疗建议（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00133">CAPS-2026-00133</a></p>';
   EN['/functional-enrichment/'] =
-    '<h1>Functional Enrichment: ORA and GSEA</h1><p>functional.enrichment 0.1.0 tests whether a gene list or ranking is associated with membership in pinned gene sets: GO processes, Reactome pathways, Hallmark sets. Research use only: an association with a gene set is not a proven mechanism, causality or pathway activity.</p>' +
-    '<h2>Three inputs</h2><p><b>Gene lists + explicit background → ORA</b> (one-sided hypergeometric). The background is a file and must contain every query gene; for RNA-seq it is the genes that could have been selected, not the whole genome. <b>Ranked table → GSEA</b> (fgsea preranked, signed or nonnegative score, at least 500 genes; the ranking is the background). <b><a href="/rnaseq-de/">rnaseq.de</a> output → ORA and/or GSEA</b>: up/down queries by declared thresholds, tested genes as background, Wald statistic as rank; Ensembl versions are stripped explicitly and logged. Every parameter is declared in the manifest; there are no hidden defaults.</p>' +
-    '<h2>Pinned gene sets</h2>' + tbl(["Organism", "MSigDB 2026.2 collections", "Identifiers"], [["Human (9606)", "Hallmark 50, GO:BP 6905, Reactome 1867", "HGNC symbols or Ensembl (GENCODE v50)"], ["Mouse (10090)", "Hallmark 50, GO:BP 7738, Reactome 1350", "MGI symbols or Ensembl (GENCODE vM39)"]]) +
-    '<p>MSigDB is CC BY 4.0; KEGG and BioCarta with extra terms are excluded. Other organisms, e.g. bacteria, can use a custom pack: GMT, passport (organism, version, source, licence) and the full list of valid IDs.</p>' +
-    '<h2>Mandatory stops</h2><p>No enrichment tables are issued when the <b>organism is unsuitable</b> (no pack, IDs clearly from another species, passport organism differs), <b>identifiers are massively lost</b> (recognized fraction below the declared threshold, or no gene in the sets), or the <b>background is invalid</b> (query outside background, degenerate background, duplicates, one-sided scores in signed mode, a too short ranking, or an unfinished rnaseq.de run). Symbol case is never folded and species are never converted: TP53 vs Tp53 is an orthology question. Spreadsheet-date IDs (1-Mar) are flagged, not silently repaired.</p>' +
-    '<h2>Results</h2><p>ORA: overlap, set size within the background, expected count, fold enrichment, p-value, BH FDR and overlapping genes. GSEA: ES, NES, p-value, BH FDR, log2err and leading-edge genes. Mapped-ID fraction, status of every input ID, the actual background and ranking, database versions and SHA-256, R/fgsea versions, HTML and JSON/TSV. BH is computed separately per collection and query. Gene sets overlap; check the leading genes.</p>' +
-    '<h2>Availability</h2>' + tbl(["Platform", "Status"], [["OnSiteSeq Cloud", "<a href=\"https://caps.onsiteseq.io/CAPS-2026-00062\">CAPS-2026-00062</a>, version 0.1.0, cloud-amd64 verified"], ["Edge / separate Desktop build", "Not published"]]) +
-    '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00062">Full instructions</a> · <a href="https://cloud.onsiteseq.io/pipelines">Run in Cloud</a>.</p>' +
-    '<h2>Checks and limits</h2><p>All 50 mandatory tests passed in the final offline image on real phyper/fgsea and pinned packs: exact ORA p-values against an independent integer oracle, planted sets recovered by ORA and GSEA with no false hits on random queries, NES sign flips with reversed ranks, rnaseq.de mode with versioned Ensembl IDs, every stop (organism, ID loss, background, ranks, DE status, tampered pack), byte-identical reruns. This is <b>computational acceptance on synthetic known truth, not biological validation</b>. Significant enrichment is a statistical association with set membership, not a proven mechanism; overlapping sets (e.g. hypoxia and glycolysis) can be significant through shared genes.</p>';
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_cloud.svg" alt="Functional enrichment: ORA and GSEA" style="max-height:120px;margin-bottom:1rem"><h1>Functional enrichment: ORA and GSEA</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">ORA and ranked GSEA with an explicit background</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool runs ORA and ranked GSEA on gene lists, ranked tables or rnaseq.de results. It uses human and mouse MSigDB sets or custom sets and reports FDR, overlaps and leading genes.</p>' +
+    '<p>Organism, identifiers and background are checked first. Association with a gene set does not prove a mechanism. Research use only (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00062">CAPS-2026-00062</a></p>';
   ZH['/functional-enrichment/'] =
-    '<h1>功能富集：ORA 与 GSEA</h1><p>functional.enrichment 0.1.0 检验基因列表或排序是否与固定基因集（GO 过程、Reactome 通路、Hallmark 集）的成员关系相关。仅供研究：与基因集的关联不是已证实的机制、因果关系或通路活性。</p>' +
-    '<h2>三种输入</h2><p><b>基因列表 + 明确背景 → ORA</b>（单侧超几何检验）。背景以文件给出且必须包含全部查询基因；RNA-seq 中应为可能被选中的基因，而不是全基因组。<b>排序表 → GSEA</b>（fgsea 预排序，有符号或非负得分，至少 500 个基因；排序本身即背景）。<b><a href="/rnaseq-de/">rnaseq.de</a> 结果 → ORA 和/或 GSEA</b>：按声明阈值的 up/down 查询，背景为已检验基因，排序为 Wald 统计量；Ensembl 版本号明确去除并记录。所有参数在 manifest 中声明，无隐藏默认值。</p>' +
-    '<h2>固定基因集</h2>' + tbl(["物种", "MSigDB 2026.2 集合", "标识符"], [["人 (9606)", "Hallmark 50、GO:BP 6905、Reactome 1867", "HGNC 符号或 Ensembl（GENCODE v50）"], ["小鼠 (10090)", "Hallmark 50、GO:BP 7738、Reactome 1350", "MGI 符号或 Ensembl（GENCODE vM39）"]]) +
-    '<p>MSigDB 采用 CC BY 4.0；附加条款的 KEGG 和 BioCarta 未包含。其他物种（如细菌）可使用自定义基因集：GMT、说明文件（物种、版本、来源、许可）及全部有效 ID 列表。</p>' +
-    '<h2>强制停止</h2><p>以下情况不输出富集表：<b>物种不适用</b>（无对应基因集、ID 明显来自其他物种、说明文件物种不同）；<b>ID 大量丢失</b>（识别比例低于声明阈值，或无基因属于任何集合）；<b>背景错误</b>（查询不在背景中、背景退化、重复 ID、有符号模式下得分单侧、排序过短或 rnaseq.de 未完成）。不折叠大小写、不跨物种转换：TP53 与 Tp53 属于直系同源问题。类似表格日期的 ID（1-Mar）会被标记而不静默修复。</p>' +
-    '<h2>结果</h2><p>ORA：重叠数、背景内集合大小、期望值、富集倍数、p 值、BH FDR 及重叠基因。GSEA：ES、NES、p 值、BH FDR、log2err 及领先基因。ID 匹配比例、每个输入 ID 的状态、实际背景与排序、数据库版本与 SHA-256、R/fgsea 版本、HTML 与 JSON/TSV。BH 按集合和查询分别计算。基因集相互重叠，请查看领先基因。</p>' +
-    '<h2>可用性</h2>' + tbl(["平台", "状态"], [["OnSiteSeq Cloud", "<a href=\"https://caps.onsiteseq.io/CAPS-2026-00062\">CAPS-2026-00062</a>，版本 0.1.0，cloud-amd64 已验证"], ["Edge / 独立 Desktop 构建", "未发布"]]) +
-    '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00062">完整说明</a> · <a href="https://cloud.onsiteseq.io/pipelines">在 Cloud 运行</a>。</p>' +
-    '<h2>检查与限制</h2><p>最终离线镜像中，50 项必需测试均在真实 phyper/fgsea 和固定版本基因集包上通过：ORA 精确 p 值与独立整数算法核对，ORA 与 GSEA 均找回植入的基因集，随机查询无假阳性，排序反转时 NES 符号随之翻转，rnaseq.de 模式支持带版本号的 Ensembl ID，所有终止条件（物种、ID 丢失、背景、排序、DE 状态、基因集包被篡改）均触发，重复运行逐字节一致。这是<b>基于已知真值合成数据的计算验收，而非生物学验证</b>。显著富集是与基因集成员关系的统计关联，而非已证实的机制；相互重叠的基因集（如缺氧与糖酵解）可能因共享基因而同时显著。</p>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_cloud.svg" alt="功能富集分析：ORA 和 GSEA" style="max-height:120px;margin-bottom:1rem"><h1>功能富集分析：ORA 和 GSEA</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">具有明确背景的 ORA 和排序 GSEA</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具对基因列表、排序表或 rnaseq.de 结果执行 ORA 和排序 GSEA，使用人和小鼠 MSigDB 或自定义基因集，报告 FDR、交集和前导基因。</p>' +
+    '<p>计算前检查物种、标识符和背景。与基因集的关联不能证明机制。仅供科研使用（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00062">CAPS-2026-00062</a></p>';
   EN['/rnaseq-de/'] =
-    '<h1>Differential Expression with DESeq2</h1><p>rnaseq.de 0.1.0 provides one limited DESeq2 Wald analysis: two conditions, one contrast and additive categorical covariates. Research use only: model-based association, not a clinical or causal conclusion.</p>' +
-    '<h2>Review before analysis</h2><p>Inputs: appropriate gene counts, metadata, an explicit formula and numerator/denominator contrast, filtering/alpha/normalization policy and QC summary bound to exact counts/metadata SHA-256. At least three independent biological units per condition; paired designs are explicit. Technical replicates do not become biological replicates.</p>' +
-    '<p>Review produces model checks and an approval candidate with approved=false, without fitting differential expression. A human must approve the exact lock and resolve every QC question. Changing data, formula, contrast or policy invalidates approval. This is a declared decision, not a digital signature or proof of scientific validity.</p>' +
-    '<h2>Confounding is not fixed by deleting batch</h2><p>Every declared metadata covariate is required in the model. Full batch-condition confounding, rank deficiency and pseudoreplication block inference regardless of approval. Dropping batch from the formula cannot bypass the gate. Changing metadata needs new QC and approval; a new research question must not be presented as the original estimand. No interactions, continuous predictors, automatic sample exclusion or model selection.</p>' +
-    '<h2>Counts and import semantics</h2><p>Raw input means genuine integer gene/fragment counts, not TPM/FPKM or normalized counts. Typed tximport exports include aligned counts/abundance/effective-length matrices and a declared import passport. The official DESeq2 constructor supplies length offsets when needed and avoids double correction of scaled counts. Raw quant.sf import is outside this release. Do not simply round a legacy sum of Salmon NumReads or assume compatibility from the filename gene_counts.tsv; an appropriate export and hash-bound QC are required.</p>' +
-    '<h2>Results and uncertainty</h2><p>Unshrunken log2FC, SE, pointwise95% Wald intervals, p-values and single-contrast BH FDR. All input genes retain a filter/testing status; NA is not zero or absence of effect. Outputs include model matrix/rank/df, size or normalization factors, normalized counts, dispersion/convergence/Cook diagnostics, actual dispersion fit and warnings, locked contrast, JSON/TSV and HTML. Automatic outlier-count replacement is disabled; nonconvergence blocks the DE table. Intervals are not simultaneous or post-selection; no shrinkage/posterior mixing.</p>' +
-    '<h2>Availability</h2>' + tbl(["Platform", "Status"], [["OnSiteSeq Cloud", "<a href=\"https://caps.onsiteseq.io/CAPS-2026-00061\">CAPS-2026-00061</a>, version0.1.0, cloud-amd64 verified"], ["Edge / separate Desktop build", "Not published"]]) +
-    '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00061">Full instructions</a> · <a href="https://cloud.onsiteseq.io/pipelines">Run in Cloud</a>.</p>' +
-    '<h2>Checks and limits</h2><p>32 mandatory tests with real DESeq2 plus repeated review-approval-analysis and refusal scenarios. Direct API comparison, Wald interval arithmetic, reverse contrast, length-offset trap and stale/QC/confounding gates are tested. Synthetic positives:30 raised and30 reduced genes recovered; stable repeated outputs byte-identical. Computational synthetic acceptance, not clinical validation or universal FDR calibration.</p>';
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_cloud.svg" alt="Differential expression with DESeq2" style="max-height:120px;margin-bottom:1rem"><h1>Differential expression with DESeq2</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">DESeq2 after design and contrast review</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool runs a DESeq2 Wald analysis on gene counts or tximport after design and contrast review. It reports log2FC, confidence intervals, p-values, BH FDR and normalization diagnostics.</p>' +
+    '<p>It supports two conditions, one contrast and additive categorical models. Removing batch does not remove confounding. Research use only (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00061">CAPS-2026-00061</a></p>';
   ZH['/rnaseq-de/'] =
-    '<h1>DESeq2 差异表达分析</h1><p>rnaseq.de 0.1.0 提供范围明确的 DESeq2 Wald 分析：两个条件、一个对比及加性分类协变量。仅供研究：统计模型中的关联，不是临床或因果结论。</p>' +
-    '<h2>先审核，后分析</h2><p>输入为适用的基因 counts、元数据、明确公式与分子/分母对比、过滤/alpha/归一化策略，以及绑定 counts/元数据 SHA-256 的 QC 摘要。每条件至少三个独立生物学单位，配对设计必须明确；技术重复不变成生物学重复。</p>' +
-    '<p>Review 输出模型检查和 approved=false 的候选批准文件，不拟合差异表达。人必须批准准确的 lock 并说明每个 QC 决策。数据、公式、对比或策略变化使批准失效。这是声明的决策，不是数字签名或科学正确性证明。</p>' +
-    '<h2>删除 batch 不能解决混杂</h2><p>元数据中所有已声明协变量必须进入模型。批次与条件完全混杂、秩不足或伪重复会阻止推断，批准也不能覆盖。从公式删除 batch 无法绕过检查。修改元数据需要新的 QC 和批准；新的问题不能冒充原始目标。此版本不支持交互、连续预测变量、自动排除样本或选择模型。</p>' +
-    '<h2>Counts 与导入语义</h2><p>Raw counts 必须是真实整数基因/片段计数，不是 TPM/FPKM 或已归一化值。类型化 tximport 导出包括一致的 counts/abundance/有效长度矩阵及导入声明；使用官方 DESeq2 构造器设置所需长度 offsets，已缩放 counts 不重复校正。本版不直接导入 raw quant.sf。不能仅把旧 Salmon NumReads 求和后四舍五入，也不能因文件名 gene_counts.tsv 相同就假定兼容；需要正确导出和哈希绑定 QC。</p>' +
-    '<h2>结果与不确定性</h2><p>未收缩 log2FC、SE、逐点95% Wald 区间、p 值和单对比 BH FDR。全部输入基因保留过滤/测试状态；NA 不等于0或无效应。输出模型矩阵/秩/自由度、size 或 normalization factors、归一化 counts、离散度/收敛/Cook 诊断、实际离散度拟合与警告、固定对比、JSON/TSV 和 HTML。禁用自动替换离群 counts；不收敛阻止 DE 表。区间不是同时或选择后区间，不混用收缩/后验结果。</p>' +
-    '<h2>可用性</h2>' + tbl(["平台", "状态"], [["OnSiteSeq Cloud", "<a href=\"https://caps.onsiteseq.io/CAPS-2026-00061\">CAPS-2026-00061</a>，版本0.1.0，cloud-amd64已验证"], ["Edge / 独立 Desktop 构建", "未发布"]]) +
-    '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00061">完整说明</a> · <a href="https://cloud.onsiteseq.io/pipelines">在 Cloud 运行</a>。</p>' +
-    '<h2>检查与限制</h2><p>32项真实 DESeq2 必需测试及重复的审核-批准-分析与拒绝场景，涵盖直接 API 对照、Wald 区间算术、反向对比、长度 offset 陷阱、过期批准/QC/混杂门禁。合成数据中恢复30个上调和30个下调基因，重复稳定输出逐字节一致。这是计算合成验收，不是临床验证或通用 FDR 校准。</p>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_cloud.svg" alt="DESeq2 差异表达分析" style="max-height:120px;margin-bottom:1rem"><h1>DESeq2 差异表达分析</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">审核设计和比较后运行 DESeq2</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具在审核设计和比较后，对基因计数或 tximport 数据执行 DESeq2 Wald 分析，报告 log2FC、置信区间、p 值、BH FDR 和标准化诊断。</p>' +
+    '<p>支持两种条件、一个比较和加性分类模型。去除批次并不能消除混杂。仅供科研使用（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00061">CAPS-2026-00061</a></p>';
   EN['/sequence-align/'] =
-    '<h1>Multiple Alignment and Allele Comparison</h1><p>sequence.align 0.1.0 aligns homologous DNA/protein sequences with MAFFT and provides a separate strict CDS protein-backtranslation mode. The explicitly chosen reference is not automatically wild type. Differences do not establish function or resistance. Research use only.</p>' +
-    '<h2>Input and results</h2><p>Uncompressed ungapped FASTA, manifest.json and exact reference_id. Inputs must be homologous and consistently oriented; paralogy, orientation and reference choice are not inferred. Outputs include alignment FASTA, substitution/indel events, per-sequence alignment-to-reference coordinates, flags, pairwise distances, JSON and HTML.</p>' +
-    '<h2>Coordinates and uncertainty</h2><p>Alignment columns and residue positions are one-based. Reference-gap columns have null reference positions and adjacent anchors, so insertions do not shift reference numbering. Event reference intervals are inclusive. Indels describe this MSA, not left-normalized VCF/HGVS; repeats can admit equivalent placements. Ambiguous symbols are not confirmed substitutions. Terminal gaps/extensions are not automatically proven deletions or incomplete genes.</p>' +
-    '<h2>Strict CDS mode</h2><p>Explicit genetic code 1, 4 or 11 and alignment_method=protein_backtranslation are required. First base is codon position1 in the 5-prime to 3-prime orientation. Non-triplet length, internal stop or no sense codon blocks the whole CDS alignment with flags and a question, without trimming or frame repair. Divisibility by3 does not exclude compensating frameshifts.</p>' +
-    '<p>Sense proteins are aligned, then every residue returns to its original codon and gaps become three dashes. Code4 treats TGA as Trp. Ambiguous codons become X. Terminal stops are restored in a separate final codon slot not optimized by MAFFT; missing stop is not proof of incompleteness. No splice modelling or frame selection.</p>' +
-    '<h2>Distances</h2><p>Uncorrected p-distance is mismatches/comparable concrete nongap positions. Counts of matches, mismatches, excluded ambiguity, gaps and terminal gaps are explicit. Zero comparable positions yield null, not zero. CDS reports nt and aa pairs separately. No tree or evolutionary correction.</p>' +
-    '<h2>Availability</h2>' + tbl(["Platform", "Status"], [["OnSiteSeq Cloud", "<a href=\"https://caps.onsiteseq.io/CAPS-2026-00059\">CAPS-2026-00059</a>, version 0.1.0, cloud-amd64 verified"], ["Edge / separate Desktop build", "Not published"]]) +
-    '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00059">Full instructions</a> · <a href="https://cloud.onsiteseq.io/pipelines">Run in Cloud</a>.</p>' +
-    '<h2>Checks and limits</h2><p>48 mandatory tests and four repeated CLI scenarios passed in the final network-disabled container; stable JSON/TSV/FASTA/HTML were byte-identical in paired runs. Independent hand-written alignment truth checks numbering and distance denominators; all64 codons are tested for codes1/4/11. Computational synthetic testing, not clinical or functional validation. MAFFT is heuristic. Limits:2-100 sequences, each at most20000 symbols, total200000; one-hour timeout. No automatic AMR, orthology, orientation inference or phylogenetic tree.</p>';
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_cloud.svg" alt="Multiple alignment and allele comparison" style="max-height:120px;margin-bottom:1rem"><h1>Multiple alignment and allele comparison</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">MAFFT for DNA, proteins and CDS</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool aligns DNA and proteins with MAFFT and uses protein alignment with back-translation for CDS. It reports substitutions, indels, reference coordinates and pairwise distances.</p>' +
+    '<p>The reference is not assumed to be wild type. A sequence difference does not prove function or resistance. Research use only (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00059">CAPS-2026-00059</a></p>';
   ZH['/sequence-align/'] =
-    '<h1>多序列比对与等位基因比较</h1><p>sequence.align 0.1.0 使用 MAFFT 比对同源 DNA/蛋白，并提供独立的严格 CDS 蛋白反向翻译模式。明确选择的参考不自动等于野生型；差异不证明功能或耐药性。仅供研究。</p>' +
-    '<h2>输入与结果</h2><p>未压缩且无 gap 的 FASTA、manifest.json 与精确 reference_id。输入须同源且方向一致；不自动判断旁系同源、方向或选择参考。输出比对 FASTA、替换/插缺事件、逐序列的比对至参考坐标映射、标志、成对距离、JSON 与 HTML。</p>' +
-    '<h2>坐标与不确定性</h2><p>比对列和残基位置为1起点。参考 gap 列的位置为 null，提供相邻锚点；插入不改变参考编号。事件参考区间为闭区间。插缺按本次 MSA 描述，不是左归一化 VCF/HGVS；重复区可能有等价位置。模糊字符不作为已确认替换。末端 gap/延伸不自动证明缺失或基因不完整。</p>' +
-    '<h2>严格 CDS 模式</h2><p>必须明确遗传密码1、4或11和 alignment_method=protein_backtranslation。首碱基为5-prime至3-prime方向的密码子第1位。长度非3倍数、内部终止或无有义密码子时，阻止整个 CDS 比对并输出标志/问题，不裁剪或修复阅读框。长度为3倍数不能排除补偿性移码。</p>' +
-    '<p>先比对有义蛋白，再把每个残基还原为原始密码子，gap 对应三条横线。密码表4把 TGA 译为 Trp；模糊密码子变为 X。末端终止密码子在独立的最后密码子槽恢复，不由 MAFFT 优化；缺少 stop 不证明不完整。不进行剪接建模或阅读框选择。</p>' +
-    '<h2>距离</h2><p>未校正 p-distance 为不匹配数/双方明确且无 gap 的可比位置数。明确输出匹配、不匹配、排除模糊字符、gap 和末端 gap 的计数。无可比位置时为 null，不是0。CDS 分别给出 nt/aa 距离。不构树或进行进化校正。</p>' +
-    '<h2>可用性</h2>' + tbl(["平台", "状态"], [["OnSiteSeq Cloud", "<a href=\"https://caps.onsiteseq.io/CAPS-2026-00059\">CAPS-2026-00059</a>，版本0.1.0，cloud-amd64已验证"], ["Edge / 独立 Desktop 构建", "未发布"]]) +
-    '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00059">完整说明</a> · <a href="https://cloud.onsiteseq.io/pipelines">在 Cloud 运行</a>。</p>' +
-    '<h2>检查与限制</h2><p>最终断网容器中通过48项必需测试及四种重复 CLI 场景；成对运行的稳定 JSON/TSV/FASTA/HTML 逐字节相同。独立手写比对真值检查编号和距离分母，密码表1/4/11的全部64个密码子已测试。这是计算合成测试，不是临床或功能验证。MAFFT 为启发式。限制：2至100条序列，每条最多20000字符，合计200000，超时1小时。不自动推断 AMR、直系同源、方向或系统发育树。</p>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_cloud.svg" alt="多序列比对与等位基因比较" style="max-height:120px;margin-bottom:1rem"><h1>多序列比对与等位基因比较</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">使用 MAFFT 比对 DNA、蛋白和 CDS</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具使用 MAFFT 比对 DNA 和蛋白，对 CDS 采用蛋白比对与反向翻译，报告替换、插入缺失、参考坐标和成对距离。</p>' +
+    '<p>参考序列不被视为野生型。序列差异不能证明功能或耐药性。仅供科研使用（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00059">CAPS-2026-00059</a></p>';
   EN['/sequence-search/'] =
-    '<h1>Sequence Search and Locus Extraction</h1><p>sequence.search 0.1.0 searches DNA assemblies with BLASTN nucleotide or TBLASTN protein queries. Alternatively, extract explicit coordinates or exact GFF3 IDs. Research use only: sequence similarity alone does not establish function, orthology or antimicrobial resistance.</p>' +
-    '<h2>Inputs and outputs</h2><p>Uncompressed assembly/query FASTA and manifest.json, or explicit regions/GFF3. Search requires declared identity and query-coverage thresholds. Outputs: local hits with identity, coverage, coordinates and strand; oriented DNA locus/context FASTA; raw HSPs, JSON/TSV, flags, questions and HTML. Output coordinates are zero-based, half-open; negative-strand locus and context are reverse-complemented.</p>' +
-    '<h2>Evidence, not a functional gene claim</h2><p>A candidate is one HSP or a conservative overlap group, not a proven biological copy. Coverage is not stitched across HSPs. Meeting query coverage does not prove an intact functional gene. A partial hit reaching a contig edge is possible truncation, not a proven deletion. Identical observed locus DNA does not prove identical whole genes, context or true copy number. No hit under the stated search conditions does not prove gene absence.</p>' +
-    '<p>TBLASTN coverage is in amino acids; subject coordinates and extracted FASTA are DNA. Subject genetic code is 1, 4 or 11, default 11. No splice-aware gene modelling or full-protein reconstruction. Exact GFF3 ID mode emits both the genomic span and concatenated selected segments; CDS phase is retained as metadata but not applied or translated.</p>' +
-    '<h2>Availability</h2>' + tbl(["Platform", "Status"], [["OnSiteSeq Cloud", "<a href=\"https://caps.onsiteseq.io/CAPS-2026-00058\">CAPS-2026-00058</a>, version 0.1.0, cloud-amd64 verified"], ["Edge / separate Desktop build", "Not published"]]) +
-    '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00058">Full input instructions</a> · <a href="https://cloud.onsiteseq.io/pipelines">Run in Cloud</a>.</p>' +
-    '<h2>Checks and limits</h2><p>51 mandatory real-BLAST unit/integration tests and a three-mode CLI smoke passed in the final network-disabled container. Known synthetic truth covers both strands, repeated/partial/edge loci, no-hit, GFF phase, codes 4/11 and malformed-input rejection. Computational testing only, not functional or clinical validation. Linear contigs; DNA queries at least 30 nt, protein at least 15 aa. No circular wrap, read-based copy number or AMR annotation. BLAST heuristics limit short/divergent searches.</p>';
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_cloud.svg" alt="Sequence search and locus extraction" style="max-height:120px;margin-bottom:1rem"><h1>Sequence search and locus extraction</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">BLASTN/TBLASTN and locus extraction with flanks</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool searches nucleotide or protein queries in DNA assemblies with BLASTN/TBLASTN. It reports identity, coverage and orientation and extracts loci with flanks by coordinates or GFF3 identifier.</p>' +
+    '<p>Partial, edge and repeated matches remain explicitly uncertain. Similarity does not prove function or resistance. Research use only (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00058">CAPS-2026-00058</a></p>';
   ZH['/sequence-search/'] =
-    '<h1>序列搜索与位点提取</h1><p>sequence.search 0.1.0 使用 BLASTN 核酸查询或 TBLASTN 蛋白查询搜索 DNA 组装，也可按明确坐标或精确 GFF3 ID 提取。仅供研究：序列相似本身不证明功能、直系同源或抗菌药耐药性。</p>' +
-    '<h2>输入与输出</h2><p>未压缩的组装/查询 FASTA 与 manifest.json，或指定区间/GFF3。搜索必须明确 identity 与查询覆盖阈值。输出局部命中的一致性、覆盖度、坐标和链，定向 DNA 位点/侧翼 FASTA、原始 HSP、JSON/TSV、标志、问题及 HTML。结果坐标为零起点、左闭右开；负链位点和上下文整体反向互补。</p>' +
-    '<h2>证据不等于功能基因</h2><p>候选是一个 HSP 或保守的重叠组，不是已证实的生物学拷贝。不跨 HSP 拼接覆盖度。满足查询覆盖阈值不证明完整功能基因。到达 contig 边缘的部分命中仅表示可能截断，不证明缺失。相同的已观察位点 DNA 不证明整个基因、背景或真实拷贝数相同。指定条件下没有命中不证明基因不存在。</p>' +
-    '<p>TBLASTN 查询覆盖以氨基酸计，subject 坐标和提取 FASTA 为 DNA。subject 遗传密码选择 1、4 或 11，默认 11。不进行剪接感知基因建模或完整蛋白重建。精确 GFF3 ID 模式分别输出基因组跨度与所选片段拼接，CDS phase 仅保留为元数据，不应用或翻译。</p>' +
-    '<h2>可用性</h2>' + tbl(["平台", "状态"], [["OnSiteSeq Cloud", "<a href=\"https://caps.onsiteseq.io/CAPS-2026-00058\">CAPS-2026-00058</a>，版本 0.1.0，cloud-amd64 已验证"], ["Edge / 独立 Desktop 构建", "未发布"]]) +
-    '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00058">完整输入说明</a> · <a href="https://cloud.onsiteseq.io/pipelines">在 Cloud 中运行</a>。</p>' +
-    '<h2>检查与限制</h2><p>最终断网容器中通过 51 项真实 BLAST 单元/集成测试及三模式 CLI smoke。已知合成真值涵盖两条链、重复/部分/边缘位点、无命中、GFF phase、密码表 4/11 及畸形输入拒绝。这是计算检查，不是功能或临床验证。仅支持线性 contig；DNA 查询至少 30 nt，蛋白至少 15 aa。不支持环状跨起点、基于 reads 的拷贝数或 AMR 注释。BLAST 启发式限制短序列和高分化搜索。</p>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_cloud.svg" alt="序列搜索与基因座提取" style="max-height:120px;margin-bottom:1rem"><h1>序列搜索与基因座提取</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">BLASTN/TBLASTN 搜索并提取带侧翼的基因座</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具使用 BLASTN/TBLASTN 在 DNA 组装中搜索核酸或蛋白查询，报告一致性、覆盖度和方向，并按坐标或 GFF3 标识符提取带侧翼的基因座。</p>' +
+    '<p>部分、边缘和重复匹配会明确标记为不确定。相似性不能证明功能或耐药性。仅供科研使用（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00058">CAPS-2026-00058</a></p>';
   EN['/refcheck/'] =
-    '<h1>RefCheck: Catalogue–Reference Consistency</h1><p>RefCheck 0.3.1 compares explicit catalogue assertions with exact reference sequences and annotations. Selected comparison functions are proved in Lean 4; this is not phenotype prediction or proof of catalogue truth.</p>' +
-    '<h2>Why check separately?</h2><p>Alternaria H277 and literature H278 use different numbering; Botrytis B05.10 itself carries Ala198, so reference match does not imply wild type; Phytophthora genomic and coding-strand descriptions require explicit orientation.</p>' +
-    '<h2>Six modes</h2><p>markers: FASTA/GFF3/TSV, CDS, phases, numbering and single-base codon edits. genome: explicit bases on one contig, optionally GenBank for residues. who: supported WHO HGVS/VCF assertions, not arbitrary VCF. protein: versioned, hashed protein residue claims. integrity: snapshot bytes, not biological assertions. demo: three Alternaria cases with expected PASS/MISMATCH/INCOMPLETE.</p>' +
-    '<h2>What 0.3.1 added</h2><p>«The named gene is absent from the annotation», «the annotation carries no /gene= at all» and «no annotation was supplied» are different statements, and until 0.3.1 all three came back as one not_found reading as gene absence, so a missing qualifier looked like a missing gene. Every finding now carries a reason column, and summary.json carries n_named_cds, the number of named CDS. Matching through /product= stays off: a product name is not a gene name, and under an explicit --match-product a hit is marked matched_by_product. Verdicts did not change on any control or example: a reason explains a not_found, it does not turn one into a pass. An absent gene record still says nothing about the organism.</p>' +
-    '<h2>Inputs and results</h2><p>refcheck.json declares mode, provenance, conventions, relative files and SHA-256. Symlinks, extra files, escaping paths and changed hashes are rejected. Empty normal input is not a demo. Outputs include archive/refcheck.html, summary.json, raw reports, commands, assertion inventory and evidence hashes. Strict scoped PASS requires a nonempty supported supplied scope; missing or unsupported checks yield INCOMPLETE, contradictions MISMATCH. Input/execution errors are separate. Raw CLI PASS may coexist with unsupported findings and is preserved, not substituted for the wrapper result.</p>' +
-    '<h2>Availability</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00108">CAPS-2026-00108</a>, version 0.3.1, cloud-amd64, offline acceptance and end-to-end runs passed. <a href="https://cloud.onsiteseq.io/pipelines">Run in Cloud</a>. The previous <a href="https://caps.onsiteseq.io/CAPS-2026-00055">CAPS-2026-00055</a> / 0.3.0 is marked superseded in the registry but remains available: it is the release described by the Zenodo archive and the submitted manuscript. Pathogen packs move to 0.3.1 as they are re-released — eight <code>onsiteseq_agro</code> capsules (ASFV, HLB, Pythium, Fusarium oxysporum, Phytophthora sojae, Plasmopara viticola, P. halstedii, Peronospora destructor) were re-released as 0.1.1 on 15 December 2026 and take the checker from 00108; the rest still take it from 00055, so where such a pack says «RefCheck 0.3.0» that matches its image. The re-release changed no verdict: 0.3.1 only added the <code>reason</code> column and the <code>n_named_cds</code> counter to the report. No separate Edge/Desktop build. Full instructions are on the capsule page. Profile: 2 vCPU, 4 GB RAM, 10 GB disk, reflecting provider constraints rather than measured workload requirements. Legacy CAPS-2026-00039 is a different CIViC/BRCA/MAVISp replay.</p>' +
-    '<h2>Checks and limits</h2><p>80 local Python tests and the Lean audit; two full network-disabled image checks, each with 25 wrapper scenarios and the 8 gene-lookup-reason scenarios run against the packaged binary, then nine pairs of repeated mode/control runs with byte-identical stable outputs. Six end-to-end Cloud runs from the pinned image: markers PASS 9/9; the same fixture with H277Y shifted to H278Y MISMATCH on the marker number; two genome cases INCOMPLETE with reasons gene_absent_from_annotation (n_named_cds 1) and annotation_lacks_gene_qualifier (n_named_cds 0); demo PASS with its three expected outcomes; and the demo parameter requested over a non-empty input INVALID_INPUT, because a demonstration never replaces user files. Every scientific output was byte-identical to local runs of the same inputs on another machine; only the provenance block of evidence.json and what embeds it differs. Both genome cases run on a synthetic nine-base reference: they exercise the lookup, not an organism. Technical acceptance, not independent phenotypic or clinical validation. Parsers, wrapper, aggregation, skill, annotations and alignments are not proved as a whole. Missing CDS annotation is not gene absence; reference match is not wild type. No treatment, catalogue-completeness or literature-truth inference. Hashes bind bytes, not authenticity. Research use only.</p>';
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_cloud.svg" alt="RefCheck: catalogue–reference consistency" style="max-height:120px;margin-bottom:1rem"><h1>RefCheck: catalogue–reference consistency</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Checking catalogue claims against FASTA and annotations</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>RefCheck compares explicit catalogue claims with references: markers, genomic bases, protein residues and release-file integrity. Every check returns a strict verdict and a reason for a mismatch or omission.</p>' +
+    '<p>A missing gene record does not prove biological absence. The tool does not assess phenotype or clinical accuracy. Research use only (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00108">CAPS-2026-00108</a></p>';
   ZH['/refcheck/'] =
-    '<h1>RefCheck：目录与参考序列一致性检查</h1><p>RefCheck 0.3.1 将明确的目录断言与准确的参考序列和注释进行比较。部分比较函数已在 Lean 4 中证明；不预测表型，也不证明目录的生物学真实性。</p>' +
-    '<h2>为何单独检查？</h2><p>Alternaria 的 H277 与文献 H278 使用不同编号；Botrytis B05.10 本身含 Ala198，与参考一致不等于野生型；Phytophthora 的基因组链和编码链描述需要明确方向约定。</p>' +
-    '<h2>六种模式</h2><p>markers：FASTA/GFF3/TSV、CDS、相位、编号和单碱基密码子变化。genome：单个 contig 的明确碱基断言，可选 GenBank 检查残基。who：支持的 WHO HGVS/VCF 断言，不是任意 VCF。protein：指定版本与哈希的蛋白残基。integrity：快照字节，不是生物断言。demo：三个 Alternaria 对照，预期 PASS/MISMATCH/INCOMPLETE。</p>' +
-    '<h2>0.3.1 新增的内容</h2><p>「注释中没有该命名基因」、「注释中根本没有 /gene=」和「未提交注释」是三个不同的论断；在 0.3.1 之前它们都返回同一个 not_found，文字读起来像是基因缺失，于是缺少限定符被当成缺少基因。现在每条发现都带 reason 列，summary.json 带 n_named_cds（命名 CDS 数）。按 /product= 匹配仍默认关闭：产物名不是基因名，显式使用 --match-product 时命中会标记为 matched_by_product。所有对照和示例的结论均未改变：原因只是解释 not_found，不会把它变成 PASS。没有基因记录仍然不能说明生物体本身。</p>' +
-    '<h2>输入与结果</h2><p>refcheck.json 声明模式、来源、约定、相对路径和 SHA-256。拒绝符号链接、额外文件、越界路径和哈希不符。普通空输入不会自动演示。输出包括 archive/refcheck.html、summary.json、原始报告、命令、断言清单和证据哈希。严格的范围内 PASS 要求输入范围非空且受支持；缺失或不支持返回 INCOMPLETE，矛盾返回 MISMATCH，输入和执行错误单独处理。原始 CLI 可能在含 unsupported 时返回 PASS；原始报告保留，不代替包装层结论。</p>' +
-    '<h2>可用性</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00108">CAPS-2026-00108</a>，版本 0.3.1，cloud-amd64，已通过断网验收和端到端运行。上一版 <a href="https://caps.onsiteseq.io/CAPS-2026-00055">CAPS-2026-00055</a> / 0.3.0 在登记处标为已被替代，但仍可访问：Zenodo 存档与已投稿的论文描述的正是该版本。病原体包随重新发布逐步转向 0.3.1——<code>onsiteseq_agro</code> 的八个胶囊（ASFV、HLB、Pythium、Fusarium oxysporum、Phytophthora sojae、Plasmopara viticola、P. halstedii、Peronospora destructor）已于 2026 年 12 月 15 日以 0.1.1 重新发布，从 00108 取用校验模块；其余仍从 00055 取用，因此这些包说明里写「RefCheck 0.3.0」与其镜像一致。重新发布未改变任何判定：0.3.1 只是在报告中新增了 <code>reason</code> 列和 <code>n_named_cds</code> 计数。<a href="https://cloud.onsiteseq.io/pipelines">在 Cloud 运行</a>。无独立 Edge/Desktop 构建，完整输入说明见胶囊页面。管理员配置为 2 vCPU、4 GB 内存、10 GB 磁盘，是提供商限制下的配置，不是工作负载测量。旧 CAPS-2026-00039 是不同的 CIViC/BRCA/MAVISp 重放。</p>' +
-    '<h2>检查与限制</h2><p>80 项本地 Python 测试和 Lean 审计；镜像两次断网完整检查，每次在打包后的二进制上运行 25 个包装层场景和 8 个基因查找原因场景，然后是九对重复模式/对照，稳定输出逐字节一致。从固定镜像出发的六次 Cloud 端到端运行：markers PASS 9/9；同一固定样本将 H277Y 改为 H278Y 则在标记编号上 MISMATCH；两个基因组案例返回 INCOMPLETE，原因分别为 gene_absent_from_annotation（n_named_cds 为 1）和 annotation_lacks_gene_qualifier（n_named_cds 为 0）；demo 以三个预期结果 PASS；在非空输入上请求 demo 参数则返回 INVALID_INPUT，因为演示不会替换用户文件。所有科学输出与另一台机器上相同输入的本地运行逐字节一致，仅 evidence.json 的来源块及其嵌入位置不同。两个基因组案例使用长九个碱基的合成参考：它们检验的是查找，而不是生物体。这是技术验收，不是独立表型或临床验证。解析器、包装层、汇总、skill、注释和比对未被整体证明。注释缺 CDS 不等于基因缺失，与参考一致不等于野生型。不推断治疗、目录完整性或文献真实性。哈希固定字节，不证明来源真实性。仅供研究。</p>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_cloud.svg" alt="RefCheck：目录与参考一致性" style="max-height:120px;margin-bottom:1rem"><h1>RefCheck：目录与参考一致性</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">根据 FASTA 和注释核对目录断言</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>RefCheck 将明确的目录断言与参考数据比较，包括标记、基因组碱基、蛋白残基和发布文件完整性，并为每项检查返回严格结论及不匹配或缺失原因。</p>' +
+    '<p>缺少基因记录不能证明其生物学缺失。该工具不评估表型或临床准确性。仅供科研使用（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00108">CAPS-2026-00108</a></p>';
   EN['/taxa-screen/'] =
-    '<h1>Taxonomic Screening and Mixture Signals</h1><p>taxa_screen 0.1.0 provides a preliminary Kraken2 profile from FASTQ SE/PE, including long reads, or DNA FASTA assemblies. The pinned PlusPFP-8 snapshot of 2026-10-22 represents bacteria, archaea, viruses, fungi, plants and human sequence; not every species is covered. Research use only, not diagnosis.</p>' +
-    '<h2>Inputs and results</h2><p>manifest.json declares files, optional expected and host taxids, control roles and explicit thresholds. Outputs include raw assignments, taxon tables, classified/unclassified counts, summary.json, flags, questions and HTML. The denominator is all input units: one pair for PE, one read for SE/long reads, one sequence for FASTA. Read fractions are not cell fractions; genus/LCA evidence is not a species call.</p>' +
-    '<h2>Interpretation and controls</h2><p>Both min_units and min_fraction must be explicit before interpretation; otherwise the profile is descriptive. An unrepresented expected taxid is not assessable, not proof of organism absence. Human signal is not automatically contamination when human is the declared host; zero signal does not establish de-identification. Failed or missing required controls block sample conclusions while preserving observed profiles.</p>' +
-    '<h2>Availability</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00053">CAPS-2026-00053</a>, version 0.1.0, cloud-amd64 verified. <a href="https://cloud.onsiteseq.io/pipelines">Run in Cloud</a>. Separate Edge/Desktop builds are not published. Full input instructions are on the capsule page.</p>' +
-    '<h2>Checks and limits</h2><p>36 unit/integration tests, full index checksums and a 10-input reference-derived scenario passed in an offline container. Normal controls passed; the original confidence=0.1 setting correctly reproduced control failure and blocked samples. The S. aureus fragment resolved only to Staphylococcus and remains insufficient species evidence. These checks followed diagnosis of the first failed full verification; references may be in the database, so this is not held-out accuracy or clinical validation.</p>' +
-    '<p>This size-capped index retains approximately 2.76% of hashes. The standard confidence is Kraken2 default 0.0, not a correctness probability or specificity guarantee. Nonzero values need separate justification; values above the retained fraction trigger a warning, not automatic relaxation. No cell-abundance, within-species mixture, viability or contamination-source inference, no human-read removal. Instrument errors and laboratory protocols require separate validation.</p>';
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_cloud.svg" alt="Taxonomic screening and mixture signals" style="max-height:120px;margin-bottom:1rem"><h1>Taxonomic screening and mixture signals</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Preliminary composition with Kraken2 PlusPFP-8</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool classifies FASTQ or FASTA with Kraken2 and the pinned PlusPFP-8 database. It reports the expected taxon, other supported taxa, human reads, unclassified fraction and mixture signals.</p>' +
+    '<p>This is preliminary screening with controls and data-quality questions. Read fractions are not cell fractions. Research use only (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00053">CAPS-2026-00053</a></p>';
   ZH['/taxa-screen/'] =
-    '<h1>物种筛查与混合信号</h1><p>taxa_screen 0.1.0 使用 Kraken2 对单端/双端 FASTQ（含长读长）或 DNA FASTA 组装进行初步分类。固定的 PlusPFP-8 数据库快照为 2026-10-22，包含细菌、古菌、病毒、真菌、植物和人类序列信号，但并非覆盖所有物种。仅供研究，不用于诊断。</p>' +
-    '<h2>输入与结果</h2><p>manifest.json 指定文件、可选的预期物种与宿主 taxid、对照角色和明确阈值。输出原始分类、分类群表、已分类/未分类计数、summary.json、标志、问题及 HTML。分母为全部输入单位：双端为一对，单端/长读长为一条 read，FASTA 为一条序列。read 比例不等于细胞比例；属或 LCA 信号不等于物种鉴定。</p>' +
-    '<h2>解释与对照</h2><p>必须同时明确 min_units 和 min_fraction 才进行判断，否则仅提供描述性谱。数据库未代表的预期 taxid 返回不可评估，而非证明该生物不存在。声明人类为宿主时，人类信号不自动视为污染；零信号不证明去标识化。对照失败或缺少必需对照时，阻止样本结论，但保留观测谱。</p>' +
-    '<h2>可用性</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00053">CAPS-2026-00053</a>，版本 0.1.0，cloud-amd64 已验证。<a href="https://cloud.onsiteseq.io/pipelines">在 Cloud 中运行</a>。尚未发布独立 Edge/Desktop 构建，完整输入说明见胶囊页面。</p>' +
-    '<h2>检查与限制</h2><p>在断网容器中通过 36 项单元/集成测试、完整索引校验和及 10 个参考衍生输入场景。正常对照通过；原始 confidence=0.1 设置按预期重现对照失败并阻止样本结论。S. aureus 片段仅解析到 Staphylococcus 属，仍视为物种证据不足。检查是在分析首次完整验证失败后修订的，参考序列可能已在库中，不是独立准确度或临床验证。</p>' +
-    '<p>该缩减索引保留约 2.76% 的哈希。标准 confidence 为 Kraken2 默认值 0.0，不是正确率或特异性保证。非零值需单独论证；超过保留比例时发出警告，不自动降低用户阈值。不推断细胞丰度、种内混合、活性或污染来源，不删除人类 reads。仪器误差和实验室流程需单独验证。</p>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_cloud.svg" alt="物种筛查与混合信号" style="max-height:120px;margin-bottom:1rem"><h1>物种筛查与混合信号</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">使用 Kraken2 PlusPFP-8 进行初步组成分析</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具使用 Kraken2 和固定的 PlusPFP-8 数据库分类 FASTQ 或 FASTA，报告预期物种、其他支持物种、人源读长、未分类比例和混合信号。</p>' +
+    '<p>这是带对照和数据质量问题的初步筛查。读长比例不等于细胞比例。仅供科研使用（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00053">CAPS-2026-00053</a></p>';
   EN['/mapping-coverage/'] =
-    '<h1>Mapping and Coverage Assessment</h1><p>mapping.coverage 0.1.0 maps FASTQ reads to an explicitly supplied FASTA or assesses a compatible BAM/CRAM. Optional BED/GFF3 targets define the intervals of interest. Illumina PE/SE and ONT, PacBio HiFi and CLR mapping profiles are supported; chemistry is not inferred.</p>' +
-    '<h2>Results</h2><p>Sorted BAM and BAI/CSI, mapped-read fraction, depth and breadth for every contig and target, uncovered intervals, MAPQ-related uncertainty, JSON, TSV and an HTML report. BWA-MEM2 or minimap2, samtools, and an independent mosdepth check at baseQ=0.</p>' +
-    '<h2>Explicit policy</h2><p>A coverage assessment requires min_depth, min_breadth and next_analysis. Every target must satisfy the declared policy independently; a good genome-wide mean cannot hide a failed target. Without these fields only descriptive metrics are provided.</p>' +
-    '<h2>Availability</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00052">CAPS-2026-00052</a>, version 0.1.0, cloud-amd64 verified. <a href="https://cloud.onsiteseq.io/pipelines">Run in Cloud</a>. No separate Edge/Desktop build is published. Full input instructions are on the capsule page.</p>' +
-    '<h2>Checks and limits</h2><p>26 unit/integration tests and smoke passed in a container with networking disabled. Synthetic per-base truth, zero-coverage contigs, MAPQ, overlapping mates, BAM/CRAM and reference mismatch were checked. This is computational implementation testing, not clinical validation. No coverage does not establish gene absence; MAPQ does not prove unique mappability or distinguishability of gene copies. No variant, contamination or copy-number calling. Research use only.</p>';
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_cloud.svg" alt="Mapping and coverage assessment" style="max-height:120px;margin-bottom:1rem"><h1>Mapping and coverage assessment</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">FASTQ mapping and reference coverage analysis</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool maps FASTQ to a specified FASTA or validates an existing BAM/CRAM. It calculates reference and target depth and breadth and saves BAM files, tables and a report.</p>' +
+    '<p>It does not call variants or assess diagnostic fitness. Research use only (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00052">CAPS-2026-00052</a></p>';
   ZH['/mapping-coverage/'] =
-    '<h1>序列比对与覆盖度评估</h1><p>mapping.coverage 0.1.0 将 FASTQ 比对到明确提供的 FASTA，或评估与参考兼容的 BAM/CRAM。可选 BED/GFF3 定义目标区间。支持 Illumina 双端/单端和 ONT、PacBio HiFi、CLR 比对模式，不自动推断测序化学体系。</p>' +
-    '<h2>结果</h2><p>排序 BAM 与 BAI/CSI、比对比例、每个 contig 和目标的深度与覆盖广度、覆盖缺口、MAPQ 相关不确定性，以及 JSON、TSV 和 HTML 报告。使用 BWA-MEM2 或 minimap2、samtools；baseQ=0 时通过 mosdepth 独立核对。</p>' +
-    '<h2>明确阈值</h2><p>仅同时明确提供 min_depth、min_breadth 和 next_analysis 才评估覆盖条件。逐目标判断，全基因组平均深度不能掩盖目标缺口；未提供时只输出描述性指标。</p>' +
-    '<h2>可用性</h2><p><a href="https://caps.onsiteseq.io/CAPS-2026-00052">CAPS-2026-00052</a>，版本 0.1.0，cloud-amd64 已验证。<a href="https://cloud.onsiteseq.io/pipelines">在 Cloud 中运行</a>。尚未发布独立 Edge/Desktop 构建，完整输入说明见胶囊页面。</p>' +
-    '<h2>检查与限制</h2><p>在断网容器内通过 26 项单元/集成测试及 smoke 检查，涵盖逐碱基合成真值、零覆盖 contig、MAPQ、双端重叠、BAM/CRAM 和参考不匹配。这是计算实现检查，不是临床验证。无覆盖不等于基因缺失，MAPQ 不能证明唯一可比对性或区分基因拷贝。不进行变异、污染或拷贝数判定。仅供研究使用。</p>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_cloud.svg" alt="比对与覆盖度评估" style="max-height:120px;margin-bottom:1rem"><h1>比对与覆盖度评估</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">FASTQ 比对和参考序列覆盖度分析</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具将 FASTQ 比对到指定 FASTA，或检查已有 BAM/CRAM，计算参考序列和目标区域的覆盖深度与广度，并保存 BAM、表格和报告。</p>' +
+    '<p>该工具不调用变异，也不评估诊断适用性。仅供科研使用（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00052">CAPS-2026-00052</a></p>';
   EN['/primers/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_primers.svg" alt="Two primers flanking a DNA interval" style="max-height:120px"><h1>Primer Designer</h1><p>Candidate design and panel auditing against uploaded genomes</p></div>' +
-    '<h2>Purpose</h2><p>OnSiteSeq Primers 0.1.1 designs Primer3 candidates or audits an existing panel. A pangenome is supplied as isolate FASTA files with locus annotations, not a single consensus. Candidates are ranked by coverage and off-target products; selection is per target, not a globally optimized multiplex pool.</p>' +
-    '<h2>Inputs and results</h2><p>Upload unpacked panel.json, reference and target/background FASTA files; audit mode also requires panel.tsv. Locus coordinates are specified per isolate, zero-based and half-open. Both primer sequences are written 5′ to 3′. Results include TSV, summary.json, candidate audits and an HTML report: coverage, product coordinates, Primer3 thermodynamics and input SHA-256.</p>' +
-    '<h2>Checks</h2><p>22 unit tests passed. The cloud image passed offline design, synthetic traps, invalid-input rejection and two byte-identical audit runs. These are computational implementation checks, not wet-lab PCR validation.</p>' +
-    '<h2>Availability</h2><p><strong>OnSiteSeq Cloud:</strong> <a href="https://caps.onsiteseq.io/CAPS-2026-00051">CAPS-2026-00051</a>, version 0.1.1. Separate Edge/Desktop builds are not published. <a href="https://cloud.onsiteseq.io/tools/primers">Open Primer Designer</a>. Full input instructions are on the capsule page.</p>' +
-    '<h2>Limits</h2><p><strong>No amplicon does not establish gene absence.</strong> Missing locus annotations or lack of a product in an assembly with N yield an unknown result. Specificity is examined only within uploaded genomes. Linear FASTA only; no binding-site indels, degenerate primers or circular wrap-around. Up to 32 targets/pairs, 1,000 genomes and 200 million genome bases. Candidates require experimental review; no diagnostic sensitivity or specificity is claimed. The tool does not shorten physical sample preparation. Research use only.</p>';
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_primers.svg" alt="Primer design and panel audit" style="max-height:120px;margin-bottom:1rem"><h1>Primer design and panel audit</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Primer3 and panel auditing on supplied genomes</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool designs primers with Primer3 or audits an existing panel on supplied genomes. It assesses isolate coverage, 3′-end mismatches, off-target products and thermodynamics.</p>' +
+    '<p>The calculation runs offline. This is a research result, not diagnostic validation of the panel (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00051">CAPS-2026-00051</a></p>';
   ZH['/primers/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_primers.svg" alt="目标 DNA 区间两侧的引物" style="max-height:120px"><h1>引物设计器</h1><p>候选引物设计与上传基因组的面板审核</p></div>' +
-    '<h2>用途</h2><p>OnSiteSeq Primers 0.1.1 通过 Primer3 设计候选引物，或审核已有面板。泛基因组以带有位点注释的菌株 FASTA 集合输入，而非单条共识序列。按覆盖和脱靶产物排序；逐目标选择，不是全局优化的多重 PCR 面板。</p>' +
-    '<h2>输入与输出</h2><p>上传解压后的 panel.json、参考及目标/背景基因组 FASTA；审核模式还需 panel.tsv。每个菌株单独给定位点坐标，采用零起点、左闭右开区间。两条引物均按 5′ → 3′ 方向书写。输出 TSV、summary.json、候选审核及 HTML 报告，包含覆盖、产物坐标、Primer3 热力学和输入 SHA-256。</p>' +
-    '<h2>检查</h2><p>22 项单元测试通过。云端镜像通过离线设计、合成陷阱、无效输入拒绝和两次字节一致的审核运行。这是计算实现检查，不是 PCR 湿实验验证。</p>' +
-    '<h2>可用性</h2><p><strong>OnSiteSeq Cloud：</strong><a href="https://caps.onsiteseq.io/CAPS-2026-00051">CAPS-2026-00051</a>，版本 0.1.1。尚未发布独立 Edge/Desktop 构建。<a href="https://cloud.onsiteseq.io/tools/primers">打开引物设计器</a>。胶囊页面提供完整输入说明。</p>' +
-    '<h2>限制</h2><p><strong>没有扩增产物不代表基因缺失。</strong>缺少位点注释，或在含 N 的组装中找不到产物时，结果为未知。特异性仅在上传基因组范围内检查。仅支持线性 FASTA，不支持结合位点插入缺失、简并引物或环状跨起点搜索。最多 32 个目标/引物对、1000 个基因组、2 亿个基因组碱基。候选需实验审核，不声称诊断灵敏度或特异性，也不会缩短物理样本制备。仅供研究使用。</p>';
-
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_primers.svg" alt="引物设计与面板审计" style="max-height:120px;margin-bottom:1rem"><h1>引物设计与面板审计</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">使用 Primer3 和所提供基因组设计或审计引物面板</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具使用 Primer3 设计引物，或在所提供基因组上审计现有面板，评估分离株覆盖度、3′ 端错配、非目标产物和热力学性质。</p>' +
+    '<p>计算离线完成。结果仅供研究使用，不构成面板的诊断验证（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00051">CAPS-2026-00051</a></p>';
   var HOME = {
-    tagline: 'AI medtech platform for managing containerised bioinformatics pipelines. Research use only (RUO): drug-resistance markers, pathogen subtyping and more. Data integrity follows the <a href="/gxp">ALCOA+</a> principles.',
+    tagline: 'AI medtech platform for managing containerised bioinformatics pipelines. Research use only (RUO).',
     dzenText: 'News, videos, project blog on Dzen',
     sections: {
       'Описание компонентов': 'Platform Components',
@@ -11293,55 +9393,55 @@
       'Главная': 'Home'
     },
     cards: {
-      'target-structure': ['A Declared Residue Position Against the Deposited Structure', 'A claim of the form \u00abmutation G12D in structure 7RPZ\u00bb checked against what the depositor recorded: a position is declared TOGETHER WITH ITS NUMBERING (polymer, author, reference) or the input is refused. In 7RPZ, THR 1 is followed by GLU 3 \u2014 a hole in the author numbering means no single offset exists, and a position recomputed by an offset would land on a different residue. The number of differences from the reference is a property of the choice of isoform, not of the structure: the same atoms of 7RPZ give 4 differences against the isoform the entry declares and 10 against the canonical sequence, and agreement at position 12 says nothing about it, because the isoforms are identical through position 150. Four verdicts instead of two: \u00abno such position in this numbering\u00bb and \u00abdeclared but not modelled\u00bb are different answers. The polymer-to-reference correspondence is the depositor\u2019s record, no alignment is computed, and the coordinates are not read at all. The depositor\u2019s claims about the reference go to pinned RefCheck: asked against isoform 2B, two claims of 8AZV itself do not hold, because its \u00abengineered mutations\u00bb R151G and E153D are the difference between isoforms 2A and 2B \u2014 a finding, not a failure. The verdicts and the list of differences are proved in Lean 4 and cross-checked against the proved core element by element. RUO. Capsule CAPS-2026-00130.'],
-      'docking-screen': ['A Docking Run under Its Declared Conventions (docking.screen)', 'A docking run on pinned, already prepared structures, reported under the conventions it was given rather than the ones a reader would supply. A docking result never reduces to a pose and a number: three things are settled before anyone looks at the coordinates, and not one of them is in them \u2014 which pose atom answers which crystal atom (a statement of chemistry: the two nitrogens of an amidine group are exchangeable), whether an atom exactly on the face of the search box counts as inside, and the precision at which two scores are called different. The benzamidine of PDB 3PTB redocked into its own receptor with AutoDock Vina 1.2.7 passes at the 2.0 A threshold under BOTH conventions (1.132 A with the atoms as written, 0.377 A under the declared exchange of the nitrogens), while at a 0.5 A threshold those two conventions give OPPOSITE verdicts on the same pose \u2014 so a pass is reported as PASS UNDER THE IDENTITY CORRESPONDENCE. The same run declines to name a best pose: modes 1 and 2 differ by 0.002 kcal/mol at a declared precision of 0.1, and indistinguishability at a declared precision is not transitive, so the best pose is a class of equals and not the first line of a file. Repeat runs are compared byte for byte, because a declared version and seed do not make a run reproducible. A site residue position is declared, not recomputed by an offset: on 3PTB the offset takes three values, and the entry\u2019s own alignment misses the current P00760 release by three positions, putting the catalytic histidine where a serine stands. The score is not an affinity, the pose is not a binding mode, and structure preparation is deliberately outside the capsule. The redocking verdict, the box containment and the class of best modes are proved in Lean 4 and re-derived by a binary built from the same definitions, integer for integer with no tolerance. RUO. Capsule CAPS-2026-00134.'],
-      'sar-explore': ['A Potency Series under Its Declared Conventions (sar.explore)', 'A pinned series of measured potency read under the conventions it was given rather than the ones a reader would supply. Three questions are answered and no more: which compound is more potent than which at the declared fold, how far a nearest-neighbour prediction falls from the measurement, and whether the split really keeps the test compounds away from the training ones. On 36 measured IC50 values for EGFR T790M from ChEMBL 37 only 14 compounds can score a model at all: 19 are training, 2 are censored, and one has TWO equally near training neighbours (both 59 bits of 75) which are themselves distinguishable two-fold \u2014 \u201cthe nearest neighbour\u201d is not a function of the data here. The model beats the structure-free baseline by strictly between 1.227x and 1.228x per compound against a declared two-fold assay resolution, five times less than what the assay itself resolves; hence needs_decision, not \u201cthe model is better\u201d. The scaffold split is not leak-free: the closest pair across it is 0.913, and splitting by rows puts a test compound at a similarity of 1.0 from a training one, where the model stops beating the baseline entirely. The main result is shown as a run rather than told: rewriting the two \u201c> 5000 nM\u201d values as \u201c= 5000 nM\u201d raises the mean fold error from 3.128x to 6.856x for the baseline and from 2.548x to 5.895x for the model, while the findings in the report become FEWER \u2014 nine against seven. The table that lies reads cleaner than the honest one. A mutation position is declared together with the offset to the reference numbering and the reason for that offset: T790M is position 766 in mature numbering, and a claim of \u201cT766M\u201d with no offset is refuted by the pinned RefCheck at exit 0, while the familiar mutant-residue check would have confirmed it \u2014 both are printed. The order of compounds, the tie between neighbours, the median and the products of folds are proved in Lean 4 (30 theorems, propext alone, 17 on no axiom; compounds are identified by index and never by name, because String equality in the language core pulls in Classical.choice) and re-derived by a binary built from the same definitions, integer for integer with no tolerance. IC50 is not an affinity and not activity in an organism. RUO. Capsule CAPS-2026-00137.'],
-      'adme-profile': ['Measured Stability in Liver Microsomes (adme.profile)', 'An analysis of MEASURED metabolic stability in liver microsomes by loss of parent compound: a one-phase log-linear model, the half-life and the apparent CLint = k/P. This is not an ADME prediction and not an extrapolation to humans. A t1/2 on its own does not say what happened in the tube, and three things are settled before anyone looks at the curve: which points entered the regression, whether the compound falls apart without the enzyme, and what counts as agreement between two independent runs. The shipped package puts numbers on this. The cases controlled and control_failure differ in the no-cofactor control ALONE: the same two runs (43.297 and 38.489 min at R2 0.99996 and 0.99997), the same geometric mean of 40.822 min, the same CLint of 0.03396 \u2014 but in the second one 69.88% of the compound goes away without cofactor, and the excellent fit says nothing whatever about metabolism. The capsule raises NON_ENZYMATIC_INSTABILITY and withdraws the criteria decision instead of printing the number. A single run yields a plausible 43.297 min and the flag INSUFFICIENT_INDEPENDENT_RUNS; runs 2.4-fold apart at a declared threshold of 2.0 give BETWEEN_RUN_DISCORDANCE; and failing the approved criteria comes back at exit 0, because that is a result of the analysis. The plan is approved BEFORE the results are read, a positive control cannot be the subject of the decision, predictions are refused at exit 2, below_lloq and missing stay gaps with no numbers substituted, and regression points are not picked by hand. The only real published series in the capsule is Table 9 of Acker 2013, and an independent recomputation over all its points DID NOT AGREE with the publication (15.78 against 13 min, 310.65 against \u201c> 60\u201d, 49.45 against 35; R2 0.249 for the second compound): the paper does not say which points entered the regression, and the discrepancy is kept rather than fitted away. An independent computation in base R repeats the normalisation and the regression without importing the capsule\u2019s engine. RUO. Capsule CAPS-2026-00135.'],
-      'tox-evidence': ['Counted Outcomes and What the Study Could Not See (tox.evidence)', 'Counted preclinical outcomes under DECLARED rules and with NO overall safety label: the field overall_safety_label is always null, and the reason stands beside it \u2014 one study, one species, one sex, at the doses tested, does not contain that statement. \u201cNot distinguished\u201d is a statement about the design of the study, not about the substance, and the capsule cannot print it apart from the detection floor: both quantities live in the same row. On the real numbers of NTP TR 578 (Ginkgo biloba extract, a two-year gavage study) the thyroid follicular cell adenoma in male rats, 2/50 \u2014 1/50 \u2014 3/49 \u2014 5/45, gives EXACTLY 129952493/736672313 at the top dose and does not separate from the control \u2014 yet the test would have called a difference only from EIGHT cases of forty-five: an incidence of up to 15.6% would have gone unseen. The control decides the verdict: the same five cases against the historical control of 6/299 are a signal even at 1%, which is why a historical control is accepted as context only and declaring it the control of comparison is refused at exit 2. The denominator decides the quantity: 5 of 45 examined at the site give 0.176405 while 5 of 50 animals in the group give 0.218016, and both databases, NTP and the Carcinogenic Potency Database, print real numbers. Background decides what is findable at all: against 31 of 50 the floor rises to forty cases of fifty, and a group of six could not have shown a difference at ANY outcome, \u201call of them fell ill\u201d included \u2014 a status of its own, nothing_this_study_could_see. Where the data do speak, the answer is not softened: the leukemia at 300 and 1000 mg/kg is a signal agreeing with NTP\u2019s own poly-3, and hepatoblastoma in male mice is a signal in every group. Survival imbalance is printed beside every answer because the rule makes no mortality adjustment: 38 of 50 against 16 of 45. The reference is pinned by SHA-256 together with the PDF, and every one of the 396 cells of the extraction was checked against the percentage NTP itself printed; two inconsistencies in the published report are kept as printed. The test, the detection floor, the monotonicity of p, the order of the series and the imbalance are proved in Lean 4 (36 theorems, 9 on no axiom at all; findings are identified by number and never by name) and re-derived by a binary built from the same definitions, integer for integer with no tolerance. Not a substitute for GLP toxicology; model predictions are not admitted at all. RUO. Capsule CAPS-2026-00143.'],
-      'clinical-design': ['Sample Size for a Continuous Endpoint (clinical.design.continuous)', 'Sample size for a two-arm continuous superiority design: \u201cwe need 64 per group\u201d is a consequence of four declared numbers, not a property of the disease. Power is evaluated exactly by the noncentral t, the normal approximation only seeds the search, and every printed number is independently checked against R power.t.test. The capsule prints the power achieved rather than the power declared: at n = 64 that is 0.8014595579, because a whole number of people cannot deliver exactly 0.80; the dropout adjustment rounds UP (64 / 0.9 = 71.1 to 72), since otherwise fewer than needed remain after dropout. The input is labelled as assumptions: measurement_kind must read design_assumption, a document declaring the same numbers as MEASUREMENTS is refused, and the 18 sensitivity scenarios form neither a distribution nor a confidence interval. If the smallest n under the declared assumptions exceeds the declared bound, NO number is printed: status not_estimable, flag MAX_SAMPLE_SIZE_EXCEEDED and exit 0 \u2014 the calculation ran, and under these assumptions there is no answer. The profile is one: two parallel arms, 1:1 allocation, a two-sided alpha. A binary endpoint is refused at exit 2 with the sibling capsule clinical.design.binary and its repository NAMED, and time-to-event is computed by neither \u2014 checked by a test and by a gate inside the image, not merely written down. Eight deliberately wrong inputs must give exit 2 and status invalid, repeats are byte-identical, 24 tests with none skipped. RUO; replaces neither protocol nor ethics nor regulatory approval. Capsule CAPS-2026-00144.'],
-      'clinical-design-binary': ['Sample Size for a Binary Endpoint (clinical.design.binary)', 'Sample size for a two-arm binary-endpoint superiority design under a DECLARED formula. One and the same declaration \u2014 45% against 65%, alpha 0.05, power 90% \u2014 gives 125, 128 or 131 per group depending on the formula variant (separate variances; pooled under the significance quantile; pooled under both), so a protocol that did not name the variant receives not a number but the status not_determined_by_the_declaration at exit 0. Of 15 published calculations 11 reproduce \u2014 but under THREE different formulas, which is to say no single formula exists in the literature; four (immunonutrition, lymbr, ticagrelor-end, uti-nudge) reproduce under none, and that is left standing. All arithmetic is in exact integers, with no floating point: quantiles are taken from a pinned table as a PAIR of bounds and the number is named only if both agree, the exactness of the root is printed explicitly (for pooled on this example it is NOT exact), and dropout is shown under both declared rules \u2014 151 and 148 where the published trial enrolled 150, matching neither. That n is the smallest integer is proved in Lean 4 (the DesignCore kernel, 35 facts, EVERY one on no axiom at all): the kernel checks the bound it is handed through three questions \u2014 is n sufficient, is n-1 insufficient, did n+1 turn out sufficient but not minimal; a disagreement with the kernel, or an inability to consult it, gives exit 3 and no quantities. Fifteen input stops are refused at exit 2, each naming itself: a proportion declared as observed in THIS SAME trial is refused (that is a retelling of the p-value), and a continuous endpoint is refused with the address of the sibling capsule clinical.design.continuous. No verdict that the power is adequate is issued at all, and the reason is printed. RUO. Capsule CAPS-2026-00145.'],
-      'mechanism-chain': ['A Mechanistic Claim, Link by Link', 'A mechanistic claim appraised link by link rather than whole: a chain is no stronger than its weakest link, necessity and sufficiency are incomparable, and a mixture of them supports association only. A separate loop profile decides the sign by the parity of inhibiting steps and demands evidence of amplification in its own right. A chain can also be held to the campaign protocol review.plan locked before any evidence was read: any disagreement refuses the input. A link is not shown both ways by two different systems: a removal in human cells and a supply in a mouse carry association, not the top label. The algebra is proved in Lean 4 and the engine is cross-checked against the proved core. Capsule CAPS-2026-00132.'],
-      'compound-standardize': ['Chemical Identity and Structure Normalisation', 'A standard form, formula, charge, InChI, InChIKey and exact monoisotopic mass for a catalogue of structures. Salt stripping, charge, tautomer, stereochemistry and isotopic labels are declared, not inferred: a key computed under other rules is a different identifier, not an approximation to this one. Labelled compounds, R-groups, polymers and metal complexes are refused by name. The mass arithmetic is proved in Lean 4. Capsule CAPS-2026-00094.'],
-      'he-costeffect': ['Cost-Effectiveness of Competing Strategies', 'Total costs and effects of strategies in a cohort state-transition model, the frontier of undominated options, and an ICER only where the move is a genuine trade-off. The cycle and discounting conventions are declared, not inferred: on one reference, eight plausible combinations give ICERs from 6,134 to 6,640. The willingness-to-pay threshold is the human\'s to declare; without it net benefit is not computed. The comparison arithmetic is proved in Lean 4. Capsule CAPS-2026-00097.'],
-      'trial-estimand': ['The Treatment Effect under a Declared Estimand (trial.estimand)', 'A difference of proportions in a clinical trial under an ICH E9(R1) estimand: the population, the variable, the strategy for each intercurrent event, the summary measure and the threshold are DECLARED, not inferred. On the 1948 streptomycin trial the same 107 patients reach opposite verdicts under two strategies for death \u2014 1041/2860 reaches a threshold of one third, 577/1938 does not \u2014 which is why the alternative strategy is always printed beside the declared one. Where an outcome is unobserved there is no point estimate: bounds and a tipping point come instead. The arithmetic is proved in Lean 4 and checked integer for integer with no tolerance. Capsule CAPS-2026-00102.'],
-      'pkpd-exposure-response': ['Exposure and Outcome under Declared Stratum Boundaries (pkpd.exposure_response)', 'The relation between a declared exposure measure and a binary outcome across strata whose boundaries are DECLARED, not inferred: the measure, the units, the boundaries, WHERE THE BOUNDARY CAME FROM, the rule for a subject sitting exactly on one, the direction and the threshold arrive in the document or the input is refused. The reference cohort of 104 liver transplant recipients on voriconazole shows the therapeutic window in plain sight: mortality FALLS as the trough rises (odds ratio 768/132) while hepatotoxicity RISES (760/56) \u2014 in one cohort, so a single \u00abhigher is better\u00bb reading is wrong for one of the two outcomes. A boundary chosen by searching these same data is refused by name: on those patients the best of four candidates inflates the effect half again, 798/1975 against 636/2380. The tie rule is printed both ways: the mortality strata are \u00ab<1.3\u00bb and the hepatotoxicity strata \u00ab\u22645.3\u00bb \u2014 one study, two conventions. No curve is fitted. The arithmetic is proved in Lean 4 and checked integer for integer on the unreduced pair, with no tolerance. Association, not causation. Capsule CAPS-2026-00105.'],
-      'pk-bioequivalence': ['Average Bioequivalence (pk.bioequivalence)', 'The geometric mean ratio, the 90% confidence interval and the bioequivalence conclusion under a DECLARED model. In one published study two models over the same 91 observations give opposite conclusions, and both pass the one-sided test — which is why the model is declared and a one-sided conclusion is never reported as equivalence. Estimability of the difference is settled by refutation: instead of \u00abdoes not differ from zero\u00bb a null-space vector of the design is exhibited. The conclusion arithmetic and the estimability criterion are proved in Lean 4. Capsule CAPS-2026-00099.'],
-      'pk-nca': ['Non-Compartmental Pharmacokinetic Analysis', 'AUC, Cmax, Tmax, half-life, clearance and volume of distribution from a concentration-time curve after a single oral dose. The units, the rule for values below the limit of quantification and the rule for the terminal window are declared, not inferred: comparing numbers computed under different rules is invalid. The exact arithmetic is proved in Lean 4, and the implementation is checked against the proved core on every run. Capsule CAPS-2026-00093.'],
-      'target-evidence': ['Drug-target Evidence Matrix', 'Manually curated evidence for one target–disease pair: input structure, IDs, source hashes and limited upstream contract checks. Does not establish source authenticity, claim accuracy, target validation or drug efficacy. A refused input stays a failed run, but the reason is in summary.json, not only in the log. Research use only. Capsule CAPS-2026-00133.'],
-      'taxa-screen': ['Taxonomic Screening and Mixture Signals', 'FASTQ SE/PE or FASTA: preliminary taxonomic profile, expected organism, human material, unclassified fraction and controls. Genus evidence is not a species call; read fractions are not cell fractions. RUO. Capsule CAPS-2026-00053.'],
-      'longreads-qc': ['Long-Read QC', 'Long reads → yield, lengths, N50 and nominal Q before and after the chopper filter you declare, plus NanoPlot. The instrument is declared explicitly and supplies no thresholds; Q calibration is not established. Placeholder constant Q is detected. RUO. Capsule CAPS-2026-00068.'],
-      'assembly-audit': ['Finished Bacterial Assembly Audit', 'Bacterial isolate FASTA: fragmentation, QUAST, CheckM2 completeness/model contamination and optional read support. Explicit thresholds, coverage gaps, versions and hashes. N50 is not correctness; high completeness does not prove absence of a particular gene. RUO. Capsule CAPS-2026-00064.'],
-      'functional-enrichment': ['Functional Enrichment: ORA and GSEA', 'Gene lists with an explicit background, a ranked table or rnaseq.de output: ORA and preranked fgsea on pinned MSigDB 2026.2 Hallmark/GO:BP/Reactome (human, mouse) or a declared custom pack. FDR, overlap, leading genes, mapped-ID fraction, database versions and the actual background. Stops on unsuitable organism, mass ID loss or invalid background. Association, not mechanism. RUO. Capsule CAPS-2026-00062.'],
-      'rnaseq-de': ['Differential Expression with DESeq2', 'Two conditions: design/QC review, human approval and one locked contrast with log2FC, 95% Wald intervals and BH FDR. Full batch-condition confounding cannot be fixed by dropping batch. Research use only. Capsule CAPS-2026-00061.'],
-      'sequence-align': ['Multiple Alignment and Allele Comparison', 'MAFFT DNA/protein and strict codon CDS alignment: substitutions/indels, chosen-reference coordinates, uncertainty and pairwise distances with explicit denominators. Reference is not wild type. RUO. Capsule CAPS-2026-00059.'],
-      'sequence-search': ['Sequence Search and Locus Extraction', 'BLASTN/TBLASTN against assemblies or extraction by coordinates/GFF3: identity, query coverage, strand, locus and flanks. Partial, edge and identical observed loci are explicit. Similarity is not proof of function or resistance. RUO. Capsule CAPS-2026-00058.'],
-      'refcheck': ['RefCheck: Catalogue–Reference Consistency', 'Explicit assertions, exact sequences and annotation: numbering, bases, codons, residues and snapshot integrity. Strict scoped verdict; missing checks cannot PASS. Selected core proved in Lean 4. Since 0.3.1 the reason a gene was not found reads separately from the fact. No phenotype prediction. Capsule CAPS-2026-00108.'],
-      'mapping-coverage': ['Mapping and Coverage Assessment', 'FASTQ or BAM/CRAM against a chosen reference: per-target depth and breadth, gaps and mapping uncertainty. No coverage does not establish gene absence. RUO. Capsule CAPS-2026-00052.'],
-      'instrument-emulators': ['HPLC and Mass Spectrometer Emulators', 'Two virtual instruments operated over Physical MCP: the agent plans, a human approves. The HPLC answers the purity question, the mass spectrometer the mass question. The signal is calculated, it is not a measurement. Capsules CAPS-2026-00089 and CAPS-2026-00090.'],
-      'tracing-specificity': ['Specificity of Multisynaptic Tracing (tracing.specificity)', '"The virus reached the third synapse" is taken apart into three separate answers: anatomical specificity, an order estimated from time, and functional connectivity, which an anatomical label never establishes. The number of synapses is never observed directly. Three gates under their own names: the construct reference through RefCheck, the region ontology file pinned by hash, and genetic access, where the identity of a line record and the measured purity of a population are different answers. A label seen in a child structure is seen in every parent, so nested regions are not counted as another synapse, and a transgene with no established integration site suspends the assessment. Capsule CAPS-2026-00104.'],
-      'primers': ['Primer Designer', 'Primer3 candidates and panel auditing against uploaded genomes: isolate coverage, 3′ ends, off-target and cross-pair products. Research use only, not wet-lab validation. Capsule CAPS-2026-00051.'],
+      'target-structure': ['A Declared Residue Position Against the Deposited Structure', "The tool checks a declared residue in a deposited PDB entry using the chain, reference sequence and isoform. It distinguishes polymer, author and reference-sequence numbering. RUO. CAPS-2026-00130."],
+      'docking-screen': ['A Docking Run under Its Declared Conventions (docking.screen)', "The tool runs repeated docking calculations on pinned, prepared structures. It reports poses, scores, redocking controls and reproducibility under the declared settings. It also checks whether the pocket is empty: an undeclared overlap between the receptor and the crystal ligand is refused before the engine starts. RUO. CAPS-2026-00146."],
+      'sar-explore': ['A Potency Series under Its Declared Conventions (sar.explore)', "The tool analyses a measured potency series: compound comparisons, nearest-neighbour prediction error and scaffold-split checks. Fold, censoring and split conventions are declared in advance. RUO. CAPS-2026-00137."],
+      'adme-profile': ['Measured Stability in Liver Microsomes (adme.profile)', "The tool assesses metabolic stability from parent-compound depletion in liver microsomes. Independent runs receive separate log-linear fits and half-life and apparent CLint estimates. RUO. CAPS-2026-00135."],
+      'tox-evidence': ['Counted Outcomes and What the Study Could Not See (tox.evidence)', "The tool analyses counted preclinical outcomes by dose group: incidence, an exact comparison with the concurrent control and the smallest number of cases the study could detect. RUO. CAPS-2026-00143."],
+      'clinical-design': ['Sample Size for a Continuous Endpoint (clinical.design.continuous)', "The tool calculates sample size for two-arm superiority with a continuous outcome using the exact noncentral t distribution. It reports achieved power, dropout adjustment and sensitivity analyses. RUO. CAPS-2026-00144."],
+      'clinical-design-binary': ['Sample Size for a Binary Endpoint (clinical.design.binary)', "The tool calculates sample size for two-arm superiority with a binary outcome under an explicitly declared formula. Integer arithmetic is used and DesignCore confirms the smallest n. RUO. CAPS-2026-00145."],
+      'mechanism-chain': ['A Mechanistic Claim, Link by Link', "The tool appraises a mechanistic claim link by link and system by system. It tracks the weakest link, separates necessity from sufficiency and assesses loop direction and amplification evidence separately. RUO. CAPS-2026-00132."],
+      'compound-standardize': ["Chemical structure identity and normalization", "The tool normalizes chemical structures under declared RDKit and InChI rules for salts, charge, tautomers and stereochemistry. It returns a standard structure, InChIKey and exact mass. RUO. CAPS-2026-00094."],
+      'he-costeffect': ['Cost-Effectiveness of Competing Strategies', "The Markov cohort model compares strategies by costs and effects with declared cycles, discounting and half-cycle correction. It removes dominated strategies and reports incremental pairs and ICERs. RUO. CAPS-2026-00097."],
+      'trial-estimand': ['The Treatment Effect under a Declared Estimand (trial.estimand)', "The tool estimates treatment effect under a declared ICH E9(R1) estimand: population, variable, intercurrent-event strategies, summary measure and relevance threshold. RUO. CAPS-2026-00102."],
+      'pkpd-exposure-response': ['Exposure and Outcome under Declared Stratum Boundaries (pkpd.exposure_response)', "The tool analyses the relation between a declared exposure measure and a binary outcome using prespecified strata. It records units, boundary provenance and the rule for values exactly on a boundary. RUO. CAPS-2026-00105."],
+      'pk-bioequivalence': ['Average Bioequivalence (pk.bioequivalence)', "The tool assesses average bioequivalence using a declared log-linear model. It calculates the geometric-mean ratio and 90% confidence interval for comparison with the acceptance range. RUO. CAPS-2026-00099."],
+      'pk-nca': ['Non-Compartmental Pharmacokinetic Analysis', "Non-compartmental analysis calculates AUC, terminal phase, half-life and related parameters from concentration–time data. Unit, BLQ and terminal-window rules are declared in advance. RUO. CAPS-2026-00093."],
+      'target-evidence': ['Drug-target Evidence Matrix', "The tool checks a curated evidence matrix for a target–disease pair: identifiers, source integrity and contracts for PubMed, RNA-seq and functional-enrichment results. RUO. CAPS-2026-00133."],
+      'taxa-screen': ["Taxonomic screening and mixture signals", "The tool classifies FASTQ or FASTA with Kraken2 and the pinned PlusPFP-8 database. It reports the expected taxon, other supported taxa, human reads, unclassified fraction and mixture signals. RUO. CAPS-2026-00053."],
+      'longreads-qc': ["Long-read quality control", "The tool compares long reads before and after chopper filtering: read and base counts, lengths, N50 and nominal quality. NanoPlot generates the plots. RUO. CAPS-2026-00068."],
+      'assembly-audit': ["Bacterial assembly audit", "The tool audits a bacterial FASTA assembly: fragmentation, QUAST metrics, completeness and model-based contamination with CheckM2. Read support is assessed when reads are supplied. RUO. CAPS-2026-00064."],
+      'functional-enrichment': ["Functional enrichment: ORA and GSEA", "The tool runs ORA and ranked GSEA on gene lists, ranked tables or rnaseq.de results. It uses human and mouse MSigDB sets or custom sets and reports FDR, overlaps and leading genes. RUO. CAPS-2026-00062."],
+      'rnaseq-de': ["Differential expression with DESeq2", "The tool runs a DESeq2 Wald analysis on gene counts or tximport after design and contrast review. It reports log2FC, confidence intervals, p-values, BH FDR and normalization diagnostics. RUO. CAPS-2026-00061."],
+      'sequence-align': ["Multiple alignment and allele comparison", "The tool aligns DNA and proteins with MAFFT and uses protein alignment with back-translation for CDS. It reports substitutions, indels, reference coordinates and pairwise distances. RUO. CAPS-2026-00059."],
+      'sequence-search': ["Sequence search and locus extraction", "The tool searches nucleotide or protein queries in DNA assemblies with BLASTN/TBLASTN. It reports identity, coverage and orientation and extracts loci with flanks by coordinates or GFF3 identifier. RUO. CAPS-2026-00058."],
+      'refcheck': ["RefCheck: catalogue–reference consistency", "RefCheck compares explicit catalogue claims with references: markers, genomic bases, protein residues and release-file integrity. Every check returns a strict verdict and a reason for a mismatch or omission. RUO. CAPS-2026-00108."],
+      'mapping-coverage': ["Mapping and coverage assessment", "The tool maps FASTQ to a specified FASTA or validates an existing BAM/CRAM. It calculates reference and target depth and breadth and saves BAM files, tables and a report. RUO. CAPS-2026-00052."],
+      'instrument-emulators': ["HPLC and mass spectrometer emulators", "Two emulators reproduce HPLC and mass-spectrometer workflows: planning, checks, human approval, execution and an audit journal. Gradient and flow change separation; ESI mode changes the calculated spectrum. RUO. CAPS-2026-00089, CAPS-2026-00090."],
+      'tracing-specificity': ['Specificity of Multisynaptic Tracing (tracing.specificity)', 'Assesses tracing using controls, timing, spread and toxicity. Separate results for anatomy, synaptic order and function. RefCheck verifies references; regions are checked against the input ontology. RUO. CAPS-2026-00104.'],
+      'primers': ["Primer design and panel audit", "The tool designs primers with Primer3 or audits an existing panel on supplied genomes. It assesses isolate coverage, 3′-end mismatches, off-target products and thermodynamics. RUO. CAPS-2026-00051."],
       'edge':         ['OnSiteSeq Edge', 'Autonomous hardware-software complex. On-site sequencing where samples are collected, in remote regions. Research use only (RUO). arm64 architecture, Nvidia Jetson AGX GPU.'],
       'agro':         ['OnSiteSeq Agro', 'Agricultural Edge configuration for research on plant and agricultural pathogens. Eleven directions have published AMD64 capsules; ARM64 builds for new panels and independent field validation remain ahead. RUO.'],
       'desktop':      ['OnSiteSeq Desktop', 'Cockpit pipeline management system for the researcher\'s or laboratory workstation. Runs standalone or paired with Edge. x86 architecture.'],
       'cloud':        ['OnSiteSeq Cloud', 'Cockpit version for cloud providers. Available at cloud.onsiteseq.io. x86 architecture.'],
-      'hiv':          ['HIV', 'HIV-1 drug resistance and subtype determination. Cloud capsules CAPS-2026-00033 (ONT) and CAPS-2026-00034 (Sanger).'],
-      'tuberculosis': ['Tuberculosis', 'Drug resistance and lineage determination of Mycobacterium tuberculosis. Cloud capsule CAPS-2026-00005.'],
-      'rct-extract': ['Verifiable RCT Data Extraction', 'Two extractors, sources and human consensus: CI/HR/events/n/multiarm/duplicates, extract_lock and direct ITC 0.3.0 export plus RoB 2 result map. No automatic PDF parsing. Capsule CAPS-2026-00078.'],
-      'rob2': ['RoB 2 — Risk of Bias in Randomized Trials', 'Result-specific RoB 2: two assessors, evidence-backed answers, IRPG algorithm, weighted kappa, consensus and rob_lock. Explicit ITC 0.3.0 crosswalk. No automatic answers or GRADE. Capsule CAPS-2026-00077.'],
-      'maic': ['Matching-Adjusted Indirect Comparison (maic)', 'Your own drug with patient data against another one known only from a publication. Patients are weighted to match the published characteristics, a human approves the design before outcomes, and the capsule refuses if the populations do not overlap. The result holds for the population of the other study. Capsule CAPS-2026-00100.'],
-      'evidence-grade': ['Certainty of Evidence, Core GRADE (evidence.grade)', 'How far a meta-analysis of randomized trials can be trusted for each outcome. Thresholds are fixed before the results, the capsule recomputes the estimate from rob2 and itc and shows what follows from the Core GRADE 2025 rules, and two raters set the level. No recommendations. Capsule CAPS-2026-00098.'],
-      'review-screen': ['Dual Screening and the PRISMA Flow Diagram (review.screen)', 'Publication selection for a systematic review: two reviewers decide, reasons for exclusion come from the protocol, agreement is measured with Cohen\'s kappa, and a human resolves disagreements. The PRISMA 2020 flow diagram is built from the decisions. The capsule does not select papers itself. Capsule CAPS-2026-00095.'],
-      'pubmed-search': ['PubMed Search and Reproducible Snapshot', 'NCBI ESearch history and complete paginated EFetch: PMID/CSV/records, raw JSON/XML with SHA-256 and verified offline replay. Use a custom query or an approved review.plan. No screening or guarantee of clinical search completeness. Capsule CAPS-2026-00079.'],
-      'review-plan': ['Review and Campaign Protocol (review.plan)', 'Two profiles: an intervention review (PICO/PICOS, eligibility, outcomes, PubMed) and a mechanism campaign (claim, route, per-link direction, admissible evidence, refutation criterion). Structural checks, then human approval and a hash-bound lock, so changes after approval are detected. Literature search, clinical correctness and the verdict on a causal chain are not automated. Capsule CAPS-2026-00126.'],
-      'rwe-iptw':     ['Comparison with an External Control Arm (RWE-ATT)', 'A single-arm trial versus real-world therapy on individual patient data: IPTW-ATT, stop flags for the AI agent, outcomes only after a human approves the design. Moreau et al. 2024 profile (teclistamab). Capsule CAPS-2026-00096.'],
-      'itc':          ['Meta-Analysis and Indirect Comparisons (ITC)', 'Evidence synthesis for HTA with human-approved data, verified rob_lock + crosswalk and low_rob_only sensitivity analysis. Capsule CAPS-2026-00076.'],
-      'diagnostic-accuracy': ['Diagnostic Test Accuracy Meta-Analysis', '2×2 tables from several studies → pooled sensitivity and specificity (Reitsma model), HSROC, prediction regions, LR and DOR. The plan comes before computation, different thresholds are never pooled, PPV only from a prevalence set in the plan. Capsule CAPS-2026-00080.'],
-      'km-reconstruct': ['Pseudo-IPD from Kaplan–Meier Curves (km.reconstruct)', 'A published KM curve and risk table → pseudo individual data (Guyot 2012), checked against published medians, events, landmark survival and HR within tolerances from the plan. Data only after human approval; images are not digitized. Capsule CAPS-2026-00083.'],
+      'hiv':          ['HIV-1 Drug Resistance', 'A domestic alternative to foreign bioinformatics services.'],
+      'tuberculosis': ['Tuberculosis Drug Resistance', 'A domestic alternative to foreign bioinformatics services.'],
+      'rct-extract': ['Verifiable RCT Data Extraction', "The tool compares two independent extractions of RCT results and checks confidence intervals, HRs, events, group sizes and multi-arm studies. Human consensus produces ITC files and a result map. RUO. CAPS-2026-00078."],
+      'rob2': ['RoB 2 — Risk of Bias in Randomized Trials', "The tool applies the RoB 2 algorithm to two experts’ answers for individually randomized parallel RCTs. It reports domains, agreement, weighted kappa and the result after human consensus. RUO. CAPS-2026-00077."],
+      'maic': ['Matching-Adjusted Indirect Comparison (maic)', "MAIC weights individual patient data to match a published comparator population for indirect comparison. It supports anchored and unanchored designs and checks overlap and effective sample size. RUO. CAPS-2026-00100."],
+      'evidence-grade': ['Certainty of Evidence, Core GRADE (evidence.grade)', "The tool assesses certainty of evidence with Core GRADE using pinned ITC and RoB 2 results. It covers five reasons for rating down and checks two experts’ judgments against prespecified rules. RUO. CAPS-2026-00098."],
+      'review-screen': ['Dual Screening and the PRISMA Flow Diagram (review.screen)', "The tool records two reviewers’ decisions for systematic-review publications, exclusion reasons and human consensus. It calculates Cohen’s kappa and builds a PRISMA 2020 flow diagram from the decisions. RUO. CAPS-2026-00095."],
+      'pubmed-search': ['PubMed Search and Reproducible Snapshot', "The tool runs PubMed ESearch with history and complete paginated EFetch. It saves PMIDs, CSV, raw XML/JSON and SHA-256 hashes for offline replay of the snapshot. RUO. CAPS-2026-00079."],
+      'review-plan': ['Review and Campaign Protocol (review.plan)', "The tool checks a systematic-review protocol with PICO/PICOS and a PubMed strategy, or a mechanism campaign with a route and refutation criterion. Human approval creates a hash-bound lock. RUO. CAPS-2026-00126."],
+      'rwe-iptw':     ['Comparison with an External Control Arm (RWE-ATT)', "The tool compares a single-arm study with an external control group using individual data, propensity scores, ATT IPTW weights, overlap, ESS and covariate balance before calculating prespecified outcomes. RUO. CAPS-2026-00096."],
+      'itc':          ['Meta-Analysis and Indirect Comparisons (ITC)', "The tool performs pairwise meta-analysis, Bucher indirect comparison and network meta-analysis using published aggregates. It checks sources, duplicates, HR direction, network connectivity and consistency. RUO. CAPS-2026-00076."],
+      'diagnostic-accuracy': ['Diagnostic Test Accuracy Meta-Analysis', "The tool combines 2×2 tables from studies of one diagnostic test in a bivariate model. It reports pooled sensitivity and specificity or HSROC, prediction intervals, likelihood ratios and DOR. RUO. CAPS-2026-00080."],
+      'km-reconstruct': ['Pseudo-IPD from Kaplan–Meier Curves (km.reconstruct)', "The tool reconstructs pseudo-individual data from a digitized Kaplan–Meier curve and risk table using the Guyot method. It checks the curve, medians, events and HR against published values. RUO. CAPS-2026-00083."],
       'hpv':          ['Human Papillomavirus (HPV)', 'High-risk HPV genotyping, host-genome integration status and methylation triage for cervical cancer prevention — from the root cause to the key element of prevention'],
       'cdifficile':   ['C. difficile (Clostridia)', 'Drug resistance and toxigenicity determination of Clostridioides difficile — causative agent of antibiotic-associated colitis. In the cloud, per isolate — capsule CAPS-2026-00026, toxinotype not covered.'],
       'perfringens':  ['Gas Gangrene (C. perfringens)', 'Engine A 0.6.0: nanopore reads or a ready FASTA assembly, species by ANI, MLST and AMR. Toxinotype A–G requires reads; otherwise NO-CALL. Cloud capsule CAPS-2026-00066; RUO, gene absence not proven.'],
       'botulinum':    ['Botulism (C. botulinum)', 'bont A–G detection and serotyping in hours — the most potent toxin known; antitoxin works only when given early'],
-      'sordellii':    ['Toxic Shock (P. sordellii & C. septicum)', 'Shock without fever after childbirth and spontaneous gangrene as a marker of occult cancer — tcsL/tcsH and csa detection from blood and tissue in hours'],
+      'sordellii':    ['Toxic Shock (P. sordellii & C. septicum)', 'Shock without fever after childbirth and spontaneous gangrene as a marker of occult cancer — tcsL/tcsH and csa detection in FASTQ data in hours'],
       'novyi':        ['C. novyi-NT Oncolytic', 'Oncolytic clostridia — genomic QC of the therapeutic strain and monitoring of spore germination in the hypoxic tumour core'],
       'chauvoei':     ['Blackleg (C. chauvoei)', 'Emphysematous carbuncle of cattle — field differentiation from anthrax, cctA detection, molecular epidemiology of outbreaks'],
       'gonorrhoeae':  ['Gonorrhoea (N. gonorrhoeae)', 'Drug resistance determination of Neisseria gonorrhoeae — WHO priority AMR pathogen. In the cloud, per isolate — capsule CAPS-2026-00026.'],
@@ -11366,7 +9466,7 @@
       'magnaporthe':  ['Rice Blast (Magnaporthe oryzae)', 'The most devastating rice disease — race and Avr-effector monitoring, Triticum pathotype (wheat blast), fungicide sensitivity'],
       'hlb': ['Citrus Huanglongbing (HLB)', 'Citrus greening — four-locus CLas/CLaf/CLam research panel with RefCheck and a real CLas control; CAPS-2026-00122, cloud-amd64 verified'],
       'sarscov2':     ['Coronavirus SARS-CoV-2', 'Variant (subtype) and antiviral drug resistance determination'],
-      'helicobacter': ['Helicobacter pylori', 'Resistance and virulence profile (cagA/vacA) of H. pylori from a biopsy in one day — for personalised eradication therapy'],
+      'helicobacter': ['Helicobacter pylori', 'Resistance and virulence profile (cagA/vacA) of H. pylori from FASTQ data in one day — for personalised eradication therapy'],
       'plasmodium': ['Malaria', 'P. falciparum resistance profiling (artemisinin and ACT partner drugs), species identification and hrp2/hrp3 deletion detection — verification of imported cases'],
       'influenza': ['Influenza', 'Subtyping, genome-segment reassortment (antigenic shift) and antiviral resistance — influenza strain monitoring'],
       'staphylococcus': ['S. aureus (Staphylococcus)', 'MRSA/VRSA and full AMR profile determination — leading nosocomial pathogen. In the cloud, per isolate — capsule CAPS-2026-00026.'],
@@ -11380,8 +9480,8 @@
       'microbiome':   ['Gut Microbiome', 'In the footsteps of HMP and MetaHIT: full-length 16S to species level, before/after FMT profiling in recurrent C. difficile, ICU resistome — enterotypes and functions over genus lists'],
       'vaginal':      ['Vaginal Microbiome', 'CST typing and L. crispatus vs L. iners on full-length 16S — a predictor of preterm birth and bacterial vaginosis relapse'],
       'cmv':          ['Cytomegalovirus (CMV)', 'Resistance genotyping in transplant care: UL97 (ganciclovir), UL54, UL56 (letermovir) — 5–20% minority subpopulations that Sanger cannot see'],
-      'hsv':          ['Herpes Simplex (HSV-1/HSV-2)', 'Encephalitis — every hour costs neurons: CSF mNGS and acyclovir resistance (UL23/UL30) in immunocompromised patients within hours'],
-      'ebv':          ['Epstein–Barr Virus (EBV)', '"Cantonese cancer" — nasopharyngeal carcinoma screening by plasma EBV DNA, strain typing (del-LMP1) and terminal-repeat clonality; PTLD'],
+      'hsv':          ['Herpes Simplex (HSV-1/HSV-2)', 'Encephalitis — every hour costs neurons: mNGS FASTQ analysis and acyclovir resistance (UL23/UL30) in immunocompromised patients within hours'],
+      'ebv':          ['Epstein–Barr Virus (EBV)', '"Cantonese cancer" — nasopharyngeal carcinoma research using EBV DNA sequencing data, strain typing (del-LMP1) and terminal-repeat clonality; PTLD'],
       'hhv6':         ['HHV-6 & iciHHV-6', 'The integration trap: ~1% of people carry HHV-6 in the germline — chimeric virus–telomere reads tell it from reactivation and spare unneeded ganciclovir'],
       'identikit':    ['DNA Forensic Portrait', 'Appearance, ancestry and age prediction from crime scene DNA — Forensic DNA Phenotyping via nanopore sequencing'],
       'phytophthora': ['Phytophthora & Plant Pathogens', 'Metagenomic identification of plant pathogens and fungicide resistance — P. infestans, Fusarium, Botrytis, etc. Right in the field.'],
@@ -11421,7 +9521,7 @@
      HOME PAGE TRANSLATIONS — CHINESE
   ════════════════════════════════════════════════════ */
   var ZH_HOME = {
-    tagline: 'AI 平台:管理容器化生物信息学分析流程,仅供研究使用 (RUO)。耐药标志物、病原体亚型鉴定等。数据完整性遵循 <a href="/gxp">ALCOA+</a> 原则。',
+    tagline: 'AI 平台:管理容器化生物信息学分析流程,仅供研究使用 (RUO)。',
     dzenText: '项目新闻、视频与博客(Dzen)',
     sections: {
       'Описание компонентов': '平台组件',
@@ -11448,7 +9548,7 @@
       'perfringens': ['气性坏疽(产气荚膜梭菌)', '引擎 A 0.6.0：纳米孔读段或现成 FASTA 组装，ANI 菌种鉴定、MLST 和 AMR。A–G 毒素分型需要读段，否则 NO-CALL。云端胶囊 CAPS-2026-00066；仅供研究，不证明基因缺失。'],
       'cdifficile': ['艰难梭菌 (C. difficile)', '艰难梭菌(Clostridioides difficile)——抗生素相关性结肠炎病原体——的耐药性与产毒能力检测。云端按菌株分析:胶囊 CAPS-2026-00026,不含毒素型。'],
       'botulinum': ['肉毒中毒 (C. botulinum)', '数小时完成 bont A–G 检测与血清分型 — 已知最剧烈的毒素;抗毒素仅在早期给药时有效'],
-      'sordellii': ['中毒性休克 (P. sordellii 与 C. septicum)', '产后无发热休克与作为隐匿癌症标志的自发性坏疽 — 数小时内从血液和组织检测 tcsL/tcsH 与 csa'],
+      'sordellii': ['中毒性休克 (P. sordellii 与 C. septicum)', '产后无发热休克与作为隐匿癌症标志的自发性坏疽 — 数小时内在 FASTQ 数据中检测 tcsL/tcsH 与 csa'],
       'novyi': ['溶瘤梭菌 C. novyi-NT', '溶瘤梭菌 — 治疗菌株基因组质控与肿瘤缺氧核心孢子萌发监测'],
       'chauvoei': ['气肿疽 (C. chauvoei)', '牛气肿疽 — 现场与炭疽鉴别、cctA 检测、暴发的分子流行病学'],
       'hbv':  ['乙型肝炎 (HBV)', 'HBV 基因分型 (A–J)、聚合酶耐药突变 (YMDD)、HBeAg 状态与肝癌风险标志物 — 一次检测完成'],
@@ -11457,49 +9557,49 @@
       'thalassemia': ['地中海贫血 (HBA/HBB)', '一次检测替代 gap-PCR + MLPA + Sanger:α-簇缺失、HBB 突变与长读长顺/反式定相 — 携带者夫妇筛查与产前诊断'],
       'magnaporthe': ['稻瘟病 (Magnaporthe oryzae)', '最具破坏性的水稻病害 — 生理小种与 Avr 效应蛋白监测、Triticum 致病型(小麦瘟病)、杀菌剂敏感性'],
       'hlb': ['柑橘黄龙病 (HLB)', '柑橘"青果病" — 基于四个位点的 CLas/CLaf/CLam 研究性面板,含 RefCheck 与真实 CLas 对照;CAPS-2026-00122,cloud-amd64 已验证'],
-      'tuberculosis': ['结核病', '结核分枝杆菌耐药性与谱系(基因型)鉴定。云端胶囊 CAPS-2026-00005。'],
+      'tuberculosis': ['结核病耐药性', '替代国外生物信息学服务。'],
       'helicobacter': ['幽门螺杆菌 (H. pylori)', '基于基因组的耐药与毒力谱分析,用于个体化根除治疗'],
       'plasmodium': ['疟疾', '恶性疟原虫 (P. falciparum) 耐药谱（青蒿素及 ACT 联合疗法中的配套药物）、物种鉴定和 hrp2/hrp3 缺失检测 — 输入性病例核验'],
       'influenza': ['流感', '亚型鉴定、基因组节段重配（抗原转变）及抗病毒药物耐药性 — 流感毒株监测'],
       'sarscov2': ['新型冠状病毒 SARS-CoV-2', '变异株(亚型)鉴定与抗病毒药物耐药性检测'],
-      'rct-extract': ['可验证的随机试验数据提取', '两名提取者、来源和人工共识：CI/HR/events/n/multiarm/重复人群、extract_lock、直接 ITC 0.3.0 导出及 RoB 2 结果映射。不自动解析 PDF。胶囊 CAPS-2026-00078。'],
-      'rob2': ['RoB 2：随机试验偏倚风险', '按具体结果评估 RoB 2：两名评估者、带证据的回答、IRPG 算法、加权 kappa、共识和 rob_lock。与 ITC 0.3.0 明确映射。不自动回答，不评估 GRADE。胶囊 CAPS-2026-00077。'],
-      'maic': ['匹配调整间接比较 (maic)', '自己的药物有患者数据，另一种药物只有论文。对患者加权，使其与已发表的特征一致；设计在查看结局之前由人批准；如果人群不重叠，胶囊拒绝计算。结论只适用于对方研究的人群。胶囊 CAPS-2026-00100。'],
-      'evidence-grade': ['证据确定性 Core GRADE (evidence.grade)', '随机试验荟萃分析的每个结局有多可信。阈值在得到结果之前固定；胶囊根据 rob2 和 itc 重新计算估计值，并显示按 Core GRADE 2025 规则应得出什么；等级由两位评价者确定。不给出推荐意见。胶囊 CAPS-2026-00098。'],
-      'review-screen': ['双人筛选与 PRISMA 流程图 (review.screen)', '系统综述的文献筛选：由两位评审者决定，排除理由取自方案，用 Cohen kappa 衡量一致性，分歧由人解决。PRISMA 2020 流程图由这些决定生成。胶囊本身不筛选文献。胶囊 CAPS-2026-00095。'],
-      'pubmed-search': ['PubMed 检索与可复现快照', 'NCBI ESearch 历史记录和完整分页 EFetch：PMID/CSV/records、带 SHA-256 的原始 JSON/XML 以及可验证的离线 replay。支持自定义检索式或已批准的 review.plan。不执行筛选，也不保证临床检索完整性。胶囊 CAPS-2026-00079。'],
-      'review-plan': ['综述与机制方案 (review.plan)', '两种模式：干预综述（PICO/PICOS、纳入排除标准、结局、PubMed）与机制研究计划（论断、路径、每条连边的方向、可接受的证据、反驳标准）。先进行结构检查，再由人工批准并生成哈希绑定锁，因此批准后的更改可被发现。不自动执行文献检索，不自动核验临床正确性，也不对因果链作出裁决。胶囊 CAPS-2026-00126。'],
-      'rwe-iptw': ['与外部对照组的比较 (RWE-ATT)', '基于个体患者数据比较单臂试验与真实世界治疗:IPTW-ATT、供 AI 智能体使用的停止标志,结局仅在人批准设计后计算。Moreau 等人 2024 年方案配置(特立妥单抗)。胶囊 CAPS-2026-00096。'],
-      'itc': ['荟萃分析与间接比较 (ITC)', '用于卫生技术评估的证据综合：人工批准数据、可验证的 rob_lock + 交叉映射和 low_rob_only 敏感性分析。胶囊 CAPS-2026-00076。'],
-      'target-structure': ['所声明的残基位置与已存入结构的核对', '\u00ab结构 7RPZ 中的 G12D 突变\u00bb一类主张，与存入者自己记载的内容逐一核对：位置必须连同编号体系一并声明（聚合物、作者、参考序列），否则输入即被拒绝。在 7RPZ 中，THR 1 之后直接是 GLU 3——作者编号中的空缺意味着根本不存在单一偏移量，用偏移量换算出的位置会落到另一个残基上。与参考序列之间的差异数目是异构体选择的属性，而非结构的属性：7RPZ 同样的原子，对照记录自身所声明的异构体为 4 处差异，对照标准型则为 10 处，而第 12 位的一致对此毫无说明力，因为两个异构体在第 150 位及以前完全相同。四种结论而非两种：\u00ab该编号体系中不存在这个位置\u00bb与\u00ab已声明但未建模\u00bb是不同的回答。聚合物与参考序列的对应关系取自存入者的记载，不做序列比对，坐标根本不被读取。存入者关于参考序列的主张被送往锁定版本的 RefCheck：若以异构体 2B 去询问，8AZV 自身的两条主张并不成立，因为它所称的\u00ab工程化突变\u00bbR151G 与 E153D 其实是异构体 2A 与 2B 之间的差异——这是发现，而不是故障。结论与差异清单已在 Lean 4 中证明，并与已证明的内核逐元素核对。仅供研究使用。胶囊 CAPS-2026-00130。'],
-      'docking-screen': ['在所声明的约定之下运行的对接 (docking.screen)', '在锁定且已准备好的结构上运行对接，并在它所获得的约定之下报告，而不是在读者自行补上的约定之下报告。对接结果从不只是一个构象加一个数字：有三件事在任何人看坐标之前就已定下，而它们没有一个写在坐标里——构象中的哪个原子对应晶体中的哪个原子（这是化学上的主张：脒基的两个氮原子可以互换）、恰好落在搜索盒面上的原子算不算在盒内，以及两个打分在多大精度下才算不同。PDB 3PTB 的脒基苯用 AutoDock Vina 1.2.7 重新对接回它自己的受体：在 2.0 Å 阈值下，两种约定都通过（原子按文件所写为 1.132 Å，按所声明的氮原子互换为 0.377 Å）；而在 0.5 Å 阈值下，这两种约定对同一个构象给出\u00ab相反\u00bb的结论——因此通过被报告为\u00ab在恒等对应之下通过\u00bb。同一次运行拒绝指出最佳构象：模式 1 与模式 2 相差 0.002 kcal/mol，而所声明的精度是 0.1，且在所声明精度下的不可区分性不具传递性，所以最佳构象是一个等价类，而不是文件的第一行。重复运行逐字节比较，因为声明了版本与种子并不等于可重复。位点残基的位置是被声明的，而不是用偏移量算出来的：在 3PTB 上偏移量取三个不同的值，而该记录自身的比对与 P00760 的现行版本相差三个位置，使催化组氨酸落到丝氨酸所在之处。打分不是亲和力，构象不是结合方式，结构的准备工作被刻意置于胶囊之外。重对接结论、搜索盒的包含关系以及最佳模式的等价类已在 Lean 4 中证明，并由同一批定义构建的二进制程序逐个整数、零容差地重新推导。仅供研究使用。胶囊 CAPS-2026-00134。'],
-      'sar-explore': ['在所声明的约定之下阅读的活性序列 (sar.explore)', '一组被锁定的已测活性序列，在它所获得的约定之下阅读，而不是在读者自行补上的约定之下阅读。它只回答三个问题，不多一个：在所声明的倍数之下谁比谁更有活性、最近邻预测离测量值有多远，以及划分是否真的把测试化合物挡在训练化合物之外。在来自 ChEMBL 37 的 36 个针对 EGFR T790M 的已测 IC50 上，根本只有 14 个化合物能够为模型评分：19 个属训练集，2 个被删失，还有一个拥有\u00ab两个\u00bb同样接近的训练近邻（都是 75 位中的 59 位），而这两者彼此相差两倍、是可区分的——在这里，\u00ab最近邻\u00bb并不是数据的函数。在所声明的两倍实验分辨率之下，模型对不依赖结构的基线的优势严格介于每个化合物 1.227 倍与 1.228 倍之间，比实验本身所能分辨的还小五倍；因此状态是 needs_decision，而不是\u00ab模型更好\u00bb。按骨架的划分并非没有泄漏：跨越它的最近一对为 0.913；若改为按行划分，一个测试化合物与训练化合物的相似度达到 1.0，而那时模型根本胜不过基线。最重要的结果是以一次运行、而非一段文字呈现的：把两个\u00ab> 5000 nM\u00bb改写为\u00ab= 5000 nM\u00bb之后，基线的平均倍数误差从 3.128 倍升到 6.856 倍，模型从 2.548 倍升到 5.895 倍，而报告中的发现反而\u00ab更少\u00bb——九项对七项。说谎的表格读起来比诚实的表格更干净。突变位置要连同到参考编号的偏移量及该偏移量的理由一起声明：T790M 在成熟蛋白编号中是第 766 位，而声明\u00abT766M\u00bb却不给偏移量，会被锁定的 RefCheck 以退出码 0 驳回，但人们习以为常的突变型残基检查反而会确认它——两者都会印出。化合物的次序、近邻之间的平局、中位数与倍数乘积已在 Lean 4 中证明（30 条定理，只依赖 propext，其中 17 条不依赖任何公理；化合物以序号而非名称标识，因为语言内核中的字符串相等会带进 Classical.choice），并由同一批定义构建的二进制程序逐个整数、零容差地重新推导。IC50 不是亲和力，也不是体内活性。仅供研究使用。胶囊 CAPS-2026-00137。'],
-      'adme-profile': ['肝微粒体中已测定的稳定性 (adme.profile)', '对肝微粒体中\u00ab已测定\u00bb的代谢稳定性按母体化合物消除所作的分析：单相对数线性模型、半衰期与表观 CLint = k/P。这不是 ADME 预测，也不是向人类的外推。t1/2 这个数字本身并不说明试管里发生了什么，而有三件事在任何人看曲线之前就已定下：哪些时间点进入了回归、化合物在没有酶时是否分解，以及两次独立运行相差多少才算一致。随附的样例包用数字说明了这一点：controlled 与 control_failure 两个案例\u00ab仅仅\u00bb在不含辅因子的对照上不同——同样的两次运行（43.297 与 38.489 分钟，R2 为 0.99996 与 0.99997）、同样的几何平均 40.822 分钟、同样的 CLint 0.03396——但在后者中，不含辅因子时有 69.88% 的化合物消失，而那极好的拟合关于代谢什么也没说。胶囊会给出 NON_ENZYMATIC_INSTABILITY 并撤回按标准作出的判定，而不是把数字印出来。单次运行给出看似合理的 43.297 分钟与标记 INSUFFICIENT_INDEPENDENT_RUNS；运行间相差 2.4 倍而所声明的阈值为 2.0，则给出 BETWEEN_RUN_DISCORDANCE；未达到既定标准以退出码 0 返回，因为那是分析的结果。方案在读取结果\u00ab之前\u00bb就已获批，阳性对照不能同时是判定对象，预测值以退出码 2 被拒，below_lloq 与 missing 仍是缺失、不以数字顶替，回归点也不靠人工挑选。胶囊中唯一真实的已发表序列是 Acker 2013 的表 9，而按其全部时间点所作的独立重算与论文\u00ab并不一致\u00bb（15.78 对 13 分钟、310.65 对\u00ab> 60\u00bb、49.45 对 35；第二个化合物的 R2 为 0.249）：论文没有说明哪些点进入了回归，因此这一分歧被保留，而不是被凑合掉。用 base R 所作的独立计算在完全不导入胶囊引擎的情况下重做了归一化与回归。仅供研究使用。胶囊 CAPS-2026-00135。'],
-      'tox-evidence': ['已计数的结局，以及这项实验看不见的东西 (tox.evidence)', '在\u00ab所声明\u00bb的规则之下阅读已计数的临床前结局，并且\u00ab不给\u00bb总体安全性结论：字段 overall_safety_label 永远是 null，其旁边印着原因——一项研究、一个物种、一种性别、所试过的那些剂量，并不包含那样的论断。\u00ab未见差异\u00bb是关于实验设计的陈述，而不是关于这种物质的陈述，因此胶囊不会把它与检出下限分开印出：两个数值处在同一行。在 NTP TR 578（银杏提取物，为期两年的灌胃研究）的真实数字上，雄性大鼠甲状腺滤泡细胞腺瘤 2/50 — 1/50 — 3/49 — 5/45 在最高剂量处给出的是\u00ab恰好\u00bb 129952493/736672313，与对照不可区分；然而该检验要从四十五例中的\u00ab八例\u00bb起才会称之为差异：高达 15.6% 的发病率本会被漏掉。对照决定判定：同样这五例，若对照换成历史对照 6/299，即便在 1% 下也是信号——因此历史对照只被当作背景信息接受，把它声明为比较用的对照会以退出码 2 被拒。分母决定数值：该部位受检的 45 例中 5 例给出 0.176405，而组内 50 只动物中 5 例给出 0.218016，NTP 与 Carcinogenic Potency Database 两个数据库印的都是真实数字。背景发生率决定究竟能发现什么：在 50 例中 31 例的背景下，下限升到五十例中的四十例；而一组六只动物在\u00ab任何\u00bb结果下都显示不出差异，包括\u00ab全部都病了\u00bb——这是一个独立的状态 nothing_this_study_could_see。在数据确有所言之处，回答不会被软化：300 与 1000 mg/kg 的白血病是信号，与 NTP 自己的 poly-3 一致；雄性小鼠的肝母细胞瘤在每一组都是信号。每个回答旁边都印着生存率的失衡，因为该规则不作死亡率校正：50 只中 38 只对 45 只中 16 只。参考资料连同 PDF 一起按 SHA-256 锁定，抽取表 396 个单元格中的每一个都与 NTP 自己印出的百分比核对过；已发表报告中的两处不一致按原样保留。检验、检出下限、p 的单调性、序列次序与失衡均已在 Lean 4 中证明（36 条定理，其中 9 条不依赖任何公理；发现以序号而非名称标识），并由同一批定义构建的二进制程序逐个整数、零容差地重新推导。这不能替代 GLP 毒理学；模型预测根本不被接受为输入。仅供研究使用。胶囊 CAPS-2026-00143。'],
-      'clinical-design': ['连续型结局的样本量 (clinical.design.continuous)', '两组平行、连续型结局、优效性设计的样本量：«每组需要 64 人»是四个已声明数字的推论，而不是疾病的属性。效能由非中心 t 精确求出，正态近似只作搜索起点，每一个印出的数字都独立地与 R power.t.test 核对。胶囊印出的是实际达到的效能而非所声明的效能：n = 64 时为 0.8014595579，因为整数个人无法恰好给出 0.80；脱落校正向«上»取整（64 ÷ 0.9 = 71.1 → 72），否则脱落之后剩下的人数将不足。输入被标注为假定：measurement_kind 必须为 design_assumption，把同样数字声明为«测量值»的文件会被拒绝，而 18 个敏感性情景既不构成分布，也不构成置信区间。若在所声明假定之下最小 n 超出所声明的上限，则«不»印出数字：状态 not_estimable、标志 MAX_SAMPLE_SIZE_EXCEEDED、退出码 0——计算已完成，在这些假定之下没有答案。适用范围只有一种：两个平行组、1:1 分配、双侧 α。二分类结局以退出码 2 被拒，并«指名»邻近胶囊 clinical.design.binary 及其代码仓库，生存时间两者都不计算——这一点由测试和镜像内的验收关卡检查，而不只是写在文档里。八个故意出错的输入必须给出退出码 2 与状态 invalid，重复运行逐字节一致，24 项测试无一跳过。仅供研究使用；不替代研究方案、伦理或监管批准。胶囊 CAPS-2026-00144。'],
-      'clinical-design-binary': ['二分类结局的样本量 (clinical.design.binary)', '在«所声明»公式之下，两组平行、二分类结局、优效性设计的样本量。同一份声明——45% 对 65%、α = 0.05、效能 90%——依公式变体不同给出每组 125、128 或 131（分别方差；显著性分位数下合并；两个分位数下均合并），因此没有指明变体的方案得到的不是数字，而是状态 not_determined_by_the_declaration 与退出码 0。15 项已发表的计算中有 11 项可重现——但分别依据«三种»不同公式，也就是说文献中并不存在单一公式；四项（immunonutrition、lymbr、ticagrelor-end、uti-nudge）在任何一种公式下都无法重现，这一点被原样保留。全部算术以精确整数完成，不用浮点：分位数取自锁定表中的一«对»边界，只有两者一致时才说出该数字；平方根是否精确被明确印出（本例中 pooled «并不»精确）；脱落按两条已声明规则分别展示——151 与 148，而已发表试验实际入组 150，与两者都不相符。n 为最小整数这一点已在 Lean 4 中证明（DesignCore 内核，35 条事实，«每一条»都不依赖任何公理）：内核通过三个问题核验交给它的界——n 是否足够、n−1 是否不足、n+1 是否足够但并非最小；与内核不一致或无法询问内核，都会给出退出码 3 且不含任何数值。十五种输入停止点以退出码 2 被拒，每一个都报出自己的名字：声明为在«本试验之中»观察到的比例会被拒绝（那是对 p 值的复述），连续型结局会被拒绝并附上邻近胶囊 clinical.design.continuous 的地址。胶囊根本不给出«效能足够»的结论，并印出原因。仅供研究使用。胶囊 CAPS-2026-00145。'],
-      'mechanism-chain': ['逐环节拆解机制主张', '机制主张被逐环拆解而非整体接受：链条的强度等于最弱一环，必要性与充分性不可比较，两者混合只能支持关联。独立的闭环模式按抑制步骤的奇偶性判定符号，并要求放大本身具备证据。还可把链约束到 review.plan 在读到任何证据之前就已锁定的活动方案上：任何不一致都在输入处被拒绝。两个不同体系合不出"双向成立"：人源细胞中的去除与小鼠中的供给只给出关联，而非最高标签。代数已在 Lean 4 中证明，引擎与已证明的内核逐一核对。胶囊 CAPS-2026-00132。'],
-      'compound-standardize': ['化学结构的身份与规范化', '为结构目录给出标准形式、分子式、电荷、InChI、InChIKey 与精确单同位素质量。脱盐、电荷、互变异构体、立体化学与同位素标记均须声明而非推断：按其他规则算出的键是另一个标识符，而不是对这一个的近似。标记化合物、R 基团、聚合物与金属配合物按名称被拒绝。质量算术已在 Lean 4 中证明。胶囊 CAPS-2026-00094。'],
-      'he-costeffect': ['竞争策略的成本效果', '给出队列状态转移模型中各策略的总成本与总效果、非劣势策略构成的前沿，并且只在该变动确属真实权衡时给出 ICER。周期与贴现的约定须声明而非推断：在同一基准上，八种同样合理的组合给出的 ICER 从 6,134 到 6,640。支付意愿阈值由人声明；没有它就不计算净效益。比较所用的算术已在 Lean 4 中证明。胶囊 CAPS-2026-00097。'],
-      'trial-estimand': ['已声明估计目标下的治疗效应（trial.estimand）', '在 ICH E9(R1) 的估计目标之下给出临床试验的率差：人群、变量、对每一个伴发事件的处理策略、汇总指标与阈值都是「声明」的，而不是推断出来的。在 1948 年的链霉素试验上，同样的 107 名患者在两种对死亡的处理策略下得到相反的结论——1041/2860 达到三分之一的阈值，577/1938 则没有——正因如此，替代策略始终与已声明的策略并排打印。只要有结局未观测，就不给点估计：取而代之的是一对界与一个转折点。算术已在 Lean 4 中证明，并逐整数、无任何容差地加以核对。胶囊 CAPS-2026-00102。'],
-      'pkpd-exposure-response': ['\u5728\u5df2\u58f0\u660e\u7684\u5206\u5c42\u754c\u9650\u4e4b\u4e0b\u7684\u66b4\u9732\u4e0e\u7ed3\u5c40\uff08pkpd.exposure_response\uff09', '\u7ed9\u51fa\u5df2\u58f0\u660e\u7684\u66b4\u9732\u6307\u6807\u4e0e\u4e8c\u5206\u7c7b\u7ed3\u5c40\u4e4b\u95f4\u7684\u5173\u7cfb\uff0c\u800c\u5206\u5c42\u7684\u754c\u9650\u662f\u300c\u58f0\u660e\u300d\u7684\uff0c\u800c\u4e0d\u662f\u63a8\u65ad\u51fa\u6765\u7684\uff1a\u6307\u6807\u3001\u5355\u4f4d\u3001\u754c\u9650\u3001\u754c\u9650\u7684\u6765\u6e90\u3001\u6070\u597d\u843d\u5728\u754c\u9650\u4e0a\u7684\u53d7\u8bd5\u8005\u5982\u4f55\u5f52\u5c5e\u3001\u9884\u671f\u65b9\u5411\u4e0e\u9608\u503c\uff0c\u90fd\u968f\u6587\u6863\u800c\u6765\uff0c\u5426\u5219\u8f93\u5165\u88ab\u62d2\u7edd\u3002\u5728 104 \u540d\u670d\u7528\u4f0f\u7acb\u5eb7\u5511\u7684\u809d\u79fb\u690d\u53d7\u8005\u7684\u57fa\u51c6\u961f\u5217\u4e0a\uff0c\u6cbb\u7597\u7a97\u53e3\u4e00\u76ee\u4e86\u7136\uff1a\u968f\u8c37\u6d53\u5ea6\u5347\u9ad8\uff0c\u75c5\u6b7b\u7387\u3010\u4e0b\u964d\u3011\uff08\u6bd4\u503c\u6bd4 768/132\uff09\uff0c\u800c\u809d\u6bd2\u6027\u3010\u4e0a\u5347\u3011\uff08760/56\uff09\u2014\u2014\u540c\u4e00\u961f\u5217\uff0c\u56e0\u6b64\u7edf\u4e00\u7684\u300c\u8d8a\u9ad8\u8d8a\u597d\u300d\u5bf9\u5176\u4e2d\u4e00\u4e2a\u7ed3\u5c40\u662f\u9519\u7684\u3002\u7528\u540c\u4e00\u6279\u6570\u636e\u641c\u7d22\u51fa\u6765\u7684\u754c\u9650\u4f1a\u6309\u540d\u88ab\u62d2\u7edd\uff1a\u5728\u8fd9\u6279\u60a3\u8005\u4e0a\uff0c\u56db\u4e2a\u5019\u9009\u4e2d\u6700\u597d\u7684\u4e00\u4e2a\u5c06\u6548\u5e94\u62ec\u5927\u4e00\u534a\uff0c798/1975 \u5bf9 636/2380\u3002\u8fb9\u754c\u89c4\u5219\u4e24\u79cd\u8bfb\u6cd5\u90fd\u4f1a\u6253\u5370\uff1a\u75c5\u6b7b\u7387\u7684\u5206\u5c42\u662f\u300c<1.3\u300d\uff0c\u809d\u6bd2\u6027\u7684\u662f\u300c\u22645.3\u300d\u2014\u2014\u540c\u4e00\u9879\u7814\u7a76\uff0c\u4e24\u79cd\u7ea6\u5b9a\u3002\u4e0d\u62df\u5408\u4efb\u4f55\u66f2\u7ebf\u3002\u7b97\u672f\u5df2\u5728 Lean 4 \u4e2d\u8bc1\u660e\uff0c\u5e76\u6309\u672a\u7ea6\u5206\u7684\u6574\u6570\u5bf9\u9010\u6574\u6570\u3001\u65e0\u4efb\u4f55\u5bb9\u5dee\u5730\u6838\u5bf9\u3002\u662f\u5173\u8054\uff0c\u4e0d\u662f\u56e0\u679c\u3002\u80f6\u56ca CAPS-2026-00105\u3002'],
-      'pk-bioequivalence': ['平均生物等效性（pk.bioequivalence）', '在已声明的模型下给出几何均值比、90% 置信区间与生物等效性结论。在同一项已发表研究中，两个模型跑在同样的 91 个观测上却给出相反的结论，而且两者都通过单侧检验——正因如此，模型必须声明，单侧结论也绝不作为等效性提交。差异的可估性由反驳判定：不说「与零无差异」，而是给出设计矩阵零空间的一个向量。结论算术与可估性判据已在 Lean 4 中证明。胶囊 CAPS-2026-00099。'],
-      'pk-nca': ['非房室药代动力学分析', '由单次口服给药的浓度-时间曲线给出 AUC、Cmax、Tmax、半衰期、清除率与分布容积。单位、低于定量下限值的处理规则与末端窗口规则均须声明而非推断：用不同规则算出的数字相互比较是无效的。精确算术已在 Lean 4 中证明，实现每次运行都与已证明的内核核对。胶囊 CAPS-2026-00093。'],
-      'target-evidence': ['药物靶点证据矩阵', '人工整理的单个靶点—疾病组合证据：检查输入结构、ID、来源哈希及部分上游格式。不证明来源真实、断言正确、靶点有效或药物疗效。拒绝输入仍是失败的运行，但原因写在 summary.json 中，而不仅在日志里。仅供研究。胶囊 CAPS-2026-00133。'],
-      'diagnostic-accuracy': ['诊断试验准确性 Meta 分析', '多项研究的 2×2 表 → 合并灵敏度和特异度（Reitsma 模型）、HSROC、预测区域、LR 和 DOR。先定计划再计算，不同阈值绝不合并，PPV 仅基于计划设定的患病率。胶囊 CAPS-2026-00080。'],
-      'km-reconstruct': ['基于 Kaplan–Meier 曲线的伪个体数据 (km.reconstruct)', '已发表的 KM 曲线和风险表 → 伪个体数据（Guyot 2012），在计划容差内与已发表的中位数、事件数、时间点生存率和 HR 核对。仅在人工批准后发布数据；不对图像进行数字化。胶囊 CAPS-2026-00083。'],
-      'taxa-screen': ['物种筛查与混合信号', '单端/双端 FASTQ 或 FASTA：初步分类谱、预期生物、人类序列、未分类比例及对照。属信号不等于物种鉴定，read 比例不等于细胞比例。仅供研究。胶囊 CAPS-2026-00053。'],
-      'longreads-qc': ['长读段质量控制', '长读段 → 按您声明的 chopper 过滤前后的产出、长度、N50 与名义 Q，并生成 NanoPlot。仪器须明确声明，且不提供任何阈值；不建立 Q 校准。可识别占位的恒定 Q。仅供研究。胶囊 CAPS-2026-00068。'],
-      'assembly-audit': ['已完成细菌组装的审查', '细菌分离株 FASTA：碎片化、QUAST、CheckM2 完整度/模型污染度及可选读段支持。阈值、覆盖缺口、版本和哈希均明确。N50 不等于正确性；完整度高不能证明某个基因不存在。仅供研究。胶囊 CAPS-2026-00064。'],
-      'functional-enrichment': ['功能富集：ORA 与 GSEA', '带明确背景的基因列表、排序表或 rnaseq.de 结果：基于固定版本 MSigDB 2026.2 Hallmark/GO:BP/Reactome（人、小鼠）或声明的自定义基因集的 ORA 与预排序 fgsea。输出 FDR、重叠数、领先基因、ID 匹配比例、数据库版本及实际背景。物种不符、ID 大量丢失或背景错误时停止。结果是关联，不是机制。仅供研究。胶囊 CAPS-2026-00062。'],
-      'rnaseq-de': ['DESeq2 差异表达分析', '两个条件：设计/QC 审核、人工批准及固定单一对比，输出 log2FC、95% Wald 区间和 BH FDR。删除 batch 不能解决批次与条件完全混杂。仅供研究。胶囊 CAPS-2026-00061。'],
-      'sequence-align': ['多序列比对与等位基因比较', 'MAFFT DNA/蛋白及严格密码子 CDS 比对：替换/插缺、选定参考坐标、不确定性及明确分母的成对距离。参考不等于野生型。仅供研究。胶囊 CAPS-2026-00059。'],
-      'sequence-search': ['序列搜索与位点提取', 'BLASTN/TBLASTN 搜索组装或按坐标/GFF3 提取：一致性、查询覆盖、方向、位点及侧翼。明确标记部分、边缘及相同已观察位点。相似不证明功能或耐药性。仅供研究。胶囊 CAPS-2026-00058。'],
-      'refcheck': ['RefCheck：目录与参考一致性', '明确断言、准确序列及注释：编号、碱基、密码子、残基和快照完整性。严格限定范围，缺失检查不能 PASS；部分核心已用 Lean 4 证明。自 0.3.1 起，未找到基因的原因与事实本身分开读。不预测表型。胶囊 CAPS-2026-00108。'],
-      'mapping-coverage': ['序列比对与覆盖度评估', '使用 FASTQ 或 BAM/CRAM 与选定参考，输出逐目标深度、覆盖广度、缺口及比对不确定性。无覆盖不等于基因缺失。仅供研究。胶囊 CAPS-2026-00052。'],
-      'instrument-emulators': ['液相色谱仪与质谱仪模拟器', '两台通过 Physical MCP 操作的虚拟仪器：智能体制定方案，由人批准。液相色谱仪回答纯度问题，质谱仪回答质量问题。信号为计算所得，并非测量结果。胶囊 CAPS-2026-00089 和 CAPS-2026-00090。'],
-      'tracing-specificity': ['多突触示踪的特异性（tracing.specificity）', '「病毒已到达第三级突触」被拆成三个互不替代的结论：解剖学特异性、由时间推出的突触级数估计，以及功能连接——后者绝不能由解剖标记确立。突触的数目从来不是直接看到的。三道闸门各有其名：构建体参考序列交由 RefCheck 核对，脑区本体文件按哈希固定，以及遗传通路——品系记录的身份与所测得的细胞群纯度是两个不同的答案。在子结构中看到的标记，在其每一个父结构中同样可见，因此互相嵌套的脑区不会被算作又一级突触；整合位点未确定的转基因则使评估暂停。胶囊 CAPS-2026-00104。'],
-      'primers': ['引物设计器', 'Primer3 候选引物及上传基因组的面板审核：菌株覆盖、3′ 末端、脱靶和交叉引物产物。仅供研究，不替代湿实验验证。胶囊 CAPS-2026-00051。'],
+      'rct-extract': ['可验证的随机试验数据提取', "该工具比较两名研究者独立提取的 RCT 结果，核对置信区间、HR、事件数、组样本量和多臂研究，并在人工共识后生成 ITC 文件和结果映射。 RUO. CAPS-2026-00078."],
+      'rob2': ['RoB 2：随机试验偏倚风险', "该工具将 RoB 2 算法应用于两名专家对个体随机平行 RCT 的回答，报告各领域、一致性、加权 kappa 和人工共识后的结果。 RUO. CAPS-2026-00077."],
+      'maic': ['匹配调整间接比较 (maic)', "MAIC 对个体患者数据加权，使其匹配已发表对照人群，以进行间接比较。支持有共同对照和无共同对照的设计，并检查人群重叠和有效样本量。 RUO. CAPS-2026-00100."],
+      'evidence-grade': ['证据确定性 Core GRADE (evidence.grade)', "该工具基于固定的 ITC 和 RoB 2 结果，使用 Core GRADE 评估证据确定性，涵盖五类降级原因，并按预设规则核对两名专家的判断。 RUO. CAPS-2026-00098."],
+      'review-screen': ['双人筛选与 PRISMA 流程图 (review.screen)', "该工具记录两名评审者对系统综述文献的决定、排除原因和人工共识，计算 Cohen kappa，并根据决定生成 PRISMA 2020 流程图。 RUO. CAPS-2026-00095."],
+      'pubmed-search': ['PubMed 检索与可复现快照', "该工具执行带 history 的 PubMed ESearch 和完整分页 EFetch，保存 PMID、CSV、原始 XML/JSON 及 SHA-256，以便离线重放快照。 RUO. CAPS-2026-00079."],
+      'review-plan': ['综述与机制方案 (review.plan)', "该工具检查带 PICO/PICOS 和 PubMed 策略的系统综述方案，或带路径和反驳标准的机制研究计划。人工批准后生成哈希绑定锁。 RUO. CAPS-2026-00126."],
+      'rwe-iptw': ['与外部对照组的比较 (RWE-ATT)', "该工具利用个体数据、倾向评分、ATT IPTW 权重、人群重叠、ESS 和协变量平衡，比较单臂研究与外部对照组，再计算预设结局。 RUO. CAPS-2026-00096."],
+      'itc': ['荟萃分析与间接比较 (ITC)', "该工具基于已发表汇总数据执行成对荟萃分析、Bucher 间接比较和网状荟萃分析，核对来源、重复、HR 方向、网络连通性和一致性。 RUO. CAPS-2026-00076."],
+      'target-structure': ['所声明的残基位置与已存入结构的核对', "该工具根据链、参考序列和同工型核对 PDB 记录中的声明残基，区分聚合物编号、作者编号和参考序列编号。 RUO. CAPS-2026-00130."],
+      'docking-screen': ['在所声明的约定之下运行的对接 (docking.screen)', "该工具在固定的已准备结构上重复运行对接，报告姿态、评分、重对接对照和声明设置下的可重复性。并单独检查口袋是否为空：未加声明的受体与晶体配体重叠在引擎启动前即被拒绝。 RUO. CAPS-2026-00146."],
+      'sar-explore': ['在所声明的约定之下阅读的活性序列 (sar.explore)', "该工具分析实测活性序列，包括化合物比较、最近邻预测误差和骨架划分检查。倍数、删失和划分规则预先声明。 RUO. CAPS-2026-00137."],
+      'adme-profile': ['肝微粒体中已测定的稳定性 (adme.profile)', "该工具根据肝微粒体中原型化合物的减少评估代谢稳定性，对独立运行分别进行对数线性拟合，估计半衰期和表观 CLint。 RUO. CAPS-2026-00135."],
+      'tox-evidence': ['已计数的结局，以及这项实验看不见的东西 (tox.evidence)', "该工具按剂量组分析已计数的临床前结局，包括发生率、与同期对照的精确比较，以及研究能够检出的最少病例数。 RUO. CAPS-2026-00143."],
+      'clinical-design': ['连续型结局的样本量 (clinical.design.continuous)', "该工具使用精确非中心 t 分布，计算连续结局双臂优效研究的样本量，报告实际效能、脱落校正和敏感性分析。 RUO. CAPS-2026-00144."],
+      'clinical-design-binary': ['二分类结局的样本量 (clinical.design.binary)', "该工具根据明确声明的公式，计算二分类结局双臂优效研究的样本量，采用整数算术，并由 DesignCore 确认最小 n。 RUO. CAPS-2026-00145."],
+      'mechanism-chain': ['逐环节拆解机制主张', "该工具按环节和实验系统评估机制论断，追踪最弱环节，区分必要性与充分性，并分别评估环路方向和增强证据。 RUO. CAPS-2026-00132."],
+      'compound-standardize': ["化学结构身份与规范化", "该工具按照声明的 RDKit 和 InChI 规则规范化化学结构，包括盐、电荷、互变异构体和立体化学，返回标准结构、InChIKey 和精确质量。 RUO. CAPS-2026-00094."],
+      'he-costeffect': ['竞争策略的成本效果', "马尔可夫队列模型按声明的周期、贴现和半周期校正比较策略成本与效果，排除被支配策略并报告增量结果和 ICER。 RUO. CAPS-2026-00097."],
+      'trial-estimand': ['已声明估计目标下的治疗效应（trial.estimand）', "该工具根据声明的 ICH E9(R1) 估计目标评估治疗效果，包括人群、变量、伴发事件策略、汇总指标和相关性阈值。 RUO. CAPS-2026-00102."],
+      'pkpd-exposure-response': ['\u5728\u5df2\u58f0\u660e\u7684\u5206\u5c42\u754c\u9650\u4e4b\u4e0b\u7684\u66b4\u9732\u4e0e\u7ed3\u5c40\uff08pkpd.exposure_response\uff09', "该工具按预设分层分析声明的暴露指标与二分类结局的关系，记录单位、边界来源及边界值处理规则。 RUO. CAPS-2026-00105."],
+      'pk-bioequivalence': ['平均生物等效性（pk.bioequivalence）', "该工具使用声明的对数线性模型评估平均生物等效性，计算几何均值比和 90% 置信区间，并与接受范围比较。 RUO. CAPS-2026-00099."],
+      'pk-nca': ['非房室药代动力学分析', "非房室分析根据浓度–时间数据计算 AUC、终末相、半衰期及相关参数。单位、BLQ 和终末窗口规则预先声明。 RUO. CAPS-2026-00093."],
+      'target-evidence': ['药物靶点证据矩阵', "该工具检查靶点–疾病对的人工证据矩阵，包括标识符、来源完整性以及 PubMed、RNA-seq 和功能富集结果的数据契约。 RUO. CAPS-2026-00133."],
+      'diagnostic-accuracy': ['诊断试验准确性 Meta 分析', "该工具使用双变量模型合并同一诊断试验研究的 2×2 表，报告合并敏感度和特异度或 HSROC、预测区间、似然比和 DOR。 RUO. CAPS-2026-00080."],
+      'km-reconstruct': ['基于 Kaplan–Meier 曲线的伪个体数据 (km.reconstruct)', "该工具使用 Guyot 方法，根据数字化 Kaplan–Meier 曲线和风险表重建伪个体数据，并与已发表曲线、中位数、事件数和 HR 核对。 RUO. CAPS-2026-00083."],
+      'taxa-screen': ["物种筛查与混合信号", "该工具使用 Kraken2 和固定的 PlusPFP-8 数据库分类 FASTQ 或 FASTA，报告预期物种、其他支持物种、人源读长、未分类比例和混合信号。 RUO. CAPS-2026-00053."],
+      'longreads-qc': ["长读长质量控制", "该工具比较 chopper 过滤前后的长读长，包括读长与碱基数量、长度、N50 和标称质量，并由 NanoPlot 绘图。 RUO. CAPS-2026-00068."],
+      'assembly-audit': ["细菌基因组组装审计", "该工具评估细菌 FASTA 组装，包括碎片化程度、QUAST 指标、CheckM2 完整度和模型污染估计；提供读长时还评估其对组装的支持。 RUO. CAPS-2026-00064."],
+      'functional-enrichment': ["功能富集分析：ORA 和 GSEA", "该工具对基因列表、排序表或 rnaseq.de 结果执行 ORA 和排序 GSEA，使用人和小鼠 MSigDB 或自定义基因集，报告 FDR、交集和前导基因。 RUO. CAPS-2026-00062."],
+      'rnaseq-de': ["DESeq2 差异表达分析", "该工具在审核设计和比较后，对基因计数或 tximport 数据执行 DESeq2 Wald 分析，报告 log2FC、置信区间、p 值、BH FDR 和标准化诊断。 RUO. CAPS-2026-00061."],
+      'sequence-align': ["多序列比对与等位基因比较", "该工具使用 MAFFT 比对 DNA 和蛋白，对 CDS 采用蛋白比对与反向翻译，报告替换、插入缺失、参考坐标和成对距离。 RUO. CAPS-2026-00059."],
+      'sequence-search': ["序列搜索与基因座提取", "该工具使用 BLASTN/TBLASTN 在 DNA 组装中搜索核酸或蛋白查询，报告一致性、覆盖度和方向，并按坐标或 GFF3 标识符提取带侧翼的基因座。 RUO. CAPS-2026-00058."],
+      'refcheck': ["RefCheck：目录与参考一致性", "RefCheck 将明确的目录断言与参考数据比较，包括标记、基因组碱基、蛋白残基和发布文件完整性，并为每项检查返回严格结论及不匹配或缺失原因。 RUO. CAPS-2026-00108."],
+      'mapping-coverage': ["比对与覆盖度评估", "该工具将 FASTQ 比对到指定 FASTA，或检查已有 BAM/CRAM，计算参考序列和目标区域的覆盖深度与广度，并保存 BAM、表格和报告。 RUO. CAPS-2026-00052."],
+      'instrument-emulators': ["液相色谱与质谱模拟器", "两个模拟器再现液相色谱和质谱工作流程，包括方案、检查、人工批准、运行和日志。梯度与流速改变分离，ESI 模式改变计算谱图。 RUO. CAPS-2026-00089, CAPS-2026-00090."],
+      'tracing-specificity': ['多突触示踪的特异性（tracing.specificity）', '根据对照、时间、扩散和毒性评估示踪结果，分别报告解剖、突触级数和功能。RefCheck 核对参考序列，脑区与输入本体核对。仅供科研使用。CAPS-2026-00104。'],
+      'primers': ["引物设计与面板审计", "该工具使用 Primer3 设计引物，或在所提供基因组上审计现有面板，评估分离株覆盖度、3′ 端错配、非目标产物和热力学性质。 RUO. CAPS-2026-00051."],
       'hpv': ['人乳头瘤病毒 (HPV)', '高危型 HPV 基因分型、宿主基因组整合状态与甲基化分流,用于宫颈癌预防 — 从病因到预防的关键环节'],
       'gonorrhoeae': ['淋病 (淋病奈瑟菌)', '淋病奈瑟菌耐药性检测 — WHO 重点 AMR 病原体。云端按菌株分析:胶囊 CAPS-2026-00026。'],
       'meningitidis': ['脑膜炎奈瑟菌 (N. meningitidis)', '脑膜炎奈瑟菌现场血清分群与耐药标志物分析 — 暴发性脑膜炎,分秒必争。云端按菌株分析:胶囊 CAPS-2026-00026,不含血清群。'],
@@ -11527,10 +9627,10 @@
       'microbiome': ['肠道微生物组', '沿袭 HMP 与 MetaHIT:全长 16S 精确到种、复发性艰难梭菌感染 FMT 前后谱分析、ICU 耐药组 — 肠型与功能胜过属级清单'],
       'vaginal': ['阴道微生物组', '基于全长 16S 的 CST 分型与卷曲乳杆菌/惰性乳杆菌鉴别 — 早产与细菌性阴道病复发的预测指标'],
       'cmv': ['巨细胞病毒 (CMV)', '移植医学中的耐药基因分型:UL97(更昔洛韦)、UL54、UL56(莱特莫韦)— Sanger 测序无法发现的 5–20% 少数亚群'],
-      'hsv': ['单纯疱疹病毒 (HSV-1/HSV-2)', '脑炎 — 每小时都是神经元:脑脊液 mNGS 与免疫抑制患者的阿昔洛韦耐药 (UL23/UL30),数小时出结果'],
-      'ebv': ['EB 病毒 (EBV)', '"广东癌" — 血浆 EBV DNA 鼻咽癌筛查、株型分型 (del-LMP1) 与末端重复序列克隆性分析;PTLD'],
+      'hsv': ['单纯疱疹病毒 (HSV-1/HSV-2)', '脑炎 — 每小时都是神经元:mNGS FASTQ 数据分析与免疫抑制患者的阿昔洛韦耐药 (UL23/UL30),数小时出结果'],
+      'ebv': ['EB 病毒 (EBV)', '"广东癌" — 基于 EBV DNA 测序数据的鼻咽癌研究、株型分型 (del-LMP1) 与末端重复序列克隆性分析;PTLD'],
       'hhv6': ['HHV-6 与 iciHHV-6', '整合陷阱:约 1% 人群生殖系携带 HHV-6 — 病毒-端粒嵌合读段区分整合与再激活,避免不必要的更昔洛韦'],
-      'hiv':  ['HIV(艾滋病病毒)', 'HIV-1 耐药性与亚型鉴定。云端胶囊 CAPS-2026-00033(ONT)与 CAPS-2026-00034(Sanger)。'],
+      'hiv':  ['HIV-1 耐药性', '替代国外生物信息学服务。'],
       'identikit': ['DNA 法医画像', '从犯罪现场 DNA 预测外貌、祖源与年龄 — 基于纳米孔测序的法医 DNA 表型分型'],
       'phytophthora': ['疫霉与植物病原体', '植物病原体及杀菌剂抗性的宏基因组鉴定 — 致病疫霉、镰刀菌、灰葡萄孢等。就在田间。'],
       'phytophthora-infestans': ['晚疫病(致病疫霉)', 'CesA3 G1105S/V/A 与 RPA190 Y382F 面板 — AMD64 胶囊 CAPS-2026-00043,active 且 cloud-amd64 verified,Jetson ARM64 待构建'],
@@ -11568,7 +9668,7 @@
     'Certificate of state registration of computer software No.&nbsp;2026680748.<br>' +
     'The project was started at <a href="/mfti">MIPT</a> and is continued within the PhD programme at <a href="https://rsmu.ru" target="_blank" rel="noopener">Pirogov RNIMU</a>.<br>' +
     'Licensing and validation in progress. Current status — RUO. For research use only. Not for use in diagnostic procedures.<br>' +
-    'The project is a participant of the <a href="https://sociocenter.info/1000stratups" target="_blank" rel="noopener">Top-1000 University Startups</a>.';
+    'The project is a participant of the <a href="https://sociocenter.info/1000stratups" target="_blank" rel="noopener">Top-1000 University Startups</a> (<a href="/assets/pdf/rating.pdf" target="_blank" rel="noopener">ranking</a>) and the <a href="https://rsmu.ru/research/mcnt/proekty/budushchee-mediciny/akseleracionnaja-programma-budushchee-mediciny" target="_blank" rel="noopener">Future of Medicine Acceleration Programme</a> (<a href="/assets/pdf/sertif.pdf" target="_blank" rel="noopener">participant certificate</a>).';
 
   var CREDITS_ZH = '&copy;&nbsp;2026&nbsp;罗曼·戈尔边科 (Roman Gorbenko), OnSiteSeq<br>' +
     '用于管理容器化生物信息学分析流程的 AI 医疗科技平台。<br>' +
@@ -11576,7 +9676,24 @@
     '计算机软件国家登记证书 №&nbsp;2026680748。<br>' +
     '项目始于<a href="/mfti">莫斯科物理技术学院</a>,在<a href="https://rsmu.ru" target="_blank" rel="noopener">俄罗斯国立皮罗戈夫研究型医科大学</a>博士研究生院继续推进。<br>' +
     '许可与注册验证进行中。当前状态 — RUO。仅供科学研究使用,不可用于诊断。<br>' +
-    '项目入选<a href="https://sociocenter.info/1000stratups" target="_blank" rel="noopener">"千所大学生创业计划"百强</a>。';
+    '项目入选<a href="https://sociocenter.info/1000stratups" target="_blank" rel="noopener">"千所大学生创业计划"百强</a>（<a href="/assets/pdf/rating.pdf" target="_blank" rel="noopener">排名</a>），并参加<a href="https://rsmu.ru/research/mcnt/proekty/budushchee-mediciny/akseleracionnaja-programma-budushchee-mediciny" target="_blank" rel="noopener">“医学的未来”加速计划</a>（<a href="/assets/pdf/sertif.pdf" target="_blank" rel="noopener">参与证书</a>）。';
+
+  var CARD_DESC_LIMIT = 245;
+
+  function limitCardDescription(text) {
+    var value = (text || '').trim();
+    if (value.length <= CARD_DESC_LIMIT) return value;
+    var part = value.slice(0, CARD_DESC_LIMIT - 1);
+    var boundary = part.lastIndexOf(' ');
+    if (boundary >= CARD_DESC_LIMIT - 41) part = part.slice(0, boundary);
+    return part.replace(/\s+$/, '') + '…';
+  }
+
+  function limitHomeCardDescriptions() {
+    document.querySelectorAll('.hcard p.body[data-full-desc]').forEach(function (body) {
+      body.textContent = limitCardDescription(body.getAttribute('data-full-desc'));
+    });
+  }
 
   function applyHomeLang(lang) {
     var H = lang === 'zh'
@@ -11619,7 +9736,7 @@
       var header = li.querySelector('.header');
       if (header) header.textContent = info[0];
       var body = li.querySelector('p.body') || li.querySelector('p');
-      if (body) body.textContent = info[1];
+      if (body) body.textContent = limitCardDescription(info[1]);
     });
 
     /* Footer entries */
@@ -11708,6 +9825,7 @@
       btn.title = titles[l] || titles.ru;
       btn.onclick = toggle;
     }
+    if (window.location.pathname === '/' || window.location.pathname === '') limitHomeCardDescriptions();
     if (l === 'en' || l === 'zh') applyLang(l);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

@@ -47,7 +47,7 @@
   <meta name="theme-color" content="#ffffff">
   <!-- Favicon -->
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=1797457900" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797616456" />
   
     <script type="text/javascript">
   /* Тема: localStorage может быть недоступен (запрет данных сайта) и бросает
@@ -144,244 +144,24 @@ window.addEventListener('load', function() {
 
 <div id="i18n-content">
 <div class="product-header" style="text-align: center; margin-bottom: 2rem;">
-  <img src="/assets/images/logo/icon_tox_evidence.svg" alt="Четыре столбика заболеваемости по дозам; поперёк них пунктирная линия порога обнаружения, до которой верхний столбик не достаёт; над ним светлая заливка — то, что осталось бы незамеченным; сверху пустая перечёркнутая рамка — сводная оценка безопасности, которой здесь нет" style="max-height: 120px; margin-bottom: 1rem;" />
+  <img src="/assets/images/logo/icon_tox_evidence.svg" alt="Подсчитанные исходы и то, чего опыт не увидел бы" style="max-height: 120px; margin-bottom: 1rem;" />
   <h1>Подсчитанные исходы и то, чего опыт не увидел бы</h1>
-  <p style="font-size: 1.2em; color: #555;">«Не различается» — утверждение о плане опыта, а не о веществе</p>
+  <p style="font-size: 1.2em; opacity: .75;">Назначение и главное ограничение инструмента</p>
 </div>
 
 <hr />
 
-<h2 id="-зачем-это-нужно">🧭 Зачем это нужно</h2>
+<h2 id="что-делает-инструмент">Что делает инструмент</h2>
 
-<p>«Различий с контролем не выявлено» звучит как результат о веществе. На деле это утверждение <strong>о размере групп и о фоне</strong>: при одном фоне опыт назвал бы разницей пять случаев, при другом — сорок, а при третьем не назвал бы <strong>ничего</strong>, включая «заболели все». Поэтому капсула не умеет печатать молчание критерия отдельно: вердикт и <strong>порог обнаружения</strong> лежат в одной строке.</p>
+<p>Инструмент анализирует подсчитанные исходы доклинического исследования по дозовым группам: частоту находки, точное сравнение с одновременным контролем и минимальное число случаев, которое опыт мог бы выявить.</p>
 
-<p>Вот что это значит на настоящем исследовании. NTP TR 578 — экстракт гинкго билоба, двухлетнее исследование с зондом (NIH Publication No. 13-5920), самцы крыс F344/N, дозы 0, 100, 300 и 1000 мг/кг в сутки.</p>
+<p>Дисбаланс выживания показывается отдельно. Общий вывод о безопасности, вреде или переносе на человека не формируется (RUO).</p>
 
-<table>
-  <thead>
-    <tr>
-      <th style="text-align: left">Находка</th>
-      <th style="text-align: left">Подсчёты по дозам</th>
-      <th style="text-align: left">Ответ при объявленных 5 %</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="text-align: left">Аденома фолликулярных клеток щитовидной железы</td>
-      <td style="text-align: left">2/50 · 1/50 · 3/49 · <strong>5/45</strong></td>
-      <td style="text-align: left">не отделяется, <code class="language-plaintext highlighter-rouge">p</code> = <strong>0,176405</strong></td>
-    </tr>
-    <tr>
-      <td style="text-align: left">Мононуклеарный лейкоз</td>
-      <td style="text-align: left">9/50 · 12/50 · <strong>22/50</strong> · <strong>21/50</strong></td>
-      <td style="text-align: left"><strong>сигнал</strong> на 300 и 1000 (<code class="language-plaintext highlighter-rouge">p</code> = 0,004445 и 0,007808)</td>
-    </tr>
-    <tr>
-      <td style="text-align: left">Аденома C-клеток щитовидной железы</td>
-      <td style="text-align: left">10/50 · 9/50 · 10/49 · <strong>1/45</strong></td>
-      <td style="text-align: left">снижение; <code class="language-plaintext highlighter-rouge">p</code> = 0,999522</td>
-    </tr>
-    <tr>
-      <td style="text-align: left">Фибросаркома подкожной ткани</td>
-      <td style="text-align: left">0/50 · 0/50 · 0/50 · <strong>3/50</strong></td>
-      <td style="text-align: left">не отделяется, <code class="language-plaintext highlighter-rouge">p</code> = 4/33 ≈ 0,121</td>
-    </tr>
-  </tbody>
-</table>
-
-<p>Главная строка — первая. Верхняя доза даёт <strong>точно</strong> 129 952 493 / 736 672 313 и от контроля не отделяется. Но при контроле 2 из 50 и группе в 45 животных критерий назвал бы разницу только <strong>с восьми случаев</strong>: заболеваемость <strong>до 15,6 %</strong> осталась бы незамеченной. Пять случаев из сорока пяти — это 11,1 %, то есть вдвое больше, чем в контроле, и всё равно ниже того, что этот опыт способен увидеть.</p>
-
-<p><strong>Сводной оценки безопасности капсула не выдаёт никогда.</strong> Поле <code class="language-plaintext highlighter-rouge">overall_safety_label</code> в отчёте всегда <code class="language-plaintext highlighter-rouge">null</code>, и рядом с ним напечатано, почему. Статусы прогона — <code class="language-plaintext highlighter-rouge">signals_present</code>, <code class="language-plaintext highlighter-rouge">no_signal_distinguished</code>, <code class="language-plaintext highlighter-rouge">nothing_this_study_could_see</code>; ни один не является словом о безопасности.</p>
-
-<hr />
-
-<h2 id="-контроль-решает-вердикт">🔁 Контроль решает вердикт</h2>
-
-<p>У той же находки отчёт NTP печатает в сноске <strong>исторический контроль</strong>: 6 из 299 в исследованиях с тем же растворителем. Подставить его вместо одновременного — и ответ меняется на противоположный:</p>
-
-<table>
-  <thead>
-    <tr>
-      <th style="text-align: left">Контроль</th>
-      <th style="text-align: left">Ответ на тех же пяти случаях</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="text-align: left">Одновременный, 2 из 50</td>
-      <td style="text-align: left">не отделяется при 5 % (<code class="language-plaintext highlighter-rouge">p</code> = 0,176)</td>
-    </tr>
-    <tr>
-      <td style="text-align: left">Исторический, 6 из 299</td>
-      <td style="text-align: left"><strong>сигнал даже при 1 %</strong> (<code class="language-plaintext highlighter-rouge">p</code> ≈ 0,0078)</td>
-    </tr>
-  </tbody>
-</table>
-
-<p>Исторический контроль собран на других животных, в другие годы и часто другой лабораторией. Капсула принимает его <strong>только как контекст</strong> и печатает рядом с ответом; объявление его контролем сравнения отвергается кодом 2. Этот прогон приложен к капсуле как <strong>намеренно неверный контроль</strong> — он не описан словами, а предъявлен.</p>
-
-<hr />
-
-<h2 id="-знаменатель-меняет-величину">➗ Знаменатель меняет величину</h2>
-
-<p>Тот же опыт, те же числители. Отчёт NTP печатает осмотренных на участке; Carcinogenic Potency Database для тех же исследований — всех животных группы:</p>
-
-<table>
-  <thead>
-    <tr>
-      <th style="text-align: left">Знаменатель</th>
-      <th style="text-align: left">Верхняя доза</th>
-      <th style="text-align: left"><code class="language-plaintext highlighter-rouge">p</code></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">examined_at_site</code></td>
-      <td style="text-align: left">5 из 45</td>
-      <td style="text-align: left">0,176405</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">animals_in_group</code></td>
-      <td style="text-align: left">5 из 50</td>
-      <td style="text-align: left"><strong>0,218016</strong></td>
-    </tr>
-  </tbody>
-</table>
-
-<p>Обе базы уважаемы, числа настоящие в обеих, а величина получается разная. Поэтому знаменатель <strong>объявляется</strong>, а не подразумевается; документ без него отвергается.</p>
-
-<hr />
-
-<h2 id="-чего-опыт-не-увидел-бы">👁 Чего опыт не увидел бы</h2>
-
-<p>Порог обнаружения зависит от фона сильнее, чем от размера группы:</p>
-
-<table>
-  <thead>
-    <tr>
-      <th style="text-align: left">Фон в контроле</th>
-      <th style="text-align: left">Животных в группе</th>
-      <th style="text-align: left">Разницу назвали бы с</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="text-align: left">0 из 50</td>
-      <td style="text-align: left">50</td>
-      <td style="text-align: left">5 случаев</td>
-    </tr>
-    <tr>
-      <td style="text-align: left">2 из 50</td>
-      <td style="text-align: left">45</td>
-      <td style="text-align: left">8 случаев (до <strong>15,6 %</strong> незамеченными)</td>
-    </tr>
-    <tr>
-      <td style="text-align: left">31 из 50</td>
-      <td style="text-align: left">50</td>
-      <td style="text-align: left"><strong>40 случаев</strong> — четыре животных из пяти</td>
-    </tr>
-    <tr>
-      <td style="text-align: left">31 из 50</td>
-      <td style="text-align: left">10</td>
-      <td style="text-align: left"><strong>всех десяти</strong></td>
-    </tr>
-    <tr>
-      <td style="text-align: left">31 из 50</td>
-      <td style="text-align: left">6</td>
-      <td style="text-align: left"><strong>ни при каком исходе</strong></td>
-    </tr>
-  </tbody>
-</table>
-
-<p>Последняя строка — отдельный статус <code class="language-plaintext highlighter-rouge">nothing_this_study_could_see</code>. Отрицательный результат такого опыта говорит о плане опыта и ни о чём больше.</p>
-
-<p>Рядом печатается <strong>несоразмерность выживаемости</strong>, потому что поправки на смертность объявленное правило не делает: до планового забоя дожили 38 из 50 контрольных крыс против <strong>16 из 45</strong> на верхней дозе, у мышей — 34 из 50 против 21 из 50. Сравниваются не две одинаково наблюдавшиеся группы. Расхождение с собственными poly-3 самого NTP — следствие этого, а не ошибка одной из сторон, и его p-значения лежат в документе рядом с нашими.</p>
-
-<p>Там, где данные говорят, ответ не смягчается: у самцов мышей гепатобластома 3/50 — 28/50 — 36/50 — 38/50 даёт сигнал в каждой группе, что отвечает выводу NTP «clear evidence»; лейкоз у крыс на 300 и 1000 мг/кг совпадает с его poly-3 (P = 0,004 и 0,003).</p>
-
-<hr />
-
-<h2 id="-что-доказано">🧮 Что доказано</h2>
-
-<p>Доказанное ядро <strong>ToxCore</strong> на Lean 4 (v4.36.0, без mathlib, только <code class="language-plaintext highlighter-rouge">decide</code>, <code class="language-plaintext highlighter-rouge">native_decide</code> запрещён): <strong>36 теорем</strong>, <strong>9 вовсе без аксиом</strong>, ни одной с <code class="language-plaintext highlighter-rouge">Classical.choice</code>. Находки и группы опознаются <strong>номером, а не именем</strong>: строковое равенство в ядре языка тянет за собой принцип выбора, и вывод о подсчитанных животных на него опираться не должен.</p>
-
-<p><code class="language-plaintext highlighter-rouge">Nat.choose</code> в ядре Lean отсутствует, а наивная рекурсия в нём неподъёмна, поэтому биномиальные коэффициенты строятся по строкам треугольника Паскаля, а связь с учебником доказана отдельно: правило Паскаля, края строки, сумма строки и свёртка Вандермонда — через <code class="language-plaintext highlighter-rouge">decide</code>.</p>
-
-<p>Доказаны: точный односторонний критерий целыми; порог обнаружения как <strong>порог</strong>, а не как первое подошедшее число; монотонность <code class="language-plaintext highlighter-rouge">p</code>, без которой «наименьшее k» порогом называть нельзя; порядок ряда по дозам; ограниченность сверху дозы, при которой находка появляется; несоразмерность выживаемости; и то, что «никого не осмотрели» — не ноль, а «поражённых больше осмотренных» — не подсчёт.</p>
-
-<p>На каждом прогоне капсула считает ответ сама, отдаёт те же входы бинарнику из тех же определений и сравнивает <strong>числа, а не записи</strong>: ядро печатает <code class="language-plaintext highlighter-rouge">p</code> несокращённой парой целых, капсула — сокращённой дробью, и равенство пар здесь было бы равенством записи. Режима, пропускающего сверку, нет. Расхождение с ядром или невозможность его спросить останавливают прогон и не печатают <strong>ни одной</strong> величины.</p>
-
-<hr />
-
-<h2 id="-как-проверялась">🔬 Как проверялась</h2>
-
-<ul>
-  <li><strong>Эталон закреплён целиком:</strong> SHA-256 самого PDF отчёта (4 336 307 байт, 192 страницы) и выгрузки из него (396 строк), и <strong>каждая из 396 клеток сверена с долей, напечатанной самим NTP</strong>. Примеры выводятся из этой выгрузки заново при каждой приёмке и сверяются байт в байт: правка примера руками роняет сборку.</li>
-  <li><strong>Два расхождения нашлись в самом опубликованном отчёте</strong> и оставлены как напечатаны, а не сглажены: знаменатель препуциальной железы 30 там, где в группе 31 (объяснимо — осмотрено 49 из 50), и строка матки, печатающая 27 там, где все прочие участки той же группы печатают 37 (без объяснения). Ещё два отчёта NTP были извлечены, и их вывод <strong>отброшен целиком</strong>, а не подогнан.</li>
-  <li><strong>Приёмка идёт внутри образа, без сети:</strong> сверка SHA-256 всего контекста, запуск закреплённого ядра на случаях, решённых ядром Lean через <code class="language-plaintext highlighter-rouge">decide</code>, причём случай, решённый <strong>отрицательно</strong> (ровно четыре пятых выживаемости — ещё не несоразмерность), проверен возвращающимся отрицательным, а подменённый вердикт обязан быть пойман: бинарник, который всегда соглашается, приёмку не прошёл бы.</li>
-  <li><strong>62 контроля</strong> — 23 отказа входа, арифметические сокращения, каждое показано расходящимся с определением <strong>на настоящих числах этого исследования</strong>, пойманное лгущее ядро и сквозные прогоны, включая запуск платформой <strong>без единого аргумента-пути</strong>. И <strong>68 тестов</strong> без единого пропуска.</li>
-  <li><strong>Приёмка выложенного контекста репетируется дважды до сборки</strong> — один раз с чужим домашним каталогом, один раз с <code class="language-plaintext highlighter-rouge">PATH</code>, где есть только <code class="language-plaintext highlighter-rouge">python3</code> и <code class="language-plaintext highlighter-rouge">bash</code>: в образе нет <code class="language-plaintext highlighter-rouge">git</code>, и отсутствие инструмента не должно читаться как разрешение пропустить проверку.</li>
-  <li><strong>Собственная оговорка капсулы была исправлена тем, что нашла проверка:</strong> она выбирала группу с наибольшим <strong>числом</strong> в пороге, пока её не исправили на наибольшую незамеченную <strong>долю</strong> — пятнадцать из пятидесяти и пятнадцать из сорока не одна и та же доля.</li>
-  <li><strong>Готовый образ запускался дважды без сети:</strong> <code class="language-plaintext highlighter-rouge">summary.json</code> совпал побайтно. Приёмка отдельно покрывает молчащий опыт (код <strong>0</strong> со всеми величинами, потому что «ни один сигнал не отделился» — результат, а не сбой), три отказа кодом 2 и <strong>спрятанное ядро</strong> (код 3, <code class="language-plaintext highlighter-rouge">core_not_consulted</code>, ни одной величины рядом).</li>
-</ul>
-
-<hr />
-
-<h2 id="-доступность-продукта">📊 Доступность продукта</h2>
-
-<table>
-  <thead>
-    <tr>
-      <th style="text-align: left">Платформа</th>
-      <th style="text-align: left">Статус доступности</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="text-align: left"><strong>OnSiteSeq Cockpit Edge</strong></td>
-      <td style="text-align: left">🔴 Не предусмотрено</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>OnSiteSeq Cockpit Desktop</strong></td>
-      <td style="text-align: left">🔴 Не предусмотрено</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>OnSiteSeq Cockpit Cloud</strong></td>
-      <td style="text-align: left">🟢 <strong>Доступно</strong> — капсула <a href="https://caps.onsiteseq.io/CAPS-2026-00143">CAPS-2026-00143</a></td>
-    </tr>
-  </tbody>
-</table>
-
-<hr />
-
-<h2 id="️-чего-капсула-не-делает">⚖️ Чего капсула не делает</h2>
-
-<p><strong>Это не замена токсикологии по GLP, экспертной оценке и регуляторным исследованиям.</strong> Капсула ничего не измеряет — она пересчитывает уже подсчитанное под объявленным правилом.</p>
-
-<p>Не считает тренд по дозам: критерий попарный, и «ряд не падает» — наблюдение о порядке чисел, а не проверка дозовой зависимости. Не делает поправок на смертность и на множественность сравнений и не объявляет их: число сравнений напечатано, чтобы было видно, сколько раз брошена монета. Односторонний критерий снижение заболеваемости не ловит и не должен. Не знает, что означает найденное поражение: доброкачественное или злокачественное, обратимое или нет, связанное с веществом или фоновое — она считает животных, а не биологию. Не переводит дозу животного в экспозицию человека.</p>
-
-<p><strong>Предсказания моделей на вход не принимаются вовсе.</strong> Вход — только подсчитанные исходы опыта; ответ модели держится отдельной капсулой и в эту таблицу не смешивается.</p>
-
-<p>Происхождение капсула переписывает <strong>как объявленное</strong>: она получает подсчёты, а не документ исследования, и сверить хеши ей не с чем — в отчёте так и сказано, «объявлено, не проверено». <strong>Хеш связывает байты, а не истину</strong>: закреплённый PDF — это файл в том виде, в каком он выгружен 16 декабря 2026 года. На реальном токсикологическом досье, поданном пользователем, капсула не проверялась. Исследовательский инструмент (RUO), решения принимает специалист.</p>
-
-<hr />
-
-<h2 id="-ключевые-источники">🔬 Ключевые источники</h2>
-
-<ul>
-  <li>📄 <a href="https://ntp.niehs.nih.gov/sites/default/files/ntp/htdocs/lt_rpts/tr578_508.pdf">NTP TR 578 — Toxicology and Carcinogenesis Studies of Ginkgo biloba Extract (NIH Publication No. 13-5920)</a> — закреплённый эталон; государственная работа США</li>
-  <li>📄 <a href="https://ntp.niehs.nih.gov/">National Toxicology Program — программа, печатающая эти отчёты</a> — источник выводов по полу и виду, с которыми сверяется объявленное правило</li>
-  <li>📄 <a href="https://doi.org/10.2307/2531856">Bailer A. J., Portier C. J. Effects of treatment-induced mortality and tumor-induced mortality on tests for carcinogenicity. <em>Biometrics</em> 1988;44:417–431</a> — поправка poly-3, которой капсула НЕ делает и которую не объявляет</li>
-  <li>📄 <a href="https://doi.org/10.2307/2340521">Fisher R. A. On the interpretation of χ² from contingency tables. <em>J R Stat Soc</em> 1922;85:87–94</a> — точный критерий, посчитанный здесь целыми числами</li>
-  <li>📄 <a href="https://www.nlm.nih.gov/databases/download/cpdb.html">Carcinogenic Potency Database — та же пара исследований с ДРУГИМ знаменателем</a> — почему знаменатель объявляется, а не подразумевается</li>
-  <li>📄 <a href="/adme-profile/">OnSiteSeq adme.profile</a> — соседняя капсула: измеренная стабильность в микросомах</li>
-  <li>📄 <a href="https://lean-lang.org/">Lean 4 — язык и система доказательств, на которой записано ядро ToxCore</a></li>
-  <li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00143">Карточка капсулы в реестре OnSiteSeq Caps</a></li>
-</ul>
+<p>Карточка инструмента: <a href="https://caps.onsiteseq.io/CAPS-2026-00143">CAPS-2026-00143</a></p>
 
 </div>
-<script src="/assets/js/i18n.js?v=1797457900"></script>
-<script src="/assets/js/content-tables.js?v=1797457900"></script>
+<script src="/assets/js/i18n.js?v=1797616456"></script>
+<script src="/assets/js/content-tables.js?v=1797616456"></script>
 
         
           <button title="Toggle Theme" class="theme-toggle">
@@ -403,7 +183,7 @@ window.addEventListener('load', function() {
           Свидетельство о государственной регистрации программы для ЭВМ №&nbsp;2026680748.<br>
           Проект начат в <a href="/mfti">МФТИ</a>, продолжен в аспирантуре <a href="/rnimu/">РНИМУ им. Н.И. Пирогова</a>.<br>
           Получение разрешений и валидация в процессе. Текущий статус — RUO. Только для научных исследований. Не для диагностики.<br>
-          Проект — участник <a href="https://sociocenter.info/1000stratups" target="_blank" rel="noopener">топ-1000 университетских стартапов</a> и <a href="https://rsmu.ru/research/mcnt/proekty/budushchee-mediciny/akseleracionnaja-programma-budushchee-mediciny" target="_blank" rel="noopener">Акселерационной программы «Будущее медицины»</a>.
+          Проект — участник <a href="https://sociocenter.info/1000stratups" target="_blank" rel="noopener">топ-1000 университетских стартапов</a> (<a href="/assets/pdf/rating.pdf" target="_blank" rel="noopener">место в рейтинге</a>) и <a href="https://rsmu.ru/research/mcnt/proekty/budushchee-mediciny/akseleracionnaja-programma-budushchee-mediciny" target="_blank" rel="noopener">Акселерационной программы «Будущее медицины»</a> (<a href="/assets/pdf/sertif.pdf" target="_blank" rel="noopener">сертификат участника</a>).
         </div>
       </div>
     </main><script async defer src="https://sdk.soopr.co/soopr.js"></script></body>

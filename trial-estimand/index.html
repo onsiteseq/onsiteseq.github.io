@@ -47,7 +47,7 @@
   <meta name="theme-color" content="#ffffff">
   <!-- Favicon -->
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=1797457900" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797616456" />
   
     <script type="text/javascript">
   /* Тема: localStorage может быть недоступен (запрет данных сайта) и бросает
@@ -144,137 +144,24 @@ window.addEventListener('load', function() {
 
 <div id="i18n-content">
 <div class="product-header" style="text-align: center; margin-bottom: 2rem;">
-  <img src="/assets/images/logo/icon_trial_estimand.svg" alt="Один и тот же набор пациентов и две оценки по разные стороны пунктирного порога: верхняя зелёная справа от порога, нижняя красная слева" style="max-height: 120px; margin-bottom: 1rem;" />
+  <img src="/assets/images/logo/icon_trial_estimand.svg" alt="Эффект лечения под объявленным эстимандом" style="max-height: 120px; margin-bottom: 1rem;" />
   <h1>Эффект лечения под объявленным эстимандом</h1>
-  <p style="font-size: 1.2em; color: #555;">Те же 107 пациентов, то же сравнение, две стратегии для смерти — и противоположные вердикты</p>
+  <p style="font-size: 1.2em; opacity: .75;">Назначение и главное ограничение инструмента</p>
 </div>
 
 <hr />
 
-<h2 id="-зачем-это-нужно">🧭 Зачем это нужно</h2>
+<h2 id="что-делает-инструмент">Что делает инструмент</h2>
 
-<p>Эффект лечения — это <strong>не свойство данных</strong>. Это свойство данных <strong>вместе с пятью решениями</strong>: популяция, переменная, стратегия для каждого интеркуррентного события, сводная мера и порог клинической значимости. Смена любого из них даёт <strong>другую величину</strong>, а не лучшую оценку той же самой.</p>
+<p>Инструмент оценивает эффект лечения по объявленному ICH E9(R1) эстиманду: популяция, переменная, стратегии для сопутствующих событий, сводная мера и порог значимости.</p>
 
-<p>Вот что это значит на практике. Исследование стрептомицина при туберкулёзе лёгких, Совет по медицинским исследованиям, 1948 год — первое рандомизированное клиническое исследование. 107 пациентов, рентгенологическая оценка на шестом месяце. За полгода умерли 4 человека в группе стрептомицина и 14 в контрольной. Смерть — интеркуррентное событие: рентгенограммы на шестом месяце у умершего нет и не будет. Что с ними делать, данные не говорят; это решение, и оно меняет ответ:</p>
+<p>Все стратегии задаются до расчёта, альтернативные варианты показываются отдельно. Результат не является рекомендацией лечения (RUO).</p>
 
-<table>
-  <thead>
-    <tr>
-      <th style="text-align: left">Стратегия для смерти</th>
-      <th style="text-align: left">Разность долей</th>
-      <th style="text-align: left">Вывод при пороге в одну треть</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="text-align: left">Композитная — смерть считается неудачей</td>
-      <td style="text-align: left">1041/2860 = 0,363986</td>
-      <td style="text-align: left">🟢 <strong>порог достигнут</strong></td>
-    </tr>
-    <tr>
-      <td style="text-align: left">While-free — умершие убраны из знаменателя</td>
-      <td style="text-align: left">577/1938 = 0,297730</td>
-      <td style="text-align: left">🔴 порог не достигнут</td>
-    </tr>
-  </tbody>
-</table>
-
-<p>Шесть с половиной процентных пунктов на <strong>одних и тех же</strong> пациентах, одной и той же переменной и одном и том же пороге. По самому числу эти два анализа неотличимы: оба аккуратны, оба можно показать как результат.</p>
-
-<p>И есть вторая ловушка, глубже первой. Здесь исключение умерших <strong>занижает</strong> пользу — но это факт об <strong>этих</strong> данных, а не свойство стратегий. В доказанном ядре лежит теорема-свидетель: достаточно переставить события между руками, и исключение умерших начнёт пользу <strong>завышать</strong>. Поправки с фиксированным знаком не существует, поэтому единственный честный выход — печатать обе стратегии рядом. Читатель, которому сказали «порог достигнут», но не сказали, под какой стратегией, <strong>не узнал результат</strong>.</p>
-
-<hr />
-
-<h2 id="-как-работает-капсула">🧬 Как работает капсула</h2>
-
-<ul>
-  <li><strong>📥 На входе:</strong> один документ JSON — пять атрибутов эстиманда по ICH E9(R1) и построчные данные субъектов: идентификатор, рука, статус (завершил / интеркуррентное событие / исход не наблюдался), исход и имя события.</li>
-  <li><strong>Слой входа.</strong> Ничего не выводится из данных. Событие в данных без объявленной стратегии — отказ. Порог без умолчания: либо дробь двух целых, либо явный <code class="language-plaintext highlighter-rouge">null</code>; отсутствие ключа — отказ, потому что отсутствие порога <strong>объявляется</strong>, а не подразумевается. Десятичный порог отвергается: вся арифметика точна, а литерал не говорит, какое число имелось в виду. Неизвестный ключ отвергается как вероятная опечатка в нужном.</li>
-  <li><strong>Аналитический набор — не стратегия.</strong> <code class="language-plaintext highlighter-rouge">per_protocol</code>, <code class="language-plaintext highlighter-rouge">completers_only</code>, <code class="language-plaintext highlighter-rouge">observed_cases</code>, <code class="language-plaintext highlighter-rouge">LOCF</code>, <code class="language-plaintext highlighter-rouge">as_treated</code> отвергаются <strong>по имени</strong>: каждый говорит, что сделали с данными, а не какой эффект имелся в виду. Это не проверка строки, а теорема: <code class="language-plaintext highlighter-rouge">per_protocol</code> не принадлежит множеству стратегий ICH E9(R1).</li>
-  <li><strong>Событие и пропуск — разные вещи.</strong> Стратегии отвечают за интеркуррентные события, точка перелома — за пропущенные исходы. Документ, в котором одно оформлено как другое, отвергается, а не переосмысляется.</li>
-  <li><strong>Где исход не наблюдался, точечной оценки нет вовсе.</strong> Разрешить пропуск — это допущение, а не арифметика. Капсула печатает <strong>пару границ</strong> по всем разрешениям и <strong>точку перелома</strong>: сколько успехов среди не наблюдавшихся потребовалось бы, чтобы вывод держался, причём референсная рука всё время берётся наименее благоприятной. Вердикт появляется, только если обе границы лежат по одну сторону порога.</li>
-  <li><strong>📤 На выходе:</strong> <code class="language-plaintext highlighter-rouge">summary.json</code> для ИИ-агента (вердикт, объявленный эстиманд словами, доли и разность в несокращённом виде и в наименьших членах, альтернативная стратегия рядом, границы, точка перелома, блок сверки, флаги и одиннадцать ограничений) и отчёт HTML.</li>
-</ul>
-
-<p><strong>Профиль этой версии объявлен:</strong> бинарный исход, оценённый один раз на субъекта, сведённый к разности долей. Непрерывные исходы, повторные оценки, время до события, отношение рисков и отношение шансов отвергаются <strong>по имени</strong>, а не приближаются: доказанное ядро сравнивает разность долей и больше ничего, поэтому вердикт по отношению не проверялся бы ничем. Стратегии <code class="language-plaintext highlighter-rouge">hypothetical</code> и <code class="language-plaintext highlighter-rouge">principal_stratum</code> из ICH E9(R1) тоже отвергаются по имени как нереализованные — обе требуют допущения о том, что произошло бы, а капсула не делает ни одного.</p>
-
-<hr />
-
-<h2 id="-что-капсула-всегда-говорит-вслух">🧱 Что капсула всегда говорит вслух</h2>
-
-<ul>
-  <li><strong><code class="language-plaintext highlighter-rouge">not_settled_by_the_data</code> — это успешный прогон.</strong> Границы лежат по разные стороны порога, точечной оценки нет, и к ответу приложено то, чего не хватает: точка перелома. Платформа читает любой ненулевой код как сбой, поэтому такой исход возвращается кодом 0 — иначе самое полезное, что капсула может сказать, было бы скрыто.</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">STRATEGY_DECIDES_THE_VERDICT</code></strong> — альтернативная стратегия даёт противоположный вердикт. Именно этот флаг стоит на эталоне.</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">STRATEGIES_AGREE_ON_THE_VERDICT_NOT_ON_THE_ESTIMATE</code></strong> — вердикт устоял, а оценка нет: при другом пороге мог бы и не устоять.</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">CORE_CHECK_NARROWED_TO_THE_REPORTED_RATES</code></strong> — при <code class="language-plaintext highlighter-rouge">treatment_policy</code> или смешанном эстиманде доказанное ядро проверило напечатанные доли, разность и вердикт, но не отношение между стратегиями. Смешанные эстиманды ICH E9(R1) прямо допускает, и капсула их считает — но говорит, что именно при этом сверено.</li>
-  <li><strong>Точка перелома — не прогноз.</strong> Это наименьшее число успехов среди <strong>не наблюдавшихся</strong>, при котором вывод держится, а не утверждение о том, что с этими субъектами случилось.</li>
-</ul>
-
-<hr />
-
-<h2 id="-как-проверена">🔁 Как проверена</h2>
-
-<ul>
-  <li><strong>Доказательство.</strong> Пакет <code class="language-plaintext highlighter-rouge">estcore</code> на Lean 4 (без mathlib, <code class="language-plaintext highlighter-rouge">decide</code> вместо <code class="language-plaintext highlighter-rouge">native_decide</code>, аудит аксиом при сборке ограничен <code class="language-plaintext highlighter-rouge">propext</code> и <code class="language-plaintext highlighter-rouge">Quot.sound</code>, 25 теорем из 37 не зависят ни от одной аксиомы, ни одной <code class="language-plaintext highlighter-rouge">sorry</code>): сравнение долей инвариантно к масштабированию; композитная стратегия всегда не больше while-free при корректной руке; обе совпадают, когда события не случилось; вывод монотонен по числу благоприятных разрешений пропуска, откуда корректность точки перелома; знак расхождения между стратегиями <strong>не определён</strong> — и это теорема со свидетелем; «per protocol» не есть стратегия.</li>
-  <li><strong>Аудит аксиом поймал настоящую ошибку.</strong> Экземпляр <code class="language-plaintext highlighter-rouge">BEq String</code> затащил <code class="language-plaintext highlighter-rouge">Classical.choice</code> в шесть теорем о покрытии событий. Сборка падает, если аудит показывает что-то сверх <code class="language-plaintext highlighter-rouge">propext</code> и <code class="language-plaintext highlighter-rouge">Quot.sound</code>, — поэтому теорема, тихо подцепившая выбор, уехать не могла.</li>
-  <li><strong>Сверка без всякого допуска.</strong> Каждая напечатанная величина — отношение двух целых, и сверка с доказанным ядром идёт <strong>целое в целое</strong> по несокращённой паре, которую печатает само ядро. На 300 случайно порождённых исследованиях, которых ядро не видело, точная арифметика и доказанные бинари сошлись — и эта же случайная сверка нашла смысловую ошибку в самой сверке: верх лестницы точки перелома сравнивался с верхней границей, а это разные вопросы.</li>
-  <li><strong>Два внешних эталона, намеренно на разной высоте.</strong> Elmunzer и соавт. (NEJM 2012): независимый пересчёт из построчных данных воспроизводит опубликованные 27 из 295 против 52 из 307. Исследование стрептомицина 1948 года: пакет <code class="language-plaintext highlighter-rouge">medicaldata</code> реконструирует набор из опубликованной таблицы, поэтому воспроизведение таблицы было бы круговым — набор служит <strong>структурной</strong> демонстрацией переворота вердикта, а не независимой числовой валидацией.</li>
-  <li><strong>Пересчёт оправдал своё место немедленно.</strong> Он поймал, что объявленная переменная была сужена до одной рентгенологической категории вместо двух: обе стратегии давали тогда одно и то же число, и переворот вердикта исчезал.</li>
-  <li><strong>Намеренно неверные контроли.</strong> Восемнадцать: шесть положительных и выводимых руками, десять входов, каждый из которых обязан быть отвергнут по имени, и два подменённых ядра, обязанных дать код 3. Один контроль переписан по тому, что он нашёл: «прогон без доказанного ядра» молча шёл <strong>с</strong> ядром, потому что приёмочный скрипт экспортирует пути бинарников в окружение.</li>
-  <li><strong>Приёмка образа без сети:</strong> сверка SHA-256 всех 39 файлов контекста, семь случаев, установленных ядром Lean, оба эталона, 18 из 18 контролей, намеренно перевёрнутое ожидание (обязано дать ровно один FAIL) и 147 тестов <strong>без единого пропуска</strong>. Правило «без пропусков» поймало, что все семь тестов, опрашивающих настоящее ядро, пропускались внутри образа: они искали бинари только в соседнем Lean-пакете. Без этого правила образ уехал бы с ни разу не исполненной сверкой.</li>
-  <li><strong>Четыре сквозных прогона в облаке</strong> из закреплённого образа: переворот вердикта на тех же пациентах, <code class="language-plaintext highlighter-rouge">not_settled_by_the_data</code> с границами и точкой перелома, и отказ на <code class="language-plaintext highlighter-rouge">per_protocol</code> — кодом 2, с причиной в отчёте и <strong>без единой рассчитанной величины</strong>. Все восемь файлов результата <strong>побайтово совпали</strong> с локальным прогоном тех же документов на другой машине. Вход — опубликованные эталоны, поэтому это проверка упаковки и воспроизводимости, а не научная валидация.</li>
-</ul>
-
-<hr />
-
-<h2 id="-доступность-продукта">📊 Доступность продукта</h2>
-
-<table>
-  <thead>
-    <tr>
-      <th style="text-align: left">Платформа</th>
-      <th style="text-align: left">Статус доступности</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="text-align: left"><strong>OnSiteSeq Cockpit Edge</strong></td>
-      <td style="text-align: left">🔴 Не предусмотрено</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>OnSiteSeq Cockpit Desktop</strong></td>
-      <td style="text-align: left">🔴 Не предусмотрено</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>OnSiteSeq Cockpit Cloud</strong></td>
-      <td style="text-align: left">🟢 <strong>Доступно</strong> — капсула <a href="https://caps.onsiteseq.io/CAPS-2026-00102">CAPS-2026-00102</a></td>
-    </tr>
-  </tbody>
-</table>
-
-<hr />
-
-<h2 id="️-чего-капсула-не-делает">⚖️ Чего капсула не делает</h2>
-
-<p>Доказана <strong>арифметика</strong>, а не исследование: доли, их разность, сравнение с порогом и точка перелома. Что эстиманд выбран удачно, что субъекты рандомизированы, что исход измерен верно и что мощности хватило, <code class="language-plaintext highlighter-rouge">ESTCore</code> не говорит. Статистического вывода здесь <strong>нет</strong>: ни доверительного интервала, ни стандартной ошибки, ни критерия, — «порог достигнут» означает, что точечная разность двух долей достигает объявленного числа, и ничего не говорит о выборочной изменчивости и о статистической значимости. Порог клинической значимости приходит от вызывающего, и ничто здесь не проверяет, уместен ли он для этого состояния, компаратора и популяции. Стратегии <code class="language-plaintext highlighter-rouge">hypothetical</code> и <code class="language-plaintext highlighter-rouge">principal_stratum</code> не реализованы. Непрерывные и повторные исходы, время до события, отношение рисков и отношение шансов отвергаются по имени. На реальном исследовании, поданном пользователем, капсула не проверялась. Не регуляторная подача и не клиническая рекомендация. Исследовательский инструмент (RUO).</p>
-
-<hr />
-
-<h2 id="-ключевые-источники">🔬 Ключевые источники</h2>
-
-<ul>
-  <li>📄 <a href="https://database.ich.org/sites/default/files/E9-R1_Step4_Guideline_2019_1203.pdf">ICH E9(R1): дополнение об эстимандах и анализе чувствительности в клинических исследованиях</a> — пять атрибутов и пять стратегий обращения с интеркуррентными событиями</li>
-  <li>📄 <a href="https://doi.org/10.1136/bmj.2.4582.769">Medical Research Council. Streptomycin treatment of pulmonary tuberculosis. <em>BMJ</em> 1948;2(4582):769–782</a> — первое рандомизированное клиническое исследование; источник эталонной таблицы</li>
-  <li>📄 <a href="https://cran.r-project.org/package=medicaldata">Пакет medicaldata на CRAN</a> — наборы <code class="language-plaintext highlighter-rouge">strep_tb</code> и <code class="language-plaintext highlighter-rouge">indo_rct</code>, реконструированные из публикаций</li>
-  <li>📄 <a href="https://doi.org/10.1056/NEJMoa1111103">Elmunzer B. J. et al. A randomized trial of rectal indomethacin to prevent post-ERCP pancreatitis. <em>N Engl J Med</em> 2012;366:1414–1422</a> — второй эталон, воспроизведённый независимым пересчётом</li>
-  <li>📄 <a href="https://lean-lang.org/">Lean 4 — язык и система доказательств, на которой записано ядро ESTCore</a></li>
-  <li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00102">Карточка капсулы в реестре OnSiteSeq Caps</a></li>
-  <li>📄 <a href="/itc/">Непрямое сравнение лечений</a> — соседняя капсула, в которую этот результат входит дальше, но только вместе с эстимандом, под которым получен</li>
-</ul>
+<p>Карточка инструмента: <a href="https://caps.onsiteseq.io/CAPS-2026-00102">CAPS-2026-00102</a></p>
 
 </div>
-<script src="/assets/js/i18n.js?v=1797457900"></script>
-<script src="/assets/js/content-tables.js?v=1797457900"></script>
+<script src="/assets/js/i18n.js?v=1797616456"></script>
+<script src="/assets/js/content-tables.js?v=1797616456"></script>
 
         
           <button title="Toggle Theme" class="theme-toggle">
@@ -296,7 +183,7 @@ window.addEventListener('load', function() {
           Свидетельство о государственной регистрации программы для ЭВМ №&nbsp;2026680748.<br>
           Проект начат в <a href="/mfti">МФТИ</a>, продолжен в аспирантуре <a href="/rnimu/">РНИМУ им. Н.И. Пирогова</a>.<br>
           Получение разрешений и валидация в процессе. Текущий статус — RUO. Только для научных исследований. Не для диагностики.<br>
-          Проект — участник <a href="https://sociocenter.info/1000stratups" target="_blank" rel="noopener">топ-1000 университетских стартапов</a> и <a href="https://rsmu.ru/research/mcnt/proekty/budushchee-mediciny/akseleracionnaja-programma-budushchee-mediciny" target="_blank" rel="noopener">Акселерационной программы «Будущее медицины»</a>.
+          Проект — участник <a href="https://sociocenter.info/1000stratups" target="_blank" rel="noopener">топ-1000 университетских стартапов</a> (<a href="/assets/pdf/rating.pdf" target="_blank" rel="noopener">место в рейтинге</a>) и <a href="https://rsmu.ru/research/mcnt/proekty/budushchee-mediciny/akseleracionnaja-programma-budushchee-mediciny" target="_blank" rel="noopener">Акселерационной программы «Будущее медицины»</a> (<a href="/assets/pdf/sertif.pdf" target="_blank" rel="noopener">сертификат участника</a>).
         </div>
       </div>
     </main><script async defer src="https://sdk.soopr.co/soopr.js"></script></body>

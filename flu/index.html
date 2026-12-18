@@ -49,7 +49,7 @@
   <meta name="theme-color" content="#ffffff">
   <!-- Favicon -->
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=1797457900" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797616456" />
   
     <script type="text/javascript">
   /* Тема: localStorage может быть недоступен (запрет данных сайта) и бросает
@@ -160,7 +160,7 @@ window.addEventListener('load', function() {
 <p>Наш пайплайн использует <strong>метагеномное нанопоровое секвенирование</strong> (mNGS): образец (мазок из носоглотки, БАЛ) секвенируется без предварительного знания о возбудителе — все вирусы выявляются одновременно. Для выявленного гриппа A/B дополнительно определяется субтип и профиль резистентности к противовирусным препаратам.</p>
 
 <ul>
-  <li><strong>📥 На входе:</strong> Сырые данные в формате <code class="language-plaintext highlighter-rouge">FASTQ</code> после High Accuracy basecalling (Dorado SUP, химия R10.4.1). Материал: мазок из носоглотки / назофарингеальный аспират / БАЛ.</li>
+  <li><strong>📥 На входе:</strong> Сырые данные в формате <code class="language-plaintext highlighter-rouge">FASTQ</code> после High Accuracy basecalling (Dorado SUP, химия R10.4.1).</li>
   <li><strong>📤 На выходе:</strong> Исследовательский HTML-отчёт (RUO) с идентифицированными патогенами, относительной представленностью и (для гриппа) профилем резистентности к противовирусным препаратам.</li>
 </ul>
 
@@ -366,7 +366,7 @@ window.addEventListener('load', function() {
 <ul>
   <li><strong>Обратная транскрипция</strong> — все целевые патогены панели РНК-вирусы; библиотека готовится через этап ОТ (например, Ligation Sequencing Kit с cDNA), что добавляет 1–2 часа к протоколу.</li>
   <li><strong>Adaptive sampling (Read Until)</strong> — отбраковка хозяйских ридов «на лету» повышает долю вирусных ридов в 3–10 раз; при типичной вирусной нагрузке (Ct &lt; 30) этого хватает для полных геномов гриппа (~13,5 т.п.н.) или RSV (~15 т.п.н.).</li>
-  <li><strong>Деплеция хозяина</strong> — сапониновая обработка образца до экстракции убирает 90–99% человеческого материала.</li>
+  <li><strong>Деплеция хозяина</strong> — сапониновая обработка образца до экстракции снижает долю человеческих прочтений в итоговых данных.</li>
   <li><strong>Порог чувствительности</strong> — надёжная детекция и субтипирование требуют доли вируса ≥ 0,1% ридов (примерно Ct ≤ 30–32); отрицательный результат не исключает инфекцию с низким титром.</li>
   <li><strong>Мультиплексирование</strong> — 2–4 образца со штрихкодами на одну Flongle снижают стоимость образца до нескольких тысяч рублей.</li>
 </ul>
@@ -470,8 +470,8 @@ window.addEventListener('load', function() {
 </ul>
 
 </div>
-<script src="/assets/js/i18n.js?v=1797457900"></script>
-<script src="/assets/js/content-tables.js?v=1797457900"></script>
+<script src="/assets/js/i18n.js?v=1797616456"></script>
+<script src="/assets/js/content-tables.js?v=1797616456"></script>
 
         
           <button title="Toggle Theme" class="theme-toggle">
@@ -493,7 +493,7 @@ window.addEventListener('load', function() {
           Свидетельство о государственной регистрации программы для ЭВМ №&nbsp;2026680748.<br>
           Проект начат в <a href="/mfti">МФТИ</a>, продолжен в аспирантуре <a href="/rnimu/">РНИМУ им. Н.И. Пирогова</a>.<br>
           Получение разрешений и валидация в процессе. Текущий статус — RUO. Только для научных исследований. Не для диагностики.<br>
-          Проект — участник <a href="https://sociocenter.info/1000stratups" target="_blank" rel="noopener">топ-1000 университетских стартапов</a> и <a href="https://rsmu.ru/research/mcnt/proekty/budushchee-mediciny/akseleracionnaja-programma-budushchee-mediciny" target="_blank" rel="noopener">Акселерационной программы «Будущее медицины»</a>.
+          Проект — участник <a href="https://sociocenter.info/1000stratups" target="_blank" rel="noopener">топ-1000 университетских стартапов</a> (<a href="/assets/pdf/rating.pdf" target="_blank" rel="noopener">место в рейтинге</a>) и <a href="https://rsmu.ru/research/mcnt/proekty/budushchee-mediciny/akseleracionnaja-programma-budushchee-mediciny" target="_blank" rel="noopener">Акселерационной программы «Будущее медицины»</a> (<a href="/assets/pdf/sertif.pdf" target="_blank" rel="noopener">сертификат участника</a>).
         </div>
       </div>
     </main><script async defer src="https://sdk.soopr.co/soopr.js"></script></body>

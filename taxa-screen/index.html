@@ -47,7 +47,7 @@
   <meta name="theme-color" content="#ffffff">
   <!-- Favicon -->
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=1797457900" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797616456" />
   
     <script type="text/javascript">
   /* Тема: localStorage может быть недоступен (запрет данных сайта) и бросает
@@ -143,68 +143,25 @@ window.addEventListener('load', function() {
 </div>
 
 <div id="i18n-content">
-<h1 id="видовой-скрининг-и-признаки-примеси">Видовой скрининг и признаки примеси</h1>
+<div class="product-header" style="text-align: center; margin-bottom: 2rem;">
+  <img src="/assets/images/logo/icon_cloud.svg" alt="Видовой скрининг и признаки примеси" style="max-height: 120px; margin-bottom: 1rem;" />
+  <h1>Видовой скрининг и признаки примеси</h1>
+  <p style="font-size: 1.2em; opacity: .75;">Предварительный состав по Kraken2 PlusPFP-8</p>
+</div>
 
-<p><strong>Это заявленный организм? Есть ли свидетельства других таксонов или материала хозяина, из-за которых нужно пересмотреть следующий анализ?</strong></p>
+<hr />
 
-<p>Служебная капсула <strong>taxa_screen</strong> выполняет предварительную классификацию прочтений или сборок по закреплённому снимку Kraken2 PlusPFP-8. Показывает ожидаемый таксон, другие поддержанные виды, материал человека и неклассифицированную долю. <strong>RUO, не диагностика.</strong></p>
+<h2 id="что-делает-инструмент">Что делает инструмент</h2>
 
-<h2 id="что-на-входе-и-выходе">Что на входе и выходе</h2>
+<p>Инструмент классифицирует FASTQ или FASTA с помощью Kraken2 по закреплённой базе PlusPFP-8. Показывает ожидаемый таксон, другие поддержанные виды, прочтения человека, неклассифицированную долю и признаки примеси.</p>
 
-<ul>
-  <li><strong>Вход:</strong> FASTQ SE/PE, включая длинные прочтения, либо несжатый DNA FASTA. <code class="language-plaintext highlighter-rouge">manifest.json</code> задаёт файлы, ожидаемый taxid, необязательного хозяина, роли контролей и пороги.</li>
-  <li><strong>Выход:</strong> исходные назначения Kraken2, таблицы таксонов, знаменатели classified/unclassified, <code class="language-plaintext highlighter-rouge">summary.json</code>, флаги, вопросы и HTML-отчёт.</li>
-  <li><strong>База:</strong> PlusPFP-8, снимок 2026-10-22; целостность проверена по MD5/SHA-256. В фактическом индексе представлены бактерии, археи, вирусы, грибы, растения и человек. Сокращение до 8 ГБ ограничивает чувствительность; не все виды представлены.</li>
-</ul>
+<p>Это предварительный скрининг с контролями и вопросами к данным. Доли прочтений не равны долям клеток. Только для научных исследований (RUO).</p>
 
-<h2 id="не-смешивать-разные-величины">Не смешивать разные величины</h2>
-
-<p><strong>Доля прочтений не равна доле клеток.</strong> Для парных FASTQ единица — пара/фрагмент, для одиночных — прочтение, для FASTA — последовательность/контиг. Неклассифицированные единицы входят в общий знаменатель. Родовая или LCA-классификация не выдаётся за определённый вид.</p>
-
-<p><strong>Не найдено в базе не означает отсутствие организма.</strong> Ожидаемый taxid без представленного сигнала в индексе даёт отказ «неоценимо». Сигнал человека не объявляется загрязнением при ожидаемом хозяине человек; нулевой сигнал не доказывает обезличивание.</p>
-
-<h2 id="решения-и-контроли">Решения и контроли</h2>
-
-<p>Оценка вида/примеси требует явно заданных <code class="language-plaintext highlighter-rouge">min_units</code> и <code class="language-plaintext highlighter-rouge">min_fraction</code>. Числа в инструкции иллюстративные, не универсальные клинические пороги. Параметр Kraken2 <code class="language-plaintext highlighter-rouge">confidence</code> не является вероятностью правильности идентификации.</p>
-
-<p>Провал или неоценимость обязательного контроля блокирует итоговые выводы по образцам. Это проверка заданных вычислительных критериев, не валидация лабораторного assay. Неожиданный таксон — вопрос для проверки материала, контролей и контекста, а не диагноз или доказательство источника загрязнения.</p>
-
-<h2 id="доступность">Доступность</h2>
-
-<table>
-  <thead>
-    <tr>
-      <th>Платформа</th>
-      <th>Статус</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>OnSiteSeq Cloud</strong></td>
-      <td><a href="https://caps.onsiteseq.io/CAPS-2026-00053">CAPS-2026-00053</a>, версия <strong>0.1.0</strong>, cloud-amd64 verified</td>
-    </tr>
-    <tr>
-      <td>Edge / Desktop</td>
-      <td>Отдельные сборки не опубликованы</td>
-    </tr>
-  </tbody>
-</table>
-
-<p><a href="https://caps.onsiteseq.io/CAPS-2026-00053">Полная инструкция и пример manifest.json</a> · <a href="https://cloud.onsiteseq.io/pipelines">Запустить в Cloud</a></p>
-
-<h2 id="что-проверено">Что проверено</h2>
-
-<p>В контейнере без сети прошли <strong>36 unit/integration-тестов без пропусков</strong>, проверка SHA-256 полного индекса и сценарий из 10 reference-derived входов: ожидаемый таксон, смесь, человек как хозяин, положительный/отрицательный контроль и неоценимый исторический taxid. Штатный прогон — <code class="language-plaintext highlighter-rouge">run_valid=true</code>; отдельная регрессия с <code class="language-plaintext highlighter-rouge">confidence=0.1</code> воспроизвела ожидаемый отказ контролей и блокировку sample.</p>
-
-<p>Фрагмент S. aureus в этом снимке дал только род Staphylococcus — капсула сохранила недостаточное видовое разрешение, не назвала вид и не объявила ложное несовпадение. Это вычислительные проверки после разбора первого неудачного полного прогона, <strong>не независимая оценка точности и не клиническая валидация</strong>: референсные фрагменты могли входить в базу.</p>
-
-<p>Стандартный <code class="language-plaintext highlighter-rouge">confidence=0.0</code> соответствует Kraken2 default. В этом сокращённом индексе сохранено около 2,76% хешей; ненулевой confidence требует отдельного обоснования, а его превышение этой доли вызывает предупреждение. Явный параметр пользователя не ослабляется автоматически. Нулевой порог не гарантирует специфичность.</p>
-
-<p>Капсула не удаляет прочтения, не оценивает жизнеспособность, клеточный состав или внутривидовую смесь и не приписывает клиническую значимость случайной находке. Для приборных ошибок и конкретных лабораторных протоколов требуется отдельная проверка.</p>
+<p>Карточка инструмента: <a href="https://caps.onsiteseq.io/CAPS-2026-00053">CAPS-2026-00053</a></p>
 
 </div>
-<script src="/assets/js/i18n.js?v=1797457900"></script>
-<script src="/assets/js/content-tables.js?v=1797457900"></script>
+<script src="/assets/js/i18n.js?v=1797616456"></script>
+<script src="/assets/js/content-tables.js?v=1797616456"></script>
 
         
           <button title="Toggle Theme" class="theme-toggle">
@@ -226,7 +183,7 @@ window.addEventListener('load', function() {
           Свидетельство о государственной регистрации программы для ЭВМ №&nbsp;2026680748.<br>
           Проект начат в <a href="/mfti">МФТИ</a>, продолжен в аспирантуре <a href="/rnimu/">РНИМУ им. Н.И. Пирогова</a>.<br>
           Получение разрешений и валидация в процессе. Текущий статус — RUO. Только для научных исследований. Не для диагностики.<br>
-          Проект — участник <a href="https://sociocenter.info/1000stratups" target="_blank" rel="noopener">топ-1000 университетских стартапов</a> и <a href="https://rsmu.ru/research/mcnt/proekty/budushchee-mediciny/akseleracionnaja-programma-budushchee-mediciny" target="_blank" rel="noopener">Акселерационной программы «Будущее медицины»</a>.
+          Проект — участник <a href="https://sociocenter.info/1000stratups" target="_blank" rel="noopener">топ-1000 университетских стартапов</a> (<a href="/assets/pdf/rating.pdf" target="_blank" rel="noopener">место в рейтинге</a>) и <a href="https://rsmu.ru/research/mcnt/proekty/budushchee-mediciny/akseleracionnaja-programma-budushchee-mediciny" target="_blank" rel="noopener">Акселерационной программы «Будущее медицины»</a> (<a href="/assets/pdf/sertif.pdf" target="_blank" rel="noopener">сертификат участника</a>).
         </div>
       </div>
     </main><script async defer src="https://sdk.soopr.co/soopr.js"></script></body>

@@ -47,7 +47,7 @@
   <meta name="theme-color" content="#ffffff">
   <!-- Favicon -->
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=1797457900" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797616456" />
   
     <script type="text/javascript">
   /* Тема: localStorage может быть недоступен (запрет данных сайта) и бросает
@@ -144,178 +144,24 @@ window.addEventListener('load', function() {
 
 <div id="i18n-content">
 <div class="product-header" style="text-align: center; margin-bottom: 2rem;">
-  <img src="/assets/images/logo/icon_target_structure.svg" alt="Цепь из пяти остатков и три ряда номеров под ней: полимерные 1-5, авторские -1, 0, 1, 3, 4 с пропущенной двойкой, референсные прочерк, 1, 2, 3, 4; два левых остатка полые — объявлены и не смоделированы" style="max-height: 120px; margin-bottom: 1rem;" />
+  <img src="/assets/images/logo/icon_target_structure.svg" alt="Заявленная позиция остатка против депонированной структуры" style="max-height: 120px; margin-bottom: 1rem;" />
   <h1>Заявленная позиция остатка против депонированной структуры</h1>
-  <p style="font-size: 1.2em; color: #555;">Те же атомы, другой объявленный референс — и расхождений становится десять вместо четырёх</p>
+  <p style="font-size: 1.2em; opacity: .75;">Назначение и главное ограничение инструмента</p>
 </div>
 
 <hr />
 
-<h2 id="-зачем-это-нужно">🧭 Зачем это нужно</h2>
+<h2 id="что-делает-инструмент">Что делает инструмент</h2>
 
-<p>«Мутация G12D в структуре 7RPZ» звучит как проверяемое утверждение. Но <strong>позиция остатка — не одно число</strong>. Депонированная запись PDB несёт их три сразу: номер в последовательности полимера, авторский номер, выбранный депонентами, и позицию в референсной последовательности, к которой они своё построение привязали. На настоящих записях эти три расходятся.</p>
+<p>Инструмент проверяет заявленный остаток в депонированной записи PDB с учётом цепи, референсной последовательности и изоформы. Различает нумерацию полимера, авторскую нумерацию и позицию в референсе.</p>
 
-<p>Вот две записи KRAS, в которых почти одна и та же конструкция описана несовместимо:</p>
+<p>Координаты, геометрия, функция и связывание не оцениваются. Результат относится только к заявленной позиции и записи (RUO).</p>
 
-<table>
-  <thead>
-    <tr>
-      <th style="text-align: left"> </th>
-      <th style="text-align: left">7RPZ (KRAS G12D + MRTX-1133)</th>
-      <th style="text-align: left">8AZV (KRAS + BI-2865)</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="text-align: left">Авторский номер 1</td>
-      <td style="text-align: left">треонин</td>
-      <td style="text-align: left">метионин</td>
-    </tr>
-    <tr>
-      <td style="text-align: left">Авторский номер 2</td>
-      <td style="text-align: left"><strong>не существует</strong>: за THR 1 идёт GLU 3</td>
-      <td style="text-align: left">треонин</td>
-    </tr>
-    <tr>
-      <td style="text-align: left">Объявленный референс</td>
-      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">P01116-2</code> (изоформа 2B)</td>
-      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">P01116</code> (каноническая 2A)</td>
-    </tr>
-    <tr>
-      <td style="text-align: left">Намеренные замены цистеинов</td>
-      <td style="text-align: left">названы <code class="language-plaintext highlighter-rouge">conflict</code></td>
-      <td style="text-align: left">C118S назван <code class="language-plaintext highlighter-rouge">engineered mutation</code></td>
-    </tr>
-    <tr>
-      <td style="text-align: left">Не смоделировано</td>
-      <td style="text-align: left">метка и начальный метионин</td>
-      <td style="text-align: left">два последних остатка</td>
-    </tr>
-  </tbody>
-</table>
-
-<p>Из этого следует неприятное. Позиция, пересчитанная «смещением», в 7RPZ попадёт <strong>не в тот остаток</strong>: дыра в авторской нумерации означает, что никакого одного смещения не существует — это теорема, а не наблюдение. А число расхождений с референсом оказывается свойством не структуры, а <strong>выбора изоформы</strong>:</p>
-
-<table>
-  <thead>
-    <tr>
-      <th style="text-align: left">Структура</th>
-      <th style="text-align: left">Против изоформы 2B (<code class="language-plaintext highlighter-rouge">P01116-2</code>)</th>
-      <th style="text-align: left">Против изоформы 2A (<code class="language-plaintext highlighter-rouge">P01116-1</code>, каноническая)</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="text-align: left">7RPZ (объявляет 2B)</td>
-      <td style="text-align: left"><strong>4</strong> расхождения</td>
-      <td style="text-align: left"><strong>10</strong> расхождений</td>
-    </tr>
-    <tr>
-      <td style="text-align: left">8AZV (объявляет 2A)</td>
-      <td style="text-align: left"><strong>1</strong> расхождение</td>
-      <td style="text-align: left"><strong>3</strong> расхождения</td>
-    </tr>
-  </tbody>
-</table>
-
-<p>Шесть лишних расхождений у 7RPZ не объявлял никто. Они появляются от одной смены референса, <strong>без единой изменённой координаты</strong>. И проверить это совпадением в «ключевой» позиции нельзя: изоформы 2A и 2B идентичны по позицию 150 включительно, поэтому согласие в позиции 12 не говорит ничего о том, тот ли референс взят.</p>
-
-<hr />
-
-<h2 id="-как-работает-капсула">🧬 Как работает капсула</h2>
-
-<ul>
-  <li><strong>📥 На входе:</strong> один документ JSON, файл структуры mmCIF и файл референса FASTA. Документ объявляет запись PDB и нить, акцессион референса <strong>вместе с суффиксом изоформы</strong>, SHA-256 обоих файлов и — для каждого заявления — <strong>в какой нумерации</strong> записана позиция. Не объявлено — отказ, а не догадка.</li>
-  <li><strong>Соответствие берётся у депонента, а не вычисляется.</strong> Капсула читает <code class="language-plaintext highlighter-rouge">_struct_ref</code>, <code class="language-plaintext highlighter-rouge">_struct_ref_seq</code>, <code class="language-plaintext highlighter-rouge">_struct_ref_seq_dif</code> и <code class="language-plaintext highlighter-rouge">_pdbx_poly_seq_scheme</code> и строит цепь только из них. Выравнивания здесь нет вовсе; строки, которые депозиция не отнесла ни к какой позиции референса, перечисляются отдельно, а не приписываются к ней по догадке.</li>
-  <li><strong>Четыре вердикта вместо двух.</strong> <code class="language-plaintext highlighter-rouge">SUPPORTED</code> — подтверждено депозицией и смоделировано. <code class="language-plaintext highlighter-rouge">CONTRADICTED</code> — депозиция говорит другое. <code class="language-plaintext highlighter-rouge">UNMODELLED</code> — остаток объявлен, а координат нет: ровно это верно для начального метионина 7RPZ. <code class="language-plaintext highlighter-rouge">UNCOVERED</code> — такой позиции в этой нумерации нет; «не проверено» и «остатка нет» обязаны быть разными ответами.</li>
-  <li><strong>Схема говорит, КАК записана позиция, а не чей остаток заявлен.</strong> В 7RPZ позиция 51 в авторской нумерации — <code class="language-plaintext highlighter-rouge">SUPPORTED</code>, она же в референсной — <code class="language-plaintext highlighter-rouge">CONTRADICTED</code>. Это одно и то же место: в конструкции серин, в референсе цистеин. Остаток референса печатается рядом отдельным столбцом, а не подменяет вердикт.</li>
-  <li><strong>Утверждения депонента о референсе проверяет доказанное ядро.</strong> Они уходят в закреплённый <a href="/refcheck/">RefCheck</a> 0.3.1 — и если спросить 8AZV против изоформы 2B, <strong>два утверждения самой записи не выполняются</strong>. Запись объявляет замены <code class="language-plaintext highlighter-rouge">R151G</code> и <code class="language-plaintext highlighter-rouge">E153D</code> инженерными, то есть утверждает, что в референсе в позициях 151 и 153 стоят <code class="language-plaintext highlighter-rouge">ARG</code> и <code class="language-plaintext highlighter-rouge">GLU</code>; в изоформе 2B там стоят ровно <code class="language-plaintext highlighter-rouge">GLY</code> и <code class="language-plaintext highlighter-rouge">ASP</code> — те самые остатки, что в конструкции. «Инженерная замена» здесь оказывается различием между изоформами 2A и 2B, а не изменением, внесённым в конструкцию, — и против 2A те же утверждения проходят. Капсула говорит это и <strong>не берётся решать, кто ошибся</strong>: прогон возвращает код 0, статус <code class="language-plaintext highlighter-rouge">needs_decision</code> и называет опровергнутые утверждения поимённо. Поймать такую подмену референса совпадением в позиции 12 нельзя — а собственные утверждения депонента о позициях за 150 её ловят.</li>
-  <li><strong>📤 На выходе:</strong> <code class="language-plaintext highlighter-rouge">summary.json</code> для ИИ-агента (вердикт каждого заявления, остаток депозиции и остаток референса рядом, список расхождений, строки без объявленного соответствия, блок сверки с доказанным ядром, флаги и ограничения) и самодостаточный отчёт HTML.</li>
-</ul>
-
-<hr />
-
-<h2 id="-что-капсула-всегда-говорит-вслух">🧱 Что капсула всегда говорит вслух</h2>
-
-<ul>
-  <li><strong><code class="language-plaintext highlighter-rouge">STRUCTURE_IS_NOT_FUNCTION</code></strong> стоит на <strong>каждом</strong> прогоне: координаты не читались вовсе, и ни одного утверждения о функции, связывании, кармане или геометрии здесь нет. Это проверяется тестом, а не обещается: ни один модуль капсулы не обращается к <code class="language-plaintext highlighter-rouge">_atom_site</code>.</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">AUTHOR_NUMBERING_NOT_ONE_OFFSET</code></strong> — авторская нумерация этой записи не задаётся одним смещением. Позиция, пересчитанная смещением, попала бы в другой остаток.</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">ACCESSION_STRING_DIFFERS_FROM_THE_DEPOSITION</code></strong> — вызывающий объявил один референс, депозиция объявляет другой. Капсула не разрешает акцессионы и не знает, какую изоформу обозначает акцессион без суффикса; она сравнивает строки и говорит об этом прямо.</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">REFCHECK_MISMATCH</code></strong> — утверждение депонента о референсе не выполняется против приложенной последовательности.</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">UNMODELLED_RESIDUES_PRESENT</code>, <code class="language-plaintext highlighter-rouge">UNALIGNED_RESIDUES_PRESENT</code></strong> — в записи есть объявленные остатки без координат и строки без объявленного соответствия референсу.</li>
-</ul>
-
-<hr />
-
-<h2 id="-что-именно-доказано">🔒 Что именно доказано</h2>
-
-<p>Вердикты, список расхождений и число строк без объявленного соответствия доказаны в Lean 4 — ядро <code class="language-plaintext highlighter-rouge">StructCore</code>, без mathlib, проверка ядром через <code class="language-plaintext highlighter-rouge">decide</code>. <strong>Все факты о настоящих депозициях зависят только от <code class="language-plaintext highlighter-rouge">propext</code></strong>: ради этого сравнение целых и проверка знака выписаны руками, потому что <code class="language-plaintext highlighter-rouge">BEq Int</code> из ядра языка тянет <code class="language-plaintext highlighter-rouge">Classical.choice</code>, и сборка падает, если он появится у факта. <code class="language-plaintext highlighter-rouge">native_decide</code> запрещён отдельной проверкой: он доверял бы компилятору вместо ядра.</p>
-
-<p>На каждом прогоне капсула считает ответ сама, спрашивает тот же ответ у бинарника, собранного из доказанных определений, и сравнивает <strong>элемент в элемент, без допуска</strong>. Расхождение с ядром или невозможность его спросить останавливают прогон и не печатают ни одной величины: отчёт, который не может ручаться за свой ответ, его не печатает.</p>
-
-<p>Четыре намеренно неверные реализации предъявлены расходящимися на настоящих записях — в том числе та, что пересчитывает позицию одним смещением, и та, что отвечает «да/нет» вместо четырёх вердиктов.</p>
-
-<hr />
-
-<h2 id="-как-проверялась">🔬 Как проверялась</h2>
-
-<ul>
-  <li><strong>Приёмка идёт внутри образа, без сети:</strong> сверка SHA-256 всего контекста, запуск доказанного бинаря и закреплённого RefCheck, сверка арифметики капсулы с ядром на 567 заявлениях по 60 невиданным документам со всеми четырьмя вердиктами, 22 контроля и 223 теста без единого пропуска. Готовый образ прогнан дважды с побайтово одинаковым <code class="language-plaintext highlighter-rouge">summary.json</code>.</li>
-  <li><strong>Контроли предъявляют отказы, а не обещают их:</strong> семь положительных случаев, десять отвергнутых входов (неверный хеш, приложена другая изоформа, нить не из этой записи, предсказанная модель, остаток <code class="language-plaintext highlighter-rouge">X</code>, код вставки при полимерной нумерации) и пять сломанных ядер, включая спрятанный RefCheck и ядро, которое опровергает наше собственное вычисленное заявление. Сам прогонщик контролей фальсифицирован: одно перевёрнутое ожидание даёт ровно один FAIL.</li>
-  <li><strong>Образ нашёл в себе настоящий дефект:</strong> на первой удалённой сборке приёмка внутри образа оказалась короче, чем в репозитории (два теста тихо пропускались, один падал из-за отсутствия <code class="language-plaintext highlighter-rouge">git</code>), — и сборка упала. Это и был смысл запускать приёмку изнутри.</li>
-  <li><strong>Четыре сквозных прогона в облаке</strong> выполнены отдельно от приёмки: 7RPZ против 2A — 10 расхождений, 7RPZ против 2B — 4, 8AZV против 2B — одно расхождение и <code class="language-plaintext highlighter-rouge">REFCHECK_MISMATCH</code>, а документ, в котором под объявленным акцессионом <code class="language-plaintext highlighter-rouge">P01116-2</code> приложена изоформа 2A, отвергнут по входу. Это проверка на настоящих записях PDB, но не научная валидация чьего-либо утверждения о мишени.</li>
-</ul>
-
-<hr />
-
-<h2 id="-доступность-продукта">📊 Доступность продукта</h2>
-
-<table>
-  <thead>
-    <tr>
-      <th style="text-align: left">Платформа</th>
-      <th style="text-align: left">Статус доступности</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="text-align: left"><strong>OnSiteSeq Cockpit Edge</strong></td>
-      <td style="text-align: left">🔴 Не предусмотрено</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>OnSiteSeq Cockpit Desktop</strong></td>
-      <td style="text-align: left">🔴 Не предусмотрено</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>OnSiteSeq Cockpit Cloud</strong></td>
-      <td style="text-align: left">🟢 <strong>Доступно</strong> — капсула <a href="https://caps.onsiteseq.io/CAPS-2026-00130">CAPS-2026-00130</a></td>
-    </tr>
-  </tbody>
-</table>
-
-<hr />
-
-<h2 id="️-чего-капсула-не-делает">⚖️ Чего капсула не делает</h2>
-
-<p>Это <strong>не</strong> утверждение о функции, связывании, кармане, геометрии или «лекарственности»: координаты не читаются. Соответствие позиций полимера позициям референса — <strong>запись депонента</strong>, а не результат выравнивания; где депозиция его не объявила, строки перечислены отдельно и ни к какой позиции не отнесены. Класс расхождения (<code class="language-plaintext highlighter-rouge">engineered mutation</code>, <code class="language-plaintext highlighter-rouge">conflict</code>, <code class="language-plaintext highlighter-rouge">expression tag</code>) — текст депонента: он записан и ни на один вывод не влияет. Капсула не разрешает акцессионы и не решает, какую изоформу имел в виду акцессион без суффикса. <strong>Хеш связывает байты, а не истину</strong>: архив PDB переиздаёт записи, UniProt меняет последовательности между выпусками. Предсказанные модели отвергаются по имени, как и нуклеиновые кислоты, сравнение нескольких записей, структурные варианты и остаток <code class="language-plaintext highlighter-rouge">X</code>. Там, где капсула находит утверждение депонента невыполненным, она говорит это и <strong>не берётся решать, кто ошибся</strong>. Исследовательский инструмент (RUO), решения принимает специалист.</p>
-
-<hr />
-
-<h2 id="-ключевые-источники">🔬 Ключевые источники</h2>
-
-<ul>
-  <li>📄 <a href="https://www.rcsb.org/structure/7RPZ">PDB 7RPZ — KRAS G12D в комплексе с MRTX-1133</a> — первая эталонная запись; данные PDB под CC0 1.0</li>
-  <li>📄 <a href="https://www.rcsb.org/structure/8AZV">PDB 8AZV — KRAS в комплексе с BI-2865</a> — вторая эталонная запись</li>
-  <li>📄 <a href="https://www.uniprot.org/uniprotkb/P01116/entry">UniProt P01116 (RASK_HUMAN)</a> — изоформы 2A и 2B, идентичные по позицию 150; данные UniProt под CC BY 4.0</li>
-  <li>📄 <a href="https://mmcif.wwpdb.org/dictionaries/mmcif_pdbx_v50.dic/Categories/struct_ref_seq_dif.html">Словарь PDBx/mmCIF: <code class="language-plaintext highlighter-rouge">struct_ref_seq_dif</code></a> — категория, в которой депонент сам называет остаток референса</li>
-  <li>📄 <a href="/refcheck/">RefCheck — доказанное ядро сверки с референсом</a> — инструмент, которому уходят последовательностные утверждения</li>
-  <li>📄 <a href="https://lean-lang.org/">Lean 4 — язык и система доказательств, на которой записано ядро StructCore</a></li>
-  <li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00130">Карточка капсулы в реестре OnSiteSeq Caps</a></li>
-</ul>
+<p>Карточка инструмента: <a href="https://caps.onsiteseq.io/CAPS-2026-00130">CAPS-2026-00130</a></p>
 
 </div>
-<script src="/assets/js/i18n.js?v=1797457900"></script>
-<script src="/assets/js/content-tables.js?v=1797457900"></script>
+<script src="/assets/js/i18n.js?v=1797616456"></script>
+<script src="/assets/js/content-tables.js?v=1797616456"></script>
 
         
           <button title="Toggle Theme" class="theme-toggle">
@@ -337,7 +183,7 @@ window.addEventListener('load', function() {
           Свидетельство о государственной регистрации программы для ЭВМ №&nbsp;2026680748.<br>
           Проект начат в <a href="/mfti">МФТИ</a>, продолжен в аспирантуре <a href="/rnimu/">РНИМУ им. Н.И. Пирогова</a>.<br>
           Получение разрешений и валидация в процессе. Текущий статус — RUO. Только для научных исследований. Не для диагностики.<br>
-          Проект — участник <a href="https://sociocenter.info/1000stratups" target="_blank" rel="noopener">топ-1000 университетских стартапов</a> и <a href="https://rsmu.ru/research/mcnt/proekty/budushchee-mediciny/akseleracionnaja-programma-budushchee-mediciny" target="_blank" rel="noopener">Акселерационной программы «Будущее медицины»</a>.
+          Проект — участник <a href="https://sociocenter.info/1000stratups" target="_blank" rel="noopener">топ-1000 университетских стартапов</a> (<a href="/assets/pdf/rating.pdf" target="_blank" rel="noopener">место в рейтинге</a>) и <a href="https://rsmu.ru/research/mcnt/proekty/budushchee-mediciny/akseleracionnaja-programma-budushchee-mediciny" target="_blank" rel="noopener">Акселерационной программы «Будущее медицины»</a> (<a href="/assets/pdf/sertif.pdf" target="_blank" rel="noopener">сертификат участника</a>).
         </div>
       </div>
     </main><script async defer src="https://sdk.soopr.co/soopr.js"></script></body>

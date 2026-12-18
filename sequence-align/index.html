@@ -47,7 +47,7 @@
   <meta name="theme-color" content="#ffffff">
   <!-- Favicon -->
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=1797457900" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797616456" />
   
     <script type="text/javascript">
   /* Тема: localStorage может быть недоступен (запрет данных сайта) и бросает
@@ -143,68 +143,25 @@ window.addEventListener('load', function() {
 </div>
 
 <div id="i18n-content">
-<h1 id="множественное-выравнивание-и-сравнение-аллелей">Множественное выравнивание и сравнение аллелей</h1>
+<div class="product-header" style="text-align: center; margin-bottom: 2rem;">
+  <img src="/assets/images/logo/icon_cloud.svg" alt="Множественное выравнивание и сравнение аллелей" style="max-height: 120px; margin-bottom: 1rem;" />
+  <h1>Множественное выравнивание и сравнение аллелей</h1>
+  <p style="font-size: 1.2em; opacity: .75;">MAFFT для ДНК, белков и CDS</p>
+</div>
 
-<p><strong>«Чем отличаются эти последовательности и где находится различие относительно выбранного эталона?»</strong></p>
+<hr />
 
-<p>Служебная капсула <strong>sequence.align 0.1.0</strong> выравнивает гомологичные DNA/protein последовательности с MAFFT. Для CDS есть отдельный режим: выравнивание белков и точный обратный перенос в исходные кодоны. <strong>Эталон не равен дикому типу; различие само по себе не доказывает функцию или устойчивость. RUO.</strong></p>
+<h2 id="что-делает-инструмент">Что делает инструмент</h2>
 
-<h2 id="вход-и-результат">Вход и результат</h2>
+<p>Инструмент выравнивает ДНК и белки с помощью MAFFT, а для CDS выполняет белковое выравнивание с обратной трансляцией. Возвращает замены, инделы, карту координат эталона и попарные расстояния.</p>
 
-<ul>
-  <li><strong>Вход:</strong> несжатый FASTA без gaps, <code class="language-plaintext highlighter-rouge">manifest.json</code>, точный <code class="language-plaintext highlighter-rouge">reference_id</code>. Последовательности должны быть гомологичны и одинаково ориентированы; капсула не выбирает паралоги и не разворачивает их автоматически.</li>
-  <li><strong>Выход:</strong> multiple alignment FASTA, таблицы замен/инделов, карта каждой колонки к координатам эталона и каждого образца, попарные расстояния, sequence flags, JSON и HTML.</li>
-  <li><strong>Режимы:</strong> DNA, protein, CDS. Для CDS обязательны <code class="language-plaintext highlighter-rouge">genetic_code</code> 1/4/11 и <code class="language-plaintext highlighter-rouge">alignment_method=protein_backtranslation</code>.</li>
-</ul>
+<p>Эталон не считается диким типом. Различие последовательностей не доказывает функцию или устойчивость. Только для научных исследований (RUO).</p>
 
-<h2 id="нумерация-без-подмены">Нумерация без подмены</h2>
-
-<p>Колонки MSA и позиции остатков — <strong>1-based</strong>. Reference-gap колонка имеет <code class="language-plaintext highlighter-rouge">reference_position=null</code> и соседние anchors; вставка не сдвигает нумерацию эталона. Интервалы событий включительны. Инделы описаны по данному MSA, не как left-normalized VCF/HGVS; в повторах возможно эквивалентное размещение.</p>
-
-<p>Неоднозначные N/IUPAC/X не превращаются в подтверждённые замены. Terminal gaps и extensions выделяются отдельно: это возможная неполнота или отличие длины, <strong>не автоматически доказанная делеция</strong>. Выбранная reference sequence не объявляется диким типом или функционально нормальной.</p>
-
-<h2 id="cds--не-обычное-выравнивание-нуклеотидов">CDS — не обычное выравнивание нуклеотидов</h2>
-
-<p>Каждая последовательность должна начинаться с первой позиции кодона в ориентации 5′→3′. При длине не кратной трём, внутреннем stop или отсутствии sense-кодона кодонное выравнивание <strong>всего набора останавливается</strong>, с флагами и вопросом. Ни подрезания, ни исправления рамки нет. Кратность трём не исключает компенсирующий сдвиг рамки.</p>
-
-<p>Белки выравниваются MAFFT, затем каждый остаток заменяется исходным кодоном, gap — <code class="language-plaintext highlighter-rouge">---</code>. Код 4 учитывает TGA=Trp; коды 1/11 — TGA=Stop. Неоднозначный кодон становится X. Terminal stop сохраняется в отдельном финальном кодонном слоте, не оптимизируемом MAFFT; отсутствие stop не доказывает неполноту. Сплайсинг и выбор рамки не выполняются.</p>
-
-<h2 id="расстояния-с-явным-знаменателем">Расстояния с явным знаменателем</h2>
-
-<p><strong>p-distance = число несовпадений / число сравнимых позиций</strong>. Сравнимы только конкретные non-gap символы обеих сторон. Отдельно выдаются excluded ambiguity, gap-vs-residue, terminal gaps и both-gaps. Если сравнимых позиций нет, результат <strong>null, не ноль</strong>. CDS выдаёт nt- и aa-расстояния отдельно. Это не эволюционно скорректированная дистанция и не дерево.</p>
-
-<h2 id="доступность">Доступность</h2>
-
-<table>
-  <thead>
-    <tr>
-      <th>Платформа</th>
-      <th>Статус</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>OnSiteSeq Cloud</strong></td>
-      <td><a href="https://caps.onsiteseq.io/CAPS-2026-00059">CAPS-2026-00059</a>, версия <strong>0.1.0</strong>, cloud-amd64 verified</td>
-    </tr>
-    <tr>
-      <td>Edge / отдельная Desktop-сборка</td>
-      <td>Не опубликованы</td>
-    </tr>
-  </tbody>
-</table>
-
-<p><a href="https://caps.onsiteseq.io/CAPS-2026-00059">Полная инструкция и manifest.json</a> · <a href="https://cloud.onsiteseq.io/pipelines">Запустить в Cloud</a></p>
-
-<h2 id="что-проверено-и-где-границы">Что проверено и где границы</h2>
-
-<p><strong>48 обязательных тестов с настоящим MAFFT и четыре CLI-сценария прошли в конечном контейнере без сети.</strong> DNA/protein/CDS и CDS-refusal запускались по два раза: стабильные JSON/TSV/FASTA/HTML совпали побайтово. Независимые hand-made alignments проверяют нумерацию, вставки/делеции и знаменатели; все 64 кодона проверены для таблиц 1/4/11.</p>
-
-<p>Это вычислительные синтетические проверки, <strong>не клиническая валидация и не доказательство гомологии, функции или устойчивости</strong>. MAFFT эвристичен, паралоги/повторы требуют отдельного разбора. Пределы: 2–100 последовательностей, каждая до 20 000 символов, суммарно до 200 000; timeout MAFFT — один час. Автоматические AMR-выводы, ортология, подбор ориентации и филогенетическое дерево не выполняются.</p>
+<p>Карточка инструмента: <a href="https://caps.onsiteseq.io/CAPS-2026-00059">CAPS-2026-00059</a></p>
 
 </div>
-<script src="/assets/js/i18n.js?v=1797457900"></script>
-<script src="/assets/js/content-tables.js?v=1797457900"></script>
+<script src="/assets/js/i18n.js?v=1797616456"></script>
+<script src="/assets/js/content-tables.js?v=1797616456"></script>
 
         
           <button title="Toggle Theme" class="theme-toggle">
@@ -226,7 +183,7 @@ window.addEventListener('load', function() {
           Свидетельство о государственной регистрации программы для ЭВМ №&nbsp;2026680748.<br>
           Проект начат в <a href="/mfti">МФТИ</a>, продолжен в аспирантуре <a href="/rnimu/">РНИМУ им. Н.И. Пирогова</a>.<br>
           Получение разрешений и валидация в процессе. Текущий статус — RUO. Только для научных исследований. Не для диагностики.<br>
-          Проект — участник <a href="https://sociocenter.info/1000stratups" target="_blank" rel="noopener">топ-1000 университетских стартапов</a> и <a href="https://rsmu.ru/research/mcnt/proekty/budushchee-mediciny/akseleracionnaja-programma-budushchee-mediciny" target="_blank" rel="noopener">Акселерационной программы «Будущее медицины»</a>.
+          Проект — участник <a href="https://sociocenter.info/1000stratups" target="_blank" rel="noopener">топ-1000 университетских стартапов</a> (<a href="/assets/pdf/rating.pdf" target="_blank" rel="noopener">место в рейтинге</a>) и <a href="https://rsmu.ru/research/mcnt/proekty/budushchee-mediciny/akseleracionnaja-programma-budushchee-mediciny" target="_blank" rel="noopener">Акселерационной программы «Будущее медицины»</a> (<a href="/assets/pdf/sertif.pdf" target="_blank" rel="noopener">сертификат участника</a>).
         </div>
       </div>
     </main><script async defer src="https://sdk.soopr.co/soopr.js"></script></body>

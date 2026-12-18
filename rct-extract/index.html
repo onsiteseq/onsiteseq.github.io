@@ -47,7 +47,7 @@
   <meta name="theme-color" content="#ffffff">
   <!-- Favicon -->
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=1797457900" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797616456" />
   
     <script type="text/javascript">
   /* Тема: localStorage может быть недоступен (запрет данных сайта) и бросает
@@ -143,75 +143,25 @@ window.addEventListener('load', function() {
 </div>
 
 <div id="i18n-content">
-<h1 id="rctextract--проверяемая-экстракция-результатов-рки">rct.extract — проверяемая экстракция результатов РКИ</h1>
+<div class="product-header" style="text-align: center; margin-bottom: 2rem;">
+  <img src="/assets/images/logo/icon_itc.svg" alt="Проверяемая экстракция результатов РКИ (rct.extract)" style="max-height: 120px; margin-bottom: 1rem;" />
+  <h1>Проверяемая экстракция результатов РКИ (rct.extract)</h1>
+  <p style="font-size: 1.2em; opacity: .75;">Назначение и главное ограничение инструмента</p>
+</div>
 
-<p><strong>Как перенести числа из публикации в метаанализ без потери источника, скрытых расхождений исследователей
-и повторного учёта одной популяции?</strong></p>
+<hr />
 
-<p>Капсула <strong>rct.extract 0.1.0</strong> сравнивает независимую работу двух extractor-ов, проверяет значения и после
-человеческого консенсуса выпускает файлы для <a href="https://caps.onsiteseq.io/CAPS-2026-00076">ITC 0.3.0</a>
-и <code class="language-plaintext highlighter-rouge">result_map.csv</code> для связывания с <a href="https://caps.onsiteseq.io/CAPS-2026-00077">RoB 2</a>.</p>
+<h2 id="что-делает-инструмент">Что делает инструмент</h2>
 
-<p><strong>Капсула не извлекает данные из PDF автоматически.</strong> Она не проводит screening, не оценивает RoB/GRADE,
-не проверяет истинность цитат и не объединяет эффекты. В расчёт идут только подтверждённые человеком строки. RUO.</p>
+<p>Инструмент сравнивает независимую экстракцию результатов РКИ двумя исследователями, проверяет доверительные интервалы, HR, события, размеры групп и многорукие исследования. После человеческого консенсуса формируются файлы для ITC и result map.</p>
 
-<h2 id="что-проверяется">Что проверяется</h2>
+<p>PDF не разбираются автоматически. Скрининг, оценка RoB/GRADE и метаанализ не выполняются. Только для научных исследований (RUO).</p>
 
-<ul>
-  <li>источник, локатор, цитата либо обоснованный inference у каждой строки;</li>
-  <li>одинаковый набор результатов у двух extractor-ов и явный список различий;</li>
-  <li>HR/OR/RR/IRR/MD/RD/SMD на уровне сравнений, estimate и доверительный интервал;</li>
-  <li>бинарные группы events/n и непрерывные mean/SD/n;</li>
-  <li>центрирование estimate в CI с учётом log-шкалы и округления;</li>
-  <li>направление HR относительно медиан — без автоматического переворота;</li>
-  <li>полные пары многорукавых исследований и дубли trial/population;</li>
-  <li>медианы, ошибочно записанные как средние.</li>
-</ul>
-
-<p>Числа <code class="language-plaintext highlighter-rouge">0.70</code> и <code class="language-plaintext highlighter-rouge">0.7</code> считаются одинаковыми. Различия значений, групп, меры или источника требуют консенсуса.</p>
-
-<h2 id="check--consensus--itc">Check → consensus → ITC</h2>
-
-<p><code class="language-plaintext highlighter-rouge">check</code> выпускает таблицу расхождений и отчёт, но не итоговый экспорт. Человек передаёт полный <code class="language-plaintext highlighter-rouge">consensus.csv</code>
-с resolved_by/resolution.</p>
-
-<p><code class="language-plaintext highlighter-rouge">consensus</code> выпускает <code class="language-plaintext highlighter-rouge">studies.csv</code>, <code class="language-plaintext highlighter-rouge">study_characteristics.csv</code>, <code class="language-plaintext highlighter-rouge">data_dictionary.yaml</code>, <code class="language-plaintext highlighter-rouge">result_map.csv</code>
-и <code class="language-plaintext highlighter-rouge">extract_lock.json</code>. ITC дополнительно требует собственный analysis_plan и человеческое утверждение состава
-данных перед объединением. <code class="language-plaintext highlighter-rouge">result_map.csv</code> не заменяет оценки RoB 2.</p>
-
-<p>Lock обнаруживает изменения входов и экспортов. Это не цифровая подпись и не доказательство отсутствия
-пересмотра после синтеза.</p>
-
-<h2 id="проверка-и-доступность">Проверка и доступность</h2>
-
-<p><strong>12 тестов</strong>, повторы без сети, позитивные contrast/arm и multiarm случаи и отрицательные контроли.
-Опубликованные значения Souto Filho et al., Blood Cancer Journal 2025, Table 1: <strong>PFS 4/4 и OS 4/4</strong>
-прошли нормализацию без арифметических флагов. Это не независимая клиническая проверка экстракции.</p>
-
-<table>
-  <thead>
-    <tr>
-      <th>Платформа</th>
-      <th>Статус</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>OnSiteSeq Cloud</strong></td>
-      <td><a href="https://caps.onsiteseq.io/CAPS-2026-00078">CAPS-2026-00078</a>, версия <strong>0.1.0</strong>, cloud-amd64 verified</td>
-    </tr>
-    <tr>
-      <td>Edge / Desktop</td>
-      <td>Не опубликованы</td>
-    </tr>
-  </tbody>
-</table>
-
-<p><a href="https://cloud.onsiteseq.io/pipelines">Запустить в Cloud</a> · <a href="https://gitverse.ru/onsiteseq/onsiteseq_rct_extract">Исходный код и контракт</a></p>
+<p>Карточка инструмента: <a href="https://caps.onsiteseq.io/CAPS-2026-00078">CAPS-2026-00078</a></p>
 
 </div>
-<script src="/assets/js/i18n.js?v=1797457900"></script>
-<script src="/assets/js/content-tables.js?v=1797457900"></script>
+<script src="/assets/js/i18n.js?v=1797616456"></script>
+<script src="/assets/js/content-tables.js?v=1797616456"></script>
 
         
           <button title="Toggle Theme" class="theme-toggle">
@@ -233,7 +183,7 @@ window.addEventListener('load', function() {
           Свидетельство о государственной регистрации программы для ЭВМ №&nbsp;2026680748.<br>
           Проект начат в <a href="/mfti">МФТИ</a>, продолжен в аспирантуре <a href="/rnimu/">РНИМУ им. Н.И. Пирогова</a>.<br>
           Получение разрешений и валидация в процессе. Текущий статус — RUO. Только для научных исследований. Не для диагностики.<br>
-          Проект — участник <a href="https://sociocenter.info/1000stratups" target="_blank" rel="noopener">топ-1000 университетских стартапов</a> и <a href="https://rsmu.ru/research/mcnt/proekty/budushchee-mediciny/akseleracionnaja-programma-budushchee-mediciny" target="_blank" rel="noopener">Акселерационной программы «Будущее медицины»</a>.
+          Проект — участник <a href="https://sociocenter.info/1000stratups" target="_blank" rel="noopener">топ-1000 университетских стартапов</a> (<a href="/assets/pdf/rating.pdf" target="_blank" rel="noopener">место в рейтинге</a>) и <a href="https://rsmu.ru/research/mcnt/proekty/budushchee-mediciny/akseleracionnaja-programma-budushchee-mediciny" target="_blank" rel="noopener">Акселерационной программы «Будущее медицины»</a> (<a href="/assets/pdf/sertif.pdf" target="_blank" rel="noopener">сертификат участника</a>).
         </div>
       </div>
     </main><script async defer src="https://sdk.soopr.co/soopr.js"></script></body>

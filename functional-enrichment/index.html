@@ -47,7 +47,7 @@
   <meta name="theme-color" content="#ffffff">
   <!-- Favicon -->
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=1797457900" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797616456" />
   
     <script type="text/javascript">
   /* Тема: localStorage может быть недоступен (запрет данных сайта) и бросает
@@ -143,112 +143,25 @@ window.addEventListener('load', function() {
 </div>
 
 <div id="i18n-content">
-<h1 id="функциональное-обогащение--ora-и-gsea">Функциональное обогащение — ORA и GSEA</h1>
+<div class="product-header" style="text-align: center; margin-bottom: 2rem;">
+  <img src="/assets/images/logo/icon_cloud.svg" alt="Функциональное обогащение: ORA и GSEA" style="max-height: 120px; margin-bottom: 1rem;" />
+  <h1>Функциональное обогащение: ORA и GSEA</h1>
+  <p style="font-size: 1.2em; opacity: .75;">ORA и ранговый GSEA с явным фоном</p>
+</div>
 
-<p><strong>«Какие процессы согласованно изменяются, а не просто какие отдельные гены попали в таблицу?»</strong></p>
+<hr />
 
-<p>Служебная капсула <strong>functional.enrichment 0.1.0</strong> проверяет, связан ли список генов или их ранжирование с членством в закреплённых наборах: процессах GO, путях Reactome, наборах Hallmark. <strong>RUO: найденная ассоциация с набором — не доказанный механизм, не причинность и не активность пути.</strong></p>
+<h2 id="что-делает-инструмент">Что делает инструмент</h2>
 
-<h2 id="три-варианта-входа">Три варианта входа</h2>
+<p>Инструмент выполняет ORA и ранговый GSEA по спискам генов, ранжированной таблице или результату rnaseq.de. Используются MSigDB для человека и мыши или пользовательские наборы; возвращаются FDR, пересечения и ведущие гены.</p>
 
-<ul>
-  <li><strong>Списки генов + явный фон → ORA.</strong> Односторонний гипергеометрический тест. Фон задаётся файлом и обязан содержать весь запрос. Для RNA-seq это гены, которые реально могли быть выбраны, а не весь геном.</li>
-  <li><strong>Ранжированная таблица → GSEA.</strong> fgsea preranked по знаковой или неотрицательной оценке. Фон — сам ранжированный список, не меньше 500 генов.</li>
-  <li><strong>Результат <a href="/rnaseq-de/">rnaseq.de</a> → ORA и/или GSEA.</strong> Запросы <code class="language-plaintext highlighter-rouge">up</code>/<code class="language-plaintext highlighter-rouge">down</code> по объявленным порогам, фон — протестированные гены, ранг — статистика Вальда. Версии Ensembl отбрасываются явно и протоколируются.</li>
-</ul>
+<p>Организм, идентификаторы и фон проверяются до расчёта. Ассоциация с набором генов не доказывает механизм. Только для научных исследований (RUO).</p>
 
-<p>Все параметры задаются во входном manifest: организм, пространство идентификаторов, коллекции, минимальная доля распознанных ID, пороги и размеры наборов. Скрытых значений по умолчанию нет.</p>
-
-<h2 id="закреплённые-наборы">Закреплённые наборы</h2>
-
-<table>
-  <thead>
-    <tr>
-      <th>Организм</th>
-      <th>Коллекции MSigDB 2026.2</th>
-      <th>Идентификаторы</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Человек (9606)</td>
-      <td>Hallmark 50, GO:BP 6905, Reactome 1867</td>
-      <td>символы HGNC или Ensembl (GENCODE v50)</td>
-    </tr>
-    <tr>
-      <td>Мышь (10090)</td>
-      <td>Hallmark 50, GO:BP 7738, Reactome 1350</td>
-      <td>символы MGI или Ensembl (GENCODE vM39)</td>
-    </tr>
-  </tbody>
-</table>
-
-<p>MSigDB — CC BY 4.0; KEGG и BioCarta с дополнительными условиями не включены. Для других организмов, например бактерий, можно подать собственный пакет: GMT, паспорт (организм, версия, источник, лицензия) и полный список допустимых ID.</p>
-
-<h2 id="обязательные-стопы">Обязательные стопы</h2>
-
-<p>Капсула <strong>не выпускает таблицы обогащения</strong>, если:</p>
-
-<ul>
-  <li><strong>организм не подходит:</strong> нет пакета для этого вида, идентификаторы явно принадлежат другому виду или паспорт пакета указывает другой организм;</li>
-  <li><strong>идентификаторы массово потеряны:</strong> доля распознанных ID ниже объявленного порога, или ни один ген не входит в наборы;</li>
-  <li><strong>фон некорректен:</strong> запрос не входит в фон, фон вырожден, в данных есть дубли, ранги односторонние при знаковом режиме, список слишком короткий или анализ rnaseq.de не завершён.</li>
-</ul>
-
-<p>Регистр символов не складывается, виды не конвертируются: TP53 и Tp53 — вопрос ортологии, а не нормализации. ID, похожие на даты из таблиц (<code class="language-plaintext highlighter-rouge">1-Mar</code>), помечаются и не «чинятся» молча.</p>
-
-<h2 id="что-возвращается">Что возвращается</h2>
-
-<ul>
-  <li>ORA: размер пересечения, размер набора внутри фона, ожидаемое число, fold enrichment, p-value, BH FDR и гены пересечения.</li>
-  <li>GSEA: ES, NES, p-value, BH FDR, log2err и ведущие гены (leading edge).</li>
-  <li>Доля распознанных идентификаторов, статус каждого входного ID, фактический фон и фактическое ранжирование.</li>
-  <li>Версии и SHA-256 баз, версии R/fgsea, HTML-отчёт и JSON/TSV.</li>
-</ul>
-
-<p>BH считается отдельно для каждой коллекции и каждого запроса. Наборы перекрываются, поэтому несколько значимых наборов могут отражать одни и те же гены: смотрите ведущие гены.</p>
-
-<h2 id="доступность">Доступность</h2>
-
-<table>
-  <thead>
-    <tr>
-      <th>Платформа</th>
-      <th>Статус</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>OnSiteSeq Cloud</td>
-      <td><a href="https://caps.onsiteseq.io/CAPS-2026-00062">CAPS-2026-00062</a>, версия <strong>0.1.0</strong>, cloud-amd64 verified</td>
-    </tr>
-    <tr>
-      <td>Edge / отдельная Desktop-сборка</td>
-      <td>Не опубликованы</td>
-    </tr>
-  </tbody>
-</table>
-
-<p><a href="https://caps.onsiteseq.io/CAPS-2026-00062">Полная инструкция и формат входов</a> · <a href="https://cloud.onsiteseq.io/pipelines">Запустить в Cloud</a>.</p>
-
-<h2 id="проверки">Проверки</h2>
-
-<p>В конечном образе без сети прошли 50 обязательных тестов на настоящих phyper и fgsea и закреплённых пакетах:</p>
-
-<ul>
-  <li>точные p-value ORA сверены с независимым целочисленным оракулом;</li>
-  <li>посаженные наборы найдены и в ORA, и в GSEA, а случайные запросы не дают ложных находок;</li>
-  <li>смена знака рангов меняет знак NES;</li>
-  <li>проверен режим rnaseq.de с версионированными Ensembl ID;</li>
-  <li>все стопы срабатывают: организм, потеря ID, фон, ранги, статус DE, подмена пакета;</li>
-  <li>повторные запуски совпадают побайтово.</li>
-</ul>
-
-<p>Это <strong>вычислительная приёмка на синтетике с известной истиной, а не биологическая валидация</strong>. Значимое обогащение — статистическая ассоциация с членством в наборе, а не доказанный механизм. Перекрывающиеся наборы (например, гипоксия и гликолиз) могут оказаться значимыми за счёт общих генов.</p>
+<p>Карточка инструмента: <a href="https://caps.onsiteseq.io/CAPS-2026-00062">CAPS-2026-00062</a></p>
 
 </div>
-<script src="/assets/js/i18n.js?v=1797457900"></script>
-<script src="/assets/js/content-tables.js?v=1797457900"></script>
+<script src="/assets/js/i18n.js?v=1797616456"></script>
+<script src="/assets/js/content-tables.js?v=1797616456"></script>
 
         
           <button title="Toggle Theme" class="theme-toggle">
@@ -270,7 +183,7 @@ window.addEventListener('load', function() {
           Свидетельство о государственной регистрации программы для ЭВМ №&nbsp;2026680748.<br>
           Проект начат в <a href="/mfti">МФТИ</a>, продолжен в аспирантуре <a href="/rnimu/">РНИМУ им. Н.И. Пирогова</a>.<br>
           Получение разрешений и валидация в процессе. Текущий статус — RUO. Только для научных исследований. Не для диагностики.<br>
-          Проект — участник <a href="https://sociocenter.info/1000stratups" target="_blank" rel="noopener">топ-1000 университетских стартапов</a> и <a href="https://rsmu.ru/research/mcnt/proekty/budushchee-mediciny/akseleracionnaja-programma-budushchee-mediciny" target="_blank" rel="noopener">Акселерационной программы «Будущее медицины»</a>.
+          Проект — участник <a href="https://sociocenter.info/1000stratups" target="_blank" rel="noopener">топ-1000 университетских стартапов</a> (<a href="/assets/pdf/rating.pdf" target="_blank" rel="noopener">место в рейтинге</a>) и <a href="https://rsmu.ru/research/mcnt/proekty/budushchee-mediciny/akseleracionnaja-programma-budushchee-mediciny" target="_blank" rel="noopener">Акселерационной программы «Будущее медицины»</a> (<a href="/assets/pdf/sertif.pdf" target="_blank" rel="noopener">сертификат участника</a>).
         </div>
       </div>
     </main><script async defer src="https://sdk.soopr.co/soopr.js"></script></body>

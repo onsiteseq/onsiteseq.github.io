@@ -47,7 +47,7 @@
   <meta name="theme-color" content="#ffffff">
   <!-- Favicon -->
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=1797457900" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797616456" />
   
     <script type="text/javascript">
   /* Тема: localStorage может быть недоступен (запрет данных сайта) и бросает
@@ -144,200 +144,24 @@ window.addEventListener('load', function() {
 
 <div id="i18n-content">
 <div class="product-header" style="text-align: center; margin-bottom: 2rem;">
-  <img src="/assets/images/logo/icon_adme_profile.svg" alt="Две кривые убыли исходного вещества, почти совпадающие: сплошная — инкубация с кофактором, пунктирная — тот же опыт без кофактора; справа внизу полые кружки, записи ниже предела количественного определения; под рисунком число 40,822" style="max-height: 120px; margin-bottom: 1rem;" />
+  <img src="/assets/images/logo/icon_adme_profile.svg" alt="Измеренная стабильность в печёночных микросомах" style="max-height: 120px; margin-bottom: 1rem;" />
   <h1>Измеренная стабильность в печёночных микросомах</h1>
-  <p style="font-size: 1.2em; color: #555;">Идеальная кривая, прекрасная подгонка — и вещество разрушается без фермента</p>
+  <p style="font-size: 1.2em; opacity: .75;">Назначение и главное ограничение инструмента</p>
 </div>
 
 <hr />
 
-<h2 id="-зачем-это-нужно">🧭 Зачем это нужно</h2>
+<h2 id="что-делает-инструмент">Что делает инструмент</h2>
 
-<p>«Период полуубыли 41 минута, R² 0,9999» звучит как измерение метаболической стабильности. На деле число <code class="language-plaintext highlighter-rouge">t1/2</code> само по себе не говорит, что произошло в пробирке. Три вещи решаются до того, как на кривую посмотрели, и ни одной из них в кривой нет:</p>
+<p>Инструмент оценивает метаболическую стабильность по убыли исходного вещества в печёночных микросомах. Для независимых прогонов строится log-линейная модель и рассчитываются период полуубыли и кажущийся CLint.</p>
 
-<ul>
-  <li><strong>какие точки вошли в регрессию.</strong> Это решение аналитика, и в опубликованных работах оно обычно не записано;</li>
-  <li><strong>разрушается ли вещество без фермента.</strong> Без контроля «та же инкубация без кофактора» убыль исходного вещества не доказывает метаболизма;</li>
-  <li><strong>что считать совпадением двух независимых повторов.</strong> Без объявленного порога два прогона «согласуются» всегда.</li>
-</ul>
+<p>Контроли и согласованность прогонов проверяются отдельно. Перенос в организм, на человека и идентификация метаболитов не выполняются (RUO).</p>
 
-<p>Вот что это значит на приложенном наборе. Два случая различаются <strong>только контролем без кофактора</strong> — больше ничем:</p>
-
-<table>
-  <thead>
-    <tr>
-      <th style="text-align: left">Величина</th>
-      <th style="text-align: right"><code class="language-plaintext highlighter-rouge">controlled</code></th>
-      <th style="text-align: right"><code class="language-plaintext highlighter-rouge">control_failure</code></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="text-align: left">Прогон R1</td>
-      <td style="text-align: right">43,297 мин (R² 0,99996)</td>
-      <td style="text-align: right">43,297 мин (R² 0,99996)</td>
-    </tr>
-    <tr>
-      <td style="text-align: left">Прогон R2</td>
-      <td style="text-align: right">38,489 мин (R² 0,99997)</td>
-      <td style="text-align: right">38,489 мин (R² 0,99997)</td>
-    </tr>
-    <tr>
-      <td style="text-align: left">Среднее геометрическое</td>
-      <td style="text-align: right"><strong>40,822 мин</strong></td>
-      <td style="text-align: right"><strong>40,822 мин</strong></td>
-    </tr>
-    <tr>
-      <td style="text-align: left">Кажущийся CLint</td>
-      <td style="text-align: right">0,03396 мл·мин⁻¹·мг⁻¹</td>
-      <td style="text-align: right">0,03396 мл·мин⁻¹·мг⁻¹</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>Изменение без кофактора</strong></td>
-      <td style="text-align: right"><strong>−1,78 %</strong></td>
-      <td style="text-align: right"><strong>−69,88 %</strong></td>
-    </tr>
-    <tr>
-      <td style="text-align: left">Вывод капсулы</td>
-      <td style="text-align: right">критерии выполнены</td>
-      <td style="text-align: right"><code class="language-plaintext highlighter-rouge">NON_ENZYMATIC_INSTABILITY</code>, <code class="language-plaintext highlighter-rouge">criteria_met</code> снят</td>
-    </tr>
-  </tbody>
-</table>
-
-<p>Кривая идеальна, подгонка превосходна, число то же самое — и во второй колонке оно <strong>ничего не говорит о метаболизме</strong>, потому что почти семьдесят процентов вещества уходит и без фермента. Капсула ставит флаг и снимает решение по критериям, а не печатает 40,822 мин как результат.</p>
-
-<p>Та же логика в остальных случаях набора: один прогон даёт правдоподобные 43,297 мин — и флаг <code class="language-plaintext highlighter-rouge">INSUFFICIENT_INDEPENDENT_RUNS</code>, потому что один прогон о воспроизводимости не говорит ничего; два прогона, разошедшиеся в 2,4 раза при объявленном пороге 2,0, дают <code class="language-plaintext highlighter-rouge">BETWEEN_RUN_DISCORDANCE</code>; а <code class="language-plaintext highlighter-rouge">t1/2</code> 8,4 минуты с <code class="language-plaintext highlighter-rouge">criteria_met=false</code> приходит <strong>кодом 0</strong> — невыполнение критериев есть результат разбора.</p>
-
-<hr />
-
-<h2 id="-внешний-ряд-расхождение-сохранено-а-не-исправлено">🧪 Внешний ряд: расхождение сохранено, а не исправлено</h2>
-
-<p>Единственные настоящие опубликованные данные в капсуле — числовые ряды таблицы 9 из Acker и соавт. (2013). Независимый пересчёт регрессии <strong>по всем опубликованным точкам</strong> даёт не то, что напечатано в статье:</p>
-
-<table>
-  <thead>
-    <tr>
-      <th style="text-align: left">Соединение</th>
-      <th style="text-align: right">По полному ряду</th>
-      <th style="text-align: right">Опубликовано</th>
-      <th style="text-align: right">R² полного ряда</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="text-align: left">DQP-64</td>
-      <td style="text-align: right">15,78 мин</td>
-      <td style="text-align: right">13 мин</td>
-      <td style="text-align: right">0,98765</td>
-    </tr>
-    <tr>
-      <td style="text-align: left">DQP-26</td>
-      <td style="text-align: right">310,65 мин</td>
-      <td style="text-align: right">&gt; 60 мин</td>
-      <td style="text-align: right"><strong>0,24905</strong></td>
-    </tr>
-    <tr>
-      <td style="text-align: left">DQP-68</td>
-      <td style="text-align: right">49,45 мин</td>
-      <td style="text-align: right">35 мин</td>
-      <td style="text-align: right">0,78377</td>
-    </tr>
-  </tbody>
-</table>
-
-<p>Это <strong>проверка неоднозначности</strong>, а не биологическая валидация. В статье нет реплик и не сказано, какие точки вошли в регрессию, — и именно поэтому числа расходятся. «Исправить» расхождение можно только выбором точек, то есть ровно тем решением, которое капсула требует объявлять заранее. А R² 0,249 у DQP-26 говорит, что однофазная модель этому ряду не отвечает вовсе.</p>
-
-<p>Расхождение оставлено в репозитории как есть.</p>
-
-<hr />
-
-<h2 id="-как-работает-капсула">🧬 Как работает капсула</h2>
-
-<ul>
-  <li><strong>📥 На входе:</strong> каталог с двумя файлами — <code class="language-plaintext highlighter-rouge">plan.json</code> по схеме <code class="language-plaintext highlighter-rouge">adme-profile-plan/1</code> и <code class="language-plaintext highlighter-rouge">measurements.csv</code> строго с колонками <code class="language-plaintext highlighter-rouge">compound_id,run_id,replicate,time,time_unit,value,value_unit,quantification,species,system,matrix,protocol_id,cofactor</code>. SHA-256 обоих сохраняется в результате.</li>
-  <li><strong>План утверждается ДО того, как результаты прочитаны.</strong> Без <code class="language-plaintext highlighter-rouge">approved=true</code> капсула отказывается читать измерения. Критерии — минимальный <code class="language-plaintext highlighter-rouge">t1/2</code>, максимальный CLint, минимальный R², максимальная кратность разброса между прогонами и допустимое изменение без кофактора — объявляются там же, а не подбираются по результату.</li>
-  <li><strong>Положительный контроль не может быть предметом решения.</strong> Соединение, стоящее и в <code class="language-plaintext highlighter-rouge">positive_controls</code>, и в <code class="language-plaintext highlighter-rouge">decision_compounds</code>, отвергается: контроль, который сам является предметом решения, ничего не контролирует.</li>
-  <li><strong>Предсказания вне капсулы.</strong> <code class="language-plaintext highlighter-rouge">measurement_kind</code> обязан быть <code class="language-plaintext highlighter-rouge">measured</code>; предсказанные значения отвергаются кодом 2 и не приводятся к измерениям «для сравнения».</li>
-  <li><strong>Единицы приводятся только внутри одной размерности.</strong> <code class="language-plaintext highlighter-rouge">min</code>/<code class="language-plaintext highlighter-rouge">h</code> → минуты, <code class="language-plaintext highlighter-rouge">nM</code>/<code class="language-plaintext highlighter-rouge">uM</code> или <code class="language-plaintext highlighter-rouge">ng/mL</code>/<code class="language-plaintext highlighter-rouge">ug/mL</code> → объявленная единица. Смешение массовых и молярных единиц в одном ряду — отказ: пересчёт между ними требует молекулярной массы, которой у капсулы нет.</li>
-  <li><strong>Пропуски остаются пропусками.</strong> <code class="language-plaintext highlighter-rouge">below_lloq</code>, <code class="language-plaintext highlighter-rouge">above_uloq</code> и <code class="language-plaintext highlighter-rouge">missing</code> попадают в <code class="language-plaintext highlighter-rouge">normalized.csv</code> с причиной исключения; числа вместо них не подставляются ни при каких условиях. В случае <code class="language-plaintext highlighter-rouge">censored</code> две такие записи сдвигают <code class="language-plaintext highlighter-rouge">t1/2</code> с 40,822 до 40,849 мин — и обе названы поимённо.</li>
-  <li><strong>Точки регрессии не выбираются.</strong> Берутся все времена, где есть <strong>минимум две</strong> измеренные реплики; нулевая точка обязательна, ненулевых нужно не меньше трёх. Остальное уходит в таблицу с причиной, а не из расчёта молча.</li>
-  <li><strong>📤 На выходе:</strong> <code class="language-plaintext highlighter-rouge">summary.json</code> (разбор каждого прогона, точки регрессии, <code class="language-plaintext highlighter-rouge">k</code>, <code class="language-plaintext highlighter-rouge">t1/2</code>, R², CLint, диапазоны, контроли без кофактора, решения по критериям, флаги, происхождение, версии и хеши), <code class="language-plaintext highlighter-rouge">normalized.csv</code> с исходными и нормализованными значениями рядом и самодостаточный отчёт <code class="language-plaintext highlighter-rouge">archive/adme-profile.html</code>.</li>
-</ul>
-
-<hr />
-
-<h2 id="-что-требует-решения-человека">🧱 Что требует решения человека</h2>
-
-<p>Одиннадцать флагов переводят прогон в статус <code class="language-plaintext highlighter-rouge">needs_decision</code> — и остаются <strong>кодом 0</strong>: <code class="language-plaintext highlighter-rouge">MISSING_TIME_ZERO</code>, <code class="language-plaintext highlighter-rouge">INSUFFICIENT_NONZERO_TIMEPOINTS</code>, <code class="language-plaintext highlighter-rouge">NON_DEPLETING_CURVE</code>, <code class="language-plaintext highlighter-rouge">LOW_LOG_LINEAR_R2</code>, <code class="language-plaintext highlighter-rouge">INSUFFICIENT_INDEPENDENT_RUNS</code>, <code class="language-plaintext highlighter-rouge">INCOMPATIBLE_TIME_GRID</code>, <code class="language-plaintext highlighter-rouge">BETWEEN_RUN_DISCORDANCE</code>, <code class="language-plaintext highlighter-rouge">MISSING_NO_COFACTOR_CONTROL</code>, <code class="language-plaintext highlighter-rouge">NON_ENZYMATIC_INSTABILITY</code>, <code class="language-plaintext highlighter-rouge">NO_COFACTOR_CONTROL_NOT_ESTIMABLE</code>, <code class="language-plaintext highlighter-rouge">POSITIVE_CONTROL_OUT_OF_RANGE</code>.</p>
-
-<p><strong>Невыполнение утверждённых критериев — тоже код 0.</strong> <code class="language-plaintext highlighter-rouge">criteria_met=false</code> есть результат разбора, а не сбой: прогон состоялся, и соединение не прошло то, что для него заранее утвердили.</p>
-
-<p>Плохая сходимость однофазной модели — находка, а не повод сменить модель или выбросить точку. Капсула не подбирает модель под данные.</p>
-
-<hr />
-
-<h2 id="-как-проверялась">🔬 Как проверялась</h2>
-
-<ul>
-  <li><strong>Независимый расчёт на base R</strong> (<code class="language-plaintext highlighter-rouge">tools/r_reference.R</code>) повторяет нормализацию nM → uM, регрессию и обе величины, <strong>не импортируя движок капсулы</strong>. Эталон закреплён в репозитории, поэтому самой приёмке R уже не нужен.</li>
-  <li><strong>Внешний replay</strong> числовых рядов Acker 2013 — и сохранённое расхождение с публикацией, описанное выше.</li>
-  <li><strong>30 тестов</strong> без единого пропуска, включая положительный и намеренно неверные контроли с кодом 2.</li>
-  <li><strong>Приёмка идёт внутри образа, без сети:</strong> все 30 тестов и оба эталона повторены там, пять научных гейтов и три отвергнутых входа прошли, два прогона <code class="language-plaintext highlighter-rouge">controlled</code> совпали <strong>побайтно</strong> по <code class="language-plaintext highlighter-rouge">summary.json</code>, <code class="language-plaintext highlighter-rouge">normalized.csv</code> и HTML, а запуск с монтированием платформы сохранил <code class="language-plaintext highlighter-rouge">_cockpit/</code> и <code class="language-plaintext highlighter-rouge">archive/</code>.</li>
-  <li><strong>Четыре сквозных прогона в облаке</strong> из закреплённого образа <code class="language-plaintext highlighter-rouge">caps-2026-00135</code>: <code class="language-plaintext highlighter-rouge">controlled</code> (<code class="language-plaintext highlighter-rouge">criteria_met=true</code>, 40,822469034763834 мин), <code class="language-plaintext highlighter-rouge">censored</code> (обе записи ниже предела сохранены), <code class="language-plaintext highlighter-rouge">threshold_failure</code> (<code class="language-plaintext highlighter-rouge">done</code>, <code class="language-plaintext highlighter-rouge">criteria_met=false</code>) и намеренно неверный <code class="language-plaintext highlighter-rouge">species_mismatch</code> (<strong>код 2</strong>, <code class="language-plaintext highlighter-rouge">invalid</code>). Все 11 файлов <code class="language-plaintext highlighter-rouge">summary</code>/<code class="language-plaintext highlighter-rouge">normalized</code>/HTML побайтово совпали с A4H.</li>
-  <li><strong>RefCheck неприменим</strong> и подменять его собственными проверками капсула не пытается: вход не содержит FASTA, GFF, GenBank, CDS, координат или последовательностных маркеров — сверять с референсом здесь нечего.</li>
-</ul>
-
-<hr />
-
-<h2 id="-доступность-продукта">📊 Доступность продукта</h2>
-
-<table>
-  <thead>
-    <tr>
-      <th style="text-align: left">Платформа</th>
-      <th style="text-align: left">Статус доступности</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="text-align: left"><strong>OnSiteSeq Cockpit Edge</strong></td>
-      <td style="text-align: left">🔴 Не предусмотрено</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>OnSiteSeq Cockpit Desktop</strong></td>
-      <td style="text-align: left">🔴 Не предусмотрено</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>OnSiteSeq Cockpit Cloud</strong></td>
-      <td style="text-align: left">🟢 <strong>Доступно</strong> — капсула <a href="https://caps.onsiteseq.io/CAPS-2026-00135">CAPS-2026-00135</a></td>
-    </tr>
-  </tbody>
-</table>
-
-<hr />
-
-<h2 id="️-чего-капсула-не-делает">⚖️ Чего капсула не делает</h2>
-
-<p><strong>Не предсказывает ADME</strong> и не сравнивает предсказание с измерением: предсказания отвергаются кодом 2. <strong>Не переносит результат между видами, системами, матрицами и протоколами и не экстраполирует на человека.</strong> Не поправляет на несвязанную фракцию, не масштабирует in vitro → in vivo, не идентифицирует метаболиты и не говорит о механизме. Не заявляет доверительного интервала: два независимых прогона объединяются средним геометрическим, и это сказано в самом поле результата. Не делает вывода о соединении: <code class="language-plaintext highlighter-rouge">criteria_met</code> — сравнение с тем, что утвердил человек, и ничего сверх.</p>
-
-<p>Положительный пакет приложенных примеров <strong>синтетический</strong>, и это сказано прямо в самом плане; единственный настоящий опубликованный ряд в капсуле — внешний, и он с публикацией <strong>не сошёлся</strong>. Хеш связывает байты, а не истину. Отметка <code class="language-plaintext highlighter-rouge">full-analysis</code> не проставлена: на реальном пользовательском ADME-исследовании капсула не работала. Исследовательский инструмент (RUO), решения принимает специалист.</p>
-
-<hr />
-
-<h2 id="-ключевые-источники">🔬 Ключевые источники</h2>
-
-<ul>
-  <li>📄 <a href="https://doi.org/10.1021/jm400652r">Acker M. G. и др. <em>J Med Chem</em> 2013;56:6764–6781. DOI 10.1021/jm400652r</a> — внешний ряд таблицы 9, по которому выполнен независимый пересчёт</li>
-  <li>📄 <a href="https://www.ich.org/page/multidisciplinary-guidelines">ICH M3(R2) — доклинические исследования безопасности</a> — контекст, в котором измеряется микросомальная стабильность</li>
-  <li>📄 <a href="/sar-explore/">OnSiteSeq sar.explore</a> — соседняя капсула: ряд измеренной активности под объявленными соглашениями</li>
-  <li>📄 <a href="/compound-standardize/">OnSiteSeq compound.standardize</a> — химическая идентичность соединений перед разбором</li>
-  <li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00135">Карточка капсулы в реестре OnSiteSeq Caps</a></li>
-</ul>
+<p>Карточка инструмента: <a href="https://caps.onsiteseq.io/CAPS-2026-00135">CAPS-2026-00135</a></p>
 
 </div>
-<script src="/assets/js/i18n.js?v=1797457900"></script>
-<script src="/assets/js/content-tables.js?v=1797457900"></script>
+<script src="/assets/js/i18n.js?v=1797616456"></script>
+<script src="/assets/js/content-tables.js?v=1797616456"></script>
 
         
           <button title="Toggle Theme" class="theme-toggle">
@@ -359,7 +183,7 @@ window.addEventListener('load', function() {
           Свидетельство о государственной регистрации программы для ЭВМ №&nbsp;2026680748.<br>
           Проект начат в <a href="/mfti">МФТИ</a>, продолжен в аспирантуре <a href="/rnimu/">РНИМУ им. Н.И. Пирогова</a>.<br>
           Получение разрешений и валидация в процессе. Текущий статус — RUO. Только для научных исследований. Не для диагностики.<br>
-          Проект — участник <a href="https://sociocenter.info/1000stratups" target="_blank" rel="noopener">топ-1000 университетских стартапов</a> и <a href="https://rsmu.ru/research/mcnt/proekty/budushchee-mediciny/akseleracionnaja-programma-budushchee-mediciny" target="_blank" rel="noopener">Акселерационной программы «Будущее медицины»</a>.
+          Проект — участник <a href="https://sociocenter.info/1000stratups" target="_blank" rel="noopener">топ-1000 университетских стартапов</a> (<a href="/assets/pdf/rating.pdf" target="_blank" rel="noopener">место в рейтинге</a>) и <a href="https://rsmu.ru/research/mcnt/proekty/budushchee-mediciny/akseleracionnaja-programma-budushchee-mediciny" target="_blank" rel="noopener">Акселерационной программы «Будущее медицины»</a> (<a href="/assets/pdf/sertif.pdf" target="_blank" rel="noopener">сертификат участника</a>).
         </div>
       </div>
     </main><script async defer src="https://sdk.soopr.co/soopr.js"></script></body>

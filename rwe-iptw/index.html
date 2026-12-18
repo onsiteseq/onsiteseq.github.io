@@ -47,7 +47,7 @@
   <meta name="theme-color" content="#ffffff">
   <!-- Favicon -->
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=1797457900" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797616456" />
   
     <script type="text/javascript">
   /* Тема: localStorage может быть недоступен (запрет данных сайта) и бросает
@@ -144,128 +144,24 @@ window.addEventListener('load', function() {
 
 <div id="i18n-content">
 <div class="product-header" style="text-align: center; margin-bottom: 2rem;">
-  <img src="/assets/images/logo/icon_rwe.svg" alt="Внешняя контрольная группа, IPTW-ATT" style="max-height: 120px; margin-bottom: 1rem;" />
+  <img src="/assets/images/logo/icon_rwe.svg" alt="Сравнение с внешней контрольной группой (RWE-ATT)" style="max-height: 120px; margin-bottom: 1rem;" />
   <h1>Сравнение с внешней контрольной группой (RWE-ATT)</h1>
-  <p style="font-size: 1.2em; color: #555;">Одноплечее исследование против терапии реальной практики по индивидуальным данным пациентов — с проверкой дизайна до того, как кто-либо увидит исходы</p>
+  <p style="font-size: 1.2em; opacity: .75;">Назначение и главное ограничение инструмента</p>
 </div>
 
 <hr />
 
-<h2 id="-зачем-это-нужно">🧭 Зачем это нужно</h2>
+<h2 id="что-делает-инструмент">Что делает инструмент</h2>
 
-<p>Новые препараты всё чаще регистрируют по одноплечим исследованиям, а сравнивают с внешней контрольной группой: пациентами реальной практики, которые получали терапию по выбору врача. Так сделано, например, в работе Moreau et al. (Adv Ther, 2024): теклистамаб из исследования MajesTEC-1 сравнивали с когортами LocoMMotion и MoMMent при множественной миеломе после трёх классов терапии.</p>
+<p>Инструмент сравнивает одноплечее исследование с внешней контрольной группой по индивидуальным данным: propensity score, ATT-веса IPTW, перекрытие, ESS и баланс ковариат. Затем рассчитываются заранее заданные исходы.</p>
 
-<p>Метод — взвешивание по обратной вероятности назначения (IPTW) с оцениваемой величиной ATT: внешний контроль перевзвешивается так, чтобы по измеренным исходным характеристикам он стал похож на леченых. Слабое место — свобода исследователя. Ковариаты, критерии отбора и обрезку весов легко подобрать после того, как исходы уже видны. Капсула эту свободу закрывает.</p>
+<p>Дизайн утверждается человеком до просмотра исходов. Отсутствие перекрытия, малый ESS или дисбаланс останавливают анализ. Это не рекомендация лечения (RUO).</p>
 
-<hr />
-
-<h2 id="-как-работает-капсула">🧬 Как работает капсула</h2>
-
-<ul>
-  <li><strong>📥 На входе:</strong> <code class="language-plaintext highlighter-rouge">ipd.csv</code> — одна строка на пациента (исходные характеристики, критерии отбора, даты, ответ, PFS, OS, DOR), словарь данных и при необходимости собственный план анализа.</li>
-  <li><strong>Этап 1 — дизайн.</strong> Отбор по критериям протокола, propensity score, ATT-веса, эффективный размер контрольной выборки, перекрытие и баланс ковариат (SMD до и после взвешивания). <strong>Исходы на этом этапе не сравниваются и в результаты не попадают</strong>, капсула проверяет только их целостность. Дизайн утверждает человек, а не агент.</li>
-  <li><strong>Этап 2 — исходы</strong>, только по ключу утверждённого дизайна. Доли ответа (RR, OR), взвешенные кривые Каплана–Мейера, медианы, HR, проверка пропорциональности рисков. Если данные или план изменились после утверждения, ключ не совпадёт и исходы не будут посчитаны.</li>
-  <li><strong>📤 На выходе:</strong> <code class="language-plaintext highlighter-rouge">summary.json</code> для ИИ-агента (флаги, решения человеку, оценки) и исследовательский HTML-отчёт (RUO): гистограммы propensity score, график баланса, кривые выживаемости. ID пациентов в результатах нет.</li>
-</ul>
-
-<hr />
-
-<h2 id="-когда-капсула-останавливается">🛑 Когда капсула останавливается</h2>
-
-<table>
-  <thead>
-    <tr>
-      <th style="text-align: left">Ситуация</th>
-      <th style="text-align: left">Флаг</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="text-align: left">Есть только опубликованные агрегаты, индивидуальных данных нет</td>
-      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">IPD_REQUIRED</code></td>
-    </tr>
-    <tr>
-      <td style="text-align: left">Часть леченых не имеет похожих пациентов во внешнем контроле</td>
-      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">NO_OVERLAP</code></td>
-    </tr>
-    <tr>
-      <td style="text-align: left">Один пациент контроля несёт больше 10 % суммарного веса</td>
-      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">EXTREME_WEIGHTS</code></td>
-    </tr>
-    <tr>
-      <td style="text-align: left">Эффективный размер контроля слишком мал</td>
-      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">ESS_TOO_LOW</code></td>
-    </tr>
-    <tr>
-      <td style="text-align: left">После взвешивания остаётся |SMD| &gt; 0,2</td>
-      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">BALANCE_NOT_ACHIEVED</code></td>
-    </tr>
-    <tr>
-      <td style="text-align: left">Пропуски, неоднозначные критерии отбора, нарушенный порядок дат</td>
-      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">MISSINGNESS_HIGH</code>, <code class="language-plaintext highlighter-rouge">COHORT_DEFINITION_AMBIGUOUS</code>, <code class="language-plaintext highlighter-rouge">INDEX_DATE_INVALID</code></td>
-    </tr>
-  </tbody>
-</table>
-
-<p>Предупреждения не останавливают анализ, но помечают оценку. Например, RR больше 100 для полного ответа при единичных событиях в контроле капсула подаёт как нестабильную оценку, а не как измеренный эффект.</p>
-
-<hr />
-
-<h2 id="-воспроизводимость">🔁 Воспроизводимость</h2>
-
-<ul>
-  <li>Метод проверен на синтетических данных с известной истиной: на наборе в 8 раз больше статьи смещение оценки ATT не превышает 0,066 по логарифмической шкале, у невзвешенного сравнения — 0,08–0,21. Каждая из семи подложенных проблем даёт свой флаг.</li>
-  <li>Профиль протокола Moreau et al. 2024 закреплён в капсуле вместе с опубликованными значениями. Сверка с ними включается, когда на вход поданы исходные индивидуальные данные исследований. Без них капсула прямо пишет, что статья не воспроизведена.</li>
-  <li>Образ закреплён по digest. Повторный запуск без сети даёт побайтно тот же результат, в том числе на другой машине.</li>
-  <li>Действует версия 0.1.1. В 0.1.0 (CAPS-2026-00046) исходы и ID пациентов попадали в служебный каталог результатов; расчёты в версиях одинаковы, но дизайн, утверждённый в 0.1.0, нужно утвердить заново.</li>
-</ul>
-
-<hr />
-
-<h2 id="-доступность-продукта">📊 Доступность продукта</h2>
-
-<table>
-  <thead>
-    <tr>
-      <th style="text-align: left">Платформа</th>
-      <th style="text-align: left">Статус доступности</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="text-align: left"><strong>OnSiteSeq Cockpit Edge</strong></td>
-      <td style="text-align: left">🔴 Не предусмотрено</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>OnSiteSeq Cockpit Desktop</strong></td>
-      <td style="text-align: left">🔴 Не предусмотрено</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>OnSiteSeq Cockpit Cloud</strong></td>
-      <td style="text-align: left">🟢 <strong>Доступно</strong> — капсула <a href="https://caps.onsiteseq.io/CAPS-2026-00096">CAPS-2026-00096</a></td>
-    </tr>
-  </tbody>
-</table>
-
-<hr />
-
-<h2 id="️-чего-капсула-не-доказывает">⚖️ Чего капсула не доказывает</h2>
-
-<p>Взвешивание выравнивает только измеренные характеристики. Неизмеренный конфаундинг, различия в оценке ответа (независимый комитет исследования против комитета реальной практики) и различия периодов наблюдения остаются. Успешное воспроизведение не делает сравнение рандомизированным. Капсула — исследовательский инструмент (RUO) и не даёт рекомендаций по лечению.</p>
-
-<hr />
-
-<h2 id="-ключевые-источники">🔬 Ключевые источники</h2>
-
-<ul>
-  <li>📄 <a href="https://doi.org/10.1007/s12325-023-02738-0">Moreau P et al. Comparative Effectiveness of Teclistamab Versus Real-World Physician’s Choice of Therapy in LocoMMotion and MoMMent. Adv Ther. 2024;41(2):696–715</a></li>
-  <li>📄 <a href="https://doi.org/10.1080/00273171.2011.568786">Austin PC. An Introduction to Propensity Score Methods for Reducing the Effects of Confounding in Observational Studies. Multivariate Behav Res. 2011</a></li>
-  <li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00096">Карточка капсулы в реестре OnSiteSeq Caps</a></li>
-</ul>
+<p>Карточка инструмента: <a href="https://caps.onsiteseq.io/CAPS-2026-00096">CAPS-2026-00096</a></p>
 
 </div>
-<script src="/assets/js/i18n.js?v=1797457900"></script>
-<script src="/assets/js/content-tables.js?v=1797457900"></script>
+<script src="/assets/js/i18n.js?v=1797616456"></script>
+<script src="/assets/js/content-tables.js?v=1797616456"></script>
 
         
           <button title="Toggle Theme" class="theme-toggle">
@@ -287,7 +183,7 @@ window.addEventListener('load', function() {
           Свидетельство о государственной регистрации программы для ЭВМ №&nbsp;2026680748.<br>
           Проект начат в <a href="/mfti">МФТИ</a>, продолжен в аспирантуре <a href="/rnimu/">РНИМУ им. Н.И. Пирогова</a>.<br>
           Получение разрешений и валидация в процессе. Текущий статус — RUO. Только для научных исследований. Не для диагностики.<br>
-          Проект — участник <a href="https://sociocenter.info/1000stratups" target="_blank" rel="noopener">топ-1000 университетских стартапов</a> и <a href="https://rsmu.ru/research/mcnt/proekty/budushchee-mediciny/akseleracionnaja-programma-budushchee-mediciny" target="_blank" rel="noopener">Акселерационной программы «Будущее медицины»</a>.
+          Проект — участник <a href="https://sociocenter.info/1000stratups" target="_blank" rel="noopener">топ-1000 университетских стартапов</a> (<a href="/assets/pdf/rating.pdf" target="_blank" rel="noopener">место в рейтинге</a>) и <a href="https://rsmu.ru/research/mcnt/proekty/budushchee-mediciny/akseleracionnaja-programma-budushchee-mediciny" target="_blank" rel="noopener">Акселерационной программы «Будущее медицины»</a> (<a href="/assets/pdf/sertif.pdf" target="_blank" rel="noopener">сертификат участника</a>).
         </div>
       </div>
     </main><script async defer src="https://sdk.soopr.co/soopr.js"></script></body>

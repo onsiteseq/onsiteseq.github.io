@@ -47,7 +47,7 @@
   <meta name="theme-color" content="#ffffff">
   <!-- Favicon -->
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=1797457900" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797616456" />
   
     <script type="text/javascript">
   /* Тема: localStorage может быть недоступен (запрет данных сайта) и бросает
@@ -144,180 +144,26 @@ window.addEventListener('load', function() {
 
 <div id="i18n-content">
 <div class="product-header" style="text-align: center; margin-bottom: 2rem;">
-  <img src="/assets/images/logo/icon_docking_screen.svg" alt="Поисковая рамка пунктиром, внутри кристаллический лиганд и найденная поза, соединённые тонкими линиями; две линии у амидиновой группы перекрещиваются — объявленная перестановка двух азотов; под рисунком два числа, 0,377 и 1,132" style="max-height: 120px; margin-bottom: 1rem;" />
+  <img src="/assets/images/logo/icon_docking_screen.svg" alt="Стыковка под объявленными соглашениями" style="max-height: 120px; margin-bottom: 1rem;" />
   <h1>Стыковка под объявленными соглашениями</h1>
-  <p style="font-size: 1.2em; color: #555;">Одна поза, один кристалл, один порог — и два противоположных вердикта</p>
+  <p style="font-size: 1.2em; opacity: .75;">Назначение и главное ограничение инструмента</p>
 </div>
 
 <hr />
 
-<h2 id="-зачем-это-нужно">🧭 Зачем это нужно</h2>
+<h2 id="что-делает-инструмент">Что делает инструмент</h2>
 
-<p>«Перестыковка пройдена, RMSD 0,38 Å» звучит как измерение. На деле в результате стыковки есть то, что следует из координат, и то, что следует из <strong>соглашений, принятых до того, как на координаты посмотрели</strong>. Таких соглашений три, и ни одного из них в координатах нет:</p>
+<p>Инструмент выполняет повторные прогоны докинга на закреплённых подготовленных структурах. Возвращает позы, оценки, контроль перестыковки и сведения о воспроизводимости при объявленных настройках.</p>
 
-<ul>
-  <li><strong>какой атом позы отвечает какому атому кристалла.</strong> Это утверждение химии, а не вывод программы: два азота амидиновой группы переставимы, и какой из них записан вторым, а какой третьим, решила подготовка файла;</li>
-  <li><strong>считается ли атом, лежащий ровно на грани поисковой рамки, внутри неё.</strong> Соглашение, которое обычно прячут в знаке сравнения;</li>
-  <li><strong>с какой точностью две оценки считаются различимыми.</strong> От неё зависит, есть ли у прогона <strong>один</strong> лучший ответ.</li>
-</ul>
+<p>Отдельно проверяется, свободен ли карман: если рецептор перекрывается с кристаллическим лигандом контроля, а перекрытие не объявлено, прогон отклоняется до запуска движка с указанием расстояния и числа контактов. Объявленное перекрытие — ковалентная стыковка, намеренно оставленный фрагмент — пропускается с флагом.</p>
 
-<p>Вот что это значит на настоящем прогоне. Бензамидин записи PDB <strong>3PTB</strong>, перестыкованный в её же рецептор AutoDock Vina 1.2.7 (зерно 42, exhaustiveness 8, одно ядро, рамка 20 Å):</p>
+<p>Оценка докинга не равна аффинности, а поза не доказывает способ связывания. Только для научных исследований (RUO).</p>
 
-<table>
-  <thead>
-    <tr>
-      <th style="text-align: left">Величина</th>
-      <th style="text-align: left">Значение</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="text-align: left">Сумма квадратов отклонения, атомы как записаны</td>
-      <td style="text-align: left">11 532 822 (тысячных Å)² — это <strong>1,132 Å</strong> по девяти тяжёлым атомам</td>
-    </tr>
-    <tr>
-      <td style="text-align: left">Сумма квадратов, два азота амидина переставлены</td>
-      <td style="text-align: left">1 282 236 — это <strong>0,377 Å</strong></td>
-    </tr>
-    <tr>
-      <td style="text-align: left">Порог 2,0 Å, принятый в литературе</td>
-      <td style="text-align: left">сходятся <strong>оба</strong> соглашения</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>Порог 0,5 Å</strong></td>
-      <td style="text-align: left">тождественное — <strong>нет</strong>, объявленная симметрия — <strong>да</strong></td>
-    </tr>
-    <tr>
-      <td style="text-align: left">Лучшая мода при объявленной точности 0,1 ккал/моль</td>
-      <td style="text-align: left"><strong>две</strong>: <code class="language-plaintext highlighter-rouge">mode1</code> и <code class="language-plaintext highlighter-rouge">mode2</code></td>
-    </tr>
-    <tr>
-      <td style="text-align: left">Лучшая мода при полной точности файла</td>
-      <td style="text-align: left">одна: <code class="language-plaintext highlighter-rouge">mode1</code></td>
-    </tr>
-    <tr>
-      <td style="text-align: left">Повторы прогона</td>
-      <td style="text-align: left">совпали <strong>побайтно</strong></td>
-    </tr>
-  </tbody>
-</table>
-
-<p>Между первой и второй строкой различается <strong>только то, какой атом считать каким</strong>. Поэтому капсула сообщает не «перестыковка пройдена», а <strong><code class="language-plaintext highlighter-rouge">PASS ПРИ ТОЖДЕСТВЕННОМ СООТВЕТСТВИИ</code></strong> — и называет соглашение прямо в заголовке отчёта, когда вердикт от него зависит.</p>
-
-<p>А лучшую позу этот прогон назвать <strong>отказывается</strong>. Моды 1 и 2 различаются на 0,002 ккал/моль при объявленной точности 0,1. Напечатать <code class="language-plaintext highlighter-rouge">mode1</code> значило бы сообщить различие, которого собственная объявленная точность не видит. Вдобавок неразличимость при объявленной точности <strong>не транзитивна</strong>: −6,200 и −6,198 неразличимы, −6,198 и −6,100 неразличимы, а крайние — различимы. Цепочка попарных сравнений дала бы порядок, которого в числах нет, поэтому лучшая поза определяется <strong>классом равных</strong>, а не первой строкой файла.</p>
-
-<hr />
-
-<h2 id="-как-работает-капсула">🧬 Как работает капсула</h2>
-
-<ul>
-  <li><strong>📥 На входе:</strong> каталог с документом JSON и файлами, которые он объявил, — подготовленный рецептор и лиганды в PDBQT и референсная последовательность рецептора в FASTA. Документ обязан объявить движок и его версию, зерно, exhaustiveness, число мод и потоков, точность оценки, поисковую рамку и отступ до её грани, соответствия атомов для контроля перестыковки <strong>вместе с химической причиной</strong>, остатки сайта авторским номером <strong>и</strong> позицией референса, SHA-256 каждого файла и не меньше двух повторов. Не объявлено — отказ, а не умолчание.</li>
-  <li><strong>Числа, от которых зависит вердикт, приходят строками.</strong> <code class="language-plaintext highlighter-rouge">"0.377"</code>, а не <code class="language-plaintext highlighter-rouge">0.377</code>: <code class="language-plaintext highlighter-rouge">0.1</code> в JSON — не одна десятая, и капсула, сравнивающая оценки с такой точностью, дала бы ответ, зависящий от порядка сложения. Внутри всё считается <strong>точными целыми тысячными</strong>, а корень при сравнении RMSD с порогом не извлекается вовсе: <code class="language-plaintext highlighter-rouge">Σd² ≤ n·t²</code> — то же неравенство, но целочисленное.</li>
-  <li><strong>Соответствие атомов капсула не подбирает.</strong> Подбор соответствия даёт отклонение, которое всегда мало; поэтому перестановку объявляет химик, обязан назвать причину, а тождественное соответствие добавляется к объявленным <strong>всегда</strong> — лучшее из них не может оказаться хуже него.</li>
-  <li><strong>Повторы сравниваются побайтно.</strong> Объявленные версия и зерно воспроизводимости <strong>не дают</strong>: при нескольких потоках порядок свёртки зависит от того, какой поток закончил первым. Разошлись — в отчёте названа первая различающаяся строка.</li>
-  <li><strong>Сайт проверяется дважды, и это два разных утверждения:</strong> авторский номер остатка — по самому файлу рецептора, позиция референса — закреплённым <a href="/refcheck/">RefCheck</a> 0.3.1. Ни одно не выводится из другого.</li>
-  <li><strong>📤 На выходе:</strong> <code class="language-plaintext highlighter-rouge">summary.json</code> для ИИ-агента (позы и оценки, сумма квадратов по каждому объявленному соответствию, вердикт с названным соглашением, класс лучших мод, запись о сравнении повторов, таблица остатков сайта по двум проверкам, блок сверки с доказанным ядром и список того, чего ядро <strong>не</strong> проверяет) и самодостаточный отчёт HTML.</li>
-</ul>
-
-<hr />
-
-<h2 id="-что-требует-решения-человека">🧱 Что требует решения человека</h2>
-
-<p>Девять флагов переводят прогон в статус <code class="language-plaintext highlighter-rouge">needs_decision</code> — и остаются <strong>кодом 0</strong>: прогон, не назвавший победителя, остаётся результатом.</p>
-
-<ul>
-  <li><strong><code class="language-plaintext highlighter-rouge">REDOCKING_PASSES_ONLY_UNDER_DECLARED_SYMMETRY</code></strong> — при тождественном соответствии контроль не пройден, при объявленной перестановке пройден. Ровно это верно для 3PTB при пороге 0,5 Å.</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">BEST_POSE_NOT_UNIQUE_AT_DECLARED_PRECISION</code></strong> — лучших поз несколько при той точности, которую объявили сами.</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">RUN_NOT_REPRODUCIBLE</code></strong> — повторы разошлись побайтно.</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">DECLARED_CORRESPONDENCE_COVERS_NOTHING</code></strong> — объявленное соответствие не покрывает ни одного атома, то есть объявленная симметрия ничего не делает.</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">REDOCKING_CONTROL_FAILED</code></strong>, <strong><code class="language-plaintext highlighter-rouge">SCREEN_RANKING_TIED_AT_DECLARED_PRECISION</code></strong>, <strong><code class="language-plaintext highlighter-rouge">SITE_RESIDUE_NOT_IN_RECEPTOR</code></strong>, <strong><code class="language-plaintext highlighter-rouge">SITE_RESIDUE_NAME_DIFFERS</code></strong>, <strong><code class="language-plaintext highlighter-rouge">REFCHECK_MISMATCH</code></strong>.</li>
-</ul>
-
-<hr />
-
-<h2 id="-позиция-остатка-сайта--объявление-а-не-вычисление">🧪 Позиция остатка сайта — объявление, а не вычисление</h2>
-
-<p>3PTB показывает, почему авторский номер и позицию референса нельзя выводить друг из друга.</p>
-
-<ol>
-  <li><strong>Смещение между ними не постоянно.</strong> Нумерация этой записи химотрипсиногеновая; на шести остатках сайта смещение принимает <strong>три</strong> значения: 57→63, 102→107, 216→217. Позиция, пересчитанная любым одним смещением, попала бы не в тот остаток.</li>
-  <li><strong>Выравнивание, объявленное самой записью, промахивается по нынешней редакции референса на три позиции.</strong> Запись объявляет <code class="language-plaintext highlighter-rouge">_struct_ref_seq.db_align_beg = 21</code> при <code class="language-plaintext highlighter-rouge">seq_align_beg = 1</code>, а зрелая цепь IVGG начинается с позиции 24 записи P00760. По объявленному смещению <strong>каталитический гистидин попадает в позицию 60, где стоит серин</strong>.</li>
-</ol>
-
-<p>Поэтому среди примеров стоит отдельный случай с позициями из объявленного депозицией выравнивания: закреплённый RefCheck опровергает <strong>все шесть</strong>, прогон приходит <strong>кодом 0</strong> со статусом <code class="language-plaintext highlighter-rouge">needs_decision</code>, а собственное чтение капсулой той же строки сходится. Различение обязательно: MISMATCH на утверждении документа — находка; MISMATCH на том, что прочитала сама капсула, — <strong>её ошибка</strong>, и это код 3.</p>
-
-<hr />
-
-<h2 id="-что-именно-доказано">🔒 Что именно доказано</h2>
-
-<p>Вердикт перестыковки, содержание рамки, непокрытые соответствия и класс лучших мод доказаны в Lean 4 — ядро <strong>DockCore</strong>, без mathlib, проверка ядром через <code class="language-plaintext highlighter-rouge">decide</code>. <strong>36 теорем</strong>, зависимости только <code class="language-plaintext highlighter-rouge">propext</code> и <code class="language-plaintext highlighter-rouge">Quot.sound</code>, шесть вовсе без аксиом, ни одной с <code class="language-plaintext highlighter-rouge">Classical.choice</code>. Последнее не умозрительно: <code class="language-plaintext highlighter-rouge">BEq Int</code> из ядра языка тянет <code class="language-plaintext highlighter-rouge">Classical.choice</code>, поэтому сравнение оценок выписано руками и доказано равносильным, а <code class="language-plaintext highlighter-rouge">omega</code> тянет его на конъюнкции из шести частей, поэтому доказательство про рамку сначала расщепляет конъюнкцию. <code class="language-plaintext highlighter-rouge">native_decide</code> запрещён отдельной проверкой: он доверял бы компилятору вместо ядра.</p>
-
-<p>Доказано, в частности, что <strong>отсутствие ответа не согласие</strong>: непокрытый атом, пустой референс, пустой сайт и прогон без поз не дают PASS. И что лучшее из объявленных соответствий <strong>не отклоняется больше тождественного</strong>, если тождественное среди них.</p>
-
-<p>На каждом прогоне капсула считает ответ сама, отдаёт те же входы бинарнику, собранному из доказанных определений, и сравнивает <strong>целое в целое, без допуска</strong>. Режима, пропускающего сверку, нет. Расхождение с ядром или невозможность его спросить останавливают прогон и не печатают <strong>ни одной</strong> величины.</p>
-
-<hr />
-
-<h2 id="-как-проверялась">🔬 Как проверялась</h2>
-
-<ul>
-  <li><strong>Приёмка идёт внутри образа, без сети:</strong> сверка SHA-256 всего контекста, запуск трёх закреплённых бинарников, воспроизведение целых, решённых ядром Lean через <code class="language-plaintext highlighter-rouge">decide</code> (причём случай, решённый <strong>отрицательно</strong>, проверен возвращающимся отрицательным — бинарник, который всегда соглашается, приёмку не прошёл бы), перегенерация таблицы сайта из закреплённых mmCIF и FASTA, шлюз RefCheck, 22 контроля, четыре примера <strong>целиком с настоящим запуском движка</strong>, намеренно подменённая сумма квадратов, которую ядро обязано поймать, и 97 тестов без единого пропуска.</li>
-  <li><strong>Контроли предъявляют отказы, а не обещают их:</strong> шестнадцать отвергнутых входов и шесть очевидных сокращений, каждое показано расходящимся с определением <strong>на настоящих числах этого прогона</strong> — сравнение корней вместо сумм квадратов, строгая грань рамки, первая строка файла как лучшая поза, цепочка сравнений вместо класса равных.</li>
-  <li><strong>Шлюз RefCheck закрепляет версию инструмента и SHA-256 сборки</strong> и прогоняет четыре случая, включая смещение самой депозиции и намеренно неверные сдвиги <strong>в обе стороны</strong>. Здесь они различают: у каждого из шести остатков сайта с обеих сторон стоят разные соседи.</li>
-  <li><strong>Два дефекта нашли прогоны, а не чтение кода.</strong> Первый: строку PDB <strong>не отличить</strong> от PDBQT по колонке типа атома — символ элемента простого PDB стоит ровно в той же колонке, и контроль «подсунуть PDB» проходил ложно; теперь читатель требует частичный заряд в колонках 71–76. Второй: объявленное соответствие, не покрывающее ничего, молча пропускалось при взятии лучшего — то есть объявленная симметрия, которая ничего не делает, была бы невидима; теперь ядро называет её номером в списке заявителя.</li>
-  <li><strong>Четыре сквозных прогона в облаке</strong> выполнены отдельно от приёмки, запуском платформы без единого аргумента-пути: <code class="language-plaintext highlighter-rouge">PASS_UNDER_IDENTITY</code> с флагом неединственной лучшей позы; та же поза при пороге 0,5 Å — <code class="language-plaintext highlighter-rouge">PASS_ONLY_UNDER_DECLARED_SYMMETRY</code>; позиции из депозитного выравнивания — <code class="language-plaintext highlighter-rouge">refcheck=MISMATCH</code> с кодом 0; рамка мимо сайта — <strong>отказ до запуска движка</strong>, который платформа показывает как <code class="language-plaintext highlighter-rouge">failed</code>, с причиной в отчёте и без единой величины. Целые воспроизвелись в точности. Это проверка на настоящей записи PDB, но не научная валидация какого-либо вывода о стыковке.</li>
-</ul>
-
-<hr />
-
-<h2 id="-доступность-продукта">📊 Доступность продукта</h2>
-
-<table>
-  <thead>
-    <tr>
-      <th style="text-align: left">Платформа</th>
-      <th style="text-align: left">Статус доступности</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="text-align: left"><strong>OnSiteSeq Cockpit Edge</strong></td>
-      <td style="text-align: left">🔴 Не предусмотрено</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>OnSiteSeq Cockpit Desktop</strong></td>
-      <td style="text-align: left">🔴 Не предусмотрено</td>
-    </tr>
-    <tr>
-      <td style="text-align: left"><strong>OnSiteSeq Cockpit Cloud</strong></td>
-      <td style="text-align: left">🟢 <strong>Доступно</strong> — капсула <a href="https://caps.onsiteseq.io/CAPS-2026-00134">CAPS-2026-00134</a></td>
-    </tr>
-  </tbody>
-</table>
-
-<hr />
-
-<h2 id="️-чего-капсула-не-делает">⚖️ Чего капсула не делает</h2>
-
-<p><strong>Оценка — не аффинность, поза — не способ связывания.</strong> Капсула печатает то, что вернул движок, и не говорит ни о константе связывания, ни об активности, ни о том, свяжется ли соединение. <strong>Подготовка структур нарочно вне капсулы</strong>: какие атомы вращаемы, где сидит протон, какой таутомер и какой заряд — утверждения того, кто готовил PDBQT, и в координатах их нет. Не оценивает качество оценочной функции, не скринирует библиотеки, не перескоривает, не считает свободную энергию — эти задачи отвергаются по имени, а не приближаются. Не утверждает, что объявленные остатки действительно образуют сайт связывания, и не переносит согласие на одной записи на другую мишень. <strong>Хеш связывает байты, а не истину</strong>: архив PDB переиздаёт записи, UniProt меняет последовательности между выпусками. Побайтное совпадение повторов наблюдалось <strong>на одном потоке и одной машине</strong> — это свидетельство об этой конфигурации, а не общее утверждение о движке. Исследовательский инструмент (RUO), решения принимает специалист.</p>
-
-<hr />
-
-<h2 id="-ключевые-источники">🔬 Ключевые источники</h2>
-
-<ul>
-  <li>📄 <a href="https://www.rcsb.org/structure/3PTB">PDB 3PTB — β-трипсин с бензамидином</a> — эталонная запись перестыковки; данные PDB под CC0 1.0</li>
-  <li>📄 <a href="https://www.uniprot.org/uniprotkb/P00760/entry">UniProt P00760 (TRY1_BOVIN)</a> — референсная последовательность; данные UniProt под CC BY 4.0</li>
-  <li>📄 <a href="https://doi.org/10.1021/acs.jcim.1c00203">Eberhardt J. и др. AutoDock Vina 1.2.0. <em>J Chem Inf Model</em> 2021;61:3891–3898</a> — движок, закреплённый по версии и SHA-256</li>
-  <li>📄 <a href="/refcheck/">RefCheck — доказанное ядро сверки с референсом</a> — инструмент, которому уходят позиционные утверждения</li>
-  <li>📄 <a href="/target-structure/">OnSiteSeq target.structure</a> — соседняя капсула: утверждение о самой структуре мишени</li>
-  <li>📄 <a href="https://lean-lang.org/">Lean 4 — язык и система доказательств, на которой записано ядро DockCore</a></li>
-  <li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00134">Карточка капсулы в реестре OnSiteSeq Caps</a></li>
-</ul>
+<p>Карточка инструмента: <a href="https://caps.onsiteseq.io/CAPS-2026-00146">CAPS-2026-00146</a></p>
 
 </div>
-<script src="/assets/js/i18n.js?v=1797457900"></script>
-<script src="/assets/js/content-tables.js?v=1797457900"></script>
+<script src="/assets/js/i18n.js?v=1797616456"></script>
+<script src="/assets/js/content-tables.js?v=1797616456"></script>
 
         
           <button title="Toggle Theme" class="theme-toggle">
@@ -339,7 +185,7 @@ window.addEventListener('load', function() {
           Свидетельство о государственной регистрации программы для ЭВМ №&nbsp;2026680748.<br>
           Проект начат в <a href="/mfti">МФТИ</a>, продолжен в аспирантуре <a href="/rnimu/">РНИМУ им. Н.И. Пирогова</a>.<br>
           Получение разрешений и валидация в процессе. Текущий статус — RUO. Только для научных исследований. Не для диагностики.<br>
-          Проект — участник <a href="https://sociocenter.info/1000stratups" target="_blank" rel="noopener">топ-1000 университетских стартапов</a> и <a href="https://rsmu.ru/research/mcnt/proekty/budushchee-mediciny/akseleracionnaja-programma-budushchee-mediciny" target="_blank" rel="noopener">Акселерационной программы «Будущее медицины»</a>.
+          Проект — участник <a href="https://sociocenter.info/1000stratups" target="_blank" rel="noopener">топ-1000 университетских стартапов</a> (<a href="/assets/pdf/rating.pdf" target="_blank" rel="noopener">место в рейтинге</a>) и <a href="https://rsmu.ru/research/mcnt/proekty/budushchee-mediciny/akseleracionnaja-programma-budushchee-mediciny" target="_blank" rel="noopener">Акселерационной программы «Будущее медицины»</a> (<a href="/assets/pdf/sertif.pdf" target="_blank" rel="noopener">сертификат участника</a>).
         </div>
       </div>
     </main><script async defer src="https://sdk.soopr.co/soopr.js"></script></body>

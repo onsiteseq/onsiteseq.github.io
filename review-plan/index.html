@@ -47,7 +47,7 @@
   <meta name="theme-color" content="#ffffff">
   <!-- Favicon -->
 
-  <link rel="stylesheet" href="/assets/css/main.css?v=1797457900" />
+  <link rel="stylesheet" href="/assets/css/main.css?v=1797616456" />
   
     <script type="text/javascript">
   /* Тема: localStorage может быть недоступен (запрет данных сайта) и бросает
@@ -143,123 +143,25 @@ window.addEventListener('load', function() {
 </div>
 
 <div id="i18n-content">
-<h1 id="протокол-обзора-и-кампании-reviewplan">Протокол обзора и кампании (review.plan)</h1>
+<div class="product-header" style="text-align: center; margin-bottom: 2rem;">
+  <img src="/assets/images/logo/icon_itc.svg" alt="Протокол обзора и кампании (review.plan)" style="max-height: 120px; margin-bottom: 1rem;" />
+  <h1>Протокол обзора и кампании (review.plan)</h1>
+  <p style="font-size: 1.2em; opacity: .75;">Назначение и главное ограничение инструмента</p>
+</div>
 
-<p><strong>«Зафиксировано ли то, что будет проверяться, до того как прочитано первое свидетельство?»</strong></p>
+<hr />
 
-<p>Служебная капсула <strong>review.plan 0.2.0</strong> работает в двух профилях. <code class="language-plaintext highlighter-rouge">intervention</code> — протокол
-систематического обзора РКИ: PICO/PICOS, критерии включения/невключения, исходы, временные точки и
-PubMed-стратегия. <code class="language-plaintext highlighter-rouge">mechanism</code> — протокол кампании по механизму: проверяемое заявление, маршрут,
-направление каждого звена, допустимые свидетельства и критерий опровержения. Обе — две стадии:
-<strong>check → утверждение человека → lock</strong>.</p>
+<h2 id="что-делает-инструмент">Что делает инструмент</h2>
 
-<p><strong>Капсула не выносит ни клиническое, ни биологическое суждение.</strong> Она не ищет статьи, не проводит скрининг
-и экстракцию, не оценивает RoB 2/GRADE, не делает метаанализ и не выносит вердикт по причинной цепочке.
-<code class="language-plaintext highlighter-rouge">locked</code> означает структурную проверку и hash-bound утверждение, а не научную валидацию или цифровую
-подпись. RUO.</p>
+<p>Инструмент проверяет протокол систематического обзора с PICO/PICOS и PubMed-стратегией или кампанию по механизму с маршрутом и критерием опровержения. После проверки человек утверждает план и создаёт hash-bound lock.</p>
 
-<h2 id="что-проверяется-в-обоих-профилях">Что проверяется в обоих профилях</h2>
+<p>Поиск, скрининг и клиническая валидация не выполняются. Инструмент не выносит вердикт по механистической цепи. Только для научных исследований (RUO).</p>
 
-<ul>
-  <li>обязательные поля, уникальные ID и строгие JSON-типы;</li>
-  <li>один или несколько явных PubMed-запросов, включая баланс кавычек и скобок;</li>
-  <li>относительные пути без <code class="language-plaintext highlighter-rouge">..</code> и symlink; Cockpit config — только <code class="language-plaintext highlighter-rouge">{}</code>.</li>
-</ul>
-
-<p>Сбалансированный запрос <strong>не доказывает</strong> его чувствительность, специфичность или полноту.</p>
-
-<h3 id="профиль-intervention">Профиль <code class="language-plaintext highlighter-rouge">intervention</code></h3>
-
-<ul>
-  <li>минимум один include, один exclude и один primary outcome;</li>
-  <li>дизайн <code class="language-plaintext highlighter-rouge">randomized_parallel_trial</code> — единственный поддержанный;</li>
-  <li>меры исходов, временные точки, даты и ссылки на источники.</li>
-</ul>
-
-<p>Клиническую правильность PICO, препаратов и критериев оценивает исследователь.</p>
-
-<h3 id="профиль-mechanism">Профиль <code class="language-plaintext highlighter-rouge">mechanism</code></h3>
-
-<ul>
-  <li>маршрут из 2..64 узлов без повторов и ровно одно звено на каждый его шаг;</li>
-  <li>вид и модель системы за каждым узлом;</li>
-  <li>допустимые пары свидетельств — только из словаря, который принимает <code class="language-plaintext highlighter-rouge">mechanism.chain</code>;</li>
-  <li><strong>межвидовой переход.</strong> Шаг, меняющий вид, обязан быть объявлен как перенос между видами; звено с таким
-видом обязано действительно менять вид. Выключить это требование нельзя;</li>
-  <li><strong>предсказание композиции.</strong> <code class="language-plaintext highlighter-rouge">mechanism.chain</code> складывает маршрут по чётности тормозящих шагов, а не по
-их большинству: один шаг «снижает» переворачивает всю композицию. Капсула пересчитывает её из
-объявленных направлений и отказывает при расхождении с предсказанием.</li>
-</ul>
-
-<p>Оба гейта выросли из разобранной кампании: маршрут человек → мышь без явного переноса и направления,
-проставленные <strong>после</strong> чтения аннотаций. Кампания, не объявившая направления, не предсказала ничего.</p>
-
-<p>Закреплённый маршрут — объявление того, что будет оцениваться, <strong>а не свидетельство, что биология идёт
-именно этим путём</strong>. Вердикт по цепочке принадлежит
-<a href="https://caps.onsiteseq.io/CAPS-2026-00086">mechanism.chain</a>.</p>
-
-<h2 id="две-стадии">Две стадии</h2>
-
-<h3 id="1-check">1. Check</h3>
-
-<p>Капсула выдаёт нормализованный план, HTML и <code class="language-plaintext highlighter-rouge">approval_candidate.json</code>; таблицы зависят от профиля —
-PICO/eligibility/outcomes или маршрут и звенья. Статус — <code class="language-plaintext highlighter-rouge">needs_decision</code>; <code class="language-plaintext highlighter-rouge">review_lock</code> отсутствует.</p>
-
-<p><code class="language-plaintext highlighter-rouge">plan_fingerprint</code> — SHA-256 канонического JSON плана. Если источники не приложены, требуется осознанное
-разрешение предупреждения <code class="language-plaintext highlighter-rouge">SOURCES_NOT_ATTACHED</code>.</p>
-
-<h3 id="2-lock">2. Lock</h3>
-
-<p>Ответственный человек передаёт approval с точным fingerprint, именем, временем и обоснованиями всех
-предупреждений. После успешной проверки выпускаются <code class="language-plaintext highlighter-rouge">approval.json</code> и <code class="language-plaintext highlighter-rouge">review_plan.lock.json</code>.</p>
-
-<p>Любое содержательное изменение PICO, критерия, исхода, запроса, маршрута или направления звена меняет
-fingerprint. Старое утверждение отклоняется: капсула не подставляет новый ключ автоматически.</p>
-
-<p>В профиле <code class="language-plaintext highlighter-rouge">mechanism</code> файл блокировки несёт отпечаток маршрута и договор о том, что должен воспроизвести
-последующий вход <code class="language-plaintext highlighter-rouge">mechanism.chain</code>. Капсула этот договор <strong>объявляет, но не принуждает</strong> к нему другую
-капсулу, и не устанавливает, <strong>когда</strong> свидетельства были прочитаны на самом деле.</p>
-
-<h2 id="доступность">Доступность</h2>
-
-<table>
-  <thead>
-    <tr>
-      <th>Платформа</th>
-      <th>Статус</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>OnSiteSeq Cloud</strong></td>
-      <td><a href="https://caps.onsiteseq.io/CAPS-2026-00126">CAPS-2026-00126</a>, версия <strong>0.2.0</strong>, cloud-amd64 verified</td>
-    </tr>
-    <tr>
-      <td>Edge / Desktop</td>
-      <td>Не опубликованы</td>
-    </tr>
-  </tbody>
-</table>
-
-<p><a href="https://cloud.onsiteseq.io/pipelines">Запустить в Cloud</a> · <a href="https://gitverse.ru/onsiteseq/onsiteseq_review_plan">Полный входной контракт</a></p>
-
-<h2 id="что-проверено">Что проверено</h2>
-
-<p><strong>37 обязательных тестов без пропусков</strong> и настоящий CLI. Конечный образ на A4H прошёл <code class="language-plaintext highlighter-rouge">check</code> и <code class="language-plaintext highlighter-rouge">lock</code>
-по два раза в обоих профилях с <code class="language-plaintext highlighter-rouge">--network none</code>: стабильные выходы совпали побайтово, независимый оракул
-пересчитал оба хеша. Отрицательные контроли дали ожидаемый <code class="language-plaintext highlighter-rouge">invalid</code>/код 2: изменение PICO после approval,
-незакрытая PubMed-скобка, маршрут человек → мышь без явного переноса, узел маршрута без объявленной
-системы и одно тормозящее звено против предсказания «усиливает».</p>
-
-<p>Дополнительно выполнены настоящие прогоны в Cloud: check → <code class="language-plaintext highlighter-rouge">needs_decision</code>, lock → <code class="language-plaintext highlighter-rouge">locked</code>, а реальный
-маршрут разобранной кампании отклонён до прогона — с видимой в облаке причиной. Это вычислительная
-проверка протокола, <strong>не клиническая и не биологическая валидация</strong>.</p>
-
-<p>RefCheck неприменим: в капсуле нет FASTA/GFF/GenBank, CDS или биологических маркеров.</p>
+<p>Карточка инструмента: <a href="https://caps.onsiteseq.io/CAPS-2026-00126">CAPS-2026-00126</a></p>
 
 </div>
-<script src="/assets/js/i18n.js?v=1797457900"></script>
-<script src="/assets/js/content-tables.js?v=1797457900"></script>
+<script src="/assets/js/i18n.js?v=1797616456"></script>
+<script src="/assets/js/content-tables.js?v=1797616456"></script>
 
         
           <button title="Toggle Theme" class="theme-toggle">
@@ -281,7 +183,7 @@ fingerprint. Старое утверждение отклоняется: кап�
           Свидетельство о государственной регистрации программы для ЭВМ №&nbsp;2026680748.<br>
           Проект начат в <a href="/mfti">МФТИ</a>, продолжен в аспирантуре <a href="/rnimu/">РНИМУ им. Н.И. Пирогова</a>.<br>
           Получение разрешений и валидация в процессе. Текущий статус — RUO. Только для научных исследований. Не для диагностики.<br>
-          Проект — участник <a href="https://sociocenter.info/1000stratups" target="_blank" rel="noopener">топ-1000 университетских стартапов</a> и <a href="https://rsmu.ru/research/mcnt/proekty/budushchee-mediciny/akseleracionnaja-programma-budushchee-mediciny" target="_blank" rel="noopener">Акселерационной программы «Будущее медицины»</a>.
+          Проект — участник <a href="https://sociocenter.info/1000stratups" target="_blank" rel="noopener">топ-1000 университетских стартапов</a> (<a href="/assets/pdf/rating.pdf" target="_blank" rel="noopener">место в рейтинге</a>) и <a href="https://rsmu.ru/research/mcnt/proekty/budushchee-mediciny/akseleracionnaja-programma-budushchee-mediciny" target="_blank" rel="noopener">Акселерационной программы «Будущее медицины»</a> (<a href="/assets/pdf/sertif.pdf" target="_blank" rel="noopener">сертификат участника</a>).
         </div>
       </div>
     </main><script async defer src="https://sdk.soopr.co/soopr.js"></script></body>
