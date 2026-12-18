@@ -5303,45 +5303,12 @@
 
   /* ── tracing.specificity: controls of multisynaptic neural tracing (CAPS-2026-00104) ── */
   EN['/tracing-specificity/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_tracing_specificity.svg" alt="Three regions joined by arrows running right to left, the leftmost inside the dashed outline of a parent structure, three time ticks below" style="max-height:120px;margin-bottom:1rem"><h1>Specificity of Multisynaptic Tracing</h1>' +
-    '<p style="font-size:1.2em;opacity:.75">"The virus reached the third synapse" is a claim about time and controls, not about a picture</p></div><hr>' +
-    '<h2>🧭 Why it matters</h2>' +
-    '<p>Transneuronal tracing of neural pathways looks convincing: a section, a label, a caption reading "second order". But nobody ever sees the number of synapses directly. It is inferred from when the label appeared in each region, which means from a time series, from controls and from the properties of the viral construct itself.</p>' +
-    '<p><strong>tracing.specificity</strong> takes a particular claim about a circuit apart and answers with three separate conclusions that must not be merged:</p>' +
-    '<ol><li><strong>Anatomical specificity</strong> — <code>supported</code>, <code>limited</code>, <code>not_supported</code> or <code>undetermined</code>. There is no numeric score.</li>' +
-    '<li><strong>Synaptic order</strong> — only <code>estimated</code>, and only if a pre-declared sequence of regions appears at strictly increasing times. The flag for "the exact count was observed directly" always stays <code>false</code>.</li>' +
-    '<li><strong>Functional connectivity</strong> — separately. An anatomical label does not establish it; a record of electrophysiology or perturbation of its own is required.</li></ol><hr>' +
-    '<h2>🧬 How the work goes</h2>' +
-    '<p>Three different checks, each under its own name, and none of them stands in for the others.</p>' +
-    '<ol><li><strong>The tracer construct.</strong> Direction and synaptic reach follow from the genotype, not from the experimenter\'s choice: Bartha is retrograde because of the deletion in the US region, ΔG rabies is restricted to one synapse because the glycoprotein gene is removed. The declared construct reference goes to <a href="/refcheck/">RefCheck</a>, whose core is proved in Lean 4. Every run carries both checks — the positive one and a <strong>deliberately wrong</strong> one, in which the reference base of the first assertion is substituted; if the substitution is accepted, the gate declares itself untrusted.</li>' +
-    '<li><strong>The region atlas.</strong> "A label in the locus coeruleus" denotes a different volume in different atlas versions: structure boundaries differ between CCFv2 and CCFv3. The capsule pins by SHA-256 <strong>the ontology file the protocol brings</strong> and resolves every name exactly, with no synonyms and no guessing. It ships no Allen Institute data: their terms permit redistribution for research and non-commercial purposes only.</li>' +
-    '<li><strong>Genetic access.</strong> If the claim rests on a driver line (<code>Dbh-Cre</code>, <code>TH-Cre</code>), a floxed allele or a knockout, it rests on a locus and on expression. The line record is checked by the same pinned RefCheck; the claimed cell population rests only on a separate validation record with numbers. Nothing in the sequence supplies those numbers.</li></ol>' +
-    '<p>The time series is what gives the order: at least three usable timepoints and a pre-declared sequence of regions are required. The engine computes the first detection of each region and checks that these times strictly increase — the sequence is never rearranged to fit the data.</p><hr>' +
-    '<h2>🧱 When the capsule refuses or suspends</h2>' +
-    '<ul><li>Any of the five required controls (injection leak, fibers of passage, no-virus control, off-target injection, spread volume) failed — specificity is <code>not_supported</code>. That is a substantive result, not an error.</li>' +
-    '<li>A control is missing, not performed or <code>unclear</code> — <code>undetermined</code>, and a human decides.</li>' +
-    '<li>RefCheck returned <code>MISMATCH</code> on the construct or on a line record — the claim is not supported.</li>' +
-    '<li>A declared region identifier does not match the one resolved against the atlas — not supported; a name that does not resolve — suspended.</li>' +
-    '<li><strong>The regions of the claim nest one inside another</strong> — the order is not estimated: a label seen in a child structure is seen in every parent, so a parent appearing later is not another synapse.</li>' +
-    '<li>A line is declared but the purity of the population is unmeasured, or claimed with no denominator — <code>undetermined</code>.</li>' +
-    '<li><strong>The integration site of a transgene is not established</strong> — the assessment is suspended even when the record passed RefCheck and purity was measured.</li>' +
-    '<li>A late timepoint with toxicity is excluded; a late timepoint with toxicity unassessed is excluded too, and calls for a decision.</li>' +
-    '<li><code>supported</code> requires at least three animals and independent replication in at least one timepoint; otherwise specificity is <code>limited</code>.</li></ul><hr>' +
-    '<h2>🔁 How it was checked</h2>' +
-    '<ul><li>An independent check that imports nothing from the capsule and never calls RefCheck: it recomputes the first appearance times, takes the reference bases again straight from the FASTA, derives the region hierarchy again from the structure paths of the ontology — and shows alongside that the validation fractions follow from no sequence at all.</li>' +
-    '<li>104 tests with no skips, including attempts to get around the checks.</li>' +
-    '<li>The image is built on a separate machine <strong>with no network</strong>, re-checking the SHA-256 of every file inside the image; two identical runs produce byte-identical results.</li>' +
-    '<li>Deliberately wrong controls on every gate: a substituted reference base, a substituted region identifier, a substituted line record.</li>' +
-    '<li>The construct and locus references are real and deposited: the SAD B19 genome (<code>EF206709.1</code>) and the mouse <em>Dbh</em> mRNA (<code>NM_138942.3</code>).</li></ul>' +
-    '<p><strong>The anatomy of the examples is synthetic. No external set with published numbers against which the assessment itself could be checked has been found yet — an open question, not a detail.</strong></p><hr>' +
-    av('🔴 Not planned', '🔴 Not planned', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00104">CAPS-2026-00104</a>') +
-    '<hr><h2>⚖️ What the capsule does not do</h2>' +
-    '<p>The capsule checks records and logic; it does not read histology and does not establish that a quotation is true. <strong>Checking the construct does not prove direction</strong>: RefCheck rules out a substituted or mislabelled batch, it does not derive retrograde spread from a genome; the deletion and the junction of ΔG constructs stay outside the marker check and are listed as unsupported. <strong>Coordinates and structure boundaries are not pinned</strong>: what is pinned is the hash of the ontology file together with names, identifiers and hierarchy, while voxel boundaries live in an annotation volume the capsule neither ships nor reads. <strong>A locus does not prove what a line labels</strong>: ectopic and transient developmental expression and the completeness of recombination are left to the validation record, and purity and completeness are counted separately and do not reduce to each other. A negative label does not prove the absence of a connection. A functional conclusion needs electrophysiology or perturbation; quantitative volumetric anatomy needs a capsule of its own. Research use only: not evidence of clinical efficacy, safety or functional connectivity.</p><hr>' +
-    '<h2>🔬 Sources</h2>' +
-    '<ul><li>📄 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4165084/">Card J. P., Enquist L. W. Transneuronal circuit analysis with pseudorabies viruses. <em>Curr Protoc Neurosci</em> 2014</a></li>' +
-    '<li>📄 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4469731/">Callaway E. M., Luo L. Monosynaptic circuit tracing with glycoprotein-deleted rabies viruses. <em>J Neurosci</em> 2015;35:8979-8985</a></li>' +
-    '<li>📄 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4939302/">Ruigrok T. J. H. et al. Caveats in transneuronal tracing with unmodified rabies virus. <em>Front Neural Circuits</em> 2016;10:46</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00104">Capsule card in the OnSiteSeq Caps registry</a></li></ul>';
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_tracing_specificity.svg" alt="Multisynaptic tracing scheme" style="max-height:120px;margin-bottom:1rem"><h1>Specificity of Multisynaptic Tracing</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Assessment of tracing using controls, timing and construct properties</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p><strong>tracing.specificity</strong> assesses a multisynaptic tracing claim using direction, injection site, five controls, label timing, spread, replication and toxicity. RefCheck verifies construct and driver-line references, while region names are checked against the input ontology.</p>' +
+    '<p>The result separately reports anatomical specificity, estimated synaptic order and functional connectivity. One timepoint cannot establish order, and an anatomical label does not prove function. Research use only (RUO).</p>' +
+    '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00104">Tool card CAPS-2026-00104</a></p>';
 
   /* ── compound.standardize: chemical identity under declared rules (CAPS-2026-00094) ── */
   EN['/compound-standardize/'] =
@@ -6482,46 +6449,12 @@
 
   /* ── tracing.specificity: controls of multisynaptic neural tracing (CAPS-2026-00104) ── */
   ZH['/tracing-specificity/'] =
-    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_tracing_specificity.svg" alt="三个脑区由自右向左的箭头相连，最左侧一个位于父结构的虚线轮廓之内，下方是三个时间刻度" style="max-height:120px;margin-bottom:1rem"><h1>多突触示踪的特异性</h1>' +
-    '<p style="font-size:1.2em;opacity:.75">「病毒已到达第三级突触」是关于时间与对照的论断，而不是关于一张图片</p></div><hr>' +
-    '<h2>🧭 为什么需要它</h2>' +
-    '<p>跨神经元的通路示踪看起来很有说服力：一张切片、一处标记、一行「二级」的图注。然而突触的数目从来没有人直接看到过。它是从标记在各脑区出现的时间推断出来的，也就是说，取决于时间序列、对照，以及病毒构建体本身的性质。</p>' +
-    '<p><strong>tracing.specificity</strong> 把一条关于神经环路的具体论断拆开，给出三个不可混为一谈的结论：</p>' +
-    '<ol><li><strong>解剖学特异性</strong>——<code>supported</code>、<code>limited</code>、<code>not_supported</code> 或 <code>undetermined</code>。没有数值评分。</li>' +
-    '<li><strong>突触级数</strong>——只能是 <code>estimated</code>，而且只有当预先声明的脑区序列按严格递增的时间依次出现时才成立。「突触数目为直接观测所得」这一标志始终为 <code>false</code>。</li>' +
-    '<li><strong>功能连接</strong>——单独给出。解剖标记并不能确立功能连接，需要自己的电生理或干预记录。</li></ol><hr>' +
-    '<h2>🧬 工作流程</h2>' +
-    '<p>三道各有其名的检查，彼此不能替代。</p>' +
-    '<ol><li><strong>示踪构建体。</strong>方向与可跨越的突触数取决于基因型，而不是实验者的选择：Bartha 之所以是逆行的，是因为 US 区段的缺失；ΔG 狂犬病毒之所以只跨一级突触，是因为糖蛋白基因被删除。所声明的构建体参考序列交由 <a href="/refcheck/">RefCheck</a> 核对，其核心已在 Lean 4 中证明。每次运行都包含两项检查：正向检查，以及一项<strong>故意做错的</strong>检查——把第一条断言的参考碱基替换掉；若这一替换被接受，该闸门即自行宣布不可信。</li>' +
-    '<li><strong>脑区本体。</strong>「蓝斑中的标记」在不同版本的图谱中所指的体积并不相同：结构边界在 CCFv2 与 CCFv3 之间就有差别。胶囊按 SHA-256 固定<strong>由方案随附的本体文件</strong>，并对每个名称作精确解析，不使用同义词，也不作猜测。胶囊不携带 Allen Institute 的任何数据：其使用条款只允许为研究和非商业目的再分发。</li>' +
-    '<li><strong>遗传通路。</strong>如果论断依赖驱动品系（<code>Dbh-Cre</code>、<code>TH-Cre</code>）、floxed 等位基因或敲除，那么它既依赖基因座，也依赖表达。品系记录由同一个固定版本的 RefCheck 核对；而所声称的细胞群，只能由一份带数字的独立验证记录来支撑。序列本身给不出这些数字。</li></ol>' +
-    '<p>给出级数的是时间序列：至少需要三个可用时间点和一个预先声明的脑区序列。引擎计算每个脑区首次被检出的时间，并检验这些时间是否严格递增——绝不为了迁就数据而重排序列。</p><hr>' +
-    '<h2>🧱 何时拒绝或暂停</h2>' +
-    '<ul><li>五项必备对照（注射点渗漏、过路纤维、无病毒对照、脱靶注射、扩散体积）中任何一项不通过——特异性为 <code>not_supported</code>。这是实质性结论，而非故障。</li>' +
-    '<li>对照缺失、未执行或为 <code>unclear</code>——<code>undetermined</code>，由人作决定。</li>' +
-    '<li>RefCheck 对构建体或品系记录返回 <code>MISMATCH</code>——论断不被支持。</li>' +
-    '<li>所声明的脑区标识符与按本体解析所得不一致——不被支持；名称无法解析——暂停。</li>' +
-    '<li><strong>论断中的脑区互相嵌套</strong>——不估计级数：在子结构中看到的标记，在其每一个父结构中同样可见，因此父结构更晚出现并不构成又一级突触。</li>' +
-    '<li>声明了品系，却未测定细胞群纯度，或所报纯度没有分母——<code>undetermined</code>。</li>' +
-    '<li><strong>转基因的整合位点未确定</strong>——即使记录通过了 RefCheck、纯度也已测得，评估仍然暂停。</li>' +
-    '<li>伴有毒性的晚期时间点被排除；毒性未评估的晚期时间点同样被排除，并需要作出决定。</li>' +
-    '<li><code>supported</code> 需要至少三只动物，并且至少在一个时间点上有独立重复；否则特异性为 <code>limited</code>。</li></ul><hr>' +
-    '<h2>🔁 如何检验</h2>' +
-    '<ul><li>一项不从胶囊导入任何代码、也从不调用 RefCheck 的独立检查：它重新计算各脑区首次出现的时间，直接从 FASTA 重新取出参考碱基，直接从本体中的结构路径重新推出脑区层级关系——并在旁边表明，验证中的那些比例无论如何都不可能由序列推出。</li>' +
-    '<li>104 项测试，无一跳过，其中包括绕过检查的尝试。</li>' +
-    '<li>镜像在另一台机器上<strong>断网</strong>构建，并在镜像内部重新核对每个文件的 SHA-256；两次相同的运行给出逐字节一致的结果。</li>' +
-    '<li>每道闸门都有故意做错的对照：替换参考碱基、替换脑区标识符、替换品系记录。</li>' +
-    '<li>构建体与基因座的参考序列都是真实且已登录的：SAD B19 基因组（<code>EF206709.1</code>）与小鼠 <em>Dbh</em> mRNA（<code>NM_138942.3</code>）。</li></ul>' +
-    '<p><strong>示例中的解剖数据为合成数据。目前尚未找到可用来检验这一评估本身、并且带有已发表数字的外部数据集——这是一个尚未解决的问题，而不是细枝末节。</strong></p><hr>' +
-    '<h2>📊 产品可用性</h2>' +
-    tbl(['平台', '可用状态'], [['<strong>OnSiteSeq Cockpit Edge</strong>', '🔴 未计划'], ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🔴 未计划'], ['<strong>OnSiteSeq Cockpit Cloud</strong>', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00104">CAPS-2026-00104</a>']]) +
-    '<hr><h2>⚖️ 胶囊不做什么</h2>' +
-    '<p>胶囊核对的是记录与逻辑，它不读组织学切片，也不证明引文为真。<strong>核对构建体并不能证明方向</strong>：RefCheck 排除的是替换与批次错误，而不是从基因组推出逆行传播；ΔG 构建体的缺失与连接处仍在标记检查之外，只能列为未获支持的内容。<strong>坐标与结构边界不被固定</strong>：被固定的是本体文件的哈希值以及名称、标识符和层级关系，而体素边界存在于胶囊既不携带也不读取的注释体积之中。<strong>基因座并不能证明品系标记了什么</strong>：异位表达、发育期的一过性表达以及重组的完全程度都留给验证记录，纯度与完全程度分别计算，彼此不可互相化约。标记为阴性并不能证明不存在连接。功能性结论需要电生理或干预；定量的体积解剖需要另一个胶囊。仅供研究使用：不构成临床疗效、安全性或功能连接的证据。</p><hr>' +
-    '<h2>🔬 来源</h2>' +
-    '<ul><li>📄 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4165084/">Card J. P., Enquist L. W. Transneuronal circuit analysis with pseudorabies viruses. <em>Curr Protoc Neurosci</em> 2014</a></li>' +
-    '<li>📄 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4469731/">Callaway E. M., Luo L. Monosynaptic circuit tracing with glycoprotein-deleted rabies viruses. <em>J Neurosci</em> 2015;35:8979-8985</a></li>' +
-    '<li>📄 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4939302/">Ruigrok T. J. H. et al. Caveats in transneuronal tracing with unmodified rabies virus. <em>Front Neural Circuits</em> 2016;10:46</a></li>' +
-    '<li>📄 <a href="https://caps.onsiteseq.io/CAPS-2026-00104">OnSiteSeq Caps 注册表中的胶囊卡片</a></li></ul>';
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_tracing_specificity.svg" alt="多突触示踪示意图" style="max-height:120px;margin-bottom:1rem"><h1>多突触示踪的特异性</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">根据对照、时间和构建体性质评估示踪结果</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p><strong>tracing.specificity</strong> 根据方向、注射部位、五项对照、标记出现时间、扩散、重复性和毒性评估多突触示踪论断。RefCheck 核对构建体和驱动品系参考序列，脑区名称则与输入本体进行核对。</p>' +
+    '<p>结果分别报告解剖学特异性、估计的突触级数和功能连接。单一时间点不能确定级数，解剖标记也不能证明功能。仅供科研使用（RUO）。</p>' +
+    '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00104">工具卡片 CAPS-2026-00104</a></p>';
 
   /* ── compound.standardize: chemical identity under declared rules (CAPS-2026-00094) ── */
   ZH['/compound-standardize/'] =
@@ -11310,7 +11243,7 @@
       'refcheck': ['RefCheck: Catalogue–Reference Consistency', 'Explicit assertions, exact sequences and annotation: numbering, bases, codons, residues and snapshot integrity. Strict scoped verdict; missing checks cannot PASS. Selected core proved in Lean 4. Since 0.3.1 the reason a gene was not found reads separately from the fact. No phenotype prediction. Capsule CAPS-2026-00108.'],
       'mapping-coverage': ['Mapping and Coverage Assessment', 'FASTQ or BAM/CRAM against a chosen reference: per-target depth and breadth, gaps and mapping uncertainty. No coverage does not establish gene absence. RUO. Capsule CAPS-2026-00052.'],
       'instrument-emulators': ['HPLC and Mass Spectrometer Emulators', 'Two virtual instruments operated over Physical MCP: the agent plans, a human approves. The HPLC answers the purity question, the mass spectrometer the mass question. The signal is calculated, it is not a measurement. Capsules CAPS-2026-00089 and CAPS-2026-00090.'],
-      'tracing-specificity': ['Specificity of Multisynaptic Tracing (tracing.specificity)', '"The virus reached the third synapse" is taken apart into three separate answers: anatomical specificity, an order estimated from time, and functional connectivity, which an anatomical label never establishes. The number of synapses is never observed directly. Three gates under their own names: the construct reference through RefCheck, the region ontology file pinned by hash, and genetic access, where the identity of a line record and the measured purity of a population are different answers. A label seen in a child structure is seen in every parent, so nested regions are not counted as another synapse, and a transgene with no established integration site suspends the assessment. Capsule CAPS-2026-00104.'],
+      'tracing-specificity': ['Specificity of Multisynaptic Tracing (tracing.specificity)', 'Assesses tracing using controls, timing, spread and toxicity. Separate results for anatomy, synaptic order and function. RefCheck verifies references; regions are checked against the input ontology. RUO. CAPS-2026-00104.'],
       'primers': ['Primer Designer', 'Primer3 candidates and panel auditing against uploaded genomes: isolate coverage, 3′ ends, off-target and cross-pair products. Research use only, not wet-lab validation. Capsule CAPS-2026-00051.'],
       'edge':         ['OnSiteSeq Edge', 'Autonomous hardware-software complex. On-site sequencing where samples are collected, in remote regions. Research use only (RUO). arm64 architecture, Nvidia Jetson AGX GPU.'],
       'agro':         ['OnSiteSeq Agro', 'Agricultural Edge configuration for research on plant and agricultural pathogens. Eleven directions have published AMD64 capsules; ARM64 builds for new panels and independent field validation remain ahead. RUO.'],
@@ -11490,7 +11423,7 @@
       'refcheck': ['RefCheck：目录与参考一致性', '明确断言、准确序列及注释：编号、碱基、密码子、残基和快照完整性。严格限定范围，缺失检查不能 PASS；部分核心已用 Lean 4 证明。自 0.3.1 起，未找到基因的原因与事实本身分开读。不预测表型。胶囊 CAPS-2026-00108。'],
       'mapping-coverage': ['序列比对与覆盖度评估', '使用 FASTQ 或 BAM/CRAM 与选定参考，输出逐目标深度、覆盖广度、缺口及比对不确定性。无覆盖不等于基因缺失。仅供研究。胶囊 CAPS-2026-00052。'],
       'instrument-emulators': ['液相色谱仪与质谱仪模拟器', '两台通过 Physical MCP 操作的虚拟仪器：智能体制定方案，由人批准。液相色谱仪回答纯度问题，质谱仪回答质量问题。信号为计算所得，并非测量结果。胶囊 CAPS-2026-00089 和 CAPS-2026-00090。'],
-      'tracing-specificity': ['多突触示踪的特异性（tracing.specificity）', '「病毒已到达第三级突触」被拆成三个互不替代的结论：解剖学特异性、由时间推出的突触级数估计，以及功能连接——后者绝不能由解剖标记确立。突触的数目从来不是直接看到的。三道闸门各有其名：构建体参考序列交由 RefCheck 核对，脑区本体文件按哈希固定，以及遗传通路——品系记录的身份与所测得的细胞群纯度是两个不同的答案。在子结构中看到的标记，在其每一个父结构中同样可见，因此互相嵌套的脑区不会被算作又一级突触；整合位点未确定的转基因则使评估暂停。胶囊 CAPS-2026-00104。'],
+      'tracing-specificity': ['多突触示踪的特异性（tracing.specificity）', '根据对照、时间、扩散和毒性评估示踪结果，分别报告解剖、突触级数和功能。RefCheck 核对参考序列，脑区与输入本体核对。仅供科研使用。CAPS-2026-00104。'],
       'primers': ['引物设计器', 'Primer3 候选引物及上传基因组的面板审核：菌株覆盖、3′ 末端、脱靶和交叉引物产物。仅供研究，不替代湿实验验证。胶囊 CAPS-2026-00051。'],
       'hpv': ['人乳头瘤病毒 (HPV)', '高危型 HPV 基因分型、宿主基因组整合状态与甲基化分流,用于宫颈癌预防 — 从病因到预防的关键环节'],
       'gonorrhoeae': ['淋病 (淋病奈瑟菌)', '淋病奈瑟菌耐药性检测 — WHO 重点 AMR 病原体。云端按菌株分析:胶囊 CAPS-2026-00026。'],
