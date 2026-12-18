@@ -4374,6 +4374,17 @@
     '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00104">Tool card CAPS-2026-00104</a></p>';
 
   /* ── compound.standardize: chemical identity under declared rules (CAPS-2026-00147) ── */
+  /* ── trial.safety: descriptive adverse-event summaries (CAPS-2026-00148) ── */
+  EN['/trial-safety/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_trial_safety.svg" alt="Descriptive adverse-event summaries" style="max-height:120px;margin-bottom:1rem"><h1>Descriptive adverse-event summaries</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Proportions and rates with exact intervals, under an approved plan</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool summarizes adverse events by arm and MedDRA preferred term: participants with at least one event, every recorded event including repeats, events inside the declared exposure window, and serious events separately. A proportion of participants gets an exact Clopper-Pearson interval; a rate of events over person-time gets an exact Poisson interval.</p>' +
+    '<p>A proportion and a rate answer different questions, and the tool exists largely to keep them apart. On the reference set both arms land on the same 182.625 events per 100 person-years out of different counts over different exposure, while their proportions are 0.750 and 0.667: a reader who takes one for the other sees the arms as equal where they differ, or as different where they do not.</p>' +
+    '<p>Exposure is a declaration, not an assumption. An event with an onset past the window stays in the overall count and leaves the rate: on the same set the rate falls from 182.625 to 146.100 while the proportion does not move at all. Missing person-time is not zero person-time: the participant leaves the denominator, which <strong>raises</strong> the rate to 243.500, and the run comes back for review rather than reporting the higher number as a finding.</p>' +
+    '<p>A wrong input is refused rather than repaired: an unapproved plan, an unknown participant, an undeclared arm, another MedDRA version, duplicate identifiers and negative person-time. Every proportion and interval is cross-checked on every run against an independent computation in R (<code>binom.test</code>, <code>poisson.test</code>).</p>' +
+    '<p>The tool draws no causal conclusions, does not compare arms, does not estimate incidence in a target population and does not establish the absence of a rare risk. A rate describes a table of records; specialist assessment is mandatory. Research use only (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00148">CAPS-2026-00148</a></p>';
   EN['/compound-standardize/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_compound_standardize.svg" alt="Chemical structure identity and normalization" style="max-height:120px;margin-bottom:1rem"><h1>Chemical structure identity and normalization</h1>' +
     '<p style="font-size:1.2em;opacity:.75">RDKit and InChI under explicitly declared rules</p></div><hr>' +
@@ -4761,6 +4772,17 @@
     '<p><a href="https://caps.onsiteseq.io/CAPS-2026-00104">工具卡片 CAPS-2026-00104</a></p>';
 
   /* ── compound.standardize: chemical identity under declared rules (CAPS-2026-00147) ── */
+  /* ── trial.safety: descriptive adverse-event summaries (CAPS-2026-00148) ── */
+  ZH['/trial-safety/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_trial_safety.svg" alt="不良事件描述性汇总" style="max-height:120px;margin-bottom:1rem"><h1>不良事件描述性汇总</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">在获批方案下给出带精确区间的比例与发生率</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具按组别和 MedDRA 首选术语汇总不良事件：至少发生一次事件的受试者、包含重复在内的全部记录事件、落在所声明暴露窗口内的事件，以及单独列出的严重事件。受试者比例给出精确的 Clopper-Pearson 区间，事件对人时的发生率给出精确的 Poisson 区间。</p>' +
+    '<p>比例与发生率回答的是不同的问题，该工具的存在很大程度上正是为了不让二者混淆。在参考数据集中，两组由不同的计数和不同的暴露得到同一个发生率 182.625 例/100 人年，而比例分别为 0.750 与 0.667：把其中一个当作另一个的读者，会在两组不同之处看到相同，或在相同之处看到不同。</p>' +
+    '<p>暴露是声明，而非假定。起始时间晚于窗口的事件仍计入总计数，但退出发生率：在同一数据集中发生率由 182.625 降至 146.100，而比例完全不变。缺失的人时不等于零人时：该受试者退出分母，发生率因此<strong>上升</strong>至 243.500，运行结果返回待复核，而不是把这个更高的数字当作结论。</p>' +
+    '<p>错误输入被拒绝而不是被修补：未获批的方案、未知受试者、未声明的组别、其他 MedDRA 版本、重复标识符以及为负的人时。每次运行都会将全部比例和区间与 R 中的独立计算（<code>binom.test</code>、<code>poisson.test</code>）比对。</p>' +
+    '<p>该工具不做因果推断，不比较组间差异，不估计目标人群的发病率，也不能确立罕见风险的不存在。发生率描述的是一张记录表；专业人员的评估必不可少。仅供科研使用（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00148">CAPS-2026-00148</a></p>';
   ZH['/compound-standardize/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_compound_standardize.svg" alt="化学结构身份与规范化" style="max-height:120px;margin-bottom:1rem"><h1>化学结构身份与规范化</h1>' +
     '<p style="font-size:1.2em;opacity:.75">按照明确规则运行 RDKit 和 InChI</p></div><hr>' +
@@ -9403,6 +9425,7 @@
       'clinical-design': ['Sample Size for a Continuous Endpoint (clinical.design.continuous)', "The tool calculates sample size for two-arm superiority with a continuous outcome using the exact noncentral t distribution. It reports achieved power, dropout adjustment and sensitivity analyses. RUO. CAPS-2026-00144."],
       'clinical-design-binary': ['Sample Size for a Binary Endpoint (clinical.design.binary)', "The tool calculates sample size for two-arm superiority with a binary outcome under an explicitly declared formula. Integer arithmetic is used and DesignCore confirms the smallest n. RUO. CAPS-2026-00145."],
       'mechanism-chain': ['A Mechanistic Claim, Link by Link', "The tool appraises a mechanistic claim link by link and system by system. It tracks the weakest link, separates necessity from sufficiency and assesses loop direction and amplification evidence separately. RUO. CAPS-2026-00132."],
+      'trial-safety': ["Descriptive adverse-event summaries", "The tool summarizes adverse events by arm and MedDRA preferred term with exact Clopper-Pearson and Poisson intervals. A proportion and a rate answer different questions: both arms of the reference set reach 182.625 per 100 person-years while their proportions are 0.750 and 0.667. Missing exposure is not zero, and an event outside the window is not lost. RUO. CAPS-2026-00148."],
       'compound-standardize': ["Chemical structure identity and normalization", "The tool normalizes chemical structures under declared RDKit and InChI rules for salts, charge, tautomers and stereochemistry. It returns a standard structure, InChIKey and exact mass. A declared mass is checked against both the printed precision and the gap between two published element tables. RUO. CAPS-2026-00147."],
       'he-costeffect': ['Cost-Effectiveness of Competing Strategies', "The Markov cohort model compares strategies by costs and effects with declared cycles, discounting and half-cycle correction. It removes dominated strategies and reports incremental pairs and ICERs. RUO. CAPS-2026-00097."],
       'trial-estimand': ['The Treatment Effect under a Declared Estimand (trial.estimand)', "The tool estimates treatment effect under a declared ICH E9(R1) estimand: population, variable, intercurrent-event strategies, summary measure and relevance threshold. RUO. CAPS-2026-00102."],
@@ -9581,6 +9604,7 @@
       'clinical-design': ['连续型结局的样本量 (clinical.design.continuous)', "该工具使用精确非中心 t 分布，计算连续结局双臂优效研究的样本量，报告实际效能、脱落校正和敏感性分析。 RUO. CAPS-2026-00144."],
       'clinical-design-binary': ['二分类结局的样本量 (clinical.design.binary)', "该工具根据明确声明的公式，计算二分类结局双臂优效研究的样本量，采用整数算术，并由 DesignCore 确认最小 n。 RUO. CAPS-2026-00145."],
       'mechanism-chain': ['逐环节拆解机制主张', "该工具按环节和实验系统评估机制论断，追踪最弱环节，区分必要性与充分性，并分别评估环路方向和增强证据。 RUO. CAPS-2026-00132."],
+      'trial-safety': ["不良事件描述性汇总", "该工具按组别和 MedDRA 首选术语汇总不良事件，给出精确的 Clopper-Pearson 与 Poisson 区间。比例与发生率回答不同的问题：参考数据集的两组同为 182.625 例/100 人年，而比例为 0.750 与 0.667。缺失暴露不等于零，窗口之外的事件也不会丢失。 RUO. CAPS-2026-00148."],
       'compound-standardize': ["化学结构身份与规范化", "该工具按照声明的 RDKit 和 InChI 规则规范化化学结构，包括盐、电荷、互变异构体和立体化学，返回标准结构、InChIKey 和精确质量。所声明的质量同时按打印精度与两份已发布元素质量表之间的差值比对。 RUO. CAPS-2026-00147."],
       'he-costeffect': ['竞争策略的成本效果', "马尔可夫队列模型按声明的周期、贴现和半周期校正比较策略成本与效果，排除被支配策略并报告增量结果和 ICER。 RUO. CAPS-2026-00097."],
       'trial-estimand': ['已声明估计目标下的治疗效应（trial.estimand）', "该工具根据声明的 ICH E9(R1) 估计目标评估治疗效果，包括人群、变量、伴发事件策略、汇总指标和相关性阈值。 RUO. CAPS-2026-00102."],
