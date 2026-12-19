@@ -252,7 +252,7 @@ clinstat_entries:
     desc: "Инструмент нормализует таблицы гистопатологических находок по закреплённому словарю INHAND, шкале тяжести и правилам чтения. Сохраняет происхождение строк, объединяет находки по уникальным животным и формирует вход для tox.evidence. RUO. CAPS-2026-00152."
     image: /assets/images/logo/icon_histopath_findings.svg
 
-  - title: Дозоискание фазы 1: 3+3, BOIN и CRM (trial.escalation)
+  - title: "Дозоискание фазы 1: 3+3, BOIN и CRM (trial.escalation)"
     url: trial-escalation
     accent: "#b45309"
     caps: [CAPS-2026-00156]
