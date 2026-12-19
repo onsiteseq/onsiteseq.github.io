@@ -224,6 +224,13 @@ clinstat_entries:
     desc: "Инструмент анализирует подсчитанные исходы доклинического исследования по дозовым группам: частоту находки, точное сравнение с одновременным контролем и минимальное число случаев, которое опыт мог бы выявить. RUO. CAPS-2026-00143."
     image: /assets/images/logo/icon_tox_evidence.svg
 
+  - title: Гистопатологические находки под объявленными соглашениями (histopath.findings)
+    url: histopath-findings
+    accent: "#0f766e"
+    caps: [CAPS-2026-00152]
+    desc: "Инструмент нормализует таблицы гистопатологических находок по закреплённому словарю INHAND, шкале тяжести и правилам чтения. Сохраняет происхождение строк, объединяет находки по уникальным животным и формирует вход для tox.evidence. RUO. CAPS-2026-00152."
+    image: /assets/images/logo/icon_histopath_findings.svg
+
   - title: Размер выборки при непрерывном исходе (clinical.design.continuous)
     url: clinical-design
     accent: "#1d4ed8"
