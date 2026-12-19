@@ -4339,6 +4339,15 @@
     '<p>Examinations and findings are separate, so not examined never becomes not found. NTP adenoma/carcinoma combination counts unique animals rather than summing cases. Declared molecular statements are checked separately by pinned RefCheck 0.3.1 with positive and deliberately wrong controls.</p>' +
     '<p>Outputs include a normalised table, summary.json, a limitations leaflet and input for tox.evidence. Whole-slide image analysis, diagnosis and safety conclusions are outside version 0.1 (RUO).</p>' +
     '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00152">CAPS-2026-00152</a></p>';
+  /* ── trial.escalation: phase-I dose finding (CAPS-2026-00156) ── */
+  EN['/trial-escalation/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_trial_escalation.svg" alt="Dose escalation from DLT observations" style="max-height:120px;margin-bottom:1rem"><h1>Phase-I Dose Finding: 3+3, BOIN and CRM</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Rule-selected dose and scenario-specific operating characteristics</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool applies a declared 3+3, BOIN or CRM rule to chronological DLT observations. BOIN prints integer decision boundaries and uses PAVA for final selection; CRM fixes the skeleton, prior, grid and nearest-target rule.</p>' +
+    '<p>Separate simulations report selection probabilities, expected patients and DLT under declared true-toxicity scenarios. Skeletons and scenarios are design assumptions.</p>' +
+    '<p>MTD is neither a recommended phase-II dose nor a safety conclusion. The tool does not assign patients and does not replace protocol, clinical, ethical or regulatory review (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00156">CAPS-2026-00156</a></p>';
   /* ── clinical.design.continuous: sample size for a continuous endpoint (CAPS-2026-00144) ── */
   EN['/clinical-design/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_clinical_design.svg" alt="Sample Size for a Continuous Endpoint" style="max-height:120px;margin-bottom:1rem"><h1>Sample Size for a Continuous Endpoint</h1>' +
@@ -4847,6 +4856,15 @@
     '<p>检查和发现分别记录，因此未检查不会变成未发现。按 NTP 规则合并腺瘤和癌时按唯一动物计数，而不是相加。声明的分子论断由固定的 RefCheck 0.3.1 单独核对，并包含阳性和故意错误的对照。</p>' +
     '<p>输出包括规范化表格、summary.json、限制说明及 tox.evidence 输入。0.1 版不分析全切片图像，也不作出诊断或安全性结论（RUO）。</p>' +
     '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00152">CAPS-2026-00152</a></p>';
+  /* ── trial.escalation：I 期剂量探索 (CAPS-2026-00156) ── */
+  ZH['/trial-escalation/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_trial_escalation.svg" alt="根据 DLT 观察递增剂量" style="max-height:120px;margin-bottom:1rem"><h1>I 期剂量探索：3+3、BOIN 和 CRM</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">规则选择的剂量与特定场景下的运行特征</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具将预先声明的 3+3、BOIN 或 CRM 规则应用于按时间排列的 DLT 观察。BOIN 输出整数决策边界并使用 PAVA 作最终选择；CRM 固定骨架、先验、网格和最近目标规则。</p>' +
+    '<p>独立模拟报告在声明的真实毒性场景下选择各剂量的概率、预期患者数和 DLT 数。骨架和场景均属于设计假设。</p>' +
+    '<p>MTD 既不是 II 期推荐剂量，也不是安全性结论。工具不为患者分配剂量，也不替代方案、临床、伦理和监管审查（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00156">CAPS-2026-00156</a></p>';
   /* ── clinical.design.continuous：连续型结局的样本量 (CAPS-2026-00144) ── */
   ZH['/clinical-design/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_clinical_design.svg" alt="连续型结局的样本量" style="max-height:120px;margin-bottom:1rem"><h1>连续型结局的样本量</h1>' +
@@ -9646,6 +9664,7 @@
       'adme-profile': ['Measured Stability in Liver Microsomes (adme.profile)', "The tool assesses metabolic stability from parent-compound depletion in liver microsomes. Independent runs receive separate log-linear fits and half-life and apparent CLint estimates. RUO. CAPS-2026-00135."],
       'tox-evidence': ['Counted Outcomes and What the Study Could Not See (tox.evidence)', "The tool analyses counted preclinical outcomes by dose group: incidence, an exact comparison with the concurrent control and the smallest number of cases the study could detect. RUO. CAPS-2026-00143."],
       'histopath-findings': ['Histopathology Findings under Declared Conventions (histopath.findings)', "The tool normalises histopathology tables against pinned INHAND, severity and reading conventions. It preserves row provenance, combines findings by unique animals and produces input for tox.evidence. RUO. CAPS-2026-00152."],
+      'trial-escalation': ['Phase-I Dose Finding: 3+3, BOIN and CRM (trial.escalation)', "The tool applies a declared dose-escalation rule to DLT observations and simulates selection and patient burden under design assumptions. MTD is not an RP2D or safety conclusion. RUO. CAPS-2026-00156."],
       'clinical-design': ['Sample Size for a Continuous Endpoint (clinical.design.continuous)', "The tool calculates sample size for two-arm superiority with a continuous outcome using the exact noncentral t distribution. It reports achieved power, dropout adjustment and sensitivity analyses. RUO. CAPS-2026-00144."],
       'clinical-design-binary': ['Sample Size for a Binary Endpoint (clinical.design.binary)', "The tool calculates sample size for two-arm superiority with a binary outcome under an explicitly declared formula. Integer arithmetic is used and DesignCore confirms the smallest n. RUO. CAPS-2026-00145."],
       'mechanism-chain': ['A Mechanistic Claim, Link by Link', "The tool appraises a mechanistic claim link by link and system by system. It tracks the weakest link, separates necessity from sufficiency and assesses loop direction and amplification evidence separately. RUO. CAPS-2026-00132."],
@@ -9835,6 +9854,7 @@
       'adme-profile': ['肝微粒体中已测定的稳定性 (adme.profile)', "该工具根据肝微粒体中原型化合物的减少评估代谢稳定性，对独立运行分别进行对数线性拟合，估计半衰期和表观 CLint。 RUO. CAPS-2026-00135."],
       'tox-evidence': ['已计数的结局，以及这项实验看不见的东西 (tox.evidence)', "该工具按剂量组分析已计数的临床前结局，包括发生率、与同期对照的精确比较，以及研究能够检出的最少病例数。 RUO. CAPS-2026-00143."],
       'histopath-findings': ['按声明约定整理组织病理学发现 (histopath.findings)', "该工具根据固定的 INHAND 词表、严重程度和阅读约定规范化组织病理学表格，保留每行来源，按唯一动物合并发现，并生成 tox.evidence 输入。仅供科研使用。CAPS-2026-00152。"],
+      'trial-escalation': ['I 期剂量探索：3+3、BOIN 和 CRM (trial.escalation)', "该工具将声明的剂量递增规则应用于 DLT 观察，并在设计假设下模拟剂量选择和患者负担。MTD 不是 II 期推荐剂量或安全性结论。仅供科研使用。CAPS-2026-00156。"],
       'clinical-design': ['连续型结局的样本量 (clinical.design.continuous)', "该工具使用精确非中心 t 分布，计算连续结局双臂优效研究的样本量，报告实际效能、脱落校正和敏感性分析。 RUO. CAPS-2026-00144."],
       'clinical-design-binary': ['二分类结局的样本量 (clinical.design.binary)', "该工具根据明确声明的公式，计算二分类结局双臂优效研究的样本量，采用整数算术，并由 DesignCore 确认最小 n。 RUO. CAPS-2026-00145."],
       'mechanism-chain': ['逐环节拆解机制主张', "该工具按环节和实验系统评估机制论断，追踪最弱环节，区分必要性与充分性，并分别评估环路方向和增强证据。 RUO. CAPS-2026-00132."],
