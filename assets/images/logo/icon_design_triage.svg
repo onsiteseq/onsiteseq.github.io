@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<!-- design.triage (CAPS-2026-00155): структура, корпус и явная развилка совпадения/новизны. -->
+<path d="M18 30l12-8 12 8v14l-12 8-12-8z" fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+<circle cx="30" cy="37" r="4" fill="#7c3aed"/>
+<path d="M48 37h13M61 37l10-13M61 37l10 13" fill="none" stroke="#475569" stroke-width="2.5"/>
+<rect x="70" y="14" width="17" height="16" rx="3" fill="#b45309" fill-opacity="0.15" stroke="#b45309" stroke-width="2"/>
+<path d="M74 22l3 3 6-7" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round"/>
+<rect x="70" y="44" width="17" height="16" rx="3" fill="none" stroke="#475569" stroke-width="2"/>
+<path d="M18 70h64M24 70v10M40 70v10M56 70v10M72 70v10" stroke="#475569" stroke-width="2"/>
+<circle cx="24" cy="70" r="4" fill="#b45309"/>
+<circle cx="40" cy="70" r="4" fill="#7c3aed"/>
+<circle cx="56" cy="70" r="4" fill="#94a3b8"/>
+<circle cx="72" cy="70" r="4" fill="#94a3b8"/>
+</svg>

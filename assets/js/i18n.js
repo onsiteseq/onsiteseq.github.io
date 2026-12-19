@@ -4296,6 +4296,15 @@
     '<p>Whether the pocket is empty is checked separately: if the receptor overlaps the crystal ligand of the control and no overlap was declared, the run is refused before the engine starts, naming the distance and the number of contacts. A declared overlap — covalent docking, a fragment kept on purpose — goes through with a flag.</p>' +
     '<p>A docking score is not affinity and a pose does not prove a binding mode. Research use only (RUO).</p>' +
     '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00146">CAPS-2026-00146</a></p>';
+  /* ── design.triage: generated-structure triage (CAPS-2026-00155) ── */
+  EN['/design-triage/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_design_triage.svg" alt="Structure checked against a corpus" style="max-height:120px;margin-bottom:1rem"><h1>Triage of Generated Molecules</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Novelty, training duplicates, retrosynthesis and filters</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool assesses already-generated structures after compound.standardize 0.2.0. Model, version, seed, conditions and the comparison corpus are declared in advance, and both sides must share standardisation rules and a proved upstream receipt.</p>' +
+    '<p>It distinguishes training and known duplicates, stereoisomers, salt/component variants, Morgan-Tanimoto similarity and novelty against the declared corpus. Versioned retrosynthesis output, physicochemical rules and PAINS are reported separately.</p>' +
+    '<p>Novelty is not patent freedom, no corpus match does not prove absence of training reproduction, and a retrosynthesis answer is not a verified route. The decision belongs to a specialist (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00155">CAPS-2026-00155</a></p>';
   /* ── library.screen: declared funnel and retrospective enrichment (CAPS-2026-00154) ── */
   EN['/library-screen/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_library_screen.svg" alt="Library funnel with actives and decoys" style="max-height:120px;margin-bottom:1rem"><h1>Library Funnel and Retrospective Enrichment</h1>' +
@@ -4795,6 +4804,15 @@
     '<p>口袋是否为空单独检查：若受体与对照的晶体配体重叠而未加声明，运行在引擎启动前即被拒绝，并给出最短距离与接触对数。已声明的重叠（共价对接、有意保留的片段）则带标记通过。</p>' +
     '<p>对接评分不等于亲和力，姿态也不能证明结合方式。仅供科研使用（RUO）。</p>' +
     '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00146">CAPS-2026-00146</a></p>';
+  /* ── design.triage：生成分子的接收评估 (CAPS-2026-00155) ── */
+  ZH['/design-triage/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_design_triage.svg" alt="根据语料库检查结构" style="max-height:120px;margin-bottom:1rem"><h1>生成分子的接收评估</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">新颖性、训练重复、逆合成与过滤</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具在 compound.standardize 0.2.0 之后评估已生成的结构。模型、版本、随机种子、条件和比较语料库预先声明，双方必须采用相同的标准化规则并具有经过证明的上游回执。</p>' +
+    '<p>工具区分训练集和已知物重复、立体异构体、盐或组分变体、Morgan-Tanimoto 相似性及相对于声明语料库的新颖性，并分别报告带版本的逆合成输出、物理化学规则和 PAINS。</p>' +
+    '<p>新颖性不等于专利自由，语料库无匹配不能证明未复现训练集，逆合成答案也不是经验证的路线。决定由专家作出（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00155">CAPS-2026-00155</a></p>';
   /* ── library.screen：化合物库漏斗与回顾性富集 (CAPS-2026-00154) ── */
   ZH['/library-screen/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_library_screen.svg" alt="包含活性化合物和诱饵的库漏斗" style="max-height:120px;margin-bottom:1rem"><h1>化合物库漏斗与回顾性富集</h1>' +
@@ -9623,6 +9641,7 @@
       'structure-confidence': ['Confidence of a Predicted Model at a Declared Site (structure.confidence)', "The tool reports what a declared set of predicted models says about the confidence of a declared site, not of the chain on average: per-residue pLDDT, both sides of the asymmetric position error and the disagreement between predictions. Thresholds and rules are declared by the document; a single model is refused and a .pdb file is not accepted. RUO. CAPS-2026-00153."],
       'docking-screen': ['A Docking Run under Its Declared Conventions (docking.screen)', "The tool runs repeated docking calculations on pinned, prepared structures. It reports poses, scores, redocking controls and reproducibility under the declared settings. It also checks whether the pocket is empty: an undeclared overlap between the receptor and the crystal ligand is refused before the engine starts. RUO. CAPS-2026-00146."],
       'library-screen': ['Library Funnel and Retrospective Enrichment (library.screen)', "The tool analyses a declared library funnel with mandatory actives and decoys, locked thresholds, EF/BEDROC, confidence intervals and random-ranking controls. Enrichment does not predict activity. RUO. CAPS-2026-00154."],
+      'design-triage': ['Triage of Generated Molecules (design.triage)', "The tool checks generated structures after compound.standardize: training duplicates, stereoisomers, salts, corpus similarity, versioned retrosynthesis and declared filters. Novelty is not patent freedom. RUO. CAPS-2026-00155."],
       'sar-explore': ['A Potency Series under Its Declared Conventions (sar.explore)', "The tool analyses a measured potency series: compound comparisons, nearest-neighbour prediction error and scaffold-split checks. Fold, censoring and split conventions are declared in advance. RUO. CAPS-2026-00137."],
       'adme-profile': ['Measured Stability in Liver Microsomes (adme.profile)', "The tool assesses metabolic stability from parent-compound depletion in liver microsomes. Independent runs receive separate log-linear fits and half-life and apparent CLint estimates. RUO. CAPS-2026-00135."],
       'tox-evidence': ['Counted Outcomes and What the Study Could Not See (tox.evidence)', "The tool analyses counted preclinical outcomes by dose group: incidence, an exact comparison with the concurrent control and the smallest number of cases the study could detect. RUO. CAPS-2026-00143."],
@@ -9811,6 +9830,7 @@
       'structure-confidence': ['预测模型在所声明位点上的置信度 (structure.confidence)', "该工具回答所声明的一组预测模型就所声明位点的置信度说了什么，而非整链的平均：逐残基 pLDDT、不对称位置误差的两侧，以及不同预测之间的分歧。阈值与规则由文档声明；单一模型会被拒绝，.pdb 文件不被接受。仅供科研使用。CAPS-2026-00153。"],
       'docking-screen': ['在所声明的约定之下运行的对接 (docking.screen)', "该工具在固定的已准备结构上重复运行对接，报告姿态、评分、重对接对照和声明设置下的可重复性。并单独检查口袋是否为空：未加声明的受体与晶体配体重叠在引擎启动前即被拒绝。 RUO. CAPS-2026-00146."],
       'library-screen': ['化合物库漏斗与回顾性富集 (library.screen)', "该工具分析声明的化合物库漏斗，要求活性化合物和诱饵、固定阈值、EF/BEDROC、置信区间及随机排序对照。富集不能预测活性。仅供科研使用。CAPS-2026-00154。"],
+      'design-triage': ['生成分子的接收评估 (design.triage)', "该工具在 compound.standardize 后检查生成结构：训练重复、立体异构体、盐、语料库相似性、带版本的逆合成和声明的过滤器。新颖性不等于专利自由。仅供科研使用。CAPS-2026-00155。"],
       'sar-explore': ['在所声明的约定之下阅读的活性序列 (sar.explore)', "该工具分析实测活性序列，包括化合物比较、最近邻预测误差和骨架划分检查。倍数、删失和划分规则预先声明。 RUO. CAPS-2026-00137."],
       'adme-profile': ['肝微粒体中已测定的稳定性 (adme.profile)', "该工具根据肝微粒体中原型化合物的减少评估代谢稳定性，对独立运行分别进行对数线性拟合，估计半衰期和表观 CLint。 RUO. CAPS-2026-00135."],
       'tox-evidence': ['已计数的结局，以及这项实验看不见的东西 (tox.evidence)', "该工具按剂量组分析已计数的临床前结局，包括发生率、与同期对照的精确比较，以及研究能够检出的最少病例数。 RUO. CAPS-2026-00143."],
