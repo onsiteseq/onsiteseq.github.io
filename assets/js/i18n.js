@@ -4276,6 +4276,17 @@
     '<p>The tool checks a declared residue in a deposited PDB entry using the chain, reference sequence and isoform. It distinguishes polymer, author and reference-sequence numbering.</p>' +
     '<p>It does not assess coordinates, geometry, function or binding. The result applies only to the declared position and record (RUO).</p>' +
     '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00130">CAPS-2026-00130</a></p>';
+  /* ── structure.confidence: confidence of a predicted model at a declared site (CAPS-2026-00153) ── */
+  EN['/structure-confidence/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_structure_confidence.svg" alt="Per-residue confidence at the declared site against one number for the whole chain" style="max-height:120px;margin-bottom:1rem"><h1>Confidence of a Predicted Model at a Declared Site</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Per-residue pLDDT, predicted position error and disagreement between predictions</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool reports what a declared set of predicted models says about the confidence of a <b>declared site</b> — not of the whole chain and not on average over it. One number for the chain belongs to none of its residues: in the human KRAS model, stated at pLDDT 91.52, the worst residue of the 59-76 site where clinically used KRAS inhibitors bind is 73.06, and the membrane anchor of the same model falls to 45.16.</p>' +
+    '<p>The word about a site follows from the choice of prediction: at a declared threshold of 80.00 the same site is <code>not_confident</code> in human KRAS and <code>confident</code> in mouse Kras, although the sequences differ only at positions 132 and 187, outside the site. The best member does not rescue the set, and a single model is refused: with one model the spread is zero by construction, not by agreement.</p>' +
+    '<p>Predicted position error is asymmetric and arrives in whole angstroms: for one and the same pair of residues, 20 A one way and 7 A the other. The tool prints both sides and the one it compared; the direction, all five thresholds and the tie rule are declared by the document. A <code>.pdb</code> file is refused: there confidence is placed in the B-factor column without being declared as such.</p>' +
+    '<p>The word, the flags, the worst residue and the spread are proved in Lean 4 (the <code>ConfCore</code> core) and recomputed on every run; the declared residues are checked separately by pinned RefCheck 0.3.1 with a positive and a deliberately wrong control.</p>' +
+    '<p>pLDDT is not accuracy and not evidence of a conformation; agreement between predictions says nothing about binding, a pocket or function: coordinates are not read (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00153">CAPS-2026-00153</a></p>';
   /* ── docking.screen: a docking run under its declared conventions (CAPS-2026-00146) ── */
   EN['/docking-screen/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_docking_screen.svg" alt="A Docking Run under Its Declared Conventions" style="max-height:120px;margin-bottom:1rem"><h1>A Docking Run under Its Declared Conventions</h1>' +
@@ -4755,6 +4766,17 @@
     '<p>该工具根据链、参考序列和同工型核对 PDB 记录中的声明残基，区分聚合物编号、作者编号和参考序列编号。</p>' +
     '<p>不评估坐标、几何、功能或结合。结果仅适用于声明的位置和记录（RUO）。</p>' +
     '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00130">CAPS-2026-00130</a></p>';
+  /* ── 预测模型在所声明位点上的置信度 (CAPS-2026-00153) ── */
+  ZH['/structure-confidence/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_structure_confidence.svg" alt="所声明位点的逐残基置信度与整链的单一数值" style="max-height:120px;margin-bottom:1rem"><h1>预测模型在所声明位点上的置信度</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">逐残基 pLDDT、预测位置误差以及不同预测之间的分歧</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具回答：所声明的一组预测模型就<b>所声明位点</b>的置信度说了什么——不是整条链，也不是其平均值。整链的单一数值不属于其中任何一个残基：人 KRAS 模型整链标为 pLDDT 91.52，而临床在用的 KRAS 抑制剂所结合的 59-76 位点，其最差残基为 73.06；同一模型的膜锚区更低至 45.16。</p>' +
+    '<p>对位点的结论取决于选用哪个预测：在所声明阈值 80.00 之下，同一位点在人 KRAS 为 <code>not_confident</code>，在小鼠 Kras 为 <code>confident</code>，而两条序列仅在位点之外的第 132 和 187 位不同。集合中最好的成员并不能挽救整个集合；单一模型会被拒绝：只有一个模型时，分歧为零出自构造，而非出自一致。</p>' +
+    '<p>预测位置误差不对称，且以整埃给出：同一对残基，一个方向为 20 A，反方向为 7 A。工具同时打印两侧以及它实际比较的那一侧；方向、全部五个阈值和并列规则均由文档声明。<code>.pdb</code> 文件会被拒绝：其中把置信度放在 B 因子列，却并未声明这一点。</p>' +
+    '<p>结论词、标志、最差残基与分歧均在 Lean 4 中证明（<code>ConfCore</code> 内核），并在每次运行时重新计算；所声明的残基另由固定版本的 RefCheck 0.3.1 核对，并带有阳性对照和故意错误的对照。</p>' +
+    '<p>pLDDT 不是准确度，也不是构象的证据；预测之间的一致并不说明结合、口袋或功能：工具不读取坐标（仅供科研使用）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00153">CAPS-2026-00153</a></p>';
   /* ── 在所声明的约定之下运行的对接 (CAPS-2026-00146) ── */
   ZH['/docking-screen/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_docking_screen.svg" alt="在所声明的约定之下运行的对接" style="max-height:120px;margin-bottom:1rem"><h1>在所声明的约定之下运行的对接</h1>' +
@@ -9580,6 +9602,7 @@
     },
     cards: {
       'target-structure': ['A Declared Residue Position Against the Deposited Structure', "The tool checks a declared residue in a deposited PDB entry using the chain, reference sequence and isoform. It distinguishes polymer, author and reference-sequence numbering. RUO. CAPS-2026-00130."],
+      'structure-confidence': ['Confidence of a Predicted Model at a Declared Site (structure.confidence)', "The tool reports what a declared set of predicted models says about the confidence of a declared site, not of the chain on average: per-residue pLDDT, both sides of the asymmetric position error and the disagreement between predictions. Thresholds and rules are declared by the document; a single model is refused and a .pdb file is not accepted. RUO. CAPS-2026-00153."],
       'docking-screen': ['A Docking Run under Its Declared Conventions (docking.screen)', "The tool runs repeated docking calculations on pinned, prepared structures. It reports poses, scores, redocking controls and reproducibility under the declared settings. It also checks whether the pocket is empty: an undeclared overlap between the receptor and the crystal ligand is refused before the engine starts. RUO. CAPS-2026-00146."],
       'sar-explore': ['A Potency Series under Its Declared Conventions (sar.explore)', "The tool analyses a measured potency series: compound comparisons, nearest-neighbour prediction error and scaffold-split checks. Fold, censoring and split conventions are declared in advance. RUO. CAPS-2026-00137."],
       'adme-profile': ['Measured Stability in Liver Microsomes (adme.profile)', "The tool assesses metabolic stability from parent-compound depletion in liver microsomes. Independent runs receive separate log-linear fits and half-life and apparent CLint estimates. RUO. CAPS-2026-00135."],
@@ -9766,6 +9789,7 @@
       'rwe-iptw': ['与外部对照组的比较 (RWE-ATT)', "该工具利用个体数据、倾向评分、ATT IPTW 权重、人群重叠、ESS 和协变量平衡，比较单臂研究与外部对照组，再计算预设结局。 RUO. CAPS-2026-00096."],
       'itc': ['荟萃分析与间接比较 (ITC)', "该工具基于已发表汇总数据执行成对荟萃分析、Bucher 间接比较和网状荟萃分析，核对来源、重复、HR 方向、网络连通性和一致性。 RUO. CAPS-2026-00076."],
       'target-structure': ['所声明的残基位置与已存入结构的核对', "该工具根据链、参考序列和同工型核对 PDB 记录中的声明残基，区分聚合物编号、作者编号和参考序列编号。 RUO. CAPS-2026-00130."],
+      'structure-confidence': ['预测模型在所声明位点上的置信度 (structure.confidence)', "该工具回答所声明的一组预测模型就所声明位点的置信度说了什么，而非整链的平均：逐残基 pLDDT、不对称位置误差的两侧，以及不同预测之间的分歧。阈值与规则由文档声明；单一模型会被拒绝，.pdb 文件不被接受。仅供科研使用。CAPS-2026-00153。"],
       'docking-screen': ['在所声明的约定之下运行的对接 (docking.screen)', "该工具在固定的已准备结构上重复运行对接，报告姿态、评分、重对接对照和声明设置下的可重复性。并单独检查口袋是否为空：未加声明的受体与晶体配体重叠在引擎启动前即被拒绝。 RUO. CAPS-2026-00146."],
       'sar-explore': ['在所声明的约定之下阅读的活性序列 (sar.explore)', "该工具分析实测活性序列，包括化合物比较、最近邻预测误差和骨架划分检查。倍数、删失和划分规则预先声明。 RUO. CAPS-2026-00137."],
       'adme-profile': ['肝微粒体中已测定的稳定性 (adme.profile)', "该工具根据肝微粒体中原型化合物的减少评估代谢稳定性，对独立运行分别进行对数线性拟合，估计半衰期和表观 CLint。 RUO. CAPS-2026-00135."],
