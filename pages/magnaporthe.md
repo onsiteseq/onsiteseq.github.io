@@ -42,6 +42,8 @@ permalink: /magnaporthe/
 * **Конвейер [onsiteseq_rice](https://gitverse.ru/onsiteseq/onsiteseq_rice)** (Snakemake, Docker arm64) — мультиплексная панель из 5 локусов (cyt_b, CYP51, MoHIK1/Bos1, AVR-Pita, AVR-Co39, ~11,5 Кб): QC → minimap2 → Clair3 → snpEff → агрономический отчёт. Образ в реестре `harbor.onsiteseq.io`, регистрация в каталоге Cockpit.
 * **Дообученная модель Clair3** под *P. oryzae* — первая грибная модель для химии R10.4.1/SUP. По независимой оценке (vcfdist): SNP F1 = **0,953** на holdout-изоляте O-219 (базовые модели: 0,930–0,949), INDEL F1 = **0,813** (базовые: 0,272–0,605). Веса — TensorFlow и PyTorch.
 * **Капсула [CAPS-2026-00016](https://caps.onsiteseq.io/CAPS-2026-00016)** — модель и воспроизводимая оценка в реестре OnSiteSeq Caps.
+* **Препринт**: Gorbenko R. A., Lagunin A. A. Fine-tuning a nanopore variant caller for the haploid rice blast fungus *Pyricularia oryzae*: label quality decides indel accuracy. *bioRxiv*, 20 декабря 2026. [doi:10.64898/2026.12.12.773510](https://doi.org/10.64898/2026.12.12.773510). Препринт не рецензирован.
+* **Принято в upstream**: модель влита в основной репозиторий Clair3 (PR #500) и размещена мейнтейнерами на bio8 в каталоге `clair3_models_community`; контрольные суммы сверены с нашим релизом.
 * **Публикация**: Горбенко Р.А. // Сборник материалов II Всероссийской научно-практической конференции «Биотехнологии для пищевой промышленности будущего» (Москва, 17–18 сентября 2026 г.), 2026 — сборник передан в РИНЦ. Постер на постерной сессии BPPB-2026.
 * **7 репортов об ошибках в Clair3** (HKU-BAL/Clair3 #466–#470, #488, #489), пять из них уже исправлены upstream (релиз v2.0.4).
 
