@@ -70,7 +70,7 @@
     tbl(['Platform', 'HIV-1 (ONT)', 'HIV-1 Sanger'], [
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟢 <strong>Available</strong>', '🔴 Not available'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🟢 <strong>Available</strong>', '🔴 Not available'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong> (<a href="https://cloud.onsiteseq.io">cloud.onsiteseq.io</a>)', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00033">CAPS-2026-00033</a>', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00034">CAPS-2026-00034</a>']
+      ['<strong>OnSiteSeq Cockpit Cloud</strong> (<a href="https://cloud.onsiteseq.io">cloud.onsiteseq.io</a>)', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00033">CAPS-2026-00033</a>', '🟢 <strong>Available</strong> — capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00159">CAPS-2026-00159</a>']
     ]) + '<hr>' +
     '<h2>🎯 Resistance Genes and Mutations</h2>' +
     '<p>The ONT pipeline analyses the entire <em>pol</em> gene — all three enzyme targets of antiretroviral therapy; the Sanger pipeline — within the sequenced amplicons (usually PR+RT; IN if a separate amplicon is available). Mutation interpretation follows <strong>Stanford HIVdb</strong> rules — the global standard for genotypic HIV drug resistance interpretation.</p>' +
@@ -6206,7 +6206,7 @@
     tbl(['平台', 'HIV-1 (ONT)', 'HIV-1 Sanger'], [
       ['<strong>OnSiteSeq Cockpit Edge</strong>', '🟢 <strong>可用</strong>', '🔴 不可用'],
       ['<strong>OnSiteSeq Cockpit Desktop</strong>', '🟢 <strong>可用</strong>', '🔴 不可用'],
-      ['<strong>OnSiteSeq Cockpit Cloud</strong>(<a href="https://cloud.onsiteseq.io">cloud.onsiteseq.io</a>)', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00033">CAPS-2026-00033</a>', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00034">CAPS-2026-00034</a>']
+      ['<strong>OnSiteSeq Cockpit Cloud</strong>(<a href="https://cloud.onsiteseq.io">cloud.onsiteseq.io</a>)', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00033">CAPS-2026-00033</a>', '🟢 <strong>可用</strong> — 胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00159">CAPS-2026-00159</a>']
     ]) + '<hr>' +
     '<h2>🎯 耐药基因与突变</h2>' +
     '<p>ONT 流程分析整个 <em>pol</em> 基因 — 抗逆转录病毒治疗的全部三个酶靶点;Sanger 流程分析已测序的扩增子范围(通常为 PR+RT;若有单独扩增子则包括 IN)。突变解读遵循 <strong>Stanford HIVdb</strong> 规则 — HIV 基因型耐药解读的全球标准。</p>' +
