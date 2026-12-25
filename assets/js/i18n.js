@@ -4593,6 +4593,11 @@
   /* ── CITATION ── */
   EN['/citation'] =
     '<h2>Citing OnSiteSeq</h2>' +
+    '<h3>🌾 bioRxiv preprint — fine-tuning Clair3 for the rice blast fungus</h3>' +
+    '<p><strong>Gorbenko R. A., Lagunin A. A.</strong> Fine-tuning a nanopore variant caller for the haploid rice blast fungus <em>Pyricularia oryzae</em>: label quality decides indel accuracy. <em>bioRxiv</em>, December 20, 2026. doi: <a href="https://doi.org/10.64898/2026.12.12.773510">10.64898/2026.12.12.773510</a>.</p>' +
+    '<p>This preprint has not been peer reviewed. The model and its reproducible evaluation are available as capsule <a href="https://caps.onsiteseq.io/CAPS-2026-00016">CAPS-2026-00016</a>.</p>' +
+    '<p>🔗 <a href="https://www.biorxiv.org/content/10.64898/2026.12.12.773510v1">https://www.biorxiv.org/content/10.64898/2026.12.12.773510v1</a></p>' +
+    '<hr>' +
     '<h3>📕 RSCI-indexed paper — the BioMLOps methodology</h3>' +
     '<p><strong>Gorbenko R. A.</strong> "Lifecycle Management Methodology for Machine-Learning Models in Biomedical Applications: A Study on HIV-1 Resistance Data" // Youth and Modern Information Technologies: Proceedings of the XXIII International Scientific and Practical Conference of Students, Postgraduates and Young Scientists (Tomsk, February 18–20, 2026). — Tomsk: Tomsk Polytechnic University, 2026. — P. 370–375.</p>' +
     '<p>✅ <strong>The paper is indexed in RSCI</strong> (eLIBRARY ID: 91848892, EDN: WETXLG).</p>' +
@@ -7473,6 +7478,11 @@
   /* ── CITATION 引用本研究 ── */
   ZH['/citation'] =
     '<h2>引用 OnSiteSeq</h2>' +
+    '<h3>🌾 bioRxiv 预印本 —— 针对稻瘟病菌微调 Clair3</h3>' +
+    '<p><strong>Gorbenko R. A., Lagunin A. A.</strong> Fine-tuning a nanopore variant caller for the haploid rice blast fungus <em>Pyricularia oryzae</em>: label quality decides indel accuracy. <em>bioRxiv</em>, 2026 年 12 月 20 日. doi: <a href="https://doi.org/10.64898/2026.12.12.773510">10.64898/2026.12.12.773510</a>.</p>' +
+    '<p>该预印本尚未经同行评审。模型及其可复现评估以胶囊 <a href="https://caps.onsiteseq.io/CAPS-2026-00016">CAPS-2026-00016</a> 形式提供。</p>' +
+    '<p>🔗 <a href="https://www.biorxiv.org/content/10.64898/2026.12.12.773510v1">https://www.biorxiv.org/content/10.64898/2026.12.12.773510v1</a></p>' +
+    '<hr>' +
     '<h3>📕 被 RSCI(俄罗斯科学引文索引) 收录的论文 —— BioMLOps 方法学</h3>' +
     '<p><strong>Gorbenko R. A.</strong>《生物医学应用中机器学习模型生命周期管理方法论:基于 HIV-1 耐药性数据的研究》//《青年与现代信息技术》:第 23 届国际学生、研究生与青年学者科学实践大会论文集(托木斯克,2026 年 2 月 18–20 日)。—— 托木斯克:托木斯克理工大学,2026 年,第 370–375 页。</p>' +
     '<p>✅ <strong>该论文已被 RSCI 收录</strong>(eLIBRARY ID: 91848892,EDN: WETXLG)。</p>' +
