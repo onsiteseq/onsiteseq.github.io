@@ -9538,14 +9538,22 @@
     '<h2>What the tool does</h2>' +
     '<p>The tool checks a curated evidence matrix for a target–disease pair: identifiers, source integrity and contracts for PubMed, RNA-seq and functional-enrichment results.</p>' +
     '<p>Hashes do not prove source or claim validity. Automatic target validation and treatment recommendations are not provided (RUO).</p>' +
-    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00133">CAPS-2026-00133</a></p>';
+    '<h2>The target need not be human</h2>' +
+    '<p>A target is named by an HGNC, UniProt or VEuPathDB identifier. The price of that widening is a mandatory organism declaration (NCBITaxon) in the submission. The organism always reaches the result, flagged as declared by the curator or inferred from the namespace.</p>' +
+    '<p>The one cross-check that is possible is performed: an HGNC identifier under a non-human organism is refused. The converse is not checked \u2014 a UniProt or VEuPathDB identifier is never reconciled against the declared taxon, and it is the shape of the identifier that is checked, not its existence.</p>' +
+    '<p>Evidence about a target in one organism says nothing about its ortholog in another. For a pathogen target the host ortholog may be an anti-target, and substituting one for the other changes the question being asked. The tool does not compare a target with its ortholog and does not assess selectivity.</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00163">CAPS-2026-00163</a></p>';
   ZH['/target-evidence/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_target_evidence.svg" alt="药物靶点证据矩阵" style="max-height:120px;margin-bottom:1rem"><h1>药物靶点证据矩阵</h1>' +
     '<p style="font-size:1.2em;opacity:.75">用途与主要限制</p></div><hr>' +
     '<h2>工具功能</h2>' +
     '<p>该工具检查靶点–疾病对的人工证据矩阵，包括标识符、来源完整性以及 PubMed、RNA-seq 和功能富集结果的数据契约。</p>' +
     '<p>哈希不能证明来源或断言正确。不自动验证靶点，也不提供治疗建议（RUO）。</p>' +
-    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00133">CAPS-2026-00133</a></p>';
+    '<h2>靶点不必是人类基因</h2>' +
+    '<p>靶点可用 HGNC、UniProt 或 VEuPathDB 标识符指定。扩展的代价是提交时必须声明生物（NCBITaxon）。生物始终写入结果，并标注它是由策展人声明还是由命名空间推导。</p>' +
+    '<p>唯一可行的交叉校验已经执行：在非人类生物下使用 HGNC 标识符会被拒绝。反之则不检查 — UniProt 或 VEuPathDB 标识符与所声明分类群的一致性不与任何来源核对，且只检查标识符的形式，而非其是否存在。</p>' +
+    '<p>关于某一生物中靶点的证据，对其他生物中的同源蛋白不说明任何问题。对于病原体靶点，宿主同源蛋白可能恰恰是反靶点，二者互换会改变所问的问题。本工具不将靶点与同源蛋白比较，也不评估选择性。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00163">CAPS-2026-00163</a></p>';
   EN['/functional-enrichment/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_cloud.svg" alt="Functional enrichment: ORA and GSEA" style="max-height:120px;margin-bottom:1rem"><h1>Functional enrichment: ORA and GSEA</h1>' +
     '<p style="font-size:1.2em;opacity:.75">ORA and ranked GSEA with an explicit background</p></div><hr>' +
@@ -9710,7 +9718,7 @@
       'pkpd-exposure-response': ['Exposure and Outcome under Declared Stratum Boundaries (pkpd.exposure_response)', "The tool analyses the relation between a declared exposure measure and a binary outcome using prespecified strata. It records units, boundary provenance and the rule for values exactly on a boundary. RUO. CAPS-2026-00105."],
       'pk-bioequivalence': ['Average Bioequivalence (pk.bioequivalence)', "The tool assesses average bioequivalence using a declared log-linear model. It calculates the geometric-mean ratio and 90% confidence interval for comparison with the acceptance range. RUO. CAPS-2026-00099."],
       'pk-nca': ['Non-Compartmental Pharmacokinetic Analysis', "Non-compartmental analysis calculates AUC, terminal phase, half-life and related parameters from concentration–time data. Unit, BLQ and terminal-window rules are declared in advance. RUO. CAPS-2026-00093."],
-      'target-evidence': ['Drug-target Evidence Matrix', "The tool checks a curated evidence matrix for a target–disease pair: identifiers, source integrity and contracts for PubMed, RNA-seq and functional-enrichment results. RUO. CAPS-2026-00133."],
+      'target-evidence': ['Drug-target Evidence Matrix', "The tool checks a curated evidence matrix for a target–disease pair: identifiers, source integrity and contracts for PubMed, RNA-seq and functional-enrichment results. A target is named by HGNC, UniProt or VEuPathDB with a mandatory organism declaration. RUO. CAPS-2026-00163."],
       'taxa-screen': ["Taxonomic screening and mixture signals", "The tool classifies FASTQ or FASTA with Kraken2 and the pinned PlusPFP-8 database. It reports the expected taxon, other supported taxa, human reads, unclassified fraction and mixture signals. RUO. CAPS-2026-00053."],
       'longreads-qc': ["Long-read quality control", "The tool compares long reads before and after chopper filtering: read and base counts, lengths, N50 and nominal quality. NanoPlot generates the plots. RUO. CAPS-2026-00068."],
       'assembly-audit': ["Bacterial assembly audit", "The tool audits a bacterial FASTA assembly: fragmentation, QUAST metrics, completeness and model-based contamination with CheckM2. Read support is assessed when reads are supplied. RUO. CAPS-2026-00064."],
@@ -9901,7 +9909,7 @@
       'pkpd-exposure-response': ['\u5728\u5df2\u58f0\u660e\u7684\u5206\u5c42\u754c\u9650\u4e4b\u4e0b\u7684\u66b4\u9732\u4e0e\u7ed3\u5c40\uff08pkpd.exposure_response\uff09', "该工具按预设分层分析声明的暴露指标与二分类结局的关系，记录单位、边界来源及边界值处理规则。 RUO. CAPS-2026-00105."],
       'pk-bioequivalence': ['平均生物等效性（pk.bioequivalence）', "该工具使用声明的对数线性模型评估平均生物等效性，计算几何均值比和 90% 置信区间，并与接受范围比较。 RUO. CAPS-2026-00099."],
       'pk-nca': ['非房室药代动力学分析', "非房室分析根据浓度–时间数据计算 AUC、终末相、半衰期及相关参数。单位、BLQ 和终末窗口规则预先声明。 RUO. CAPS-2026-00093."],
-      'target-evidence': ['药物靶点证据矩阵', "该工具检查靶点–疾病对的人工证据矩阵，包括标识符、来源完整性以及 PubMed、RNA-seq 和功能富集结果的数据契约。 RUO. CAPS-2026-00133."],
+      'target-evidence': ['药物靶点证据矩阵', "该工具检查靶点–疾病对的人工证据矩阵，包括标识符、来源完整性以及 PubMed、RNA-seq 和功能富集结果的数据契约。靶点用 HGNC、UniProt 或 VEuPathDB 指定，并必须声明生物。 RUO. CAPS-2026-00163."],
       'diagnostic-accuracy': ['诊断试验准确性 Meta 分析', "该工具使用双变量模型合并同一诊断试验研究的 2×2 表，报告合并敏感度和特异度或 HSROC、预测区间、似然比和 DOR。 RUO. CAPS-2026-00080."],
       'km-reconstruct': ['基于 Kaplan–Meier 曲线的伪个体数据 (km.reconstruct)', "该工具使用 Guyot 方法，根据数字化 Kaplan–Meier 曲线和风险表重建伪个体数据，并与已发表曲线、中位数、事件数和 HR 核对。 RUO. CAPS-2026-00083."],
       'taxa-screen': ["物种筛查与混合信号", "该工具使用 Kraken2 和固定的 PlusPFP-8 数据库分类 FASTQ 或 FASTA，报告预期物种、其他支持物种、人源读长、未分类比例和混合信号。 RUO. CAPS-2026-00053."],
