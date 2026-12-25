@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<!-- target.engagement (CAPS-2026-00157): слева клетка с мишенью и ответом пути, справа контроль без мишени, где ответ исчезает. -->
+<circle cx="28" cy="38" r="20" fill="#be123c" fill-opacity="0.12" stroke="#be123c" stroke-width="2"/>
+<circle cx="72" cy="38" r="20" fill="none" stroke="#475569" stroke-width="2"/>
+<path d="M20 44a8 8 0 0 1 16 0z" fill="#0f766e"/>
+<circle cx="28" cy="31" r="4.5" fill="#be123c"/>
+<path d="M64 44a8 8 0 0 1 16 0z" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="3 2"/>
+<circle cx="72" cy="24" r="4.5" fill="#be123c"/>
+<path d="M14 88h72" stroke="#475569" stroke-width="2"/>
+<path d="M20 66h16v22H20z" fill="#0f766e" fill-opacity="0.35" stroke="#0f766e" stroke-width="2"/>
+<path d="M64 85h16v3H64z" fill="#475569"/>
+</svg>

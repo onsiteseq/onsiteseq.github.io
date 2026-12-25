@@ -4276,6 +4276,17 @@
     '<p>The tool checks a declared residue in a deposited PDB entry using the chain, reference sequence and isoform. It distinguishes polymer, author and reference-sequence numbering.</p>' +
     '<p>It does not assess coordinates, geometry, function or binding. The result applies only to the declared position and record (RUO).</p>' +
     '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00130">CAPS-2026-00130</a></p>';
+  /* ── structure.confidence: confidence of a predicted model at a declared site (CAPS-2026-00153) ── */
+  EN['/structure-confidence/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_structure_confidence.svg" alt="Per-residue confidence at the declared site against one number for the whole chain" style="max-height:120px;margin-bottom:1rem"><h1>Confidence of a Predicted Model at a Declared Site</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Per-residue pLDDT, predicted position error and disagreement between predictions</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool reports what a declared set of predicted models says about the confidence of a <b>declared site</b> — not of the whole chain and not on average over it. One number for the chain belongs to none of its residues: in the human KRAS model, stated at pLDDT 91.52, the worst residue of the 59-76 site where clinically used KRAS inhibitors bind is 73.06, and the membrane anchor of the same model falls to 45.16.</p>' +
+    '<p>The word about a site follows from the choice of prediction: at a declared threshold of 80.00 the same site is <code>not_confident</code> in human KRAS and <code>confident</code> in mouse Kras, although the sequences differ only at positions 132 and 187, outside the site. The best member does not rescue the set, and a single model is refused: with one model the spread is zero by construction, not by agreement.</p>' +
+    '<p>Predicted position error is asymmetric and arrives in whole angstroms: for one and the same pair of residues, 20 A one way and 7 A the other. The tool prints both sides and the one it compared; the direction, all five thresholds and the tie rule are declared by the document. A <code>.pdb</code> file is refused: there confidence is placed in the B-factor column without being declared as such.</p>' +
+    '<p>The word, the flags, the worst residue and the spread are proved in Lean 4 (the <code>ConfCore</code> core) and recomputed on every run; the declared residues are checked separately by pinned RefCheck 0.3.1 with a positive and a deliberately wrong control.</p>' +
+    '<p>pLDDT is not accuracy and not evidence of a conformation; agreement between predictions says nothing about binding, a pocket or function: coordinates are not read (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00153">CAPS-2026-00153</a></p>';
   /* ── docking.screen: a docking run under its declared conventions (CAPS-2026-00146) ── */
   EN['/docking-screen/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_docking_screen.svg" alt="A Docking Run under Its Declared Conventions" style="max-height:120px;margin-bottom:1rem"><h1>A Docking Run under Its Declared Conventions</h1>' +
@@ -4285,6 +4296,24 @@
     '<p>Whether the pocket is empty is checked separately: if the receptor overlaps the crystal ligand of the control and no overlap was declared, the run is refused before the engine starts, naming the distance and the number of contacts. A declared overlap — covalent docking, a fragment kept on purpose — goes through with a flag.</p>' +
     '<p>A docking score is not affinity and a pose does not prove a binding mode. Research use only (RUO).</p>' +
     '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00146">CAPS-2026-00146</a></p>';
+  /* ── design.triage: generated-structure triage (CAPS-2026-00155) ── */
+  EN['/design-triage/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_design_triage.svg" alt="Structure checked against a corpus" style="max-height:120px;margin-bottom:1rem"><h1>Triage of Generated Molecules</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Novelty, training duplicates, retrosynthesis and filters</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool assesses already-generated structures after compound.standardize 0.2.0. Model, version, seed, conditions and the comparison corpus are declared in advance, and both sides must share standardisation rules and a proved upstream receipt.</p>' +
+    '<p>It distinguishes training and known duplicates, stereoisomers, salt/component variants, Morgan-Tanimoto similarity and novelty against the declared corpus. Versioned retrosynthesis output, physicochemical rules and PAINS are reported separately.</p>' +
+    '<p>Novelty is not patent freedom, no corpus match does not prove absence of training reproduction, and a retrosynthesis answer is not a verified route. The decision belongs to a specialist (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00155">CAPS-2026-00155</a></p>';
+  /* ── library.screen: declared funnel and retrospective enrichment (CAPS-2026-00154) ── */
+  EN['/library-screen/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_library_screen.svg" alt="Library funnel with actives and decoys" style="max-height:120px;margin-bottom:1rem"><h1>Library Funnel and Retrospective Enrichment</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Mandatory actives, decoys and thresholds declared in advance</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool analyses a library of already-computed scores. The contract pins active and decoy provenance, preparation rules and funnel thresholds before results are viewed. Missing controls and post-hoc thresholds are refused.</p>' +
+    '<p>It reports EF with an exact hypergeometric random-selection test and BEDROC with a permutation test. Seeded bootstrap supplies confidence intervals, and physicochemical differences are reported before and after the funnel.</p>' +
+    '<p>The reference uses real DUD-E TRY1 compounds with explicitly synthetic scores rather than claiming docking. Enrichment on decoys does not predict activity and a score is not affinity (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00154">CAPS-2026-00154</a></p>';
   /* ── adme.profile: measured microsomal parent depletion (CAPS-2026-00135) ── */
   EN['/adme-profile/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_adme_profile.svg" alt="Measured Stability in Liver Microsomes" style="max-height:120px;margin-bottom:1rem"><h1>Measured Stability in Liver Microsomes</h1>' +
@@ -4301,6 +4330,33 @@
     '<p>The tool analyses counted preclinical outcomes by dose group: incidence, an exact comparison with the concurrent control and the smallest number of cases the study could detect.</p>' +
     '<p>Survival imbalance is reported separately. No overall conclusion about safety, harm or human translation is produced (RUO).</p>' +
     '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00143">CAPS-2026-00143</a></p>';
+  /* ── histopath.findings: histopathology under declared conventions (CAPS-2026-00152) ── */
+  EN['/histopath-findings/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_histopath_findings.svg" alt="Traceable histopathology table" style="max-height:120px;margin-bottom:1rem"><h1>Histopathology Findings under Declared Conventions</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Table normalisation, provenance and the tox.evidence interface</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool checks a table of already-read histopathology findings against a pinned INHAND vocabulary, the declared SEND MI domain, severity scale, reading mode and peer-review/PWG rules. Every normalised row retains its provenance.</p>' +
+    '<p>Examinations and findings are separate, so not examined never becomes not found. NTP adenoma/carcinoma combination counts unique animals rather than summing cases. Declared molecular statements are checked separately by pinned RefCheck 0.3.1 with positive and deliberately wrong controls.</p>' +
+    '<p>Outputs include a normalised table, summary.json, a limitations leaflet and input for tox.evidence. Whole-slide image analysis, diagnosis and safety conclusions are outside version 0.1 (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00152">CAPS-2026-00152</a></p>';
+  /* ── target.engagement: does it act through the target (CAPS-2026-00157) ── */
+  EN['/target-engagement/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_target_engagement.svg" alt="Pathway response in a target-bearing cell and in a target-free control" style="max-height:120px;margin-bottom:1rem"><h1>Does a Compound Act through Its Target?</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Cellular engagement, pathway response and a mandatory genetic control</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool tests the claim that a compound acts through its target, using existing measurements. It separates three questions: does the compound engage the target in cells (CETSA, occupancy, competitive probe), does the declared pathway marker respond, and does viability change.</p>' +
+    '<p>A line without the target or with a resistant mutant is mandatory. Input is refused with a named reason if that control is absent, if it has no comparable measurement, or if viability shifts without a measured pathway marker. An effect that persists in the control gives <code>contradicted</code>; engagement plus a pathway response abolished in the control gives <code>supported_by_declared_evidence</code>.</p>' +
+    '<p>Support applies only to the declared system and does not prove causality; one control does not exclude every off-target mechanism. RefCheck 0.3.1 checks declared residues but does not confirm the knockout or probe specificity. The supported and contradicted outcomes were tested on synthetic examples; the published PAC-1/CASP3 example stops because it has no measured pathway marker. Research use only (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00157">CAPS-2026-00157</a></p>';
+  /* ── trial.escalation: phase-I dose finding (CAPS-2026-00156) ── */
+  EN['/trial-escalation/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_trial_escalation.svg" alt="Dose escalation from DLT observations" style="max-height:120px;margin-bottom:1rem"><h1>Phase-I Dose Finding: 3+3, BOIN and CRM</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Rule-selected dose and scenario-specific operating characteristics</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool applies a declared 3+3, BOIN or CRM rule to chronological DLT observations. BOIN prints integer decision boundaries and uses PAVA for final selection; CRM fixes the skeleton, prior, grid and nearest-target rule.</p>' +
+    '<p>Separate simulations report selection probabilities, expected patients and DLT under declared true-toxicity scenarios. Skeletons and scenarios are design assumptions.</p>' +
+    '<p>MTD is neither a recommended phase-II dose nor a safety conclusion. The tool does not assign patients and does not replace protocol, clinical, ethical or regulatory review (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00156">CAPS-2026-00156</a></p>';
   /* ── clinical.design.continuous: sample size for a continuous endpoint (CAPS-2026-00144) ── */
   EN['/clinical-design/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_clinical_design.svg" alt="Sample Size for a Continuous Endpoint" style="max-height:120px;margin-bottom:1rem"><h1>Sample Size for a Continuous Endpoint</h1>' +
@@ -4746,6 +4802,17 @@
     '<p>该工具根据链、参考序列和同工型核对 PDB 记录中的声明残基，区分聚合物编号、作者编号和参考序列编号。</p>' +
     '<p>不评估坐标、几何、功能或结合。结果仅适用于声明的位置和记录（RUO）。</p>' +
     '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00130">CAPS-2026-00130</a></p>';
+  /* ── 预测模型在所声明位点上的置信度 (CAPS-2026-00153) ── */
+  ZH['/structure-confidence/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_structure_confidence.svg" alt="所声明位点的逐残基置信度与整链的单一数值" style="max-height:120px;margin-bottom:1rem"><h1>预测模型在所声明位点上的置信度</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">逐残基 pLDDT、预测位置误差以及不同预测之间的分歧</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具回答：所声明的一组预测模型就<b>所声明位点</b>的置信度说了什么——不是整条链，也不是其平均值。整链的单一数值不属于其中任何一个残基：人 KRAS 模型整链标为 pLDDT 91.52，而临床在用的 KRAS 抑制剂所结合的 59-76 位点，其最差残基为 73.06；同一模型的膜锚区更低至 45.16。</p>' +
+    '<p>对位点的结论取决于选用哪个预测：在所声明阈值 80.00 之下，同一位点在人 KRAS 为 <code>not_confident</code>，在小鼠 Kras 为 <code>confident</code>，而两条序列仅在位点之外的第 132 和 187 位不同。集合中最好的成员并不能挽救整个集合；单一模型会被拒绝：只有一个模型时，分歧为零出自构造，而非出自一致。</p>' +
+    '<p>预测位置误差不对称，且以整埃给出：同一对残基，一个方向为 20 A，反方向为 7 A。工具同时打印两侧以及它实际比较的那一侧；方向、全部五个阈值和并列规则均由文档声明。<code>.pdb</code> 文件会被拒绝：其中把置信度放在 B 因子列，却并未声明这一点。</p>' +
+    '<p>结论词、标志、最差残基与分歧均在 Lean 4 中证明（<code>ConfCore</code> 内核），并在每次运行时重新计算；所声明的残基另由固定版本的 RefCheck 0.3.1 核对，并带有阳性对照和故意错误的对照。</p>' +
+    '<p>pLDDT 不是准确度，也不是构象的证据；预测之间的一致并不说明结合、口袋或功能：工具不读取坐标（仅供科研使用）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00153">CAPS-2026-00153</a></p>';
   /* ── 在所声明的约定之下运行的对接 (CAPS-2026-00146) ── */
   ZH['/docking-screen/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_docking_screen.svg" alt="在所声明的约定之下运行的对接" style="max-height:120px;margin-bottom:1rem"><h1>在所声明的约定之下运行的对接</h1>' +
@@ -4755,6 +4822,24 @@
     '<p>口袋是否为空单独检查：若受体与对照的晶体配体重叠而未加声明，运行在引擎启动前即被拒绝，并给出最短距离与接触对数。已声明的重叠（共价对接、有意保留的片段）则带标记通过。</p>' +
     '<p>对接评分不等于亲和力，姿态也不能证明结合方式。仅供科研使用（RUO）。</p>' +
     '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00146">CAPS-2026-00146</a></p>';
+  /* ── design.triage：生成分子的接收评估 (CAPS-2026-00155) ── */
+  ZH['/design-triage/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_design_triage.svg" alt="根据语料库检查结构" style="max-height:120px;margin-bottom:1rem"><h1>生成分子的接收评估</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">新颖性、训练重复、逆合成与过滤</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具在 compound.standardize 0.2.0 之后评估已生成的结构。模型、版本、随机种子、条件和比较语料库预先声明，双方必须采用相同的标准化规则并具有经过证明的上游回执。</p>' +
+    '<p>工具区分训练集和已知物重复、立体异构体、盐或组分变体、Morgan-Tanimoto 相似性及相对于声明语料库的新颖性，并分别报告带版本的逆合成输出、物理化学规则和 PAINS。</p>' +
+    '<p>新颖性不等于专利自由，语料库无匹配不能证明未复现训练集，逆合成答案也不是经验证的路线。决定由专家作出（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00155">CAPS-2026-00155</a></p>';
+  /* ── library.screen：化合物库漏斗与回顾性富集 (CAPS-2026-00154) ── */
+  ZH['/library-screen/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_library_screen.svg" alt="包含活性化合物和诱饵的库漏斗" style="max-height:120px;margin-bottom:1rem"><h1>化合物库漏斗与回顾性富集</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">必需的活性化合物、诱饵及预先声明的阈值</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具分析已有评分的化合物库。输入约定固定活性化合物和诱饵的来源、制备规则及查看结果前确定的漏斗阈值。缺少对照或事后设定阈值会被拒绝。</p>' +
+    '<p>工具报告 EF 及精确超几何随机选择检验，并报告 BEDROC 及置换检验。固定随机种子的 bootstrap 给出置信区间，同时列出漏斗前后的物理化学差异。</p>' +
+    '<p>参考集使用真实的 DUD-E TRY1 化合物，但评分明确为合成数据，不冒充对接。诱饵上的富集不能预测活性，评分也不等于亲和力（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00154">CAPS-2026-00154</a></p>';
   /* ── 肝微粒体中已测定的母体化合物消除 (CAPS-2026-00135) ── */
   ZH['/adme-profile/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_adme_profile.svg" alt="肝微粒体中已测定的稳定性" style="max-height:120px;margin-bottom:1rem"><h1>肝微粒体中已测定的稳定性</h1>' +
@@ -4771,6 +4856,33 @@
     '<p>该工具按剂量组分析已计数的临床前结局，包括发生率、与同期对照的精确比较，以及研究能够检出的最少病例数。</p>' +
     '<p>生存不平衡单独报告。不生成关于安全性、危害或人体外推的总体结论（RUO）。</p>' +
     '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00143">CAPS-2026-00143</a></p>';
+  /* ── histopath.findings：按声明约定整理组织病理学发现 (CAPS-2026-00152) ── */
+  ZH['/histopath-findings/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_histopath_findings.svg" alt="可追溯的组织病理学表格" style="max-height:120px;margin-bottom:1rem"><h1>按声明约定整理组织病理学发现</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">表格规范化、来源追踪及与 tox.evidence 的衔接</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具根据固定的 INHAND 词表、声明的 SEND MI 域、严重程度量表、阅读方式及同行评审/PWG 规则，检查已经判读的组织病理学发现表。每条规范化记录都保留来源。</p>' +
+    '<p>检查和发现分别记录，因此未检查不会变成未发现。按 NTP 规则合并腺瘤和癌时按唯一动物计数，而不是相加。声明的分子论断由固定的 RefCheck 0.3.1 单独核对，并包含阳性和故意错误的对照。</p>' +
+    '<p>输出包括规范化表格、summary.json、限制说明及 tox.evidence 输入。0.1 版不分析全切片图像，也不作出诊断或安全性结论（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00152">CAPS-2026-00152</a></p>';
+  /* ── target.engagement：是否通过靶点起作用 (CAPS-2026-00157) ── */
+  ZH['/target-engagement/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_target_engagement.svg" alt="含靶点细胞与无靶点对照中的通路响应" style="max-height:120px;margin-bottom:1rem"><h1>化合物是否通过靶点起作用</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">细胞内靶点结合、通路响应与必需的遗传对照</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具利用已有测量数据检验“化合物通过靶点起作用”这一主张，并区分三个问题：化合物是否在细胞内与靶点结合（CETSA、占有率、竞争性探针），所声明的通路标志物是否响应，以及细胞活力是否改变。</p>' +
+    '<p>必须提供无靶点或携带耐药突变体的细胞系。若缺少该对照、对照缺少可比测量，或细胞活力改变但未测量通路标志物，输入将被拒绝并说明原因。效应在对照中仍然存在时，结果为 <code>contradicted</code>；存在靶点结合且通路响应在对照中消失时，结果为 <code>supported_by_declared_evidence</code>。</p>' +
+    '<p>支持性结果仅适用于所声明的系统，不证明因果关系；单一对照不能排除所有脱靶机制。RefCheck 0.3.1 核对所声明的残基，但不证实敲除本身或探针特异性。支持和矛盾两种结果均以合成示例测试；已发表的 PAC-1/CASP3 示例因缺少通路标志物测量而停止。仅供科研使用（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00157">CAPS-2026-00157</a></p>';
+  /* ── trial.escalation：I 期剂量探索 (CAPS-2026-00156) ── */
+  ZH['/trial-escalation/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_trial_escalation.svg" alt="根据 DLT 观察递增剂量" style="max-height:120px;margin-bottom:1rem"><h1>I 期剂量探索：3+3、BOIN 和 CRM</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">规则选择的剂量与特定场景下的运行特征</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具将预先声明的 3+3、BOIN 或 CRM 规则应用于按时间排列的 DLT 观察。BOIN 输出整数决策边界并使用 PAVA 作最终选择；CRM 固定骨架、先验、网格和最近目标规则。</p>' +
+    '<p>独立模拟报告在声明的真实毒性场景下选择各剂量的概率、预期患者数和 DLT 数。骨架和场景均属于设计假设。</p>' +
+    '<p>MTD 既不是 II 期推荐剂量，也不是安全性结论。工具不为患者分配剂量，也不替代方案、临床、伦理和监管审查（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00156">CAPS-2026-00156</a></p>';
   /* ── clinical.design.continuous：连续型结局的样本量 (CAPS-2026-00144) ── */
   ZH['/clinical-design/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_clinical_design.svg" alt="连续型结局的样本量" style="max-height:120px;margin-bottom:1rem"><h1>连续型结局的样本量</h1>' +
@@ -9562,10 +9674,16 @@
     },
     cards: {
       'target-structure': ['A Declared Residue Position Against the Deposited Structure', "The tool checks a declared residue in a deposited PDB entry using the chain, reference sequence and isoform. It distinguishes polymer, author and reference-sequence numbering. RUO. CAPS-2026-00130."],
+      'structure-confidence': ['Confidence of a Predicted Model at a Declared Site (structure.confidence)', "The tool reports what a declared set of predicted models says about the confidence of a declared site, not of the chain on average: per-residue pLDDT, both sides of the asymmetric position error and the disagreement between predictions. Thresholds and rules are declared by the document; a single model is refused and a .pdb file is not accepted. RUO. CAPS-2026-00153."],
       'docking-screen': ['A Docking Run under Its Declared Conventions (docking.screen)', "The tool runs repeated docking calculations on pinned, prepared structures. It reports poses, scores, redocking controls and reproducibility under the declared settings. It also checks whether the pocket is empty: an undeclared overlap between the receptor and the crystal ligand is refused before the engine starts. RUO. CAPS-2026-00146."],
+      'library-screen': ['Library Funnel and Retrospective Enrichment (library.screen)', "The tool analyses a declared library funnel with mandatory actives and decoys, locked thresholds, EF/BEDROC, confidence intervals and random-ranking controls. Enrichment does not predict activity. RUO. CAPS-2026-00154."],
+      'design-triage': ['Triage of Generated Molecules (design.triage)', "The tool checks generated structures after compound.standardize: training duplicates, stereoisomers, salts, corpus similarity, versioned retrosynthesis and declared filters. Novelty is not patent freedom. RUO. CAPS-2026-00155."],
       'sar-explore': ['A Potency Series under Its Declared Conventions (sar.explore)', "The tool analyses a measured potency series: compound comparisons, nearest-neighbour prediction error and scaffold-split checks. Fold, censoring and split conventions are declared in advance. RUO. CAPS-2026-00137."],
       'adme-profile': ['Measured Stability in Liver Microsomes (adme.profile)', "The tool assesses metabolic stability from parent-compound depletion in liver microsomes. Independent runs receive separate log-linear fits and half-life and apparent CLint estimates. RUO. CAPS-2026-00135."],
       'tox-evidence': ['Counted Outcomes and What the Study Could Not See (tox.evidence)', "The tool analyses counted preclinical outcomes by dose group: incidence, an exact comparison with the concurrent control and the smallest number of cases the study could detect. RUO. CAPS-2026-00143."],
+      'histopath-findings': ['Histopathology Findings under Declared Conventions (histopath.findings)', "The tool normalises histopathology tables against pinned INHAND, severity and reading conventions. It preserves row provenance, combines findings by unique animals and produces input for tox.evidence. RUO. CAPS-2026-00152."],
+      'target-engagement': ['Does a Compound Act through Its Target? (target.engagement)', "The tool tests from measurements whether a compound acts through its declared target: cellular engagement, pathway-marker response and a mandatory target-free or resistant-mutant control. A viability shift without a pathway marker is not called engagement. Support does not prove causality. RUO. CAPS-2026-00157."],
+      'trial-escalation': ['Phase-I Dose Finding: 3+3, BOIN and CRM (trial.escalation)', "The tool applies a declared dose-escalation rule to DLT observations and simulates selection and patient burden under design assumptions. MTD is not an RP2D or safety conclusion. RUO. CAPS-2026-00156."],
       'clinical-design': ['Sample Size for a Continuous Endpoint (clinical.design.continuous)', "The tool calculates sample size for two-arm superiority with a continuous outcome using the exact noncentral t distribution. It reports achieved power, dropout adjustment and sensitivity analyses. RUO. CAPS-2026-00144."],
       'clinical-design-binary': ['Sample Size for a Binary Endpoint (clinical.design.binary)', "The tool calculates sample size for two-arm superiority with a binary outcome under an explicitly declared formula. Integer arithmetic is used and DesignCore confirms the smallest n. RUO. CAPS-2026-00145."],
       'mechanism-chain': ['A Mechanistic Claim, Link by Link', "The tool appraises a mechanistic claim link by link and system by system. It tracks the weakest link, separates necessity from sufficiency and assesses loop direction and amplification evidence separately. RUO. CAPS-2026-00132."],
@@ -9747,10 +9865,16 @@
       'rwe-iptw': ['与外部对照组的比较 (RWE-ATT)', "该工具利用个体数据、倾向评分、ATT IPTW 权重、人群重叠、ESS 和协变量平衡，比较单臂研究与外部对照组，再计算预设结局。 RUO. CAPS-2026-00096."],
       'itc': ['荟萃分析与间接比较 (ITC)', "该工具基于已发表汇总数据执行成对荟萃分析、Bucher 间接比较和网状荟萃分析，核对来源、重复、HR 方向、网络连通性和一致性。 RUO. CAPS-2026-00076."],
       'target-structure': ['所声明的残基位置与已存入结构的核对', "该工具根据链、参考序列和同工型核对 PDB 记录中的声明残基，区分聚合物编号、作者编号和参考序列编号。 RUO. CAPS-2026-00130."],
+      'structure-confidence': ['预测模型在所声明位点上的置信度 (structure.confidence)', "该工具回答所声明的一组预测模型就所声明位点的置信度说了什么，而非整链的平均：逐残基 pLDDT、不对称位置误差的两侧，以及不同预测之间的分歧。阈值与规则由文档声明；单一模型会被拒绝，.pdb 文件不被接受。仅供科研使用。CAPS-2026-00153。"],
       'docking-screen': ['在所声明的约定之下运行的对接 (docking.screen)', "该工具在固定的已准备结构上重复运行对接，报告姿态、评分、重对接对照和声明设置下的可重复性。并单独检查口袋是否为空：未加声明的受体与晶体配体重叠在引擎启动前即被拒绝。 RUO. CAPS-2026-00146."],
+      'library-screen': ['化合物库漏斗与回顾性富集 (library.screen)', "该工具分析声明的化合物库漏斗，要求活性化合物和诱饵、固定阈值、EF/BEDROC、置信区间及随机排序对照。富集不能预测活性。仅供科研使用。CAPS-2026-00154。"],
+      'design-triage': ['生成分子的接收评估 (design.triage)', "该工具在 compound.standardize 后检查生成结构：训练重复、立体异构体、盐、语料库相似性、带版本的逆合成和声明的过滤器。新颖性不等于专利自由。仅供科研使用。CAPS-2026-00155。"],
       'sar-explore': ['在所声明的约定之下阅读的活性序列 (sar.explore)', "该工具分析实测活性序列，包括化合物比较、最近邻预测误差和骨架划分检查。倍数、删失和划分规则预先声明。 RUO. CAPS-2026-00137."],
       'adme-profile': ['肝微粒体中已测定的稳定性 (adme.profile)', "该工具根据肝微粒体中原型化合物的减少评估代谢稳定性，对独立运行分别进行对数线性拟合，估计半衰期和表观 CLint。 RUO. CAPS-2026-00135."],
       'tox-evidence': ['已计数的结局，以及这项实验看不见的东西 (tox.evidence)', "该工具按剂量组分析已计数的临床前结局，包括发生率、与同期对照的精确比较，以及研究能够检出的最少病例数。 RUO. CAPS-2026-00143."],
+      'histopath-findings': ['按声明约定整理组织病理学发现 (histopath.findings)', "该工具根据固定的 INHAND 词表、严重程度和阅读约定规范化组织病理学表格，保留每行来源，按唯一动物合并发现，并生成 tox.evidence 输入。仅供科研使用。CAPS-2026-00152。"],
+      'target-engagement': ['化合物是否通过靶点起作用 (target.engagement)', "该工具根据测量数据检验化合物是否通过所声明的靶点起作用：细胞内靶点结合、通路标志物响应，以及必需的无靶点或耐药突变体对照。未测量通路标志物的细胞活力变化不视为靶点结合。支持性结果不证明因果关系。仅供科研使用。CAPS-2026-00157。"],
+      'trial-escalation': ['I 期剂量探索：3+3、BOIN 和 CRM (trial.escalation)', "该工具将声明的剂量递增规则应用于 DLT 观察，并在设计假设下模拟剂量选择和患者负担。MTD 不是 II 期推荐剂量或安全性结论。仅供科研使用。CAPS-2026-00156。"],
       'clinical-design': ['连续型结局的样本量 (clinical.design.continuous)', "该工具使用精确非中心 t 分布，计算连续结局双臂优效研究的样本量，报告实际效能、脱落校正和敏感性分析。 RUO. CAPS-2026-00144."],
       'clinical-design-binary': ['二分类结局的样本量 (clinical.design.binary)', "该工具根据明确声明的公式，计算二分类结局双臂优效研究的样本量，采用整数算术，并由 DesignCore 确认最小 n。 RUO. CAPS-2026-00145."],
       'mechanism-chain': ['逐环节拆解机制主张', "该工具按环节和实验系统评估机制论断，追踪最弱环节，区分必要性与充分性，并分别评估环路方向和增强证据。 RUO. CAPS-2026-00132."],

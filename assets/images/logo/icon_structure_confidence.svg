@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<!-- structure.confidence: одно число на всю цепь против худшего остатка сайта.
+     Числа настоящие — модель AF-P01116-F1 (человеческий KRAS, релиз v6), как её
+     читает капсула: глобальный pLDDT 91.52 (пунктир), switch II опускается до
+     73.06 в позиции 65 (оранжевый), а объявленный порог 80.00 (сплошная линия)
+     проходит между ними. Столбик — один остаток сайта, 59-76; шкала от 60 до 100.
+     Без подложки: её даёт карточка. -->
+<line x1="12" y1="32.42" x2="92" y2="32.42" fill="none" stroke="#0369a1" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="92" y="29.4" fill="#0369a1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7" text-anchor="end">91.52 на всю цепь</text>
+<line x1="12" y1="52" x2="92" y2="52" fill="none" stroke="#475569" stroke-width="1.4"/>
+<text x="92" y="49" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7" text-anchor="end">порог 80.00</text>
+<g fill="#0369a1">
+  <rect x="13.0" y="36.05" width="3.4" height="49.95" rx="1"/>
+  <rect x="17.4" y="52.43" width="3.4" height="33.57" rx="1"/>
+  <rect x="21.8" y="53.5" width="3.4" height="32.5" rx="1"/>
+  <rect x="26.2" y="58.05" width="3.4" height="27.95" rx="1"/>
+  <rect x="30.6" y="54.12" width="3.4" height="31.88" rx="1"/>
+  <rect x="35.0" y="57.42" width="3.4" height="28.58" rx="1"/>
+</g>
+<rect x="39.4" y="63.8" width="3.4" height="22.2" rx="1" fill="#f59e0b" stroke="#b45309" stroke-width="1.2"/>
+<g fill="#0369a1">
+  <rect x="43.8" y="56.15" width="3.4" height="29.85" rx="1"/>
+  <rect x="48.2" y="52.43" width="3.4" height="33.57" rx="1"/>
+  <rect x="52.6" y="43.93" width="3.4" height="42.07" rx="1"/>
+  <rect x="57.0" y="35.65" width="3.4" height="50.35" rx="1"/>
+  <rect x="61.4" y="35.32" width="3.4" height="50.68" rx="1"/>
+  <rect x="65.8" y="34.35" width="3.4" height="51.65" rx="1"/>
+  <rect x="70.2" y="30.55" width="3.4" height="55.45" rx="1"/>
+  <rect x="74.6" y="27.25" width="3.4" height="58.75" rx="1"/>
+  <rect x="79.0" y="30.0" width="3.4" height="56.0" rx="1"/>
+  <rect x="83.4" y="23.63" width="3.4" height="62.37" rx="1"/>
+  <rect x="87.8" y="21.6" width="3.4" height="64.4" rx="1"/>
+</g>
+<line x1="12" y1="86" x2="92" y2="86" fill="none" stroke="#94a3b8" stroke-width="1"/>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.5">
+  <text x="12" y="95" fill="#64748b">59</text>
+  <text x="41.1" y="95" fill="#b45309" text-anchor="middle">65 = 73.06</text>
+  <text x="92" y="95" fill="#64748b" text-anchor="end">76</text>
+</g>
+</svg>

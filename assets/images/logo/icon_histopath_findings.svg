@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<!-- histopath.findings (CAPS-2026-00152): осмотры, исходные находки и производная строка с явным происхождением. -->
+<rect x="14" y="12" width="72" height="72" rx="5" fill="none" stroke="#475569" stroke-width="2"/>
+<line x1="14" y1="28" x2="86" y2="28" stroke="#475569" stroke-width="2"/>
+<line x1="34" y1="12" x2="34" y2="84" stroke="#475569" stroke-width="1.5"/>
+<line x1="62" y1="12" x2="62" y2="84" stroke="#475569" stroke-width="1.5"/>
+<line x1="14" y1="44" x2="86" y2="44" stroke="#cbd5e1" stroke-width="1.5"/>
+<line x1="14" y1="60" x2="86" y2="60" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="24" cy="20" r="3" fill="#0f766e"/>
+<path d="M20 52l3 3 6-7" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 68l3 3 6-7" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M70 49h8M70 69h8M74 49v20" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round"/>
+<rect x="66" y="74" width="16" height="7" rx="2" fill="#b45309" fill-opacity="0.18" stroke="#b45309" stroke-width="1.5"/>
+</svg>

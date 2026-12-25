@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<!-- library.screen (CAPS-2026-00154): воронка, отдельные акты и ловушки, точка раннего обогащения. -->
+<circle cx="25" cy="17" r="4" fill="#0369a1"/>
+<circle cx="42" cy="17" r="4" fill="#0369a1"/>
+<circle cx="59" cy="17" r="4" fill="#94a3b8"/>
+<circle cx="76" cy="17" r="4" fill="#94a3b8"/>
+<path d="M14 28h72L57 54H43z" fill="#0369a1" fill-opacity="0.12" stroke="#475569" stroke-width="2" stroke-linejoin="round"/>
+<path d="M43 54v12l14 8V54" fill="none" stroke="#475569" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="35" cy="80" r="5" fill="#0369a1"/>
+<circle cx="50" cy="80" r="5" fill="#0369a1"/>
+<circle cx="65" cy="80" r="5" fill="#94a3b8"/>
+<path d="M76 75l10 10M82 72l4 4-8 8-4-4z" stroke="#b45309" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>
