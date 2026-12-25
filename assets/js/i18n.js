@@ -4339,6 +4339,15 @@
     '<p>Examinations and findings are separate, so not examined never becomes not found. NTP adenoma/carcinoma combination counts unique animals rather than summing cases. Declared molecular statements are checked separately by pinned RefCheck 0.3.1 with positive and deliberately wrong controls.</p>' +
     '<p>Outputs include a normalised table, summary.json, a limitations leaflet and input for tox.evidence. Whole-slide image analysis, diagnosis and safety conclusions are outside version 0.1 (RUO).</p>' +
     '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00152">CAPS-2026-00152</a></p>';
+  /* ── target.engagement: does it act through the target (CAPS-2026-00157) ── */
+  EN['/target-engagement/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_target_engagement.svg" alt="Pathway response in a target-bearing cell and in a target-free control" style="max-height:120px;margin-bottom:1rem"><h1>Does a Compound Act through Its Target?</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">Cellular engagement, pathway response and a mandatory genetic control</p></div><hr>' +
+    '<h2>What the tool does</h2>' +
+    '<p>The tool tests the claim that a compound acts through its target, using existing measurements. It separates three questions: does the compound engage the target in cells (CETSA, occupancy, competitive probe), does the declared pathway marker respond, and does viability change.</p>' +
+    '<p>A line without the target or with a resistant mutant is mandatory. Input is refused with a named reason if that control is absent, if it has no comparable measurement, or if viability shifts without a measured pathway marker. An effect that persists in the control gives <code>contradicted</code>; engagement plus a pathway response abolished in the control gives <code>supported_by_declared_evidence</code>.</p>' +
+    '<p>Support applies only to the declared system and does not prove causality; one control does not exclude every off-target mechanism. RefCheck 0.3.1 checks declared residues but does not confirm the knockout or probe specificity. The supported and contradicted outcomes were tested on synthetic examples; the published PAC-1/CASP3 example stops because it has no measured pathway marker. Research use only (RUO).</p>' +
+    '<p>Tool card: <a href="https://caps.onsiteseq.io/CAPS-2026-00157">CAPS-2026-00157</a></p>';
   /* ── trial.escalation: phase-I dose finding (CAPS-2026-00156) ── */
   EN['/trial-escalation/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_trial_escalation.svg" alt="Dose escalation from DLT observations" style="max-height:120px;margin-bottom:1rem"><h1>Phase-I Dose Finding: 3+3, BOIN and CRM</h1>' +
@@ -4856,6 +4865,15 @@
     '<p>检查和发现分别记录，因此未检查不会变成未发现。按 NTP 规则合并腺瘤和癌时按唯一动物计数，而不是相加。声明的分子论断由固定的 RefCheck 0.3.1 单独核对，并包含阳性和故意错误的对照。</p>' +
     '<p>输出包括规范化表格、summary.json、限制说明及 tox.evidence 输入。0.1 版不分析全切片图像，也不作出诊断或安全性结论（RUO）。</p>' +
     '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00152">CAPS-2026-00152</a></p>';
+  /* ── target.engagement：是否通过靶点起作用 (CAPS-2026-00157) ── */
+  ZH['/target-engagement/'] =
+    '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_target_engagement.svg" alt="含靶点细胞与无靶点对照中的通路响应" style="max-height:120px;margin-bottom:1rem"><h1>化合物是否通过靶点起作用</h1>' +
+    '<p style="font-size:1.2em;opacity:.75">细胞内靶点结合、通路响应与必需的遗传对照</p></div><hr>' +
+    '<h2>工具功能</h2>' +
+    '<p>该工具利用已有测量数据检验“化合物通过靶点起作用”这一主张，并区分三个问题：化合物是否在细胞内与靶点结合（CETSA、占有率、竞争性探针），所声明的通路标志物是否响应，以及细胞活力是否改变。</p>' +
+    '<p>必须提供无靶点或携带耐药突变体的细胞系。若缺少该对照、对照缺少可比测量，或细胞活力改变但未测量通路标志物，输入将被拒绝并说明原因。效应在对照中仍然存在时，结果为 <code>contradicted</code>；存在靶点结合且通路响应在对照中消失时，结果为 <code>supported_by_declared_evidence</code>。</p>' +
+    '<p>支持性结果仅适用于所声明的系统，不证明因果关系；单一对照不能排除所有脱靶机制。RefCheck 0.3.1 核对所声明的残基，但不证实敲除本身或探针特异性。支持和矛盾两种结果均以合成示例测试；已发表的 PAC-1/CASP3 示例因缺少通路标志物测量而停止。仅供科研使用（RUO）。</p>' +
+    '<p>工具卡片: <a href="https://caps.onsiteseq.io/CAPS-2026-00157">CAPS-2026-00157</a></p>';
   /* ── trial.escalation：I 期剂量探索 (CAPS-2026-00156) ── */
   ZH['/trial-escalation/'] =
     '<div class="product-header" style="text-align:center;margin-bottom:2rem"><img src="/assets/images/logo/icon_trial_escalation.svg" alt="根据 DLT 观察递增剂量" style="max-height:120px;margin-bottom:1rem"><h1>I 期剂量探索：3+3、BOIN 和 CRM</h1>' +
@@ -9664,6 +9682,7 @@
       'adme-profile': ['Measured Stability in Liver Microsomes (adme.profile)', "The tool assesses metabolic stability from parent-compound depletion in liver microsomes. Independent runs receive separate log-linear fits and half-life and apparent CLint estimates. RUO. CAPS-2026-00135."],
       'tox-evidence': ['Counted Outcomes and What the Study Could Not See (tox.evidence)', "The tool analyses counted preclinical outcomes by dose group: incidence, an exact comparison with the concurrent control and the smallest number of cases the study could detect. RUO. CAPS-2026-00143."],
       'histopath-findings': ['Histopathology Findings under Declared Conventions (histopath.findings)', "The tool normalises histopathology tables against pinned INHAND, severity and reading conventions. It preserves row provenance, combines findings by unique animals and produces input for tox.evidence. RUO. CAPS-2026-00152."],
+      'target-engagement': ['Does a Compound Act through Its Target? (target.engagement)', "The tool tests from measurements whether a compound acts through its declared target: cellular engagement, pathway-marker response and a mandatory target-free or resistant-mutant control. A viability shift without a pathway marker is not called engagement. Support does not prove causality. RUO. CAPS-2026-00157."],
       'trial-escalation': ['Phase-I Dose Finding: 3+3, BOIN and CRM (trial.escalation)', "The tool applies a declared dose-escalation rule to DLT observations and simulates selection and patient burden under design assumptions. MTD is not an RP2D or safety conclusion. RUO. CAPS-2026-00156."],
       'clinical-design': ['Sample Size for a Continuous Endpoint (clinical.design.continuous)', "The tool calculates sample size for two-arm superiority with a continuous outcome using the exact noncentral t distribution. It reports achieved power, dropout adjustment and sensitivity analyses. RUO. CAPS-2026-00144."],
       'clinical-design-binary': ['Sample Size for a Binary Endpoint (clinical.design.binary)', "The tool calculates sample size for two-arm superiority with a binary outcome under an explicitly declared formula. Integer arithmetic is used and DesignCore confirms the smallest n. RUO. CAPS-2026-00145."],
@@ -9854,6 +9873,7 @@
       'adme-profile': ['肝微粒体中已测定的稳定性 (adme.profile)', "该工具根据肝微粒体中原型化合物的减少评估代谢稳定性，对独立运行分别进行对数线性拟合，估计半衰期和表观 CLint。 RUO. CAPS-2026-00135."],
       'tox-evidence': ['已计数的结局，以及这项实验看不见的东西 (tox.evidence)', "该工具按剂量组分析已计数的临床前结局，包括发生率、与同期对照的精确比较，以及研究能够检出的最少病例数。 RUO. CAPS-2026-00143."],
       'histopath-findings': ['按声明约定整理组织病理学发现 (histopath.findings)', "该工具根据固定的 INHAND 词表、严重程度和阅读约定规范化组织病理学表格，保留每行来源，按唯一动物合并发现，并生成 tox.evidence 输入。仅供科研使用。CAPS-2026-00152。"],
+      'target-engagement': ['化合物是否通过靶点起作用 (target.engagement)', "该工具根据测量数据检验化合物是否通过所声明的靶点起作用：细胞内靶点结合、通路标志物响应，以及必需的无靶点或耐药突变体对照。未测量通路标志物的细胞活力变化不视为靶点结合。支持性结果不证明因果关系。仅供科研使用。CAPS-2026-00157。"],
       'trial-escalation': ['I 期剂量探索：3+3、BOIN 和 CRM (trial.escalation)', "该工具将声明的剂量递增规则应用于 DLT 观察，并在设计假设下模拟剂量选择和患者负担。MTD 不是 II 期推荐剂量或安全性结论。仅供科研使用。CAPS-2026-00156。"],
       'clinical-design': ['连续型结局的样本量 (clinical.design.continuous)', "该工具使用精确非中心 t 分布，计算连续结局双臂优效研究的样本量，报告实际效能、脱落校正和敏感性分析。 RUO. CAPS-2026-00144."],
       'clinical-design-binary': ['二分类结局的样本量 (clinical.design.binary)', "该工具根据明确声明的公式，计算二分类结局双臂优效研究的样本量，采用整数算术，并由 DesignCore 确认最小 n。 RUO. CAPS-2026-00145."],
